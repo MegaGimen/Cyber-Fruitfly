@@ -1,12 +1,15 @@
 """A CPU MuJoCo transfer test. All coordinates and muscle forces evolve freely.
-This file never writes position or thorax force after initialization.
+The actuator loop has no root control. Test probes may apply an external pulse.
 """
 
 import argparse, math, subprocess, json, gzip, struct
 import numpy as np
 import mujoco as mj
-from aero import Air, CYCLE, feedback, ROOT, PUBLIC
+from aero import Air, CYCLE, ROOT, PUBLIC
+from scipy.spatial.transform import Rotation
 from cord import LEGS
+from balance import Eyes, Balance, FRAME
+from haltere import Halteres, H_MOTORS
 
 HERE = ROOT / "native_fly"
 OUT = ROOT / "results/motor"
@@ -36,9 +39,26 @@ class Model:
 
 class Body(Air):
     def __init__(self, cuts):
-        super().__init__(air="noAir" not in cuts, ground=True)
+        super().__init__(air="noAir" not in cuts, ground=True, actuators=H_MOTORS)
         self.cuts = cuts
         m, d = self.m, self.d
+        # Constant hinge-axis change (FlyBody stroke-plane convention).
+        # Rotating all three axes preserves the resting mesh and inertia.
+        c, s = math.cos(-FRAME), math.sin(-FRAME)
+        rotation = np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]])
+        for sd in ("left", "right"):
+            for k in ("yaw", "roll", "pitch"):
+                hinge = m.joint("wing_" + k + "_" + sd)
+                hinge.axis[:] = rotation @ hinge.axis
+        # Transform the passive folded configuration along with the axes.
+        # Wing order is local Z, X, Y. Only the yaw limit binds (about 0.86°).
+        base = Rotation.from_matrix(rotation)
+        for sd, idx in zip(("left", "right"), (self.idx[:3], self.idx[3:])):
+            rest = Rotation.from_euler("ZXY", m.qpos_spring[idx])
+            transformed = (base.inv() * rest * base).as_euler("ZXY")
+            limits = np.array([m.joint("wing_" + k + "_" + sd).range for k in ("yaw", "roll", "pitch")])
+            m.qpos_spring[idx] = np.clip(transformed, *limits.T)
+        self.halteres = Halteres(m, d)
         self.gait = g = json.loads((PUBLIC / "body/gait.json").read_text())
         rows = [
             (m.actuator(j + "_" + leg).id, g["params"][leg[:2]][j]) for leg in LEGS for j in g["joints"]
@@ -73,6 +93,14 @@ class Body(Air):
         self.fold_rate = 0.02
         self.prevAdh = np.zeros(6)
         self.neutral = d.qpos[2]
+        self.balance = Balance(cuts)
+        self.wl, self.wr = [int(m.joint("wing_yaw_" + x).dofadr[0]) for x in ("left", "right")]
+        self.eyes = Eyes(d.body("head"), self.thorax)
+        self.probe = None
+        self.recoil = 0.0
+        self.rest = m.qpos_spring[self.idx].copy()
+        self.clock = 0
+        self.light = (0.0, 0.0)
 
     def lip(self, g):
         # Lowest point on a labellar ellipsoid, using its actual orientation.
@@ -89,7 +117,7 @@ class Body(Air):
             y=d.qpos[1] * 10,
             z=max(0.0, (d.qpos[2] - self.neutral) * 10),
             yaw=math.atan2(h[3], h[0]),
-            rotation=d.qvel[5],
+            rotation=self.balance.yaw,
             speed=math.hypot(*d.qvel[:2]) * 10,
             contact=self.placed.tolist(),
             lips=[self.lip(g) for g in self.lips],
@@ -131,6 +159,12 @@ class Body(Air):
         for k in range(10):
             hz, l, r = motor["wings"][k]
             avg = 0.5 * (l + r)
+            # Reduced elastic preload. The thoracic envelope decays more
+            # slowly than the active stroke after landing. During disengagement
+            # the residual strain helps the passive hinge approach its spring
+            # rest. This additional stiffness and time constant are inferred.
+            self.recoil += 0.01 * (avg - self.recoil)
+            recovery = 0.0 if "recoil" in self.cuts else 0.05 * max(0.0, self.recoil - 0.14)
             release = min(1.0, max(impact, avg))
             alpha = 0.1 * (k + 1)
             q = (1 - alpha) * self.prevLegs + alpha * target
@@ -142,39 +176,50 @@ class Body(Air):
             if self.twitch.max() > 0.001:
                 d.ctrl[self.kick] = np.repeat(self.twitch, 2) * [1.4, 0.65, 1.4, 0.65]
             self.twitch *= math.exp(-1 / 9.0)
-            assist = "attitude" not in self.cuts
             for j in range(20):
+                if j % 5 == 0:
+                    if self.clock % 8 == 0:
+                        self.light = self.eyes.signals()
+                    sensory = self.halteres.sense()
+                    hinge = abs(d.qvel[self.wl]) - abs(d.qvel[self.wr])
+                    shift, _, elevate, _ = self.balance.step(sensory, hz, self.light, hinge)
+                    self.clock += 1
                 if avg > 0.14 and hz > 0:
-                    if j % 10 == 0:
-                        shift, roll = feedback(self, avg, 0.93)[1:] if assist else (0.0, 0.0)
-                        pitch = math.atan2(self.thorax.xmat[6], self.thorax.xmat[8])
-                        # Bench hypothesis: elevate the stroke plane in a low-pitch
-                        # posture. No altitude, launch time or thorax impulse.
-                        elevate = min(0.72, max(0.0, 0.65 - 1.1 * pitch)) if assist else 0.0
                     self.phase = (self.phase + hz * m.opt.timestep * len(CYCLE)) % len(CYCLE)
                     i = int(self.phase)
                     y, b, p = CYCLE[i] + (CYCLE[(i + 1) % len(CYCLE)] - CYCLE[i]) * (self.phase - i)
                     # Physical hinge limit, with a small differential feathering
                     # bias determined by the two motor outputs, not target bearing.
+                    front = max(0, math.sin(2 * math.pi * self.phase / len(CYCLE)))
+                    lb, rb = self.balance.tip
                     diff = 0.5 * (l - r)
                     # In a free-flight calibration at 218 Hz a unit-amplitude
                     # target gave 0.943 of the supplied wing stroke excursion.
                     # The additional common actuator gain is fitted separately
                     # across multiple seeds. It never varies across scenes.
                     stroke = min(1.13, self.stroke_gain * avg / 0.943)
-                    left = stroke + roll + 0.12 * diff
-                    right = stroke - roll - 0.12 * diff
+                    left = stroke + self.balance.amplitude[0] + 0.12 * diff
+                    right = stroke + self.balance.amplitude[1] - 0.12 * diff
                     self.target[:] = (
                         0.3 + (y - 0.3) * left + shift,
                         b - elevate,
-                        p + 0.06 * diff,
+                        p - FRAME + 0.06 * diff + lb * front,
                         0.3 + (y - 0.3) * right + shift,
                         b - elevate,
-                        p - 0.06 * diff,
+                        p - FRAME - 0.06 * diff + rb * front,
                     )
                     d.ctrl[self.acts] = np.clip(self.target - d.qpos[self.idx], -1, 1)
                 else:
-                    d.ctrl[self.acts] = 0
+                    d.ctrl[self.acts] = (
+                        0 if not recovery else np.clip(recovery * (self.rest - d.qpos[self.idx]), -1.0, 1.0)
+                    )
+                self.halteres.excite(
+                    2 * math.pi * self.phase / len(CYCLE),
+                    hz if avg > 0.14 else 0.0,
+                    avg if avg > 0.14 else 0.0,
+                )
+                if self.probe is not None and j % 5 == 0:
+                    self.probe(self, hz, avg)
                 mj.mj_step(m, d)
                 if record is not None and j % 10 == 9:
                     record.append(d.qpos.copy())
@@ -201,10 +246,13 @@ def simulate(
     save=False,
     record=None,
     stroke_gain=1.06,
+    setup=None,
 ):
     cuts = list(cuts)
     body = Body(cuts)
     body.stroke_gain = stroke_gain
+    if setup:
+        setup(body)
     brain = Model(cuts, seed, scene)
     d = body.d
     rows = []

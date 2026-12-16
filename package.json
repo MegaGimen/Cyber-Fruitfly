@@ -1,6 +1,6 @@
 {
   "name": "cyber-fruitfly",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -8,15 +8,18 @@
   },
   "scripts": {
     "build": "python3 observe/build.py && python3 endocrine/bundle.py && python3 learning/bundle.py",
-    "test": "node observe/check-history.mjs && node observe/verify.mjs && node motor/verify.mjs && node motor/conductance-test.mjs && node motor/weights.mjs && node endocrine/causal.mjs && node endocrine/tests.mjs && node learning/verify.mjs && node learning/live-test.mjs",
+    "test": "node observe/check-history.mjs && node observe/verify.mjs && node motor/verify.mjs && node motor/conductance-test.mjs && node motor/weights.mjs && node endocrine/causal.mjs && node endocrine/tests.mjs && node learning/verify.mjs && node learning/live-test.mjs && npm run test:balance",
     "start": "python3 -m http.server 8866 --bind 127.0.0.1 --directory docs",
     "bench": "node motor/bench.mjs",
-    "research": "bash tools/reproduce.sh"
+    "research": "bash tools/reproduce.sh",
+    "test:balance": "python3 native_fly/verify_balance.py && python3 native_fly/compare.py --recorded && python3 native_fly/sense_test.py && node native_fly/web/check.mjs",
+    "research:balance": "python3 native_fly/phase_calibration.py && python3 native_fly/compare.py && python3 native_fly/sensitivity.py --new-seeds && python3 native_fly/stability_study.py && python3 native_fly/repeated.py && python3 native_fly/repeated.py --no-recoil && python3 native_fly/overturn.py && npm run build && node native_fly/web/check.mjs --save && python3 native_fly/verify_balance.py"
   },
   "dependencies": {
     "three": "0.186.0"
   },
   "devDependencies": {
+    "@mujoco/mujoco": "3.7.0",
     "meshoptimizer": "1.2.0",
     "rolldown": "1.2.8"
   }

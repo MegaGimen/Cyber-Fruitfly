@@ -96,6 +96,7 @@ def validate(rows):
     assert all(r["intake"] > 0.05 for r in select("odor"))
     assert all(r["intake"] == 0 for r in select("odor", "crouch"))
     assert all(map(clean, select("point")))
+    assert not any(t["wingHits"] for t in rows if t["cut"] != "attitude")
     assert not any(map(clean, select("point", "blind") + select("loom", "attitude")))
 
 
@@ -120,9 +121,7 @@ def validate_additional():
     assert all(float(r["gain"]) == 1.06 for r in extra)
     for condition in ("point", "loom"):
         cohort = [r for r in extra if r["scene"] == condition]
-        clean = [
-            int(r["longestMs"]) for r in cohort if float(r["minUp"]) > 0 and int(r["wingHits"]) == 0
-        ]
+        clean = [int(r["longestMs"]) for r in cohort if float(r["minUp"]) > 0 and int(r["wingHits"]) == 0]
         assert len(clean) == 6 and min(clean) >= 100
         print("Held out", condition, len(clean), "flights,", min(clean), "to", max(clean), "ms")
 

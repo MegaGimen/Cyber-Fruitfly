@@ -1,3 +1,5 @@
+import { bootLab, labQuery, stopLab } from './physical-lab.mjs'
+import { rightingCases, setupBalance, readings, timelineMs } from './balance.mjs'
 import * as T from '../node_modules/three/build/three.module.js'
 import { createFlyAppearance } from '../fly-brain/src/fly-appearance.js'
 import { fruit } from './fruit.mjs'
@@ -8,11 +10,16 @@ const a = window.assets,
   select = $('recording')
 const { max, min, sin, cos, round } = Math
 const cases = [
+  ...rightingCases,
   ['loom', '逼近阴影', '阴影在前方扩张。观察中腿起跳和随后的翼拍。'],
   ['loom-noAir', '逼近阴影 · 移除空气', '保留神经放电与翼部动作，移除空气密度和黏度。'],
   ['loom-ifm', '逼近阴影 · 阻断飞行肌', '保留中腿跳肌，阻断 24 个间接飞行肌运动神经元。'],
   ['loom-escape', '逼近阴影 · 阻断逃逸', '环境中的阴影仍然扩张。'],
-  ['loom-attitude', '逼近阴影 · 关闭姿态辅助', '失败记录。注意翻滚和碰翼。碰撞弹跳不能算作稳定飞行。'],
+  [
+    'loom-attitude',
+    '逼近阴影 · 取消局部反射与静息偏移',
+    '整体对照。同时取消局部翼幅、翼面角、行程及抬翼修正和静息偏移，观察翻倒和碰翼。',
+  ],
   ['point', '追踪移动暗点', '暗点在前方移动。方位来自持续采样的感觉输入。'],
   ['point-blind', '移动暗点 · 关闭视觉', '暗点位置相同，果蝇失去视觉输入。'],
   ['blank', '空场行走', '没有食物、暗点或阴影。'],
@@ -48,7 +55,12 @@ const shadow = new T.Mesh(
 shadow.scale.set(1.55, 0.68, 1)
 scene.add(shadow)
 const axisQ = new T.Quaternion()
-let pitch = 0.41,
+let macro = false,
+  knob,
+  pin,
+  macroLabel,
+  previousRate = false,
+  pitch = 0.41,
   yaw = -1.34,
   distance = 7.8,
   playing = false,
@@ -79,14 +91,26 @@ function resize() {
 function chart(frame) {
   const { width: w, height: h } = plot
   ctx.clearRect(0, 0, w, h)
+  const balance = !!clip.columns
+  if (balance) {
+    const px = w / ((clip.nframes - 1) * clip.dt * 1000),
+      x = timelineMs(clip) * px
+    ctx.fillStyle = '#f1d1bd'
+    ctx.fillRect(x, 0, Math.max(2, px * clip.result.durationMs), h)
+    if (clip.result.recovered) {
+      const line = x + clip.result.settleMs * px
+      ctx.fillStyle = '#78ab96'
+      ctx.fillRect(line, 0, 2, h)
+    }
+  }
   ctx.lineWidth = 2.2
   for (const [column, colour, ceiling] of curves) {
     ctx.strokeStyle = colour
     ctx.beginPath()
     const t = clip.signals
     for (let j = 0; j < t.length; j++) {
-      const y = h - 10 - (t[j][column] / ceiling) * (h - 20),
-        x = ((j + 1) * w) / t.length
+      const y = h - 10 - ((balance ? Math.abs(t[j][column]) : t[j][column]) / ceiling) * (h - 20),
+        x = ((balance ? j : j + 1) * w) / t.length
       if (j) ctx.lineTo(x, y)
       else ctx.moveTo(x, y)
     }
@@ -99,7 +123,7 @@ function chart(frame) {
 function draw() {
   if (!clip || !pose) return
   const frame = Number(slider.value),
-    ms = frame * 0.5
+    ms = frame * (clip.dt || 0) * 1000
   const { result: q, nq, positions: states } = clip
   const i = frame * nq,
     t = ms / 1000
@@ -115,6 +139,10 @@ function draw() {
   const az = yaw,
     alt = pitch
   centre.set(x, y, z + 0.02)
+  if (macro) {
+    knob.getWorldPosition(centre)
+    centre.lerp(pin.getWorldPosition(macroLabel), 0.64)
+  }
   cameraOffset
     .set(cos(az) * cos(alt), sin(az) * cos(alt), sin(alt))
     .multiplyScalar(distance * max(1, 1.35 / camera.aspect))
@@ -128,8 +156,22 @@ function draw() {
     canvas.clientWidth,
     canvas.clientHeight,
   )
+  if (macro) {
+    knob.getWorldQuaternion(axisQ)
+    pin.quaternion.copy(axisQ.invert()).multiply(camera.quaternion)
+  }
   renderer.render(scene, camera)
+  if (clip.preview) return
   $('stamp').textContent = ms.toFixed(1) + ' ms'
+  if (clip.columns) {
+    const [values, alt] = readings(clip, ms, macro)
+    for (let k = 0; k < 4; k++) {
+      renderText[k].firstChild.textContent = (alt || labels)[k]
+      renderText[k].lastChild.textContent = values[k]
+    }
+    chart(frame)
+    return
+  }
   const d = Math.hypot(x, y),
     on = q.scene === 'odor'
   const reach = values[22],
@@ -151,11 +193,11 @@ function play(on) {
   $('play').textContent = on ? '暂停' : '播放'
   if (!on) return
   if (+slider.value === +slider.max) slider.value = 0
-  start = performance.now() - (Number(slider.value) * 0.5) / Number($('speed').value)
+  start = performance.now() - (Number(slider.value) * 1000 * clip.dt) / Number($('speed').value)
 }
 function loop(t) {
-  if (clip && playing && !document.hidden) {
-    const index = min(+slider.max, max(0, round((t - start) * 2 * Number($('speed').value))))
+  if (clip && playing && !clip.preview && !document.hidden) {
+    const index = min(+slider.max, max(0, round(((t - start) * Number($('speed').value)) / (1000 * clip.dt))))
     if (index !== +slider.value) {
       slider.value = index
       draw()
@@ -165,38 +207,158 @@ function loop(t) {
   requestAnimationFrame(loop)
 }
 function rewindBy(k) {
+  if (!clip || clip.preview || select.disabled) return
   play(false)
   slider.value = +slider.value + k
   draw()
 }
 function resetCamera() {
-  pitch = 0.39
-  yaw = -1.39
-  distance = 7.8
+  setMacro(false)
+  const front = clip?.result.axis === 'roll'
+  pitch = front ? 0.27 : 0.39
+  yaw = front ? 0.54 : -1.39
+  distance = front ? 8.5 : 7.8
   draw()
+}
+function setMacro(on) {
+  macro = on
+  pin.visible = on
+  $('macro').setAttribute('aria-pressed', String(on))
+  $('macro').textContent = on ? '看全身' : '看平衡棒'
+  if (on) {
+    pitch = 0.1
+    yaw = 2.88
+    distance = 1.8
+  }
+}
+function seek(next) {
+  if (!clip) return
+  play(false)
+  slider.value = next
+  draw()
+}
+function choose(key) {
+  select.value = key
+  select.blur()
+  const param = new URL(location.href)
+  if (key !== 'lab') param.search = ''
+  param.searchParams.set('trial', key)
+  history.replaceState(null, '', param)
+  read().catch(error)
+}
+function labStart() {
+  play(false)
+  $('notice').hidden = false
+  $('notice').textContent = '准备本机计算…'
+  $('play').disabled = slider.disabled = true
+  $('conditions').hidden = true
+  $('macro').hidden = true
+  select.disabled = true
+}
+function resultView(on) {
+  for (const key of ['transport', 'caption', 'plot', 'readings', 'conditions']) $(key).hidden = !on
+}
+function labPreview(message = '') {
+  select.disabled = false
+  resultView(false)
+  slider.value = 0
+  $('notice').hidden = true
+  $('stimulus').textContent = '初始姿态'
+  $('description').textContent =
+    message || '选好力矩，点击开始计算。果蝇先受阴影刺激起飞，然后在飞行中受到短暂冲击。'
+  $('sampling').textContent = '会同时计算一条无冲击对照。计算结束后可逐帧查看、切换平衡棒特写或导出读数。'
+  $('origin').hidden = false
+  $('macro').hidden = true
+  food.visible = dot.visible = false
+  clip = { preview: true, result: {}, nq: a.nq, positions: a.initialPose, signals: [[]] }
+  resetCamera()
+}
+function receive(meta) {
+  const last = clip?.result
+  const oldTime = Number(slider.value)
+  select.disabled = false
+  resultView(true)
+  resize()
+  present(meta, 'lab', last, oldTime)
+  const preserve =
+    last?.custom &&
+    last.axis === meta.result.axis &&
+    last.torqueNnm === meta.result.torqueNnm &&
+    last.pulseMs === meta.result.pulseMs &&
+    last.durationMs === meta.result.durationMs &&
+    last.seed === meta.result.seed
+  if (!preserve) play(true)
 }
 async function read() {
   const k = ++request,
     key = select.value
+  const last = clip?.result
+  const oldTime = Number(slider.value)
   play(false)
   clip = null
+  $('conditions').hidden = $('shortcuts').hidden = true
+  $('macro').hidden = true
+  $('stimulus').classList.remove('pulse')
   $('play').disabled = true
   slider.disabled = true
   $('notice').hidden = false
   $('notice').textContent = '读取关节记录…'
-  const res = await fetch('./recordings/' + key + '.bin')
+  const lab = key === 'lab'
+  if (!lab) stopLab()
+  $('lab').hidden = !lab
+  $('source').textContent = lab ? 'MuJoCo 本机计算' : 'MuJoCo 物理回放'
+  $('suggest').href = lab ? '?trial=roll' : '?trial=lab'
+  $('suggest').textContent = lab ? '看回放' : '自己试'
+  if (lab) {
+    labQuery()
+    labPreview()
+    return
+  }
+  resultView(true)
+  $('conditions').hidden = true
+  resize()
+  const res = await fetch('./recordings/' + key + '.bin?v=3')
   if (!res.ok) throw Error('HTTP ' + res.status)
   const buffer = await new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
   if (request !== k) return
   const length = new DataView(buffer).getUint32(0, true)
   const meta = JSON.parse(new TextDecoder().decode(new Uint8Array(buffer, 4, length)))
   meta.positions = new Float32Array(buffer, 4 + length)
+  present(meta, key, last, oldTime)
+}
+function present(meta, key, last, oldTime) {
   if (meta.nq !== a.nq || meta.nq * meta.nframes !== meta.positions.length) throw Error('姿态数据不匹配')
   clip = meta
   slider.max = meta.nframes - 1
   slider.value = 0
   slider.disabled = false
   const q = meta.result
+  const balancing = q.scene === 'balance'
+  const same =
+    balancing &&
+    last?.axis === q.axis &&
+    last?.torqueNnm === q.torqueNnm &&
+    last?.pulseMs === q.pulseMs &&
+    last?.durationMs === q.durationMs &&
+    last?.custom === q.custom &&
+    last?.seed === q.seed
+  if (balancing !== previousRate) $('speed').value = balancing ? '.025' : '.1'
+  previousRate = balancing
+  $('macro').hidden = $('conditions').hidden = !balancing
+  if (balancing) {
+    food.visible = dot.visible = false
+    const ui = setupBalance(meta, key, choose, seek)
+    labels = ui.labels
+    curves = ui.curves
+    slider.value = same ? oldTime : 0
+    $('notice').hidden = true
+    $('play').disabled = false
+    if (same) draw()
+    else resetCamera()
+    return
+  }
+  $('sampling').textContent =
+    '每帧 0.5 毫秒。图中神经读数以 10 毫秒采样，两条曲线分别缩放。这里回放种子 42 的离线仿真。实时观察室从环境输入重新计算每一步。'
   const eating = q.scene === 'odor'
   labels = eating
     ? ['水平位移', '唇瓣离地', '口器伸展', '累计摄入']
@@ -235,6 +397,19 @@ async function load() {
   const blob = new Blob([Uint8Array.from(atob(a.mesh), (x) => x.charCodeAt(0))])
   const mesh = await new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
   const { group, bodies } = createFlyAppearance(a.body, mesh).instantiate('m')
+  knob = bodies.haltere_left
+  macroLabel = new T.Vector3()
+  const halo = new T.MeshBasicMaterial({
+    color: 0xff981d,
+    depthTest: false,
+    transparent: true,
+    opacity: 0.85,
+  })
+  pin = new T.Mesh(new T.TorusGeometry(0.006, 0.00045, 8, 36), halo)
+  pin.renderOrder = 10
+  pin.position.set(0.0005, 0.0172, 0.0011)
+  pin.visible = false
+  knob.add(pin)
   group.matrixAutoUpdate = true
   group.scale.setScalar(10)
   scene.add(group)
@@ -257,13 +432,20 @@ async function load() {
       for (const [axis, j] of joints) obj.quaternion.multiply(axisQ.setFromAxisAngle(axis, states[i + j]))
     }
   }
+  bootLab(labStart, receive, labPreview)
+  select.add(new Option('自选冲击 · 本机计算', 'lab'))
   for (const [key, title] of cases) select.add(new Option(title, key))
   const key = new URLSearchParams(location.search).get('trial')
-  if (cases.some((c) => c[0] === key)) select.value = key
-  select.onchange = () => {
-    select.blur()
-    read().catch(error)
+  select.value = key === 'lab' || cases.some((c) => c[0] === key) ? key : 'loom'
+  $('macro').onclick = () => {
+    if (!clip) return
+    if (macro) resetCamera()
+    else {
+      setMacro(true)
+      draw()
+    }
   }
+  select.onchange = () => choose(select.value)
   $('play').onclick = () => play(!playing)
   $('back').onclick = () => rewindBy(-1)
   $('next').onclick = () => rewindBy(1)
@@ -276,7 +458,15 @@ async function load() {
     draw()
   }
   window.onkeydown = (e) => {
-    if (e.target instanceof HTMLSelectElement || !clip) return
+    if (
+      e.target instanceof HTMLSelectElement ||
+      e.target instanceof HTMLInputElement ||
+      !clip ||
+      clip.preview ||
+      select.disabled
+    )
+      return
+    if (e.code === 'Space' && e.target instanceof HTMLButtonElement) return
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
       e.preventDefault()
       rewindBy(e.key === 'ArrowLeft' ? -1 : 1)
@@ -289,19 +479,40 @@ async function load() {
   document.onvisibilitychange = () => {
     if (document.hidden) play(false)
   }
-  canvas.onpointerdown = (e) => canvas.setPointerCapture(e.pointerId)
+  const pointers = new Map()
+  const pinch = () => {
+    const [a, b] = pointers.values()
+    return Math.hypot(a[0] - b[0], a[1] - b[1])
+  }
+  canvas.onpointerdown = (e) => {
+    canvas.setPointerCapture(e.pointerId)
+    pointers.set(e.pointerId, [e.clientX, e.clientY])
+  }
+  canvas.onpointerup =
+    canvas.onpointercancel =
+    canvas.onlostpointercapture =
+      (e) => pointers.delete(e.pointerId)
   canvas.onpointermove = (e) => {
     if (!canvas.hasPointerCapture(e.pointerId)) return
+    if (pointers.size === 2) {
+      const old = pinch()
+      pointers.set(e.pointerId, [e.clientX, e.clientY])
+      distance = max(macro ? 0.64 : 2.1, min(55, (distance * old) / max(1, pinch())))
+      draw()
+      return
+    }
+    pointers.set(e.pointerId, [e.clientX, e.clientY])
     yaw -= e.movementX * 0.009
     pitch = max(0.04, min(1.53, pitch + 0.009 * e.movementY))
     draw()
   }
   canvas.onwheel = (e) => {
     e.preventDefault()
-    distance = max(2.1, min(55, distance * Math.exp(e.deltaY * 0.0015)))
+    distance = max(macro ? 0.64 : 2.1, min(55, distance * Math.exp(e.deltaY * 0.0015)))
     draw()
   }
   plot.onpointerdown = (e) => {
+    if (!clip) return
     play(false)
     slider.value = (+slider.max * e.offsetX) / plot.clientWidth
     draw()

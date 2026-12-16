@@ -1,0 +1,30 @@
+--- a/native_fly/closed_loop.py
++++ b/native_fly/closed_loop.py
+@@ -151,6 +151,12 @@
+                         # Bench hypothesis: elevate the stroke plane in a low-pitch
+                         # posture. No altitude, launch time or thorax impulse.
+                         elevate = min(0.72, max(0.0, 0.65 - 1.1 * pitch)) if assist else 0.0
++                    if "pitch" in self.cuts:
++                        shift=0.
++                    if "roll" in self.cuts:
++                        roll=0.
++                    if "plane" in self.cuts:
++                        elevate=0.
+                     self.phase = (self.phase + hz * m.opt.timestep * len(CYCLE)) % len(CYCLE)
+                     i = int(self.phase)
+                     y, b, p = CYCLE[i] + (CYCLE[(i + 1) % len(CYCLE)] - CYCLE[i]) * (self.phase - i)
+@@ -178,6 +184,14 @@
+                 mj.mj_step(m, d)
+                 if record is not None and j % 10 == 9:
+                     record.append(d.qpos.copy())
++                if j%10==9:
++                    h=self.thorax.xmat
++                    if winghits and not hasattr(self,"firstHit"):
++                        self.firstHit=d.time
++                        print("First wing sample (ms)",int(self.firstHit*1000))
++                    if h[8]<0 and not hasattr(self,"firstFlip"):
++                        self.firstFlip=d.time
++                        print("First inversion (ms)",int(self.firstFlip*1000))
+                 if d.ncon:
+                     for pair in d.contact.geom:
+                         if pair[0] == 0:

@@ -3,12 +3,14 @@ from sim import *
 OUT=ROOT/'results/mechanisms'
 CYCLE=np.load(ROOT/'fly-brain/body/flysuite/wing_pattern_fmech.npy')
 class Air:
-    def __init__(self,air=True,ground=False):
+    def __init__(self,air=True,ground=False,actuators=""):
         xml=(PUBLIC/'body/fly_physics.xml').read_text()
         legs=[x.split('"')[0] for x in xml.split('<body name="')[1:] if x.startswith(('coxa','femur','tibia','tarsus','claw'))]
         exc=''.join(f'<exclude body1="{leg}" body2="wing_{side}"/>' for leg in legs for side in ('left','right'))
         xml=xml.replace('</mujoco>',f'<contact>{exc}</contact></mujoco>').replace('<worldbody>','<worldbody><geom name="floor" type="plane" size="5 5 .1" friction="1" solref=".0002 1"/>')
         xml=xml.replace('class="wing-fluid" size=', 'class="wing-fluid" fluidshape="ellipsoid" fluidcoef="1 .5 1.5 1.7 1" size=')
+        if actuators: xml=xml.replace("</actuator>",actuators+"</actuator>")
+        self.xml=xml
         self.m=m=mj.MjModel.from_xml_string(xml)
         m.opt.timestep=.00005
         if not air:m.opt.density=m.opt.viscosity=0

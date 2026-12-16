@@ -124,5 +124,11 @@
     "url": "https://raw.githubusercontent.com/smpuglie/Pugliese_2026/10e7661bf414ba7b4c2edf795cd36d0f878c17c0/data/manc%20t1%20connectome%20data/wTable_20250813_DNtoMN_unsorted_withModules.csv",
     "bytes": 671375,
     "sha256": "279c1262cfe2896e5d5d3e79cccf5058f3d27a8e4e1f706a371f597fab7674a8"
+  },
+  "native_fly/haltere_data/LHS_haltere_afferent_to_wing.csv": {
+    "scope": "haltere",
+    "url": "https://raw.githubusercontent.com/serene-da1/Dhawan-et-al-2025-/970feb58f6ab28435340958df1c429fbc031758e/Data/Synapse%20Tables/LHS_haltere_afferent_to_wing.csv",
+    "bytes": 7274,
+    "sha256": "3815b5c25d7745662770b83e2e3e9874f289967a7776e41c341ef3a5ca6b2a70"
   }
 }

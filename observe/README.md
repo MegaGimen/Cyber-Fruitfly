@@ -28,9 +28,11 @@ JSON 中的 responses 是对应骨架位置的显示信号。spikes 给出上一
 
 [矮墙](https://megagimen.github.io/Cyber-Fruitfly/?scene=wall&seed=495)显示最近 3 秒轨迹。侧壁接触事件与顶部接触分别记录，首次摄入量超过 0.01 后显示“已进食”。碰撞按身体包络计算。关闭内部墙体感觉时保留机械碰撞。“矮墙仅触觉”保留角质层压缩及碰撞输入。外围边界仍独立存在。气味穿过墙体且不模拟湍流。
 
-## 物理回放
+## 物理求解和回放
 
-[身体实验](https://megagimen.github.io/Cyber-Fruitfly/physics.html)提供 12 种 MuJoCo 条件。每个文件包含种子 42 的轨迹，选中后才按需下载。姿态每 0.5 ms 一帧，神经与接触摘要每 10 ms 保存。左右键逐帧检查，也可拖动进度条、点时间曲线定位。图表独立缩放，只宜比较先后。其他种子和原始对照见[物理结果](../results/motor/physical.json)。
+[身体实验](https://megagimen.github.io/Cyber-Fruitfly/physics.html)提供 12 种步行、起飞和进食条件，另有 11 组[扰动与回路对照](https://megagimen.github.io/Cyber-Fruitfly/physics.html?trial=roll)。每个文件包含种子 42 的轨迹，选中后才按需下载。姿态每 0.5 ms 一帧，主回路与接触摘要每 10 ms 保存，平衡回路信号每 0.25 ms 保存。左右键逐帧检查，也可拖动进度条、点时间曲线定位。图表独立缩放，只宜比较先后。其他种子和原始对照见[物理结果](../results/motor/physical.json)。
+
+[自选冲击](https://megagimen.github.io/Cyber-Fruitfly/physics.html?trial=lab)从地面开始求解，不请求回放文件。计算在单独的 Web Worker 内运行。同一种子复用飞行中分支点之前的身体和感觉历史。每帧 0.25 ms。源代码见 [web](../native_fly/web/)，运行 `npm run build` 同步构建。平衡模型改变了翼关节和平衡棒的转轴，物理页从实际物理模型读取坐标轴，实时页保持原有身体坐标。
 
 ## 检查
 

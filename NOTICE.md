@@ -16,4 +16,11 @@
 - [Cui 等，2026，补充表 4](https://www.nature.com/articles/s41586-026-11315-8#MOESM5) 提供 4 个 IN1 身份与候选感觉神经元列表。[Giakoumas 等的代码与细胞清单](https://github.com/ZepengYao-Lab/Giakoumas-et-al/tree/9a82bcc1877e1285ac3a6db3c2417b8bb507d161/input/PhN) 用于匹配两组 StN 感觉纤维。依照 [FlyWire 条款](https://flywire.ai/guidelines)，在本项目中将 v783 表按身份筛选、分组、重排为接触矩阵。
 - [Hürkey 等的电导模型](https://www.nature.com/articles/s41586-023-06099-0) 及补充表 2–4 提供膜参数。我们独立实现电流方程、插值及数值积分。应用于 10 个 DLM 运动神经元的输入映射来自本项目。
 - [MaleCNS 视觉系统论文](https://www.nature.com/articles/s41586-025-08746-0) 和[列坐标约定](https://github.com/reiserlab/male-drosophila-visual-system-connectome-code/blob/main/docs/coordinate-systems.md) 用于建立近似视野。实时模型按 MaleCNS 列注释和上游接触数估计视轴。独立旧实验仍使用从 fly-brain 获取的 FlyVis 坐标资料。
-- [MuJoCo](https://github.com/google-deepmind/mujoco) 用于离线力学计算。物理页的关节记录由本项目脚本生成，重放使用本仓库所列 FlyBody 与 fly-brain 资产。其余引用和参数区别见 [essay.md](essay.md)。
+- [MuJoCo](https://github.com/google-deepmind/mujoco) 用于本地力学计算及网页自选冲击。物理页的关节记录由本项目脚本生成，重放使用本仓库所列 FlyBody 与 fly-brain 资产。其余引用和参数区别见 [essay.md](essay.md)。
+
+## 飞行平衡实验
+
+- [Dhawan、Huang、Dickerson](https://doi.org/10.1016/j.cub.2025.12.024) 及 FANC 参与者。基于[作者的左侧感觉纤维与转向肌运动神经元接触表](https://github.com/serene-da1/Dhawan-et-al-2025-/tree/970feb58f6ab28435340958df1c429fbc031758e/Data/Synapse%20Tables)，按形态群计算总数。完整表按需从作者仓库获取。镜像右侧、相位响应、肌肉增益和跨标本对应均由本项目设定。
+- [Teoh 等](https://doi.org/10.1371/journal.pbio.3003565) 的补充表 C 提供俯仰行为拟合系数，应用时做平滑插值与关节坐标换算。本项目独立实现了灵敏度和断路试验。
+- B. Kemper Ludlow 等，[A multi-muscular, redundant strategy for free-flight roll stability behavioral data archive](https://doi.org/10.48324/dandi.001851/0.260521.0237)，DANDI 001851 v0.260521.0237，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。[论文](https://doi.org/10.7554/eLife.112125.1)为同行评议预印本。按固定时间窗计算角度统计并保留不完整试次。文件清单的标识、存储对象及 SHA-256 来自 DANDI API 及其[对应版本校验记录](https://github.com/dandisets/001851/tree/39b71a6a477bce4d7baa7cb4c9ae6dbb606b450e)。不分发原始录像。
+- [Google DeepMind MuJoCo JavaScript bindings 3.7.0](https://github.com/google-deepmind/mujoco/tree/3.7.0/wasm)，[Apache 2.0](licenses/MuJoCo.txt)。网页加载器来自 npm 发布包并规范化空白字符，WebAssembly 二进制只做 gzip 压缩。程序与 FlyBody 物理资源分别保留原始许可。

@@ -53,30 +53,107 @@ pre{max-height:200px;overflow:auto;white-space:pre-wrap}
  .badge{font-size:11px;left:8px;top:8px}
  #origin{font-size:12px;top:6px;right:8px;min-height:31px}
 }
+[hidden]{display:none!important}
+h1 small{white-space:nowrap}
+#condition{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#shortcuts{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin:-4px 0 12px}
+#shortcuts button,#conditions button{font-size:13px;padding:4px 12px;min-height:32px}
+#shortcuts button[aria-pressed=true],#macro[aria-pressed=true]{color:#fff;background:#11594e;border-color:#11594e}
+#shortcuts span{font-size:12px;color:#53726b;margin-right:6px}
+#conditions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+#save{margin-left:auto}
+#plot{height:98px}
+#origin,#macro{background:#fcfffcf0;font-size:13px;padding:4px 10px;min-height:32px}
+#macro{position:absolute;right:96px;top:14px}
+#stimulus{background:#f6fff6e8;border:1px solid #ffffff85}
+#stimulus.pulse{background:#a54a23;color:white}
+#observation{font-variant-numeric:tabular-nums}
+#description{margin:10px 0 5px}
+header h1{margin-bottom:0}
+#recording{max-width:100%}
+@media(max-width:640px){
+ header{gap:7px}
+ #condition{width:100%;gap:10px}
+ #recording{min-width:0;flex:1}
+ #shortcuts{gap:4px}
+ #shortcuts button,#conditions button{font-size:12px;padding:4px 9px}
+ #shortcuts span{display:none}
+ #origin,#macro{font-size:11px;top:8px;padding:3px 7px;min-height:28px}
+ #macro{right:77px}
+ #stimulus{max-width:calc(100% - 154px);padding:4px 7px;line-height:1.3}
+ #stage{height:clamp(270px,45dvh,470px)}
+ #plot{height:78px;margin-top:6px}
+ #readings span{font-size:11px}
+ #readings b{font-size:12px}
+ #legend{font-size:12px}
+ .caption{gap:2px}
+ .bar{margin-top:10px;gap:6px}
+ .bar .buttons{gap:5px}
+ .bar button,.bar select{padding:5px 10px;min-height:35px}
+ .bar #play{min-width:52px}
+ output{width:74px}
+ #description{font-size:13px}
+}
+#lab{margin:-3px 0 12px;padding:12px 14px 8px;border-radius:14px;background:#e1ebe3}
+#lab fieldset{margin:0;border:0;padding:0;display:flex;align-items:end;gap:10px;flex-wrap:wrap;min-width:0}
+#lab label{display:flex;flex-direction:column;font-size:12px;gap:3px;min-width:0;flex:1}
+#lab input,#lab select,#lab button{font-size:14px;box-sizing:border-box;min-height:35px;padding:5px 9px}
+#lab input{min-width:0;width:100%;border:1px solid #c7d7ce;color:#154940;border-radius:10px;font-variant-numeric:tabular-nums}
+#lab input:invalid{border-color:#c95229}
+#compute{color:white;background:#105f54}
+#lab #abort{float:right;position:relative;top:-2px;color:#8b4824}
+#lab .small{margin:6px 0 0}
+#lab #intervene{flex:1.3}
+#suggest{font-weight:560;text-decoration:underline;text-underline-offset:4px}
+#notice{z-index:4;padding:10px;border-radius:20px;white-space:pre-wrap}
+@media(max-width:760px){
+ #lab{padding:8px}
+ #lab fieldset{gap:6px}
+ #lab label,#lab #intervene{flex:1 1 28%}
+ #lab input,#lab select,#lab button{font-size:13px;padding:4px 5px;border-radius:7px}
+ #lab .small{line-height:1.45}
+ #lab #compute{flex:1 1 65%;min-height:33px}
+ #lab #abort{float:none;width:100%;margin-top:8px}
+}
 </style>
 </head>
 <body><main>
 <header>
-<div><a class="small" href="./">← 返回实时观察室</a><h1>身体实验 <small>MuJoCo 物理回放</small></h1></div>
-<select id="recording" aria-label="实验条件"></select>
+<div><a class="small" href="./">← 返回实时观察室</a><h1>身体实验 <small id="source">MuJoCo 物理回放</small></h1></div>
+<div id="condition"><a id="suggest" href="?trial=roll">飞行平衡</a><select id="recording" aria-label="实验条件"></select></div>
 </header>
+<form id="lab" hidden>
+<fieldset id="inputs"><label>扰动方向<select id="axis"><option value="roll">横滚</option><option value="pitch">俯仰</option></select></label>
+<label>力矩 · nN·m<input type="number" id="force" min="-45" max="45" step="0.5" value="10" required></label>
+<label>持续 · ms<input type="number" id="duration" min="1" max="10" step="0.25" value="3" required></label>
+<label id="intervene">局部回路<select id="lesion"><option value="intact">完整回路</option><option value="haltere">切断平衡棒</option><option value="wingCS">切断翼根</option><option value="sky">去掉明暗差</option><option value="noFeather">取消翼面调节</option><option value="slow">延迟 8 ms</option><option value="b1">切断 b1</option><option value="b2">切断 b2</option><option value="tp1">切断 tp1</option><option value="CL1">切断 CL1</option><option value="CL3">切断 CL3</option><option value="uncoupled">分离两轴积分</option></select></label>
+<label>施力时刻 · ms<input id="onset" type="number" min="555" max="625" step="0.25" value="600" required></label>
+<label>随机种子<input id="sample" type="number" min="0" max="4294967295" value="42" required></label>
+<button id="compute" type="submit">开始计算</button></fieldset>
+<button type="button" id="abort" hidden>取消计算</button>
+<p class="small">负值反向，0 为无冲击。首次计算按需加载约 3 MB，改动参数后点开始计算。</p>
+</form>
+<div id="shortcuts" hidden aria-label="保持当前帧切换回路"></div>
 <div id="stage"><canvas id="image" aria-label="按实际关节轨迹回放数字果蝇"></canvas>
-<div class="badge" id="stimulus">加载中</div><button id="origin">重置视角</button>
+<div class="badge" id="stimulus">加载中</div><button id="macro" aria-pressed="false" hidden>看平衡棒</button><button id="origin">重置视角</button>
 <div id="readings"></div><div id="notice">读取关节记录…</div>
 </div>
-<div class="bar">
+<div class="bar" id="transport">
 <div class="buttons"><button id="play" disabled>播放</button>
 <button id="back" aria-label="上一帧">←</button><button id="next" aria-label="下一帧">→</button>
-<select id="speed" aria-label="播放速度"><option value=".01">0.01×</option><option value=".1" selected>0.1×</option><option value=".5">0.5×</option><option value="1">1×</option></select></div>
+<select id="speed" aria-label="播放速度"><option value=".01">0.01×</option><option value=".025">0.025×</option><option value=".1" selected>0.1×</option><option value=".5">0.5×</option><option value="1">1×</option></select></div>
 <input type="range" min="0" value="0" id="time" aria-label="逐帧查看"><output id="stamp">0 ms</output>
 </div>
+<div id="conditions" hidden><button id="pulse">冲击开始</button><button id="peak">最大偏离</button><button id="settle">回正时刻</button><button id="save">导出读数</button></div>
 <canvas id="plot" aria-label="神经活动和身体响应的时间曲线"></canvas>
-<div class="caption"><span id="legend"></span><span>点击曲线定位 · 拖动旋转 · 滚轮缩放</span></div>
+<div class="caption" id="caption"><span id="legend"></span><span>点击曲线定位 · 拖动旋转 · 滚轮或双指缩放</span></div>
 <p id="description"></p>
-<div class="small">每帧 0.5 毫秒。图中神经读数以 10 毫秒采样，两条曲线分别缩放。这里回放种子 42 的离线仿真。实时观察室从环境输入重新计算每一步。</div>
+<div class="small" id="sampling">每帧 0.5 毫秒。图中神经读数以 10 毫秒采样，两条曲线分别缩放。这里回放种子 42 的离线仿真。实时观察室从环境输入重新计算每一步。</div>
 <details><summary>模型、数据与局限</summary>
-<p>神经输出控制腿部关节与翼拍。翼面和空气的相互作用由 MuJoCo 计算。脚部接触、身体姿态和位置反馈给感觉模型。步态和翼拍波形、姿态辅助、关节增益与低头动作仍有工程假设。只统计连续完全脱地的时间，单次起跳不等于持续飞行。</p>
-<p>MaleCNS v1.0，Janelia FlyEM、Google Research 等，CC BY 4.0。FlyWire Consortium v783，CC BY-NC 4.0。FlyBody、FlySuite、Lulzx/fly-brain、Three.js。<a href="https://github.com/MegaGimen/Cyber-Fruitfly/blob/main/NOTICE.md">数据与许可</a> · <a href="https://github.com/MegaGimen/Cyber-Fruitfly/blob/main/essay.md">论文与实验说明</a></p>
+<p>神经输出控制腿部关节与翼拍。翼面和空气的相互作用由 MuJoCo 计算。脚部接触、身体姿态和位置反馈给感觉模型。平衡棒和翼根运动提供快速反馈，头部明暗差提供较慢的方向线索。感觉解码、部分神经增益、关节驱动和翼拍基础波形有建模假设。没有预设身体的回正动作。</p>
+<p>平衡实验从仿真第 540 毫秒开始记录，默认在 600 毫秒施加持续 3 毫秒的外力矩。自选冲击在浏览器内运行 WebAssembly 版 MuJoCo。更换种子会从地面重新求解，同种子复用当前页面已算出的飞行初段和无冲击试次。偏离角是胸部坐标系中竖直方向与同初态无冲击试次的夹角，忽略偏航。读数和曲线显示瞬时值，回正判据采用约一拍的居中平均。回正要求误差在 140 毫秒观察窗内降至 3° 或峰值 10% 中较大的一项以内，保持至窗口结束且至少 15 毫秒，全程没有翻倒或触地。未达到标准的试次保留。切换回路只影响局部快速反馈。左右翼幅修正差表示左右两翼相对于基础拍动幅度的修正之差。平衡棒特写显示两侧关节角度及弯曲信号，橙色环标记左侧。</p>
+<p><a href="https://github.com/MegaGimen/Cyber-Fruitfly/blob/main/native_fly/BALANCE.md">反射模型与原始记录</a> · FANC 感觉投射按 Dhawan 等的左侧数据分组，另一侧使用镜像近似。</p>
+<p>MaleCNS v1.0，Janelia FlyEM、Google Research 等，CC BY 4.0。FlyWire Consortium v783，CC BY-NC 4.0。FlyBody、FlySuite、Lulzx/fly-brain、Three.js。<a href="https://github.com/MegaGimen/Cyber-Fruitfly/blob/main/NOTICE.md">数据与许可</a> · <a href="./lab/LICENSE.txt">MuJoCo 许可</a> · <a href="https://github.com/MegaGimen/Cyber-Fruitfly/blob/main/essay.md">论文与实验说明</a></p>
 <pre>LICENSE_TEXT</pre></details>
 </main>
 <script>window.assets=/*DATA*/</script><script>/*APP*/</script></body></html>

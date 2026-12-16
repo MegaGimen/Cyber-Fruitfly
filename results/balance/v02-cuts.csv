@@ -1,0 +1,9 @@
+disabled,seed,duration,firstWingSampleMs,invertedMs,longestMs,wingContactSamples,minUp
+attitude,42,0.8,267,300,60,769,-0.836
+plane,42,0.8,254,-1,530,26,0.583
+pitch,42,0.8,312,362,70,187,-0.997
+roll,42,0.8,-1,-1,430,0,0.565
+pitch+roll,42,0.8,313,346,60,204,-0.985
+none,42,0.8,-1,-1,420,0,0.558
+plane+roll,42,0.8,254,-1,520,27,0.588
+plane+pitch,42,0.8,267,306,100,366,-0.957

@@ -35,3 +35,6 @@ endocrine/inputs/
 native_fly/foreleg_data/
 results/motor/*.npz
 results/motor/physical/
+native_fly/haltere_data/
+native_fly/righting_data/
+results/balance/batches/

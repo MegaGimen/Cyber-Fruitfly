@@ -28,7 +28,22 @@ html=(H/'page.html').read_text().replace('/*APP*/',js).replace('/*DATA*/',json.d
 (R/'docs/index.html').write_text(html)
 
 physical={k:data[k] for k in ['body','mesh']}
-physical['nq']=m.nq
+# The physical rig reorients the wing and haltere hinge axes. Read them
+# from that model. The main browser arena deliberately retains its own rig.
+from closed_loop import Body
+from browser import build_runtime
+build_runtime()
+physical_body=Body([])
+rig=physical_body.m
+physical['initialPose']=physical_body.d.qpos.tolist()
+assert rig.nq==m.nq
+for name,(_,__,___,joints) in hd['local'].items():
+ if not name.startswith(('wing_','haltere_')): continue
+ for i,(joint,axis,limit,adr,spring) in enumerate(joints):
+  j=rig.joint(joint)
+  assert j.qposadr[0]==adr
+  joints[i]=(joint,j.axis.tolist(),j.range.tolist(),adr,float(rig.qpos_spring[adr]))
+physical['nq']=rig.nq
 html=(H/'physics.html').read_text().replace('/*APP*/',bundle('physics.mjs')).replace('/*DATA*/',json.dumps(physical,separators=(',',':'))).replace('LICENSE_TEXT',licenses)
 # Normalize generated shader indentation for the new standalone page.
 (R/'docs/physics.html').write_text('\n'.join(line.expandtabs(2).rstrip() for line in html.split('\n')))
