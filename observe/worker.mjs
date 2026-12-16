@@ -21,8 +21,16 @@ function loop(){
 }
 self.onmessage=({data:m})=>{
  if(m.reset!==undefined){
-  epoch=m.epoch;history=new Timeline(create(m.reset,m.seed));running=false;acc=0;brainT=-1;subject=0
+  epoch=m.epoch
+  const prior=m.keep&&history?.tick===history?.end?history?.w.flies[0].brain.memory:null
+  const world=create(m.reset,m.seed,prior,m.swap)
+  if(m.cut&&m.cut!=='intact')world.cut[m.cut]=true
+  history=new Timeline(world);running=false;acc=0;brainT=-1;subject=0
  }else if(m.epoch!==undefined&&m.epoch!==epoch)return
+ if(m.detail){
+  postMessage({epoch,detail:history.detail(subject)})
+  return
+ }
  if(m.point)history.point(m.point)
  if(m.run!==undefined)running=m.run
  if(m.subject!==undefined)subject=m.subject

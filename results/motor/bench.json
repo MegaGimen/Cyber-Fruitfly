@@ -1,0 +1,28 @@
+{
+  "node": "v24.22.1",
+  "cpu": "AMD EPYC",
+  "scenes": 15,
+  "perTick": {
+    "single": {
+      "elapsedMs": 0.3795,
+      "cpuMs": 0.3891
+    },
+    "wallHistory": {
+      "elapsedMs": 0.535,
+      "cpuMs": 0.53529
+    },
+    "pairHistory": {
+      "elapsedMs": 0.74506,
+      "cpuMs": 0.81199
+    },
+    "plumeHistory": {
+      "elapsedMs": 0.32779,
+      "cpuMs": 0.35849
+    },
+    "learningHistory": {
+      "elapsedMs": 0.52603,
+      "cpuMs": 0.57137
+    }
+  },
+  "budgetMs": 10
+}

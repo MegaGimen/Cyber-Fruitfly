@@ -34,7 +34,8 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--from-dir', type=Path, help='Alternative source tree with the same relative file paths')
     parser.add_argument('--all', action='store_true', help='Also download female graph, retinotopy and skeleton inputs')
+    parser.add_argument('--foreleg',action='store_true',help='Only Pugliese et al. T1 inputs')
     args = parser.parse_args()
     for target,spec in manifest.items():
-        if args.all or spec['scope']=='graph':
+        if args.all or spec['scope']==('foreleg' if args.foreleg else 'graph'):
             fetch(target,spec,args.from_dir)

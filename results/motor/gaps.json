@@ -1,0 +1,210 @@
+{
+  "cases": [
+    {
+      "seed": 117,
+      "label": "cut",
+      "gapPS": 0,
+      "stepUS": 100,
+      "hz": 6.6,
+      "splay": 0.8711180780378092
+    },
+    {
+      "seed": 117,
+      "label": "cut",
+      "gapPS": 0,
+      "stepUS": 50,
+      "hz": 6.6,
+      "splay": 0.8711724644207739
+    },
+    {
+      "seed": 117,
+      "label": "weak",
+      "gapPS": 43.5,
+      "stepUS": 100,
+      "hz": 8.52,
+      "splay": 0.9999548862107179
+    },
+    {
+      "seed": 117,
+      "label": "weak",
+      "gapPS": 43.5,
+      "stepUS": 50,
+      "hz": 8.52,
+      "splay": 0.9999551291389268
+    },
+    {
+      "seed": 117,
+      "label": "strong",
+      "gapPS": 3000,
+      "stepUS": 100,
+      "hz": 6.6,
+      "splay": -1.0131599546809429e-16
+    },
+    {
+      "seed": 117,
+      "label": "strong",
+      "gapPS": 3000,
+      "stepUS": 50,
+      "hz": 6.6,
+      "splay": -1.0130356331801119e-16
+    },
+    {
+      "seed": 647,
+      "label": "cut",
+      "gapPS": 0,
+      "stepUS": 100,
+      "hz": 6.6,
+      "splay": 0.9012353297840008
+    },
+    {
+      "seed": 647,
+      "label": "cut",
+      "gapPS": 0,
+      "stepUS": 50,
+      "hz": 6.6,
+      "splay": 0.9012143870368263
+    },
+    {
+      "seed": 647,
+      "label": "weak",
+      "gapPS": 43.5,
+      "stepUS": 100,
+      "hz": 8.500000000000002,
+      "splay": 0.9999548349747394
+    },
+    {
+      "seed": 647,
+      "label": "weak",
+      "gapPS": 43.5,
+      "stepUS": 50,
+      "hz": 8.500000000000002,
+      "splay": 0.9999542164505801
+    },
+    {
+      "seed": 647,
+      "label": "strong",
+      "gapPS": 3000,
+      "stepUS": 100,
+      "hz": 6.6,
+      "splay": -1.0130356331801119e-16
+    },
+    {
+      "seed": 647,
+      "label": "strong",
+      "gapPS": 3000,
+      "stepUS": 50,
+      "hz": 6.6,
+      "splay": -1.0130356331801119e-16
+    },
+    {
+      "seed": 2681,
+      "label": "cut",
+      "gapPS": 0,
+      "stepUS": 100,
+      "hz": 6.6,
+      "splay": 0.8887855580459731
+    },
+    {
+      "seed": 2681,
+      "label": "cut",
+      "gapPS": 0,
+      "stepUS": 50,
+      "hz": 6.6,
+      "splay": 0.8888311200074818
+    },
+    {
+      "seed": 2681,
+      "label": "weak",
+      "gapPS": 43.5,
+      "stepUS": 100,
+      "hz": 8.52,
+      "splay": 0.9999551677398081
+    },
+    {
+      "seed": 2681,
+      "label": "weak",
+      "gapPS": 43.5,
+      "stepUS": 50,
+      "hz": 8.52,
+      "splay": 0.9999513280199764
+    },
+    {
+      "seed": 2681,
+      "label": "strong",
+      "gapPS": 3000,
+      "stepUS": 100,
+      "hz": 6.6,
+      "splay": -1.0130356331801119e-16
+    },
+    {
+      "seed": 2681,
+      "label": "strong",
+      "gapPS": 3000,
+      "stepUS": 50,
+      "hz": 6.6,
+      "splay": -1.0130356331801119e-16
+    },
+    {
+      "seed": 9981,
+      "label": "cut",
+      "gapPS": 0,
+      "stepUS": 100,
+      "hz": 6.580000000000001,
+      "splay": 0.8336909295293522
+    },
+    {
+      "seed": 9981,
+      "label": "cut",
+      "gapPS": 0,
+      "stepUS": 50,
+      "hz": 6.580000000000001,
+      "splay": 0.8336432377952809
+    },
+    {
+      "seed": 9981,
+      "label": "weak",
+      "gapPS": 43.5,
+      "stepUS": 100,
+      "hz": 8.500000000000002,
+      "splay": 0.999955139728693
+    },
+    {
+      "seed": 9981,
+      "label": "weak",
+      "gapPS": 43.5,
+      "stepUS": 50,
+      "hz": 8.500000000000002,
+      "splay": 0.9999542164505799
+    },
+    {
+      "seed": 9981,
+      "label": "strong",
+      "gapPS": 3000,
+      "stepUS": 100,
+      "hz": 6.6,
+      "splay": -1.0130356331801119e-16
+    },
+    {
+      "seed": 9981,
+      "label": "strong",
+      "gapPS": 3000,
+      "stepUS": 50,
+      "hz": 6.6,
+      "splay": -1.0130356331801119e-16
+    }
+  ],
+  "scores": {
+    "cut": {
+      "hz": 6.595,
+      "splay": 0.8737074738492838
+    },
+    "weak": {
+      "hz": 8.510000000000002,
+      "splay": 0.9999550071634896
+    },
+    "strong": {
+      "hz": 6.6,
+      "splay": -1.0130667135553196e-16
+    }
+  }
+}

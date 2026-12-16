@@ -82,5 +82,47 @@
     "url": "https://raw.githubusercontent.com/flyconnectome/flywire_annotations/a83b2776d60d5764cef36b927f5f9679c16c47a2/supplemental_files/Supplemental_file1_neuron_annotations.tsv",
     "bytes": 31720298,
     "sha256": "b214970b55d2fbe0853bba536fdcb9e28730f4eb7ab06f600491df795da683cd"
+  },
+  "endocrine/inputs/41586_2026_11315_MOESM5_ESM.xlsx": {
+    "scope": "extra",
+    "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-026-11315-8/MediaObjects/41586_2026_11315_MOESM5_ESM.xlsx",
+    "bytes": 16453,
+    "sha256": "ca41dad6cf35ecab795efceebb7f1c248176bcf062d16241c44ffe131f7d1495"
+  },
+  "endocrine/inputs/set_6.csv": {
+    "scope": "extra",
+    "url": "https://raw.githubusercontent.com/ZepengYao-Lab/Giakoumas-et-al/9a82bcc1877e1285ac3a6db3c2417b8bb507d161/input/PhN/set_6.csv",
+    "bytes": 331,
+    "sha256": "30639e8ea860cf48f4eb67133fbb700551c4eba7a1355689bca86d6337a08c83"
+  },
+  "endocrine/inputs/set_4.csv": {
+    "scope": "extra",
+    "url": "https://raw.githubusercontent.com/ZepengYao-Lab/Giakoumas-et-al/9a82bcc1877e1285ac3a6db3c2417b8bb507d161/input/PhN/set_4.csv",
+    "bytes": 198,
+    "sha256": "b7748fe9ed18c2f097b249ce055d3ef1bf269dcd7af3e4e96500f80fde7aaa02"
+  },
+  "native_fly/foreleg_data/mcns-W.csv": {
+    "scope": "foreleg",
+    "url": "https://raw.githubusercontent.com/smpuglie/Pugliese_2026/10e7661bf414ba7b4c2edf795cd36d0f878c17c0/data/imac%20t1%20connectome%20data/W_20260210_vncRoisOnly.csv",
+    "bytes": 74479722,
+    "sha256": "255236baca7a24ead7360636a4ee98fd54d5423026c6ec864bbd717b8d58d3b4"
+  },
+  "native_fly/foreleg_data/mcns-table.csv": {
+    "scope": "foreleg",
+    "url": "https://raw.githubusercontent.com/smpuglie/Pugliese_2026/10e7661bf414ba7b4c2edf795cd36d0f878c17c0/data/imac%20t1%20connectome%20data/wTable_20260210_vncRoisOnly.csv",
+    "bytes": 461897,
+    "sha256": "593a75c53f1c69600cac747364b8b623655699b1b83e16b41eeef6fe93dd5b2d"
+  },
+  "native_fly/foreleg_data/manc-W.csv": {
+    "scope": "foreleg",
+    "url": "https://raw.githubusercontent.com/smpuglie/Pugliese_2026/10e7661bf414ba7b4c2edf795cd36d0f878c17c0/data/manc%20t1%20connectome%20data/W_20250813_DNtoMN_unsorted.csv",
+    "bytes": 85037890,
+    "sha256": "77d5f87c1596a40a7f46c8704008cb8c07c4efe663732034318ee98172d26d2d"
+  },
+  "native_fly/foreleg_data/manc-table.csv": {
+    "scope": "foreleg",
+    "url": "https://raw.githubusercontent.com/smpuglie/Pugliese_2026/10e7661bf414ba7b4c2edf795cd36d0f878c17c0/data/manc%20t1%20connectome%20data/wTable_20250813_DNtoMN_unsorted_withModules.csv",
+    "bytes": 671375,
+    "sha256": "279c1262cfe2896e5d5d3e79cccf5058f3d27a8e4e1f706a371f597fab7674a8"
   }
 }

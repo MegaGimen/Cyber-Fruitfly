@@ -39,7 +39,7 @@ export function anatomy(data,buffer,lod){
     if(bodies[parent])bodies[parent].add(obj)
     obj.position.fromArray(pos)
     const q=new T.Quaternion(quat[1],quat[2],quat[3],quat[0])
-    const degrees=axes.map(([id,vector,range])=>joints[id]={angle:0,axis:new T.Vector3(...vector),range})
+    const degrees=axes.map(([id,vector,range,,rest])=>joints[id]={angle:0,axis:new T.Vector3(...vector),range,rest})
     bones.push({obj,q,degrees})
   }
   const gait=data.gait,stroke=data.stroke
@@ -55,40 +55,56 @@ export function anatomy(data,buffer,lod){
       old=cheap
     }
     group.visible=shade.visible=true
-    const air=min(1,max(a.wing,a.z/1.5)),walk=min(1,a.v/10)*(1-air)
+    const air=min(1,max(a.wingL,a.wingR))
     for(const h of hairs)h.visible=!cheap&&pixels>155&&h.userData.longSetae
     for(const h of sexComb)h.visible=!cheap&&sex==='M'&&pixels>155
     for(const m of meshes)m.castShadow=pixels>24&&!m.material.transparent
     for(const sd of ['left','right']){
       const sign=sd==='left'?1:-1
       for(const seg of ['T1','T2','T3']){
-       const phase=a.phase+((seg==='T2')===(sign===1)?PI:0)
+       const leg=2*(Number(seg[1])-1)+(sign<0?1:0)
+       // Align the measured stance of the gait template with the local
+       // foot's support maximum, never set the phase of another leg.
+       const phase0=PI*gait.duty-gait.adhPhase,phi=a.leg[leg],reverse=a.leg[26+leg]
+       const walk=a.leg[6+leg]*(1-air),extension=a.leg[18+leg]
        for(const j of gait.joints){
         const [off,a1,p1,a2,p2]=gait.params[seg][j]
-        const stride=1-(j==='coxa'?sign*a.turn*.07:0)
-        let v=walk*(off+stride*(a1*cos(phase+p1)+a2*cos(2*phase+p2)))
-        if(j==='tibia')v+=air*.84
-        if(j==='femur')v-=air*.12
+        const stride=j==='coxa'?a.leg[12+leg]:1
+        const fwd=phase0+phi,back=phase0-phi
+        const swing=a1*cos(fwd+p1)+a2*cos(2*fwd+p2)
+        const opposed=reverse>0?a1*cos(back+p1)+a2*cos(2*back+p2):swing
+        let v=walk*(off+stride*mix(swing,opposed,reverse))
+        const joint=joints[j+'_'+seg+'_'+sd]
+        v+=.60*air*min(1,a.z/.32)*(1-extension)*joint.rest
+        if(j==='tibia'&&seg==='T2')v+=.72*a.jump
+        if(j==='femur')v+=.68*air*extension
+        if(seg==='T2'&&j==='coxa')v+=a.leg[24+(sign<0?1:0)]*.35
+        if(seg==='T1'&&(j==='coxa'||j==='tibia'))v+=.25*a.hinge
         if(seg==='T1'&&j==='coxa')v+=a.groom*(.8+.22*sin(t*25)*sign)
         if(seg==='T1'&&j==='tibia')v-=a.groom
-        joints[j+'_'+seg+'_'+sd].angle=v
+        joint.angle=v
        }
       }
-      const seq=stroke[Math.floor(t*8*stroke.length)%stroke.length]
+      const seq=stroke[Math.floor(a.beat*stroke.length)%stroke.length]
+      const amplitude=sign>0?a.wingL:a.wingR
+      joints['haltere_'+sd].angle=-air*.48*sin(a.beat*PI*2)
       const song=sign*a.turn>0?a.song:0
       for(const [i,k] of ['yaw','roll','pitch'].entries()){
         const rest=fold[i]-song*[1.2,.4,-1][i]
-        joints['wing_'+k+'_'+sd].angle=mix(rest,seq[i],air)
+        joints['wing_'+k+'_'+sd].angle=mix(rest,i===0?.267+(seq[i]-.267)*amplitude:seq[i],min(1,amplitude*1.7))
       }
     }
-    joints.rostrum.angle=-1.15*a.pump
-    joints.haustellum.angle=-.5*a.pump
+    joints.head.angle=-.47*a.pump
+    joints.rostrum.angle=-1.19*a.pump
+    joints.labrum_left.angle=.82*a.labL
+    joints.labrum_right.angle=.82*a.labR
+    joints.haustellum.angle=-1.48*a.hinge-.11*a.bolus+.085*a.gulp
     joints.head_abduct.angle=.018*a.turn
     for(const {obj,q,degrees} of bones){
       obj.quaternion.copy(q)
       for(const j of degrees)obj.quaternion.multiply(axisQ.setFromAxisAngle(j.axis,max(j.range[0],min(j.range[1],j.angle))))
     }
-    group.rotation.set(a.alive?-a.turn*.023*air:PI,-.48*air,a.yaw,'ZYX')
+    group.rotation.set(a.alive?-a.turn*.023*air:PI,-(.48+a.pitch)*air,a.yaw,'ZYX')
     group.position.set(a.x,a.y,1.31+a.z)
     shade.rotation.z=a.yaw;shade.position.set(a.x-.25,a.y+.16,.011)
     shade.material.opacity=.5/(1+a.z)

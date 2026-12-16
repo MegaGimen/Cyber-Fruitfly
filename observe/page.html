@@ -60,20 +60,64 @@
 @media(max-width:760px) and (min-height:531px){#wallStatus{top:calc(69px + clamp(170px,32dvh,290px));max-width:96vw;font-size:11px;white-space:nowrap}}
 @media(max-height:530px){#wallStatus{top:4px;font-size:10px;max-width:28vw}}
 @media(max-width:470px){nav .select select{padding:0 20px 0 5px}nav .select svg{display:none}nav .select:after{right:7px}}
+#brain:not([hidden]){display:flex;flex-direction:column;cursor:auto}
+#brain .row{gap:6px;flex:none}
+#brain canvas{cursor:grab;flex:1 1 auto;min-height:0;height:0}
+#intervention{margin-left:auto;max-width:55%;font:12px system-ui;color:#bdf9e8;background:#20464b;border:1px solid #396267;border-radius:8px;padding:5px 6px}
+#intervention[data-cut]{background:#674b2e;color:#fff3c5;border-color:#976d38}
+#meterTabs{display:flex;gap:3px;margin:3px 13px 0;flex:none}
+#meterTabs button{flex:1;color:#accdcb;background:none;font-size:12px;border-radius:7px;min-height:25px;padding:3px 4px}
+#meterTabs button[aria-pressed=true]{color:#c5f9ed;background:#ffffff18}
+#meters{flex:none;line-height:1.4}
+#meters span{font-variant-numeric:tabular-nums}
+#meters b{font:inherit;font-weight:500;white-space:nowrap}
+#intervention{min-height:28px}
+#brain .row{margin-bottom:6px}
+#endocrine[hidden]{display:none}
+@media(min-width:761px) and (max-height:770px){#endocrine td,#endocrine th{padding-top:1px;padding-bottom:1px;line-height:16px}}
+@media(max-width:760px){#intervention{min-height:22px;height:24px}#endocrine td,#endocrine th{line-height:13px;padding:2px 0}}
+#brain .icon{flex:none}
+@media(max-width:850px),(max-height:530px){
+ #intervention{font-size:10px;padding:4px 1px;max-width:54%}
+ #brain .row{margin:5px 7px;gap:3px}
+ #brain .icon{width:20px;min-height:22px}
+ #meterTabs{margin:2px 5px 0}
+ #meterTabs button{font-size:10px;padding:1px 2px;min-height:20px}
+ #meters{font-size:10px;line-height:1.3}
+}
+@media(max-width:440px){
+ #brain .row h2{font-size:11px}
+ #brain .row{margin:4px}
+ #intervention{max-width:53%}
+ #meters{font-size:9px;gap:3px 5px;padding:4px 5px}
+ #meters span{font-size:9px}
+}
+#exportRow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#exportRow button{font-size:12px;background:#e4f2ed;color:#18473c;min-height:34px}
+#exportRow a{font-size:13px;color:#235849}
+#meterTabs button{padding-left:0;padding-right:0;white-space:nowrap}
+@media(max-width:420px){#meterTabs{gap:1px}#meters b{letter-spacing:-.04em}}
+#experience{position:fixed;left:50%;transform:translateX(-50%);top:20px;text-align:center;background:#fafff6eb;border:1px solid #d1dfd6;border-radius:15px;padding:7px 12px;box-shadow:0 4px 12px #23392812}
+#experience span{display:block;font-size:12px;font-variant-numeric:tabular-nums}
+#experience button{font-size:12px;background:#e1eee7;min-height:28px;padding:3px 10px;border-radius:8px;margin:4px 2px 0}
+#memorySignal{color:#146757}
+@media(max-width:760px){#experience{top:calc(70px + clamp(170px,32dvh,290px));padding:4px;min-width:220px}#experience span{font-size:11px}#experience button{font-size:11px}}
+@media(max-height:530px){#experience{top:6px;padding:4px}#experience #memorySignal{display:none}#experience button{min-height:20px}}
 </style></head><body>
 <canvas id="view" aria-label="果蝇 3D 场景"></canvas><div id="chrome"></div>
 <header><div class="row"><div class="brand"><svg viewBox="0 0 32 32"><ellipse cx="16" cy="17" rx="3" ry="8"/><circle cx="16" cy="7" r="2.8"/><path d="M13 11C7 9 2 20 5 23Q9 27 14 14M19 11C25 9 30 20 27 23Q23 27 18 14M13 16H19M13.4 20H18.6M14 10L9 6M18 10L23 6M14 20L10 28M18 20L22 28"/></svg></div><div><h1>果蝇观察室</h1><div class="state"><i class="dot"></i><span id="state">待启动</span><time>00:00.00</time></div></div></div>
 <div class="row"><button class="glass pill" id="hormone" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 2C8 8 5 11 5 15a7 7 0 1 0 14 0c0-4-3-7-7-13ZM8 15q0 3 3 3"/></svg>激素</button><button class="glass pill" id="neuro" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 6a3.5 3.5 0 0 0-7 0 4 4 0 0 0-2 6 4 4 0 0 0 2 6 3.5 3.5 0 0 0 7 1 3.5 3.5 0 0 0 7-1 4 4 0 0 0 2-6 4 4 0 0 0-2-6 3.5 3.5 0 0 0-7 0v13M5 6q0 3 3 3m11-3q0 3-3 3M5 18q0-3 3-3m11 3q0-3-3-3"/></svg>脑活动</button><button class="icon glass" id="help" title="模型说明" aria-label="模型说明"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></svg></button></div></header>
-<section id="brain" hidden><div class="row"><h2>神经活动</h2><button class="icon" id="close" aria-label="关闭脑图">✕</button></div><canvas id="neural"></canvas><small>灰蓝为解剖背景 · 亮色为局部回路响应</small><div id="meters"></div></section>
+<section id="brain" hidden><div class="row"><h2>神经活动</h2><select id="intervention" aria-label="同种子断路实验" title="切换后从同一个初始状态重新开始"></select><button class="icon" id="close" aria-label="关闭脑图">✕</button></div><canvas id="neural"></canvas><div id="meterTabs" role="group" aria-label="选择读数"><button aria-pressed="true">回路</button><button aria-pressed="false">飞行</button><button aria-pressed="false">进食</button><button aria-pressed="false">更多</button><button aria-pressed="false">定向</button></div><div id="meters"></div></section>
 <section id="endocrine" hidden>
 <div class="row"><h2>激素水平</h2><button id="focus">口器特写</button><button class="icon" id="hideHormone" aria-label="关闭激素面板">✕</button></div>
 <small>相对水平 0–1 · 点选个体切换跟随</small>
 <table><thead id="individuals"></thead><tbody id="levels"></tbody></table>
 </section>
+<div id="experience" hidden><span id="trialStats"></span><span id="memorySignal"></span><button id="repeat">保留记忆重试</button><button id="swap">保留并对调</button></div>
 <output hidden id="wallStatus"></output><footer><div class="measure"><div><label>离地高度</label><b id="height">0.0</b> <span class="val">mm</span></div><div><label>移动速度</label><b id="velocity">0.0</b> <span class="val">mm/s</span></div></div><button id="overview" aria-label="切换全景与跟随" title="切换全景与跟随"><canvas id="map" width="268" height="158"></canvas></button></footer>
 <div class="tip" id="tip">拖动旋转 · 滚轮缩放 · 点击小地图查看全景</div>
 <div class="glass" id="timeline" hidden><span id="position"></span><input type="range" min="0" max="0" value="0" id="seek" aria-label="回看仿真帧"><button id="latest">最新帧</button></div>
 <nav class="glass"><div class="select"><svg viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><select id="scene" aria-label="选择场景"></select></div><div class="sep"></div><button class="icon" id="prev" aria-label="上一帧" title="上一帧（←）" disabled><svg viewBox="0 0 24 24"><path d="M6 5v14M18 5l-9 7 9 7Z"/></svg></button><button id="start" disabled><svg viewBox="0 0 24 24"><path id="play" d="M6 3L21 12L6 21Z"/></svg><span>启动</span></button><button class="icon" id="next" aria-label="下一帧" title="下一帧（→）" disabled><svg viewBox="0 0 24 24"><path d="M18 5v14M6 5l9 7-9 7Z"/></svg></button><button class="icon" id="reset" title="重置" aria-label="重置"><svg viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 1 5"/></svg></button><div class="sep"></div><button id="speed" title="切换仿真倍率">1×</button></nav>
-<dialog><div class="row"><h2>观察说明</h2><button class="icon" id="back">✕</button></div><p>墙后水果场景默认显示试验区，点小地图在跟随、全景、试验区间切换。绿线为最近 3 秒轨迹。墙阻挡身体，气味仍按距离扩散。矮墙无视觉只关闭内部障碍感知，碰撞仍生效。统计按模型包络计算，不逐片检查翅膀。</p><p>启动只推进时间。各场景改变外界条件，没有预定路线或定时起飞。空场中它也可能一直留在地面。</p><p>每 10 毫秒仿真时间重新采样气味、明暗、接触和自身状态。暗点可拖动。打开激素面板，点击雄蝇或雌蝇切换跟随对象。配对表示模型中的接触状态，不模拟详细交配动作。激素值为模型变量。雌蝇的脑图也用雄蝇解剖背景显示共享回路，雌性特有信号请看激素面板。</p><p>左右方向键暂停并前后移动 10 毫秒，空格继续。回看最近 60 秒，继续时先播放已有记录，再接回实时仿真。拖动暗点需先回到最新帧。可随时旋转、放大或使用口器特写。翼拍是慢放示意，逐帧展示的是仿真状态。</p><p>使用 MaleCNS 与 FlyWire 的局部回路。飞行驱动、姿态稳定和步态协调含建模假设。三维关节随当前神经和身体信号更新，翼拍慢放显示。</p><p>脑图采样自 165,122 个神经元的解剖骨架。335 个映射位置以细胞或群体活动着色，亮度为相对值，不等于放电次数。拖动脑图可旋转。</p><p><a href="./index.html">观察室</a> · <a href="./learning.html">嗅觉学习</a> · <a href="./hormones.html">激素干预</a> · <a href="https://github.com/MegaGimen/Cyber-Fruitfly">GitHub</a> · <a href="https://github.com/MegaGimen/Cyber-Fruitfly/blob/main/NOTICE.md">数据许可</a></p><details><summary>来源与许可</summary><p>Janelia FlyEM、Google Research 等，MaleCNS v1.0，CC BY 4.0。FlyWire Consortium v783，CC BY-NC 4.0（非商业）。FlyBody / FlySuite、Lulzx/fly-brain、Three.js。网格和骨架经精简，回路按功能提取。</p><pre>LICENSE_TEXT</pre></details></dialog>
+<dialog><div class="row"><h2>观察说明</h2><button class="icon" id="back">✕</button></div><div id="exportRow"><a id="share">重开同一实验</a><button id="detail">导出本帧 JSON</button></div><p>墙后水果场景默认显示试验区，点小地图在跟随、全景、试验区间切换。绿线为最近 3 秒轨迹。墙阻挡身体，气味仍按距离扩散。统计按模型包络计算，不逐片检查翅膀。</p><p>启动只推进时间。各场景改变外界条件，没有预定路线或定时起飞。空场中它也可能一直留在地面。</p><p>每 10 毫秒仿真时间重新采样气味、明暗、接触和自身状态。暗点可拖动。打开激素面板，点击雄蝇或雌蝇切换跟随对象。配对表示模型中的接触状态，不模拟详细交配动作。激素值为模型变量。雌蝇的脑图也用雄蝇解剖背景显示共享回路，雌性特有信号请看激素面板。</p><p>左右方向键暂停并前后移动 10 毫秒，空格继续。回看最近 60 秒，继续时先播放已有记录，再接回实时仿真。拖动暗点需先回到最新帧。可随时旋转、放大或使用口器特写。翼拍是慢放示意，逐帧展示的是仿真状态。</p><p>双味学习的两种果味分别是乙酸异戊酯 A 和 1-己醇 B。进食后可保留突触变化，再次从相同初态开始，或对调气味位置。回看时需先返回最新帧。重置、切换断路和重开链接会清空记忆。</p><p>在右侧选择断路实验，果蝇会用同一随机种子回到起点。点击启动后观察，选回“完整回路”可做对照。重置会抽取新种子。拖动的暗点位置需要自己重现。</p><p>“移动暗点”自动移动，拖动后转为手动。“矮墙仅触觉”保留触碰输入，“矮墙无感知”只保留刚体碰撞。“飞行”显示垂直光流响应、胸部振动频率和两侧相对振幅。“进食”显示口器、咽泵、IN1 和嗉囊入口。“更多”显示后退回路、跳肌和胰岛素分泌细胞。“定向”显示航向、气味和风的汇合、方向记忆与转向差。逆风循香场景中的风从右向左吹。左侧酪胺以饱食参考值为 1，激素时间尺度经过压缩。</p><p>局部连接来自 MaleCNS 和 FlyWire。飞行招募、神经增益、肌肉响应和腿间耦合含建模假设。翅膀相位按胸部累计周期慢放约 27 倍，频率数值为模拟频率。</p><p>脑图采样自 165,122 个神经元的解剖骨架。803 个映射位置以细胞或群体活动着色，亮度为相对值，不等于放电次数。拖动脑图可旋转。</p><p><a href="./physics.html">MuJoCo 物理回放</a> · <a href="./learning.html">嗅觉学习</a> · <a href="./hormones.html">激素干预</a> · <a href="https://github.com/MegaGimen/Cyber-Fruitfly">GitHub</a> · <a href="https://github.com/MegaGimen/Cyber-Fruitfly/blob/main/NOTICE.md">数据许可</a></p><details><summary>来源与许可</summary><p>Janelia FlyEM、Google Research 等，MaleCNS v1.0，CC BY 4.0。FlyWire Consortium v783，CC BY-NC 4.0（非商业）。FlyBody / FlySuite、Lulzx/fly-brain、Three.js。网格和骨架经精简，回路按功能提取。</p><pre>LICENSE_TEXT</pre></details></dialog>
 <div id="loading">正在加载果蝇模型…</div>
 <script>window.assets=/*DATA*/</script><script>/*APP*/</script></body></html>

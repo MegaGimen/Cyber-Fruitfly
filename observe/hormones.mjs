@@ -1,8 +1,8 @@
 const $=id=>document.getElementById(id)
 const rows=[
- ['状态','state'],['胰岛素','insulin'],['AKH','akh'],['酪胺','tyramine'],['Dh31','dh31'],
+ ['状态','state'],['胰岛素','insulin'],['AKH','akh'],['酪胺','taRatio'],['Dh31','dh31'],
  ['性肽 SP','sp','F'],['交配饱足','satiety'],['卵负荷','load','F'],
- ['能量','energy'],['饥饿响应','hunger'],['口器 MN9','mn'],['求偶 pIP10','pip','M'],
+ ['能量','energy'],['饥饿响应','hunger'],['口器 MN9','mn'],['嗉囊储量','crop'],['求偶 pIP10','pip','M'],
  ['接受 vpoDN','vpo','F'],['产卵 oviDN','ovi','F']
 ]
 export function instrument(change){
@@ -24,6 +24,7 @@ export function instrument(change){
    $('levels').replaceChildren()
    cells=rows.map(([label,k,sex])=>{
     const tr=document.createElement('tr')
+    if(sex&&!flies.some(f=>f.sex===sex))return flies.map(()=>null)
     if([1,8].includes(rows.findIndex(r=>r[1]===k)))tr.className='group'
     tr.innerHTML='<td>'+label+'</td>'
     $('levels').append(tr)

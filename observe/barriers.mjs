@@ -1,11 +1,9 @@
 // Millimetres. The body envelope has a 1.5 mm horizontal half-width.
 // z denotes the model's free height above the ground. No waypoint is given to Brain.
-import {World,dt} from '../endocrine/life.mjs'
+import {World} from '../endocrine/life.mjs'
 const {min,max,cos,sin,atan2,hypot,abs}=Math
 const pad=1.5
-export function box(x,cy,half,height){
- return {left:x-1.5,right:x+1.5,bottom:cy-half,top:cy+half,height}
-}
+export {box} from './catalog.mjs'
 const inside=(x,y,b)=>x>b.left-pad&&x<b.right+pad&&y>b.bottom-pad&&y<b.top+pad
 export function hit(x,y,dx,dy,b){
  let lo=0,hi=Infinity
@@ -27,24 +25,46 @@ export class ObstacleWorld extends World{
   const s=super.sense(a)
   if(this.boxes.some(b=>inside(a.x,a.y,b)&&a.z<=b.height+.05))s.foot=1
   if(this.variant==='passive')return s
+  // Physical anterior contact remains available in the touch-only arm.
+  // 'passive' deliberately removes both wall senses, retaining collisions.
+  for(const sign of [1,-1]){
+   const az=a.yaw+sign*.39
+   let pressure=sign>0?max(s.bristleL||0,a.impactL||0):max(s.bristleR||0,a.impactR||0)
+   for(const b of this.boxes)if(a.z+.32<b.height){
+    const gap=hit(a.x,a.y,cos(az),sin(az),b)
+    pressure=max(pressure,min(1,(1.87-gap)/.29))
+   }
+   s[sign>0?'bristleL':'bristleR']=pressure
+  }
+  if(this.variant==='touch'||this.cut.blind)return s
   const eye=a.z+1.3
   const distance=angle=>{
    const ray=a.yaw+angle,dx=cos(ray),dy=sin(ray)
    return min(...this.boxes.map(b=>b.height>eye?hit(a.x,a.y,dx,dy,b):Infinity))
   }
   s.pixels=s.pixels.filter(i=>!Number.isFinite(distance((i*2-179)*Math.PI/180)))
-  const response=x=>max(0,min(1,(9-x)/6))
+  const response=angle=>{
+   // Retinal coverage, not a binary wall at eye height. Sky above a low
+   // silhouette reduces the occupied fraction of a vertical visual column.
+   const d=distance(angle)
+   if(!Number.isFinite(d))return 0
+   let span=0
+   for(const b of this.boxes)if(hit(a.x,a.y,cos(a.yaw+angle),sin(a.yaw+angle),b)===d){
+    span=max(span,atan2(b.height-eye,d)+atan2(eye,d))
+   }
+   return max(0,min(1,(9-d)/6))*min(1,span)
+  }
   if(this.variant!=='loomOnly'){
-   s.wallL=max(s.wallL,response(distance(.7)))
-   s.wallR=max(s.wallR,response(distance(-.7)))
-   s.front=max(s.front,response(distance(0)))
+   s.wallL=max(s.wallL,response(.7))
+   s.wallR=max(s.wallR,response(-.7))
+   s.front=max(s.front,response(0))
   }
   if(this.variant==='edge')return s
   // Elevation subtended by a vertical surface on each forward ray. New surfaces
   // entering the field have no previous sample and cannot trigger a false onset.
   const previous=this.hist.get(a)||[]
   const angles=[]
-  let expansion=0
+  let expansion=0,lateral=0
   for(let i=-4;i<=4;i++){
    const ray=a.yaw+i*.12
    let best=Infinity,angle=0
@@ -56,16 +76,26 @@ export class ObstacleWorld extends World{
     }
    }
    const before=previous[i+4]
-   if(before>0)expansion+=max(0,angle-before)
+   if(before>0){
+     const delta=max(0,angle-before)
+     expansion+=delta
+     lateral+=delta*i*.25
+   }
    angles.push(angle)
   }
   this.hist.set(a,angles)
+  if(expansion/(9*.08)>s.expansion)s.loomAngle=.48*lateral/expansion
   s.expansion=max(s.expansion,min(1,expansion/(9*.08)))
+  s.expandL=max(s.expandL,min(1,(expansion+lateral)/(9*.08)))
+  s.expandR=max(s.expandR,min(1,(expansion-lateral)/(9*.08)))
   return s
  }
  move(a){
   const x=a.x,y=a.y,z=a.z,dist=a.dist
-  super.move(a)
+  let floor=0
+  for(const b of this.boxes)if(inside(x,y,b)&&z>=b.height)floor=max(floor,b.height)
+  super.move(a,floor)
+  a.impactL=a.impactR=0
   for(const [idx,b] of this.boxes.entries()){
    const st=this.stats[idx],l=b.left-pad,r=b.right+pad,d=b.bottom-pad,u=b.top+pad
    let contact=false
@@ -73,11 +103,18 @@ export class ObstacleWorld extends World{
     if(z>=b.height&&inside(x,y,b)){
      a.z=b.height;a.vz=max(0,a.vz)
     }else{
-     if(x<=l)a.x=l
-     else if(x>=r)a.x=r
-     else if(y<=d)a.y=d
-     else if(y>=u)a.y=u
-     else throw Error('Illegal wall entry')
+     const tx=min(b.right,max(b.left,a.x))-x,ty=min(b.top,max(b.bottom,a.y))-y
+     const az=atan2(ty,tx)-a.yaw
+     const pressure=min(1,a.speed/4)*max(0,cos(az))
+     a.impactL=max(a.impactL,pressure*min(1,1+sin(az)))
+     a.impactR=max(a.impactR,pressure*min(1,1-sin(az)))
+     if(x<=l||x>=r){
+      a.x=x<=l?l:r
+      a.body.vx=0
+     }else if(y<=d||y>=u){
+      a.y=y<=d?d:u
+      a.body.vy=0
+     }else throw Error('Illegal wall entry')
      contact=true
     }
    }

@@ -1,14 +1,12 @@
 import {decodeSkel} from '../fly-brain/src/codec/skel.js'
 import fs from 'node:fs'
-import net from '../ecology/circuits.json' with {type:'json'}
-import ext from '../endocrine/extra.json' with {type:'json'}
+import {cells} from './activity.mjs'
 const r=fs.readFileSync('fly-brain/public/data/skeletons.flys')
 const sk=decodeSkel(r.buffer.slice(r.byteOffset,r.byteOffset+r.byteLength))
 console.log(sk.N,sk.V,sk.bbox)
-const sets=[net.optic.src,net.optic.dst,net.down.dst,net.smell.dst,net.cpg.src,net.jump.dst,ext.male.wing.dst,net.taste[1].dst,net.song[1].dst]
 const index=new Int32Array(sk.N).fill(-1)
 let offset=0
-for(const set of sets)for(const i of set)index[i]=offset++
+for(const i of cells)index[i]=offset++
 const cloud=[],lines=[]
 let cell=0
 for(let k=0;k<sk.seg.length;k+=2){

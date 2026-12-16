@@ -1,0 +1,219 @@
+// Sugar ingestion. The feeding pump and endocrine cells occupy separate
+// specimens. Chemical transmission between the two is by body variables only.
+import g from './feeding.json' with { type: 'json' }
+import { clip, mean, vec, positive } from '../motor/connect.mjs'
+const { tanh, exp, min, max } = Math
+const dt = 0.01
+const relax = (v, x, t) => v + (x - v) * -Math.expm1(-dt / t)
+const sigmoid = (x, centre, width) => 0.5 + 0.5 * tanh((x - centre) / width)
+const dot = (row, x) => {
+  let y = 0
+  for (let i = 0; i < row.length; i++) y += row[i] * x[i]
+  return y
+}
+const counts = g.contacts,
+  weights = g.signed
+const capacity = 0.077
+const channels = ['stn4', 'stn6', 'in1', 'cem', 'mn10', 'mn11', 'mn12', 'pharynx']
+export class Feeding {
+  constructor() {
+    for (const key of channels) this[key] = vec(g.female[key].length)
+    this.old6 = vec(this.stn6.length)
+    this.oldIn1 = vec(this.in1.length)
+    this.cem.fill(0.84)
+    this.mdC = 0
+    this.fill = 0
+    this.swallow = 0
+    this.valve = 0
+    this.recovery = 0
+    this.lumen = 0
+    this.entry = 0.16
+  }
+  update(s, extension, cut) {
+    const distend = s.bolus || 0
+    const sugar = s.ingestedSugar || 0
+    // Cibarial mechanoreceptors sense filling. The StN set-4 sensory class
+    // contacts the pump MNs, but its identity as md-C has not been established.
+    this.mdC = relax(this.mdC, cut.mdC ? 0 : sigmoid(distend, 0.66, 0.088), 0.016)
+    this.lumen = relax(this.lumen, clip(sugar), 0.042)
+    this.pharynx.fill(distend * (s.tasteBolus || 0))
+    const { stn6, stn4, in1, cem, mn10, mn11, mn12, old6, oldIn1 } = this
+    old6.set(stn6)
+    oldIn1.set(in1)
+    stn4.fill(cut.stn4 ? 0 : this.mdC)
+    for (let i = 0; i < stn6.length; i++) {
+      const dep =
+        this.lumen + 0.002 * dot(counts['stn6>stn6'][i], old6) - 0.009 * dot(counts['in1>stn6'][i], oldIn1)
+      stn6[i] = cut.Gr43a ? 0 : relax(stn6[i], max(0, tanh(1.9 * dep)), 0.033)
+    }
+    for (let i = 0; i < in1.length; i++) {
+      const dep =
+        dot(counts['stn6>in1'][i], stn6) +
+        dot(counts['pharynx>in1'][i], this.pharynx) -
+        dot(counts['in1>in1'][i], oldIn1)
+      in1[i] = cut.IN1 ? 0 : relax(in1[i], positive(tanh(dep / 36)), 0.056)
+    }
+    for (let i = 0; i < cem.length; i++) {
+      // IN1 glutamatergic inhibition has functional support. The weak
+      // parallel afferent term is a hypothesis (sign is not known).
+      const dep = 0.84 + 0.0012 * dot(counts['stn6>cem'][i], stn6) - 0.0057 * dot(counts['in1>cem'][i], in1)
+      cem[i] = cut.CEM ? 0 : relax(cem[i], clip(dep), 0.047)
+    }
+    this.entry = 1 - mean(cem)
+    // Delayed pressure feedback, not a timer. MN12 dilates, MN11 empties.
+    // Pump gains, recovery and valve direction are phenomenological.
+    for (let i = 0; i < mn10.length; i++) {
+      const dep = extension + 0.01 * dot(counts['stn4>mn10'][i], stn4)
+      mn10[i] = cut.MN10 ? 0 : relax(mn10[i], clip(dep), 0.016)
+    }
+    this.valve = mean(mn10)
+    for (let i = 0; i < mn11.length; i++) {
+      const afferent = dot(counts['stn4>mn11'][i], stn4) / 175 + 0.32 * this.mdC
+      // Retraction compresses residual fluid; without stretch drive MN11
+      // still receives slow pressure-dependent excitation from a full bolus.
+      const residual = clip(35 * distend) * clip(1 - 4 * extension)
+      const dep = sigmoid(
+        0.64 * distend + residual + afferent + 0.95 * this.swallow - 1.58 * this.recovery,
+        0.61,
+        0.069,
+      )
+      mn11[i] = cut.MN11 ? 0 : relax(mn11[i], dep, 0.016)
+    }
+    this.swallow = mean(mn11)
+    this.recovery = relax(this.recovery, this.swallow, 0.065)
+    for (let i = 0; i < mn12.length; i++) {
+      const dep =
+        extension + 0.0015 * dot(counts['stn4>mn12'][i], stn4) - 1.8 * this.swallow - 1.7 * this.recovery
+      mn12[i] = cut.MN12 ? 0 : relax(mn12[i], clip(dep), 0.013)
+    }
+    this.fill = mean(mn12)
+  }
+  write(u) {
+    u.pharynx = this.valve
+    u.suction = this.fill
+    u.swallow = this.swallow
+    u.duct = this.entry
+  }
+}
+export function gut() {
+  return {
+    volume: 0,
+    nutrient: 0,
+    protein: 0,
+    taste: 0,
+    foregut: 0,
+    crop: 0,
+    stored: 0,
+    sips: 0,
+    compressing: false,
+  }
+}
+export function oralSenses(a, s) {
+  const q = a.digest
+  s.bolus = q.volume / capacity
+  s.ingestedSugar = clip(q.foregut / 0.032)
+  s.tasteBolus = q.volume > 1e-9 ? q.taste / q.volume : 0
+}
+export function ingest(a, f) {
+  const q = a.digest,
+    u = a.command
+  // First transfer into the mouth. This is not yet stored food or energy.
+  if (f) {
+    // The valve and compressor must overcome passive muscle tension.
+    const aperture = clip(1.4 * (u.hinge || 0) * ((u.labL || 0) + (u.labR || 0)) * 0.5)
+    const draw = max(
+      0,
+      min(
+        f.amount,
+        capacity - q.volume,
+        1 - a.e - q.nutrient,
+        1 - q.crop - q.volume,
+        dt * 1.25 * aperture * positive((u.suction || 0) - 0.035) * positive((u.pharynx || 0) - 0.035),
+      ),
+    )
+    f.amount -= draw
+    q.volume += draw
+    q.nutrient += draw * f.nutrition
+    q.protein += draw * f.protein
+    q.taste += draw * f.sweetness
+  }
+  // Delayed swallowing can finish after losing contact with the patch.
+  const volume = min(q.volume, dt * 2.1 * positive((u.swallow || 0) - 0.025) * (0.17 + 0.83 * (u.duct || 0)))
+  a.intake = volume / dt
+  if (volume > 0) {
+    const fraction = volume / q.volume
+    const nutrient = q.nutrient * fraction,
+      protein = q.protein * fraction,
+      tasted = q.taste * fraction
+    a.e += nutrient
+    a.foodIntake += volume
+    a.gut += nutrient
+    a.protein += protein
+    q.volume -= volume
+    q.nutrient -= nutrient
+    q.protein -= protein
+    q.taste *= 1 - fraction
+    // Oral and enteric sweetness can be separated from caloric reward.
+    q.foregut += tasted
+    q.crop += volume
+    q.stored += nutrient
+  }
+  // Diagnostic only. Never read by the controller.
+  if (!q.compressing && u.swallow > 0.4 && volume > 0) {
+    q.sips++
+    q.compressing = true
+  }
+  if (u.swallow < 0.2) q.compressing = false
+}
+export class Endocrine {
+  constructor(e) {
+    for (const k of ['prw', 'prwIn', 'isn', 'ipc']) this[k] = vec(g.male[k].length)
+    this.glucose = clip((e - 0.36) * 2.2)
+    this.insulin = this.glucose
+    this.ipc.fill(this.glucose)
+    this.prw.fill(this.glucose)
+    this.prwIn[0] = clip((0.77 - e) * 2.4)
+    this.tdc = clip((e - 0.35) * 2.3)
+  }
+  secrete(a, cut) {
+    const h = a.h,
+      q = a.digest
+    const absorbed = q.stored * (1 - exp(-dt / 0.51))
+    q.stored -= absorbed
+    q.crop *= exp(-dt / 0.51)
+    q.foregut *= exp(-dt / 0.14)
+    a.gut *= exp(-dt / 1.3)
+    a.protein *= exp(-dt / 3)
+    // E includes ingested chemical reserve. Only mobilized or absorbed
+    // nutrient enters the circulating signal. Time in this arena is compressed.
+    const available = a.e - q.stored
+    this.glucose = relax(this.glucose, clip((available - 0.36) * 2.2 + (0.85 * absorbed) / dt), 0.12)
+    const akh = clip((0.77 - available) * 2.4 - (1.05 * absorbed) / dt + 0.13 * a.protein)
+    h.akh = relax(h.akh, cut.AKH ? 0 : akh, 0.31)
+    // ISN -> BiT candidate (PRW004 / CB4203) -> inhibitory IPC input.
+    // A tonic glucose-dependent input to PRW075 is a testable assumption.
+    this.isn.fill(cut.ISN ? 0 : clip(h.akh))
+    const drive =
+      dot(weights['isn>prwIn'][0], this.isn) / 442 + (0.2 * dot(weights['prw>prwIn'][0], this.prw)) / 346
+    this.prwIn[0] = cut.BiT ? 0 : relax(this.prwIn[0], clip(drive), 0.072)
+    for (let i = 0; i < this.prw.length; i++) {
+      const u = 0.23 + 0.78 * this.glucose + dot(weights['prwIn>prw'][i], this.prwIn) / 350
+      this.prw[i] = cut.PRW075 ? 0 : relax(this.prw[i], clip(u), 0.11)
+    }
+    for (let i = 0; i < this.ipc.length; i++) {
+      const current = dot(weights['prw>ipc'][i], this.prw) + dot(weights['prwIn>ipc'][i], this.prwIn) * 0.68
+      const gated = clip(current / 134 + 0.15 * this.glucose)
+      this.ipc[i] = cut.IPC ? 0 : relax(this.ipc[i], gated, 0.16)
+    }
+    this.insulin = relax(this.insulin, mean(this.ipc), 0.13)
+    h.insulin = this.insulin
+    // Tyramine in fed-relative units. The experimentally reported ~30% drop
+    // constrains endpoints only. Receptor input uses the dynamic range.
+    this.tdc = relax(this.tdc, clip((available - 0.35) * 2.3 + (0.66 * absorbed) / dt), 0.18)
+    h.tyramine = relax(h.tyramine, cut.Tdc2 ? 0 : this.tdc, 0.16)
+    h.dh31 = relax(h.dh31, clip(a.protein * 2), 0.2)
+    h.sp *= exp(-dt / 16)
+    h.satiety *= exp(-dt / 12)
+    h.load = relax(h.load, a.fertile * clip((a.e - 0.12) * 4), 0.36)
+  }
+}

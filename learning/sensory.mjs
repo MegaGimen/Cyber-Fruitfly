@@ -7,7 +7,7 @@ export function sensoryTrain(kc,us,cut={},repeats=3,m=new Memory(),delay=.1){
  fly.e=.31
  const sense=w.sense.bind(w)
  let trace=silence,sweet=0,expansion=0
- w.sense=a=>({...sense(a),sweet,expansion})
+ w.sense=a=>({...sense(a),sweet,expansion,expandL:expansion,expandR:expansion})
  fly.brain.memory={sample(s,h,c,dt){
    m.tick(trace,fly.brain.mn,fly.brain.gf,dt,{feedback:true,...c})
    return 0

@@ -1,0 +1,2511 @@
+{
+  "summary": [
+    {
+      "degrees": 15,
+      "cut": "intact",
+      "turn150": 11.9539484,
+      "error": 4.7230451,
+      "aligned": 16
+    },
+    {
+      "degrees": 15,
+      "cut": "AOTU019",
+      "turn150": 0.0036165,
+      "error": 25.8640799,
+      "aligned": 8
+    },
+    {
+      "degrees": 15,
+      "cut": "AOTU025",
+      "turn150": 11.9537754,
+      "error": 4.7228969,
+      "aligned": 16
+    },
+    {
+      "degrees": 15,
+      "cut": "track",
+      "turn150": 0.0007557,
+      "error": 31.4003967,
+      "aligned": 8
+    },
+    {
+      "degrees": 15,
+      "cut": "blind",
+      "turn150": 0,
+      "error": 23.3412098,
+      "aligned": 9
+    },
+    {
+      "degrees": 45,
+      "cut": "intact",
+      "turn150": 11.823287,
+      "error": 5.0330227,
+      "aligned": 16
+    },
+    {
+      "degrees": 45,
+      "cut": "AOTU019",
+      "turn150": 3.2102064,
+      "error": 40.7513225,
+      "aligned": 0
+    },
+    {
+      "degrees": 45,
+      "cut": "AOTU025",
+      "turn150": 11.1130474,
+      "error": 5.062142,
+      "aligned": 16
+    },
+    {
+      "degrees": 45,
+      "cut": "track",
+      "turn150": 3e-7,
+      "error": 74.2285593,
+      "aligned": 0
+    },
+    {
+      "degrees": 45,
+      "cut": "blind",
+      "turn150": 0,
+      "error": 53.816046,
+      "aligned": 0
+    },
+    {
+      "degrees": 75,
+      "cut": "intact",
+      "turn150": 11.9983895,
+      "error": 9.2414754,
+      "aligned": 16
+    },
+    {
+      "degrees": 75,
+      "cut": "AOTU019",
+      "turn150": 9.0006821,
+      "error": 40.8361654,
+      "aligned": 0
+    },
+    {
+      "degrees": 75,
+      "cut": "AOTU025",
+      "turn150": 7.7560359,
+      "error": 16.9689145,
+      "aligned": 16
+    },
+    {
+      "degrees": 75,
+      "cut": "track",
+      "turn150": 0.000001,
+      "error": 101.109232,
+      "aligned": 0
+    },
+    {
+      "degrees": 75,
+      "cut": "blind",
+      "turn150": 0,
+      "error": 85.9423093,
+      "aligned": 0
+    }
+  ],
+  "trials": [
+    {
+      "seed": 33199,
+      "speed": 7,
+      "degrees": 15,
+      "side": -1,
+      "cut": "intact",
+      "turn150": 14.4470509,
+      "error": 4.5472573,
+      "first": 70
+    },
+    {
+      "seed": 33199,
+      "speed": 7,
+      "degrees": 15,
+      "side": -1,
+      "cut": "AOTU019",
+      "turn150": 4.7975501,
+      "error": 11.2031505,
+      "first": 160
+    },
+    {
+      "seed": 33199,
+      "speed": 7,
+      "degrees": 15,
+      "side": -1,
+      "cut": "AOTU025",
+      "turn150": 14.4470509,
+      "error": 4.5472423,
+      "first": 70
+    },
+    {
+      "seed": 33199,
+      "speed": 7,
+      "degrees": 15,
+      "side": -1,
+      "cut": "track",
+      "turn150": 4.7975501,
+      "error": 11.2082085,
+      "first": 160
+    },
+    {
+      "seed": 33199,
+      "speed": 7,
+      "degrees": 15,
+      "side": -1,
+      "cut": "blind",
+      "turn150": 3.6560473,
+      "error": 24.3120916,
+      "first": 190
+    },
+    {
+      "seed": 33199,
+      "speed": 7,
+      "degrees": 15,
+      "side": 1,
+      "cut": "intact",
+      "turn150": 9.5620512,
+      "error": 5.8060354,
+      "first": 120
+    },
+    {
+      "seed": 33199,
+      "speed": 7,
+      "degrees": 15,
+      "side": 1,
+      "cut": "AOTU019",
+      "turn150": -4.7908524,
+      "error": 34.6092162,
+      "first": null
+    },
+    {
+      "seed": 33199,
+      "speed": 7,
+      "degrees": 15,
+      "side": 1,
+      "cut": "AOTU025",
+      "turn150": 9.5616982,
+      "error": 5.8057559,
+      "first": 120
+    },
+    {
+      "seed": 33199,
+      "speed": 7,
+      "degrees": 15,
+      "side": 1,
+      "cut": "track",
+      "turn150": -4.7960719,
+      "error": 46.0807691,
+      "first": null
+    },
+    {
+      "seed": 33199,
+      "speed": 7,
+      "degrees": 15,
+      "side": 1,
+      "cut": "blind",
+      "turn150": -3.6560473,
+      "error": 13.20087,
+      "first": 340
+    },
+    {
+      "seed": 33199,
+      "speed": 7,
+      "degrees": 45,
+      "side": -1,
+      "cut": "intact",
+      "turn150": 14.5441197,
+      "error": 4.2829127,
+      "first": 260
+    },
+    {
+      "seed": 33199,
+      "speed": 7,
+      "degrees": 45,
+      "side": -1,
+      "cut": "AOTU019",
+      "turn150": 7.016341,
+      "error": 50.393951,
+      "first": null
+    },
+    {
+      "seed": 33199,
+      "speed": 7,
+      "degrees": 45,
+      "side": -1,
+      "cut": "AOTU025",
+      "turn150": 14.0015299,
+      "error": 2.3862752,
+      "first": 270
+    },
+    {
+      "seed": 33199,
+      "speed": 7,
+      "degrees": 45,
+      "side": -1,
+      "cut": "track",
+      "turn150": 4.7960711,
+      "error": 72.4094388,
+      "first": null
+    },
+    {
+      "seed": 33199,
+      "speed": 7,
+      "degrees": 45,
+      "side": -1,
+      "cut": "blind",
+      "turn150": 3.6560473,
+      "error": 59.6083777,
+      "first": null
+    },
+    {
+      "seed": 33199,
+      "speed": 7,
+      "degrees": 45,
+      "side": 1,
+      "cut": "intact",
+      "turn150": 9.2153277,
+      "error": 3.5498952,
+      "first": 360
+    },
+    {
+      "seed": 33199,
+      "speed": 7,
+      "degrees": 45,
+      "side": 1,
+      "cut": "AOTU019",
+      "turn150": -0.5168426,
+      "error": 32.9437245,
+      "first": null
+    },
+    {
+      "seed": 33199,
+      "speed": 7,
+      "degrees": 45,
+      "side": 1,
+      "cut": "AOTU025",
+      "turn150": 8.3856028,
+      "error": 3.578148,
+      "first": 390
+    },
+    {
+      "seed": 33199,
+      "speed": 7,
+      "degrees": 45,
+      "side": 1,
+      "cut": "track",
+      "turn150": -4.7960712,
+      "error": 77.7664485,
+      "first": null
+    },
+    {
+      "seed": 33199,
+      "speed": 7,
+      "degrees": 45,
+      "side": 1,
+      "cut": "blind",
+      "turn150": -3.6560473,
+      "error": 49.4040376,
+      "first": null
+    },
+    {
+      "seed": 33199,
+      "speed": 7,
+      "degrees": 75,
+      "side": -1,
+      "cut": "intact",
+      "turn150": 14.8600078,
+      "error": 4.8357135,
+      "first": 400
+    },
+    {
+      "seed": 33199,
+      "speed": 7,
+      "degrees": 75,
+      "side": -1,
+      "cut": "AOTU019",
+      "turn150": 12.0629561,
+      "error": 45.7717729,
+      "first": null
+    },
+    {
+      "seed": 33199,
+      "speed": 7,
+      "degrees": 75,
+      "side": -1,
+      "cut": "AOTU025",
+      "turn150": 11.3869723,
+      "error": 7.4226975,
+      "first": 490
+    },
+    {
+      "seed": 33199,
+      "speed": 7,
+      "degrees": 75,
+      "side": -1,
+      "cut": "track",
+      "turn150": 4.7960721,
+      "error": 88.7558247,
+      "first": null
+    },
+    {
+      "seed": 33199,
+      "speed": 7,
+      "degrees": 75,
+      "side": -1,
+      "cut": "blind",
+      "turn150": 3.6560473,
+      "error": 91.2045416,
+      "first": null
+    },
+    {
+      "seed": 33199,
+      "speed": 7,
+      "degrees": 75,
+      "side": 1,
+      "cut": "intact",
+      "turn150": 9.2967876,
+      "error": 12.3494931,
+      "first": 550
+    },
+    {
+      "seed": 33199,
+      "speed": 7,
+      "degrees": 75,
+      "side": 1,
+      "cut": "AOTU019",
+      "turn150": 6.095405,
+      "error": 34.2093414,
+      "first": null
+    },
+    {
+      "seed": 33199,
+      "speed": 7,
+      "degrees": 75,
+      "side": 1,
+      "cut": "AOTU025",
+      "turn150": 4.2564269,
+      "error": 26.0724774,
+      "first": 630
+    },
+    {
+      "seed": 33199,
+      "speed": 7,
+      "degrees": 75,
+      "side": 1,
+      "cut": "track",
+      "turn150": -4.7960718,
+      "error": 109.4751625,
+      "first": null
+    },
+    {
+      "seed": 33199,
+      "speed": 7,
+      "degrees": 75,
+      "side": 1,
+      "cut": "blind",
+      "turn150": -3.6560473,
+      "error": 82.0649532,
+      "first": null
+    },
+    {
+      "seed": 83944,
+      "speed": 7.8571429,
+      "degrees": 15,
+      "side": -1,
+      "cut": "intact",
+      "turn150": 14.4173359,
+      "error": 2.6478419,
+      "first": 70
+    },
+    {
+      "seed": 83944,
+      "speed": 7.8571429,
+      "degrees": 15,
+      "side": -1,
+      "cut": "AOTU019",
+      "turn150": 4.9128344,
+      "error": 9.7657517,
+      "first": 160
+    },
+    {
+      "seed": 83944,
+      "speed": 7.8571429,
+      "degrees": 15,
+      "side": -1,
+      "cut": "AOTU025",
+      "turn150": 14.4173359,
+      "error": 2.6477361,
+      "first": 70
+    },
+    {
+      "seed": 83944,
+      "speed": 7.8571429,
+      "degrees": 15,
+      "side": -1,
+      "cut": "track",
+      "turn150": 4.9128344,
+      "error": 9.7673868,
+      "first": 160
+    },
+    {
+      "seed": 83944,
+      "speed": 7.8571429,
+      "degrees": 15,
+      "side": -1,
+      "cut": "blind",
+      "turn150": 7.8086065,
+      "error": 6.811486,
+      "first": 80
+    },
+    {
+      "seed": 83944,
+      "speed": 7.8571429,
+      "degrees": 15,
+      "side": 1,
+      "cut": "intact",
+      "turn150": 9.4669938,
+      "error": 6.1618571,
+      "first": 120
+    },
+    {
+      "seed": 83944,
+      "speed": 7.8571429,
+      "degrees": 15,
+      "side": 1,
+      "cut": "AOTU019",
+      "turn150": -4.9044806,
+      "error": 34.500957,
+      "first": null
+    },
+    {
+      "seed": 83944,
+      "speed": 7.8571429,
+      "degrees": 15,
+      "side": 1,
+      "cut": "AOTU025",
+      "turn150": 9.4666508,
+      "error": 6.1615882,
+      "first": 120
+    },
+    {
+      "seed": 83944,
+      "speed": 7.8571429,
+      "degrees": 15,
+      "side": 1,
+      "cut": "track",
+      "turn150": -4.9116217,
+      "error": 43.0900982,
+      "first": null
+    },
+    {
+      "seed": 83944,
+      "speed": 7.8571429,
+      "degrees": 15,
+      "side": 1,
+      "cut": "blind",
+      "turn150": -7.8086065,
+      "error": 44.1782019,
+      "first": null
+    },
+    {
+      "seed": 83944,
+      "speed": 7.8571429,
+      "degrees": 45,
+      "side": -1,
+      "cut": "intact",
+      "turn150": 14.4787552,
+      "error": 2.8689939,
+      "first": 260
+    },
+    {
+      "seed": 83944,
+      "speed": 7.8571429,
+      "degrees": 45,
+      "side": -1,
+      "cut": "AOTU019",
+      "turn150": 7.1493039,
+      "error": 51.7688249,
+      "first": null
+    },
+    {
+      "seed": 83944,
+      "speed": 7.8571429,
+      "degrees": 45,
+      "side": -1,
+      "cut": "AOTU025",
+      "turn150": 13.9401974,
+      "error": 2.9234104,
+      "first": 260
+    },
+    {
+      "seed": 83944,
+      "speed": 7.8571429,
+      "degrees": 45,
+      "side": -1,
+      "cut": "track",
+      "turn150": 4.9116224,
+      "error": 71.7352103,
+      "first": null
+    },
+    {
+      "seed": 83944,
+      "speed": 7.8571429,
+      "degrees": 45,
+      "side": -1,
+      "cut": "blind",
+      "turn150": 7.8086065,
+      "error": 30.5256155,
+      "first": null
+    },
+    {
+      "seed": 83944,
+      "speed": 7.8571429,
+      "degrees": 45,
+      "side": 1,
+      "cut": "intact",
+      "turn150": 9.1311157,
+      "error": 4.2918994,
+      "first": 370
+    },
+    {
+      "seed": 83944,
+      "speed": 7.8571429,
+      "degrees": 45,
+      "side": 1,
+      "cut": "AOTU019",
+      "turn150": -0.7248371,
+      "error": 30.7544432,
+      "first": null
+    },
+    {
+      "seed": 83944,
+      "speed": 7.8571429,
+      "degrees": 45,
+      "side": 1,
+      "cut": "AOTU025",
+      "turn150": 8.2969706,
+      "error": 6.1152293,
+      "first": 410
+    },
+    {
+      "seed": 83944,
+      "speed": 7.8571429,
+      "degrees": 45,
+      "side": 1,
+      "cut": "track",
+      "turn150": -4.9116209,
+      "error": 80.0834036,
+      "first": null
+    },
+    {
+      "seed": 83944,
+      "speed": 7.8571429,
+      "degrees": 45,
+      "side": 1,
+      "cut": "blind",
+      "turn150": -7.8086065,
+      "error": 78.3533966,
+      "first": null
+    },
+    {
+      "seed": 83944,
+      "speed": 7.8571429,
+      "degrees": 75,
+      "side": -1,
+      "cut": "intact",
+      "turn150": 14.7935968,
+      "error": 6.4742143,
+      "first": 400
+    },
+    {
+      "seed": 83944,
+      "speed": 7.8571429,
+      "degrees": 75,
+      "side": -1,
+      "cut": "AOTU019",
+      "turn150": 12.0152997,
+      "error": 51.6250823,
+      "first": null
+    },
+    {
+      "seed": 83944,
+      "speed": 7.8571429,
+      "degrees": 75,
+      "side": -1,
+      "cut": "AOTU025",
+      "turn150": 11.387076,
+      "error": 8.3058802,
+      "first": 490
+    },
+    {
+      "seed": 83944,
+      "speed": 7.8571429,
+      "degrees": 75,
+      "side": -1,
+      "cut": "track",
+      "turn150": 4.9116241,
+      "error": 87.0469815,
+      "first": null
+    },
+    {
+      "seed": 83944,
+      "speed": 7.8571429,
+      "degrees": 75,
+      "side": -1,
+      "cut": "blind",
+      "turn150": 7.8086065,
+      "error": 64.6113384,
+      "first": null
+    },
+    {
+      "seed": 83944,
+      "speed": 7.8571429,
+      "degrees": 75,
+      "side": 1,
+      "cut": "intact",
+      "turn150": 9.2148412,
+      "error": 12.6546132,
+      "first": 550
+    },
+    {
+      "seed": 83944,
+      "speed": 7.8571429,
+      "degrees": 75,
+      "side": 1,
+      "cut": "AOTU019",
+      "turn150": 5.9896463,
+      "error": 32.7140709,
+      "first": null
+    },
+    {
+      "seed": 83944,
+      "speed": 7.8571429,
+      "degrees": 75,
+      "side": 1,
+      "cut": "AOTU025",
+      "turn150": 4.115747,
+      "error": 26.4578297,
+      "first": 640
+    },
+    {
+      "seed": 83944,
+      "speed": 7.8571429,
+      "degrees": 75,
+      "side": 1,
+      "cut": "track",
+      "turn150": -4.911621,
+      "error": 111.0926293,
+      "first": null
+    },
+    {
+      "seed": 83944,
+      "speed": 7.8571429,
+      "degrees": 75,
+      "side": 1,
+      "cut": "blind",
+      "turn150": -7.8086065,
+      "error": 108.73551,
+      "first": null
+    },
+    {
+      "seed": 94441,
+      "speed": 8.7142857,
+      "degrees": 15,
+      "side": -1,
+      "cut": "intact",
+      "turn150": 14.4573756,
+      "error": 3.1610814,
+      "first": 70
+    },
+    {
+      "seed": 94441,
+      "speed": 8.7142857,
+      "degrees": 15,
+      "side": -1,
+      "cut": "AOTU019",
+      "turn150": 4.9993466,
+      "error": 10.1996256,
+      "first": 140
+    },
+    {
+      "seed": 94441,
+      "speed": 8.7142857,
+      "degrees": 15,
+      "side": -1,
+      "cut": "AOTU025",
+      "turn150": 14.4573756,
+      "error": 3.1610275,
+      "first": 70
+    },
+    {
+      "seed": 94441,
+      "speed": 8.7142857,
+      "degrees": 15,
+      "side": -1,
+      "cut": "track",
+      "turn150": 4.9993466,
+      "error": 10.2030366,
+      "first": 140
+    },
+    {
+      "seed": 94441,
+      "speed": 8.7142857,
+      "degrees": 15,
+      "side": -1,
+      "cut": "blind",
+      "turn150": 10.2294991,
+      "error": 7.7902413,
+      "first": 80
+    },
+    {
+      "seed": 94441,
+      "speed": 8.7142857,
+      "degrees": 15,
+      "side": 1,
+      "cut": "intact",
+      "turn150": 9.4250409,
+      "error": 6.4741985,
+      "first": 120
+    },
+    {
+      "seed": 94441,
+      "speed": 8.7142857,
+      "degrees": 15,
+      "side": 1,
+      "cut": "AOTU019",
+      "turn150": -4.9922589,
+      "error": 34.1857507,
+      "first": null
+    },
+    {
+      "seed": 94441,
+      "speed": 8.7142857,
+      "degrees": 15,
+      "side": 1,
+      "cut": "AOTU025",
+      "turn150": 9.4246948,
+      "error": 6.4739127,
+      "first": 120
+    },
+    {
+      "seed": 94441,
+      "speed": 8.7142857,
+      "degrees": 15,
+      "side": 1,
+      "cut": "track",
+      "turn150": -4.9981013,
+      "error": 46.4388824,
+      "first": null
+    },
+    {
+      "seed": 94441,
+      "speed": 8.7142857,
+      "degrees": 15,
+      "side": 1,
+      "cut": "blind",
+      "turn150": -10.2294991,
+      "error": 29.4011657,
+      "first": null
+    },
+    {
+      "seed": 94441,
+      "speed": 8.7142857,
+      "degrees": 45,
+      "side": -1,
+      "cut": "intact",
+      "turn150": 14.5280061,
+      "error": 2.9221448,
+      "first": 260
+    },
+    {
+      "seed": 94441,
+      "speed": 8.7142857,
+      "degrees": 45,
+      "side": -1,
+      "cut": "AOTU019",
+      "turn150": 7.1851445,
+      "error": 51.4405671,
+      "first": null
+    },
+    {
+      "seed": 94441,
+      "speed": 8.7142857,
+      "degrees": 45,
+      "side": -1,
+      "cut": "AOTU025",
+      "turn150": 13.9931196,
+      "error": 2.7455045,
+      "first": 260
+    },
+    {
+      "seed": 94441,
+      "speed": 8.7142857,
+      "degrees": 45,
+      "side": -1,
+      "cut": "track",
+      "turn150": 4.9981035,
+      "error": 73.0192393,
+      "first": null
+    },
+    {
+      "seed": 94441,
+      "speed": 8.7142857,
+      "degrees": 45,
+      "side": -1,
+      "cut": "blind",
+      "turn150": 10.2294991,
+      "error": 44.528934,
+      "first": null
+    },
+    {
+      "seed": 94441,
+      "speed": 8.7142857,
+      "degrees": 45,
+      "side": 1,
+      "cut": "intact",
+      "turn150": 9.0788896,
+      "error": 3.977188,
+      "first": 370
+    },
+    {
+      "seed": 94441,
+      "speed": 8.7142857,
+      "degrees": 45,
+      "side": 1,
+      "cut": "AOTU019",
+      "turn150": -0.8601776,
+      "error": 29.7447892,
+      "first": null
+    },
+    {
+      "seed": 94441,
+      "speed": 8.7142857,
+      "degrees": 45,
+      "side": 1,
+      "cut": "AOTU025",
+      "turn150": 8.2228836,
+      "error": 5.4765431,
+      "first": 410
+    },
+    {
+      "seed": 94441,
+      "speed": 8.7142857,
+      "degrees": 45,
+      "side": 1,
+      "cut": "track",
+      "turn150": -4.9981026,
+      "error": 79.1257391,
+      "first": null
+    },
+    {
+      "seed": 94441,
+      "speed": 8.7142857,
+      "degrees": 45,
+      "side": 1,
+      "cut": "blind",
+      "turn150": -10.2294991,
+      "error": 63.8360223,
+      "first": null
+    },
+    {
+      "seed": 94441,
+      "speed": 8.7142857,
+      "degrees": 75,
+      "side": -1,
+      "cut": "intact",
+      "turn150": 14.8406728,
+      "error": 4.9771024,
+      "first": 400
+    },
+    {
+      "seed": 94441,
+      "speed": 8.7142857,
+      "degrees": 75,
+      "side": -1,
+      "cut": "AOTU019",
+      "turn150": 12.0815466,
+      "error": 51.5981801,
+      "first": null
+    },
+    {
+      "seed": 94441,
+      "speed": 8.7142857,
+      "degrees": 75,
+      "side": -1,
+      "cut": "AOTU025",
+      "turn150": 11.4569671,
+      "error": 8.5927657,
+      "first": 490
+    },
+    {
+      "seed": 94441,
+      "speed": 8.7142857,
+      "degrees": 75,
+      "side": -1,
+      "cut": "track",
+      "turn150": 4.9981002,
+      "error": 86.6752663,
+      "first": null
+    },
+    {
+      "seed": 94441,
+      "speed": 8.7142857,
+      "degrees": 75,
+      "side": -1,
+      "cut": "blind",
+      "turn150": 10.2294991,
+      "error": 78.0569849,
+      "first": null
+    },
+    {
+      "seed": 94441,
+      "speed": 8.7142857,
+      "degrees": 75,
+      "side": 1,
+      "cut": "intact",
+      "turn150": 9.1544183,
+      "error": 12.8313383,
+      "first": 550
+    },
+    {
+      "seed": 94441,
+      "speed": 8.7142857,
+      "degrees": 75,
+      "side": 1,
+      "cut": "AOTU019",
+      "turn150": 6.0674169,
+      "error": 30.7680952,
+      "first": null
+    },
+    {
+      "seed": 94441,
+      "speed": 8.7142857,
+      "degrees": 75,
+      "side": 1,
+      "cut": "AOTU025",
+      "turn150": 4.0097973,
+      "error": 24.2769622,
+      "first": 630
+    },
+    {
+      "seed": 94441,
+      "speed": 8.7142857,
+      "degrees": 75,
+      "side": 1,
+      "cut": "track",
+      "turn150": -4.9981016,
+      "error": 110.4732417,
+      "first": null
+    },
+    {
+      "seed": 94441,
+      "speed": 8.7142857,
+      "degrees": 75,
+      "side": 1,
+      "cut": "blind",
+      "turn150": -10.2294991,
+      "error": 94.6061799,
+      "first": null
+    },
+    {
+      "seed": 42637,
+      "speed": 9.5714286,
+      "degrees": 15,
+      "side": -1,
+      "cut": "intact",
+      "turn150": 14.3712919,
+      "error": 3.194621,
+      "first": 70
+    },
+    {
+      "seed": 42637,
+      "speed": 9.5714286,
+      "degrees": 15,
+      "side": -1,
+      "cut": "AOTU019",
+      "turn150": 4.8062514,
+      "error": 20.1186456,
+      "first": 160
+    },
+    {
+      "seed": 42637,
+      "speed": 9.5714286,
+      "degrees": 15,
+      "side": -1,
+      "cut": "AOTU025",
+      "turn150": 14.3712919,
+      "error": 3.1945667,
+      "first": 70
+    },
+    {
+      "seed": 42637,
+      "speed": 9.5714286,
+      "degrees": 15,
+      "side": -1,
+      "cut": "track",
+      "turn150": 4.8062514,
+      "error": 20.3026454,
+      "first": 160
+    },
+    {
+      "seed": 42637,
+      "speed": 9.5714286,
+      "degrees": 15,
+      "side": -1,
+      "cut": "blind",
+      "turn150": 6.1792018,
+      "error": 8.5682625,
+      "first": 140
+    },
+    {
+      "seed": 42637,
+      "speed": 9.5714286,
+      "degrees": 15,
+      "side": 1,
+      "cut": "intact",
+      "turn150": 9.528931,
+      "error": 5.8220131,
+      "first": 120
+    },
+    {
+      "seed": 42637,
+      "speed": 9.5714286,
+      "degrees": 15,
+      "side": 1,
+      "cut": "AOTU019",
+      "turn150": -4.7982486,
+      "error": 29.9470098,
+      "first": null
+    },
+    {
+      "seed": 42637,
+      "speed": 9.5714286,
+      "degrees": 15,
+      "side": 1,
+      "cut": "AOTU025",
+      "turn150": 9.5285904,
+      "error": 5.8217602,
+      "first": 120
+    },
+    {
+      "seed": 42637,
+      "speed": 9.5714286,
+      "degrees": 15,
+      "side": 1,
+      "cut": "track",
+      "turn150": -4.8047205,
+      "error": 38.6096399,
+      "first": null
+    },
+    {
+      "seed": 42637,
+      "speed": 9.5714286,
+      "degrees": 15,
+      "side": 1,
+      "cut": "blind",
+      "turn150": -6.1792018,
+      "error": 28.6843217,
+      "first": null
+    },
+    {
+      "seed": 42637,
+      "speed": 9.5714286,
+      "degrees": 45,
+      "side": -1,
+      "cut": "intact",
+      "turn150": 14.4307644,
+      "error": 2.8092876,
+      "first": 260
+    },
+    {
+      "seed": 42637,
+      "speed": 9.5714286,
+      "degrees": 45,
+      "side": -1,
+      "cut": "AOTU019",
+      "turn150": 7.0591298,
+      "error": 51.7532963,
+      "first": null
+    },
+    {
+      "seed": 42637,
+      "speed": 9.5714286,
+      "degrees": 45,
+      "side": -1,
+      "cut": "AOTU025",
+      "turn150": 13.8887354,
+      "error": 2.4057906,
+      "first": 260
+    },
+    {
+      "seed": 42637,
+      "speed": 9.5714286,
+      "degrees": 45,
+      "side": -1,
+      "cut": "track",
+      "turn150": 4.8047205,
+      "error": 72.7829758,
+      "first": null
+    },
+    {
+      "seed": 42637,
+      "speed": 9.5714286,
+      "degrees": 45,
+      "side": -1,
+      "cut": "blind",
+      "turn150": 6.1792018,
+      "error": 45.1221981,
+      "first": null
+    },
+    {
+      "seed": 42637,
+      "speed": 9.5714286,
+      "degrees": 45,
+      "side": 1,
+      "cut": "intact",
+      "turn150": 9.19334,
+      "error": 7.5779368,
+      "first": 370
+    },
+    {
+      "seed": 42637,
+      "speed": 9.5714286,
+      "degrees": 45,
+      "side": 1,
+      "cut": "AOTU019",
+      "turn150": -0.6045424,
+      "error": 29.6542956,
+      "first": null
+    },
+    {
+      "seed": 42637,
+      "speed": 9.5714286,
+      "degrees": 45,
+      "side": 1,
+      "cut": "AOTU025",
+      "turn150": 8.3601147,
+      "error": 7.1354881,
+      "first": 410
+    },
+    {
+      "seed": 42637,
+      "speed": 9.5714286,
+      "degrees": 45,
+      "side": 1,
+      "cut": "track",
+      "turn150": -4.8047194,
+      "error": 81.0959611,
+      "first": null
+    },
+    {
+      "seed": 42637,
+      "speed": 9.5714286,
+      "degrees": 45,
+      "side": 1,
+      "cut": "blind",
+      "turn150": -6.1792018,
+      "error": 63.3646582,
+      "first": null
+    },
+    {
+      "seed": 42637,
+      "speed": 9.5714286,
+      "degrees": 75,
+      "side": -1,
+      "cut": "intact",
+      "turn150": 14.6721108,
+      "error": 4.1783099,
+      "first": 400
+    },
+    {
+      "seed": 42637,
+      "speed": 9.5714286,
+      "degrees": 75,
+      "side": -1,
+      "cut": "AOTU019",
+      "turn150": 11.9533866,
+      "error": 50.6854745,
+      "first": null
+    },
+    {
+      "seed": 42637,
+      "speed": 9.5714286,
+      "degrees": 75,
+      "side": -1,
+      "cut": "AOTU025",
+      "turn150": 11.3129742,
+      "error": 8.5842267,
+      "first": 480
+    },
+    {
+      "seed": 42637,
+      "speed": 9.5714286,
+      "degrees": 75,
+      "side": -1,
+      "cut": "track",
+      "turn150": 4.8047233,
+      "error": 95.1239258,
+      "first": null
+    },
+    {
+      "seed": 42637,
+      "speed": 9.5714286,
+      "degrees": 75,
+      "side": -1,
+      "cut": "blind",
+      "turn150": 6.1792018,
+      "error": 78.3782449,
+      "first": null
+    },
+    {
+      "seed": 42637,
+      "speed": 9.5714286,
+      "degrees": 75,
+      "side": 1,
+      "cut": "intact",
+      "turn150": 9.2763644,
+      "error": 13.0891128,
+      "first": 540
+    },
+    {
+      "seed": 42637,
+      "speed": 9.5714286,
+      "degrees": 75,
+      "side": 1,
+      "cut": "AOTU019",
+      "turn150": 5.9930779,
+      "error": 31.4618143,
+      "first": null
+    },
+    {
+      "seed": 42637,
+      "speed": 9.5714286,
+      "degrees": 75,
+      "side": 1,
+      "cut": "AOTU025",
+      "turn150": 4.2021141,
+      "error": 23.8997097,
+      "first": 620
+    },
+    {
+      "seed": 42637,
+      "speed": 9.5714286,
+      "degrees": 75,
+      "side": 1,
+      "cut": "track",
+      "turn150": -4.8047198,
+      "error": 107.2871923,
+      "first": null
+    },
+    {
+      "seed": 42637,
+      "speed": 9.5714286,
+      "degrees": 75,
+      "side": 1,
+      "cut": "blind",
+      "turn150": -6.1792018,
+      "error": 94.3906708,
+      "first": null
+    },
+    {
+      "seed": 58197,
+      "speed": 10.4285714,
+      "degrees": 15,
+      "side": -1,
+      "cut": "intact",
+      "turn150": 14.2908968,
+      "error": 3.1638615,
+      "first": 70
+    },
+    {
+      "seed": 58197,
+      "speed": 10.4285714,
+      "degrees": 15,
+      "side": -1,
+      "cut": "AOTU019",
+      "turn150": 4.6360328,
+      "error": 25.7132186,
+      "first": 160
+    },
+    {
+      "seed": 58197,
+      "speed": 10.4285714,
+      "degrees": 15,
+      "side": -1,
+      "cut": "AOTU025",
+      "turn150": 14.2908968,
+      "error": 3.1638172,
+      "first": 70
+    },
+    {
+      "seed": 58197,
+      "speed": 10.4285714,
+      "degrees": 15,
+      "side": -1,
+      "cut": "track",
+      "turn150": 4.6360328,
+      "error": 26.3915786,
+      "first": 160
+    },
+    {
+      "seed": 58197,
+      "speed": 10.4285714,
+      "degrees": 15,
+      "side": -1,
+      "cut": "blind",
+      "turn150": -0.8764012,
+      "error": 16.0622763,
+      "first": 620
+    },
+    {
+      "seed": 58197,
+      "speed": 10.4285714,
+      "degrees": 15,
+      "side": 1,
+      "cut": "intact",
+      "turn150": 9.6110604,
+      "error": 5.7756996,
+      "first": 120
+    },
+    {
+      "seed": 58197,
+      "speed": 10.4285714,
+      "degrees": 15,
+      "side": 1,
+      "cut": "AOTU019",
+      "turn150": -4.6290623,
+      "error": 32.2061073,
+      "first": null
+    },
+    {
+      "seed": 58197,
+      "speed": 10.4285714,
+      "degrees": 15,
+      "side": 1,
+      "cut": "AOTU025",
+      "turn150": 9.6107243,
+      "error": 5.7756211,
+      "first": 120
+    },
+    {
+      "seed": 58197,
+      "speed": 10.4285714,
+      "degrees": 15,
+      "side": 1,
+      "cut": "track",
+      "turn150": -4.6344924,
+      "error": 43.848239,
+      "first": null
+    },
+    {
+      "seed": 58197,
+      "speed": 10.4285714,
+      "degrees": 15,
+      "side": 1,
+      "cut": "blind",
+      "turn150": 0.8764012,
+      "error": 20.9376057,
+      "first": null
+    },
+    {
+      "seed": 58197,
+      "speed": 10.4285714,
+      "degrees": 45,
+      "side": -1,
+      "cut": "intact",
+      "turn150": 14.3596022,
+      "error": 2.5969368,
+      "first": 260
+    },
+    {
+      "seed": 58197,
+      "speed": 10.4285714,
+      "degrees": 45,
+      "side": -1,
+      "cut": "AOTU019",
+      "turn150": 6.9103139,
+      "error": 51.1675139,
+      "first": null
+    },
+    {
+      "seed": 58197,
+      "speed": 10.4285714,
+      "degrees": 45,
+      "side": -1,
+      "cut": "AOTU025",
+      "turn150": 13.7410373,
+      "error": 6.5633598,
+      "first": 270
+    },
+    {
+      "seed": 58197,
+      "speed": 10.4285714,
+      "degrees": 45,
+      "side": -1,
+      "cut": "track",
+      "turn150": 4.6344902,
+      "error": 70.3810652,
+      "first": null
+    },
+    {
+      "seed": 58197,
+      "speed": 10.4285714,
+      "degrees": 45,
+      "side": -1,
+      "cut": "blind",
+      "turn150": -0.8764012,
+      "error": 51.4687111,
+      "first": null
+    },
+    {
+      "seed": 58197,
+      "speed": 10.4285714,
+      "degrees": 45,
+      "side": 1,
+      "cut": "intact",
+      "turn150": 9.2754788,
+      "error": 8.7199358,
+      "first": 370
+    },
+    {
+      "seed": 58197,
+      "speed": 10.4285714,
+      "degrees": 45,
+      "side": 1,
+      "cut": "AOTU019",
+      "turn150": -0.3970594,
+      "error": 29.6660412,
+      "first": null
+    },
+    {
+      "seed": 58197,
+      "speed": 10.4285714,
+      "degrees": 45,
+      "side": 1,
+      "cut": "AOTU025",
+      "turn150": 8.3915645,
+      "error": 7.0210178,
+      "first": 410
+    },
+    {
+      "seed": 58197,
+      "speed": 10.4285714,
+      "degrees": 45,
+      "side": 1,
+      "cut": "track",
+      "turn150": -4.6344901,
+      "error": 76.5153547,
+      "first": null
+    },
+    {
+      "seed": 58197,
+      "speed": 10.4285714,
+      "degrees": 45,
+      "side": 1,
+      "cut": "blind",
+      "turn150": 0.8764012,
+      "error": 56.3615361,
+      "first": null
+    },
+    {
+      "seed": 58197,
+      "speed": 10.4285714,
+      "degrees": 75,
+      "side": -1,
+      "cut": "intact",
+      "turn150": 14.603828,
+      "error": 4.3147841,
+      "first": 400
+    },
+    {
+      "seed": 58197,
+      "speed": 10.4285714,
+      "degrees": 75,
+      "side": -1,
+      "cut": "AOTU019",
+      "turn150": 11.8531533,
+      "error": 51.0701515,
+      "first": null
+    },
+    {
+      "seed": 58197,
+      "speed": 10.4285714,
+      "degrees": 75,
+      "side": -1,
+      "cut": "AOTU025",
+      "turn150": 11.2056563,
+      "error": 8.5709587,
+      "first": 490
+    },
+    {
+      "seed": 58197,
+      "speed": 10.4285714,
+      "degrees": 75,
+      "side": -1,
+      "cut": "track",
+      "turn150": 4.6344966,
+      "error": 97.8730038,
+      "first": null
+    },
+    {
+      "seed": 58197,
+      "speed": 10.4285714,
+      "degrees": 75,
+      "side": -1,
+      "cut": "blind",
+      "turn150": -0.8764012,
+      "error": 83.5188953,
+      "first": null
+    },
+    {
+      "seed": 58197,
+      "speed": 10.4285714,
+      "degrees": 75,
+      "side": 1,
+      "cut": "intact",
+      "turn150": 9.3516162,
+      "error": 12.6944797,
+      "first": 530
+    },
+    {
+      "seed": 58197,
+      "speed": 10.4285714,
+      "degrees": 75,
+      "side": 1,
+      "cut": "AOTU019",
+      "turn150": 6.1332098,
+      "error": 29.2700734,
+      "first": null
+    },
+    {
+      "seed": 58197,
+      "speed": 10.4285714,
+      "degrees": 75,
+      "side": 1,
+      "cut": "AOTU025",
+      "turn150": 4.3763102,
+      "error": 25.0709624,
+      "first": 630
+    },
+    {
+      "seed": 58197,
+      "speed": 10.4285714,
+      "degrees": 75,
+      "side": 1,
+      "cut": "track",
+      "turn150": -4.6344914,
+      "error": 108.1393055,
+      "first": null
+    },
+    {
+      "seed": 58197,
+      "speed": 10.4285714,
+      "degrees": 75,
+      "side": 1,
+      "cut": "blind",
+      "turn150": 0.8764012,
+      "error": 88.4461546,
+      "first": null
+    },
+    {
+      "seed": 6781,
+      "speed": 11.2857143,
+      "degrees": 15,
+      "side": -1,
+      "cut": "intact",
+      "turn150": 14.3983238,
+      "error": 3.9639578,
+      "first": 70
+    },
+    {
+      "seed": 6781,
+      "speed": 11.2857143,
+      "degrees": 15,
+      "side": -1,
+      "cut": "AOTU019",
+      "turn150": 4.9560667,
+      "error": 24.4642097,
+      "first": 160
+    },
+    {
+      "seed": 6781,
+      "speed": 11.2857143,
+      "degrees": 15,
+      "side": -1,
+      "cut": "AOTU025",
+      "turn150": 14.3983238,
+      "error": 3.9638953,
+      "first": 70
+    },
+    {
+      "seed": 6781,
+      "speed": 11.2857143,
+      "degrees": 15,
+      "side": -1,
+      "cut": "track",
+      "turn150": 4.9560667,
+      "error": 24.8926736,
+      "first": 160
+    },
+    {
+      "seed": 6781,
+      "speed": 11.2857143,
+      "degrees": 15,
+      "side": -1,
+      "cut": "blind",
+      "turn150": 8.6917192,
+      "error": 13.2149986,
+      "first": 80
+    },
+    {
+      "seed": 6781,
+      "speed": 11.2857143,
+      "degrees": 15,
+      "side": 1,
+      "cut": "intact",
+      "turn150": 9.4411861,
+      "error": 6.193208,
+      "first": 120
+    },
+    {
+      "seed": 6781,
+      "speed": 11.2857143,
+      "degrees": 15,
+      "side": 1,
+      "cut": "AOTU019",
+      "turn150": -4.9492889,
+      "error": 32.916881,
+      "first": null
+    },
+    {
+      "seed": 6781,
+      "speed": 11.2857143,
+      "degrees": 15,
+      "side": 1,
+      "cut": "AOTU025",
+      "turn150": 9.4408425,
+      "error": 6.1931049,
+      "first": 120
+    },
+    {
+      "seed": 6781,
+      "speed": 11.2857143,
+      "degrees": 15,
+      "side": 1,
+      "cut": "track",
+      "turn150": -4.9546699,
+      "error": 43.0367073,
+      "first": null
+    },
+    {
+      "seed": 6781,
+      "speed": 11.2857143,
+      "degrees": 15,
+      "side": 1,
+      "cut": "blind",
+      "turn150": -8.6917192,
+      "error": 49.3506178,
+      "first": null
+    },
+    {
+      "seed": 6781,
+      "speed": 11.2857143,
+      "degrees": 45,
+      "side": -1,
+      "cut": "intact",
+      "turn150": 14.4977424,
+      "error": 4.7476813,
+      "first": 240
+    },
+    {
+      "seed": 6781,
+      "speed": 11.2857143,
+      "degrees": 45,
+      "side": -1,
+      "cut": "AOTU019",
+      "turn150": 7.1285982,
+      "error": 51.2480732,
+      "first": null
+    },
+    {
+      "seed": 6781,
+      "speed": 11.2857143,
+      "degrees": 45,
+      "side": -1,
+      "cut": "AOTU025",
+      "turn150": 13.9592566,
+      "error": 2.4097932,
+      "first": 260
+    },
+    {
+      "seed": 6781,
+      "speed": 11.2857143,
+      "degrees": 45,
+      "side": -1,
+      "cut": "track",
+      "turn150": 4.9546711,
+      "error": 69.8581392,
+      "first": null
+    },
+    {
+      "seed": 6781,
+      "speed": 11.2857143,
+      "degrees": 45,
+      "side": -1,
+      "cut": "blind",
+      "turn150": 8.6917192,
+      "error": 23.5094538,
+      "first": null
+    },
+    {
+      "seed": 6781,
+      "speed": 11.2857143,
+      "degrees": 45,
+      "side": 1,
+      "cut": "intact",
+      "turn150": 9.1033643,
+      "error": 6.6352067,
+      "first": 390
+    },
+    {
+      "seed": 6781,
+      "speed": 11.2857143,
+      "degrees": 45,
+      "side": 1,
+      "cut": "AOTU019",
+      "turn150": -0.7820966,
+      "error": 29.5645643,
+      "first": null
+    },
+    {
+      "seed": 6781,
+      "speed": 11.2857143,
+      "degrees": 45,
+      "side": 1,
+      "cut": "AOTU025",
+      "turn150": 8.2732806,
+      "error": 7.4652044,
+      "first": 390
+    },
+    {
+      "seed": 6781,
+      "speed": 11.2857143,
+      "degrees": 45,
+      "side": 1,
+      "cut": "track",
+      "turn150": -4.9546695,
+      "error": 80.6559083,
+      "first": null
+    },
+    {
+      "seed": 6781,
+      "speed": 11.2857143,
+      "degrees": 45,
+      "side": 1,
+      "cut": "blind",
+      "turn150": -8.6917192,
+      "error": 82.5108782,
+      "first": null
+    },
+    {
+      "seed": 6781,
+      "speed": 11.2857143,
+      "degrees": 75,
+      "side": -1,
+      "cut": "intact",
+      "turn150": 14.7381036,
+      "error": 4.6868187,
+      "first": 400
+    },
+    {
+      "seed": 6781,
+      "speed": 11.2857143,
+      "degrees": 75,
+      "side": -1,
+      "cut": "AOTU019",
+      "turn150": 12.0372861,
+      "error": 50.3553003,
+      "first": null
+    },
+    {
+      "seed": 6781,
+      "speed": 11.2857143,
+      "degrees": 75,
+      "side": -1,
+      "cut": "AOTU025",
+      "turn150": 11.4006301,
+      "error": 8.879025,
+      "first": 480
+    },
+    {
+      "seed": 6781,
+      "speed": 11.2857143,
+      "degrees": 75,
+      "side": -1,
+      "cut": "track",
+      "turn150": 4.9546726,
+      "error": 86.2524865,
+      "first": null
+    },
+    {
+      "seed": 6781,
+      "speed": 11.2857143,
+      "degrees": 75,
+      "side": -1,
+      "cut": "blind",
+      "turn150": 8.6917192,
+      "error": 57.8807321,
+      "first": null
+    },
+    {
+      "seed": 6781,
+      "speed": 11.2857143,
+      "degrees": 75,
+      "side": 1,
+      "cut": "intact",
+      "turn150": 9.1876336,
+      "error": 12.9297331,
+      "first": 530
+    },
+    {
+      "seed": 6781,
+      "speed": 11.2857143,
+      "degrees": 75,
+      "side": 1,
+      "cut": "AOTU019",
+      "turn150": 5.8138425,
+      "error": 31.7571833,
+      "first": null
+    },
+    {
+      "seed": 6781,
+      "speed": 11.2857143,
+      "degrees": 75,
+      "side": 1,
+      "cut": "AOTU025",
+      "turn150": 4.0735534,
+      "error": 25.1245981,
+      "first": 620
+    },
+    {
+      "seed": 6781,
+      "speed": 11.2857143,
+      "degrees": 75,
+      "side": 1,
+      "cut": "track",
+      "turn150": -4.9546691,
+      "error": 108.3165126,
+      "first": null
+    },
+    {
+      "seed": 6781,
+      "speed": 11.2857143,
+      "degrees": 75,
+      "side": 1,
+      "cut": "blind",
+      "turn150": -8.6917192,
+      "error": 112.4000099,
+      "first": null
+    },
+    {
+      "seed": 18699,
+      "speed": 12.1428571,
+      "degrees": 15,
+      "side": -1,
+      "cut": "intact",
+      "turn150": 14.4180816,
+      "error": 5.3042997,
+      "first": 70
+    },
+    {
+      "seed": 18699,
+      "speed": 12.1428571,
+      "degrees": 15,
+      "side": -1,
+      "cut": "AOTU019",
+      "turn150": 4.8577275,
+      "error": 23.8247859,
+      "first": 160
+    },
+    {
+      "seed": 18699,
+      "speed": 12.1428571,
+      "degrees": 15,
+      "side": -1,
+      "cut": "AOTU025",
+      "turn150": 14.4180816,
+      "error": 5.3042577,
+      "first": 70
+    },
+    {
+      "seed": 18699,
+      "speed": 12.1428571,
+      "degrees": 15,
+      "side": -1,
+      "cut": "track",
+      "turn150": 4.8577275,
+      "error": 24.097717,
+      "first": 160
+    },
+    {
+      "seed": 18699,
+      "speed": 12.1428571,
+      "degrees": 15,
+      "side": -1,
+      "cut": "blind",
+      "turn150": 6.0924838,
+      "error": 17.5082196,
+      "first": 140
+    },
+    {
+      "seed": 18699,
+      "speed": 12.1428571,
+      "degrees": 15,
+      "side": 1,
+      "cut": "intact",
+      "turn150": 9.5197979,
+      "error": 4.4309062,
+      "first": 120
+    },
+    {
+      "seed": 18699,
+      "speed": 12.1428571,
+      "degrees": 15,
+      "side": 1,
+      "cut": "AOTU019",
+      "turn150": -4.8511339,
+      "error": 31.546908,
+      "first": null
+    },
+    {
+      "seed": 18699,
+      "speed": 12.1428571,
+      "degrees": 15,
+      "side": 1,
+      "cut": "AOTU025",
+      "turn150": 9.5194433,
+      "error": 4.4307198,
+      "first": 120
+    },
+    {
+      "seed": 18699,
+      "speed": 12.1428571,
+      "degrees": 15,
+      "side": 1,
+      "cut": "track",
+      "turn150": -4.8558211,
+      "error": 45.2221674,
+      "first": null
+    },
+    {
+      "seed": 18699,
+      "speed": 12.1428571,
+      "degrees": 15,
+      "side": 1,
+      "cut": "blind",
+      "turn150": -6.0924838,
+      "error": 53.566787,
+      "first": null
+    },
+    {
+      "seed": 18699,
+      "speed": 12.1428571,
+      "degrees": 45,
+      "side": -1,
+      "cut": "intact",
+      "turn150": 14.5140738,
+      "error": 2.3211727,
+      "first": 260
+    },
+    {
+      "seed": 18699,
+      "speed": 12.1428571,
+      "degrees": 45,
+      "side": -1,
+      "cut": "AOTU019",
+      "turn150": 7.0124585,
+      "error": 51.1664949,
+      "first": null
+    },
+    {
+      "seed": 18699,
+      "speed": 12.1428571,
+      "degrees": 45,
+      "side": -1,
+      "cut": "AOTU025",
+      "turn150": 13.9727799,
+      "error": 5.6185148,
+      "first": 270
+    },
+    {
+      "seed": 18699,
+      "speed": 12.1428571,
+      "degrees": 45,
+      "side": -1,
+      "cut": "track",
+      "turn150": 4.8558211,
+      "error": 69.3314735,
+      "first": null
+    },
+    {
+      "seed": 18699,
+      "speed": 12.1428571,
+      "degrees": 45,
+      "side": -1,
+      "cut": "blind",
+      "turn150": 6.0924838,
+      "error": 19.0197383,
+      "first": null
+    },
+    {
+      "seed": 18699,
+      "speed": 12.1428571,
+      "degrees": 45,
+      "side": 1,
+      "cut": "intact",
+      "turn150": 9.1664998,
+      "error": 8.9641415,
+      "first": 370
+    },
+    {
+      "seed": 18699,
+      "speed": 12.1428571,
+      "degrees": 45,
+      "side": 1,
+      "cut": "AOTU019",
+      "turn150": -0.6396561,
+      "error": 30.1542067,
+      "first": null
+    },
+    {
+      "seed": 18699,
+      "speed": 12.1428571,
+      "degrees": 45,
+      "side": 1,
+      "cut": "AOTU025",
+      "turn150": 8.2466331,
+      "error": 6.5210942,
+      "first": 400
+    },
+    {
+      "seed": 18699,
+      "speed": 12.1428571,
+      "degrees": 45,
+      "side": 1,
+      "cut": "track",
+      "turn150": -4.855821,
+      "error": 72.7413695,
+      "first": null
+    },
+    {
+      "seed": 18699,
+      "speed": 12.1428571,
+      "degrees": 45,
+      "side": 1,
+      "cut": "blind",
+      "turn150": -6.0924838,
+      "error": 86.796036,
+      "first": null
+    },
+    {
+      "seed": 18699,
+      "speed": 12.1428571,
+      "degrees": 75,
+      "side": -1,
+      "cut": "intact",
+      "turn150": 14.7681824,
+      "error": 4.8987672,
+      "first": 400
+    },
+    {
+      "seed": 18699,
+      "speed": 12.1428571,
+      "degrees": 75,
+      "side": -1,
+      "cut": "AOTU019",
+      "turn150": 12.042217,
+      "error": 50.5471724,
+      "first": null
+    },
+    {
+      "seed": 18699,
+      "speed": 12.1428571,
+      "degrees": 75,
+      "side": -1,
+      "cut": "AOTU025",
+      "turn150": 11.2639851,
+      "error": 8.6413206,
+      "first": 500
+    },
+    {
+      "seed": 18699,
+      "speed": 12.1428571,
+      "degrees": 75,
+      "side": -1,
+      "cut": "track",
+      "turn150": 4.8558214,
+      "error": 102.2529973,
+      "first": null
+    },
+    {
+      "seed": 18699,
+      "speed": 12.1428571,
+      "degrees": 75,
+      "side": -1,
+      "cut": "blind",
+      "turn150": 6.0924838,
+      "error": 53.2054951,
+      "first": null
+    },
+    {
+      "seed": 18699,
+      "speed": 12.1428571,
+      "degrees": 75,
+      "side": 1,
+      "cut": "intact",
+      "turn150": 9.2431588,
+      "error": 12.7854974,
+      "first": 530
+    },
+    {
+      "seed": 18699,
+      "speed": 12.1428571,
+      "degrees": 75,
+      "side": 1,
+      "cut": "AOTU019",
+      "turn150": 5.888514,
+      "error": 31.0839227,
+      "first": null
+    },
+    {
+      "seed": 18699,
+      "speed": 12.1428571,
+      "degrees": 75,
+      "side": 1,
+      "cut": "AOTU025",
+      "turn150": 4.1675242,
+      "error": 24.7253848,
+      "first": 610
+    },
+    {
+      "seed": 18699,
+      "speed": 12.1428571,
+      "degrees": 75,
+      "side": 1,
+      "cut": "track",
+      "turn150": -4.855821,
+      "error": 109.4803162,
+      "first": null
+    },
+    {
+      "seed": 18699,
+      "speed": 12.1428571,
+      "degrees": 75,
+      "side": 1,
+      "cut": "blind",
+      "turn150": -6.0924838,
+      "error": 116.819794,
+      "first": null
+    },
+    {
+      "seed": 21371,
+      "speed": 13,
+      "degrees": 15,
+      "side": -1,
+      "cut": "intact",
+      "turn150": 14.3271311,
+      "error": 6.1079367,
+      "first": 70
+    },
+    {
+      "seed": 21371,
+      "speed": 13,
+      "degrees": 15,
+      "side": -1,
+      "cut": "AOTU019",
+      "turn150": 4.7285761,
+      "error": 27.3567785,
+      "first": 160
+    },
+    {
+      "seed": 21371,
+      "speed": 13,
+      "degrees": 15,
+      "side": -1,
+      "cut": "AOTU025",
+      "turn150": 14.3271311,
+      "error": 6.1078894,
+      "first": 70
+    },
+    {
+      "seed": 21371,
+      "speed": 13,
+      "degrees": 15,
+      "side": -1,
+      "cut": "track",
+      "turn150": 4.7285761,
+      "error": 27.9967598,
+      "first": 160
+    },
+    {
+      "seed": 21371,
+      "speed": 13,
+      "degrees": 15,
+      "side": -1,
+      "cut": "blind",
+      "turn150": 3.8444459,
+      "error": 2.9343204,
+      "first": 180
+    },
+    {
+      "seed": 21371,
+      "speed": 13,
+      "degrees": 15,
+      "side": 1,
+      "cut": "intact",
+      "turn150": 9.5806258,
+      "error": 2.8139463,
+      "first": 120
+    },
+    {
+      "seed": 21371,
+      "speed": 13,
+      "degrees": 15,
+      "side": 1,
+      "cut": "AOTU019",
+      "turn150": -4.7211955,
+      "error": 31.2662829,
+      "first": null
+    },
+    {
+      "seed": 21371,
+      "speed": 13,
+      "degrees": 15,
+      "side": 1,
+      "cut": "AOTU025",
+      "turn150": 9.5802741,
+      "error": 2.8134564,
+      "first": 120
+    },
+    {
+      "seed": 21371,
+      "speed": 13,
+      "degrees": 15,
+      "side": 1,
+      "cut": "track",
+      "turn150": -4.7267962,
+      "error": 41.219838,
+      "first": null
+    },
+    {
+      "seed": 21371,
+      "speed": 13,
+      "degrees": 15,
+      "side": 1,
+      "cut": "blind",
+      "turn150": -3.8444459,
+      "error": 36.9378905,
+      "first": null
+    },
+    {
+      "seed": 21371,
+      "speed": 13,
+      "degrees": 45,
+      "side": -1,
+      "cut": "intact",
+      "turn150": 14.426285,
+      "error": 6.00245,
+      "first": 260
+    },
+    {
+      "seed": 21371,
+      "speed": 13,
+      "degrees": 45,
+      "side": -1,
+      "cut": "AOTU019",
+      "turn150": 6.9403302,
+      "error": 51.1996708,
+      "first": null
+    },
+    {
+      "seed": 21371,
+      "speed": 13,
+      "degrees": 45,
+      "side": -1,
+      "cut": "AOTU025",
+      "turn150": 13.8121495,
+      "error": 5.2896082,
+      "first": 270
+    },
+    {
+      "seed": 21371,
+      "speed": 13,
+      "degrees": 45,
+      "side": -1,
+      "cut": "track",
+      "turn150": 4.7267957,
+      "error": 68.5537652,
+      "first": null
+    },
+    {
+      "seed": 21371,
+      "speed": 13,
+      "degrees": 45,
+      "side": -1,
+      "cut": "blind",
+      "turn150": 3.8444459,
+      "error": 35.5917261,
+      "first": null
+    },
+    {
+      "seed": 21371,
+      "speed": 13,
+      "degrees": 45,
+      "side": 1,
+      "cut": "intact",
+      "turn150": 9.2292274,
+      "error": 8.26058,
+      "first": 370
+    },
+    {
+      "seed": 21371,
+      "speed": 13,
+      "degrees": 45,
+      "side": 1,
+      "cut": "AOTU019",
+      "turn150": -0.5131062,
+      "error": 29.4007027,
+      "first": null
+    },
+    {
+      "seed": 21371,
+      "speed": 13,
+      "degrees": 45,
+      "side": 1,
+      "cut": "AOTU025",
+      "turn150": 8.3229028,
+      "error": 7.3392909,
+      "first": 390
+    },
+    {
+      "seed": 21371,
+      "speed": 13,
+      "degrees": 45,
+      "side": 1,
+      "cut": "track",
+      "turn150": -4.7267958,
+      "error": 71.6014563,
+      "first": null
+    },
+    {
+      "seed": 21371,
+      "speed": 13,
+      "degrees": 45,
+      "side": 1,
+      "cut": "blind",
+      "turn150": -3.8444459,
+      "error": 71.0554162,
+      "first": null
+    },
+    {
+      "seed": 21371,
+      "speed": 13,
+      "degrees": 75,
+      "side": -1,
+      "cut": "intact",
+      "turn150": 14.6679215,
+      "error": 9.9850663,
+      "first": 410
+    },
+    {
+      "seed": 21371,
+      "speed": 13,
+      "degrees": 75,
+      "side": -1,
+      "cut": "AOTU019",
+      "turn150": 11.9385978,
+      "error": 49.1318187,
+      "first": null
+    },
+    {
+      "seed": 21371,
+      "speed": 13,
+      "degrees": 75,
+      "side": -1,
+      "cut": "AOTU025",
+      "turn150": 11.2942206,
+      "error": 9.3897764,
+      "first": 490
+    },
+    {
+      "seed": 21371,
+      "speed": 13,
+      "degrees": 75,
+      "side": -1,
+      "cut": "track",
+      "turn150": 4.7267968,
+      "error": 101.6640702,
+      "first": null
+    },
+    {
+      "seed": 21371,
+      "speed": 13,
+      "degrees": 75,
+      "side": -1,
+      "cut": "blind",
+      "turn150": 3.8444459,
+      "error": 68.8492422,
+      "first": null
+    },
+    {
+      "seed": 21371,
+      "speed": 13,
+      "degrees": 75,
+      "side": 1,
+      "cut": "intact",
+      "turn150": 9.304989,
+      "error": 14.1785627,
+      "first": 520
+    },
+    {
+      "seed": 21371,
+      "speed": 13,
+      "degrees": 75,
+      "side": 1,
+      "cut": "AOTU019",
+      "turn150": 6.0453586,
+      "error": 31.3291923,
+      "first": null
+    },
+    {
+      "seed": 21371,
+      "speed": 13,
+      "degrees": 75,
+      "side": 1,
+      "cut": "AOTU025",
+      "turn150": 4.186619,
+      "error": 27.4880566,
+      "first": 600
+    },
+    {
+      "seed": 21371,
+      "speed": 13,
+      "degrees": 75,
+      "side": 1,
+      "cut": "track",
+      "turn150": -4.7267962,
+      "error": 107.838796,
+      "first": null
+    },
+    {
+      "seed": 21371,
+      "speed": 13,
+      "degrees": 75,
+      "side": 1,
+      "cut": "blind",
+      "turn150": -3.8444459,
+      "error": 101.9082014,
+      "first": null
+    }
+  ]
+}

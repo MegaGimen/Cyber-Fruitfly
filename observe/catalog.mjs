@@ -1,0 +1,40 @@
+export function box(x, cy, half, height) {
+  return { left: x - 1.5, right: x + 1.5, bottom: cy - half, top: cy + half, height }
+}
+export const scenes = [
+  { name: '视觉暗点', lure: [18, -6] },
+  { name: '单侧果香', food: [[23, 6]] },
+  {
+    name: '双侧果香',
+    food: [
+      [18, 17],
+      [18, -17],
+    ],
+  },
+  { name: '同伴相遇', peer: true },
+  { name: '空白对照' },
+  {
+    name: '同伴与食源',
+    peer: true,
+    food: [
+      [0, 4],
+      [31, -13],
+    ],
+  },
+  { name: '矮墙后水果', food: [[23, 6]], walls: [box(0, 0, 10, 2.5)] },
+  { name: '高墙后水果', food: [[23, 6]], walls: [box(0, 0, 10, 10)] },
+  { name: '双墙后水果', food: [[23, 6]], walls: [box(-1, -5, 11, 3), box(10, 8, 11, 5)] },
+  { name: '矮墙无感知', food: [[23, 6]], walls: [box(0, 0, 10, 2.5)], variant: 'passive' },
+  { name: '矮墙仅触觉', food: [[23, 6]], walls: [box(0, 0, 10, 2.5)], variant: 'touch' },
+  { name: '移动暗点', lure: [18, 0], moving: true },
+  { name: '无热量甜味', food: [[23, 6, 3.4, 0, 0]] },
+  { name: '逆风循香', food: [[23, 4]], wind: -10 },
+  {
+    name: '双味学习',
+    food: [
+      [14, 12],
+      [14, -12],
+    ],
+    memory: true,
+  },
+]

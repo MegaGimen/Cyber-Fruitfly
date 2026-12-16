@@ -4,10 +4,13 @@ export const names=Object.keys(graph.odor)
 export const receptor=name=>graph.odor[name].map(x=>Math.max(x||0,0))
 export const N=graph.pk.length, E=graph.km.flat().length
 const sum=a=>a.reduce((s,x)=>s+x,0), zeros=n=>new Float64Array(n)
-const dot=(r,x)=>{let y=0;for(const [i,w] of r)y+=x[i]*w;return y}
+const dot=(r,x)=>{
+ let y=0
+ for(let j=0;j<r.length;j++)y+=x[r[j][0]]*r[j][1]
+ return y
+}
 const positive=x=>Math.max(0,x)
 const norm=r=>sum(r.map(e=>Math.abs(e[1])))||1
-const resp=(r,x)=>dot(r,x)/norm(r)
 const origin=[]
 graph.groups.forEach((n,i)=>{for(let k=0;k<n;k++)origin.push(i)})
 const op=graph.op.map(r=>{
@@ -15,16 +18,17 @@ const op=graph.op.map(r=>{
  for(const [i,w] of r)v[origin[i]]+=w/norm(r)
  return Array.from(v,(v,i)=>[i,v]).filter(e=>e[1])
 })
-const dendrite=graph.pk.map(norm)
+const dendrite=graph.pk.map(r=>Math.sqrt(norm(r)+25))
+const kaNorm=graph.ka.map(norm),akNorm=graph.ak.map(norm)
 export function encode(orn){
  if(orn.length!==graph.groups.length)throw Error('wrong receptor count')
  const pn=op.map(r=>positive(dot(r,orn)))
- const raw=graph.pk.map((r,i)=>positive(dot(r,pn))/Math.sqrt(dendrite[i]+25))
+ const raw=graph.pk.map((r,i)=>positive(dot(r,pn))/dendrite[i])
  // APL-like pooled inhibition, plus competition for sparse recruitment.
- const apl=graph.ka.map(r=>resp(r,raw))
- const drive=graph.ak.map((r,i)=>positive(raw[i]+.55*resp(r,apl)))
- const ranked=drive.slice().sort((a,b)=>b-a)
- const threshold=ranked[Math.floor(N*.075)]
+ const apl=graph.ka.map((r,i)=>dot(r,raw)/kaNorm[i])
+ const drive=graph.ak.map((r,i)=>positive(raw[i]+.55*(dot(r,apl)/akNorm[i])))
+ const ranked=Float64Array.from(drive).sort()
+ const threshold=ranked[N-1-Math.floor(N*.075)]
  const kc=Float64Array.from(drive,x=>Math.tanh(positive(x-threshold)*1.7))
  return kc
 }

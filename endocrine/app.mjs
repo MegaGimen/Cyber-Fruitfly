@@ -1,3 +1,4 @@
+import {interventions} from '../observe/interventions.mjs'
 import * as T from '../node_modules/three/build/three.module.js'
 import {World,labels,dt,W,H} from './life.mjs'
 const $=id=>document.getElementById(id),D=window.habitatData
@@ -48,13 +49,13 @@ class Body{
  set(a,t,close=false){
   const airborne=a.z>.1,move=a.speed>.6&&!airborne&&a.alive
   const k=airborne?'flight':move?'walk':'rest'
-  const phase=airborne?t*8:a.brain.phase/(2*PI)
+  const phase=airborne?a.body.beats/27.25:a.brain.phase/(2*PI)
   const idx=round((phase-floor(phase))*48)%48
   const active=round((.5+.5*sin(t*29))*23)
   const song=a.brain.visual>0?'songL':'songR'
   for(let i=1;i<this.b.length;i++){
    let p=k,j=p==='rest'?0:idx
-   if(i>=3&&i<=6&&a.muscle.pump>.18){p='feed';j=17+round(6*sin(t*21))}
+   if(i>=3&&i<=6&&a.muscle.pump>.18){p='feed';j=round(23*min(1,a.muscle.pump+.12*a.brain.feeding.swallow))}
    if((i===7||i===8)&&!airborne){p='antenna';j=active}
    if((i===9||i===10)&&!airborne){
     if(a.muscle.song>.18){p=song;j=round(11.5+11.5*sin(t*62))}
@@ -96,15 +97,30 @@ for(const [key,name] of tools){
  const el=document.createElement('button');el.textContent=name;el.dataset.key=key
  el.onclick=()=>chooseTool(key);$('tools').append(el)
 }
-const cuts=[['noBalance','关闭左右增益校正'],['larval','阻断幼虫咽泵'],['blind','关闭视觉'],['track','断开追踪中继'],['smell','关闭嗅觉'],['MN9','抑制口器 MN9'],['song','抑制求偶 pIP10'],['pheromone','关闭同伴气味'],['escape','关闭逃逸反射'],['reject','阻断 vpoDN'],['sNPF','阻断 sNPFR'],['AKHR','阻断 AKHR'],['Dh31R','阻断 Dh31R'],['olfA','阻断 LHAD1b2_b 支路'],['olfB','阻断 LHPD4c1 支路'],['DNa02','阻断定向输入'],['halt','阻断停步通路'],['P1','阻断 P1'],['dopamine','阻断求偶多巴胺'],['hearing','阻断听觉'],['pC1','阻断雌蝇 pC1'],['SPR','阻断性肽受体'],['oviIN','阻断 oviIN'],['oviDN','阻断 oviDN'],['copGABA','阻断交配终止抑制群'],['groom','阻断清洁'],['flight','阻断翼动力'],['walk','断开步行驱动']]
+const cuts=[['noBalance','关闭左右增益校正'],['larval','阻断幼虫咽泵'],['blind','关闭视觉'],['track','断开追踪中继'],['smell','关闭嗅觉'],['MN9','抑制口器 MN9'],['song','抑制求偶 pIP10'],['pheromone','关闭同伴气味'],['escape','关闭逃逸反射'],['reject','阻断 vpoDN'],['sNPF','阻断 sNPFR'],['AKHR','阻断 AKHR'],['Dh31R','阻断 Dh31R'],['olfA','阻断 LHAD1b2_b 支路'],['olfB','阻断 LHPD4c1 支路'],['DNa02','阻断定向输入'],['halt','阻断停步通路'],['P1','阻断 P1'],['dopamine','阻断求偶多巴胺'],['hearing','阻断听觉'],['pC1','阻断雌蝇 pC1'],['SPR','阻断性肽受体'],['oviIN','阻断 oviIN'],['oviDN','阻断 oviDN'],['copGABA','阻断交配终止抑制群'],['groom','阻断清洁'],['flight','阻断起飞与翼动力'],['walk','断开步行驱动']]
+for(const [key,name] of interventions.slice(1))if(!['pam','read','frozen'].includes(key)&&!cuts.some(([k])=>k===key))cuts.push([key,name])
+cuts.push(['Gr43a','切断肠道糖输入'],['mdC','抑制咽腔牵张感受'],['MN12','抑制咽腔扩张'],['CEM','阻断嗉囊口收缩'],['BiT','抑制 BiT 候选'],['ISN','抑制 ISN'])
 for(const [key,name] of cuts){
  const el=document.createElement('label'),cb=document.createElement('input');cb.type='checkbox';cb.id='cut_'+key
  cb.onchange=()=>{world.cut[key]=cb.checked;changes.push([world.t,key,cb.checked])}
  el.append(cb,document.createTextNode(name));$('cuts').append(el)
 }
-const meters=[['pn','DM1'],['olf','嗅觉差'],['snpfr','sNPFR'],['akhr','AKHR'],['ast','AstC'],['crz','Crz'],['tyrR','TyrR'],['mn','MN9'],['retina','LC10a'],['steer','转向输出'],['halt','停步'],['power','翼动力'],['P1','P1'],['pip','pIP10'],['vpo','vpoDN'],['sag','SAG'],['oviIN','oviIN'],['ovi','oviDN'],['grooming','清洁'],['jump','逃逸']]
+const meters=[['pn','DM1'],['olf','嗅觉差'],['snpfr','sNPFR'],['akhr','AKHR'],['ast','AstC'],['crz','Crz'],['tyrR','TyrR'],['mn','MN9'],['retina','LC10a'],['steer','转向输出'],['halt','停步'],['power','翼动力'],['P1','P1'],['pip','pIP10'],['vpo','vpoDN'],['sag','SAG'],['oviIN','oviIN'],['ovi','oviDN'],['grooming','清洁'],['jump','起跳'],['DNa10','DNa10'],['DNg02','DNg02'],['mn11','吞咽'],['in1','IN1'],['ipc','IPC'],['crop','嗉囊储量']]
+const average=x=>x.reduce((t,v)=>t+v,0)/x.length
+function measure(a,key){
+ const b=a.brain
+ switch(key){
+  case 'DNa10':return average(b.wings.vertical)
+  case 'DNg02':return average(b.wings.drive.subarray(2))
+  case 'mn11':return b.feeding.swallow
+  case 'in1':return average(b.feeding.in1)
+  case 'ipc':return average(a.endocrine.ipc)
+  case 'crop':return a.digest.crop
+  default:return b[key]
+ }
+}
 $('meters').innerHTML=meters.map(([id,n])=>'<div><div class="line">'+n+'<b id="num'+id+'"></b></div><div class="meter"><i id="bar'+id+'"></i></div></div>').join('')
-const hormones={insulin:'胰岛素',akh:'AKH',tyramine:'酪胺',dh31:'Dh31',sp:'性肽 SP',satiety:'交配饱足'}
+const hormones={insulin:'胰岛素',akh:'AKH',tyramine:'酪胺信号',dh31:'Dh31',sp:'性肽 SP',satiety:'交配饱足'}
 for(const [id,title] of Object.entries(hormones)){
  const l=document.createElement('label')
  l.innerHTML=title+' <b id="hv'+id+'"></b><select aria-label="'+title+'" id="hc'+id+'"><option value="">自然</option><option value="0">0</option><option value="0.5">0.5</option><option value="1">1</option></select>'
@@ -137,7 +153,7 @@ function pointer(e,drag){
  changes.push([world.t,tool,x,y,Number($("protein").value)])
  const closest=list=>list.map(a=>[a,hypot(a.x-x,a.y-y)]).sort((a,b)=>a[1]-b[1])[0]
  if(tool==='lure'){world.lure={x,y};manual=true}
- if(tool==='food')world.addFood(x,y,3.4,Number($("protein").value))
+ if(tool==='food')world.addFood(x,y,3.4,Number($("protein").value),Number($("sugar").value))
  if(tool==='threat')world.loom(x,y)
  if(tool==='M'||tool==='F'){
   if(world.flies.filter(a=>a.alive).length<8)chosen=world.addFly(x,y,tool,world.rand()*PI*2).id
@@ -174,7 +190,7 @@ function advance(){
   const h=paths.get(a.id);h.push([a.x,a.y]);if(h.length>120)h.shift()
  }
  if(round(world.t/dt)%10===0){
-  log.push([+world.t.toFixed(1),world.flies.map(a=>({id:a.id,sex:a.sex,x:a.x,y:a.y,z:a.z,yaw:a.yaw,energy:a.e,hormones:{...a.h,...world.clamps},command:a.command,behavior:a.mode,signals:Object.fromEntries(meters.map(([k])=>[k,a.brain[k]]))}))])
+  log.push([+world.t.toFixed(1),world.flies.map(a=>({id:a.id,sex:a.sex,x:a.x,y:a.y,z:a.z,yaw:a.yaw,energy:a.e,hormones:{...a.h,...world.clamps},command:a.command,behavior:a.mode,signals:Object.fromEntries(meters.map(([k])=>[k,measure(a,k)]))}))])
   if(log.length>6000)log.shift()
  }
 }
@@ -262,7 +278,7 @@ function panel(){
  $('distance').textContent=a?'累计 '+a.dist.toFixed(0)+' mm':''
  $('velocity').textContent=a?a.speed.toFixed(1)+' mm/s':''
  for(const [key] of meters){
-  const val=a?a.brain[key]:0
+  const val=a?measure(a,key):0
   $('num'+key).textContent=val.toFixed(2);$('bar'+key).style.width=min(abs(val)*100,100)+'%'
  }
  for(const k in hormones)$('hv'+k).textContent=a?(world.clamps[k]??a.h[k]).toFixed(2):'—'

@@ -6,10 +6,28 @@ export function buildBrain(buffer){
  const [nv,ne]=new Int32Array(buffer,0,2)
  const cloud=new Int16Array(buffer,8,nv*3),seg=new Int16Array(buffer,8+nv*6,ne*4)
  const bars=document.getElementById('meters')
- bars.innerHTML=['视觉','嗅觉','腿部节律','翼动力'].map(label=>'<div><span>0.00</span>'+label+'<i><u></u></i></div>').join('')
- const texts=bars.querySelectorAll('span'),fills=bars.querySelectorAll('u')
+ const tabs=[...document.querySelectorAll('#meterTabs button')]
+ const labels=[['视觉','嗅觉','足节律','肌放电'],['DNa10','翼拍 Hz','左翼','右翼'],['MN9','吞咽','IN1','嗉囊口'],['MDN','退步','跳肌','IPC'],['EPG','hΔC','FC2','转向']]
+ let tab=0,last=new Float32Array(20)
+ bars.innerHTML=labels[0].map(()=>'<div><span>0.00</span><b></b><i><u></u></i></div>').join('')
+ const texts=bars.querySelectorAll('span'),fills=bars.querySelectorAll('u'),caption=bars.querySelectorAll('b')
+ function read(){
+  for(let i=0;i<4;i++){
+   const idx=4*tab+i,v=last[idx]
+   texts[i].textContent=v.toFixed(idx===5?0:2)
+   fills[i].style.width=Math.min(100,Math.abs(v)*100/(idx===5?260:idx===6||idx===7?1.35:1))+'%'
+  }
+ }
+ function select(k){
+  tab=k
+  tabs.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(tab===i)))
+  caption.forEach((e,i)=>e.textContent=labels[k][i])
+  read()
+ }
+ tabs.forEach((btn,i)=>btn.onclick=()=>select(i))
+ select(0)
  let tilt=-.32,spin=.05,base,frame,coords,units,alpha,ref
- const levels=new Float32Array(335)
+ let levels=new Float32Array(0)
  function draw(){
    if(panel.hidden)return
    const w=canvas.width=Math.round(canvas.clientWidth*1.25),h=canvas.height=Math.round(canvas.clientHeight*1.25)
@@ -53,7 +71,7 @@ export function buildBrain(buffer){
    if(!frame||panel.hidden)return
    const p=frame.data;p.set(base)
    for(let i=0;i<coords.length;i++){
-    const id=units[i],k=coords[i]*4,s=alpha[i]*levels[id]
+    const id=units[i],k=coords[i]*4,s=alpha[i]*(levels[id]||0)
     if(s<.003)continue
     if(id>=285){p[k]+=s*165;p[k+1]+=s*65;p[k+2]+=s*18}
     else{p[k]+=s*12;p[k+1]+=s*150;p[k+2]+=s*107}
@@ -68,8 +86,9 @@ export function buildBrain(buffer){
  }
  function update(rates,meters){
   if(!rates||panel.hidden)return
+  if(levels.length!==rates.length)levels=new Float32Array(rates.length)
   for(let j=0;j<rates.length;j++)levels[j]=Math.min(1,Math.abs(rates[j])*(j<283?7:1))
-  meters.forEach((v,i)=>{texts[i].textContent=v.toFixed(2);fills[i].style.width=Math.min(100,v*100)+'%'})
+  last=meters;read()
   paint()
  }
  draw()

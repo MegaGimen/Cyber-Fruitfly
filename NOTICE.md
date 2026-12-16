@@ -9,3 +9,11 @@
 - [FlyBody](https://github.com/TuragaLab/flybody/tree/d015e9bfe441bd90ae431bac24c55cb74bdbce26)，[Apache 2.0](flybody/LICENSE)。采用上游简化的身体资产，前端提取关节轴和范围。翼拍数据经 [FlySuite](https://github.com/TuragaLab/FlySuite) 提供，保留 [MPL 2.0](licenses/FlySuite.txt) 与原始 wing_pattern_fmech.npy，网页对其抽样。
 - [nftechie/doomfly](https://github.com/nftechie/doomfly/tree/71ecf53d78eaffaf1a57ed7b0ccf5d458abc9f33)，[MIT](doomfly/LICENSE)。使用 C++ 神经内核和输入校验清单，编译脚本适配 g++。未包含游戏资源。
 - 实时渲染使用 Three.js 和 meshoptimizer，相关 MIT 许可在构建的页面中。更多论据与复现实验见 [essay.md](essay.md)。
+
+## 新增材料与转换
+
+- [Pugliese 等的配套材料](https://github.com/smpuglie/Pugliese_2026/tree/10e7661bf414ba7b4c2edf795cd36d0f878c17c0) 提供 MANC、mCNS 前腿突触矩阵和注释。仓库按需下载该版本，独立编写 CPU 对照程序，保存汇总统计。完整实验方法见[原论文](https://www.nature.com/articles/s41586-026-11195-y)。
+- [Cui 等，2026，补充表 4](https://www.nature.com/articles/s41586-026-11315-8#MOESM5) 提供 4 个 IN1 身份与候选感觉神经元列表。[Giakoumas 等的代码与细胞清单](https://github.com/ZepengYao-Lab/Giakoumas-et-al/tree/9a82bcc1877e1285ac3a6db3c2417b8bb507d161/input/PhN) 用于匹配两组 StN 感觉纤维。依照 [FlyWire 条款](https://flywire.ai/guidelines)，在本项目中将 v783 表按身份筛选、分组、重排为接触矩阵。
+- [Hürkey 等的电导模型](https://www.nature.com/articles/s41586-023-06099-0) 及补充表 2–4 提供膜参数。我们独立实现电流方程、插值及数值积分。应用于 10 个 DLM 运动神经元的输入映射来自本项目。
+- [MaleCNS 视觉系统论文](https://www.nature.com/articles/s41586-025-08746-0) 和[列坐标约定](https://github.com/reiserlab/male-drosophila-visual-system-connectome-code/blob/main/docs/coordinate-systems.md) 用于建立近似视野。实时模型按 MaleCNS 列注释和上游接触数估计视轴。独立旧实验仍使用从 fly-brain 获取的 FlyVis 坐标资料。
+- [MuJoCo](https://github.com/google-deepmind/mujoco) 用于离线力学计算。物理页的关节记录由本项目脚本生成，重放使用本仓库所列 FlyBody 与 fly-brain 资产。其余引用和参数区别见 [essay.md](essay.md)。

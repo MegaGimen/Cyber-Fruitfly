@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>身体实验 · 果蝇观察室</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f0;color:#173935;font:14px/1.6 system-ui,sans-serif}
+main{margin:auto;width:min(1060px,94vw);padding:22px 0 46px}
+header,.bar,.buttons,.caption{display:flex;align-items:center;gap:9px}
+header{margin-bottom:16px;justify-content:space-between;flex-wrap:wrap}
+h1{font-weight:630;font-size:23px;line-height:1.35;letter-spacing:.02em;margin:4px 0}
+.small,small,.caption{font-size:12px;color:#53726b}
+a{color:#166d61;text-underline-offset:4px}
+button,select{font:inherit;cursor:pointer;color:#154940;background:white;border-radius:10px;border:1px solid #c7d7ce;min-height:39px;padding:5px 12px}
+select{max-width:100%;background-color:#fff}
+button:hover,button:focus-visible{background:#e1f1e8}
+button:disabled{opacity:.42}
+#play{color:white;background:#105f54;border-color:#105f54;min-width:74px}
+#stage{height:clamp(340px,55vh,620px);position:relative;isolation:isolate;overflow:hidden;border-radius:20px;background:#dfe8de}
+#image{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.badge{position:absolute;top:14px;left:15px;padding:5px 12px;border-radius:18px;background:#ffffffdf;font-size:13px;pointer-events:none}
+#origin{position:absolute;right:12px;top:14px}
+#notice{position:absolute;inset:0;background:#eef5efdb;display:grid;place-items:center;text-align:center}
+#notice[hidden]{display:none}
+#readings{position:absolute;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(4,1fr);background:#fafffaf0;backdrop-filter:blur(12px);padding:11px 0;text-align:center}
+#readings div+div{border-left:1px solid #cbd9d1}
+#readings span{display:block;font-size:12px;color:#536c64}
+#readings b{font-size:17px;font-weight:570}
+#readings b,output{font-variant-numeric:tabular-nums}
+.bar{margin-top:14px}
+#time{flex:1;min-width:60px;accent-color:#176d60}
+output{width:86px;text-align:right}
+#plot{display:block;width:100%;height:82px;cursor:crosshair;touch-action:none;margin:12px auto 4px;border-radius:10px;background:#e7eee8}
+.caption{justify-content:space-between;flex-wrap:wrap}
+#legend{font-weight:600}
+#description{margin:14px 0 6px}
+details{margin-top:12px;font-size:13px}
+summary{cursor:pointer}
+pre{max-height:200px;overflow:auto;white-space:pre-wrap}
+@media(max-width:640px){
+ main{padding-top:12px}
+ h1{font-size:20px}
+ header{margin-bottom:10px}
+ #stage{height:clamp(340px,50dvh,560px)}
+ #readings div{padding:0 2px}
+ #readings b{font-size:13px}
+ #readings span{font-size:11px}
+ #readings{padding:10px 0}
+ .bar{flex-wrap:wrap;margin-top:10px}
+ #time{order:3;flex-basis:100%}
+ output{margin-left:auto}
+ #plot{height:73px}
+ .badge{font-size:11px;left:8px;top:8px}
+ #origin{font-size:12px;top:6px;right:8px;min-height:31px}
+}
+</style>
+</head>
+<body><main>
+<header>
+<div><a class="small" href="./">← 返回实时观察室</a><h1>身体实验 <small>MuJoCo 物理回放</small></h1></div>
+<select id="recording" aria-label="实验条件"></select>
+</header>
+<div id="stage"><canvas id="image" aria-label="按实际关节轨迹回放数字果蝇"></canvas>
+<div class="badge" id="stimulus">加载中</div><button id="origin">重置视角</button>
+<div id="readings"></div><div id="notice">读取关节记录…</div>
+</div>
+<div class="bar">
+<div class="buttons"><button id="play" disabled>播放</button>
+<button id="back" aria-label="上一帧">←</button><button id="next" aria-label="下一帧">→</button>
+<select id="speed" aria-label="播放速度"><option value=".01">0.01×</option><option value=".1" selected>0.1×</option><option value=".5">0.5×</option><option value="1">1×</option></select></div>
+<input type="range" min="0" value="0" id="time" aria-label="逐帧查看"><output id="stamp">0 ms</output>
+</div>
+<canvas id="plot" aria-label="神经活动和身体响应的时间曲线"></canvas>
+<div class="caption"><span id="legend"></span><span>点击曲线定位 · 拖动旋转 · 滚轮缩放</span></div>
+<p id="description"></p>
+<div class="small">每帧 0.5 毫秒。图中神经读数以 10 毫秒采样，两条曲线分别缩放。这里回放种子 42 的离线仿真。实时观察室从环境输入重新计算每一步。</div>
+<details><summary>模型、数据与局限</summary>
+<p>神经输出控制腿部关节与翼拍。翼面和空气的相互作用由 MuJoCo 计算。脚部接触、身体姿态和位置反馈给感觉模型。步态和翼拍波形、姿态辅助、关节增益与低头动作仍有工程假设。只统计连续完全脱地的时间，单次起跳不等于持续飞行。</p>
+<p>MaleCNS v1.0，Janelia FlyEM、Google Research 等，CC BY 4.0。FlyWire Consortium v783，CC BY-NC 4.0。FlyBody、FlySuite、Lulzx/fly-brain、Three.js。<a href="https://github.com/MegaGimen/Cyber-Fruitfly/blob/main/NOTICE.md">数据与许可</a> · <a href="https://github.com/MegaGimen/Cyber-Fruitfly/blob/main/essay.md">论文与实验说明</a></p>
+<pre>LICENSE_TEXT</pre></details>
+</main>
+<script>window.assets=/*DATA*/</script><script>/*APP*/</script></body></html>

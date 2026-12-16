@@ -13,12 +13,12 @@ header,.between,.line{justify-content:space-between}h1{font-size:25px;letter-spa
 <div class="tools between"><div class="row"><label><input id="trail" type="checkbox" checked>运动轨迹</label><label><input id="smoke" type="checkbox" checked>气味范围</label></div><select aria-label="场景" id="preset"><option value="garden">果园 · 两只成虫</option><option value="solo">空场 · 单只雄蝇</option><option value="chase">移动暗点 · 空中追踪</option><option value="social">相遇 · 观察求偶</option></select></div>
 <div id="stats" class="stats"></div>
 <div class="box" style="margin-bottom:12px"><div class="between row"><h3>激素干预</h3><button id="natural">恢复自然分泌</button></div>
-<p class="muted">固定全场成虫神经元接收的信号。体内仍正常代谢。下方显示选中个体的实际输入，范围 0–1。</p>
-<div id="hormones"></div><div class="between row"><label>新投食物的相对蛋白含量 <input type="range" min="0" max="1" step=".05" value=".7" id="protein"></label><output id="nutrition">70%</output></div></div>
+<p class="muted">固定全场成虫神经元接收的信号。体内仍正常代谢。下方显示选中个体的实际输入，范围 0–1。酪胺信号 0–1 对应观察室饱食参考比 0.7–1。</p>
+<div id="hormones"></div><label>新投食物的糖营养 <select id="sugar"><option value="1">可代谢</option><option value="0">等甜无糖</option></select></label><div class="between row"><label>新投食物的相对蛋白含量 <input type="range" min="0" max="1" step=".05" value=".7" id="protein"></label><output id="nutrition">70%</output></div></div>
 <details open><summary>断开神经通路</summary><div id="cuts"></div><p class="key">勾选后实时阻断。重置会保留阻断设置，便于从相同初态做对照。卵、幼虫、蛹的时间尺度已压缩。</p></details>
 <details><summary>哪些行为来自真实连接？</summary>
-<p>DM1 投射、两条候选转向通路、味觉、求偶、逃逸、飞行肌与腿部节律使用雄蝇局部连接。接受求偶与产卵部分接入 FlyWire v783 雌蝇连接，包括 SAG、pC1、vpoDN、oviIN 和 oviDN。两份图按功能接合，未逐个运行完整神经系统。</p>
-<p>能量、摄入和生殖状态通过内分泌与感受器影响神经活动。各通路增益、时间常数、激素分泌曲线和竞争关系是建模假设。行为名只用于显示。身体的接触、肌肉收缩阈值、繁殖物质转移、发育时间、死亡和 8 只成虫容量仍由仿真规则管理。左右增益校正用于消除等强刺激下的结构偏差，可单独关闭。图内活动值不代表实测浓度或 Hz。</p><p>身体网格来自 FlyBody，步态和翼拍姿态来自已有 MuJoCo 试验。实时移动用简化的速度和姿态控制，翅膀显示为慢放。单翅振动是求偶动作示意。图中成虫放大以方便观察。所有运算都在本地。</p></details>
+<p>DM1 投射、两条候选转向通路、味觉、求偶、逃逸、飞行肌与腿部节律使用雄蝇局部连接。吞咽、嗉囊、接受求偶与产卵部分接入 FlyWire v783 雌蝇连接，包括 SAG、pC1、vpoDN、oviIN 和 oviDN。两份图按功能接合，未逐个运行完整神经系统。</p>
+<p>能量、摄入和生殖状态通过内分泌与感受器影响神经活动。各通路增益、时间常数、激素分泌曲线和竞争关系是建模假设。行为名只用于显示。身体的接触、肌肉收缩阈值、繁殖物质转移、发育时间、死亡和 8 只成虫容量仍由仿真规则管理。左右增益校正用于消除等强刺激下的结构偏差，可单独关闭。图内活动值不代表实测浓度或 Hz。</p><p>身体网格来自 FlyBody，步态和翼拍姿态来自已有 MuJoCo 试验。身体由足部作用力和翼拍产生的简化空气动力推进。此页保留预采样姿态，主观察室显示独立足翼信号。单翅振动是求偶动作示意。图中成虫放大以方便观察。所有运算都在本地。</p></details>
 <p><a href="./index.html">观察室</a> · <a href="./learning.html">嗅觉学习</a> · <a href="./hormones.html">激素干预</a> · <a href="https://github.com/MegaGimen/Cyber-Fruitfly">GitHub</a> · <a href="https://github.com/MegaGimen/Cyber-Fruitfly/blob/main/NOTICE.md">数据许可</a></p><details><summary>来源与许可</summary><p>FlyWire Consortium v783，CC BY-NC 4.0（非商业） · Schlegel et al. 2024　Janelia FlyEM / Google Research MaleCNS v1.0 · CC BY 4.0　Lulzx/fly-brain · FlyBody · Three.js</p><pre>LICENSES</pre></details></article>
 <aside><div class="box"><div class="row between"><h3>个体观察</h3><select id="choice" aria-label="个体"></select></div>
 <div id="spec"><canvas id="detail"></canvas></div><div class="row between"><span id="state">探索</span><small id="height"></small></div>

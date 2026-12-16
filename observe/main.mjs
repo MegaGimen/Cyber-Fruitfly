@@ -1,9 +1,11 @@
+import {fruit} from './fruit.mjs'
+import {interventions} from './interventions.mjs'
 import {wallView} from './wall-view.mjs'
 import {instrument} from './hormones.mjs'
 import * as T from '../node_modules/three/build/three.module.js'
 import {anatomy} from './body.mjs'
 import {buildBrain} from './neural.mjs'
-import {scenes} from './scenes.mjs'
+import {scenes} from './catalog.mjs'
 const $=id=>document.getElementById(id),{abs,cos,sin,PI,min,max,exp}=Math
 const clamp=(a,l,h)=>max(l,min(a,h))
 const unpack=async b64=>new Response(new Blob([Uint8Array.from(atob(b64),x=>x.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
@@ -38,29 +40,6 @@ function surface(scene){
  geo.setAttribute('position',new T.Float32BufferAttribute(ticks,3))
  scene.add(new T.LineSegments(geo,new T.LineBasicMaterial({color:0x7e9b8d})))
  return plate
-}
-function fruit(){
- const canvas=document.createElement('canvas');canvas.width=canvas.height=768
- const c=canvas.getContext('2d');c.translate(384,384)
- const dot=(r,f)=>{c.fillStyle=f;c.beginPath();c.arc(0,0,r,0,2*PI);c.fill()}
- dot(384,'#c66413');dot(373,'#ffce65');dot(366,'#ffeeb3')
- for(let i=0;i<10;i++){
-  c.save();c.rotate(PI*i/5);c.beginPath();c.moveTo(15,0)
-  c.arc(0,0,345,-.296,.296);c.closePath()
-  c.fillStyle=['#f89a1e','#f6a02a','#ffae2e'][i%3];c.fill();c.clip()
-  for(let j=0;j<800;j++){
-    c.save();c.rotate((Math.random()-.5)*.65);c.translate(40+Math.random()*300,0)
-    c.beginPath();c.ellipse(0,0,12+Math.random()*22,1+Math.random()*4,(Math.random()-.5)*.38,0,2*PI)
-    c.fillStyle=Math.random()<.5?'#ffd97067':'#da540c23';c.fill()
-    c.strokeStyle='#ffedb16a';c.stroke();c.restore()
-  }
-  c.restore()
- }
- dot(36,'#ffe9a4')
- const map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace
- const mesh=new T.Mesh(new T.CircleGeometry(5.8,96),new T.MeshStandardMaterial({map,bumpMap:map,bumpScale:.03,roughness:.55}))
- mesh.receiveShadow=true
- return mesh
 }
 async function init(){
  const data=window.assets,canvas=$('view'),panel=$('brain'),menu=$('scene')
@@ -121,10 +100,24 @@ async function init(){
   $('timeline').hidden=run||!started
   dirty=true
  }
- function reset(){
+ const args=new URLSearchParams(location.search),cut=$('intervention')
+ for(const [key,label,help] of interventions){
+  const option=new Option(label,key);option.title=help;cut.add(option)
+ }
+ let seed,swap=false,cycle=1
+ function reset(reuse=false,keep=false,exchange=false){
+  if(keep){cycle++;if(exchange)swap=!swap}
+  else{cycle=1;swap=false}
+  if(!reuse||seed===undefined)seed=crypto.getRandomValues(new Uint32Array(1))[0]
+  cut.toggleAttribute('data-cut',cut.value!=='intact')
+  cut.title=cut.selectedOptions[0].title+' · 同种子比较 '+seed
+
   id=+menu.value;epoch++;subject=0;closeUp(false);pending=null;stepPending=false;started=false;frame=null;dragBall=false;wide=false
   yaw=-1.09;tilt=.53;range=distance=8.8;center.set(-12,0,1.1)
   const spec=scenes[id]
+  $('experience').hidden=!spec.memory
+  $('repeat').disabled=$('swap').disabled=true
+  $('trialStats').textContent='准备记录经验'
   arena=!!spec.walls
   barriers.set(spec)
   if(arena){
@@ -134,7 +127,7 @@ async function init(){
   food.forEach((m,i)=>{m.visible=!!spec.food?.[i];if(m.visible)m.position.set(...spec.food[i],.02)})
   dot.visible=!!spec.lure;if(dot.visible)dot.position.set(...spec.lure,1.65)
   $('prev').disabled=$('next').disabled=$('start').disabled=true
-  worker.postMessage({reset:id,seed:crypto.getRandomValues(new Uint32Array(1))[0],epoch})
+  worker.postMessage({reset:id,seed,cut:cut.value,epoch,keep,swap})
   play(false)
  }
  function mini(){
@@ -144,7 +137,15 @@ async function init(){
   for(const x of [...food,dot])if(x.visible){
     c.fillStyle=x===dot?'#354442':'#efa235';c.beginPath();c.arc(x.position.x,x.position.y,x===dot?2.1:5.8,0,Math.PI*2);c.fill()
   }
+  if(scenes[id].memory){
+   c.save();c.scale(1,-1);c.fillStyle='#183f3b';c.font='bold 8px system-ui'
+   c.fillText(swap?'B':'A',22,-10);c.fillText(swap?'A':'B',22,14);c.restore()
+  }
   barriers.mini(c)
+  if(scenes[id].wind){
+   c.save();c.scale(1,-1);c.fillStyle='#196659';c.font='5px system-ui'
+   c.fillText('← 风   10 mm/s',11,-24);c.restore()
+  }
   frame.flies.forEach((a,i)=>{
    c.save();c.translate(a.x,a.y);c.rotate(a.yaw);c.fillStyle=i?'#a85c79':'#006b55';if(i===subject)c.scale(1.25,1.25)
    c.beginPath();c.moveTo(5,0);c.lineTo(-3.5,3);c.lineTo(-2,0);c.lineTo(-3.5,-3);c.fill();c.restore()
@@ -156,6 +157,12 @@ async function init(){
   const clock=String(Math.floor(k/6000)).padStart(2,'0')+':'+String(Math.floor(k/100)%60).padStart(2,'0')+'.'+String(k%100).padStart(2,'0')
   $('state').textContent=started?((k<frame.end?'回看 · ':run?'':'暂停 · ')+a.state):'待启动'
   document.querySelector('time').textContent=clock
+  if(scenes[id].memory){
+   const past=k<frame.end
+   $('repeat').disabled=$('swap').disabled=past||k===0
+   $('trialStats').textContent='第 '+cycle+' 轮 · '+a.changed+' 条突触改变'
+   $('memorySignal').textContent='PAM '+a.pam.toFixed(2)+' · 效价 '+a.mbon.toFixed(2)
+  }
   $('prev').disabled=k<=frame.first
   $('next').disabled=false
   $('position').textContent='#'+k
@@ -169,8 +176,17 @@ async function init(){
  worker.onerror=e=>{ $('loading').style.display='grid';$('loading').textContent='仿真加载失败：'+e.message }
  worker.onmessage=({data:m})=>{
    if(m.epoch!==epoch)return
+  if(m.detail){
+   const json=JSON.stringify({scene:scenes[id].name,seed,condition:cut.value,...m.detail},null,2)
+   const link=document.createElement('a')
+   link.href=URL.createObjectURL(new Blob([json],{type:'application/json'}))
+   link.download='cyber-fruitfly-'+seed+'-'+m.detail.tick+'.json'
+   link.click()
+   setTimeout(()=>URL.revokeObjectURL(link.href),2000)
+   return
+  }
    frame=m;dirty=true;barriers.update(frame)
-   if(m.point)dot.position.set(m.point.x,m.point.y,1.65)
+   if(m.point)dot.position.set(m.point.x,m.point.y,m.point.z??1.65)
    if(m.stepped)stepPending=false
    if(!ready){ready=true;URL.revokeObjectURL(url)}
    $('start').disabled=false
@@ -178,7 +194,12 @@ async function init(){
    if(!run||m.t-lastStats>.08||m.t<lastStats||!m.t){status();lastStats=m.t}
  }
  scenes.forEach((s,i)=>menu.add(new Option(s.name,i)));menu.onchange=()=>{menu.blur();reset()}
- if(new URLSearchParams(location.search).get('scene')==='wall')menu.value='6'
+ const key=args.get('scene')
+ const sceneId=({wall:6,touch:10,chase:11,sweetener:12,plume:13,memory:14})[key]??Number(key)
+ if(scenes[sceneId])menu.value=String(sceneId)
+ if(interventions.some(([id])=>id===args.get('cut')))cut.value=args.get('cut')
+ if(/^\d{1,10}$/.test(args.get('seed')))seed=Number(args.get('seed'))>>>0
+ cut.onchange=()=>{cut.blur();reset(true)}
  function step(n){
    if(!frame)return
    const at=run?frame.tick:undefined
@@ -193,7 +214,9 @@ async function init(){
  $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1)
  $('latest').onclick=()=>seek(frame.end)
  $('seek').oninput=e=>seek(+e.target.value)
- $('reset').onclick=reset;$('start').onclick=()=>play(!run)
+ $('repeat').onclick=()=>reset(true,true)
+ $('swap').onclick=()=>reset(true,true,true)
+ $('reset').onclick=()=>reset();$('start').onclick=()=>play(!run)
  $('speed').onclick=()=>{rate=rate===1?.25:rate===.25?.5:1;$('speed').textContent=rate+'×';worker.postMessage({rate})}
  $('overview').onclick=()=>{if(macro)closeUp(false)
    if(arena){arena=false;range=16}
@@ -209,7 +232,16 @@ async function init(){
   dirty=true
  }
  $('hideHormone').onclick=()=>$('hormone').click()
- $('help').onclick=()=>{if(run)play(false);document.querySelector('dialog').showModal()}
+ $('help').onclick=()=>{
+  if(run)play(false)
+  const target=new URL(location.href)
+  target.search=new URLSearchParams({scene:id,seed,cut:cut.value})
+  $('share').href=target.href
+  $('share').textContent='重开同一实验 · '+seed
+  $('detail').disabled=!frame
+  document.querySelector('dialog').showModal()
+ }
+ $('detail').onclick=()=>worker.postMessage({detail:true,epoch})
  $('back').onclick=()=>document.querySelector('dialog').close()
  document.onvisibilitychange=()=>worker.postMessage({visible:!document.hidden})
  $('neuro').onclick=async()=>{
@@ -258,6 +290,7 @@ async function init(){
    range=clamp(range*exp(e.deltaY*.0012),1.65,135);dirty=true
  }
  window.addEventListener('keydown',e=>{
+  if(e.target instanceof HTMLSelectElement)return
   if(document.querySelector('dialog').open||e.altKey||e.metaKey||e.ctrlKey||!frame)return
   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
     e.preventDefault()
@@ -323,6 +356,6 @@ async function init(){
  }
  $('hormone').click()
  await $('neuro').onclick()
- reset();resize();requestAnimationFrame(render)
+ reset(true);resize();requestAnimationFrame(render)
 }
 init().catch(e=>{$('loading').textContent='请使用支持 WebGL 2 的浏览器。'+e.message;console.error(e)})

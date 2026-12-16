@@ -31,3 +31,7 @@ results/mechanisms/*.npz
 !results/mechanisms/power_extended.npz
 results/ecology/*.npz
 .DS_Store
+endocrine/inputs/
+native_fly/foreleg_data/
+results/motor/*.npz
+results/motor/physical/

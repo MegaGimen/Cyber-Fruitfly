@@ -1,14 +1,23 @@
 {
   "name": "cyber-fruitfly",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=24" },
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "build": "python3 observe/build.py && python3 endocrine/bundle.py && python3 learning/bundle.py",
-    "test": "node observe/check-history.mjs && node observe/verify.mjs && node endocrine/causal.mjs && node endocrine/tests.mjs && node learning/verify.mjs",
-    "start": "python3 -m http.server 8866 --bind 127.0.0.1 --directory docs"
+    "test": "node observe/check-history.mjs && node observe/verify.mjs && node motor/verify.mjs && node motor/conductance-test.mjs && node motor/weights.mjs && node endocrine/causal.mjs && node endocrine/tests.mjs && node learning/verify.mjs && node learning/live-test.mjs",
+    "start": "python3 -m http.server 8866 --bind 127.0.0.1 --directory docs",
+    "bench": "node motor/bench.mjs",
+    "research": "bash tools/reproduce.sh"
   },
-  "dependencies": { "three": "0.186.0" },
-  "devDependencies": { "meshoptimizer": "1.2.0", "rolldown": "1.2.8" }
+  "dependencies": {
+    "three": "0.186.0"
+  },
+  "devDependencies": {
+    "meshoptimizer": "1.2.0",
+    "rolldown": "1.2.8"
+  }
 }
