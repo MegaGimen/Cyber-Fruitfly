@@ -1,0 +1,131 @@
+{
+  "fixed": {
+    "019": {
+      "n": 4,
+      "mae_deg": 62.74,
+      "frontal_pct": 13.0,
+      "mean_gap_mm": 21.68
+    },
+    "025": {
+      "n": 4,
+      "mae_deg": 12.88,
+      "frontal_pct": 98.3,
+      "mean_gap_mm": 16.02
+    },
+    "blind": {
+      "n": 4,
+      "mae_deg": 70.61,
+      "frontal_pct": 9.1,
+      "mean_gap_mm": 24.25
+    },
+    "intact": {
+      "n": 4,
+      "mae_deg": 12.36,
+      "frontal_pct": 98.6,
+      "mean_gap_mm": 16.15
+    },
+    "mirror": {
+      "n": 4,
+      "mae_deg": 120.37,
+      "frontal_pct": 3.7,
+      "mean_gap_mm": 53.27
+    },
+    "raw": {
+      "n": 4,
+      "mae_deg": 9.95,
+      "frontal_pct": 99.2,
+      "mean_gap_mm": 16.29
+    },
+    "relay": {
+      "n": 4,
+      "mae_deg": 70.61,
+      "frontal_pct": 9.1,
+      "mean_gap_mm": 24.25
+    },
+    "shuffle": {
+      "n": 4,
+      "mae_deg": 74.62,
+      "frontal_pct": 3.7,
+      "mean_gap_mm": 27.64
+    }
+  },
+  "random": {
+    "blind": {
+      "n": 12,
+      "mae_deg": 62.17,
+      "frontal_pct": 13.5,
+      "mean_gap_mm": 20.98
+    },
+    "intact": {
+      "n": 12,
+      "mae_deg": 13.48,
+      "frontal_pct": 92.5,
+      "mean_gap_mm": 14.87
+    },
+    "raw": {
+      "n": 12,
+      "mae_deg": 10.75,
+      "frontal_pct": 97.6,
+      "mean_gap_mm": 15.66
+    },
+    "shuffle": {
+      "n": 12,
+      "mae_deg": 69.15,
+      "frontal_pct": 10.7,
+      "mean_gap_mm": 24.95
+    }
+  },
+  "full": {
+    "50": {
+      "n": 2,
+      "mae_deg": 72.56,
+      "frontal_pct": 8.5,
+      "mean_gap_mm": 23.57
+    },
+    "100": {
+      "n": 2,
+      "mae_deg": 38.34,
+      "frontal_pct": 41.9,
+      "mean_gap_mm": 17.52
+    }
+  },
+  "voltage": {
+    "50": {
+      "n": 2,
+      "mae_deg": 49.02,
+      "frontal_pct": 32.6,
+      "mean_gap_mm": 23.45
+    },
+    "90": {
+      "n": 2,
+      "mae_deg": 83.8,
+      "frontal_pct": 17.0,
+      "mean_gap_mm": 44.7
+    }
+  },
+  "wins": {
+    "blind": 12,
+    "shuffle": 12,
+    "raw": 2
+  },
+  "yoked": {
+    "n": 12,
+    "mae_deg": 31.03,
+    "frontal_pct": 49.0,
+    "mean_gap_mm": 15.99
+  },
+  "1000ms": [
+    15.88,
+    -29.79
+  ],
+  "1800ms": [
+    -16.44,
+    15.14
+  ],
+  "within": {
+    "n": 12,
+    "mae_deg": 19.43,
+    "frontal_pct": 77.9,
+    "mean_gap_mm": 15.01
+  }
+}

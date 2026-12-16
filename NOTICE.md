@@ -1,0 +1,11 @@
+# 数据、代码与使用范围
+
+本项目用于非商业研究和教学。仓库公开可见，各组成部分分别保留其许可。未为本项目原创部分另行授予通用开源许可。
+
+- [Janelia FlyEM、Google Research 及合作者，MaleCNS v1.0](https://male-cns.janelia.org/)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。参见 [Berg 等](https://doi.org/10.1016/j.cell.2026.08.015)。本项目按 Traced 身份构图，提取带符号的局部接触计数、视轴估计和神经骨架采样。标本 ID 和派生权重的对应见 ecology/circuits.json 和 endocrine/extra.json。
+- [FlyWire Consortium，FAFB v783](https://flywire.ai/guidelines)，[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)。感谢 FlyWire Consortium、参与 FAFB 重建的标注者及原始成像团队。[Dorkenwald 等](https://doi.org/10.1038/s41586-024-07558-y)、[Schlegel 等](https://doi.org/10.1038/s41586-024-07686-5)。依照 [类型注释](https://github.com/flyconnectome/flywire_annotations/tree/a83b2776d60d5764cef36b927f5f9679c16c47a2) 和 [Shiu 与 Spiller 的模型表](https://github.com/philshiu/Drosophila_brain_model/tree/91bdd1e7dcf193f3e7ca5a8933497fcef63b7960) 匹配并筛选雌性回路，重新排列矩阵。保留其 [MIT 文本](Drosophila_brain_model/LICENSE)。FlyWire 数据及其派生内容保留非商业限制。
+- [DoOR.data](https://github.com/ropensci/DoOR.data/tree/db323a496577c4b4a72b5c2fcd1859e07521ffb5)，Münch 与 Galizia，[DoOR 2.0](https://doi.org/10.1038/srep21841)。results/learning 中的原表及 learning/mushroom.json 中的选择、扣除基线和合并后的气味数据采用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。
+- [Lulzx/fly-brain](https://github.com/Lulzx/fly-brain/tree/ba0b4f815c00e81a2ef1f36165df2b1891e5e39c)，[MIT](fly-brain/LICENSE)。保留选用的表面着色、骨架解码、体表网格、映射和拟合步态。展示使用重采样骨架、简化网格和自建的局部仿真。此目录是依赖子集。
+- [FlyBody](https://github.com/TuragaLab/flybody/tree/d015e9bfe441bd90ae431bac24c55cb74bdbce26)，[Apache 2.0](flybody/LICENSE)。采用上游简化的身体资产，前端提取关节轴和范围。翼拍数据经 [FlySuite](https://github.com/TuragaLab/FlySuite) 提供，保留 [MPL 2.0](licenses/FlySuite.txt) 与原始 wing_pattern_fmech.npy，网页对其抽样。
+- [nftechie/doomfly](https://github.com/nftechie/doomfly/tree/71ecf53d78eaffaf1a57ed7b0ccf5d458abc9f33)，[MIT](doomfly/LICENSE)。使用 C++ 神经内核和输入校验清单，编译脚本适配 g++。未包含游戏资源。
+- 实时渲染使用 Three.js 和 meshoptimizer，相关 MIT 许可在构建的页面中。更多论据与复现实验见 [essay.md](essay.md)。

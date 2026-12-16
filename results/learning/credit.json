@@ -1,0 +1,402 @@
+[
+  {
+    "withFeedback": false,
+    "name": "3-octanol",
+    "target": -1,
+    "maxDiff": 1.522498685284368e-11,
+    "cosine": 0.6791747182820563,
+    "loss_before": 0.5087462831827442,
+    "loss_after": 0.38551943121910826,
+    "changed": 100
+  },
+  {
+    "withFeedback": false,
+    "name": "3-octanol",
+    "target": 1,
+    "maxDiff": 8.671163613527266e-12,
+    "cosine": 0.6782344806678271,
+    "loss_before": 0.49132955244465665,
+    "loss_after": 0.38473146385326235,
+    "changed": 102
+  },
+  {
+    "withFeedback": false,
+    "name": "4-methylcyclohexanol",
+    "target": -1,
+    "maxDiff": 9.36764815023805e-12,
+    "cosine": 0.6804414788065609,
+    "loss_before": 0.4653023062401778,
+    "loss_after": 0.35293722831992747,
+    "changed": 99
+  },
+  {
+    "withFeedback": false,
+    "name": "4-methylcyclohexanol",
+    "target": 1,
+    "maxDiff": 1.565976168182992e-11,
+    "cosine": 0.6783379459024752,
+    "loss_before": 0.5359453019712886,
+    "loss_after": 0.40807198467564604,
+    "changed": 103
+  },
+  {
+    "withFeedback": false,
+    "name": "benzaldehyde",
+    "target": -1,
+    "maxDiff": 9.855608083114697e-12,
+    "cosine": 0.6851875870394557,
+    "loss_before": 0.48693143143347334,
+    "loss_after": 0.3724397864703589,
+    "changed": 99
+  },
+  {
+    "withFeedback": false,
+    "name": "benzaldehyde",
+    "target": 1,
+    "maxDiff": 1.6606330893731425e-11,
+    "cosine": 0.6729035402756893,
+    "loss_before": 0.5132416251397421,
+    "loss_after": 0.39614217345703734,
+    "changed": 101
+  },
+  {
+    "withFeedback": false,
+    "name": "isopentyl acetate",
+    "target": -1,
+    "maxDiff": 9.292434877128386e-12,
+    "cosine": 0.6788842304490029,
+    "loss_before": 0.49281049565571805,
+    "loss_after": 0.3795233078337971,
+    "changed": 101
+  },
+  {
+    "withFeedback": false,
+    "name": "isopentyl acetate",
+    "target": 1,
+    "maxDiff": 1.739331552050305e-11,
+    "cosine": 0.6911334612874158,
+    "loss_before": 0.5072415683087613,
+    "loss_after": 0.3982070463486809,
+    "changed": 100
+  },
+  {
+    "withFeedback": false,
+    "name": "ethyl acetate",
+    "target": -1,
+    "maxDiff": 1.0133997807582062e-11,
+    "cosine": 0.6745722250557421,
+    "loss_before": 0.47311087665868184,
+    "loss_after": 0.3617118326039781,
+    "changed": 100
+  },
+  {
+    "withFeedback": false,
+    "name": "ethyl acetate",
+    "target": 1,
+    "maxDiff": 1.616698571890729e-11,
+    "cosine": 0.6871018582608795,
+    "loss_before": 0.5276322688941414,
+    "loss_after": 0.4038675122323006,
+    "changed": 102
+  },
+  {
+    "withFeedback": false,
+    "name": "ethyl butyrate",
+    "target": -1,
+    "maxDiff": 9.20551135319414e-12,
+    "cosine": 0.6781944941576152,
+    "loss_before": 0.46598666417485074,
+    "loss_after": 0.353425320482618,
+    "changed": 102
+  },
+  {
+    "withFeedback": false,
+    "name": "ethyl butyrate",
+    "target": 1,
+    "maxDiff": 1.4095839946659527e-11,
+    "cosine": 0.680640160471276,
+    "loss_before": 0.535211350110885,
+    "loss_after": 0.41420892010847865,
+    "changed": 100
+  },
+  {
+    "withFeedback": false,
+    "name": "methyl salicylate",
+    "target": -1,
+    "maxDiff": 1.2929307689583946e-11,
+    "cosine": 0.6831002590433879,
+    "loss_before": 0.5035782540831886,
+    "loss_after": 0.37992699050411005,
+    "changed": 103
+  },
+  {
+    "withFeedback": false,
+    "name": "methyl salicylate",
+    "target": 1,
+    "maxDiff": 9.171463935531143e-12,
+    "cosine": 0.6805590193189456,
+    "loss_before": 0.49643450420738333,
+    "loss_after": 0.37702412538566377,
+    "changed": 100
+  },
+  {
+    "withFeedback": false,
+    "name": "pentyl acetate",
+    "target": -1,
+    "maxDiff": 1.4620929033454244e-11,
+    "cosine": 0.6836673348643222,
+    "loss_before": 0.5063850650158092,
+    "loss_after": 0.37575698914168826,
+    "changed": 99
+  },
+  {
+    "withFeedback": false,
+    "name": "pentyl acetate",
+    "target": 1,
+    "maxDiff": 7.627076054061988e-12,
+    "cosine": 0.6805948865164696,
+    "loss_before": 0.49365544578562714,
+    "loss_after": 0.37207033876498113,
+    "changed": 101
+  },
+  {
+    "withFeedback": false,
+    "name": "1-hexanol",
+    "target": -1,
+    "maxDiff": 1.41775948619971e-11,
+    "cosine": 0.6769857207255451,
+    "loss_before": 0.5086344321016134,
+    "loss_after": 0.3795063047963271,
+    "changed": 101
+  },
+  {
+    "withFeedback": false,
+    "name": "1-hexanol",
+    "target": 1,
+    "maxDiff": 9.003017081843367e-12,
+    "cosine": 0.6829452797777718,
+    "loss_before": 0.49143948445453295,
+    "loss_after": 0.3710233648485351,
+    "changed": 103
+  },
+  {
+    "withFeedback": false,
+    "name": "2-heptanone",
+    "target": -1,
+    "maxDiff": 1.3868249430781798e-11,
+    "cosine": 0.671354562106116,
+    "loss_before": 0.5047266886071098,
+    "loss_after": 0.3809155790445889,
+    "changed": 102
+  },
+  {
+    "withFeedback": false,
+    "name": "2-heptanone",
+    "target": 1,
+    "maxDiff": 8.007870408444084e-12,
+    "cosine": 0.6871275394047586,
+    "loss_before": 0.4952955479961961,
+    "loss_after": 0.37917690851881547,
+    "changed": 101
+  },
+  {
+    "withFeedback": true,
+    "name": "3-octanol",
+    "target": -1,
+    "maxDiff": 1.522498685284368e-11,
+    "cosine": 0.6792404599931395,
+    "loss_before": 0.5087462831827442,
+    "loss_after": 0.38170682992693733,
+    "changed": 100
+  },
+  {
+    "withFeedback": true,
+    "name": "3-octanol",
+    "target": 1,
+    "maxDiff": 8.671163613527266e-12,
+    "cosine": 0.6487129648977511,
+    "loss_before": 0.49132955244465665,
+    "loss_after": 0.3888234317432945,
+    "changed": 202
+  },
+  {
+    "withFeedback": true,
+    "name": "4-methylcyclohexanol",
+    "target": -1,
+    "maxDiff": 9.36764815023805e-12,
+    "cosine": 0.5664052356450896,
+    "loss_before": 0.4653023062401778,
+    "loss_after": 0.3688310815336343,
+    "changed": 202
+  },
+  {
+    "withFeedback": true,
+    "name": "4-methylcyclohexanol",
+    "target": 1,
+    "maxDiff": 1.565976168182992e-11,
+    "cosine": 0.6783823185922926,
+    "loss_before": 0.5359453019712886,
+    "loss_after": 0.3918533372295356,
+    "changed": 103
+  },
+  {
+    "withFeedback": true,
+    "name": "benzaldehyde",
+    "target": -1,
+    "maxDiff": 9.855608083114697e-12,
+    "cosine": 0.6457099543614286,
+    "loss_before": 0.48693143143347334,
+    "loss_after": 0.37820217913694293,
+    "changed": 200
+  },
+  {
+    "withFeedback": true,
+    "name": "benzaldehyde",
+    "target": 1,
+    "maxDiff": 1.6606330893731425e-11,
+    "cosine": 0.6729608424319686,
+    "loss_before": 0.5132416251397421,
+    "loss_after": 0.39048829359300957,
+    "changed": 101
+  },
+  {
+    "withFeedback": true,
+    "name": "isopentyl acetate",
+    "target": -1,
+    "maxDiff": 9.292434877128386e-12,
+    "cosine": 0.6584464028023337,
+    "loss_before": 0.49281049565571805,
+    "loss_after": 0.38255941656662573,
+    "changed": 201
+  },
+  {
+    "withFeedback": true,
+    "name": "isopentyl acetate",
+    "target": 1,
+    "maxDiff": 1.739331552050305e-11,
+    "cosine": 0.6910989364009739,
+    "loss_before": 0.5072415683087613,
+    "loss_after": 0.39529439857689314,
+    "changed": 100
+  },
+  {
+    "withFeedback": true,
+    "name": "ethyl acetate",
+    "target": -1,
+    "maxDiff": 1.0133997807582062e-11,
+    "cosine": 0.5883537948154537,
+    "loss_before": 0.47311087665868184,
+    "loss_after": 0.3739003113896055,
+    "changed": 202
+  },
+  {
+    "withFeedback": true,
+    "name": "ethyl acetate",
+    "target": 1,
+    "maxDiff": 1.616698571890729e-11,
+    "cosine": 0.6871296271107562,
+    "loss_before": 0.5276322688941414,
+    "loss_after": 0.39171577728702484,
+    "changed": 102
+  },
+  {
+    "withFeedback": true,
+    "name": "ethyl butyrate",
+    "target": -1,
+    "maxDiff": 9.20551135319414e-12,
+    "cosine": 0.5722799640798438,
+    "loss_before": 0.46598666417485074,
+    "loss_after": 0.36836140885391366,
+    "changed": 202
+  },
+  {
+    "withFeedback": true,
+    "name": "ethyl butyrate",
+    "target": 1,
+    "maxDiff": 1.4095839946659527e-11,
+    "cosine": 0.6808173767165084,
+    "loss_before": 0.535211350110885,
+    "loss_after": 0.3990337449230764,
+    "changed": 100
+  },
+  {
+    "withFeedback": true,
+    "name": "methyl salicylate",
+    "target": -1,
+    "maxDiff": 1.2929307689583946e-11,
+    "cosine": 0.683103674124623,
+    "loss_before": 0.5035782540831886,
+    "loss_after": 0.378347021811649,
+    "changed": 103
+  },
+  {
+    "withFeedback": true,
+    "name": "methyl salicylate",
+    "target": 1,
+    "maxDiff": 9.171463935531143e-12,
+    "cosine": 0.6696737973239202,
+    "loss_before": 0.49643450420738333,
+    "loss_after": 0.3787000461978753,
+    "changed": 203
+  },
+  {
+    "withFeedback": true,
+    "name": "pentyl acetate",
+    "target": -1,
+    "maxDiff": 1.4620929033454244e-11,
+    "cosine": 0.6836675019294746,
+    "loss_before": 0.5063850650158092,
+    "loss_after": 0.37283316234489433,
+    "changed": 99
+  },
+  {
+    "withFeedback": true,
+    "name": "pentyl acetate",
+    "target": 1,
+    "maxDiff": 7.627076054061988e-12,
+    "cosine": 0.6605536111058439,
+    "loss_before": 0.49365544578562714,
+    "loss_after": 0.3751692439076848,
+    "changed": 200
+  },
+  {
+    "withFeedback": true,
+    "name": "1-hexanol",
+    "target": -1,
+    "maxDiff": 1.41775948619971e-11,
+    "cosine": 0.677023006554903,
+    "loss_before": 0.5086344321016134,
+    "loss_after": 0.3756058933459872,
+    "changed": 101
+  },
+  {
+    "withFeedback": true,
+    "name": "1-hexanol",
+    "target": 1,
+    "maxDiff": 9.003017081843367e-12,
+    "cosine": 0.6557457828646296,
+    "loss_before": 0.49143948445453295,
+    "loss_after": 0.375166264152559,
+    "changed": 204
+  },
+  {
+    "withFeedback": true,
+    "name": "2-heptanone",
+    "target": -1,
+    "maxDiff": 1.3868249430781798e-11,
+    "cosine": 0.6713713240223527,
+    "loss_before": 0.5047266886071098,
+    "loss_after": 0.37883448104544226,
+    "changed": 102
+  },
+  {
+    "withFeedback": true,
+    "name": "2-heptanone",
+    "target": 1,
+    "maxDiff": 8.007870408444084e-12,
+    "cosine": 0.6721769525361861,
+    "loss_before": 0.4952955479961961,
+    "loss_after": 0.38139601185350464,
+    "changed": 203
+  }
+]

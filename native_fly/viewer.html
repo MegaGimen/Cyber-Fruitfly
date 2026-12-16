@@ -1,0 +1,12 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>果蝇神经回路实验 · 轨迹回放</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4ef;color:#203637;font:15px system-ui,sans-serif}main{max-width:980px;margin:auto;padding:4vh 4vw}header,section,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}h1{font-size:26px;margin:5px 0 15px;letter-spacing:-.02em}small{color:#206a62;letter-spacing:.1em}select,button{font:inherit;color:inherit;background:white;border:1px solid #c5cdc3;border-radius:8px;padding:10px}button{background:#174f49;color:white;cursor:pointer;min-width:76px}#stage{height:49vh;min-height:275px;position:relative;background:#e3e7dd;border-radius:14px;overflow:hidden;touch-action:none}canvas{display:block}#hint,#stim{position:absolute;left:18px;pointer-events:none;bottom:14px;font-size:13px;color:#52635c}#stim{bottom:auto;top:18px;color:#a44517;font-weight:bold}section{margin:16px 0}input{flex:1;accent-color:#146656;min-width:80px}footer{border-block:1px solid #cad2ca;padding:15px 0}b,output{font:600 18px monospace}b{display:block;margin-top:6px}p,details{line-height:1.7;color:#556962;font-size:13px}pre{white-space:pre-wrap}
+</style>
+<main><header><div><small>MALE CNS  /  165,122 个神经元</small><h1>果蝇神经回路实验</h1></div><select id="case" aria-label="实验条件"></select></header>
+<div id="stage"><span id="stim"></span><span id="hint">拖动旋转 · 滚轮缩放 · 视角跟随胸部</span></div>
+<section><button id="play">播放</button><input aria-label="仿真时刻" type="range" id="time" min="0" max="299" value="0"><output id="clock"></output></section>
+<footer><div>糖感受神经元<b id="taste"></b></div><div>口器 MN9<b id="mn"></b></div><div>已接入运动神经元<b id="motor"></b></div><div>最大控制值（绝对值）<b id="level"></b></div></footer>
+<p>实测轨迹慢放，每帧间隔 2 ms。放电数按截至当前帧的最近 20 ms 统计。糖刺激在 100–300 ms 施加于感觉神经元。控制值取每帧末次采样。翼拍频率高，慢放可出现混叠。位移不代表自主行走或飞行。</p>
+<details><summary>数据与许可</summary>Janelia MaleCNS v1.0 · Lulzx/fly-brain · FlyBody（精简网格） · Three.js<pre>LICENSE_TEXT</pre></details></main>
+<script>window.flyData=DATA_JSON;</script><script>BUNDLE_JS</script></html>

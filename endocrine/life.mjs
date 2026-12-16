@@ -1,0 +1,196 @@
+import {Brain,larvalPump,dt,W,H,clamp,mix,turn} from './brain.mjs'
+export {dt,W,H}
+const {min,max,cos,sin,hypot,exp,PI,abs}=Math
+export const labels={search:'探索',rest:'停歇',groom:'清洁',odor:'循味',eat:'进食',pursue:'追踪',sing:'求偶振翅',mate:'配对',lay:'产卵',escape:'逃逸',fly:'飞行',airtrack:'空中追踪',dead:'死亡'}
+export class World{
+ constructor(seed=42,preset='garden'){
+  this.seed=seed;this.t=0;this.preset=preset;this.flies=[];this.food=[];this.brood=[];this.events=[];this.cut={}
+  this.count={meals:0,eggs:0,mates:0,births:0,escapes:0,takeoffs:0,deaths:0,displays:0}
+  this.serial=0;this.threat=null;this.lure=null;this.wind=0;this.clamps={}
+  this.addFly(-24,0,'M',0,preset==='garden'?.32:.82)
+  if(preset==='garden'){
+   this.addFood(-3,5);this.addFood(29,-13)
+   this.addFly(13,9,'F',-2.4,.68)
+  }
+ }
+ rand(){this.seed=(Math.imul(1664525,this.seed)+1013904223)>>>0;return this.seed/4294967296}
+ emit(kind,a,note){this.count[kind]++;this.events.unshift({time:this.t,id:a.id,kind,note});this.events.length=min(50,this.events.length)}
+ addFood(x,y,amount=3.4,protein=.7){this.food.push({x,y,amount,initial:amount,r:5.8,protein})}
+ addFly(x,y,sex,yaw=0,e=.64){
+  const a={x,y,sex,id:++this.serial,yaw,z:0,e,mode:'search',brain:new Brain(sex),turn:0,speed:0,vz:0,time:0,
+   pair:0,partner:0,fertile:0,expanded:0,dist:0,foodIntake:0,life:0,alive:true,dust:.15,
+   plume:sex==='F'?1:0,muscle:{song:0,grip:0,open:0,egg:0},gut:0,protein:0,reserve:0,contactTime:0,
+   h:{insulin:clamp((e-.36)*2.2),akh:clamp((.77-e)*2.4),tyramine:clamp((e-.35)*2.3),dh31:0,sp:0,satiety:0,load:0}}
+  a.command=a.brain.output(this.cut);this.flies.push(a);return a
+ }
+ loom(x,y){this.threat={x,y,start:this.t}}
+ sense(a){
+  const co=cos(a.yaw),si=sin(a.yaw)
+  const s={left:0,right:0,social:0,sweet:0,edge:0,expansion:0,pixels:[],touch:0,sound:0,pressure:0,vibration:0,texture:0}
+  const noseX=a.x+co*1.35,noseY=a.y+si*1.35
+  for(const f of this.food){
+   if(f.amount<=0)continue
+   const dx=f.x-noseX,dy=f.y-noseY
+   const conc=side=>exp(-((dx+side*si*.47)**2+(dy-side*co*.47)**2+a.z*a.z)/510)
+   s.left+=conc(1);s.right+=conc(-1)
+   const patch=clamp((f.r-hypot(dx,dy))/.4)*clamp(1-a.z/.28)
+   s.sweet=max(s.sweet,patch);s.texture=max(s.texture,patch)
+  }
+  const visible=new Set()
+  const image=(o,r)=>{
+   const dx=o.x-a.x,dy=o.y-a.y
+   const dist=hypot(dx,dy),theta=turn(Math.atan2(dy,dx)-a.yaw)
+   if(dist<.001)return
+   const half=Math.asin(min(.97,r/dist))
+   const lo=Math.ceil((theta-half)*90/PI+89.5),hi=Math.floor((theta+half)*90/PI+89.5)
+   for(let j=lo;j<=hi;j++)visible.add((j+180)%180)
+  }
+  if(this.lure)image(this.lure,1.65)
+  for(const b of this.flies){
+   if(b===a||!b.alive)continue
+   const dist=hypot(a.x-b.x,a.y-b.y,a.z-b.z)
+   if(dist<55)image(b,1.32)
+   s.social+=b.plume*exp(-dist/11)
+   s.sound+=b.muscle.song*exp(-dist/7)
+   s.vibration+=b.muscle.song*exp(-dist/3)
+   s.touch=max(s.touch,clamp((5-dist)/2))
+  }
+  s.pixels=[...visible]
+  // Expansion of an approaching shadow, with no direction information in the escape output.
+  let area=0
+  if(this.threat){
+   const l=this.threat, elapsed=this.t-l.start
+   const radius=min(18,elapsed*90)
+   area=2*Math.atan2(radius,4+hypot(a.x-l.x,a.y-l.y))
+  }
+  s.expansion=clamp((area-a.expanded)/(.08));a.expanded=area
+  const ray=offset=>{
+   const x=cos(a.yaw+offset),y=sin(a.yaw+offset)
+   return min((Math.sign(x||1)*W-a.x)/(x||1e-9),(Math.sign(y||1)*H-a.y)/(y||1e-9))
+  }
+  const left=ray(.7),right=ray(-.7)
+  const limit=11+.6*a.z
+  s.wallL=clamp((limit-left)/6);s.wallR=clamp((limit-right)/6)
+  s.front=clamp((limit-ray(0))/6)
+  s.foot=clamp(1-a.z/.28);s.strain=clamp(a.z/3)
+  s.pressure=Number(a.pair>0)
+  s.dust=a.dust
+  s.noise=this.rand()*2-1; s.diffuse=this.rand()*2-1
+  return s
+ }
+ // Material balance and endocrine secretion. No body variable selects an action.
+ secrete(a){
+  const h=a.h
+  a.gut*=exp(-dt/1.3);a.protein*=exp(-dt/3)
+  h.insulin=mix(h.insulin,clamp((a.e-.36)*2.2+.18*a.gut),.26)
+  h.akh=mix(h.akh,clamp((.77-a.e)*2.4-.18*a.gut),.31)
+  h.tyramine=mix(h.tyramine,clamp((a.e-.35)*2.3),.31)
+  h.dh31=mix(h.dh31,clamp(a.protein*2),.2)
+  h.sp*=exp(-dt/16);h.satiety*=exp(-dt/12)
+  h.load=mix(h.load,a.fertile*clamp((a.e-.12)*4),.36)
+ }
+ move(a){
+  const {thrust,yaw,lift,pump,wing,groom,grip,open,ovipositor}=a.command
+  const air=clamp(a.z)
+  a.turn=mix(a.turn,yaw,.043+.013*air)
+  a.yaw=turn(a.yaw+dt*a.turn)
+  a.speed=mix(a.speed,thrust,.052+.043*air)
+  const vx=a.speed*cos(a.yaw)+air*this.wind,vy=a.speed*sin(a.yaw)
+  const x=a.x,y=a.y
+  a.x=clamp(x+dt*vx,-W,W);a.y=clamp(y+dt*vy,-H,H)
+  a.dist+=hypot(a.x-x,a.y-y)
+  a.vz+=dt*clamp(115*(lift-a.z)-18*a.vz,-490,490)
+  a.z=max(0,a.z+a.vz*dt)
+  if(!a.z)a.vz=0
+  const m=a.muscle
+  m.release=a.command.release;m.pump=pump;m.song=wing;m.groom=groom;m.open=open;m.grip=grip
+  m.egg=mix(m.egg,ovipositor,.34)
+  a.dust=clamp(a.dust+dt*(.02+.001*a.speed-.8*groom))
+  a.e-=dt*(.0045+a.speed*.00019+air*.021)
+  a.life+=dt
+  if(a.e<=0){a.alive=false;a.e=0;this.emit('deaths',a,'能量耗尽')}
+ }
+ interact(){
+  const live=this.flies.filter(a=>a.alive)
+  for(const a of live){
+   const m=a.muscle
+   a.intake=0
+   const f=this.food.find(f=>f.amount>0&&hypot(a.x+1.35*cos(a.yaw)-f.x,a.y+1.35*sin(a.yaw)-f.y)<f.r)
+   if(f&&a.z<.26){
+    const amount=min(f.amount,.37*dt*m.pump,1-a.e)
+    f.amount-=amount;a.e+=amount;a.foodIntake+=amount;a.intake=amount/dt
+    a.gut+=amount;a.protein+=amount*f.protein
+    if(m.egg>.65&&a.fertile){
+      this.brood.push({x:a.x,y:a.y,age:0,stage:'egg',dead:false,pharynx:0,pump:0,nutrition:0})
+      a.fertile=0;a.e=max(0,a.e-.14);this.emit('eggs',a,'果面产卵')
+    }
+   }
+  }
+  for(const a of live.filter(v=>v.pair)){
+    const other=live.find(b=>b.id===a.partner)
+    if(!other){a.pair=0;a.partner=0;continue}
+    if(a.muscle.release>.55){
+      for(const part of [a,other]){
+        part.pair=0;part.partner=0;part.h.satiety=1
+      }
+      other.h.sp=1;other.fertile=1
+    }
+  }
+  // Physical contact and motor contraction must coincide for transfer.
+  for(const f of live.filter(a=>!a.pair&&a.muscle.open>.48)){
+   const male=live.find(a=>a!==f&&!a.pair&&a.muscle.grip>.42&&hypot(a.x-f.x,a.y-f.y,a.z-f.z)<4.3)
+   if(male){
+     f.pair=male.pair=1;f.partner=male.id;male.partner=f.id;this.emit('mates',f,'双方配对')
+   }
+  }
+  for(let i=0;i<live.length;i++)for(let j=0;j<i;j++){
+   const a=live[i],b=live[j],dx=a.x-b.x,dy=a.y-b.y,r=hypot(dx,dy)
+   if(r<2.6&&r>0&&abs(a.z-b.z)<1){
+    const shift=(2.6-r)*.5/r
+    a.x+=dx*shift;a.y+=dy*shift;b.x-=dx*shift;b.y-=dy*shift
+   }
+  }
+ }
+ // Read-only ethogram. Neither the controller nor physics reads these labels.
+ observe(a){
+  const b=a.brain,old=a.mode
+  const states={dead:100*Number(!a.alive),mate:9*Number(a.pair>0),escape:b.alarm*6,
+    lay:b.eject*5,eat:a.intake*12,sing:b.songMotor*6,groom:b.grooming*3,
+    airtrack:b.goal*clamp(a.z)*3,fly:clamp(a.z)*2,odor:b.food,pursue:b.goal,
+    search:.48*clamp(a.speed*.25),rest:.18}
+  a.mode=Object.keys(states).reduce((x,y)=>states[x]>=states[y]?x:y)
+  a.time=a.mode===old?a.time+dt:0
+  for(const [key,val,thr,event,text] of [
+    ['flying',a.z,.5,'takeoffs','起飞'],['eating',a.intake,.06,'meals','接触糖源'],
+    ['singing',b.songMotor,.2,'displays','单翅求偶'],['escaping',b.alarm,.32,'escapes','逼近反射']]){
+    if(val>thr&&!a[key])this.emit(event,a,text)
+    a[key]=val>thr
+  }
+ }
+ step(){
+  this.t+=dt
+  if(this.threat&&this.t-this.threat.start>.36)this.threat=null
+  for(const a of this.flies)if(a.alive){
+    this.secrete(a)
+    a.command=a.brain.update(this.sense(a),{...a.h,...this.clamps},this.cut)
+  }
+  for(const a of this.flies)if(a.alive)this.move(a)
+  this.interact()
+  for(const a of this.flies)this.observe(a)
+  for(const e of this.brood){
+    if(e.dead)continue
+    e.age+=dt
+    if(e.age>4&&e.age<13){
+      e.stage='larva'
+      const f=this.food.find(f=>f.amount>.001&&hypot(e.x-f.x,e.y-f.y)<f.r+2)
+      const intake=larvalPump(e,Number(Boolean(f)),this.cut)*.018*dt
+      if(f){const amount=min(f.amount,intake);f.amount-=amount;e.nutrition+=amount}
+      if(e.age>5&&e.nutrition<.008*(e.age-4))e.dead=true
+    }else if(e.age>=13)e.stage='pupa'
+    if(e.age>19&&!e.dead&&this.flies.filter(a=>a.alive).length<8){
+      const a=this.addFly(e.x,e.y,this.rand()<.5?'M':'F',this.rand()*2*PI)
+      e.dead=true;this.emit('births',a,'新成虫羽化')
+    }
+  }
+ }
+}

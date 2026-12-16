@@ -1,0 +1,142 @@
+[
+  {
+    "a": "3-octanol",
+    "b": "4-methylcyclohexanol",
+    "sign": -1,
+    "rounds": 1,
+    "A": 0,
+    "B": 39,
+    "noChoice": 9,
+    "index": -0.8125
+  },
+  {
+    "a": "3-octanol",
+    "b": "4-methylcyclohexanol",
+    "sign": 1,
+    "rounds": 1,
+    "A": 47,
+    "B": 0,
+    "noChoice": 1,
+    "index": 0.9791666666666666
+  },
+  {
+    "a": "benzaldehyde",
+    "b": "isopentyl acetate",
+    "sign": 0,
+    "rounds": 3,
+    "A": 3,
+    "B": 5,
+    "noChoice": 16,
+    "index": -0.08333333333333333
+  },
+  {
+    "a": "benzaldehyde",
+    "b": "isopentyl acetate",
+    "sign": 1,
+    "rounds": 3,
+    "A": 24,
+    "B": 0,
+    "noChoice": 0,
+    "index": 1
+  },
+  {
+    "a": "benzaldehyde",
+    "b": "isopentyl acetate",
+    "sign": -1,
+    "rounds": 3,
+    "A": 0,
+    "B": 24,
+    "noChoice": 0,
+    "index": -1
+  },
+  {
+    "a": "ethyl acetate",
+    "b": "ethyl butyrate",
+    "sign": 0,
+    "rounds": 3,
+    "A": 3,
+    "B": 3,
+    "noChoice": 18,
+    "index": 0
+  },
+  {
+    "a": "ethyl acetate",
+    "b": "ethyl butyrate",
+    "sign": 1,
+    "rounds": 3,
+    "A": 24,
+    "B": 0,
+    "noChoice": 0,
+    "index": 1
+  },
+  {
+    "a": "ethyl acetate",
+    "b": "ethyl butyrate",
+    "sign": -1,
+    "rounds": 3,
+    "A": 0,
+    "B": 24,
+    "noChoice": 0,
+    "index": -1
+  },
+  {
+    "a": "methyl salicylate",
+    "b": "pentyl acetate",
+    "sign": 0,
+    "rounds": 3,
+    "A": 2,
+    "B": 5,
+    "noChoice": 17,
+    "index": -0.125
+  },
+  {
+    "a": "methyl salicylate",
+    "b": "pentyl acetate",
+    "sign": 1,
+    "rounds": 3,
+    "A": 24,
+    "B": 0,
+    "noChoice": 0,
+    "index": 1
+  },
+  {
+    "a": "methyl salicylate",
+    "b": "pentyl acetate",
+    "sign": -1,
+    "rounds": 3,
+    "A": 0,
+    "B": 24,
+    "noChoice": 0,
+    "index": -1
+  },
+  {
+    "a": "1-hexanol",
+    "b": "2-heptanone",
+    "sign": 0,
+    "rounds": 3,
+    "A": 3,
+    "B": 4,
+    "noChoice": 17,
+    "index": -0.041666666666666664
+  },
+  {
+    "a": "1-hexanol",
+    "b": "2-heptanone",
+    "sign": 1,
+    "rounds": 3,
+    "A": 24,
+    "B": 0,
+    "noChoice": 0,
+    "index": 1
+  },
+  {
+    "a": "1-hexanol",
+    "b": "2-heptanone",
+    "sign": -1,
+    "rounds": 3,
+    "A": 0,
+    "B": 24,
+    "noChoice": 0,
+    "index": -1
+  }
+]

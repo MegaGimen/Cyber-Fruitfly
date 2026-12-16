@@ -1,0 +1,79 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#edf1ec"><title>果蝇观察室</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e7eee9;color:#182f30;font:14px/1.45 system-ui,sans-serif;overflow:hidden;user-select:none}button,select{cursor:pointer;font:inherit;color:inherit;border:none;background:none;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:43px;padding:0 13px;transition:background .15s}button:hover{background:#d9e6e2}button:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid #158477}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}#view{position:fixed;inset:0;width:100%;height:100%;cursor:grab;touch-action:none;outline:none}#view:active{cursor:grabbing}#chrome{position:fixed;inset:0;pointer-events:none;background:linear-gradient(#f7faf5a8,transparent 19%,transparent 77%,#edf3eecc)}header,nav,.row,.state,footer{display:flex;align-items:center;gap:10px}header,footer{justify-content:space-between;position:fixed;left:3vw;right:3vw;pointer-events:none}header{top:max(22px,env(safe-area-inset-top))}h1{font-size:21px;font-weight:640;letter-spacing:.07em;margin:0}.brand{width:41px;height:41px;background:#143e3c;color:#ddfff3;border-radius:14px;display:grid;place-items:center}.brand svg{width:31px;height:31px;stroke-width:1.3}.state{font-size:12px;color:#385c5a;gap:7px;margin-top:1px}.dot{background:#819591;border-radius:50%;width:7px;height:7px}.live .dot{background:#008e72;box-shadow:0 0 0 3px #08ae8330}.glass{border:1px solid #ffffffc9;background:#ffffffdc;box-shadow:0 6px 24px #28443d12,0 1px 4px #29392712;backdrop-filter:blur(14px)}button,select,nav{pointer-events:auto}.icon{width:43px;padding:0}.on{background:#163d3e;color:white}.on:hover{background:#205151}.pill{border-radius:24px;padding:0 17px}nav{position:fixed;bottom:max(25px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:7px;gap:4px;border-radius:20px;white-space:nowrap}#start{background:#0c6759;color:white;min-width:106px;font-weight:600;letter-spacing:.1em;box-shadow:inset 0 1px #ffffff30}#start svg{fill:currentColor;width:16px;stroke-width:1}#start:hover{background:#074d44}#start:disabled{opacity:.65}.sep{height:24px;width:1px;background:#d3dedb;margin:0 4px}.select{position:relative;display:flex;align-items:center}.select svg{position:absolute;pointer-events:none;left:9px;width:18px}.select select{appearance:none;padding:0 30px 0 36px}.select:after{content:'';position:absolute;right:12px;width:6px;height:6px;transform:translateY(-2px) rotate(45deg);border:solid;border-width:0 1.5px 1.5px 0;pointer-events:none}#speed{min-width:58px;font-size:14px;font-weight:600}footer{bottom:26px}.measure{display:flex;gap:22px}.measure label{font-size:12px;display:block;color:#496863}b,time{font-variant-numeric:tabular-nums}b{font-size:20px;font-weight:570}.val{font-size:11px}#overview{display:block;height:auto;background:#fbfffbad;backdrop-filter:blur(9px);padding:5px;border:1px solid #96b0a955;border-radius:12px}#map{display:block;width:134px;height:79px}#overview:hover{border-color:#387568}.tip{position:fixed;bottom:94px;left:50%;transform:translateX(-50%);color:#516863;font-size:12px;white-space:nowrap}.tip:empty{display:none}#loading{position:fixed;inset:0;display:grid;place-items:center;background:#edf2ee;z-index:4;text-align:center}
+#brain{position:fixed;top:92px;right:3vw;width:clamp(300px,29vw,425px);height:min(55vh,475px);overflow:hidden;border-radius:20px;background:radial-gradient(ellipse at 47% 43%,#113d42,#081c24);color:#edfffa;box-shadow:0 18px 60px #001f2524;touch-action:none;cursor:grab}#brain h2{font-size:16px;margin:0}#brain .row{justify-content:space-between;margin:10px 16px}#brain .icon{width:32px;min-height:32px}#brain .icon:hover{background:#ffffff1c}#brain canvas{width:100%;height:calc(100% - 159px);display:block}#brain small{font-size:11px;color:#abcbcc;margin-left:16px}#meters{display:grid;grid-template-columns:1fr 1fr;gap:9px 18px;padding:8px 17px 10px;font-size:12px}#meters span{float:right;color:#7fffd6;font-family:monospace}#meters i{display:block;height:3px;margin-top:4px;background:#25494f;border-radius:3px}#meters u{height:100%;display:block;background:#5fe3c4;border-radius:4px}dialog{max-width:min(460px,91vw);border:none;border-radius:20px;padding:22px 26px;color:inherit;line-height:1.75;user-select:text}dialog::backdrop{background:#081e2438}dialog h2{font-size:19px;margin:0}pre{white-space:pre-wrap;max-height:150px;overflow:auto;font-size:11px}summary{cursor:pointer;color:#286953}dialog .row{justify-content:space-between}
+@media(max-width:930px){footer{bottom:105px;align-items:flex-end}.tip{display:none}#map{width:100px;height:60px}.measure{gap:15px}#brain{max-height:calc(100% - 270px)}}
+@media(max-width:660px){header{top:14px}h1{font-size:17px}.brand{width:34px;height:34px;border-radius:11px}.brand svg{width:25px;height:25px}.state{font-size:11px}header .row{gap:6px}.icon{width:37px}button,select{min-height:40px}.pill{padding:0 11px;font-size:12px}#brain{width:94vw;top:76px;height:32vh;max-height:285px;min-height:182px}#brain canvas{height:calc(100% - 124px)}#brain .row{margin:5px 14px}#meters{gap:2px 14px;font-size:11px;padding:4px 14px}#brain small{font-size:10px}#meters i{margin:0}.measure b{font-size:16px}footer{bottom:94px}.row .brand{display:none}nav{font-size:13px;padding:5px;gap:1px}#start{min-width:82px}#speed{min-width:44px;padding:0 7px}.sep{margin:0 2px}#map{width:92px;height:55px}}
+@media(max-height:530px){footer{bottom:13px}nav{bottom:12px}#brain{top:69px;height:calc(100vh - 151px);min-height:0;max-height:none;width:235px}#brain canvas{height:calc(100% - 116px)}#meters{padding:0 9px;gap:3px}#brain .row{margin:3px 8px}#brain small,.tip,#overview,.measure div:nth-child(2){display:none}header{top:10px}}
+
+#endocrine{position:fixed;left:3vw;top:92px;padding:15px 17px;width:clamp(310px,29vw,400px);max-height:calc(100dvh - 240px);overflow:auto;border-radius:18px;background:#f9fcf9f2;color:#173f3b;font-variant-numeric:tabular-nums;box-shadow:0 14px 49px #1f473821}
+#endocrine h2{margin:0;font-size:16px}#endocrine .row{justify-content:space-between}#endocrine small{color:#53726b;font-size:11px}#endocrine .icon{min-height:27px;width:28px}
+#endocrine table{table-layout:fixed;width:100%;border-collapse:collapse;font-size:13px;text-align:left}#endocrine td,#endocrine th{padding:3px 3px;line-height:17px}#endocrine td:not(:first-child),#endocrine th:not(:first-child){text-align:right}#endocrine tr.group{border-top:1px solid #cedbd4}#endocrine th:first-child{width:40%}#endocrine td i{display:block;height:3px;border-radius:2px;background:#e2e9e4;margin:2px 0 0 auto;max-width:88px}#endocrine td u{display:block;height:100%;background:#088573;border-radius:3px}#endocrine td:nth-child(3) u{background:#ad6684}
+#endocrine td.focus{color:#075b4f;font-weight:650}#endocrine th button{min-height:26px;padding:2px 7px;font-size:13px}#endocrine .chosen{color:white;background:#186454}
+#focus{min-height:30px;background:#deeee9;margin-left:auto;font-size:12px}#focus.on{background:#163d3e}
+#position{font:12px ui-monospace,monospace;color:#355851}#position[hidden]{display:none}
+#tip{bottom:95px}#timeline{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);display:flex;width:min(435px,88vw);padding:5px 10px;align-items:center;gap:10px;border-radius:14px}#timeline[hidden]{display:none}#timeline input{width:0;flex:1;accent-color:#16675a;cursor:pointer}#timeline button{min-height:25px;padding:2px 6px;font-size:12px}#timeline button:disabled{opacity:.43}#prev:disabled,#next:disabled{opacity:.32;cursor:default}nav .icon{width:34px}
+@media(max-width:930px){footer{bottom:146px}#endocrine{max-height:calc(100dvh - 315px)}}
+@media(max-width:660px){#endocrine{top:68px;width:94vw;padding:10px 13px;max-height:36dvh}#endocrine td,#endocrine th{padding:2px 3px}#endocrine td i{height:2px}#endocrine h2{font-size:14px}#timeline{bottom:86px}footer{bottom:134px}nav .icon{width:30px}#tip{display:none}.pill svg{display:none}header .pill{padding:0 9px}.state{gap:4px}h1{font-size:16px}}
+@media(max-width:378px){nav .select select{padding-left:6px}nav .select svg{display:none}#speed{min-width:38px;padding:0 3px}#start{min-width:61px;gap:2px;padding:0 5px}.pill{min-height:36px}}
+@media(max-height:530px){footer{bottom:13px}#timeline{bottom:79px;width:min(403px,68vw)}#endocrine{top:60px;max-height:calc(100dvh - 190px);width:240px}#endocrine td,#endocrine th{padding:2px 1px}}
+/* Both instruments leave the middle of the stage unobstructed. */
+#endocrine,#brain{width:min(27vw,365px);top:85px}
+
+#endocrine .row{gap:4px}
+@media(max-width:1050px){
+ #endocrine,#brain{width:28vw}
+ #endocrine{padding:10px}
+ #endocrine td,#endocrine th{font-size:12px;padding:2px 1px}
+ #endocrine small,#brain small{font-size:10px}
+ #brain small{margin-left:10px}
+ #focus{padding:0 5px}
+ #meters{padding:6px 10px;gap:6px}
+}
+@media(max-width:760px) and (min-height:531px),(max-width:540px){
+ #endocrine,#brain{width:46vw;top:68px;height:clamp(170px,32dvh,290px);max-height:none;min-height:0;border-radius:13px}
+ #endocrine{padding:6px 7px}
+ #endocrine .row{flex-wrap:nowrap;gap:0}
+ #endocrine h2{font-size:13px}
+ #endocrine small,#brain small{display:none}
+ #endocrine th button{font-size:11px;min-height:23px;padding:0 3px}
+ #endocrine td,#endocrine th{font-size:11px;line-height:14px;padding:2px 0}
+ #endocrine td i{height:2px}
+ #endocrine .icon{width:24px}
+ #endocrine th:first-child{width:42%}
+ #focus{font-size:11px;min-height:25px}
+ #brain .row{margin:3px 9px}
+ #brain h2{font-size:13px}
+ #brain canvas{height:calc(100% - 88px)}
+ #meters{font-size:10px;gap:4px 7px;padding:4px 7px}
+ #meters i{margin-top:0;height:2px}
+ #meters span{font-size:9px}
+}
+@media(max-height:530px) and (min-width:541px){
+ #brain,#endocrine{top:62px;width:28vw;max-height:calc(100dvh - 182px)}
+ #brain small,#endocrine small{display:none}
+ #brain canvas{height:calc(100% - 92px)}
+ #brain h2,#endocrine h2{font-size:12px}
+ #meters{font-size:10px;padding:3px 7px}
+}
+#wallStatus{position:fixed;top:13%;left:50%;transform:translateX(-50%);font-size:13px;padding:6px 12px;border-radius:16px;background:#fcfffaeb;color:#164743;max-width:35vw;text-align:center;pointer-events:none}
+@media(max-width:760px) and (min-height:531px){#wallStatus{top:calc(69px + clamp(170px,32dvh,290px));max-width:96vw;font-size:11px;white-space:nowrap}}
+@media(max-height:530px){#wallStatus{top:4px;font-size:10px;max-width:28vw}}
+@media(max-width:470px){nav .select select{padding:0 20px 0 5px}nav .select svg{display:none}nav .select:after{right:7px}}
+</style></head><body>
+<canvas id="view" aria-label="果蝇 3D 场景"></canvas><div id="chrome"></div>
+<header><div class="row"><div class="brand"><svg viewBox="0 0 32 32"><ellipse cx="16" cy="17" rx="3" ry="8"/><circle cx="16" cy="7" r="2.8"/><path d="M13 11C7 9 2 20 5 23Q9 27 14 14M19 11C25 9 30 20 27 23Q23 27 18 14M13 16H19M13.4 20H18.6M14 10L9 6M18 10L23 6M14 20L10 28M18 20L22 28"/></svg></div><div><h1>果蝇观察室</h1><div class="state"><i class="dot"></i><span id="state">待启动</span><time>00:00.00</time></div></div></div>
+<div class="row"><button class="glass pill" id="hormone" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 2C8 8 5 11 5 15a7 7 0 1 0 14 0c0-4-3-7-7-13ZM8 15q0 3 3 3"/></svg>激素</button><button class="glass pill" id="neuro" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 6a3.5 3.5 0 0 0-7 0 4 4 0 0 0-2 6 4 4 0 0 0 2 6 3.5 3.5 0 0 0 7 1 3.5 3.5 0 0 0 7-1 4 4 0 0 0 2-6 4 4 0 0 0-2-6 3.5 3.5 0 0 0-7 0v13M5 6q0 3 3 3m11-3q0 3-3 3M5 18q0-3 3-3m11 3q0-3-3-3"/></svg>脑活动</button><button class="icon glass" id="help" title="模型说明" aria-label="模型说明"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></svg></button></div></header>
+<section id="brain" hidden><div class="row"><h2>神经活动</h2><button class="icon" id="close" aria-label="关闭脑图">✕</button></div><canvas id="neural"></canvas><small>灰蓝为解剖背景 · 亮色为局部回路响应</small><div id="meters"></div></section>
+<section id="endocrine" hidden>
+<div class="row"><h2>激素水平</h2><button id="focus">口器特写</button><button class="icon" id="hideHormone" aria-label="关闭激素面板">✕</button></div>
+<small>相对水平 0–1 · 点选个体切换跟随</small>
+<table><thead id="individuals"></thead><tbody id="levels"></tbody></table>
+</section>
+<output hidden id="wallStatus"></output><footer><div class="measure"><div><label>离地高度</label><b id="height">0.0</b> <span class="val">mm</span></div><div><label>移动速度</label><b id="velocity">0.0</b> <span class="val">mm/s</span></div></div><button id="overview" aria-label="切换全景与跟随" title="切换全景与跟随"><canvas id="map" width="268" height="158"></canvas></button></footer>
+<div class="tip" id="tip">拖动旋转 · 滚轮缩放 · 点击小地图查看全景</div>
+<div class="glass" id="timeline" hidden><span id="position"></span><input type="range" min="0" max="0" value="0" id="seek" aria-label="回看仿真帧"><button id="latest">最新帧</button></div>
+<nav class="glass"><div class="select"><svg viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><select id="scene" aria-label="选择场景"></select></div><div class="sep"></div><button class="icon" id="prev" aria-label="上一帧" title="上一帧（←）" disabled><svg viewBox="0 0 24 24"><path d="M6 5v14M18 5l-9 7 9 7Z"/></svg></button><button id="start" disabled><svg viewBox="0 0 24 24"><path id="play" d="M6 3L21 12L6 21Z"/></svg><span>启动</span></button><button class="icon" id="next" aria-label="下一帧" title="下一帧（→）" disabled><svg viewBox="0 0 24 24"><path d="M18 5v14M6 5l9 7-9 7Z"/></svg></button><button class="icon" id="reset" title="重置" aria-label="重置"><svg viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 1 5"/></svg></button><div class="sep"></div><button id="speed" title="切换仿真倍率">1×</button></nav>
+<dialog><div class="row"><h2>观察说明</h2><button class="icon" id="back">✕</button></div><p>墙后水果场景默认显示试验区，点小地图在跟随、全景、试验区间切换。绿线为最近 3 秒轨迹。墙阻挡身体，气味仍按距离扩散。矮墙无视觉只关闭内部障碍感知，碰撞仍生效。统计按模型包络计算，不逐片检查翅膀。</p><p>启动只推进时间。各场景改变外界条件，没有预定路线或定时起飞。空场中它也可能一直留在地面。</p><p>每 10 毫秒仿真时间重新采样气味、明暗、接触和自身状态。暗点可拖动。打开激素面板，点击雄蝇或雌蝇切换跟随对象。配对表示模型中的接触状态，不模拟详细交配动作。激素值为模型变量。雌蝇的脑图也用雄蝇解剖背景显示共享回路，雌性特有信号请看激素面板。</p><p>左右方向键暂停并前后移动 10 毫秒，空格继续。回看最近 60 秒，继续时先播放已有记录，再接回实时仿真。拖动暗点需先回到最新帧。可随时旋转、放大或使用口器特写。翼拍是慢放示意，逐帧展示的是仿真状态。</p><p>使用 MaleCNS 与 FlyWire 的局部回路。飞行驱动、姿态稳定和步态协调含建模假设。三维关节随当前神经和身体信号更新，翼拍慢放显示。</p><p>脑图采样自 165,122 个神经元的解剖骨架。335 个映射位置以细胞或群体活动着色，亮度为相对值，不等于放电次数。拖动脑图可旋转。</p><p><a href="./index.html">观察室</a> · <a href="./learning.html">嗅觉学习</a> · <a href="./hormones.html">激素干预</a> · <a href="https://github.com/MegaGimen/Cyber-Fruitfly">GitHub</a> · <a href="https://github.com/MegaGimen/Cyber-Fruitfly/blob/main/NOTICE.md">数据许可</a></p><details><summary>来源与许可</summary><p>Janelia FlyEM、Google Research 等，MaleCNS v1.0，CC BY 4.0。FlyWire Consortium v783，CC BY-NC 4.0（非商业）。FlyBody / FlySuite、Lulzx/fly-brain、Three.js。网格和骨架经精简，回路按功能提取。</p><pre>LICENSE_TEXT</pre></details></dialog>
+<div id="loading">正在加载果蝇模型…</div>
+<script>window.assets=/*DATA*/</script><script>/*APP*/</script></body></html>

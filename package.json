@@ -1,0 +1,14 @@
+{
+  "name": "cyber-fruitfly",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "build": "python3 observe/build.py && python3 endocrine/bundle.py && python3 learning/bundle.py",
+    "test": "node observe/check-history.mjs && node observe/verify.mjs && node endocrine/causal.mjs && node endocrine/tests.mjs && node learning/verify.mjs",
+    "start": "python3 -m http.server 8866 --bind 127.0.0.1 --directory docs"
+  },
+  "dependencies": { "three": "0.186.0" },
+  "devDependencies": { "meshoptimizer": "1.2.0", "rolldown": "1.2.8" }
+}

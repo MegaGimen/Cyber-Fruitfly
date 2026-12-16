@@ -1,0 +1,576 @@
+{
+  "f_gap_base": {
+    "pass_flight": true,
+    "tail_ms": 476,
+    "z_mm": 20.44,
+    "min_up": 0.596,
+    "wing_contact_events": 0
+  },
+  "f_gap_cut": {
+    "pass_flight": false,
+    "tail_ms": 0,
+    "z_mm": 1.295,
+    "min_up": 1.0,
+    "wing_contact_events": 0
+  },
+  "f_gap_noair": {
+    "pass_flight": false,
+    "tail_ms": 138,
+    "z_mm": 8.173,
+    "min_up": -0.997,
+    "wing_contact_events": 136
+  },
+  "f_gap_nostim": {
+    "pass_flight": false,
+    "tail_ms": 0,
+    "z_mm": 1.295,
+    "min_up": 1.0,
+    "wing_contact_events": 0
+  },
+  "f_gap_test": {
+    "pass_flight": false,
+    "tail_ms": 494,
+    "z_mm": 26.971,
+    "min_up": 0.596,
+    "wing_contact_events": 20
+  },
+  "f_gap_test2": {
+    "pass_flight": false,
+    "tail_ms": 484,
+    "z_mm": 29.189,
+    "min_up": 0.573,
+    "wing_contact_events": 32
+  },
+  "f_gap_wingcut": {
+    "pass_flight": false,
+    "tail_ms": 0,
+    "z_mm": 1.299,
+    "min_up": 0.905,
+    "wing_contact_events": 0
+  },
+  "f_motor_base": {
+    "pass_flight": false,
+    "tail_ms": 434,
+    "z_mm": 25.626,
+    "min_up": 0.548,
+    "wing_contact_events": 9
+  },
+  "f_motor_cut": {
+    "pass_flight": false,
+    "tail_ms": 0,
+    "z_mm": 1.295,
+    "min_up": 1.0,
+    "wing_contact_events": 0
+  },
+  "f_motor_noair": {
+    "pass_flight": false,
+    "tail_ms": 32,
+    "z_mm": 16.36,
+    "min_up": -0.995,
+    "wing_contact_events": 121
+  },
+  "f_motor_nostim": {
+    "pass_flight": false,
+    "tail_ms": 0,
+    "z_mm": 1.295,
+    "min_up": 1.0,
+    "wing_contact_events": 0
+  },
+  "f_motor_test": {
+    "pass_flight": false,
+    "tail_ms": 482,
+    "z_mm": 27.411,
+    "min_up": 0.596,
+    "wing_contact_events": 37
+  },
+  "f_motor_test2": {
+    "pass_flight": false,
+    "tail_ms": 482,
+    "z_mm": 23.234,
+    "min_up": 0.588,
+    "wing_contact_events": 18
+  },
+  "f_motor_wingcut": {
+    "pass_flight": false,
+    "tail_ms": 0,
+    "z_mm": 1.3,
+    "min_up": 0.899,
+    "wing_contact_events": 0
+  },
+  "flight_assist": {
+    "pass_flight": false,
+    "tail_ms": 282,
+    "z_mm": 21.648,
+    "min_up": 0.544,
+    "wing_contact_events": 39
+  },
+  "flight_gap": {
+    "pass_flight": false,
+    "tail_ms": 276,
+    "z_mm": 12.044,
+    "min_up": 0.597,
+    "wing_contact_events": 0
+  },
+  "flight_raw": {
+    "pass_flight": false,
+    "tail_ms": 0,
+    "z_mm": 2.556,
+    "min_up": -0.999,
+    "wing_contact_events": 236
+  },
+  "fore_base": {
+    "pass_flight": true,
+    "tail_ms": 476,
+    "z_mm": 20.398,
+    "min_up": 0.596,
+    "wing_contact_events": 0
+  },
+  "fore_cut": {
+    "pass_flight": false,
+    "tail_ms": 0,
+    "z_mm": 1.295,
+    "min_up": 1.0,
+    "wing_contact_events": 0
+  },
+  "fore_idle": {
+    "pass_flight": false,
+    "tail_ms": 0,
+    "z_mm": 1.295,
+    "min_up": 1.0,
+    "wing_contact_events": 0
+  },
+  "fore_legs": {
+    "pass_flight": false,
+    "tail_ms": 0,
+    "z_mm": 1.295,
+    "min_up": 1.0,
+    "wing_contact_events": 0
+  },
+  "fore_noair": {
+    "pass_flight": false,
+    "tail_ms": 32,
+    "z_mm": 31.792,
+    "min_up": -0.991,
+    "wing_contact_events": 190
+  },
+  "fore_s19": {
+    "pass_flight": true,
+    "tail_ms": 484,
+    "z_mm": 20.699,
+    "min_up": 0.596,
+    "wing_contact_events": 0
+  },
+  "fore_s202": {
+    "pass_flight": true,
+    "tail_ms": 476,
+    "z_mm": 20.554,
+    "min_up": 0.596,
+    "wing_contact_events": 0
+  },
+  "fore_test": {
+    "pass_flight": true,
+    "tail_ms": 470,
+    "z_mm": 19.968,
+    "min_up": 0.596,
+    "wing_contact_events": 0
+  },
+  "fore_test2": {
+    "pass_flight": true,
+    "tail_ms": 460,
+    "z_mm": 19.346,
+    "min_up": 0.596,
+    "wing_contact_events": 0
+  },
+  "fore_wingcut": {
+    "pass_flight": false,
+    "tail_ms": 0,
+    "z_mm": 1.298,
+    "min_up": 0.89,
+    "wing_contact_events": 0
+  },
+  "motor_base": {
+    "pass_walk": true,
+    "forward_mm": 34.526,
+    "alternations": 30,
+    "late_alternations": 8,
+    "min_up": 0.94,
+    "stance": [
+      0.444,
+      0.44,
+      0.398,
+      0.43,
+      0.394,
+      0.372
+    ]
+  },
+  "motor_cut": {
+    "pass_walk": false,
+    "forward_mm": -0.002,
+    "alternations": 0,
+    "late_alternations": 0,
+    "min_up": 1.0,
+    "stance": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "motor_idle": {
+    "pass_walk": false,
+    "forward_mm": -0.002,
+    "alternations": 0,
+    "late_alternations": 0,
+    "min_up": 1.0,
+    "stance": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "motor_interrupt": {
+    "pass_walk": false,
+    "forward_mm": 18.042,
+    "alternations": 14,
+    "late_alternations": 0,
+    "min_up": 0.937,
+    "stance": [
+      0.584,
+      0.74,
+      0.728,
+      0.194,
+      0.182,
+      0.708
+    ]
+  },
+  "motor_low": {
+    "pass_walk": false,
+    "forward_mm": -0.002,
+    "alternations": 0,
+    "late_alternations": 0,
+    "min_up": 1.0,
+    "stance": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "motor_novel": {
+    "pass_walk": true,
+    "forward_mm": 34.237,
+    "alternations": 32,
+    "late_alternations": 9,
+    "min_up": 0.945,
+    "stance": [
+      0.458,
+      0.412,
+      0.378,
+      0.394,
+      0.364,
+      0.34
+    ]
+  },
+  "motor_s19": {
+    "pass_walk": true,
+    "forward_mm": 38.009,
+    "alternations": 31,
+    "late_alternations": 9,
+    "min_up": 0.945,
+    "stance": [
+      0.462,
+      0.426,
+      0.404,
+      0.408,
+      0.376,
+      0.374
+    ]
+  },
+  "motor_s202": {
+    "pass_walk": true,
+    "forward_mm": 38.457,
+    "alternations": 32,
+    "late_alternations": 9,
+    "min_up": 0.945,
+    "stance": [
+      0.414,
+      0.422,
+      0.438,
+      0.428,
+      0.33,
+      0.35
+    ]
+  },
+  "motor_test": {
+    "pass_walk": true,
+    "forward_mm": 33.25,
+    "alternations": 30,
+    "late_alternations": 8,
+    "min_up": 0.941,
+    "stance": [
+      0.452,
+      0.44,
+      0.422,
+      0.434,
+      0.386,
+      0.384
+    ]
+  },
+  "motor_test2": {
+    "pass_walk": true,
+    "forward_mm": 38.25,
+    "alternations": 30,
+    "late_alternations": 9,
+    "min_up": 0.937,
+    "stance": [
+      0.468,
+      0.426,
+      0.382,
+      0.448,
+      0.38,
+      0.378
+    ]
+  },
+  "power_attitude": {
+    "pass_flight": false,
+    "tail_ms": 2,
+    "z_mm": 0.973,
+    "min_up": -0.974,
+    "wing_contact_events": 682
+  },
+  "power_base": {
+    "pass_flight": true,
+    "tail_ms": 476,
+    "z_mm": 20.375,
+    "min_up": 0.596,
+    "wing_contact_events": 0
+  },
+  "power_cut": {
+    "pass_flight": false,
+    "tail_ms": 0,
+    "z_mm": 1.295,
+    "min_up": 1.0,
+    "wing_contact_events": 0
+  },
+  "power_extended": {
+    "pass_flight": true,
+    "tail_ms": 1476,
+    "z_mm": 62.65,
+    "min_up": 0.595,
+    "wing_contact_events": 0
+  },
+  "power_gapcut": {
+    "pass_flight": false,
+    "tail_ms": 482,
+    "z_mm": 33.99,
+    "min_up": 0.426,
+    "wing_contact_events": 18
+  },
+  "power_idle": {
+    "pass_flight": false,
+    "tail_ms": 0,
+    "z_mm": 1.295,
+    "min_up": 1.0,
+    "wing_contact_events": 0
+  },
+  "power_legs": {
+    "pass_flight": false,
+    "tail_ms": 0,
+    "z_mm": 1.295,
+    "min_up": 1.0,
+    "wing_contact_events": 0
+  },
+  "power_noair": {
+    "pass_flight": false,
+    "tail_ms": 116,
+    "z_mm": 4.298,
+    "min_up": -1.0,
+    "wing_contact_events": 207
+  },
+  "power_novel": {
+    "pass_flight": true,
+    "tail_ms": 470,
+    "z_mm": 20.008,
+    "min_up": 0.596,
+    "wing_contact_events": 0
+  },
+  "power_s19": {
+    "pass_flight": true,
+    "tail_ms": 484,
+    "z_mm": 20.699,
+    "min_up": 0.596,
+    "wing_contact_events": 0
+  },
+  "power_s202": {
+    "pass_flight": true,
+    "tail_ms": 486,
+    "z_mm": 21.044,
+    "min_up": 0.596,
+    "wing_contact_events": 0
+  },
+  "power_test": {
+    "pass_flight": true,
+    "tail_ms": 470,
+    "z_mm": 19.968,
+    "min_up": 0.596,
+    "wing_contact_events": 0
+  },
+  "power_test2": {
+    "pass_flight": true,
+    "tail_ms": 470,
+    "z_mm": 19.977,
+    "min_up": 0.596,
+    "wing_contact_events": 0
+  },
+  "power_vacuum": {
+    "pass_flight": false,
+    "tail_ms": 6,
+    "z_mm": 3.308,
+    "min_up": -0.961,
+    "wing_contact_events": 39
+  },
+  "power_wingcut": {
+    "pass_flight": false,
+    "tail_ms": 0,
+    "z_mm": 1.298,
+    "min_up": 0.89,
+    "wing_contact_events": 0
+  },
+  "release_base": {
+    "pass_flight": false,
+    "tail_ms": 0,
+    "z_mm": 1.298,
+    "min_up": 0.89,
+    "wing_contact_events": 0
+  },
+  "release_cut": {
+    "pass_flight": false,
+    "tail_ms": 0,
+    "z_mm": 1.295,
+    "min_up": 1.0,
+    "wing_contact_events": 0
+  },
+  "release_idle": {
+    "pass_flight": false,
+    "tail_ms": 0,
+    "z_mm": 1.295,
+    "min_up": 1.0,
+    "wing_contact_events": 0
+  },
+  "release_legs": {
+    "pass_flight": false,
+    "tail_ms": 0,
+    "z_mm": 1.295,
+    "min_up": 1.0,
+    "wing_contact_events": 0
+  },
+  "release_noair": {
+    "pass_flight": false,
+    "tail_ms": 0,
+    "z_mm": 1.298,
+    "min_up": 0.888,
+    "wing_contact_events": 0
+  },
+  "release_s19": {
+    "pass_flight": false,
+    "tail_ms": 0,
+    "z_mm": 1.3,
+    "min_up": 0.899,
+    "wing_contact_events": 0
+  },
+  "release_s202": {
+    "pass_flight": false,
+    "tail_ms": 0,
+    "z_mm": 1.3,
+    "min_up": 0.895,
+    "wing_contact_events": 0
+  },
+  "release_test": {
+    "pass_flight": false,
+    "tail_ms": 0,
+    "z_mm": 1.3,
+    "min_up": 0.919,
+    "wing_contact_events": 0
+  },
+  "release_test2": {
+    "pass_flight": false,
+    "tail_ms": 0,
+    "z_mm": 1.3,
+    "min_up": 0.919,
+    "wing_contact_events": 0
+  },
+  "release_wingcut": {
+    "pass_flight": false,
+    "tail_ms": 0,
+    "z_mm": 1.298,
+    "min_up": 0.89,
+    "wing_contact_events": 0
+  },
+  "walk_coupled": {
+    "pass_walk": true,
+    "forward_mm": 30.714,
+    "alternations": 30,
+    "late_alternations": 8,
+    "min_up": 0.939,
+    "stance": [
+      0.424,
+      0.452,
+      0.418,
+      0.438,
+      0.346,
+      0.398
+    ]
+  },
+  "walk_cut": {
+    "pass_walk": false,
+    "forward_mm": -0.002,
+    "alternations": 0,
+    "late_alternations": 0,
+    "min_up": 1.0,
+    "stance": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "walk_local": {
+    "pass_walk": false,
+    "forward_mm": 14.629,
+    "alternations": 34,
+    "late_alternations": 10,
+    "min_up": 0.238,
+    "stance": [
+      0.156,
+      0.022,
+      0.364,
+      0.388,
+      0.584,
+      0.578
+    ]
+  },
+  "walk_native": {
+    "pass_walk": false,
+    "forward_mm": -0.001,
+    "alternations": 0,
+    "late_alternations": 0,
+    "min_up": 1.0,
+    "stance": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  }
+}
