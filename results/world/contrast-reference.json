@@ -1,0 +1,38 @@
+{
+  "source": "https://doi.org/10.7554/eLife.74937",
+  "pdf": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8967382.1/PMC8967382.1.pdf",
+  "pdfSHA256": "d90720e4acbac936ae30373eb0cc1ed046d8b52f987f734eecabf229e4243414",
+  "analysis": "https://github.com/silieslab/Ketkar-Gur-MolinaObando-etal2022/tree/392160a9f7e1336be1cb375cac53055f07620ddf",
+  "figure": "2A, purple mean L2 calcium response, four consecutive 10 s OFF steps",
+  "method": "Read the centre of the vector stroke at 0.1 s intervals. Subtract the preceding -1.5 to -0.4 s median, then time the fall from the local 0 to 3 s peak.",
+  "units": "seconds or fractions of peak minus baseline",
+  "steps": [
+    {
+      "timeOfPeakAfterStepS": 0.4,
+      "peakToHalfS": 1.5,
+      "peakToInverseES": 1.9,
+      "relativeTail8To9_5S": 0.07
+    },
+    {
+      "timeOfPeakAfterStepS": 0.4,
+      "peakToHalfS": 1.4,
+      "peakToInverseES": 2.1,
+      "relativeTail8To9_5S": 0.081
+    },
+    {
+      "timeOfPeakAfterStepS": 0.5,
+      "peakToHalfS": 1.6,
+      "peakToInverseES": 2.0,
+      "relativeTail8To9_5S": 0.075
+    },
+    {
+      "timeOfPeakAfterStepS": 0.4,
+      "peakToHalfS": 1.5,
+      "peakToInverseES": 2.3,
+      "relativeTail8To9_5S": 0.034
+    }
+  ],
+  "medianHalfLifeS": 1.5,
+  "medianTimeToInverseES": 2.05,
+  "caution": "Digitized from a calcium indicator mean. Neither membrane time constant nor evidence for a particular flight-decision pathway."
+}

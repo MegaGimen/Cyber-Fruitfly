@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>空场飞行记录 · 果蝇观察室</title>
+<style>
+*{box-sizing:border-box}
+:root{font-family:system-ui,"Noto Sans CJK SC",sans-serif;color:#102f33;background:#e1e9e3;font-variant-numeric:tabular-nums}
+body{margin:0;height:100dvh;overflow:hidden;user-select:none}
+#body{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#body:active{cursor:grabbing}
+#shade{pointer-events:none;position:fixed;inset:0;background:radial-gradient(ellipse at center,transparent 54%,#8ca5a620),linear-gradient(180deg,#f4f7eead,transparent 32%,transparent 62%,#dce9df90)}
+header,footer,.row{display:flex;align-items:center}
+header{position:fixed;top:5vh;left:4vw;right:4vw;justify-content:space-between;align-items:start;gap:16px}
+h1,footer b{font-weight:650}
+h1{font-size:clamp(20px,2.35vw,36px);letter-spacing:.015em;margin:2px 0 7px}
+.over{display:flex;align-items:center;gap:9px;font-size:12px;letter-spacing:.12em;font-weight:650;color:#14665c}
+.over i{border-radius:50%;width:8px;height:8px;background:#166d60}
+p{margin:0;color:#385e5b;font-size:clamp(12px,1.2vw,17px)}
+a,button{font:inherit;border:none;background:#114b44;color:white;border-radius:24px;min-height:38px;text-decoration:none;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;padding:8px 16px}
+a{font-size:14px}
+#model{display:flex;align-items:center;gap:10px;margin-top:10px;color:#17594e;font-size:13px}
+#model a{font-size:inherit;background:#fafdfacc;color:#125749;min-height:27px;padding:2px 12px;border:1px solid #558e8440}
+#model a:hover{background:#fff}
+#model{flex-wrap:wrap}
+#sourceChoice{border:1px solid #8ab8a9;color:#125749;background:#f8fcfb;font:inherit;padding:4px 6px;min-height:30px;border-radius:9px;max-width:100%}
+#sourceChoice:focus-visible{outline:2px solid #14665c;outline-offset:1px}
+#model #switchMeal{color:#5d4b2c;background:#fff8e7cf;border-color:#b39f7047}
+#readout{font-size:13px;color:#6e460e;font-weight:550;margin-top:6px}
+#readout:not([hidden]){display:block}
+#mealHormones{font-size:12px;margin-top:3px;color:#315b50}
+.meal #levels b{font-size:18px}
+#badge{border-radius:14px;padding:11px 18px;background:#153f3eed;color:white;box-shadow:0 6px 18px #355b4915}
+#badge span{display:block;font-size:12px;color:#caf9e5}
+#badge b{font-size:24px;font-weight:630}
+#badge i{font-size:14px;font-style:normal;color:#c9ddd8;margin-left:5px}
+#map{display:block;width:min(15vw,215px);height:auto;border:1px solid #87a49b77;border-radius:13px;background:#f4faf4aa}
+#track{display:flex;gap:16px;align-items:center}
+footer{position:fixed;bottom:4vh;left:4vw;right:4vw;gap:24px;flex-wrap:wrap;background:#fafdf9e8;box-shadow:0 7px 27px #3d685519;backdrop-filter:blur(12px);border-radius:22px;padding:18px 24px;align-items:center}
+#levels{display:grid;grid-template-columns:repeat(2,1fr);gap:9px 20px;min-width:226px}
+small{display:block;font-size:12px;letter-spacing:.04em;color:#476962}
+#levels b{font:650 20px/1.4 system-ui,sans-serif}
+#levels em{font-size:12px;font-style:normal;color:#55716a}
+#strip{flex:1 1 200px}
+#strip .row{justify-content:space-between}
+#strip small{font-size:13px;letter-spacing:.025em}
+#strip output{color:#134f48;font-size:14px;font-weight:600}
+#trace{width:100%;height:80px;display:block;touch-action:none;cursor:crosshair}
+#buttons{display:flex;align-items:center;gap:6px;min-width:125px;flex-direction:column}
+#buttons button{min-width:96px}
+#speed{background:none;padding:3px 9px;color:#155b4c;min-height:30px;font-size:14px}
+#lens{display:flex;gap:7px;position:fixed;right:4vw;bottom:calc(4vh + 154px)}
+#slow,#stepper{display:flex;gap:5px;align-items:center;background:#f8fcf8e3;border:1px solid #748d812e;border-radius:22px;padding:4px 6px 4px 14px;font-size:13px;color:#245e55}
+#stepper{display:none;padding-left:6px}
+#lens button{min-height:28px;padding:4px 11px;background:#dcebe4;color:#195148}
+#stepper button{padding:4px 8px}
+#slow button[aria-pressed=true]{background:#146456;color:white}
+#slow button:disabled{opacity:.55}
+#slowLabel{margin-right:5px}
+#notice{position:fixed;left:50%;transform:translateX(-50%);bottom:44%;padding:12px 18px;max-width:80vw;color:#f4fbf8;background:#113933ea;border-radius:24px;font-size:14px}
+#notice:empty{display:none}
+#help{position:fixed;bottom:calc(4vh + 166px);left:4vw;right:calc(4vw + 270px);color:#466e67;font-size:12px;pointer-events:none}
+.loading{display:grid;place-items:center;position:fixed;inset:0;background:#e1eae3;z-index:3}
+[hidden],.film .ui{display:none!important}
+@media(max-width:830px){
+ #map{display:none}header{top:3vh}#track{gap:6px}
+ #levels{display:flex;width:100%;justify-content:space-between;gap:5px;min-width:0}
+ #levels b{font-size:17px}small,#levels em{font-size:11px}
+ footer{padding:14px;gap:10px;bottom:3vh}#trace{height:64px}
+ #buttons{min-width:63px}#buttons button{min-width:62px;font-size:12px}
+ #help{display:none}#lens{bottom:calc(3vh + 190px)}#stepper{display:flex}
+}
+@media(max-width:570px){
+ #track{flex-direction:column;align-items:end}
+ #badge{font-size:13px;padding:8px 14px;border-radius:12px}
+ #badge b{font-size:20px}#track a{font-size:12px;min-height:32px;padding:5px 10px}
+ #strip{flex-basis:145px}#strip small,#strip output{font-size:11px}#strip small{letter-spacing:0}
+ #lens{bottom:calc(3vh + 184px)}#slow,#stepper{font-size:12px}
+ #levels b{font-size:15px}.over{font-size:10px}
+ #model{margin-top:6px;font-size:11px;gap:5px}#model a{padding:2px 7px}
+ #readout{font-size:11px}.meal #levels b{font-size:14px}
+ #mealHormones{font-size:11px}
+ footer{border-radius:15px}
+}
+@media(max-width:362px){
+ #slow,#stepper{gap:2px;padding:4px}#slow button{padding-inline:8px}
+ #slowLabel{margin:0 3px}#strip .row small{font-size:0}#strip .row small:before{content:'mm';font-size:11px}.righting #strip .row small:before{content:'姿态'}
+}
+@media(max-height:530px){
+ #mealHormones{display:none}
+ #help,#map{display:none}
+ #lens{bottom:calc(3vh + 112px)}#slow,#stepper{font-size:11px;padding-block:2px}
+ header{top:3vh}#trace{height:48px}
+ footer{padding:10px 16px;gap:10px;bottom:3vh}
+ #levels{display:grid;width:auto;min-width:180px;gap:2px 10px}
+ #levels b{font-size:14px}
+ #badge{padding:6px 12px}
+ h1{font-size:18px;margin:3px 0}
+}
+</style>
+<canvas id="body" aria-label="按保存的关节姿态回放果蝇"></canvas><div id="shade"></div>
+<header>
+<div><div class="over"><i></i>果蝇观察室　/　模拟记录</div><h1 id="subject">空场中的自主起飞</h1><p>25 °C　相对湿度 55%　静风</p><p id="situation">无食物、同伴或外加暗影</p>
+<div id="model"><span id="profile"></span><a id="compare" class="ui" title="同种子、同初态，切换对照条件">切换对照</a><select id="sourceChoice" class="ui" aria-label="同一时刻比较食源的保留、撤走与放回" hidden><option value="keep">一直保留</option><option value="remove">8 秒撤走</option><option value="return">8 秒撤，10 秒放回</option></select><a class="ui" hidden id="switchMeal"></a><a hidden class="ui" id="fullMeal" title="保留果液，观察 75 秒">75 秒 ↗</a></div><span id="readout" hidden></span><p id="mealHormones" hidden title="相对读数，酪胺与主观察室使用同一显示尺度"></p></div>
+<div id="track"><canvas width="416" height="256" id="map" aria-label="俯视轨迹"></canvas>
+<div id="badge"><span>已起飞</span><b id="count">0</b><i>次</i></div>
+<a class="ui" id="recalculate">现场重算 ↗</a></div>
+</header>
+<div class="ui" id="help">拖动旋转，滚轮放大。← → 每步 10 ms，加 Shift 每步 0.5 ms。空格暂停。</div>
+<div class="ui" id="lens">
+<div id="stepper"><button id="prev" aria-label="后退半毫秒">←</button>0.5 ms<button id="next" aria-label="前进半毫秒">→</button></div>
+<div id="slow" role="group" aria-label="起飞慢镜头"><span id="slowLabel">慢看起飞</span></div>
+</div>
+<div id="notice" class="ui" role="status"></div>
+<footer>
+<div id="levels"><div><small>胸部高度</small><b id="height"></b> <em>mm</em></div>
+<div><small title="平滑后的水平速率，未计入升降">移动速度</small><b id="speedVal"></b> <em>mm/s</em></div>
+<div><small>胸部振荡</small><b id="beat"></b> <em>Hz</em></div>
+<div><small>触地抑制</small><b id="brake"></b></div></div>
+<div id="strip"><div class="row"><small>胸部高度 · mm</small><output id="now"></output></div><canvas id="trace" width="1850" height="160" aria-label="高度时间序列"></canvas></div>
+<div id="buttons" class="ui"><button id="play">播放</button><button id="speed">1×</button></div>
+</footer>
+<div class="loading" id="loading">正在读取关节记录…</div>
+<script>window.stored=/*DATA*/</script><script>/*APP*/</script>
+<template>飞蝇几何和组织参照 FlyBody、FlySuite 和 Lulzx/fly-brain。神经数据归属 Janelia FlyEM、Google Research 和合作者，MaleCNS v1.0 CC BY 4.0。雌性功能映射来自 FlyWire Consortium v783，CC BY-NC 4.0。本记录采用雄性成虫。
+LICENSE_TEXT</template></html>

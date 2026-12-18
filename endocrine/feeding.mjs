@@ -30,6 +30,10 @@ export class Feeding {
     this.entry = 0.16
   }
   update(s, extension, cut) {
+    const oral = s.oral
+    // The pharynx responds to contact and distension, even if the
+    // rostrum is still extended by persistent sweetness at the feet.
+    const dilation = oral ? extension * oral.gate : extension
     const distend = s.bolus || 0
     const sugar = s.ingestedSugar || 0
     // Cibarial mechanoreceptors sense filling. The StN set-4 sensory class
@@ -63,7 +67,7 @@ export class Feeding {
     // Delayed pressure feedback, not a timer. MN12 dilates, MN11 empties.
     // Pump gains, recovery and valve direction are phenomenological.
     for (let i = 0; i < mn10.length; i++) {
-      const dep = extension + 0.01 * dot(counts['stn4>mn10'][i], stn4)
+      const dep = dilation + 0.01 * dot(counts['stn4>mn10'][i], stn4) + .12*(oral?.inlet??0)
       mn10[i] = cut.MN10 ? 0 : relax(mn10[i], clip(dep), 0.016)
     }
     this.valve = mean(mn10)
@@ -71,9 +75,9 @@ export class Feeding {
       const afferent = dot(counts['stn4>mn11'][i], stn4) / 175 + 0.32 * this.mdC
       // Retraction compresses residual fluid; without stretch drive MN11
       // still receives slow pressure-dependent excitation from a full bolus.
-      const residual = clip(35 * distend) * clip(1 - 4 * extension)
+      const residual = clip(35 * distend) * clip(1 - 4 * dilation)
       const dep = sigmoid(
-        0.64 * distend + residual + afferent + 0.95 * this.swallow - 1.58 * this.recovery,
+        0.64 * distend + residual + afferent + 0.95 * this.swallow - 1.58 * this.recovery + .19*(oral?.compression??0),
         0.61,
         0.069,
       )
@@ -83,7 +87,7 @@ export class Feeding {
     this.recovery = relax(this.recovery, this.swallow, 0.065)
     for (let i = 0; i < mn12.length; i++) {
       const dep =
-        extension + 0.0015 * dot(counts['stn4>mn12'][i], stn4) - 1.8 * this.swallow - 1.7 * this.recovery
+        dilation + 0.0015 * dot(counts['stn4>mn12'][i], stn4) - 1.8 * this.swallow - 1.7 * this.recovery + .12*(oral?.dilation??0)
       mn12[i] = cut.MN12 ? 0 : relax(mn12[i], clip(dep), 0.013)
     }
     this.fill = mean(mn12)
@@ -145,7 +149,7 @@ export function ingest(a, f) {
     const nutrient = q.nutrient * fraction,
       protein = q.protein * fraction,
       tasted = q.taste * fraction
-    a.e += nutrient
+    a.e += nutrient*(a.thermal?.042:1)
     a.foodIntake += volume
     a.gut += nutrient
     a.protein += protein
@@ -156,7 +160,7 @@ export function ingest(a, f) {
     // Oral and enteric sweetness can be separated from caloric reward.
     q.foregut += tasted
     q.crop += volume
-    q.stored += nutrient
+    q.stored += nutrient*(a.thermal?.042:1)
   }
   // Diagnostic only. Never read by the controller.
   if (!q.compressing && u.swallow > 0.4 && volume > 0) {
@@ -178,15 +182,16 @@ export class Endocrine {
   secrete(a, cut) {
     const h = a.h,
       q = a.digest
-    const absorbed = q.stored * (1 - exp(-dt / 0.51))
+    const release = a.thermal?139/a.thermal.tempo:.51
+    const absorbed = q.stored * (1 - exp(-dt / release))
     q.stored -= absorbed
-    q.crop *= exp(-dt / 0.51)
+    q.crop *= exp(-dt / release)
     q.foregut *= exp(-dt / 0.14)
     a.gut *= exp(-dt / 1.3)
     a.protein *= exp(-dt / 3)
     // E includes ingested chemical reserve. Only mobilized or absorbed
     // nutrient enters the circulating signal. Time in this arena is compressed.
-    const available = a.e - q.stored
+    const available = a.e - q.stored + (a.thermal?.28*clip(q.stored/.02):0)
     this.glucose = relax(this.glucose, clip((available - 0.36) * 2.2 + (0.85 * absorbed) / dt), 0.12)
     const akh = clip((0.77 - available) * 2.4 - (1.05 * absorbed) / dt + 0.13 * a.protein)
     h.akh = relax(h.akh, cut.AKH ? 0 : akh, 0.31)
@@ -212,8 +217,8 @@ export class Endocrine {
     this.tdc = relax(this.tdc, clip((available - 0.35) * 2.3 + (0.66 * absorbed) / dt), 0.18)
     h.tyramine = relax(h.tyramine, cut.Tdc2 ? 0 : this.tdc, 0.16)
     h.dh31 = relax(h.dh31, clip(a.protein * 2), 0.2)
-    h.sp *= exp(-dt / 16)
-    h.satiety *= exp(-dt / 12)
-    h.load = relax(h.load, a.fertile * clip((a.e - 0.12) * 4), 0.36)
+    h.sp *= exp(-dt / (a.thermal?86400:16))
+    h.satiety *= exp(-dt / (a.thermal?1800:12))
+    h.load = relax(h.load, a.fertile * clip((a.e - 0.12) * 4), a.thermal?3600:.36)
   }
 }

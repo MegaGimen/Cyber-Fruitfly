@@ -1,0 +1,137 @@
+{
+  "scene": 4,
+  "seed": 495,
+  "steps": 1200,
+  "tdt": true,
+  "grip": "feedback",
+  "frontAdapt": true,
+  "habitat": "bands",
+  "prelimit": true,
+  "cut": "slowPAM",
+  "stimulus": [],
+  "substeps": 232440,
+  "poseDigest": "f23a6e0c26294d0849086e5e8553aeae113b87cf91a91da4b3a77fd44c8c955f",
+  "environment": {
+    "temperature": 25,
+    "humidity": 55,
+    "pressure": 101.325,
+    "windX": 0,
+    "windY": 0,
+    "gradient": 0,
+    "gust": 0
+  },
+  "airDensity": 1.176228,
+  "viscosity": 0.000018,
+  "animals": [
+    {
+      "flights": [
+        {
+          "start": 79,
+          "confirmed": 83,
+          "upwardMicroN": 8.204925,
+          "air": 1122,
+          "peak": 245.9969,
+          "last": 1200
+        }
+      ],
+      "takeoffs": 1,
+      "airTicks": 1122,
+      "unsupportedOnly": 0,
+      "jumpPulses": [
+        5,
+        3
+      ],
+      "heightMm": 248.636238,
+      "minUprightCos": 0.872822,
+      "invertedTicks": 0,
+      "traction": {
+        "firstPressure": null,
+        "firstForce": null,
+        "firstInversion": null,
+        "lastInversion": null,
+        "upright": null,
+        "peakCurrent": 0,
+        "peakFraction": 0,
+        "recruitedTicks": 0,
+        "pressuredTicks": 0,
+        "hindLoadTicks": 0
+      },
+      "longestInversion": 0,
+      "endUprightCos": 0.916463,
+      "rimTicks": 0,
+      "wingContactSamples": 0,
+      "maxWingIndentMm": 0,
+      "contactTicks": 0,
+      "brushTicks": 0,
+      "firstBrush": null,
+      "dust": 0.177229,
+      "stationary": 0,
+      "maxSpeed": 182.052485,
+      "targetFrontalFraction": null,
+      "peakHz": 228.269002,
+      "strongWingTicks": 1123,
+      "medianHz": 225.69764,
+      "medianSweepRadPerSec": 1025.447934,
+      "peakMeanSweepRadPerSec": 1156.844521,
+      "peakSweepGain": 1,
+      "meanFluidMicroN": [
+        -0.002685,
+        0.00385,
+        8.95169
+      ],
+      "tasteTicks": 0,
+      "firstLipContact": null,
+      "firstIngestion": null,
+      "intake": 0,
+      "crop": 0,
+      "energy": 0.579176,
+      "water": 0.93973,
+      "thoraxC": 25.298918,
+      "ambientC": 25,
+      "peakTemperatureTurn": 0,
+      "preflightStartle": 0,
+      "peaks": {
+        "oa": 0.979849,
+        "upper": 0.637705,
+        "lower": 0.538,
+        "startle": 0,
+        "brake": 0.000101,
+        "wings": 1.089728,
+        "launch": 1,
+        "protraction": 0
+      },
+      "endMm": [
+        -0.037529,
+        11.71989,
+        238.69285
+      ],
+      "plasticSynapses": 0,
+      "cns": {
+        "spikes": 1011620,
+        "sensory": 916305,
+        "motor": 24829,
+        "wingSpikes": 110952,
+        "jumpSpikes": 5,
+        "gfcSpikes": 2,
+        "active": 9143,
+        "transmitted": 76795268,
+        "poolResponseIntegral": {
+          "leg": 798.401996,
+          "ifm": 184.798157,
+          "mn9": 0
+        }
+      }
+    }
+  ],
+  "counts": {
+    "meals": 0,
+    "eggs": 0,
+    "mates": 0,
+    "births": 0,
+    "escapes": 0,
+    "takeoffs": 1,
+    "deaths": 0,
+    "displays": 0
+  },
+  "remaining": []
+}

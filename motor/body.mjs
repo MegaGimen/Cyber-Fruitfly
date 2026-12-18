@@ -2,7 +2,7 @@
 // It receives tarsal strokes, jump-muscle innervation and IFM spikes.
 // It has no access to sensory values, scene names, behaviour labels or targets.
 import { clip, vec, positive } from './connect.mjs'
-import { family } from './flight.mjs'
+import { family, hingeSynergy } from './flight.mjs'
 const { sin, cos, atan2, PI, exp, hypot, sqrt, abs, max, min, tanh } = Math
 const mass = 0.98462147,
   g = 9810,
@@ -44,7 +44,7 @@ export class Thorax {
     this.strain = 0
     this.impact = 0
   }
-  millisecond(mask, u, rho, cut) {
+  millisecond(mask, u, rho, cut, thermalFrequency = 1) {
     const { calcium, groups } = this
     groups.fill(0)
     for (let i = 0; i < 24; i++) {
@@ -58,11 +58,13 @@ export class Thorax {
     // negative-damping oscillator is not a molecular muscle model. A DLM/DVM
     // imbalance perturbs the thorax, without prescribing phase or wing strokes.
     const active = cut.stretch ? 0 : sqrt(dlm * dvm)
-    const readiness = 1 - exp(-3.1 * active)
+    // Effective transmission of contractile work to the thoracic oscillation.
+    // Contact-related damping changes the amplitude, never the root pose.
+    const readiness = (1 - exp(-3.1 * active)) * exp(-6 * (u.wingBrake || 0))
     // Bilateral pleurosternal recruitment stiffens the thorax in this
     // approximation. Both the sign and magnitude of this gain are hypotheses.
     const stiffness = 0.5 * ((u.ps1L || 0) + (u.ps1R || 0)) - 0.55
-    const natural = 187 + (32 + stiffness * 54) * readiness
+    const natural = (187 + (32 + stiffness * 54) * readiness) * thermalFrequency
     const angle = 2 * PI * natural * 0.001
     const co = cos(angle),
       si = sin(angle)
@@ -94,11 +96,7 @@ export class Thorax {
     const ps = u['ps1' + side] || 0,
       tp = u['tp2' + side] || 0
     // Effective wing-hinge synergy. The muscle coefficients are estimates.
-    return clip(
-      1.265 + 0.106 * b1 + 0.084 * b2 + 0.044 * tp + 0.03 * ps - 0.147 * b3 - 0.246 * i1 - 0.327 * i2,
-      0.45,
-      1.36,
-    )
+    return clip(hingeSynergy(1.265, b1, b2, b3, i1, i2, ps, tp), 0.45, 1.36)
   }
   step(a, u, cut, wind = 0, floor = 0, windY = 0) {
     let l = 0,

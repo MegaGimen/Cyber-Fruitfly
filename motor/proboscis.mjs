@@ -15,7 +15,7 @@ export class Proboscis {
     this.open = 0
     this.pump = 0
   }
-  update(sweet, extension, cut) {
+  update(sweet, extension, cut, oral) {
     const { taste, fdg, primary, secondary, motor, input, lab } = this
     taste.fill(sweet)
     P['taste>fdg'](taste, fdg.fill(0), 1 / 10)
@@ -40,7 +40,9 @@ export class Proboscis {
     }
     this.pump = extension * clip(rostrum)
     this.hinge = this.pump * tanh(jaw * 1.15)
-    for (let i = 0; i < 2; i++) lab[i] = this.pump * tanh(lab[i] * 0.76)
+    // Tarsal taste can recruit extension. Lobe spreading additionally
+    // depends on the proboscis touching the liquid surface in the arena.
+    for (let i = 0; i < 2; i++) lab[i] = this.pump * tanh(lab[i] * 0.76) * (oral?.gate ?? 1)
     this.open = clip(1.4 * max(0, this.hinge * mean(lab)))
   }
   write(u) {

@@ -1,0 +1,18 @@
+{
+  "source": {
+    "trial": "oldOral-1",
+    "prediction": "The previous mouth model contacts liquid but swallows none.",
+    "contactSamples": 8,
+    "intake": 0,
+    "sips": 0,
+    "replicated": true
+  },
+  "changed": {
+    "trial": "oldOral-1",
+    "prediction": "The previous mouth model contacts liquid but swallows none.",
+    "contactSamples": 108,
+    "intake": 0.364224,
+    "sips": 7,
+    "replicated": false
+  }
+}

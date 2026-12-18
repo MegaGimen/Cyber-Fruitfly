@@ -1,0 +1,272 @@
+# 果蝇回路与身体实验的参考文献
+
+[实验记录](../../essay.md) · [运行方式](../../observe/WORLD.md) · [全部结果](README.md) · [书目数据](references.json)
+
+按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 145 条，包括 139 份期刊条目、3 份预印本、1 份经评议的预印本、1 份学位论文、1 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
+
+题录在 2026 年 12 月按原链接核对，使用了 [PubMed](https://pubmed.ncbi.nlm.nih.gov/)、[Crossref](https://www.crossref.org/)、[DataCite](https://datacite.org/)及学位论文首页。同一论文的网上首发年和卷期年份可能不同。预印本按所引用的版本标注。网站、代码仓库和另列的补充文件可从正文直接打开。此表限于本项目实际引用的资料。
+
+## 1　我们模拟了多少神经系统
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 1 | FlyWire FAFB v783 | [Neuronal wiring diagram of an adult brain](https://doi.org/10.1038/s41586-024-07558-y) | Dorkenwald S · 2024 · Nature |
+| 1 | 注释 | [Whole-brain annotation and multi-connectome cell typing of Drosophila](https://doi.org/10.1038/s41586-024-07686-5) | Schlegel P · 2024 · Nature |
+| 1 | DoOR 2.0 | [DoOR 2.0 - Comprehensive Mapping of Drosophila melanogaster Odorant Responses](https://doi.org/10.1038/srep21841) | Münch D · 2016 · Sci Rep |
+| 1 | Berg 等的完整雄性中枢连接组研究 | [Sexual dimorphism in the complete Drosophila male central nervous system connectome](https://doi.org/10.1016/j.cell.2026.08.015) | Berg S · 2026 · Cell |
+
+## 2　六足怎样产生步行、转弯和后退
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 2 | Pugliese 等，2026 | [Connectome simulations identify a central pattern generator for fly walking](https://doi.org/10.1038/s41586-026-11195-y) | Pugliese SM · 2026 · Nature |
+| 2 | 单侧下行神经元实验 | [Fine-grained descending control of steering in walking Drosophila](https://doi.org/10.1016/j.cell.2024.08.033) | Yang HH · 2024 · Cell |
+| 2、9.5 | TwoLumps 研究 | [TwoLumps Ascending Neurons Mediate Touch-Evoked Reversal of Walking Direction in Drosophila](https://doi.org/10.1016/j.cub.2019.11.004) | Sen R · 2019 · Current Biology |
+| 2、9.5 | 后退运动回路 | [Distributed control of motor circuits for backward walking in Drosophila](https://doi.org/10.1038/s41467-020-19936-x) | Feng K · 2020 · Nature Communications |
+| 2、9.7 | 触角输入研究 | [Control of walking direction by descending and dopaminergic neurons in Drosophila](https://doi.org/10.1016/j.cub.2026.06.045) | Liessem S · 2026 · Current Biology |
+| 2、9.5 | Sapkal 等 | [Neural circuit mechanisms underlying context-specific halting in Drosophila](https://doi.org/10.1038/s41586-024-07854-7) | Sapkal N · 2024 · Nature |
+| 2、9.5 | 清洁相关感觉通路 | [Inhibitory circuits control leg movements during Drosophila grooming](https://doi.org/10.7554/elife.106446) | Syed DS · 2026 · eLife |
+
+## 3.1　运动视觉与追逐
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 3.1 | 视觉连接组 | [Connectome-driven neural inventory of a complete visual system](https://doi.org/10.1038/s41586-025-08746-0) | Nern A · 2025 · Nature |
+| 3.1 | 眼球几何研究 | [Eye structure shapes neuron function in Drosophila motion vision](https://doi.org/10.1038/s41586-025-09276-5) | Zhao A · 2025 · Nature |
+| 3.1 | 目标追逐研究 | [Specialized parallel pathways for adaptive control of visual object pursuit](https://doi.org/10.1016/j.neuron.2026.01.001) | Collie MF · 2026 · Neuron |
+| 3.1 | 社交状态的视觉调节 | [Social state alters vision using three circuit mechanisms in Drosophila](https://doi.org/10.1038/s41586-024-08255-6) | Schretter CE · 2024 · Nature |
+
+## 3.2　逃逸与飞行招募
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 3.2 | 视觉膨胀 | [Neural Basis for Looming Size and Velocity Encoding in the Drosophila Giant Fiber Escape Pathway](https://doi.org/10.1016/j.cub.2019.01.079) | Ache JM · 2019 · Current Biology |
+| 3.2 | 巨纤维时序 | [A spike-timing mechanism for action selection](https://doi.org/10.1038/nn.3741) | von Reyn CR · 2014 · Nature Neuroscience |
+| 3.2 | 连接梯度研究 | [Synaptic gradients transform object location to action](https://doi.org/10.1038/s41586-022-05562-8) | Dombrovski M · 2023 · Nature |
+| 3.2 | AN08B098 的轴突调节 | [The Drosophila connectome reveals axo-axonic synapses on descending neurons](https://doi.org/10.1016/j.isci.2026.115624) | Ceballos C · 2026 · iScience |
+| 3.2、9.1 | 神经索投射分析 | [Organization of circuits linking descending input to motor output in the Drosophila Male Adult Nerve Cord connectome](https://doi.org/10.7554/eLife.96084) | Cheong HSJ · 2026 · eLife |
+| 3.2 | DNg02 研究 | [A population of descending neurons that regulates the flight motor of Drosophila](https://doi.org/10.1016/j.cub.2022.01.008) | Namiki S · 2022 · Current Biology |
+| 3.2 | 飞行状态研究 | [Organization of an ascending circuit that conveys flight motor state in Drosophila](https://doi.org/10.1016/j.cub.2024.01.071) | Cheong HSJ · 2024 · Current Biology |
+
+## 3.3　每秒几次放电，怎样产生每秒两百多次翼拍？
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 3.3 | Hürkey 等，2023 | [Gap junctions desynchronize a neural circuit to stabilize insect flight](https://doi.org/10.1038/s41586-023-06099-0) | Hürkey S · 2023 · Nature |
+| 3.3 | 异步飞行肌 | [Bridging two insect flight modes in evolution, physiology and robophysics](https://doi.org/10.1038/s41586-023-06606-3) | Gau J · 2023 · Nature |
+
+## 3.4　转向、调高和着陆
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 3.4 | 翼关节力学 | [Machine learning reveals the control mechanics of an insect wing hinge](https://doi.org/10.1038/s41586-024-07293-4) | Melis JM · 2024 · Nature |
+| 3.4、9.2 | DNp03 侧向避让 | [Drosophila DNp03 descending neurons serve as a hub within a flight saccade network](https://doi.org/10.1016/j.cub.2025.11.035) | Croke H · 2026 · Current Biology |
+| 3.4 | 平衡棒反射 | [Haltere-mediated equilibrium reflexes of the fruit fly, Drosophila melanogaster](https://doi.org/10.1098/rstb.1999.0442) | Dickinson MH · 1999 · Philos Trans R Soc Lond B Biol Sci |
+| 3.4 | 运动拮抗回路 | [Multilevel visual motion opponency in Drosophila](https://doi.org/10.1038/s41593-023-01443-z) | Ammer G · 2023 · Nature Neuroscience |
+| 3.4、9.4、9.8 | 高度调节研究 | [A neural circuit mediating altitude control in Drosophila](https://doi.org/10.1016/j.cub.2026.10.049) | Erickson AL · 2026 · Current Biology |
+| 3.4、9.2 | 着陆下行细胞 | [State-dependent decoupling of sensory and motor circuits underlies behavioral flexibility in Drosophila](https://doi.org/10.1038/s41593-019-0413-4) | Ache JM · 2019 · Nature Neuroscience |
+| 3.4、9.2 | 足部接触研究 | [Sticking the landing: leg mechanosensory feedback coordinates the transition from flight to landing](https://doi.org/10.64898/2026.09.14.751322) | Kuo TW · 2026 · bioRxiv · 预印本 |
+
+## 4.1　触角、饥饿与方向
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 4.1 | 双侧嗅觉实验 | [Asymmetric neurotransmitter release enables rapid odour lateralization in Drosophila](https://doi.org/10.1038/nature11747) | Gaudry Q · 2012 · Nature |
+| 4.1 | 下行神经元记录 | [Neural circuit mechanisms for steering control in walking Drosophila](https://doi.org/10.7554/elife.102230) | Rayshubskiy A · 2025 · eLife |
+
+## 4.2　加入风以后
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 4.2 | 风向编码 | [Encoding and control of orientation to airflow by a set of Drosophila fan-shaped body neurons](https://doi.org/10.7554/elife.61510) | Currier TA · 2020 · eLife |
+| 4.2 | 气味与风向汇合 | [A neural circuit for wind-guided olfactory navigation](https://doi.org/10.1038/s41467-022-32247-7) | Matheson AMM · 2022 · Nature Communications |
+| 4.2 | 气味边界追踪 | [A vector-based strategy for olfactory navigation in Drosophila](https://doi.org/10.1038/s41586-026-10827-7) | Siliciano AF · 2026 · Nature |
+| 4.2 | 飞行中的视觉再传入 | [Odor tracking in flying Drosophila requires visual reafference and compass neurons](https://doi.org/10.1073/pnas.2609141123) | Paul Currea J · 2026 · PNAS |
+| 4.2 | PFL3 的左右误差比较 | [Transforming a head direction signal into a goal-oriented steering command](https://doi.org/10.1038/s41586-024-07039-2) | Westeinde EA · 2024 · Nature |
+| 4.2 | FC2 的目标表示 | [Converting an allocentric goal into an egocentric steering signal](https://doi.org/10.1038/s41586-023-07006-3) | Mussells Pires P · 2024 · Nature |
+
+## 4.3　墙体、碰撞与触觉
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 4.3 | 视觉扩张研究 | [Spatial organization of visuomotor reflexes in Drosophila](https://doi.org/10.1242/jeb.00724) | Tammero LF · 2004 · Journal of Experimental Biology |
+
+## 5.1　张嘴以后还有什么
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 5.1 | 进食启动研究 | [Taste quality and hunger interactions in a feeding sensorimotor circuit](https://doi.org/10.7554/eLife.79887) | Shiu PK · 2022 · eLife |
+| 5.1、9.5 | 口器运动研究 | [Controlling motor neurons of every muscle for fly proboscis reaching](https://doi.org/10.7554/elife.54978) | McKellar CE · 2020 · eLife |
+| 5.1 | 咽泵实验 | [Motor neurons controlling fluid ingestion in Drosophila](https://doi.org/10.1073/pnas.1120305109) | Manzo A · 2012 · PNAS |
+| 5.1 | 机械感受研究 | [Pharyngeal mechanosensory neurons control food swallow in Drosophila melanogaster](https://doi.org/10.7554/eLife.88614) | Qin J · 2024 · eLife |
+| 5.1 | Cui 等的补充表 4 | [A gut–brain sensory-motor circuit regulates sugar ingestion in Drosophila](https://doi.org/10.1038/s41586-026-11315-8) | Cui X · 2026 · Nature |
+| 5.1、9.5 | Giakoumas 等 | [Connectomic mapping of pharyngeal and gut sensory circuits in adult Drosophila](https://doi.org/10.1016/j.isci.2026.117359) | Giakoumas DS · 2026 · iScience |
+
+## 5.2　神经元怎样读身体变量
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 5.2 | 进食与 IPC 活性 | [Nutritional state-dependent modulation of insulin-producing cells in Drosophila](https://doi.org/10.7554/elife.98514) | Bisen RS · 2025 · eLife |
+| 5.2 | 体内糖感受 | [A novel satiety sensor detects circulating glucose and suppresses food consumption via insulin-producing cells in Drosophila](https://doi.org/10.1038/s41422-020-00449-7) | Qi W · 2021 · Cell Res |
+| 5.2 | 饥饿与 sNPFR1 | [Presynaptic facilitation by neuropeptide signaling mediates odor-driven food search](https://doi.org/10.1016/j.cell.2011.02.008) | Root CM · 2011 · Cell |
+| 5.2、9.1 | 饥饿相关运动 | [Regulation of starvation-induced hyperactivity by insulin and glucagon signaling in adult Drosophila](https://doi.org/10.7554/eLife.15693) | Yu Y · 2016 · eLife |
+| 5.2 | ISN 与 BiT | [Hunger- and thirst-sensing neurons modulate a neuroendocrine network to coordinate sugar and water ingestion](https://doi.org/10.7554/elife.88143) | González Segarra AJ · 2023 · eLife |
+| 5.2 | 膳食氨基酸与 AKH | [Dietary amino acids promote glucagon-like hormone release to generate global calcium waves in adipose tissues in Drosophila](https://doi.org/10.1038/s41467-024-55371-y) | Ahmad M · 2025 · Nature Communications |
+| 5.2 | Cheriyamkunnel 等，图 3M | [A neuronal mechanism controlling the choice between feeding and sexual behaviors in Drosophila](https://doi.org/10.1016/j.cub.2021.07.029) | Cheriyamkunnel SJ · 2021 · Current Biology |
+| 5.2 | 氨基酸诱发肠源 Dh31 | [A nutrient-specific gut hormone arbitrates between courtship and feeding](https://doi.org/10.1038/s41586-022-04408-7) | Lin HH · 2022 · Nature |
+| 5.2、9.5 | Piezo 饱腹通路 | [Visceral Mechano-sensing Neurons Control Drosophila Feeding by Using Piezo as a Sensor](https://doi.org/10.1016/j.neuron.2020.08.017) | Wang P · 2020 · Neuron |
+| 5.2 | Gr43a 果糖检测 | [A fructose receptor functions as a nutrient sensor in the Drosophila brain](https://doi.org/10.1016/j.cell.2012.10.024) | Miyamoto T · 2012 · Cell |
+
+## 5.3　撤食、消耗与再次进食
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 5.3 | 活动代谢研究 | [Using doubly-labeled water to measure energy expenditure in an important small ectotherm Drosophila melanogaster](https://doi.org/10.1016/j.jgg.2014.07.004) | Piper MD · 2014 · J Genet Genomics |
+
+## 6　求偶、配对、产卵和发育
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 6 | 交配动机和多巴胺 | [Dopaminergic Circuitry Underlying Mating Drive](https://doi.org/10.1016/j.neuron.2016.05.020) | Zhang SX · 2016 · Neuron |
+| 6 | 持续动机 | [Recurrent Circuitry Sustains Drosophila Courtship Drive While Priming Itself for Satiety](https://doi.org/10.1016/j.cub.2019.08.015) | Zhang SX · 2019 · Current Biology |
+| 6 | 接触化学感受器 | [Contact chemoreceptors mediate male-male repulsion and male-female attraction during Drosophila courtship](https://doi.org/10.1016/j.cell.2012.03.045) | Thistle R · 2012 · Cell |
+| 6 | 鸣唱通路 | [Neuronal control of Drosophila courtship song](https://doi.org/10.1016/j.neuron.2011.01.011) | von Philipsborn AC · 2011 · Neuron |
+| 6 | Wang 等 | [Neural circuit mechanisms of sexual receptivity in Drosophila females](https://doi.org/10.1038/s41586-020-2972-7) | Wang K · 2020 · Nature |
+| 6 | 腹部 Crz 研究 | [A neuropeptide circuit that coordinates sperm transfer and copulation duration in Drosophila](https://doi.org/10.1073/pnas.1218246109) | Tayler TD · 2012 · PNAS |
+| 6 | 持续时间的神经调节 | [Opposing dopaminergic and GABAergic neurons control the duration and persistence of copulation in Drosophila](https://doi.org/10.1016/j.cell.2013.09.055) | Crickmore MA · 2013 · Cell |
+| 6 | 交配与产卵回路 | [Neural circuitry linking mating and egg laying in Drosophila females](https://doi.org/10.1038/s41586-020-2055-9) | Wang F · 2020 · Nature |
+| 6 | oviIN 研究 | [The Oviposition Inhibitory Neuron is a Potential Hub of Multi-Circuit Integration in the Drosophila Brain](https://doi.org/10.1523/eneuro.0123-25.2025) | Weber-Langstaff RA · 2025 · eNeuro |
+| 6 | 幼虫进食研究 | [Localization of Motor Neurons and Central Pattern Generators for Motor Patterns Underlying Feeding Behavior in Drosophila Larvae](https://doi.org/10.1371/journal.pone.0135011) | Hückesfeld S · 2015 · PLOS ONE |
+
+## 7　气味记忆能不能改变下一次选择
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 7 | 糖奖赏研究 | [A subset of dopamine neurons signals reward for odour memory in Drosophila](https://doi.org/10.1038/nature11304) | Liu C · 2012 · Nature |
+| 7 | 甜味与营养奖赏的区分 | [Sweet Taste and Nutrient Value Subdivide Rewarding Dopaminergic Neurons in Drosophila](https://doi.org/10.1016/j.cub.2015.01.036) | Huetteroth W · 2015 · Current Biology |
+| 7 | 气味特异可塑性 | [Heterosynaptic Plasticity Underlies Aversive Olfactory Learning in Drosophila](https://doi.org/10.1016/j.neuron.2015.11.003) | Hige T · 2015 · Neuron |
+| 7 | 强化的时间顺序 | [Distinct Dopamine Receptor Pathways Underlie the Temporal Sensitivity of Associative Learning](https://doi.org/10.1016/j.cell.2019.05.040) | Handler A · 2019 · Cell |
+| 7 | 消退与反馈 | [Integration of Parallel Opposing Memories Underlies Memory Extinction](https://doi.org/10.1016/j.cell.2018.08.021) | Felsenberg J · 2018 · Cell |
+
+## 8　把感觉和运动回路接到物理身体
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 8 | Vaxenburg 等的全身物理模型 | [Whole-body physics simulation of fruit fly locomotion](https://doi.org/10.1038/s41586-025-09029-4) | Vaxenburg R · 2025 · Nature |
+
+## 8.1　为什么去掉姿态辅助会翻倒
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 8.1 | 实蝇横滚实验 | [Controlling roll perturbations in fruit flies](https://doi.org/10.1098/rsif.2015.0075) | Beatus T · 2015 · J. R. Soc. Interface |
+| 8.1 | Dhawan 等 | [A neural connectivity atlas for fly flight control](https://doi.org/10.1016/j.cub.2025.12.024) | Dhawan S · 2026 · Current Biology |
+| 8.1 | Ludlow 等同行评议预印本 | [A multi-muscular, redundant strategy for free-flight roll stability](https://doi.org/10.7554/elife.112125.1) | Ludlow BK · 2026 · eLife · 经评议的预印本 |
+| 8.1 | 俯仰实验 | [Pitch perfect: how fruit flies control their body pitch angle](https://doi.org/10.1242/jeb.122622) | Whitehead SC · 2015 · Journal of Experimental Biology |
+| 8.1 | 运动神经元干预 | [Neuromuscular embodiment of feedback control elements in Drosophila flight](https://doi.org/10.1126/sciadv.abo7461) | Whitehead SC · 2022 · Sci. Adv |
+| 8.1 | Teoh 等 | [An indirect wing steering muscle stabilizes flight by regulating wing pitch angle in Drosophila](https://doi.org/10.1371/journal.pbio.3003565) | Teoh HK · 2026 · PLOS Biology |
+
+## 8.3　校准与边界
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 8.3 | 866 份实蝇运动记录 | [A multi-muscular, redundant strategy for free-flight roll stability behavioral data archive](https://doi.org/10.48324/dandi.001851/0.260521.0237) | Ludlow, Brianna · 2026 · DANDI Archive · 数据集 |
+
+## 9.1　自主起飞的证据和假设
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.1 | Card 与 Dickinson 的自由飞行实验 | [Performance trade-offs in the flight initiation ofDrosophila](https://doi.org/10.1242/jeb.012682) | Card G · 2008 · Journal of Experimental Biology |
+| 9.1 | 气味风洞研究 | [Gene Regulation and Species-Specific Evolution of Free Flight Odor Tracking in Drosophila](https://doi.org/10.1093/molbev/msx241) | Houot B · 2017 · Molecular Biology and Evolution |
+| 9.1 | 章鱼胺和酪胺操纵 | [Flight initiation and maintenance deficits in flies with genetically altered biogenic amine levels](https://doi.org/10.1523/JNEUROSCI.2704-07.2007) | Brembs B · 2007 · J Neurosci |
+| 9.1、9.6 | 持续飞行实验 | [Extended Flight Bouts Require Disinhibition from GABAergic Mushroom Body Neurons](https://doi.org/10.1016/j.cub.2018.11.070) | Manjila SB · 2019 · Current Biology |
+| 9.1 | 对应论文的学位论文版本 | [Neural Control and Biomechanics of Flight Initiation in Drosophila melanogaster](https://thesis.library.caltech.edu/2225/1/GCard_Thesis-revised.pdf) | Card GM · 2009 · Caltech PhD thesis · 学位论文 |
+| 9.1 | 另一个姿态研究 | [Visually mediated motor planning in the escape response of Drosophila](https://doi.org/10.1016/j.cub.2008.07.094) | Card G · 2008 · Current Biology |
+| 9.1 | 中腿测力 | [Direct measurement of the performance of the Drosophila jump muscle in whole flies](https://doi.org/10.4161/fly.3979) | Elliott CJ · 2007 · Fly (Austin) |
+| 9.1 | Zumstein 等 | [Distance and force production during jumping in wild-type and mutant Drosophila melanogaster](https://doi.org/10.1242/jeb.01181) | Zumstein N · 2004 · Journal of Experimental Biology |
+| 9.1 | Zabala 于 2026 年 12 月发布的预印本 | [Lean before you leap: posture, stance width, and steering limits in a whole-body Drosophila model](https://doi.org/10.64898/2026.12.07.772038) | Zabala FA · 2026 · bioRxiv · 预印本 |
+
+## 9.2　为什么要把空中避让和地面逃逸分开
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.2 | 关于翼铰链的实验 | [Testing the gearbox hypothesis for insect flight control](https://doi.org/10.1242/jeb.250768) | Ghosh A · 2026 · Journal of Experimental Biology |
+| 9.2、9.8 | Straw、Lee 与 Dickinson | [Visual control of altitude in flying Drosophila](https://doi.org/10.1016/j.cub.2010.07.025) | Straw AD · 2010 · Current Biology |
+| 9.2 | 不同边缘方向 | [Visual edge orientation shapes free-flight behavior in Drosophila](https://doi.org/10.4161/fly.4563) | Frye MA · 2007 · Fly (Austin) |
+
+## 9.3　从完整连接图到肌肉
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.3 | 分布式运动控制研究 | [Distributed control circuits across a brain-and-cord connectome](https://doi.org/10.1038/s41586-026-10735-w) | Bates AS · 2026 · Nature |
+| 9.3 | 全脑积分发放模型 | [A Drosophila computational brain model reveals sensorimotor processing](https://doi.org/10.1038/s41586-024-07763-9) | Shiu PK · 2024 · Nature |
+| 9.3 | 果蝇嗅觉增益控制 | [Lateral presynaptic inhibition mediates gain control in an olfactory circuit](https://doi.org/10.1038/nature06864) | Olsen SR · 2008 · Nature |
+| 9.3 | 适应研究 | [Slow presynaptic mechanisms that mediate adaptation in the olfactory pathway of Drosophila](https://doi.org/10.7554/eLife.43735) | Martelli C · 2019 · eLife |
+| 9.3 | 运动神经元记录 | [A size principle for recruitment of Drosophila leg motor neurons](https://doi.org/10.7554/elife.56754) | Azevedo AW · 2020 · eLife |
+| 9.3 | 腿和翼的运动前网络研究 | [Synaptic architecture of leg and wing premotor control networks in Drosophila](https://doi.org/10.1038/s41586-024-07600-z) | Lesser E · 2024 · Nature |
+
+## 9.4　温度、风和饥饿怎样改变活动
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.4 | 温度感觉综述 | [The Cellular and Circuit Basis of Temperature Sensation in Drosophila](https://doi.org/10.1146/annurev-neuro-102124-032621) | Gallio M · 2026 · Annu Rev Neurosci |
+| 9.4 | 热偏好研究 | [Evolution of temperature preference in flies of the genus Drosophila](https://doi.org/10.1038/s41586-025-08682-z) | Capek M · 2025 · Nature |
+| 9.4 | 温湿感觉连接图 | [Connectomics Analysis Reveals First-, Second-, and Third-Order Thermosensory and Hygrosensory Neurons in the Adult Drosophila Brain](https://doi.org/10.1016/j.cub.2020.06.028) | Marin EC · 2020 · Current Biology |
+| 9.4 | 干湿感受器研究 | [Ionotropic Receptor-dependent moist and dry cells control hygrosensation in Drosophila](https://doi.org/10.7554/elife.26654) | Knecht ZA · 2017 · eLife |
+| 9.4 | 缺水状态依赖的感受调制 | [Thirst-driven hygrosensory suppression promotes water seeking in Drosophila](https://doi.org/10.1073/pnas.2404454121) | Chu LA · 2024 · PNAS |
+| 9.4 | 成虫热趋避实验 | [Robustness and plasticity in Drosophila heat avoidance](https://doi.org/10.1038/s41467-021-22322-w) | Simões JM · 2021 · Nature Communications |
+| 9.4 | 快速温变实验 | [Rapid threat assessment in the Drosophila thermosensory system](https://doi.org/10.1038/s41467-023-42864-5) | Jouandet GC · 2023 · Nature Communications |
+| 9.4 | 2026 年的成虫群体分析 | [A quantitative framework dissects collective heat avoidance in Drosophila melanogaster](https://doi.org/10.7554/eLife.108515) | Moradi Z · 2026 · eLife |
+| 9.4 | 幼虫体内温度调节的预印本 | [Gain Control of Peripheral Input by Core Brain Thermosensors Drives Drosophila Thermoregulation](https://doi.org/10.64898/2026.11.03.764052) | Lazopulo S · 2026 · bioRxiv · 预印本 |
+| 9.4 | Szlachcic 等的补充数据 | [Thermal and Oxygen Flight Sensitivity in Ageing Drosophila melanogaster Flies: Links to Rapamycin-Induced Cell Size Changes](https://doi.org/10.3390/biology10090861) | Szlachcic E · 2021 · Biology |
+| 9.4 | 成虫代谢研究 | [Influence of temperature and activity on the metabolic rate of adult Drosophila melanogaster](https://doi.org/10.1016/s0300-9629(97)00030-3) | Berrigan D · 1997 · Comp Biochem Physiol A Physiol |
+| 9.4 | Dillon 与 Frazier | [Drosophila melanogaster locomotion in cold thin air](https://doi.org/10.1242/jeb.01999) | Dillon ME · 2006 · Journal of Experimental Biology |
+| 9.4 | 翼感觉细胞解剖 | [Peripheral anatomy and central connectivity of proprioceptive sensory neurons in the Drosophila wing](https://doi.org/10.7554/elife.107867.3) | Lesser E · 2026 · eLife |
+| 9.4 | 负荷与翼拍实验 | [Ambient temperature affects free-flight performance in the fruit fly Drosophila melanogaster](https://doi.org/10.1007/s003600050207) | Lehmann FO · 1999 · J Comp Physiol B |
+| 9.4 | 触角与视觉联合调速 | [Flying Drosophila stabilize their vision-based velocity controller by sensing wind with their antennae](https://doi.org/10.1073/pnas.1323529111) | Fuller SB · 2014 · PNAS |
+| 9.4 | 主动触角定位 | [Active antennal movements in Drosophila can tune wind encoding](https://doi.org/10.1016/j.cub.2023.01.020) | Suver MP · 2023 · Current Biology |
+| 9.4 | 飞行时的机械感觉 | [Multisensory integration for active mechanosensation in Drosophila flight](https://doi.org/10.1016/j.cub.2025.11.029) | Mills KM · 2026 · Current Biology |
+| 9.4 | 水分实验 | [Cuticular hydrocarbons promote desiccation resistance by preventing transpiration in Drosophila melanogaster](https://doi.org/10.1242/jeb.247752) | Nayal K · 2024 · Journal of Experimental Biology |
+| 9.4 | 气味导航实验 | [Neural dynamics for working memory and evidence integration during olfactory navigation in Drosophila](https://doi.org/10.1038/s41467-026-75945-2) | Kathman ND · 2026 · Nature Communications |
+
+## 9.5　取食、同伴接触、清洁和翻身
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.5 | 唇瓣机械感觉研究 | [Mechanosensory circuits coordinate two opposing motor actions in Drosophila feeding](https://doi.org/10.1126/sciadv.aaw5141) | Zhou Y · 2019 · Sci. Adv |
+| 9.5 | 足部糖味觉通路 | [Functional dissociation in sweet taste receptor neurons between and within taste organs of Drosophila](https://doi.org/10.1038/ncomms10678) | Thoma V · 2016 · Nature Communications |
+| 9.5 | 抑制性步行统计研究 | [Inhibitory control explains locomotor statistics in walking Drosophila](https://doi.org/10.1073/pnas.2407626122) | Gattuso HC · 2025 · PNAS |
+| 9.5 | 嵌套鸣唱网络 | [Activity of nested neural circuits drives different courtship songs in Drosophila](https://doi.org/10.1038/s41593-024-01738-9) | Shiozaki HM · 2024 · Nature Neuroscience |
+| 9.5 | 运动与求偶动作 | [Sequencing of distinct wing behaviors during Drosophila courtship](https://doi.org/10.1016/j.cub.2026.01.042) | Li X · 2026 · Current Biology |
+| 9.5 | 声强实验 | [Sensorimotor Transformations Underlying Variability in Song Intensity during Drosophila Courtship](https://doi.org/10.1016/j.neuron.2015.12.035) | Coen P · 2016 · Neuron |
+| 9.5 | 身体朝向实验 | [Visual recognition of the anteroposterior female body axis drives spatial elements of male courtship in Drosophila](https://doi.org/10.1093/g3journal/jkag037) | McKinney RM · 2026 · G3: Genes, Genomes, Genetics |
+| 9.5 | Hampel 等 | [Distinct subpopulations of mechanosensory chordotonal organ neurons elicit grooming of the fruit fly antennae](https://doi.org/10.7554/elife.59976) | Hampel S · 2020 · eLife |
+| 9.5 | 头部机械感受连接组 | [A comprehensive mechanosensory connectome reveals a somatotopically organized neural circuit architecture controlling stimulus-aimed grooming of the Drosophila head](https://doi.org/10.7554/elife.108044) | Calle-Schuler SA · 2026 · eLife |
+| 9.5 | 下行驱动筛选 | [Optogenetic dissection of descending behavioral control in Drosophila](https://doi.org/10.7554/eLife.34275) | Cande J · 2018 · eLife |
+| 9.5 | 分节腿部摩擦网络 | [Segmentally repeated ventral nerve cord circuits drive different leg rubbing behaviors in Drosophila grooming](https://doi.org/10.1016/j.isci.2026.114902) | Guo L · 2026 · iScience |
+| 9.5 | 快扫动与慢交替 | [Behavioral evidence for nested central pattern generator control of Drosophila grooming](https://doi.org/10.7554/elife.71508) | Ravbar P · 2021 · eLife |
+| 9.5 | Issa 等 | [A Single MicroRNA-Hox Gene Module Controls Equivalent Movements in Biomechanically Distinct Forms of Drosophila](https://doi.org/10.1016/j.cub.2019.06.082) | Issa AR · 2019 · Current Biology |
+| 9.5 | Shepherd 等的谱系研究 | [Postembryonic lineages of the Drosophila ventral nervous system: Neuroglian expression reveals the adult hemilineage associated fiber tracts in the adult thoracic neuromeres](https://doi.org/10.1002/cne.23988) | Shepherd D · 2016 · Journal of Comparative Neurology |
+| 9.5 | Brierley 等 | [Dendritic Targeting in the Leg Neuropil of Drosophila: The Role of Midline Signalling Molecules in Generating a Myotopic Map](https://doi.org/10.1371/journal.pbio.1000199) | Brierley DJ · 2009 · PLoS Biology |
+| 9.5 | Lee 等 | [Divergent neural circuits for proprioceptive and exteroceptive sensing of the Drosophila leg](https://doi.org/10.1038/s41467-025-59302-3) | Lee SJ · 2025 · Nature Communications |
+| 9.5 | Dallmann 等 | [Selective presynaptic inhibition of leg proprioception in behaving Drosophila](https://doi.org/10.1038/s41586-025-09554-2) | Dallmann CJ · 2025 · Nature |
+| 9.5 | 翅、腿协同翻身的力学实验 | [Propelling and perturbing appendages together facilitate strenuous ground self-righting](https://doi.org/10.7554/elife.60233) | Othayoth R · 2021 · eLife |
+| 9.5 | 咽部糖刺激与局部搜索 | [Pharyngeal stimulation with sugar triggers local searching behavior in Drosophila](https://doi.org/10.1242/jeb.161646) | Murata S · 2017 · Journal of Experimental Biology |
+| 9.5 | 状态与过往经验对搜索的影响 | [Recent experience and internal state shape local search strategies in flies](https://doi.org/10.1016/j.cub.2026.02.037) | Goldschmidt D · 2026 · Current Biology |
+
+## 9.6　如何读这些结果
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.6、9.8 | 360 mm 立方体内的活体追踪 | [A Novel Method for Tracking Individuals of Fruit Fly Swarms Flying in a Laboratory Flight Arena](https://doi.org/10.1371/journal.pone.0129657) | Cheng XE · 2015 · PLOS ONE |
+| 9.6 | Reynolds 与 Frye | [Free-Flight Odor Tracking in Drosophila Is Consistent with an Optimal Intermittent Scale-Free Search](https://doi.org/10.1371/journal.pone.0000354) | Reynolds AM · 2007 · PLoS ONE |
+| 9.6 | Sharma 与 Hasan | [Modulation of flight and feeding behaviours requires presynaptic IP3Rs in dopaminergic neurons](https://doi.org/10.7554/eLife.62297) | Sharma A · 2020 · eLife |
+| 9.6 | Mitra 等 | [Orai-mediated calcium entry determines activity of central dopaminergic neurons by regulation of gene expression](https://doi.org/10.7554/eLife.88808) | Mitra R · 2024 · eLife |
+| 9.6 | Lv 等图 2 | [An octopamine-specific GRAB sensor reveals a monoamine relay circuitry that boosts aversive learning](https://doi.org/10.1093/nsr/nwae112) | Lv M · 2024 · National Science Review |
+
+## 9.7　一直挨着墙算不算故障
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.7 | Soibam 等的开放场试验 | [Open-field arena boundary is a primary object of exploration for Drosophila](https://doi.org/10.1002/brb3.36) | Soibam B · 2012 · Brain and Behavior |
+| 9.7 | Dau 等的研究 | [Evidence for Dynamic Network Regulation of Drosophila Photoreceptor Function from Mutants Lacking the Neurotransmitter Histamine](https://doi.org/10.3389/fncir.2016.00019) | Dau A · 2016 · Frontiers in Neural Circuits |
+| 9.7 | Ketkar 等图 2 | [First-order visual interneurons distribute distinct contrast and luminance information across ON and OFF pathways to achieve stable behavior](https://doi.org/10.7554/eLife.74937) | Ketkar MD · 2022 · eLife |

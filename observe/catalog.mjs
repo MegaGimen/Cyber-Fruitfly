@@ -37,4 +37,9 @@ export const scenes = [
     ],
     memory: true,
   },
+  { name: '逼近阴影', physicalOnly:true,shadow:{x:-7,y:0,time:.55} },
+  { name: '温度梯度', physicalOnly:true,climate:{temperature:26,gradient:14} },
+  { name: '风中飞行', physicalOnly:true,shadow:{x:-7,y:0,time:.55},climate:{windX:-28,gust:64} },
+  { name: '自由活动',physicalOnly:true,climate:{windX:-6,gust:12} },
+  { name: '头部落尘',physicalOnly:true,debris:.96 },
 ]

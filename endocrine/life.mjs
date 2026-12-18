@@ -6,7 +6,15 @@ import {Brain,larvalPump,dt,W,H,clamp,mix,turn} from './brain.mjs'
 export {dt,W,H}
 const {min,max,cos,sin,hypot,exp,PI,abs}=Math
 export const labels={search:'探索',rest:'停歇',groom:'清洁',odor:'循味',eat:'进食',pursue:'追踪',sing:'求偶振翅',mate:'配对',lay:'产卵',escape:'逃逸',fly:'飞行',airtrack:'空中追踪',dead:'死亡'}
-const coupled=(a,b)=>hypot(a.x-b.x,a.y-b.y,a.z-b.z)<4.3
+function coupled(a,b){
+ if(!a.physical)return hypot(a.x-b.x,a.y-b.y,a.z-b.z)<4.3
+ // The mesh lacks genitalia. Require aligned axes, posterior proximity
+ // and body contact. A head-on collision is insufficient.
+ const pa=a.physical,pb=b.physical
+ const [x,y,z]=pa.tail
+ return pa.pressure>.06&&pb.pressure>.06&&cos(a.yaw-b.yaw)>.55&&
+   pa.up>.25&&pb.up>.25&&hypot(x-pb.tail[0],y-pb.tail[1],z-pb.tail[2])<1.75
+}
 function detach(a){a.pair=0;a.partner=0}
 export class World{
  constructor(seed=42,preset='garden'){
@@ -42,10 +50,18 @@ export class World{
    s.odorL=a.odorL.fill(0);s.odorR=a.odorR.fill(0)
   }
   for(const f of this.food){
-   if(f.amount<=0)continue
+   const atmosphere=this.rig?.volatiles
+   if(f.amount<=0&&!atmosphere)continue
    const dx=f.x-noseX,dy=f.y-noseY
    const conc=side=>traceOdor(dx+side*si*.47,dy-side*co*.47,a.z,this.wind,this.windY,this.t)
-   const l=conc(1),r=conc(-1)
+   const contact=a.physical?.arista
+   const sample=point=>{
+     const [x,y,z]=point
+     if(!atmosphere)return traceOdor(f.x-x,f.y-y,z,this.wind,this.windY,this.t)
+     const c=atmosphere.sample(f,point)
+     return 2.5*c/(1+1.5*c)
+   }
+   const l=contact?sample(contact[0]):conc(1),r=contact?sample(contact[1]):conc(-1)
    if(f.profile&&s.odorL){
     for(let j=0;j<f.profile.length;j++){
      s.odorL[j]+=l*f.emission*f.profile[j]
@@ -100,7 +116,8 @@ export class World{
   const ray=offset=>{
    if(!this.enclosed)return Infinity
    const x=cos(a.yaw+offset),y=sin(a.yaw+offset)
-   return min((Math.sign(x||1)*W-a.x)/(x||1e-9),(Math.sign(y||1)*H-a.y)/(y||1e-9))
+   const halfX=this.bounds?.x??W,halfY=this.bounds?.y??H
+   return min((Math.sign(x||1)*halfX-a.x)/(x||1e-9),(Math.sign(y||1)*halfY-a.y)/(y||1e-9))
   }
   if(this.rimTouch){
    s.bristleL=clamp(1-ray(.39)/.4);s.bristleR=clamp(1-ray(-.39)/.4)
@@ -123,16 +140,20 @@ export class World{
   a.endocrine.secrete(a,this.cut)
  }
  move(a,floor=0){
-  const {pump,wing,groom,grip,open,ovipositor}=a.command
   const x=a.x,y=a.y
   a.body.step(a,a.command,this.cut,this.wind,floor,this.windY)
   if(this.enclosed&&abs(a.x)>W){a.x=clamp(a.x,-W,W);a.body.vx=0}
   if(this.enclosed&&abs(a.y)>H){a.y=clamp(a.y,-H,H);a.body.vy=0}
   a.dist+=hypot(a.x-x,a.y-y)
+  this.finish(a)
+ }
+ finish(a){
+  const {pump,wing,groom,grip,open,ovipositor}=a.command
   const m=a.muscle
   m.release=a.command.release;m.pump=pump;m.song=wing;m.groom=groom;m.open=open;m.grip=grip
   m.egg=mix(m.egg,ovipositor,.34)
-  a.dust=clamp(a.dust+dt*(.02+.001*a.speed-.8*groom))
+  const accumulation=a.physical?.00075+.00002*min(a.speed,100):.02+.001*a.speed
+  a.dust=clamp(a.dust+dt*(accumulation-.8*(a.physical?a.physical.cleaning:groom)))
   this.expend(a)
  }
  expend(a){
@@ -140,7 +161,7 @@ export class World{
   // Active walking adds up to 10% RMR, reference wing motion costs 6x RMR.
   const b=a.body
   const effort=clamp(.5*(b.left+b.right)*b.frequency/218,0,1.085)**3
-  a.burn=.0066*(1+.10*b.legWork+5*effort)
+  a.burn=a.thermal?a.thermal.metabolic/4.1:.0066*(1+.10*b.legWork+5*effort)
   a.e-=dt*a.burn
   a.life+=dt
   if(a.e<=0){a.alive=false;a.e=0;this.emit('deaths',a,'能量耗尽')}
@@ -151,11 +172,15 @@ export class World{
    const m=a.muscle
    a.intake=0
    const f=this.food.find(f=>f.amount>0&&hypot(a.x+1.35*cos(a.yaw)-f.x,a.y+1.35*sin(a.yaw)-f.y)<f.r)
-   ingest(a,a.z<.26?f:null)
+   const before=a.digest.sips
+   ingest(a,this.rig?a.physical.mouth:a.z<.26?f:null)
+   if(a.physical&&a.digest.sips>before)a.physical.lastSwallow=Math.round(this.t/dt)
    a.mealRate=mix(a.mealRate,a.intake,.19)
-   if(f&&a.z<.26){
+   const site=this.rig?a.physical.tail:[a.x,a.y,0]
+   const substrate=this.rig?this.food.some(q=>q.amount>0&&hypot(site[0]-q.x,site[1]-q.y)<q.r&&site[2]<.75):f&&a.z<.26
+   if(substrate){
     if(m.egg>.65&&a.fertile){
-      this.brood.push({x:a.x,y:a.y,age:0,stage:'egg',dead:false,pharynx:0,pump:0,nutrition:0})
+      this.brood.push({x:site[0],y:site[1],age:0,stage:'egg',dead:false,pharynx:0,pump:0,nutrition:0})
       a.fertile=0;a.e=max(0,a.e-.14);this.emit('eggs',a,'果面产卵')
     }
    }
@@ -169,7 +194,7 @@ export class World{
     }
     // Material transfer depends on neural contraction during physical
     // coupling. The subsequent dismount cannot synthesize sex peptide.
-    const flux=dt*(a.command.transfer||0)
+    const flux=dt*(a.command.transfer||0)*(this.rig?1/540:1)
     other.h.sp=clamp(other.h.sp+flux*1.24)
     other.fertile=clamp(other.fertile+flux*1.24)
     if(a.muscle.release>.55){
@@ -180,12 +205,12 @@ export class World{
   }
   // Physical contact and motor contraction must coincide for pairing.
   for(const f of live.filter(a=>!a.pair&&a.muscle.open>.48)){
-   const male=live.find(a=>a!==f&&!a.pair&&a.muscle.grip>.42&&coupled(a,f))
+   const male=live.find(a=>a!==f&&!a.pair&&a.muscle.grip>.42&&coupled(a,f)&&(!this.rig||(a.physical.abdominal||f.physical.abdominal)&&a.physical.meet.has(this.flies.indexOf(f))))
    if(male){
      f.pair=male.pair=1;f.partner=male.id;male.partner=f.id;this.emit('mates',f,'双方配对')
    }
   }
-  for(let i=0;i<live.length;i++)for(let j=0;j<i;j++){
+  if(!this.rig)for(let i=0;i<live.length;i++)for(let j=0;j<i;j++){
    const a=live[i],b=live[j],dx=a.x-b.x,dy=a.y-b.y,r=hypot(dx,dy)
    if(r<2.6&&r>0&&abs(a.z-b.z)<1){
     const shift=(2.6-r)*.5/r
@@ -205,15 +230,24 @@ export class World{
  // Read-only ethogram. Neither the controller nor physics reads these labels.
  observe(a){
   const b=a.brain,old=a.mode
+  const p=a.physical
+  const flight=p?Number(p.airborne):clamp(a.z)
+  const motion=p?p.travel:a.speed
+  const song=p?p.display:b.songMotor
   const states={dead:100*Number(!a.alive),mate:9*Number(a.pair>0),escape:b.alarm*6,
-    lay:b.eject*5,eat:a.mealRate*12,sing:b.songMotor*6,groom:b.grooming*3,
-    airtrack:b.goal*clamp(a.z)*3,fly:clamp(a.z)*2,odor:b.food,pursue:b.goal,
-    search:.48*clamp(a.speed*.25),rest:.18}
+    lay:b.eject*5,eat:a.mealRate*12,sing:song*6,groom:p?p.cleaning*3:b.grooming*3,
+    airtrack:b.goal*flight*3,fly:flight*2,odor:b.food,pursue:b.goal,
+    search:.48*clamp(motion*.25),rest:.18}
+  if(p){
+    p.scores??={}
+    for(const [key,value]of Object.entries(states))states[key]=p.scores[key]=mix(p.scores[key]||0,value,key==='escape'?.014:.068)
+    states[old]+=.065
+  }
   a.mode=Object.keys(states).reduce((x,y)=>states[x]>=states[y]?x:y)
   a.time=a.mode===old?a.time+dt:0
   for(const [key,val,thr,event,text] of [
-    ['flying',a.z,.5,'takeoffs','起飞'],['eating',a.mealRate,.06,'meals','吞咽摄入'],
-    ['singing',b.songMotor,.2,'displays','单翅求偶'],['escaping',b.alarm,.32,'escapes','逼近反射']]){
+    ['flying',p?+p.flights.sustained:a.z,.5,'takeoffs','起飞'],['eating',a.mealRate,.06,'meals',p?'摄入速率超过 0.06':'吞咽摄入'],
+    ['singing',song,.2,'displays','单翅求偶'],['escaping',b.alarm,.32,'escapes','逼近反射']]){
     if(val>thr&&!a[key])this.emit(event,a,text)
     a[key]=val>thr
   }
@@ -222,25 +256,34 @@ export class World{
   if(this.drift)this.lure=this.drift(this.t)
   this.t+=dt
   if(this.threat&&this.t-this.threat.start>.36)this.threat=null
+  this.rig?.before()
   for(const a of this.flies)if(a.alive){
     this.secrete(a)
-    a.command=a.brain.update(this.sense(a),{...a.h,...this.clamps},this.cut)
+    const s=this.sense(a)
+    this.rig?.sense(a,s)
+    a.command=a.brain.update(s,{...a.h,...this.clamps},this.cut)
   }
-  for(const a of this.flies)if(a.alive)this.move(a)
+  if(this.rig)this.rig.advance()
+  else for(const a of this.flies)if(a.alive)this.move(a)
   this.interact()
   for(const a of this.flies)this.observe(a)
   for(const e of this.brood){
     if(e.dead)continue
-    e.age+=dt
-    if(e.age>4&&e.age<13){
+    const slow=this.rig
+    const day=86400
+    const speed=slow?clamp(2**((this.rig.air.temperature-25)/7),.21,1.4):1
+    e.age+=dt*speed
+    const hatch=slow?day:4, pupa=slow?day*5:13, emergence=slow?day*9.5:19
+    if(e.age>hatch&&e.age<pupa){
       e.stage='larva'
       const f=this.food.find(f=>f.amount>.001&&hypot(e.x-f.x,e.y-f.y)<f.r+2)
-      const intake=larvalPump(e,Number(Boolean(f)),this.cut)*.018*dt
+      const intake=larvalPump(e,Number(Boolean(f)),this.cut)*(slow?.000003*speed:.018)*dt
       if(f){const amount=min(f.amount,intake);f.amount-=amount;e.nutrition+=amount}
-      if(e.age>5&&e.nutrition<.008*(e.age-4))e.dead=true
-    }else if(e.age>=13)e.stage='pupa'
-    if(e.age>19&&!e.dead&&this.flies.filter(a=>a.alive).length<8){
+      if(e.age>hatch+(slow?day*.2:1)&&e.nutrition<(slow?.0000002:.008)*(e.age-hatch))e.dead=true
+    }else if(e.age>=pupa)e.stage='pupa'
+    if(e.age>emergence&&!e.dead&&this.flies.filter(a=>a.alive).length<8){
       const a=this.addFly(e.x,e.y,this.rand()<.5?'M':'F',this.rand()*2*PI)
+      this.rig?.grow()
       e.dead=true;this.emit('births',a,'新成虫羽化')
     }
   }

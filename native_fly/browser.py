@@ -1,5 +1,9 @@
 """Export the physical model and constants, not simulated states or commands."""
-import json, gzip, subprocess
+
+import gzip
+import json
+import subprocess
+
 from closed_loop import ROOT, Body, CYCLE
 from balance import CF, SF, FRAME, BEAT, DATA, PROFILES, PERIOD
 from righting import SIGNALS
@@ -37,9 +41,16 @@ def package():
         headID=m.body("head").id,
         endID=m.body("abdomen_7").id,
         bodyID=m.body("thorax").id,
+        antennaAct=[m.actuator("antenna_" + side).id for side in ("left", "right")],
+        antennaGeom=[m.geom("antenna_" + side + "_collision").id for side in ("left", "right")],
+        frontGeom=m.geom("head_collision").id,
+        tailGeom=m.geom("abdomen_7_collision").id,
+        firstLegGeom=m.geom("coxa_T1_left_collision").id,
+        midLegGeom=m.geom("coxa_T2_left_collision").id,
         feet=[m.sensor("touch_claw_" + x.name[5:]).adr[0] for x in b.tarsi],
         lips=[x.id for x in b.lips],
         pads=[x.id for x in b.tarsi],
+        membranes=[m.geom("wing_" + side + "_membrane_collision").id for side in ("left", "right")],
         wingIds=sorted(b.wingIds),
         gait=[b.gait["duty"], b.gait["adhPhase"]],
         g=b.g,

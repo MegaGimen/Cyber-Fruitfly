@@ -197,16 +197,17 @@ export class Legs {
     }
   }
   central(drive, cut) {
+    const tempo = this.tempo ?? 1
     const { state: r, k, tmp, ext } = this
     const descending = cut.DNg100 ? 0 : drive
     ext[0] += descending
     ext[1] += descending
     for (let n = 0; n < 5; n++) {
       slope(r, ext, k)
-      for (let i = 0; i < N; i++) tmp[i] = r[i] + k[i] * 0.5
+      for (let i = 0; i < N; i++) tmp[i] = r[i] + k[i] * 0.5 * tempo
       silence(tmp, cut)
       slope(tmp, ext, k)
-      for (let i = 0; i < N; i++) r[i] += k[i]
+      for (let i = 0; i < N; i++) r[i] += k[i] * tempo
       silence(r, cut)
     }
   }

@@ -103,24 +103,180 @@
 #memorySignal{color:#146757}
 @media(max-width:760px){#experience{top:calc(70px + clamp(170px,32dvh,290px));padding:4px;min-width:220px}#experience span{font-size:11px}#experience button{font-size:11px}}
 @media(max-height:530px){#experience{top:6px;padding:4px}#experience #memorySignal{display:none}#experience button{min-height:20px}}
+#labLink[hidden],#modTab[hidden]{display:none!important}
 #labLink{display:flex;align-items:center;justify-content:center;flex:1;min-width:0;color:#91dece;font-size:12px;white-space:nowrap;text-decoration:none;cursor:pointer}
 #labLink:hover,#labLink:focus-visible{color:white;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:760px){#labLink{font-size:10px;flex:1.32}}
+#weather{padding:0 14px;font-size:13px;font-variant-numeric:tabular-nums;cursor:pointer;gap:8px;position:fixed;left:50%;transform:translateX(-50%);top:22px;z-index:2;border-radius:25px;min-height:40px;background:#f8fffbeb;color:#143e39}
+#weather svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+#weatherSpeed{font-size:12px;white-space:nowrap}
+#weather:hover,#weather:focus-visible{background:white}
+#statusEngine{color:#4f6966;font-size:11px;white-space:nowrap;font-variant-numeric:tabular-nums;padding-right:3px}
+#climate{width:min(440px,94vw);background:#fafdfa;padding:22px;border-radius:20px;box-sizing:border-box;max-height:91dvh;overflow:auto;line-height:1.45}
+#climate[open]{display:flex;flex-direction:column;overflow:hidden}
+#climate *{box-sizing:border-box}
+#climate>.row,#weatherButtons,#weatherWarning{flex:none}
+#weatherForm{display:flex;flex-direction:column;min-height:0}
+#weatherScroll{min-height:0;overflow:auto;overscroll-behavior:contain;margin:0 -8px;padding:2px 8px 0;scrollbar-width:thin;scrollbar-color:#b1c9c0 transparent}
+#weatherScroll .modelChoice+.modelChoice{margin-top:4px}
+#weatherWarning:not(:empty){padding-top:6px}
+#climate .row,.modelChoice,#weatherFields label,#weatherButtons,.airStrip{display:flex;align-items:center;justify-content:space-between}
+#climate h2{margin:0;font-size:19px}
+#weatherFields{border:0;padding:0;margin:9px 0 0}
+#weatherFields label{margin:4px 0;gap:9px;font-size:14px}
+#weatherFields small{color:#4b6763;width:42px}
+#weatherFields span{flex:1}
+#weatherFields input[type=number],#clockMode{border:1px solid #cdddd6;border-radius:9px;background:white;color:#154641;font:inherit;padding:5px 9px;min-height:33px;max-width:71%}
+#weatherFields input[type=number]{text-align:right;width:127px;font-variant-numeric:tabular-nums}
+#weatherFields:disabled{opacity:.5}
+#clockMode,#jumpMode,#frontMode,#habitat{font-size:13px}
+#jumpMode,#frontMode,#habitat{border:1px solid #cdddd6;border-radius:9px;background:white;color:#154641;padding:5px 9px;min-height:33px}
+#portion{width:127px;min-height:32px;border:1px solid #cdddd6;border-radius:9px;background:white;color:#154641;text-align:right;padding:4px 9px;font-variant-numeric:tabular-nums}
+#portionRow[hidden],#sourceRow[hidden]{display:none}
+#sourceRow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0;color:#486961;font-size:13px}
+#moveFood{flex:none;min-height:32px;padding:4px 10px;border:1px solid #a7cabb;color:#195a50;font-size:13px}
+#moveFood:disabled{opacity:.52}
+#posture{margin:10px 0 6px;font-size:13px;color:#28584d}
+#posture summary{cursor:pointer}
+#posture .modelChoice{margin-top:6px}
+#posture select{border:1px solid #cdddd6;background:white;border-radius:7px;padding:5px 9px;color:#114b44}
+#posture #grip{max-width:72%}
+#climate .guide,.airStrip{font-size:12px;color:#57736d;margin:10px 0}
+#climate #weatherWarning{font-size:13px;color:#ac4c26}
+#climate .airStrip{gap:4px;padding:9px 1px 1px;border-top:1px solid #dde7df;align-items:start;font-size:11px}
+#climate b{display:block;white-space:nowrap;color:#173f38;font-weight:560;font-size:12px;margin:4px 0}
+#weatherButtons{padding-top:10px;gap:6px;border-top:1px solid #ccddd4}
+@media(min-width:555px){
+ #climate{width:min(512px,94vw)}
+ #weatherFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 20px;margin:14px 0 6px;min-width:0}
+ #weatherFields label{gap:6px;margin:0;font-size:13px}
+ #weatherFields input[type=number]{width:99px;padding:4px 6px}
+ #weatherFields small{width:32px}
+}
+@media(max-width:354px){
+ #weatherButtons button{font-size:12px;padding:4px 6px}
+ #climate .airStrip{flex-wrap:wrap}
+}
+#weatherButtons button{border:1px solid #bdd5c6;padding:4px 9px;min-height:36px;font-size:13px;color:#23554f}
+#weatherButtons #applyWeather{background:#125f55;color:white;border:0;flex:1}
+#fine{font-size:11px;line-height:1;min-height:28px;flex:none;padding:4px 7px}
+#fine[aria-pressed=true]{color:white;background:#155e53}
+#travelMode{display:block;font-size:11px;color:#51746a;font-variant-numeric:tabular-nums;white-space:nowrap}
+#extraSense{display:flex;align-items:center;justify-content:space-between;margin:10px 0 0;gap:9px;font-size:12px;color:#395e56}
+#extraSense b{font-size:12px;white-space:nowrap;color:#133d36}
+[hidden]{display:none!important}
+body.fast #sensors,body.fast #weatherSpeed,body.fast #fine,body.fast #extraSense,body.fast #temperatureTab,body.fast #windIcon,body.fast #frontTab,body.fast #rightingTab,body.fast #flightTab,body.fast #reflight{display:none!important}
+@media(max-width:900px){#weather{padding:0 9px;gap:4px}#weatherSpeed,#windIcon,#statusEngine{display:none}}
+@media(max-width:760px){
+ #weather{position:static;transform:none;min-height:34px;padding:0 9px;font-size:12px;gap:1px}
+ #weather>svg:first-child{display:none}
+ #brain #meterTabs{display:grid;grid-template-columns:repeat(5,1fr);row-gap:1px}
+ #brain #meterTabs button,#labLink{min-height:16px;padding:0;font-size:10px}
+ #extraSense{font-size:10px;margin:6px 1px 0;gap:3px}
+ #extraSense b{font-size:10px}
+ #timeline{gap:4px;width:min(410px,94vw)}
+ #position{font-size:11px}
+ #latest,#fine{min-height:26px;font-size:10px;padding:2px 5px}
+ #endocrine{max-height:34dvh}
+}
+@media(max-width:475px){
+ header .row{gap:4px}
+ #weather{font-size:11px;min-height:34px;padding:0 7px}
+ #climate{padding:16px}
+ #climate .airStrip b{font-size:11px}
+ header .pill{padding:0 8px;font-size:12px}
+ #weatherFields input[type=number]{width:104px}
+}
+@media(max-width:390px){.brand{display:none!important}h1{font-size:15px}.state{font-size:10px}#weather{padding:0 6px}}
+@media(max-height:520px){#weather{top:10px}#weatherSpeed,#windIcon,#statusEngine{display:none}#climate{max-height:95dvh}}
+@media(min-width:761px){#meterTabs{margin-inline:8px;gap:2px}#meterTabs button,#labLink{font-size:11px}}
+.pulseInfo{display:none}
+.whole .pulseInfo{display:flex;align-items:center;justify-content:space-between;padding:0 14px;gap:4px;font-size:11px;font-variant-numeric:tabular-nums;color:#b9deda}
+#spikesButton{background:#ffffff0c;color:#ffd89a;min-height:21px;font-size:inherit;border:1px solid #ffffff38;border-radius:12px;padding:1px 7px}
+#spikesButton[aria-pressed=false]{color:#9ae4d8}
+@media(max-width:760px){
+.whole .pulseInfo{font-size:9px;padding:0 5px;letter-spacing:-.25px}
+#spikesButton{padding:1px 3px;min-height:14px}
+}
+#loadPanel{line-height:2.3;font-size:13px;color:#456e65}
+#loadPanel b{font-size:23px;color:#193f38;letter-spacing:.12em}
+#networkProgress{width:190px;accent-color:#188473;margin-right:10px}
+#reserveRow{display:flex;align-items:center;gap:9px;color:#245a50;font-size:13px;min-height:28px}
+#reserve{flex:1;min-width:45px;accent-color:#116252}
+#reserveText{min-width:36px;text-align:right;font-variant-numeric:tabular-nums}
+body.fast #reserveRow{display:none}
+#scentRow{display:flex;align-items:center;gap:6px;margin:9px auto;font-size:13px;color:#17564e;cursor:pointer}
+#scentRow span{background:linear-gradient(90deg,#b5d8e5,#edc384);color:#3a4d47;border-radius:9px;font-size:11px;padding:1px 8px}
+#showOdor{accent-color:#136556}
+#reflight{color:inherit;text-align:left;background:none;padding:0;min-height:0;white-space:nowrap}
+#reflight:disabled{opacity:1;cursor:auto}
+#reflight:enabled b{color:#076c62}
+#reflight:enabled label{cursor:pointer}
+#reflight:enabled label:after{content:" ↶"}
+#endocrine td button.sip{font:inherit;font-weight:600;min-height:20px;color:#115746;background:#d2e9df;padding:1px 8px;border-radius:9px}
+#endocrine td button.sip:disabled{color:inherit;background:none;cursor:default}
+@media(max-width:440px){.measure{gap:11px}#reflight{max-width:45px}}
+@media(max-width:340px),(max-height:530px) and (max-width:810px){#reflight{display:none}}
+#loading a{color:#136556}
+#graphPercentage{display:inline-block;text-align:left;min-width:33px}
 </style></head><body>
 <canvas id="view" aria-label="果蝇 3D 场景"></canvas><div id="chrome"></div>
 <header><div class="row"><div class="brand"><svg viewBox="0 0 32 32"><ellipse cx="16" cy="17" rx="3" ry="8"/><circle cx="16" cy="7" r="2.8"/><path d="M13 11C7 9 2 20 5 23Q9 27 14 14M19 11C25 9 30 20 27 23Q23 27 18 14M13 16H19M13.4 20H18.6M14 10L9 6M18 10L23 6M14 20L10 28M18 20L22 28"/></svg></div><div><h1>果蝇观察室</h1><div class="state"><i class="dot"></i><span id="state">待启动</span><time>00:00.00</time></div></div></div>
-<div class="row"><button class="glass pill" id="hormone" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 2C8 8 5 11 5 15a7 7 0 1 0 14 0c0-4-3-7-7-13ZM8 15q0 3 3 3"/></svg>激素</button><button class="glass pill" id="neuro" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 6a3.5 3.5 0 0 0-7 0 4 4 0 0 0-2 6 4 4 0 0 0 2 6 3.5 3.5 0 0 0 7 1 3.5 3.5 0 0 0 7-1 4 4 0 0 0 2-6 4 4 0 0 0-2-6 3.5 3.5 0 0 0-7 0v13M5 6q0 3 3 3m11-3q0 3-3 3M5 18q0-3 3-3m11 3q0-3-3-3"/></svg>脑活动</button><button class="icon glass" id="help" title="模型说明" aria-label="模型说明"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></svg></button></div></header>
-<section id="brain" hidden><div class="row"><h2>神经活动</h2><select id="intervention" aria-label="同种子断路实验" title="切换后从同一个初始状态重新开始"></select><button class="icon" id="close" aria-label="关闭脑图">✕</button></div><canvas id="neural"></canvas><div id="meterTabs" role="group" aria-label="选择读数"><button aria-pressed="true">回路</button><button aria-pressed="false">飞行</button><button aria-pressed="false">进食</button><button aria-pressed="false">更多</button><button aria-pressed="false">定向</button><a id="labLink" href="./physics.html?trial=lab" target="_blank" rel="noopener" title="在新页面计算飞行平衡" aria-label="飞行平衡试验，在新页面打开">平衡↗</a></div><div id="meters"></div></section>
+<div class="row"><button id="weather" class="glass" aria-label="环境与身体模型"><svg viewBox="0 0 24 24"><path d="M9 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0Zm3-6v9"/></svg><span id="weatherLabel">25°C</span><svg id="windIcon" viewBox="0 0 24 24"><path d="M3 8h12a3 3 0 1 0-3-3M2 12h17a2.5 2.5 0 1 1-2.5 2.5M3 16h7a2 2 0 1 1-2 2"/></svg><span id="weatherSpeed">0 mm/s</span><span id="statusEngine">MuJoCo</span></button><button class="glass pill" id="hormone" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 2C8 8 5 11 5 15a7 7 0 1 0 14 0c0-4-3-7-7-13ZM8 15q0 3 3 3"/></svg>激素</button><button class="glass pill" id="neuro" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 6a3.5 3.5 0 0 0-7 0 4 4 0 0 0-2 6 4 4 0 0 0 2 6 3.5 3.5 0 0 0 7 1 3.5 3.5 0 0 0 7-1 4 4 0 0 0 2-6 4 4 0 0 0-2-6 3.5 3.5 0 0 0-7 0v13M5 6q0 3 3 3m11-3q0 3-3 3M5 18q0-3 3-3m11 3q0-3-3-3"/></svg>脑活动</button><button class="icon glass" id="help" title="模型说明" aria-label="模型说明"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></svg></button></div></header>
+<section id="brain" hidden><div class="row"><h2>神经活动</h2><select id="intervention" aria-label="同种子断路实验" title="切换后从同一个初始状态重新开始"></select><button class="icon" id="close" aria-label="关闭脑图">✕</button></div><canvas id="neural"></canvas><div class="pulseInfo"><button id="spikesButton" title="切换骨架活动与全图放电。青色为感觉、橙色为运动、淡黄色为其他神经元">全图脉冲</button><span id="spikesValue">0 脉冲 · 运动 0</span></div><div id="meterTabs" role="group" aria-label="选择读数"><button aria-pressed="true">回路</button><button aria-pressed="false">飞行</button><button aria-pressed="false">进食</button><button aria-pressed="false">更多</button><button aria-pressed="false">定向</button><button id="temperatureTab" aria-pressed="false">温湿</button><button id="flightTab" aria-pressed="false">起飞</button><button id="rightingTab" aria-pressed="false" title="足部与背部触觉调制">翻身</button><button id="frontTab" aria-pressed="false" title="正前方的视野占据、L2 候选回路与起飞抑制">前视</button><button id="modTab" hidden aria-pressed="false" title="候选慢调制。上一窗口的 OA 输入脉冲数、PAM 占据代理、MBON10 解除抑制及回传峰值">PAM</button><a id="labLink" href="./physics.html?trial=lab" target="_blank" rel="noopener" title="在新页面计算飞行平衡" aria-label="飞行平衡试验，在新页面打开">平衡↗</a></div><div id="meters"></div></section>
 <section id="endocrine" hidden>
 <div class="row"><h2>激素水平</h2><button id="focus">口器特写</button><button class="icon" id="hideHormone" aria-label="关闭激素面板">✕</button></div>
 <small>相对水平 0–1 · 点选个体切换跟随</small>
 <table><thead id="individuals"></thead><tbody id="levels"></tbody></table>
+<div id="extraSense">体温 <b id="bodyHeat">—</b> 水分 <b id="hydrated">—</b></div>
 </section>
 <div id="experience" hidden><span id="trialStats"></span><span id="memorySignal"></span><button id="repeat">保留记忆重试</button><button id="swap">保留并对调</button></div>
-<output hidden id="wallStatus"></output><footer><div class="measure"><div><label>离地高度</label><b id="height">0.0</b> <span class="val">mm</span></div><div><label>移动速度</label><b id="velocity">0.0</b> <span class="val">mm/s</span></div></div><button id="overview" aria-label="切换全景与跟随" title="切换全景与跟随"><canvas id="map" width="268" height="158"></canvas></button></footer>
+<output hidden id="wallStatus"></output><footer><div class="measure"><div><label id="heightLabel">胸部高度</label><b id="height">0.0</b> <span class="val">mm</span></div><div><label title="关节模式显示平滑后的水平速率">移动速度</label><b id="velocity">0.0</b> <span class="val">mm/s</span></div><button id="reflight" disabled title="回看本次起飞前 250 毫秒"><label>起飞</label><b id="flights">0</b> <span class="val">次</span></button></div><button id="overview" aria-label="切换全景与跟随" title="切换全景与跟随"><canvas id="map" width="268" height="158"></canvas></button></footer>
 <div class="tip" id="tip">拖动旋转 · 滚轮缩放 · 点击小地图查看全景</div>
-<div class="glass" id="timeline" hidden><span id="position"></span><input type="range" min="0" max="0" value="0" id="seek" aria-label="回看仿真帧"><button id="latest">最新帧</button></div>
+<div class="glass" id="timeline" hidden><span id="position"></span><input type="range" min="0" max="0" value="0" id="seek" aria-label="回看仿真帧"><button id="fine" aria-pressed="false" title="近 6 秒可查看每个半毫秒的关节位置">10 ms</button><button id="latest">最新帧</button></div>
 <nav class="glass"><div class="select"><svg viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><select id="scene" aria-label="选择场景"></select></div><div class="sep"></div><button class="icon" id="prev" aria-label="上一帧" title="上一帧（←）" disabled><svg viewBox="0 0 24 24"><path d="M6 5v14M18 5l-9 7 9 7Z"/></svg></button><button id="start" disabled><svg viewBox="0 0 24 24"><path id="play" d="M6 3L21 12L6 21Z"/></svg><span>启动</span></button><button class="icon" id="next" aria-label="下一帧" title="下一帧（→）" disabled><svg viewBox="0 0 24 24"><path d="M18 5v14M6 5l9 7-9 7Z"/></svg></button><button class="icon" id="reset" title="重置" aria-label="重置"><svg viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 1 5"/></svg></button><div class="sep"></div><button id="speed" title="切换仿真倍率">1×</button></nav>
-<dialog><div class="row"><h2>观察说明</h2><button class="icon" id="back">✕</button></div><div id="exportRow"><a id="share">重开同一实验</a><button id="detail">导出本帧 JSON</button></div><p>墙后水果场景默认显示试验区，点小地图在跟随、全景、试验区间切换。绿线为最近 3 秒轨迹。墙阻挡身体，气味仍按距离扩散。统计按模型包络计算，不逐片检查翅膀。</p><p>启动只推进时间。各场景改变外界条件，没有预定路线或定时起飞。空场中它也可能一直留在地面。</p><p>每 10 毫秒仿真时间重新采样气味、明暗、接触和自身状态。暗点可拖动。打开激素面板，点击雄蝇或雌蝇切换跟随对象。配对表示模型中的接触状态，不模拟详细交配动作。激素值为模型变量。雌蝇的脑图也用雄蝇解剖背景显示共享回路，雌性特有信号请看激素面板。</p><p>左右方向键暂停并前后移动 10 毫秒，空格继续。回看最近 60 秒，继续时先播放已有记录，再接回实时仿真。拖动暗点需先回到最新帧。可随时旋转、放大或使用口器特写。翼拍是慢放示意，逐帧展示的是仿真状态。</p><p>双味学习的两种果味分别是乙酸异戊酯 A 和 1-己醇 B。进食后可保留突触变化，再次从相同初态开始，或对调气味位置。回看时需先返回最新帧。重置、切换断路和重开链接会清空记忆。</p><p>在右侧选择断路实验，果蝇会用同一随机种子回到起点。点击启动后观察，选回“完整回路”可做对照。重置会抽取新种子。拖动的暗点位置需要自己重现。</p><p>“移动暗点”自动移动，拖动后转为手动。“矮墙仅触觉”保留触碰输入，“矮墙无感知”只保留刚体碰撞。“飞行”显示垂直光流响应、胸部振动频率和两侧相对振幅。“进食”显示口器、咽泵、IN1 和嗉囊入口。“更多”显示后退回路、跳肌和胰岛素分泌细胞。“定向”显示航向、气味和风的汇合、方向记忆与转向差。逆风循香场景中的风从右向左吹。左侧酪胺以饱食参考值为 1，激素时间尺度经过压缩。</p><p>局部连接来自 MaleCNS 和 FlyWire。飞行招募、神经增益、肌肉响应和腿间耦合含建模假设。翅膀相位按胸部累计周期慢放约 27 倍，频率数值为模拟频率。</p><p>脑图采样自 165,122 个神经元的解剖骨架。803 个映射位置以细胞或群体活动着色，亮度为相对值，不等于放电次数。拖动脑图可旋转。</p><p><a href="./physics.html?trial=lab">自选冲击</a> · <a href="./physics.html?trial=roll">飞行平衡与身体回放</a> · <a href="./learning.html">嗅觉学习</a> · <a href="./hormones.html">激素干预</a> · <a href="https://github.com/MegaGimen/Cyber-Fruitfly">GitHub</a> · <a href="https://github.com/MegaGimen/Cyber-Fruitfly/blob/main/NOTICE.md">数据许可</a></p><details><summary>来源与许可</summary><p>Janelia FlyEM、Google Research 等，MaleCNS v1.0，CC BY 4.0。FlyWire Consortium v783，CC BY-NC 4.0（非商业）。FlyBody / FlySuite、Lulzx/fly-brain、Three.js。网格和骨架经精简，回路按功能提取。</p><pre>LICENSE_TEXT</pre></details></dialog>
-<div id="loading">正在加载果蝇模型…</div>
+<dialog><div class="row"><h2>观察说明</h2><button class="icon" id="back">✕</button></div><div id="exportRow"><a id="share">重开同一实验</a><button id="detail">导出本帧 JSON</button></div><p>启动后，场地持续提供刺激。“逼近阴影”只在开头出现一次暗影。空白对照没有预设威胁，也允许在探索时反复起飞。点击气温调整风、温湿度、气压或再投一次暗影。速度旁的倍数是实际模拟进度。</p>
+<p>默认在本机计算 MaleCNS 的 165,122 个细胞和 25,563,197 条有向连接。突触数来自电镜，传递效率、阈值和肌肉增益有建模假设。局部回路处理节律、反射、代谢和感觉，部分中继同时给脉冲网络输入。脉冲网络中腿、翼和口器运动细胞的输出会调制身体。右侧可切断这一路做对照。</p>
+<p>“全图脉冲”每点为一个神经元的简化骨架中心，青色为感觉、橙色为运动、淡黄色为其他细胞，数字为最近 10 毫秒的脉冲数。点“全图脉冲”可切换到局部活动，亮度表示相对响应。脑图可拖动，底部仪表始终为局部回路读数。</p>
+<p>选择“局部回路 + MuJoCo”可省去全图计算，保留 1,623 个映射位置和关节力学。“轻量”使用周期平均力，展示 803 个映射位置，翼拍慢放约 27 倍。雌蝇共享雄蝇中枢代理，另有雌性回路。左侧可选择个体。激素是相对量，配对为接触模型。</p>
+<p>起飞计数要求振翅离开支撑、累计至少 50 毫秒、抬高胸部至少 0.75 毫米，并且平均向上气动力达到体重的 30%。振翅离开支撑但仍待确认时，状态显示“离地”。短时触底不重复计数。点击起飞次数，回看该次离地前的准备动作。右侧“前视”显示正前方视野占据与起飞抑制。空白对照和自由活动还能在气温菜单中切换 36 厘米飞行箱。气温菜单可切换 L2 视觉适应，持续响应组的两项 L2 读数留空。右侧“起飞”能查看唤醒、抬翼、跳肌与触地抑制的相对信号。气温菜单可切换中腿的跳肌模型。点左侧吞咽次数可回看最近一次吞咽前的口器特写。</p>
+<p>左右方向键暂停并前后移动 10 毫秒，空格继续。回看最近 60 秒。关节模式还可用 Shift 加方向键逐步看最近 6 秒的 0.5 毫秒姿态，神经和激素仍按 10 毫秒更新。暗点可在最新帧拖动。点小地图切换视角，绿线为近 3 秒轨迹。</p>
+<p>“双味学习”使用乙酸异戊酯和 1-己醇。可保留突触变化重开，或交换位置。切换断路、重置、打开实验链接会清除记忆。断路和分享链接保留种子，重置会重抽。链接只含场景、初始条件和当前环境，不记录中途操作。</p>
+<p>障碍物在关节模式下参与实体碰撞，气味按三维网格随风平流、扩散，空气绕流近似处理。气温菜单可显示离地 1 毫米的气味切片，颜色按相对浓度开方增强。“矮墙无感知”与“矮墙仅触觉”保留物理墙，分别关闭相应的墙体视觉和触觉输入。</p><p><a href="./flight.html">12 秒空场飞行记录</a> · <a href="./meal.html?event=taste">24 秒进食与复飞对照</a>　·　<a href="./late.html?event=after">75 秒取食</a> · <a href="./righting.html?event=impact">碰壁翻身</a> · <a href="./vision.html?event=after">近壁视觉与复飞</a> · <a href="./long.html?event=again">75 秒自主起落</a> · <a href="./hall.html?event=flight">飞行箱控高</a> · <a href="./physics.html?trial=lab">自选冲击</a> · <a href="./physics.html?trial=roll">飞行平衡与身体回放</a> · <a href="./learning.html">嗅觉学习</a> · <a href="./hormones.html">激素干预</a> · <a href="https://github.com/MegaGimen/Cyber-Fruitfly">GitHub</a> · <a href="https://github.com/MegaGimen/Cyber-Fruitfly/blob/main/NOTICE.md">数据许可</a></p><details><summary>来源与许可</summary><p>Janelia FlyEM、Google Research 等，MaleCNS v1.0，CC BY 4.0。FlyWire Consortium v783，CC BY-NC 4.0（非商业）。FlyBody / FlySuite、Lulzx/fly-brain、Three.js。网格和骨架经精简，回路按功能提取。</p><pre>LICENSE_TEXT</pre></details></dialog>
+<dialog id="climate" aria-labelledby="climateTitle">
+<div class="row"><h2 id="climateTitle">场地与空气</h2><button class="icon" id="weatherClose" aria-label="关闭环境面板">✕</button></div>
+<form id="weatherForm">
+<div id="weatherScroll">
+<label class="modelChoice">模拟方式<select id="clockMode"><option value="full">全图脉冲 + 局部回路 + MuJoCo</option><option value="body">局部回路 + MuJoCo</option><option value="fast">轻量 · 周期平均力</option></select></label>
+<label id="spaceRow" class="modelChoice" hidden title="选择较大的飞行空间后将从相同初态重新开始">场地<select id="habitat"><option value="room">观察室 · 104 × 64 × 40 mm</option><option value="cube">36 cm 飞行箱 · 素色</option><option value="bands">36 cm 飞行箱 · 横纹</option></select></label>
+<label class="modelChoice">中腿跳肌<select id="jumpMode"><option value="tdt">TDT 脉冲收缩</option><option value="graded">渐变收缩 · 对照</option></select></label>
+<label class="modelChoice" title="只影响正前方视野对探索起飞的抑制。切换后从相同初态开始。">前方视觉<select id="frontMode"><option value="l2">L2 视觉适应 · 假说</option><option value="static">持续响应 · 对照</option></select></label>
+<fieldset id="weatherFields"></fieldset>
+<label id="reserveRow">初始能量<input type="range" id="reserve" min="5" max="100" step="1" value="58"><output for="reserve" id="reserveText">58%</output></label>
+<label class="modelChoice" id="portionRow" hidden>初始食量（相对值）<input type="number" id="portion" min="0" max="10" step="0.01" value="3.4" required></label>
+<div id="sourceRow" hidden><output id="available"></output><button type="button" id="moveFood" disabled title="仅移动剩余食物。空气中的气味仍会扩散。">撤走食源</button></div>
+<details id="posture"><summary>初始姿态与执行器试验</summary>
+<label class="modelChoice">第一只果蝇<select id="startRoll"><option value="0">站立</option><option value="120">侧倾 120°</option><option value="180">仰卧 180°</option><option value="230">侧倾 230°</option></select></label>
+<label class="modelChoice">足端抓附<select id="grip"><option value="feedback">负荷反馈 · 15B 候选回路</option><option value="basic">基础抓附</option><option value="firm">翻身时直接加强抓附</option></select></label>
+<label class="modelChoice" title="保持原上限，额外限制作用于转向肌调制前的共同动力行程">拍幅上限<select id="limitMode"><option value="combined">联合限幅</option><option value="power">先限动力 · 试验</option></select></label>
+<p class="guide">改变起始姿态、抓附模型或限幅方式会重新开始。15B 对抓附的具体作用仍是假说，可在右侧查看“翻身”读数。</p></details>
+<p class="guide">正风速朝东或朝北。改变初始条件将用相同种子重开。</p>
+<label id="scentRow" hidden><input type="checkbox" id="showOdor"> 显示离地 1 mm 的气味浓度 <span>淡蓝至琥珀</span></label>
+<div class="airStrip">
+<div>空气密度<b id="gas"></b></div><div>动力黏度<b id="mu"></b></div><div>地面温度<b id="difference"></b></div>
+</div>
+<div class="airStrip" id="sensors"><div>胸部温度<b id="bodyT">—</b></div><div>流体合力<b id="fluid">—</b></div><div>左 / 右触角<b id="localT">—</b></div></div>
+</div>
+<div id="weatherWarning" role="status"></div>
+<div id="weatherButtons"><button type="button" id="resetWeather">场景默认</button><button type="button" id="shadowNow">施加阴影</button><button id="applyWeather">应用</button></div>
+</form>
+</dialog>
+
+<div id="loading"><div id="loadPanel">
+<b>果蝇观察室</b>
+<div>加载 165,122 个神经元与物理模型</div>
+<progress id="networkProgress" max="1" value="0"></progress><output id="graphPercentage">0%</output>
+<div>首次下载全图约 49 MB</div>
+<a id="loadBody" href="?mode=body">仅加载关节身体和局部回路</a><br><a href="./flight.html">空场复飞记录</a>　·　<a href="./meal.html?event=taste">进食与复飞对照</a>　·　<a href="./late.html?event=after">75 秒取食</a> · <a href="./righting.html?event=impact">碰壁翻身</a> · <a href="./vision.html?event=after">近壁视觉与复飞</a> · <a href="./long.html?event=again">75 秒自主起落</a> · <a href="./hall.html?event=flight">飞行箱控高</a>
+</div></div>
 <script>window.assets=/*DATA*/</script><script>/*APP*/</script></body></html>

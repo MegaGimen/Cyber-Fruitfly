@@ -14,6 +14,11 @@ const relu = (x) => max(0, tanh(x))
 const sat = (x, threshold, width) => 0.5 + 0.5 * tanh((x - threshold) / width)
 const pulse = Array.from({ length: 10 }, (_, i) => 'spike' + i)
 export const strokeNames = types.steerMN.map((t, i) => t.split(' ')[0] + (side.steerMN[i] ? 'R' : 'L'))
+// Estimated signs and mechanical leverage, shared by the tonic and
+// perturbation calculations. These coefficients are not contact counts.
+export function hingeSynergy(rest, b1, b2, b3, i1, i2, ps, tp) {
+  return rest + 0.106 * b1 + 0.084 * b2 + 0.044 * tp + 0.03 * ps - 0.147 * b3 - 0.246 * i1 - 0.327 * i2
+}
 const groups = [
   'saccade',
   'glide',
@@ -113,6 +118,9 @@ export class Flight {
     this.contact = vec(12)
     this.haltere = vec(2)
     this.wingCS = vec(2)
+    this.sweepReduction = vec(2)
+    this.sweepMN = vector('steerMN')
+    this.sweepGain = 1
     this.lh = vector('lh')
     this.previous = vec(6).fill(1)
     this.motionChange = vec(4)
@@ -127,9 +135,33 @@ export class Flight {
     this.tonic = 0
     this.reach = 0
     this.pressure = 0
+    this.arrest = this.unloaded = this.ventral = 0
+  }
+  // Response about a matched-sweep operating point. The afferent rate
+  // change is a hypothesis, gated by the last measured hinge velocities.
+  // The signed sum through wingCS > steerMN uses all recorded contacts.
+  sweepResponse(s, cut) {
+    const r = this.sweepReduction
+    const deficit =
+      cut.sweep || cut.wingCS || cut.steeringMN || !s.sweepSpeed
+        ? 0
+        : positive(1 / Math.sqrt(s.sweepLoad) - 1) * clip(5 * s.stroke)
+    for (let j = 0; j < 2; j++) r[j] = deficit ? deficit * clip(s.sweepSpeed[j] / 420) : 0
+    const v = P['wingCS>steerMN'](r, this.sweepMN.fill(0), -1)
+    let release = 0
+    for (let i = 0; i < 2; i++)
+      release += hingeSynergy(0, v[i], v[2 + i], v[4 + i], v[6 + i], v[8 + i], v[10 + i], v[12 + i])
+    this.sweepGain = 1 + 0.22 * tanh(release / 132)
+    return this.sweepGain
   }
   afferents(s, legs, cut) {
     const { contact, previous, buf, loom, flow } = this
+    this.transient ??= 0
+    if (s.native) {
+      this.sweepResponse(s, cut)
+      this.escapeRaise ??= vector('raise')
+      this.raise.set(this.escapeRaise)
+    }
     const foot = clip(s.foot)
     const stroke = s.stroke || 0
     this.unload += 0.16 * (1 - foot - this.unload)
@@ -151,6 +183,15 @@ export class Flight {
     P['contactIN>moon'](this.contactIN, buf.moon, 1 / 500)
     settle(this.moon, buf.moon, 0.6)
     if (cut.moon) this.moon.fill(0)
+    if (s.native) {
+      // The ascending cells integrate contacts from multiple legs. Their
+      // influence on thorax damping and the persistence below are inferred.
+      const input = mean(this.moon) * (this.tactile + 0.75 * foot)
+      const recruitment = clip(5 * input * this.unloaded)
+      this.arrest += (recruitment > this.arrest ? 0.53 : 0.025) * (recruitment - this.arrest)
+      const free = stroke * exp(-11 * foot)
+      this.unloaded += (free > this.unloaded ? 0.22 : 0.09) * (free - this.unloaded)
+    }
     for (let i = 0; i < 2; i++) {
       const e = cut.blind ? 0 : ((i ? s.expandR : s.expandL) ?? s.expansion)
       loom[i] = tanh(2.7 * e)
@@ -164,6 +205,11 @@ export class Flight {
     // Downward panoramic retinal flow excites LPT27 and LPT49. Tonic
     // activity also allows disinhibition of lift during upward retinal flow.
     this.vision.update(s.panorama, flow, cut)
+    // An expanding edge below the equator favours clearance over
+    // extension toward the surface (Straw et al., 2010). Assignment to
+    // the landing and vertical gain paths is a testable model choice.
+    this.ventral += 0.39 * ((s.ventral || 0) * stroke - this.ventral)
+    const underneath = cut.blind || cut.ventral ? 1 : exp(-2.4 * this.ventral)
     localLoom(s.loomAngle ?? 0, loom, this.expanding)
     if (cut.LC4)
       for (let j = 0; j < this.expanding.length; j++) if (types.loom[j] === 'LC4') this.expanding[j] = 0
@@ -184,20 +230,30 @@ export class Flight {
     P['long>axo'](this.long, buf.axo, 1 / 85)
     P['gf>axo'](this.gf, buf.axo, 1 / 55)
     settle(this.axo, buf.axo, 0.55, cut.axo ? 0 : 1)
+    if (s.native) {
+      // In the air the swerve and landing branches can still respond to
+      // expansion. Recent startle activity and unloading reduce re-triggering.
+      this.transient += 0.021 * (max(this.startle, stroke) - this.transient)
+    }
+    // Decouple the takeoff response when beating wings and unloaded feet
+    // jointly indicate flight. Surface expansion still reaches the swerve
+    // and landing populations. This gain is an explicit hypothesis.
+    const flyingInput = cut.flightState ? 0 : this.unloaded
+    const escapeGain = s.native ? exp(-4.2 * this.transient - 1.7 * stroke - 2.4 * flyingInput) : 1
     const facilitation = P['axo>gf'](this.axo, this.gf.fill(0), 1 / 330)
     P['loom>long'](this.expanding, buf.long.fill(0), 1 / 3700)
     P['loom>swerve'](this.expanding, buf.swerve.fill(0), 1 / 4400)
     for (let i = 0; i < 2; i++) {
       // Short and long paths are parallel. Strong rapid expansion favours GF.
-      const z = buf.gf[i] * (1 + facilitation[i])
+      const z = buf.gf[i] * (1 + facilitation[i]) * escapeGain
       this.gf[i] = cut.escape || cut.gf ? 0 : relu((z - 0.27) * 3.8)
       this.swerve[i] = cut.escape || cut.DNp03 ? 0 : relu(buf.swerve[i] * 2.3) * stroke
     }
-    settle(this.long, buf.long, 0.43, cut.escape || cut.long ? 0 : 2.5, gain.long)
+    settle(this.long, buf.long, 0.43, cut.escape || cut.long ? 0 : 2.5 * escapeGain, gain.long)
     if (cut.DNp02 || cut.DNp11) {
       for (let i = 0; i < this.long.length; i++) if (cut[types.long[i]]) this.long[i] = 0
     }
-    P['loom>land'](this.expanding, buf.land.fill(0), stroke / 850)
+    P['loom>land'](this.expanding, buf.land.fill(0), (stroke * underneath) / 850)
     P['moon>land'](this.moon, buf.land, 1 / 215)
     P['swerve>suppress'](this.swerve, buf.suppress.fill(0), 1 / 85)
     settle(this.suppress, buf.suppress, 0.61)
@@ -208,7 +264,8 @@ export class Flight {
     P['flow>vertical'](flow, buf.vertical.fill(0), 1 / 238)
     P['loom>vertical'](this.expanding, buf.vertical, stroke / 900)
     P['land>vertical'](this.land, buf.vertical, 1 / 240)
-    settle(this.vertical, buf.vertical, 0.65, cut.DNa10 ? 0 : 1, gain.vertical)
+    if (s.windSense) for (let i = 0; i < 2; i++) buf.vertical[i] += s.windSense.vertical[i]
+    settle(this.vertical, buf.vertical, 0.65, cut.DNa10 ? 0 : underneath, gain.vertical)
     // Mixed electrical / chemical contacts are known on these two paths.
     P['gf>psi'](this.gf, buf.psi.fill(0), 1 / 16)
     P['gf>gfc'](this.gf, buf.gfc.fill(0), 1 / 27)
@@ -226,6 +283,7 @@ export class Flight {
       const depolarization = buf.jump[i] + (cut.fastGap ? 0 : 1.8 * this.gf[i])
       this.jump[i] = cut.TTMn || cut.flight ? 0 : relu(13 * (depolarization - 0.34))
     }
+    if (s.native) this.escapeRaise.set(this.raise)
     this.startle = max(mean(this.gf), 0.87 * mean(this.raise), 0.8 * mean(this.jump))
   }
   recruit(b, s, cut) {
@@ -244,23 +302,37 @@ export class Flight {
     this.pressure += 0.52 * (contact - this.pressure)
     const visual = mean(bridge.subarray(0, 14))
     const odor = 0.5 * (bridge[14] + bridge[15])
-    const far = sat(0.16 - b.retina, 0, 0.05)
-    const arrest = b.brake + b.contact + 0.68 * b.landing + 1.8 * this.pressure + 0.55 * this.reach
+    const context = b.environment
+    const initiative = context?.flight?.update(b, s, cut) ?? 0
+    const appetite = context ? (0.13 + 1.35 * context.moving) * exp(-4.0 * context.social - 1.75 * s.near) : 1
+    const far = sat(0.16 - b.retina, 0, 0.05) * appetite
+    const arrest =
+      (context?.landing || 0) * 0.65 +
+      2.5 * this.arrest +
+      b.brake +
+      b.contact +
+      0.68 * b.landing +
+      1.8 * this.pressure +
+      0.55 * this.reach
     const recruit = cut.voluntary
       ? 0
       : b.goal * far * (0.64 + 1.7 * visual) + b.food * exp(-3.9 * b.pn) * (0.42 + 0.78 * odor)
     // DNg02 modulates stroke, it is not sufficient to trigger the launch alone.
     const escape = 1.6 * this.startle + 0.93 * b.alarm
-    const command = positive(recruit + escape + 0.26 * this.motorState - 1.15 * arrest)
+    const commitment = initiative + (context?.flight?.persistence || 0) * 0.68
+    const command = positive(recruit + escape + commitment + 0.26 * this.motorState - 1.15 * arrest)
     this.tonic += 0.41 * (sat(command, 0.43, 0.115) - this.tonic)
     this.motorState += 0.22 * (clip((s.stroke || 0) + mean(this.raise)) - this.motorState)
-    const gainMotor = clip(1 - 2.1 * this.pressure)
+    // Tarsal load and courtship drive depress bilateral power recruitment.
+    // The unilateral song pathway has its own traced thoracic projections.
+    const inhibition = context ? exp(-9 * this.arrest) / (1 + 3.5 * b.pressure + 1.75 * b.songMotor) : 1
+    const gainMotor = clip(1 - 2.1 * this.pressure) * inhibition
     for (let i = 0; i < drive.length; i++) {
       const dir = side.drive[i] ? -1 : 1
       const bias = dir * (b.turnL - b.turnR)
       const current = dng[i]
         ? this.tonic * (0.82 + 0.32 * bias) + 0.52 * buf.drive[i] + 0.22 * escape
-        : 0.4 * this.tonic + 0.43 * b.songMotor + 0.15 * this.startle
+        : 0.4 * this.tonic + (context ? 0.05 : 0.43) * b.songMotor + 0.15 * this.startle
       const disabled = cut.flight || cut.dn === i || (dng[i] ? cut.DNg02 : cut.DNa08)
       drive[i] += 0.35 * ((disabled ? 0 : relu(current * gain.drive[i]) * gainMotor) - drive[i])
     }
@@ -276,6 +348,7 @@ export class Flight {
     P['glide>bank'](this.glide, buf.bank, 1 / 320)
     P['swerve>bank'](this.swerve, buf.bank, 1 / 110)
     for (let i = 0; i < 2; i++) {
+      if (s.windSense) buf.bank[i] += s.stroke * s.windSense.bank[i]
       const ipsi = i ? b.turnR : b.turnL
       this.bank[i] += 0.58 * ((cut.DNa04 ? 0 : relu(1.8 * ipsi + buf.bank[i])) - this.bank[i])
     }
@@ -352,6 +425,7 @@ export class Flight {
   write(u) {
     for (let i = 0; i < pulse.length; i++) u[pulse[i]] = this.power.spikes[i]
     for (let i = 0; i < strokeNames.length; i++) u[strokeNames[i]] = this.steerMN[i]
+    if (this.arrest) u.wingBrake = this.arrest
     u.ttmL = this.jump[1]
     u.ttmR = this.jump[0]
   }

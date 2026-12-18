@@ -1,0 +1,2123 @@
+[
+  {
+    "name": "withdraw",
+    "portion": 0.1,
+    "steps": 2400,
+    "move": [
+      800
+    ],
+    "scene": 1,
+    "tdt": true,
+    "seed": 495,
+    "grip": "feedback",
+    "stimulus": [],
+    "substeps": 256320,
+    "poseDigest": "270201c30c2c578ad75e366c8dc65f215053a692ac4a8ff550ca0210b2e3c4c9",
+    "environment": {
+      "temperature": 25,
+      "humidity": 55,
+      "pressure": 101.325,
+      "windX": 0,
+      "windY": 0,
+      "gradient": 0,
+      "gust": 0
+    },
+    "airDensity": 1.176228,
+    "viscosity": 0.000018,
+    "animals": [
+      {
+        "flights": [
+          {
+            "start": 57,
+            "confirmed": 61,
+            "upwardMicroN": 8.715755,
+            "air": 67,
+            "peak": 29.936364,
+            "last": 123
+          },
+          {
+            "start": 356,
+            "confirmed": 360,
+            "upwardMicroN": 6.439987,
+            "air": 30,
+            "peak": 12.1411,
+            "last": 385
+          },
+          {
+            "start": 979,
+            "confirmed": 983,
+            "upwardMicroN": 7.865557,
+            "air": 39,
+            "peak": 10.856366,
+            "last": 1017
+          },
+          {
+            "start": 1400,
+            "confirmed": 1404,
+            "upwardMicroN": 8.456498,
+            "air": 48,
+            "peak": 19.728804,
+            "last": 1447
+          },
+          {
+            "start": 1683,
+            "confirmed": 1687,
+            "upwardMicroN": 8.419246,
+            "air": 42,
+            "peak": 14.270336,
+            "last": 1724
+          },
+          {
+            "start": 2001,
+            "confirmed": 2005,
+            "upwardMicroN": 7.645323,
+            "air": 47,
+            "peak": 19.702042,
+            "last": 2047
+          },
+          {
+            "start": 2318,
+            "confirmed": 2322,
+            "upwardMicroN": 8.09997,
+            "air": 83,
+            "peak": 30.809611,
+            "last": 2400
+          }
+        ],
+        "takeoffs": 7,
+        "airTicks": 356,
+        "unsupportedOnly": 0,
+        "jumpPulses": [
+          7,
+          7
+        ],
+        "heightMm": 33.135281,
+        "minUprightCos": 0.757681,
+        "invertedTicks": 0,
+        "traction": {
+          "firstPressure": null,
+          "firstForce": null,
+          "firstInversion": null,
+          "lastInversion": null,
+          "upright": null,
+          "peakCurrent": 0,
+          "peakFraction": 0,
+          "recruitedTicks": 0,
+          "pressuredTicks": 0,
+          "hindLoadTicks": 0
+        },
+        "longestInversion": 0,
+        "endUprightCos": 0.917102,
+        "rimTicks": 0,
+        "wingContactSamples": 3,
+        "maxWingIndentMm": 0.095732,
+        "contactTicks": 0,
+        "brushTicks": 0,
+        "firstBrush": null,
+        "dust": 0.180648,
+        "stationary": 110,
+        "maxSpeed": 149.878928,
+        "targetFrontalFraction": null,
+        "peakHz": 239.665387,
+        "strongWingTicks": 373,
+        "medianHz": 227.814215,
+        "medianSweepRadPerSec": 977.726589,
+        "peakMeanSweepRadPerSec": 1162.390359,
+        "peakSweepGain": 1,
+        "meanFluidMicroN": [
+          -0.014527,
+          -0.00083,
+          1.364617
+        ],
+        "tasteTicks": 8,
+        "firstLipContact": 623,
+        "firstIngestion": 666,
+        "lastIngestion": 670,
+        "foodDepleted": null,
+        "firstSpread": 623,
+        "oralBolus": 0,
+        "gulps": 1,
+        "intake": 0.02158,
+        "crop": 0.019042,
+        "energy": 0.580449,
+        "water": 0.946237,
+        "thoraxC": 25.13203,
+        "ambientC": 25,
+        "peakTemperatureTurn": 0.004589,
+        "preflightStartle": 0,
+        "peaks": {
+          "oa": 0.991799,
+          "upper": 0.636944,
+          "lower": 0.496935,
+          "startle": 0.02062,
+          "brake": 0.989719,
+          "wings": 1.086261,
+          "launch": 1,
+          "protraction": 0.816658
+        },
+        "endMm": [
+          -25.794809,
+          15.928684,
+          13.766541
+        ],
+        "plasticSynapses": 0,
+        "cns": {
+          "spikes": 3573794,
+          "sensory": 3136872,
+          "motor": 36382,
+          "wingSpikes": 36768,
+          "jumpSpikes": 70,
+          "gfcSpikes": 26,
+          "active": 10811,
+          "transmitted": 372831905,
+          "poolResponseIntegral": {
+            "leg": 5994.536458,
+            "ifm": 76.796684,
+            "mn9": 0
+          }
+        }
+      }
+    ],
+    "counts": {
+      "meals": 1,
+      "eggs": 0,
+      "mates": 0,
+      "births": 0,
+      "escapes": 0,
+      "takeoffs": 7,
+      "deaths": 0,
+      "displays": 0
+    },
+    "remaining": [
+      0
+    ],
+    "through": {
+      "800": "f230caa117d77bc0bf3948d8ef10ef0f98fad644890390f929102bde98138beb",
+      "1000": "7daef5dda26ea5a196ea89340566f885b6e9c0016a711ff1779f7986e3cfe844",
+      "2400": "270201c30c2c578ad75e366c8dc65f215053a692ac4a8ff550ca0210b2e3c4c9"
+    },
+    "trace": [
+      {
+        "tick": 800,
+        "patch": 0.0784198,
+        "setAside": 0,
+        "lipContact": false,
+        "tarsal": 1,
+        "odor": [
+          0.9645799,
+          0.964605
+        ],
+        "oralBolus": 0,
+        "intake": 0.0215802,
+        "crop": 0.0213764,
+        "insulin": 0.3557362,
+        "akh": 0.4278952,
+        "tyramine": 0.5575687,
+        "energy": 0.5807649,
+        "arousal": 0,
+        "drive": 0,
+        "wing": 0,
+        "air": false,
+        "takeoffs": 2
+      },
+      {
+        "tick": 801,
+        "patch": 0,
+        "setAside": 0.0784198,
+        "lipContact": false,
+        "tarsal": 0,
+        "odor": [
+          0.9584695,
+          0.9589276
+        ],
+        "oralBolus": 0,
+        "intake": 0.0215802,
+        "crop": 0.0213748,
+        "insulin": 0.3557863,
+        "akh": 0.4278799,
+        "tyramine": 0.5575722,
+        "energy": 0.5807648,
+        "arousal": 0,
+        "drive": 0,
+        "wing": 0,
+        "air": false,
+        "takeoffs": 2
+      },
+      {
+        "tick": 850,
+        "patch": 0,
+        "setAside": 0.0784198,
+        "lipContact": false,
+        "tarsal": 0,
+        "odor": [
+          0.8386477,
+          0.8419135
+        ],
+        "oralBolus": 0,
+        "intake": 0.0215802,
+        "crop": 0.0212994,
+        "insulin": 0.3569507,
+        "akh": 0.4274651,
+        "tyramine": 0.5575634,
+        "energy": 0.5807598,
+        "arousal": 0.316098,
+        "drive": 0,
+        "wing": 0,
+        "air": false,
+        "takeoffs": 2
+      },
+      {
+        "tick": 900,
+        "patch": 0,
+        "setAside": 0.0784198,
+        "lipContact": false,
+        "tarsal": 0,
+        "odor": [
+          0.7437227,
+          0.748264
+        ],
+        "oralBolus": 0,
+        "intake": 0.0215802,
+        "crop": 0.0212227,
+        "insulin": 0.3571543,
+        "akh": 0.4273295,
+        "tyramine": 0.5574627,
+        "energy": 0.5807549,
+        "arousal": 0.1111183,
+        "drive": 0,
+        "wing": 0,
+        "air": false,
+        "takeoffs": 2
+      },
+      {
+        "tick": 1000,
+        "patch": 0,
+        "setAside": 0.0784198,
+        "lipContact": false,
+        "tarsal": 0,
+        "odor": [
+          0.2205431,
+          0.2223557
+        ],
+        "oralBolus": 0,
+        "intake": 0.0215802,
+        "crop": 0.0210701,
+        "insulin": 0.357099,
+        "akh": 0.4272598,
+        "tyramine": 0.5572441,
+        "energy": 0.5807317,
+        "arousal": 0.0154723,
+        "drive": 0.0016441,
+        "wing": 1.0812081,
+        "air": true,
+        "takeoffs": 3
+      },
+      {
+        "tick": 1001,
+        "patch": 0,
+        "setAside": 0.0784198,
+        "lipContact": false,
+        "tarsal": 0,
+        "odor": [
+          0.2142759,
+          0.2160824
+        ],
+        "oralBolus": 0,
+        "intake": 0.0215802,
+        "crop": 0.0210685,
+        "insulin": 0.3570974,
+        "akh": 0.4272604,
+        "tyramine": 0.5572414,
+        "energy": 0.5807309,
+        "arousal": 0.0122231,
+        "drive": 0.0010362,
+        "wing": 1.0507862,
+        "air": true,
+        "takeoffs": 3
+      },
+      {
+        "tick": 1050,
+        "patch": 0,
+        "setAside": 0.0784198,
+        "lipContact": false,
+        "tarsal": 0,
+        "odor": [
+          0.1544039,
+          0.1527934
+        ],
+        "oralBolus": 0,
+        "intake": 0.0215802,
+        "crop": 0.0209941,
+        "insulin": 0.3569809,
+        "akh": 0.4272995,
+        "tyramine": 0.5570961,
+        "energy": 0.5807147,
+        "arousal": 1e-7,
+        "drive": 0,
+        "wing": 0.0075029,
+        "air": false,
+        "takeoffs": 3
+      },
+      {
+        "tick": 1100,
+        "patch": 0,
+        "setAside": 0.0784198,
+        "lipContact": false,
+        "tarsal": 0,
+        "odor": [
+          0.2036252,
+          0.2039135
+        ],
+        "oralBolus": 0,
+        "intake": 0.0215802,
+        "crop": 0.0209184,
+        "insulin": 0.356856,
+        "akh": 0.4273268,
+        "tyramine": 0.5569778,
+        "energy": 0.5807098,
+        "arousal": 4e-7,
+        "drive": 0,
+        "wing": 0.0003231,
+        "air": false,
+        "takeoffs": 3
+      },
+      {
+        "tick": 1200,
+        "patch": 0,
+        "setAside": 0.0784198,
+        "lipContact": false,
+        "tarsal": 0,
+        "odor": [
+          0.3353499,
+          0.3362526
+        ],
+        "oralBolus": 0,
+        "intake": 0.0215802,
+        "crop": 0.0207679,
+        "insulin": 0.3566364,
+        "akh": 0.427404,
+        "tyramine": 0.5567639,
+        "energy": 0.5806997,
+        "arousal": 0.0442803,
+        "drive": 0,
+        "wing": 5e-7,
+        "air": false,
+        "takeoffs": 3
+      },
+      {
+        "tick": 1600,
+        "patch": 0,
+        "setAside": 0.0784198,
+        "lipContact": false,
+        "tarsal": 0,
+        "odor": [
+          0.3729901,
+          0.3727376
+        ],
+        "oralBolus": 0,
+        "intake": 0.0215802,
+        "crop": 0.0201763,
+        "insulin": 0.355476,
+        "akh": 0.4280719,
+        "tyramine": 0.5558612,
+        "energy": 0.580631,
+        "arousal": 0.007265,
+        "drive": 0,
+        "wing": 0.0000047,
+        "air": false,
+        "takeoffs": 4
+      },
+      {
+        "tick": 2000,
+        "patch": 0,
+        "setAside": 0.0784198,
+        "lipContact": false,
+        "tarsal": 0,
+        "odor": [
+          0.3047925,
+          0.3051427
+        ],
+        "oralBolus": 0,
+        "intake": 0.0215802,
+        "crop": 0.0196013,
+        "insulin": 0.3542092,
+        "akh": 0.4289084,
+        "tyramine": 0.5549905,
+        "energy": 0.5805672,
+        "arousal": 0.9609816,
+        "drive": 0.9998525,
+        "wing": 0.4855015,
+        "air": false,
+        "takeoffs": 5
+      },
+      {
+        "tick": 2400,
+        "patch": 0,
+        "setAside": 0.0784198,
+        "lipContact": false,
+        "tarsal": 0,
+        "odor": [
+          0.0531988,
+          0.0531384
+        ],
+        "oralBolus": 0,
+        "intake": 0.0215802,
+        "crop": 0.0190423,
+        "insulin": 0.3528479,
+        "akh": 0.4298684,
+        "tyramine": 0.5540575,
+        "energy": 0.5804492,
+        "arousal": 0,
+        "drive": 0,
+        "wing": 0.9130514,
+        "air": true,
+        "takeoffs": 7
+      }
+    ],
+    "held": 0.0784198
+  },
+  {
+    "name": "return",
+    "portion": 0.1,
+    "steps": 2400,
+    "move": [
+      800,
+      1000
+    ],
+    "scene": 1,
+    "tdt": true,
+    "seed": 495,
+    "grip": "feedback",
+    "stimulus": [],
+    "substeps": 218880,
+    "poseDigest": "a46747f2fe19e106561390bb390bbb522cf92950c480670410c9cdfe3b45782b",
+    "environment": {
+      "temperature": 25,
+      "humidity": 55,
+      "pressure": 101.325,
+      "windX": 0,
+      "windY": 0,
+      "gradient": 0,
+      "gust": 0
+    },
+    "airDensity": 1.176228,
+    "viscosity": 0.000018,
+    "animals": [
+      {
+        "flights": [
+          {
+            "start": 57,
+            "confirmed": 61,
+            "upwardMicroN": 8.715755,
+            "air": 67,
+            "peak": 29.936364,
+            "last": 123
+          },
+          {
+            "start": 356,
+            "confirmed": 360,
+            "upwardMicroN": 6.439987,
+            "air": 30,
+            "peak": 12.1411,
+            "last": 385
+          },
+          {
+            "start": 979,
+            "confirmed": 983,
+            "upwardMicroN": 7.865557,
+            "air": 39,
+            "peak": 10.856366,
+            "last": 1017
+          }
+        ],
+        "takeoffs": 3,
+        "airTicks": 136,
+        "unsupportedOnly": 0,
+        "jumpPulses": [
+          3,
+          3
+        ],
+        "heightMm": 32.720856,
+        "minUprightCos": 0.841772,
+        "invertedTicks": 0,
+        "traction": {
+          "firstPressure": null,
+          "firstForce": null,
+          "firstInversion": null,
+          "lastInversion": null,
+          "upright": null,
+          "peakCurrent": 0,
+          "peakFraction": 0,
+          "recruitedTicks": 0,
+          "pressuredTicks": 0,
+          "hindLoadTicks": 0
+        },
+        "longestInversion": 0,
+        "endUprightCos": 0.998458,
+        "rimTicks": 0,
+        "wingContactSamples": 0,
+        "maxWingIndentMm": 0,
+        "contactTicks": 0,
+        "brushTicks": 1,
+        "firstBrush": 1379,
+        "dust": 0.176528,
+        "stationary": 408,
+        "maxSpeed": 149.878928,
+        "targetFrontalFraction": null,
+        "peakHz": 239.665387,
+        "strongWingTicks": 144,
+        "medianHz": 231.308189,
+        "medianSweepRadPerSec": 977.075246,
+        "peakMeanSweepRadPerSec": 1162.390359,
+        "peakSweepGain": 1,
+        "meanFluidMicroN": [
+          -0.011982,
+          0.001681,
+          0.517918
+        ],
+        "tasteTicks": 33,
+        "firstLipContact": 623,
+        "firstIngestion": 666,
+        "lastIngestion": 1415,
+        "foodDepleted": 1404,
+        "firstSpread": 623,
+        "oralBolus": 0,
+        "gulps": 3,
+        "intake": 0.1,
+        "crop": 0.092025,
+        "energy": 0.583876,
+        "water": 0.969802,
+        "thoraxC": 25.069435,
+        "ambientC": 25,
+        "peakTemperatureTurn": 0.004589,
+        "preflightStartle": 0,
+        "peaks": {
+          "oa": 0.991799,
+          "upper": 0.636944,
+          "lower": 0.496935,
+          "startle": 0.02062,
+          "brake": 0.990034,
+          "wings": 1.084488,
+          "launch": 1,
+          "protraction": 0.816658
+        },
+        "endMm": [
+          28.381935,
+          2.310904,
+          1.213779
+        ],
+        "plasticSynapses": 0,
+        "cns": {
+          "spikes": 3996439,
+          "sensory": 3544744,
+          "motor": 33513,
+          "wingSpikes": 14350,
+          "jumpSpikes": 51,
+          "gfcSpikes": 17,
+          "active": 10706,
+          "transmitted": 418765743,
+          "poolResponseIntegral": {
+            "leg": 6563.978852,
+            "ifm": 32.058335,
+            "mn9": 0
+          }
+        }
+      }
+    ],
+    "counts": {
+      "meals": 2,
+      "eggs": 0,
+      "mates": 0,
+      "births": 0,
+      "escapes": 0,
+      "takeoffs": 3,
+      "deaths": 0,
+      "displays": 0
+    },
+    "remaining": [
+      0
+    ],
+    "through": {
+      "800": "f230caa117d77bc0bf3948d8ef10ef0f98fad644890390f929102bde98138beb",
+      "1000": "7daef5dda26ea5a196ea89340566f885b6e9c0016a711ff1779f7986e3cfe844",
+      "2400": "a46747f2fe19e106561390bb390bbb522cf92950c480670410c9cdfe3b45782b"
+    },
+    "trace": [
+      {
+        "tick": 800,
+        "patch": 0.0784198,
+        "setAside": 0,
+        "lipContact": false,
+        "tarsal": 1,
+        "odor": [
+          0.9645799,
+          0.964605
+        ],
+        "oralBolus": 0,
+        "intake": 0.0215802,
+        "crop": 0.0213764,
+        "insulin": 0.3557362,
+        "akh": 0.4278952,
+        "tyramine": 0.5575687,
+        "energy": 0.5807649,
+        "arousal": 0,
+        "drive": 0,
+        "wing": 0,
+        "air": false,
+        "takeoffs": 2
+      },
+      {
+        "tick": 801,
+        "patch": 0,
+        "setAside": 0.0784198,
+        "lipContact": false,
+        "tarsal": 0,
+        "odor": [
+          0.9584695,
+          0.9589276
+        ],
+        "oralBolus": 0,
+        "intake": 0.0215802,
+        "crop": 0.0213748,
+        "insulin": 0.3557863,
+        "akh": 0.4278799,
+        "tyramine": 0.5575722,
+        "energy": 0.5807648,
+        "arousal": 0,
+        "drive": 0,
+        "wing": 0,
+        "air": false,
+        "takeoffs": 2
+      },
+      {
+        "tick": 850,
+        "patch": 0,
+        "setAside": 0.0784198,
+        "lipContact": false,
+        "tarsal": 0,
+        "odor": [
+          0.8386477,
+          0.8419135
+        ],
+        "oralBolus": 0,
+        "intake": 0.0215802,
+        "crop": 0.0212994,
+        "insulin": 0.3569507,
+        "akh": 0.4274651,
+        "tyramine": 0.5575634,
+        "energy": 0.5807598,
+        "arousal": 0.316098,
+        "drive": 0,
+        "wing": 0,
+        "air": false,
+        "takeoffs": 2
+      },
+      {
+        "tick": 900,
+        "patch": 0,
+        "setAside": 0.0784198,
+        "lipContact": false,
+        "tarsal": 0,
+        "odor": [
+          0.7437227,
+          0.748264
+        ],
+        "oralBolus": 0,
+        "intake": 0.0215802,
+        "crop": 0.0212227,
+        "insulin": 0.3571543,
+        "akh": 0.4273295,
+        "tyramine": 0.5574627,
+        "energy": 0.5807549,
+        "arousal": 0.1111183,
+        "drive": 0,
+        "wing": 0,
+        "air": false,
+        "takeoffs": 2
+      },
+      {
+        "tick": 1000,
+        "patch": 0,
+        "setAside": 0.0784198,
+        "lipContact": false,
+        "tarsal": 0,
+        "odor": [
+          0.2205431,
+          0.2223557
+        ],
+        "oralBolus": 0,
+        "intake": 0.0215802,
+        "crop": 0.0210701,
+        "insulin": 0.357099,
+        "akh": 0.4272598,
+        "tyramine": 0.5572441,
+        "energy": 0.5807317,
+        "arousal": 0.0154723,
+        "drive": 0.0016441,
+        "wing": 1.0812081,
+        "air": true,
+        "takeoffs": 3
+      },
+      {
+        "tick": 1001,
+        "patch": 0.0784198,
+        "setAside": 0,
+        "lipContact": false,
+        "tarsal": 0,
+        "odor": [
+          0.2142759,
+          0.2160824
+        ],
+        "oralBolus": 0,
+        "intake": 0.0215802,
+        "crop": 0.0210685,
+        "insulin": 0.3570974,
+        "akh": 0.4272604,
+        "tyramine": 0.5572414,
+        "energy": 0.5807309,
+        "arousal": 0.0122231,
+        "drive": 0.0010362,
+        "wing": 1.0507862,
+        "air": true,
+        "takeoffs": 3
+      },
+      {
+        "tick": 1050,
+        "patch": 0.0784198,
+        "setAside": 0,
+        "lipContact": false,
+        "tarsal": 0,
+        "odor": [
+          0.1542924,
+          0.1526847
+        ],
+        "oralBolus": 0,
+        "intake": 0.0215802,
+        "crop": 0.0209941,
+        "insulin": 0.3569809,
+        "akh": 0.4272995,
+        "tyramine": 0.5570961,
+        "energy": 0.5807148,
+        "arousal": 1e-7,
+        "drive": 0,
+        "wing": 0.0075225,
+        "air": false,
+        "takeoffs": 3
+      },
+      {
+        "tick": 1100,
+        "patch": 0.0784198,
+        "setAside": 0,
+        "lipContact": false,
+        "tarsal": 0,
+        "odor": [
+          0.2034327,
+          0.2037764
+        ],
+        "oralBolus": 0,
+        "intake": 0.0215802,
+        "crop": 0.0209184,
+        "insulin": 0.356856,
+        "akh": 0.4273268,
+        "tyramine": 0.5569778,
+        "energy": 0.5807098,
+        "arousal": 4e-7,
+        "drive": 0,
+        "wing": 0.0003231,
+        "air": false,
+        "takeoffs": 3
+      },
+      {
+        "tick": 1200,
+        "patch": 0.0784198,
+        "setAside": 0,
+        "lipContact": false,
+        "tarsal": 0,
+        "odor": [
+          0.3311761,
+          0.331904
+        ],
+        "oralBolus": 0,
+        "intake": 0.0215802,
+        "crop": 0.0207679,
+        "insulin": 0.3566364,
+        "akh": 0.4274039,
+        "tyramine": 0.5567639,
+        "energy": 0.5806997,
+        "arousal": 0.0445002,
+        "drive": 0,
+        "wing": 5e-7,
+        "air": false,
+        "takeoffs": 3
+      },
+      {
+        "tick": 1600,
+        "patch": 0,
+        "setAside": 0,
+        "lipContact": false,
+        "tarsal": 0,
+        "odor": [
+          0.5256471,
+          0.5222031
+        ],
+        "oralBolus": 0,
+        "intake": 0.1,
+        "crop": 0.0974959,
+        "insulin": 0.5109645,
+        "akh": 0.3228669,
+        "tyramine": 0.6608329,
+        "energy": 0.5839539,
+        "arousal": 0.0000277,
+        "drive": 0,
+        "wing": 0,
+        "air": false,
+        "takeoffs": 3
+      },
+      {
+        "tick": 2000,
+        "patch": 0,
+        "setAside": 0,
+        "lipContact": false,
+        "tarsal": 0,
+        "odor": [
+          0.3510702,
+          0.3492098
+        ],
+        "oralBolus": 0,
+        "intake": 0.1,
+        "crop": 0.0947205,
+        "insulin": 0.508589,
+        "akh": 0.3232878,
+        "tyramine": 0.6572653,
+        "energy": 0.583915,
+        "arousal": 0.0012341,
+        "drive": 0,
+        "wing": 0,
+        "air": false,
+        "takeoffs": 3
+      },
+      {
+        "tick": 2400,
+        "patch": 0,
+        "setAside": 0,
+        "lipContact": false,
+        "tarsal": 0,
+        "odor": [
+          0.318593,
+          0.3186157
+        ],
+        "oralBolus": 0,
+        "intake": 0.1,
+        "crop": 0.0920245,
+        "insulin": 0.5039276,
+        "akh": 0.3261007,
+        "tyramine": 0.6537807,
+        "energy": 0.5838759,
+        "arousal": 0.0001343,
+        "drive": 0,
+        "wing": 0,
+        "air": false,
+        "takeoffs": 3
+      }
+    ],
+    "held": 0
+  },
+  {
+    "name": "continuous",
+    "portion": 0.1,
+    "steps": 7500,
+    "move": [],
+    "scene": 1,
+    "tdt": true,
+    "seed": 495,
+    "grip": "feedback",
+    "stimulus": [],
+    "substeps": 627600,
+    "poseDigest": "abec7a30a50cd101fe8cd6c497bba2c8f582587280b66fd11687c16fe50b29ec",
+    "environment": {
+      "temperature": 25,
+      "humidity": 55,
+      "pressure": 101.325,
+      "windX": 0,
+      "windY": 0,
+      "gradient": 0,
+      "gust": 0
+    },
+    "airDensity": 1.176228,
+    "viscosity": 0.000018,
+    "animals": [
+      {
+        "flights": [
+          {
+            "start": 57,
+            "confirmed": 61,
+            "upwardMicroN": 8.715755,
+            "air": 67,
+            "peak": 29.936364,
+            "last": 123
+          },
+          {
+            "start": 356,
+            "confirmed": 360,
+            "upwardMicroN": 6.439987,
+            "air": 30,
+            "peak": 12.1411,
+            "last": 385
+          },
+          {
+            "start": 5302,
+            "confirmed": 5306,
+            "upwardMicroN": 8.068976,
+            "air": 38,
+            "peak": 12.542284,
+            "last": 5339
+          }
+        ],
+        "takeoffs": 3,
+        "airTicks": 135,
+        "unsupportedOnly": 0,
+        "jumpPulses": [
+          3,
+          3
+        ],
+        "heightMm": 32.720856,
+        "minUprightCos": 0.802551,
+        "invertedTicks": 0,
+        "traction": {
+          "firstPressure": null,
+          "firstForce": null,
+          "firstInversion": null,
+          "lastInversion": null,
+          "upright": null,
+          "peakCurrent": 0,
+          "peakFraction": 0,
+          "recruitedTicks": 0,
+          "pressuredTicks": 0,
+          "hindLoadTicks": 0
+        },
+        "longestInversion": 0,
+        "endUprightCos": 0.98213,
+        "rimTicks": 0,
+        "wingContactSamples": 0,
+        "maxWingIndentMm": 0,
+        "contactTicks": 0,
+        "brushTicks": 0,
+        "firstBrush": null,
+        "dust": 0.227891,
+        "stationary": 1213,
+        "maxSpeed": 149.878928,
+        "targetFrontalFraction": null,
+        "peakHz": 239.665387,
+        "strongWingTicks": 142,
+        "medianHz": 229.928719,
+        "medianSweepRadPerSec": 973.601857,
+        "peakMeanSweepRadPerSec": 1162.390359,
+        "peakSweepGain": 1,
+        "meanFluidMicroN": [
+          -0.004734,
+          -0.001336,
+          0.162856
+        ],
+        "tasteTicks": 34,
+        "firstLipContact": 623,
+        "firstIngestion": 666,
+        "lastIngestion": 5221,
+        "foodDepleted": 5210,
+        "firstSpread": 623,
+        "oralBolus": 0,
+        "gulps": 3,
+        "intake": 0.1,
+        "crop": 0.079646,
+        "energy": 0.583376,
+        "water": 0.969431,
+        "thoraxC": 25.066824,
+        "ambientC": 25,
+        "peakTemperatureTurn": 0.005249,
+        "preflightStartle": 0,
+        "peaks": {
+          "oa": 0.991799,
+          "upper": 0.636944,
+          "lower": 0.496935,
+          "startle": 0.019899,
+          "brake": 0.983325,
+          "wings": 1.084488,
+          "launch": 1,
+          "protraction": 0.816658
+        },
+        "endMm": [
+          37.018949,
+          -7.681663,
+          1.220974
+        ],
+        "plasticSynapses": 0,
+        "cns": {
+          "spikes": 12900186,
+          "sensory": 11518338,
+          "motor": 98318,
+          "wingSpikes": 14688,
+          "jumpSpikes": 73,
+          "gfcSpikes": 39,
+          "active": 10754,
+          "transmitted": 1331037513,
+          "poolResponseIntegral": {
+            "leg": 21033.157665,
+            "ifm": 31.116581,
+            "mn9": 0
+          }
+        }
+      }
+    ],
+    "counts": {
+      "meals": 2,
+      "eggs": 0,
+      "mates": 0,
+      "births": 0,
+      "escapes": 0,
+      "takeoffs": 3,
+      "deaths": 0,
+      "displays": 0
+    },
+    "remaining": [
+      0
+    ],
+    "through": {
+      "800": "f230caa117d77bc0bf3948d8ef10ef0f98fad644890390f929102bde98138beb",
+      "1000": "086a339e0431d33b1f9ed3faa655821522b1bfe60168eba23d6f3701e64e9ffb",
+      "2400": "acf6dc151c2257260961d0285dd238fd90cf48c94a3eac6e2c2c271240ced3bb"
+    },
+    "trace": [
+      {
+        "tick": 800,
+        "patch": 0.0784198,
+        "setAside": 0,
+        "lipContact": false,
+        "tarsal": 1,
+        "odor": [
+          0.9645799,
+          0.964605
+        ],
+        "oralBolus": 0,
+        "intake": 0.0215802,
+        "crop": 0.0213764,
+        "insulin": 0.3557362,
+        "akh": 0.4278952,
+        "tyramine": 0.5575687,
+        "energy": 0.5807649,
+        "arousal": 0,
+        "drive": 0,
+        "wing": 0,
+        "air": false,
+        "takeoffs": 2
+      },
+      {
+        "tick": 801,
+        "patch": 0.0784198,
+        "setAside": 0,
+        "lipContact": false,
+        "tarsal": 1,
+        "odor": [
+          0.9611764,
+          0.9614487
+        ],
+        "oralBolus": 0,
+        "intake": 0.0215802,
+        "crop": 0.0213748,
+        "insulin": 0.3557863,
+        "akh": 0.4278799,
+        "tyramine": 0.5575722,
+        "energy": 0.5807648,
+        "arousal": 0,
+        "drive": 0,
+        "wing": 0,
+        "air": false,
+        "takeoffs": 2
+      },
+      {
+        "tick": 850,
+        "patch": 0.0784198,
+        "setAside": 0,
+        "lipContact": false,
+        "tarsal": 1,
+        "odor": [
+          0.95249,
+          0.9523888
+        ],
+        "oralBolus": 0,
+        "intake": 0.0215802,
+        "crop": 0.0212994,
+        "insulin": 0.3569507,
+        "akh": 0.4274651,
+        "tyramine": 0.5575634,
+        "energy": 0.5807599,
+        "arousal": 1e-7,
+        "drive": 0,
+        "wing": 0,
+        "air": false,
+        "takeoffs": 2
+      },
+      {
+        "tick": 900,
+        "patch": 0.0784198,
+        "setAside": 0,
+        "lipContact": false,
+        "tarsal": 1,
+        "odor": [
+          0.7386667,
+          0.7601392
+        ],
+        "oralBolus": 0,
+        "intake": 0.0215802,
+        "crop": 0.0212227,
+        "insulin": 0.3571543,
+        "akh": 0.4273294,
+        "tyramine": 0.5574628,
+        "energy": 0.580755,
+        "arousal": 3e-7,
+        "drive": 0,
+        "wing": 0,
+        "air": false,
+        "takeoffs": 2
+      },
+      {
+        "tick": 1000,
+        "patch": 0.0784198,
+        "setAside": 0,
+        "lipContact": false,
+        "tarsal": 1,
+        "odor": [
+          0.9820354,
+          0.981894
+        ],
+        "oralBolus": 0,
+        "intake": 0.0215802,
+        "crop": 0.0210701,
+        "insulin": 0.3571004,
+        "akh": 0.4272512,
+        "tyramine": 0.5572487,
+        "energy": 0.5807452,
+        "arousal": 0,
+        "drive": 0,
+        "wing": 0,
+        "air": false,
+        "takeoffs": 2
+      },
+      {
+        "tick": 1001,
+        "patch": 0.0784198,
+        "setAside": 0,
+        "lipContact": false,
+        "tarsal": 1,
+        "odor": [
+          0.9820353,
+          0.9818937
+        ],
+        "oralBolus": 0,
+        "intake": 0.0215802,
+        "crop": 0.0210685,
+        "insulin": 0.3570991,
+        "akh": 0.427251,
+        "tyramine": 0.5572466,
+        "energy": 0.5807451,
+        "arousal": 0,
+        "drive": 0,
+        "wing": 0,
+        "air": false,
+        "takeoffs": 2
+      },
+      {
+        "tick": 1050,
+        "patch": 0.0784198,
+        "setAside": 0,
+        "lipContact": false,
+        "tarsal": 1,
+        "odor": [
+          0.9589945,
+          0.9594563
+        ],
+        "oralBolus": 0,
+        "intake": 0.0215802,
+        "crop": 0.0209942,
+        "insulin": 0.3570249,
+        "akh": 0.4272509,
+        "tyramine": 0.557142,
+        "energy": 0.5807403,
+        "arousal": 8e-7,
+        "drive": 0,
+        "wing": 0,
+        "air": false,
+        "takeoffs": 2
+      },
+      {
+        "tick": 1100,
+        "patch": 0.0784198,
+        "setAside": 0,
+        "lipContact": false,
+        "tarsal": 1,
+        "odor": [
+          0.883697,
+          0.8861079
+        ],
+        "oralBolus": 0,
+        "intake": 0.0215802,
+        "crop": 0.0209186,
+        "insulin": 0.3569354,
+        "akh": 0.427268,
+        "tyramine": 0.5570353,
+        "energy": 0.5807352,
+        "arousal": 4e-7,
+        "drive": 0,
+        "wing": 0,
+        "air": false,
+        "takeoffs": 2
+      },
+      {
+        "tick": 1200,
+        "patch": 0.0784198,
+        "setAside": 0,
+        "lipContact": false,
+        "tarsal": 1,
+        "odor": [
+          0.9670238,
+          0.9673082
+        ],
+        "oralBolus": 0,
+        "intake": 0.0215802,
+        "crop": 0.0207681,
+        "insulin": 0.3567253,
+        "akh": 0.4273425,
+        "tyramine": 0.5568229,
+        "energy": 0.5807252,
+        "arousal": 0,
+        "drive": 0,
+        "wing": 0,
+        "air": false,
+        "takeoffs": 2
+      },
+      {
+        "tick": 1600,
+        "patch": 0.0784198,
+        "setAside": 0,
+        "lipContact": false,
+        "tarsal": 1,
+        "odor": [
+          0.9657879,
+          0.9651816
+        ],
+        "oralBolus": 0,
+        "intake": 0.0215802,
+        "crop": 0.0201772,
+        "insulin": 0.3556669,
+        "akh": 0.42794,
+        "tyramine": 0.5559878,
+        "energy": 0.5806856,
+        "arousal": 0,
+        "drive": 0,
+        "wing": 0,
+        "air": false,
+        "takeoffs": 2
+      },
+      {
+        "tick": 2000,
+        "patch": 0.0784198,
+        "setAside": 0,
+        "lipContact": false,
+        "tarsal": 1,
+        "odor": [
+          0.9612592,
+          0.96112
+        ],
+        "oralBolus": 0,
+        "intake": 0.0215802,
+        "crop": 0.0196031,
+        "insulin": 0.3544865,
+        "akh": 0.4287172,
+        "tyramine": 0.5551737,
+        "energy": 0.5806459,
+        "arousal": 0,
+        "drive": 0,
+        "wing": 0,
+        "air": false,
+        "takeoffs": 2
+      },
+      {
+        "tick": 2400,
+        "patch": 0.0784084,
+        "setAside": 0,
+        "lipContact": false,
+        "tarsal": 1,
+        "odor": [
+          0.7571851,
+          0.7643534
+        ],
+        "oralBolus": 0.0000115,
+        "intake": 0.0215802,
+        "crop": 0.0190453,
+        "insulin": 0.3532966,
+        "akh": 0.4295264,
+        "tyramine": 0.55438,
+        "energy": 0.5806061,
+        "arousal": 0.000001,
+        "drive": 0,
+        "wing": 0,
+        "air": false,
+        "takeoffs": 2
+      },
+      {
+        "tick": 3000,
+        "patch": 0.0784084,
+        "setAside": 0,
+        "lipContact": false,
+        "tarsal": 1,
+        "odor": [
+          0.9658431,
+          0.9687764
+        ],
+        "oralBolus": 0.0000115,
+        "intake": 0.0215802,
+        "crop": 0.0182382,
+        "insulin": 0.3515507,
+        "akh": 0.4307239,
+        "tyramine": 0.5532266,
+        "energy": 0.5805465,
+        "arousal": 4e-7,
+        "drive": 0,
+        "wing": 0,
+        "air": false,
+        "takeoffs": 2
+      },
+      {
+        "tick": 4500,
+        "patch": 0.0784084,
+        "setAside": 0,
+        "lipContact": false,
+        "tarsal": 0.9486833,
+        "odor": [
+          0.8618617,
+          0.844426
+        ],
+        "oralBolus": 0.0000115,
+        "intake": 0.0215802,
+        "crop": 0.016367,
+        "insulin": 0.3474594,
+        "akh": 0.4335367,
+        "tyramine": 0.5505299,
+        "energy": 0.5803983,
+        "arousal": 2e-7,
+        "drive": 0,
+        "wing": 0,
+        "air": false,
+        "takeoffs": 2
+      },
+      {
+        "tick": 6000,
+        "patch": 0,
+        "setAside": 0,
+        "lipContact": false,
+        "tarsal": 0,
+        "odor": [
+          0.2878925,
+          0.2887644
+        ],
+        "oralBolus": 0,
+        "intake": 0.1,
+        "crop": 0.0887538,
+        "insulin": 0.4962389,
+        "akh": 0.3315185,
+        "tyramine": 0.6488516,
+        "energy": 0.5835231,
+        "arousal": 0.0003152,
+        "drive": 0,
+        "wing": 0,
+        "air": false,
+        "takeoffs": 3
+      },
+      {
+        "tick": 7500,
+        "patch": 0,
+        "setAside": 0,
+        "lipContact": false,
+        "tarsal": 0,
+        "odor": [
+          0.1866621,
+          0.1861054
+        ],
+        "oralBolus": 0,
+        "intake": 0.1,
+        "crop": 0.0796456,
+        "insulin": 0.4787538,
+        "akh": 0.3432699,
+        "tyramine": 0.637047,
+        "energy": 0.5833763,
+        "arousal": 0.0025259,
+        "drive": 0,
+        "wing": 0,
+        "air": false,
+        "takeoffs": 3
+      }
+    ],
+    "held": 0
+  },
+  {
+    "name": "tiny",
+    "portion": 0.01,
+    "steps": 7500,
+    "move": [],
+    "scene": 1,
+    "tdt": true,
+    "seed": 495,
+    "grip": "feedback",
+    "stimulus": [],
+    "substeps": 774720,
+    "poseDigest": "10560d12c3dcf2a2f37926aefdc05126068e830dabdf0cea9e96ea806bf8cbfb",
+    "environment": {
+      "temperature": 25,
+      "humidity": 55,
+      "pressure": 101.325,
+      "windX": 0,
+      "windY": 0,
+      "gradient": 0,
+      "gust": 0
+    },
+    "airDensity": 1.176228,
+    "viscosity": 0.000018,
+    "animals": [
+      {
+        "flights": [
+          {
+            "start": 57,
+            "confirmed": 61,
+            "upwardMicroN": 8.715755,
+            "air": 67,
+            "peak": 29.936364,
+            "last": 123
+          },
+          {
+            "start": 356,
+            "confirmed": 360,
+            "upwardMicroN": 6.439987,
+            "air": 30,
+            "peak": 12.1411,
+            "last": 385
+          },
+          {
+            "start": 829,
+            "confirmed": 833,
+            "upwardMicroN": 7.79548,
+            "air": 45,
+            "peak": 13.310905,
+            "last": 873
+          },
+          {
+            "start": 1232,
+            "confirmed": 1236,
+            "upwardMicroN": 8.038718,
+            "air": 37,
+            "peak": 14.732665,
+            "last": 1268
+          },
+          {
+            "start": 1864,
+            "confirmed": 1868,
+            "upwardMicroN": 7.207588,
+            "air": 71,
+            "peak": 26.522921,
+            "last": 1934
+          },
+          {
+            "start": 2181,
+            "confirmed": 2185,
+            "upwardMicroN": 7.417191,
+            "air": 40,
+            "peak": 15.910615,
+            "last": 2220
+          },
+          {
+            "start": 2709,
+            "confirmed": 2713,
+            "upwardMicroN": 8.280205,
+            "air": 44,
+            "peak": 21.323838,
+            "last": 2752
+          },
+          {
+            "start": 3092,
+            "confirmed": 3096,
+            "upwardMicroN": 8.164086,
+            "air": 63,
+            "peak": 23.752603,
+            "last": 3154
+          },
+          {
+            "start": 3397,
+            "confirmed": 3401,
+            "upwardMicroN": 7.594696,
+            "air": 64,
+            "peak": 27.848629,
+            "last": 3460
+          },
+          {
+            "start": 4027,
+            "confirmed": 4031,
+            "upwardMicroN": 8.514165,
+            "air": 48,
+            "peak": 18.35741,
+            "last": 4074
+          },
+          {
+            "start": 4303,
+            "confirmed": 4307,
+            "upwardMicroN": 8.780145,
+            "air": 19,
+            "peak": 4.599515,
+            "last": 4321
+          },
+          {
+            "start": 4588,
+            "confirmed": 4592,
+            "upwardMicroN": 8.001157,
+            "air": 104,
+            "peak": 35.330156,
+            "last": 4691
+          },
+          {
+            "start": 5034,
+            "confirmed": 5038,
+            "upwardMicroN": 8.486593,
+            "air": 50,
+            "peak": 11.513187,
+            "last": 5083
+          },
+          {
+            "start": 5441,
+            "confirmed": 5445,
+            "upwardMicroN": 7.449486,
+            "air": 78,
+            "peak": 23.353422,
+            "last": 5518
+          },
+          {
+            "start": 5788,
+            "confirmed": 5792,
+            "upwardMicroN": 8.720057,
+            "air": 38,
+            "peak": 2.357154,
+            "last": 5825
+          },
+          {
+            "start": 6064,
+            "confirmed": 6068,
+            "upwardMicroN": 7.963813,
+            "air": 67,
+            "peak": 29.79631,
+            "last": 6130
+          },
+          {
+            "start": 6387,
+            "confirmed": 6391,
+            "upwardMicroN": 6.990411,
+            "air": 74,
+            "peak": 19.673886,
+            "last": 6460
+          },
+          {
+            "start": 6838,
+            "confirmed": 6842,
+            "upwardMicroN": 9.113435,
+            "air": 19,
+            "peak": 1.556539,
+            "last": 6856
+          },
+          {
+            "start": 7269,
+            "confirmed": 7273,
+            "upwardMicroN": 8.234136,
+            "air": 36,
+            "peak": 16.399435,
+            "last": 7304
+          }
+        ],
+        "takeoffs": 19,
+        "airTicks": 994,
+        "unsupportedOnly": 0,
+        "jumpPulses": [
+          17,
+          17
+        ],
+        "heightMm": 38.064641,
+        "minUprightCos": 0.416268,
+        "invertedTicks": 0,
+        "traction": {
+          "firstPressure": null,
+          "firstForce": null,
+          "firstInversion": null,
+          "lastInversion": null,
+          "upright": null,
+          "peakCurrent": 0,
+          "peakFraction": 0,
+          "recruitedTicks": 0,
+          "pressuredTicks": 0,
+          "hindLoadTicks": 0
+        },
+        "longestInversion": 0,
+        "endUprightCos": 0.963675,
+        "rimTicks": 27,
+        "wingContactSamples": 45,
+        "maxWingIndentMm": 0.171636,
+        "contactTicks": 0,
+        "brushTicks": 0,
+        "firstBrush": null,
+        "dust": 0.244508,
+        "stationary": 479,
+        "maxSpeed": 154.90143,
+        "targetFrontalFraction": null,
+        "peakHz": 240.104508,
+        "strongWingTicks": 1046,
+        "medianHz": 227.778277,
+        "medianSweepRadPerSec": 980.602276,
+        "peakMeanSweepRadPerSec": 1164.670583,
+        "peakSweepGain": 1,
+        "meanFluidMicroN": [
+          -0.00644,
+          -0.006837,
+          1.227986
+        ],
+        "tasteTicks": 5,
+        "firstLipContact": 623,
+        "firstIngestion": 648,
+        "lastIngestion": 650,
+        "foodDepleted": 639,
+        "firstSpread": 623,
+        "oralBolus": 0,
+        "gulps": 1,
+        "intake": 0.01,
+        "crop": 0.006092,
+        "energy": 0.57907,
+        "water": 0.942275,
+        "thoraxC": 25.106527,
+        "ambientC": 25,
+        "peakTemperatureTurn": 0.001236,
+        "preflightStartle": 0,
+        "peaks": {
+          "oa": 0.991799,
+          "upper": 0.636944,
+          "lower": 0.496935,
+          "startle": 0.039647,
+          "brake": 0.999581,
+          "wings": 1.085657,
+          "launch": 1,
+          "protraction": 0.820718
+        },
+        "endMm": [
+          21.830953,
+          13.703053,
+          1.191252
+        ],
+        "plasticSynapses": 0,
+        "cns": {
+          "spikes": 10990619,
+          "sensory": 9665422,
+          "motor": 109353,
+          "wingSpikes": 105728,
+          "jumpSpikes": 162,
+          "gfcSpikes": 51,
+          "active": 12032,
+          "transmitted": 1123412437,
+          "poolResponseIntegral": {
+            "leg": 18877.876899,
+            "ifm": 194.100634,
+            "mn9": 0
+          }
+        }
+      }
+    ],
+    "counts": {
+      "meals": 0,
+      "eggs": 0,
+      "mates": 0,
+      "births": 0,
+      "escapes": 0,
+      "takeoffs": 19,
+      "deaths": 0,
+      "displays": 0
+    },
+    "remaining": [
+      0
+    ],
+    "through": {
+      "800": "c21bc0d1ebf47cfd69d95c4b4e3ebbb114c0e0c244e4fc281809570cc6c86455",
+      "1000": "ac0724ce64d4d07f234cd954bc80df72340391e35ea667058582be7f57f79b9a",
+      "2400": "6ddb3d7bc1437e2beb801f2b3f448e2d13d488309f7e07deb829386b07c4031b"
+    },
+    "trace": [
+      {
+        "tick": 800,
+        "patch": 0,
+        "setAside": 0,
+        "lipContact": false,
+        "tarsal": 0,
+        "odor": [
+          0.7013664,
+          0.6991214
+        ],
+        "oralBolus": 0,
+        "intake": 0.01,
+        "crop": 0.0098918,
+        "insulin": 0.3338377,
+        "akh": 0.4430447,
+        "tyramine": 0.5420833,
+        "energy": 0.5802785,
+        "arousal": 0.4864686,
+        "drive": 0.293549,
+        "wing": 0,
+        "air": false,
+        "takeoffs": 2
+      },
+      {
+        "tick": 801,
+        "patch": 0,
+        "setAside": 0,
+        "lipContact": false,
+        "tarsal": 0,
+        "odor": [
+          0.7006275,
+          0.6987262
+        ],
+        "oralBolus": 0,
+        "intake": 0.01,
+        "crop": 0.0098911,
+        "insulin": 0.3338494,
+        "akh": 0.4430406,
+        "tyramine": 0.5420831,
+        "energy": 0.5802784,
+        "arousal": 0.521493,
+        "drive": 0.3495985,
+        "wing": 0,
+        "air": false,
+        "takeoffs": 2
+      },
+      {
+        "tick": 850,
+        "patch": 0,
+        "setAside": 0,
+        "lipContact": false,
+        "tarsal": 0,
+        "odor": [
+          0.2209331,
+          0.2218239
+        ],
+        "oralBolus": 0,
+        "intake": 0.01,
+        "crop": 0.0098562,
+        "insulin": 0.3341162,
+        "akh": 0.4429361,
+        "tyramine": 0.5420403,
+        "energy": 0.5802601,
+        "arousal": 0.0093023,
+        "drive": 0.0007652,
+        "wing": 1.0793698,
+        "air": true,
+        "takeoffs": 3
+      },
+      {
+        "tick": 900,
+        "patch": 0,
+        "setAside": 0,
+        "lipContact": false,
+        "tarsal": 0,
+        "odor": [
+          0.2495499,
+          0.2526486
+        ],
+        "oralBolus": 0,
+        "intake": 0.01,
+        "crop": 0.0098207,
+        "insulin": 0.3341071,
+        "akh": 0.4429375,
+        "tyramine": 0.5419456,
+        "energy": 0.5802437,
+        "arousal": 1e-7,
+        "drive": 0,
+        "wing": 0.0120315,
+        "air": false,
+        "takeoffs": 3
+      },
+      {
+        "tick": 1000,
+        "patch": 0,
+        "setAside": 0,
+        "lipContact": false,
+        "tarsal": 0,
+        "odor": [
+          0.3709723,
+          0.3694786
+        ],
+        "oralBolus": 0,
+        "intake": 0.01,
+        "crop": 0.00975,
+        "insulin": 0.3340028,
+        "akh": 0.4429381,
+        "tyramine": 0.5418208,
+        "energy": 0.5802338,
+        "arousal": 0.000289,
+        "drive": 0,
+        "wing": 0.0000194,
+        "air": false,
+        "takeoffs": 3
+      },
+      {
+        "tick": 1001,
+        "patch": 0,
+        "setAside": 0,
+        "lipContact": false,
+        "tarsal": 0,
+        "odor": [
+          0.3713592,
+          0.3698364
+        ],
+        "oralBolus": 0,
+        "intake": 0.01,
+        "crop": 0.0097493,
+        "insulin": 0.3340019,
+        "akh": 0.4429382,
+        "tyramine": 0.5418197,
+        "energy": 0.5802337,
+        "arousal": 0.0002569,
+        "drive": 0,
+        "wing": 0.0000182,
+        "air": false,
+        "takeoffs": 3
+      },
+      {
+        "tick": 1050,
+        "patch": 0,
+        "setAside": 0,
+        "lipContact": false,
+        "tarsal": 0,
+        "odor": [
+          0.383214,
+          0.3831986
+        ],
+        "oralBolus": 0,
+        "intake": 0.01,
+        "crop": 0.0097148,
+        "insulin": 0.3339543,
+        "akh": 0.4429479,
+        "tyramine": 0.5417652,
+        "energy": 0.5802289,
+        "arousal": 0.0182014,
+        "drive": 0,
+        "wing": 8e-7,
+        "air": false,
+        "takeoffs": 3
+      },
+      {
+        "tick": 1100,
+        "patch": 0,
+        "setAside": 0,
+        "lipContact": false,
+        "tarsal": 0,
+        "odor": [
+          0.446674,
+          0.4462547
+        ],
+        "oralBolus": 0,
+        "intake": 0.01,
+        "crop": 0.0096798,
+        "insulin": 0.3339012,
+        "akh": 0.4429651,
+        "tyramine": 0.5417097,
+        "energy": 0.5802239,
+        "arousal": 0.0198651,
+        "drive": 0,
+        "wing": 0,
+        "air": false,
+        "takeoffs": 3
+      },
+      {
+        "tick": 1200,
+        "patch": 0,
+        "setAside": 0,
+        "lipContact": false,
+        "tarsal": 0,
+        "odor": [
+          0.4505727,
+          0.4506232
+        ],
+        "oralBolus": 0,
+        "intake": 0.01,
+        "crop": 0.0096102,
+        "insulin": 0.3337818,
+        "akh": 0.4430168,
+        "tyramine": 0.5415988,
+        "energy": 0.5802138,
+        "arousal": 0.2261499,
+        "drive": 0.0000371,
+        "wing": 0,
+        "air": false,
+        "takeoffs": 3
+      },
+      {
+        "tick": 1600,
+        "patch": 0,
+        "setAside": 0,
+        "lipContact": false,
+        "tarsal": 0,
+        "odor": [
+          0.3274686,
+          0.3269227
+        ],
+        "oralBolus": 0,
+        "intake": 0.01,
+        "crop": 0.0093364,
+        "insulin": 0.3331393,
+        "akh": 0.4434022,
+        "tyramine": 0.5411155,
+        "energy": 0.5801535,
+        "arousal": 0.2656154,
+        "drive": 0.0201087,
+        "wing": 0,
+        "air": false,
+        "takeoffs": 4
+      },
+      {
+        "tick": 2000,
+        "patch": 0,
+        "setAside": 0,
+        "lipContact": false,
+        "tarsal": 0,
+        "odor": [
+          0.1467315,
+          0.1470491
+        ],
+        "oralBolus": 0,
+        "intake": 0.01,
+        "crop": 0.0090705,
+        "insulin": 0.3323884,
+        "akh": 0.4439111,
+        "tyramine": 0.5405958,
+        "energy": 0.5800721,
+        "arousal": 0,
+        "drive": 0,
+        "wing": 0.0006008,
+        "air": false,
+        "takeoffs": 5
+      },
+      {
+        "tick": 2400,
+        "patch": 0,
+        "setAside": 0,
+        "lipContact": false,
+        "tarsal": 0,
+        "odor": [
+          0.2347108,
+          0.2346593
+        ],
+        "oralBolus": 0,
+        "intake": 0.01,
+        "crop": 0.0088119,
+        "insulin": 0.3316553,
+        "akh": 0.4444042,
+        "tyramine": 0.540117,
+        "energy": 0.5800065,
+        "arousal": 0.0550009,
+        "drive": 0,
+        "wing": 9e-7,
+        "air": false,
+        "takeoffs": 6
+      },
+      {
+        "tick": 3000,
+        "patch": 0,
+        "setAside": 0,
+        "lipContact": false,
+        "tarsal": 0,
+        "odor": [
+          0.2102351,
+          0.2102264
+        ],
+        "oralBolus": 0,
+        "intake": 0.01,
+        "crop": 0.0084378,
+        "insulin": 0.3306317,
+        "akh": 0.445107,
+        "tyramine": 0.5394411,
+        "energy": 0.5799174,
+        "arousal": 0.1006298,
+        "drive": 0,
+        "wing": 0,
+        "air": false,
+        "takeoffs": 7
+      },
+      {
+        "tick": 4500,
+        "patch": 0,
+        "setAside": 0,
+        "lipContact": false,
+        "tarsal": 0,
+        "odor": [
+          0.1590489,
+          0.159129
+        ],
+        "oralBolus": 0,
+        "intake": 0.01,
+        "crop": 0.0075701,
+        "insulin": 0.3280409,
+        "akh": 0.4468891,
+        "tyramine": 0.5377327,
+        "energy": 0.5796496,
+        "arousal": 0.0082854,
+        "drive": 0,
+        "wing": 0.000001,
+        "air": false,
+        "takeoffs": 11
+      },
+      {
+        "tick": 6000,
+        "patch": 0,
+        "setAside": 0,
+        "lipContact": false,
+        "tarsal": 0,
+        "odor": [
+          0.1228541,
+          0.1229245
+        ],
+        "oralBolus": 0,
+        "intake": 0.01,
+        "crop": 0.0067912,
+        "insulin": 0.3254651,
+        "akh": 0.4486611,
+        "tyramine": 0.5360344,
+        "energy": 0.5793377,
+        "arousal": 0.0033834,
+        "drive": 0,
+        "wing": 0.0000011,
+        "air": false,
+        "takeoffs": 15
+      },
+      {
+        "tick": 7500,
+        "patch": 0,
+        "setAside": 0,
+        "lipContact": false,
+        "tarsal": 0,
+        "odor": [
+          0.0890783,
+          0.0890431
+        ],
+        "oralBolus": 0,
+        "intake": 0.01,
+        "crop": 0.0060925,
+        "insulin": 0.3231975,
+        "akh": 0.4502211,
+        "tyramine": 0.5345394,
+        "energy": 0.57907,
+        "arousal": 0.1190518,
+        "drive": 0,
+        "wing": 2e-7,
+        "air": false,
+        "takeoffs": 19
+      }
+    ],
+    "held": 0
+  }
+]

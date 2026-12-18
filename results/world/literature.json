@@ -1,0 +1,542 @@
+{
+  "archives": {
+    "wbf": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8464818.1/biology-10-00861-s001.zip",
+      "sha256": "b04765825a5e8dc8fe089ebcb81da43d51b7907db0098e2fe9ba131c77834af5"
+    },
+    "odor": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13518903.1/41467_2026_75945_MOESM4_ESM.zip",
+      "sha256": "340da3724f1f535a88b30db068314b995b1ab157a44ed01620702d25952711bd"
+    },
+    "rates": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10624821.1/41467_2023_42864_MOESM6_ESM.xlsx",
+      "sha256": "4b3a86b7164678859f87aa3a3b276dbbd821766ee8c6cf5ab2b4871fe642d69b"
+    }
+  },
+  "flight": {
+    "doi": "10.3390/biology10090861",
+    "rows": 480,
+    "groups": [
+      {
+        "group": "Control",
+        "oxygen": "normoxia",
+        "nominalC": 24,
+        "meanAmbientC": 23.8,
+        "hz": {
+          "n": 60,
+          "mean": 216.24,
+          "median": 227.1,
+          "iqr": [
+            191.725,
+            240.075
+          ]
+        }
+      },
+      {
+        "group": "Control",
+        "oxygen": "normoxia",
+        "nominalC": 29,
+        "meanAmbientC": 29.1,
+        "hz": {
+          "n": 60,
+          "mean": 255.05,
+          "median": 258.85,
+          "iqr": [
+            250.85,
+            268.825
+          ]
+        }
+      },
+      {
+        "group": "Control",
+        "oxygen": "hypoxia",
+        "nominalC": 24,
+        "meanAmbientC": 23.8,
+        "hz": {
+          "n": 60,
+          "mean": 208.043333,
+          "median": 222.95,
+          "iqr": [
+            185.175,
+            237.65
+          ]
+        }
+      },
+      {
+        "group": "Control",
+        "oxygen": "hypoxia",
+        "nominalC": 29,
+        "meanAmbientC": 29.1,
+        "hz": {
+          "n": 60,
+          "mean": 241.888333,
+          "median": 248.5,
+          "iqr": [
+            236.325,
+            262.2
+          ]
+        }
+      },
+      {
+        "group": "Rapamycin",
+        "oxygen": "normoxia",
+        "nominalC": 24,
+        "meanAmbientC": 23.8,
+        "hz": {
+          "n": 60,
+          "mean": 201.761667,
+          "median": 208.65,
+          "iqr": [
+            175.25,
+            230.975
+          ]
+        }
+      },
+      {
+        "group": "Rapamycin",
+        "oxygen": "normoxia",
+        "nominalC": 29,
+        "meanAmbientC": 29.1,
+        "hz": {
+          "n": 60,
+          "mean": 251.56,
+          "median": 253.65,
+          "iqr": [
+            238.95,
+            260.2
+          ]
+        }
+      },
+      {
+        "group": "Rapamycin",
+        "oxygen": "hypoxia",
+        "nominalC": 24,
+        "meanAmbientC": 23.8,
+        "hz": {
+          "n": 60,
+          "mean": 205.441667,
+          "median": 219.15,
+          "iqr": [
+            179.1,
+            236.875
+          ]
+        }
+      },
+      {
+        "group": "Rapamycin",
+        "oxygen": "hypoxia",
+        "nominalC": 29,
+        "meanAmbientC": 29.1,
+        "hz": {
+          "n": 60,
+          "mean": 231.69,
+          "median": 243.9,
+          "iqr": [
+            223.575,
+            255.65
+          ]
+        }
+      }
+    ],
+    "controlNormoxiaQ10": 1.2800542
+  },
+  "odor": {
+    "doi": "10.1038/s41467-026-75945-2",
+    "supplement": {
+      "forward_velocity": {
+        "baseline": {
+          "n": 15,
+          "mean": 1.891439,
+          "median": 1.094939,
+          "iqr": [
+            1.061377,
+            1.914542
+          ]
+        },
+        "odor": {
+          "n": 15,
+          "mean": 2.407893,
+          "median": 2.36877,
+          "iqr": [
+            1.443476,
+            3.075174
+          ]
+        },
+        "change": {
+          "n": 15,
+          "mean": 0.516454,
+          "median": 0.584406,
+          "iqr": [
+            0.05713,
+            1.273585
+          ]
+        }
+      },
+      "upwind_velocity": {
+        "baseline": {
+          "n": 15,
+          "mean": 0.100124,
+          "median": -0.01601,
+          "iqr": [
+            -0.23737,
+            0.239428
+          ]
+        },
+        "odor": {
+          "n": 15,
+          "mean": 4.561754,
+          "median": 4.870721,
+          "iqr": [
+            3.084661,
+            6.084712
+          ]
+        },
+        "change": {
+          "n": 15,
+          "mean": 4.46163,
+          "median": 4.069887,
+          "iqr": [
+            3.270436,
+            6.074962
+          ]
+        }
+      },
+      "straightness": {
+        "baseline": {
+          "n": 15,
+          "mean": 0.898623,
+          "median": 0.894964,
+          "iqr": [
+            0.879422,
+            0.91963
+          ]
+        },
+        "odor": {
+          "n": 15,
+          "mean": 0.925891,
+          "median": 0.933403,
+          "iqr": [
+            0.913419,
+            0.9534
+          ]
+        },
+        "change": {
+          "n": 15,
+          "mean": 0.027268,
+          "median": 0.028705,
+          "iqr": [
+            0.018078,
+            0.048592
+          ]
+        }
+      },
+      "baseline_persistent_walk_seconds": {
+        "n": 134,
+        "mean": 4.964525,
+        "median": 3.355715,
+        "iqr": [
+          2.34235,
+          6.071889
+        ]
+      },
+      "odor_persistent_walk_seconds": {
+        "n": 134,
+        "mean": 13.152081,
+        "median": 14.245634,
+        "iqr": [
+          5.361377,
+          19.119246
+        ]
+      }
+    }
+  },
+  "thermal": {
+    "doi": "10.1038/s41467-023-42864-5",
+    "sheet": "Figure4g,h",
+    "groups": {
+      "TLHON_cool": [
+        {
+          "minimum": 0,
+          "absoluteRate": {
+            "n": 33,
+            "mean": 0.129116,
+            "median": 0.134561,
+            "iqr": [
+              0.127233,
+              0.142225
+            ]
+          },
+          "hz": {
+            "n": 33,
+            "mean": 1.08111,
+            "median": 0.431655,
+            "iqr": [
+              0.0,
+              1.606426
+            ]
+          }
+        },
+        {
+          "minimum": 0.2,
+          "absoluteRate": {
+            "n": 9,
+            "mean": 0.346476,
+            "median": 0.377371,
+            "iqr": [
+              0.276639,
+              0.40493
+            ]
+          },
+          "hz": {
+            "n": 9,
+            "mean": 8.888938,
+            "median": 5.217391,
+            "iqr": [
+              5.0,
+              11.707317
+            ]
+          }
+        },
+        {
+          "minimum": 0.5,
+          "absoluteRate": {
+            "n": 44,
+            "mean": 0.820379,
+            "median": 0.77347,
+            "iqr": [
+              0.602533,
+              1.014429
+            ]
+          },
+          "hz": {
+            "n": 44,
+            "mean": 16.550935,
+            "median": 15.255411,
+            "iqr": [
+              10.494368,
+              20.172414
+            ]
+          }
+        }
+      ],
+      "TLHON_warm": [
+        {
+          "minimum": 0,
+          "absoluteRate": {
+            "n": 28,
+            "mean": 0.138781,
+            "median": 0.139574,
+            "iqr": [
+              0.126161,
+              0.165186
+            ]
+          },
+          "hz": {
+            "n": 28,
+            "mean": 0.843542,
+            "median": 0.0,
+            "iqr": [
+              0.0,
+              1.08569
+            ]
+          }
+        },
+        {
+          "minimum": 0.2,
+          "absoluteRate": {
+            "n": 24,
+            "mean": 0.295072,
+            "median": 0.254983,
+            "iqr": [
+              0.232516,
+              0.35521
+            ]
+          },
+          "hz": {
+            "n": 24,
+            "mean": 5.752209,
+            "median": 1.917887,
+            "iqr": [
+              0.493088,
+              4.333659
+            ]
+          }
+        },
+        {
+          "minimum": 0.5,
+          "absoluteRate": {
+            "n": 29,
+            "mean": 0.690509,
+            "median": 0.663112,
+            "iqr": [
+              0.581742,
+              0.771129
+            ]
+          },
+          "hz": {
+            "n": 29,
+            "mean": 23.458918,
+            "median": 25.0,
+            "iqr": [
+              16.774194,
+              28.085106
+            ]
+          }
+        }
+      ],
+      "TPNIII_cool": [
+        {
+          "minimum": 0,
+          "absoluteRate": {
+            "n": 18,
+            "mean": 0.126081,
+            "median": 0.144798,
+            "iqr": [
+              0.094273,
+              0.149284
+            ]
+          },
+          "hz": {
+            "n": 18,
+            "mean": 5.415281,
+            "median": 5.549575,
+            "iqr": [
+              3.466165,
+              6.418044
+            ]
+          }
+        },
+        {
+          "minimum": 0.2,
+          "absoluteRate": {
+            "n": 13,
+            "mean": 0.358485,
+            "median": 0.361319,
+            "iqr": [
+              0.320364,
+              0.427965
+            ]
+          },
+          "hz": {
+            "n": 13,
+            "mean": 12.743894,
+            "median": 12.20339,
+            "iqr": [
+              11.636364,
+              14.339623
+            ]
+          }
+        },
+        {
+          "minimum": 0.5,
+          "absoluteRate": {
+            "n": 36,
+            "mean": 0.879645,
+            "median": 0.848051,
+            "iqr": [
+              0.637448,
+              1.123885
+            ]
+          },
+          "hz": {
+            "n": 36,
+            "mean": 14.496989,
+            "median": 12.492611,
+            "iqr": [
+              10.96817,
+              16.703629
+            ]
+          }
+        }
+      ],
+      "TPNIII_warm": [
+        {
+          "minimum": 0,
+          "absoluteRate": {
+            "n": 19,
+            "mean": 0.130868,
+            "median": 0.134052,
+            "iqr": [
+              0.090601,
+              0.169199
+            ]
+          },
+          "hz": {
+            "n": 19,
+            "mean": 5.829123,
+            "median": 1.666667,
+            "iqr": [
+              0.7493,
+              10.947621
+            ]
+          }
+        },
+        {
+          "minimum": 0.2,
+          "absoluteRate": {
+            "n": 10,
+            "mean": 0.424145,
+            "median": 0.446141,
+            "iqr": [
+              0.365833,
+              0.481474
+            ]
+          },
+          "hz": {
+            "n": 10,
+            "mean": 8.770017,
+            "median": 4.526854,
+            "iqr": [
+              3.503793,
+              12.42567
+            ]
+          }
+        },
+        {
+          "minimum": 0.5,
+          "absoluteRate": {
+            "n": 15,
+            "mean": 0.702174,
+            "median": 0.678085,
+            "iqr": [
+              0.545918,
+              0.841255
+            ]
+          },
+          "hz": {
+            "n": 15,
+            "mean": 18.4648,
+            "median": 18.181818,
+            "iqr": [
+              9.906383,
+              25.499316
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "meander": {
+    "base": "https://raw.githubusercontent.com/MertErginkaya/DopaMeander/28580fade2d226fbfa85d7244240305bd0c462e6/",
+    "hashes": {
+      "DopaMeander_connectivity.R": "bb45f02231843fece7ef1248fc637d5d2f97917dd9edb3ea5120d6d098bcf6af",
+      "DopaMeander_Inputs.csv": "12ff25f0efa3145aadb3fe9075df04c4ddf1edafbd133c98c7a07b839df87a2a",
+      "DopaMeander_Outputs.csv": "ddff390997e96b84b29ab68e7412516a1b33d2c843fffa4f9a467c67320284a1",
+      "Figure4D_Adjacency_Matrix.csv": "7dd5200b88249e1eb62a18554dcc9e9b2ab8ed28e085f246f7a76f1f14c1d56a"
+    },
+    "type": "AVLP476",
+    "right": "720575940622309726",
+    "Inputs": {
+      "rows": 216,
+      "contacts": 3413,
+      "minimum": 5,
+      "DNg100": 33
+    },
+    "Outputs": {
+      "rows": 242,
+      "contacts": 2250,
+      "minimum": 5,
+      "DNg100": 0
+    }
+  }
+}

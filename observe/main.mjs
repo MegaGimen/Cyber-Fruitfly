@@ -1,5 +1,9 @@
+import {temperatureAt} from './world/weather.mjs'
+import {surface} from './floor.mjs'
 import {fruit} from './fruit.mjs'
-import {interventions} from './interventions.mjs'
+import {fieldView} from './field-view.mjs'
+import {panel as climatePanel} from './climate.mjs'
+import {interventions,physicalCuts,networkCuts} from './interventions.mjs'
 import {wallView} from './wall-view.mjs'
 import {instrument} from './hormones.mjs'
 import * as T from '../node_modules/three/build/three.module.js'
@@ -9,39 +13,16 @@ import {scenes} from './catalog.mjs'
 const $=id=>document.getElementById(id),{abs,cos,sin,PI,min,max,exp}=Math
 const clamp=(a,l,h)=>max(l,min(a,h))
 const unpack=async b64=>new Response(new Blob([Uint8Array.from(atob(b64),x=>x.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
-function surface(scene){
- const c=document.createElement('canvas');c.width=c.height=1024
- const ctx=c.getContext('2d')
- ctx.fillStyle='#dbe5df';ctx.fillRect(0,0,1024,1024)
- const data=ctx.getImageData(0,0,1024,1024)
- for(let j=0;j<data.data.length;j+=4){
-   const l=(Math.random()-.5)*14
-   for(let i=0;i<3;i++)data.data[j+i]+=l
- }
- ctx.putImageData(data,0,0)
- for(let x=32;x<1024;x+=64)for(let y=32;y<1024;y+=64){
-  ctx.fillStyle='#638e832d';ctx.beginPath();ctx.arc(x,y,1.1,0,2*PI);ctx.fill()
-  if(x%256===32&&y%256===32){ctx.fillRect(x-4,y-.5,8,1);ctx.fillRect(x-.5,y-4,1,8)}
- }
- const tex=new T.CanvasTexture(c)
- tex.colorSpace=T.SRGBColorSpace;tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.repeat.set(48,48);tex.anisotropy=4
- const plate=new T.Mesh(new T.PlaneGeometry(768,768),new T.MeshStandardMaterial({map:tex,roughness:.82}))
- plate.receiveShadow=true;scene.add(plate)
- const frame=new T.Group();scene.add(frame)
- const rim=new T.MeshStandardMaterial({color:0x89a9a5,roughness:.24,metalness:.13,transparent:true,opacity:.42})
- for(const [x,y,w,h] of [[-52.35,0,.7,65.4],[52.35,0,.7,65.4],[0,-32.35,104,.7],[0,32.35,104,.7]]){
-  const wall=new T.Mesh(new T.BoxGeometry(w,h,1.1),rim)
-  wall.position.set(x,y,.55);frame.add(wall)
- }
- const ticks=[]
- for(let i=-51;i<=51;i++)for(const s of [1,-1])ticks.push(i,s*32,.01,i,s*(i%5?31.5:30.9),.01)
- for(let i=-31;i<=31;i++)for(const s of [1,-1])ticks.push(s*52,i,.01,s*(i%5?51.5:50.9),i,.01)
- const geo=new T.BufferGeometry()
- geo.setAttribute('position',new T.Float32BufferAttribute(ticks,3))
- scene.add(new T.LineSegments(geo,new T.LineBasicMaterial({color:0x7e9b8d})))
- return plate
-}
 async function init(){
+ const args=new URLSearchParams(location.search)
+ const mode=args.get('mode')==='fast'||location.protocol==='file:'?'fast':args.get('mode')==='body'?'body':'full'
+ const physical=mode!=='fast',whole=mode==='full'
+ document.body.classList.toggle('whole',whole)
+ document.body.classList.toggle('fast',!physical)
+ if(!physical){
+    $('heightLabel').textContent='离地高度'
+    $('statusEngine').textContent='轻量'
+ }
  const data=window.assets,canvas=$('view'),panel=$('brain'),menu=$('scene')
  const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'})
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap
@@ -56,15 +37,15 @@ async function init(){
  shadow.camera.updateProjectionMatrix()
  const edge=new T.DirectionalLight(0xfff8e6,1.4);edge.position.set(-3,2,1)
  scene.add(sun,sun.target,edge,new T.HemisphereLight(0xe8f4ff,0xb7a881,1.45))
- const plate=surface(scene),barriers=wallView(scene)
+ const plate=surface(scene),barriers=wallView(scene),field=fieldView(scene)
  const floorMaterial=plate.material,lowFloor=new T.MeshBasicMaterial({map:plate.material.map,color:0xfff9e9})
- const [bytes,code,lod]=await Promise.all([unpack(data.mesh),unpack(data.worker),unpack(data.lod)])
+ const [bytes,code,lod]=await Promise.all([unpack(data.mesh),physical?null:unpack(data.worker),unpack(data.lod)])
  const makeFly=anatomy(data.body,bytes,lod),flies=[],food=[fruit(),fruit()]
  const dot=new T.Mesh(new T.SphereGeometry(1.65,40,28),new T.MeshStandardMaterial({color:0x2b3b3a,roughness:.4}))
  dot.castShadow=true
  scene.add(...food,dot)
- const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}))
- const worker=new Worker(url)
+ const url=physical?'./lab/arena.js?v=0.4.0':URL.createObjectURL(new Blob([code],{type:'text/javascript'}))
+ const worker=new Worker(url,physical?{type:'module'}:undefined)
  let arena=false,subject=0,macro=false,stepPending=false
  const hormones=$('endocrine')
  const showLevels=instrument(i=>{
@@ -72,6 +53,13 @@ async function init(){
    worker.postMessage({subject,epoch})
    if(frame)status()
    dirty=true
+ },i=>{
+   const tick=frame?.flies[i]?.lastSwallow
+   if(tick==null||tick<frame.first)return
+   subject=i;pending=null
+   worker.postMessage({subject,epoch})
+   closeUp(true)
+   seek(max(frame.first,tick-25))
  })
  function closeUp(on){
    macro=on;wide=false;arena=false
@@ -100,8 +88,21 @@ async function init(){
   $('timeline').hidden=run||!started
   dirty=true
  }
- const args=new URLSearchParams(location.search),cut=$('intervention')
- for(const [key,label,help] of interventions){
+ const cut=$('intervention')
+ const choices=physical?[...interventions,...physicalCuts,...(whole?networkCuts:[])]:interventions
+ let fine=false,lastScene=-1
+ const settings=()=>{
+  const target=new URL(location.href)
+  target.search=new URLSearchParams({scene:id,seed,cut:cut.value})
+  return target
+ }
+ const climate=climatePanel(mode,cmd=>cmd.restart?reset(true):worker.postMessage({...cmd,epoch}),flag=>{
+   const was=run
+   if(!flag&&run)play(false)
+   if(flag)play(true)
+   return was
+ },settings)
+ for(const [key,label,help] of choices){
   const option=new Option(label,key);option.title=help;cut.add(option)
  }
  let seed,swap=false,cycle=1
@@ -109,12 +110,21 @@ async function init(){
   if(keep){cycle++;if(exchange)swap=!swap}
   else{cycle=1;swap=false}
   if(!reuse||seed===undefined)seed=crypto.getRandomValues(new Uint32Array(1))[0]
-  cut.toggleAttribute('data-cut',cut.value!=='intact')
-  cut.title=cut.selectedOptions[0].title+' · 同种子比较 '+seed
-
   id=+menu.value;epoch++;subject=0;closeUp(false);pending=null;stepPending=false;started=false;frame=null;dragBall=false;wide=false
   yaw=-1.09;tilt=.53;range=distance=8.8;center.set(-12,0,1.1)
   const spec=scenes[id]
+  const env=lastScene===id?climate.env:climate.setup(id,lastScene===-1?args:null)
+  plate.userData.enclosure(climate.posture.habitat)
+  lastScene=id
+  if(physical){
+    $('loading').style.display='grid'
+    if(whole&&!ready){
+     const skip=settings()
+     climate.applyQuery(skip);skip.searchParams.set('mode','body')
+     $('loadBody').href=skip.href
+     $('loading').replaceChildren($('loadPanel'))
+    }else $('loading').textContent=ready?'正在初始化场地…':'正在加载 MuJoCo 与神经回路…'
+  }
   $('experience').hidden=!spec.memory
   $('repeat').disabled=$('swap').disabled=true
   $('trialStats').textContent='准备记录经验'
@@ -127,13 +137,25 @@ async function init(){
   food.forEach((m,i)=>{m.visible=!!spec.food?.[i];if(m.visible)m.position.set(...spec.food[i],.02)})
   dot.visible=!!spec.lure;if(dot.visible)dot.position.set(...spec.lure,1.65)
   $('prev').disabled=$('next').disabled=$('start').disabled=true
-  worker.postMessage({reset:id,seed,cut:cut.value,epoch,keep,swap})
+  for(const option of cut.options) if(option.value.startsWith('tdt')){
+    option.hidden=option.disabled=!climate.tdt
+    if(option.disabled&&option.selected)cut.value='intact'
+  }
+  cut.toggleAttribute('data-cut',cut.value!=='intact')
+  const probe=whole&&cut.value.startsWith('slowPAM')
+  $('modTab').hidden=!probe
+  $('labLink').hidden=probe
+  if(!probe&&$('modTab').getAttribute('aria-pressed')==='true')$('flightTab').click()
+  cut.title=cut.selectedOptions[0].title+' · 同种子比较 '+seed
+  worker.postMessage({reset:id,seed,cut:cut.value,epoch,keep,swap,env,whole,energy:climate.initialEnergy,tdt:climate.tdt,portion:climate.portion,...climate.posture})
   play(false)
  }
  function mini(){
   const c=ink;c.clearRect(0,0,268,158)
-  c.save();c.translate(134,79);c.scale(2.38,-2.25)
-  c.lineWidth=.6;c.strokeStyle='#bdcfc7';c.strokeRect(-52,-32,104,64)
+  const room=frame.physics?.bounds
+  const w=room?.x??52,h=room?.y??32,z=room?72/h:1
+  c.save();c.translate(134,79);c.scale(room?z:2.38,room?-z:-2.25)
+  c.lineWidth=room?3:.6;c.strokeStyle='#bdcfc7';c.strokeRect(-w,-h,2*w,2*h)
   for(const x of [...food,dot])if(x.visible){
     c.fillStyle=x===dot?'#354442':'#efa235';c.beginPath();c.arc(x.position.x,x.position.y,x===dot?2.1:5.8,0,Math.PI*2);c.fill()
   }
@@ -142,42 +164,81 @@ async function init(){
    c.fillText(swap?'B':'A',22,-10);c.fillText(swap?'A':'B',22,14);c.restore()
   }
   barriers.mini(c)
-  if(scenes[id].wind){
-   c.save();c.scale(1,-1);c.fillStyle='#196659';c.font='5px system-ui'
-   c.fillText('← 风   10 mm/s',11,-24);c.restore()
+  c.save()
+  if(room)c.scale(1/z*2.25,1/z*2.25)
+  const flow=frame.physics?.air||{windX:scenes[id].wind||0,windY:0}
+  if(frame.physics?.air.gradient){
+   c.save();c.scale(1,-1);c.font='5px system-ui';c.fillStyle='#213734'
+   c.fillText('北 '+ Number(temperatureAt(flow,0,h).toFixed(1))+'°',-49,-26)
+   c.fillText('南 '+ Number(temperatureAt(flow,0,-h).toFixed(1))+'°',-49,29);c.restore()
   }
+  if(Math.hypot(flow.windX,flow.windY)>1){
+   c.save();c.translate(36,24);c.rotate(Math.atan2(flow.windY,flow.windX))
+   c.strokeStyle='#08746a';c.lineWidth=.85;c.beginPath();c.moveTo(-9,0);c.lineTo(8,0);c.lineTo(5,2);c.moveTo(8,0);c.lineTo(5,-2);c.stroke();c.restore()
+  }
+  c.restore()
   frame.flies.forEach((a,i)=>{
    c.save();c.translate(a.x,a.y);c.rotate(a.yaw);c.fillStyle=i?'#a85c79':'#006b55';if(i===subject)c.scale(1.25,1.25)
+   if(room)c.scale(5,5)
    c.beginPath();c.moveTo(5,0);c.lineTo(-3.5,3);c.lineTo(-2,0);c.lineTo(-3.5,-3);c.fill();c.restore()
   })
   c.restore()
  }
  function status(){
-  const a=frame.flies[subject],k=frame.tick
+  const a=frame.flies[subject]||frame.flies[0],k=frame.tick
+  climate.update(frame,a)
+  if(frame.physics){
+   $('flights').textContent=a.takeoffs
+   $('reflight').disabled=!a.takeoffTicks?.some(t=>t>=frame.first)
+   $('bodyHeat').textContent=a.bodyTemperature.toFixed(2)+'°C'
+   $('hydrated').textContent=(a.water*100).toFixed(1)+'%'
+   const detailed=k>frame.fineStart||k===frame.end
+   $('fine').disabled=!detailed
+   $('fine').textContent=fine&&detailed?'0.5 ms':'10 ms'
+  }
   const clock=String(Math.floor(k/6000)).padStart(2,'0')+':'+String(Math.floor(k/100)%60).padStart(2,'0')+'.'+String(k%100).padStart(2,'0')
-  $('state').textContent=started?((k<frame.end?'回看 · ':run?'':'暂停 · ')+a.state):'待启动'
-  document.querySelector('time').textContent=clock
+  $('state').textContent=started?((k<frame.end||frame.part?'回看 · ':run?'':'暂停 · ')+a.state):'待启动'
+  $('state').title=a.liftUnconfirmed?'振翅且离开支撑，尚未满足飞行确认条件':''
+  document.querySelector('time').textContent=frame.part?frame.t.toFixed(4)+' s':clock
   if(scenes[id].memory){
-   const past=k<frame.end
+   const past=k<frame.end||frame.part>0
    $('repeat').disabled=$('swap').disabled=past||k===0
    $('trialStats').textContent='第 '+cycle+' 轮 · '+a.changed+' 条突触改变'
    $('memorySignal').textContent='PAM '+a.pam.toFixed(2)+' · 效价 '+a.mbon.toFixed(2)
   }
   $('prev').disabled=k<=frame.first
   $('next').disabled=false
-  $('position').textContent='#'+k
+  $('position').textContent='#'+k+(frame.part?'.'+frame.part:'')
   $('seek').min=frame.first;$('seek').max=frame.end;$('seek').value=k
-  $('latest').disabled=k===frame.end
+  $('latest').disabled=k===frame.end&&!frame.part
   if(!hormones.hidden)showLevels(frame,subject)
-  $('height').textContent=a.z.toFixed(1);$('velocity').textContent=a.v.toFixed(1)
+  $('height').textContent=(a.thoraxHeight??a.z).toFixed(1);$('velocity').textContent=a.v.toFixed(1)
   mini()
  }
  let lastStats=0
- worker.onerror=e=>{ $('loading').style.display='grid';$('loading').textContent='仿真加载失败：'+e.message }
+ function failure(message){
+   run=false
+   const n=$('loading')
+   n.style.display='grid'
+   const target=settings();climate.applyQuery(target);target.searchParams.set('mode',whole?'body':'fast')
+   const box=document.createElement('div')
+   box.textContent='物理仿真暂停 · '+message
+   const link=document.createElement('a');link.href=target.href;link.textContent=whole?'打开关节模型与局部回路':'打开轻量模型'
+   box.append(document.createElement('br'),link);n.replaceChildren(box)
+ }
+ worker.onerror=e=>failure(e.message)
  worker.onmessage=({data:m})=>{
    if(m.epoch!==epoch)return
+   if(m.error){failure(m.error);return}
+   if(m.progress!==undefined){
+     if($('networkProgress')){
+       $('networkProgress').value=m.progress
+       $('graphPercentage').textContent=Math.round(100*m.progress)+'%'
+     }
+     return
+   }
   if(m.detail){
-   const json=JSON.stringify({scene:scenes[id].name,seed,condition:cut.value,...m.detail},null,2)
+   const json=JSON.stringify({scene:scenes[id].name,seed,condition:cut.value,mode,...(physical?{jump:climate.tdt?'tdt':'graded',initialEnergy:climate.initialEnergy,portion:climate.portion??3.4,...climate.posture}:{}),...m.detail},null,2)
    const link=document.createElement('a')
    link.href=URL.createObjectURL(new Blob([json],{type:'application/json'}))
    link.download='cyber-fruitfly-'+seed+'-'+m.detail.tick+'.json'
@@ -185,33 +246,50 @@ async function init(){
    setTimeout(()=>URL.revokeObjectURL(link.href),2000)
    return
   }
+   m.received=performance.now()
    frame=m;dirty=true;barriers.update(frame)
+   if(physical)$('loading').style.display='none'
    if(m.point)dot.position.set(m.point.x,m.point.y,m.point.z??1.65)
    if(m.stepped)stepPending=false
-   if(!ready){ready=true;URL.revokeObjectURL(url)}
+   if(!ready){ready=true;if(!physical)URL.revokeObjectURL(url)}
    $('start').disabled=false
-   if(enabled&&m.neural)pending=m
-   if(!run||m.t-lastStats>.08||m.t<lastStats||!m.t){status();lastStats=m.t}
+   if(enabled&&m.neural){
+     if(!run&&brain){
+       brain.update(m.neural,m.meters,m.raster,(m.flies[subject]||m.flies[0]).cns)
+       pending=null
+     }else pending=m
+   }
+   if(!run||m.received-lastStats>80||!m.t){status();lastStats=m.received}
  }
- scenes.forEach((s,i)=>menu.add(new Option(s.name,i)));menu.onchange=()=>{menu.blur();reset()}
+ scenes.forEach((s,i)=>{if(physical||!s.physicalOnly)menu.add(new Option(s.name,i))});menu.onchange=()=>{menu.blur();reset()}
  const key=args.get('scene')
- const sceneId=({wall:6,touch:10,chase:11,sweetener:12,plume:13,memory:14})[key]??Number(key)
- if(scenes[sceneId])menu.value=String(sceneId)
- if(interventions.some(([id])=>id===args.get('cut')))cut.value=args.get('cut')
+ const sceneId=({wall:6,touch:10,chase:11,sweetener:12,plume:13,memory:14,loom:15,heat:16,gust:17,fruit:1,social:3,blank:4,free:18,dust:19})[key]??(key==null&&physical?18:Number(key))
+ if(scenes[sceneId]&&(physical||!scenes[sceneId].physicalOnly))menu.value=String(sceneId)
+ if(choices.some(([id])=>id===args.get('cut')))cut.value=args.get('cut')
  if(/^\d{1,10}$/.test(args.get('seed')))seed=Number(args.get('seed'))>>>0
  cut.onchange=()=>{cut.blur();reset(true)}
- function step(n){
+ function step(n,micro=fine){
    if(!frame)return
    const at=run?frame.tick:undefined
    started=true;play(false,false)
-   worker.postMessage({epoch,step:n,seek:at})
+   worker.postMessage({epoch,step:n,seek:at,fine:physical&&micro})
  }
  function seek(tick){
    if(!frame)return
    started=true;play(false,false)
    worker.postMessage({epoch,seek:tick})
  }
+ $('fine').onclick=()=>{
+   fine=!fine
+   $('fine').setAttribute('aria-pressed',String(fine))
+   status()
+ }
  $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1)
+ $('reflight').onclick=()=>{
+   const a=frame.flies[subject]||frame.flies[0]
+   const tick=a.takeoffTicks?.at(-1)
+   if(tick>=frame.first)seek(max(frame.first,tick-25))
+ }
  $('latest').onclick=()=>seek(frame.end)
  $('seek').oninput=e=>seek(+e.target.value)
  $('repeat').onclick=()=>reset(true,true)
@@ -223,6 +301,7 @@ async function init(){
    else if(wide){wide=false;arena=!!scenes[id].walls}
    else wide=true
    dirty=true}
+ $('showOdor').onchange=()=>{dirty=true}
  $('focus').onclick=()=>closeUp(!macro)
  $('hormone').onclick=()=>{
   hormones.hidden=!hormones.hidden
@@ -234,8 +313,8 @@ async function init(){
  $('hideHormone').onclick=()=>$('hormone').click()
  $('help').onclick=()=>{
   if(run)play(false)
-  const target=new URL(location.href)
-  target.search=new URLSearchParams({scene:id,seed,cut:cut.value})
+  const target=settings()
+  climate.applyQuery(target)
   $('share').href=target.href
   $('share').textContent='重开同一实验 · '+seed
   $('detail').disabled=!frame
@@ -290,11 +369,11 @@ async function init(){
    range=clamp(range*exp(e.deltaY*.0012),1.65,135);dirty=true
  }
  window.addEventListener('keydown',e=>{
-  if(e.target instanceof HTMLSelectElement)return
-  if(document.querySelector('dialog').open||e.altKey||e.metaKey||e.ctrlKey||!frame)return
+  if(e.target instanceof HTMLSelectElement||e.target instanceof HTMLInputElement||$('climate').open)return
+  if(document.querySelector('dialog[open]')||e.altKey||e.metaKey||e.ctrlKey||!frame)return
   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
     e.preventDefault()
-    if(!stepPending||!e.repeat){stepPending=true;step(e.key==='ArrowRight'?1:-1)}
+    if(!stepPending||!e.repeat){stepPending=true;step(e.key==='ArrowRight'?1:-1,e.shiftKey||fine)}
   }else if(e.code==='Space'&&!e.repeat){e.preventDefault();play(!run)}
  })
  function render(t){
@@ -311,36 +390,50 @@ async function init(){
    const cheap=run&&(lite||wide||arena)
    const desiredRatio=run?ratio:min(devicePixelRatio,1.6)
    if(renderer.getPixelRatio()!==desiredRatio)renderer.setPixelRatio(desiredRatio)
-   if(enabled&&pending&&brain){brain.update(pending.neural,pending.meters);pending=null}
+   if(enabled&&pending&&brain){brain.update(pending.neural,pending.meters,pending.raster,(pending.flies[subject]||pending.flies[0]).cns);pending=null}
    lastDraw=t
-   const a=frame.flies[subject],aspect=cam.aspect
+   const actor=frame.flies[subject]||frame.flies[0],aspect=cam.aspect
+   let a=actor
+   let part=19
+   if(run&&frame.subframes){
+     part=Math.min(19,Math.max(0,Math.floor(20*(t-frame.received)/Math.max(12,frame.wallMs||24))))
+     const pose=frame.subframes[subject]||frame.subframes[0]
+     if(pose){
+       const o=part*data.body.nq
+       const w=pose[o+3],i=pose[o+4],j=pose[o+5],k=pose[o+6]
+       a={x:10*pose[o],y:10*pose[o+1],z:10*pose[o+2]-1.32,yaw:Math.atan2(2*(w*k+i*j),1-2*(j*j+k*k))}
+     }
+     if(part<19)dirty=true
+   }
+   field(frame.physics,frame.t,$('showOdor').checked)
    // Reframe the visible area only; never move the simulated animal.
    const stacked=matchMedia('(max-width:760px) and (min-height:531px), (max-width:540px)').matches
    const left=hormones.hidden?0:hormones.offsetWidth+innerWidth*.03
    const right=panel.hidden?0:panel.offsetWidth+innerWidth*.03
    const span=stacked?innerWidth:innerWidth-left-right
    const fit=max(1,innerHeight*.89/span)
-   const target=arena?max(60,84*innerHeight/span):wide?max(132,198*innerHeight/span):(macro?2.5:range)*max(fit,1.25/aspect)
+   const box=frame.physics?.bounds
+   const target=arena?max(60,84*innerHeight/span):wide?(box?max(895,960*innerHeight/span):max(132,198*innerHeight/span)):(macro?2.5:range)*max(fit,1.25/aspect)
    distance+=(target-distance)*(1-exp(-dt*6))
    focus.set(a.x,a.y,1.17+a.z)
    if(macro)focus.set(a.x+.86*cos(a.yaw),a.y+.86*sin(a.yaw),a.z+.96)
    if(arena)focus.set(5,0,1.8)
-   if(wide)focus.set(0,0,2)
+   if(wide)focus.set(0,0,box?box.roof/2:2)
    if(!run||macro)center.copy(focus)
    else center.lerp(focus,1-exp(-dt*(wide?9:34)))
    if(abs(target-distance)>.01||center.distanceTo(focus)>.01)dirty=true
    const az=wide?-PI/2:macro?a.yaw-.94:yaw,el=wide?1.47:macro?.20:tilt
    cam.position.set(cos(el)*cos(az),cos(el)*sin(az),sin(el)).multiplyScalar(distance).add(center)
-   cam.near=Math.max(.035,.025*distance);cam.far=distance+400
+   cam.near=Math.max(.035,.025*distance);cam.far=distance+(box?850:400)
    cam.lookAt(center)
    const dx=stacked?0:(right-left)*.5
    const dy=stacked?-.41*max(panel.offsetHeight,hormones.offsetHeight):0
    cam.setViewOffset(innerWidth,innerHeight,dx,dy,innerWidth,innerHeight)
-   scene.fog.density=.13/max(8,distance)
+   scene.fog.density=.13/max(box?65:8,distance)
    const pixels=innerHeight*4.8/distance
    renderer.shadowMap.enabled=!cheap&&distance<46
    plate.material=renderer.shadowMap.enabled?floorMaterial:lowFloor
-   sun.target.position.set(a.x,a.y,1+a.z*.55)
+   sun.target.position.set(a.x,a.y,1+a.z*(box?1:.55))
    sun.position.copy(sun.target.position).add(sunOffset)
    const radius=clamp(3.4+a.z*.8,4,11)
    Object.assign(shadow.camera,{left:-radius,right:radius,bottom:-radius,top:radius})
@@ -348,7 +441,9 @@ async function init(){
    flies.forEach(f=>f.hide())
    frame.flies.forEach((fly,i)=>{
      if(!flies[i])flies.push(makeFly(scene,fly.sex))
-     flies[i].pose(fly,frame.t,pixels,cheap)
+     const q=frame.subframes?.[i]
+     const sample=q?q.subarray(part*data.body.nq,(part+1)*data.body.nq):undefined
+     flies[i].pose(fly,frame.t,pixels,cheap,sample)
    })
    food.forEach((x,i)=>{if(frame.food[i]!==undefined)x.visible=frame.food[i]>0})
    renderer.render(scene,cam)

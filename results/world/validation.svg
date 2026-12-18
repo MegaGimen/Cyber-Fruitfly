@@ -1,0 +1,221 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="554" viewBox="0 0 1140 554" role="img" aria-labelledby="ttl desc">
+<title id="ttl">独立验证 · 六个初态在两种风况下的飞行时间</title>
+<desc id="desc">每个初态在微风和静风下各运行 75 秒。横向色段标出每次飞行的位置和时长。</desc>
+<rect width="1140" height="554" rx="18" fill="#f5faf8"/>
+<g fill="#193d38" font-family="system-ui, Noto Sans CJK SC, sans-serif">
+<text x="33" y="42" font-size="23" font-weight="650">落地后还会再飞吗？　·　独立验证</text>
+<text x="1104" y="42" font-size="16" text-anchor="end">全图与关节模型　·　25°C　·　无食物、同伴或外加暗影</text>
+<g fill="#536864" font-size="15" text-anchor="middle">
+<text x="76" y="83">初态种子</text><text x="1057" y="83">起飞次数 / 空中时间</text>
+<text x="181.00" y="83" font-weight="400">0 s</text>
+<path d="M181.00 95V479" stroke="#d3e1db"/>
+<text x="312.67" y="83" font-weight="400">12.5 s</text>
+<path d="M312.67 95V479" stroke="#d3e1db"/>
+<text x="444.33" y="83" font-weight="700">25 s</text>
+<path d="M444.33 95V479" stroke="#98afa8" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="576.00" y="83" font-weight="400">37.5 s</text>
+<path d="M576.00 95V479" stroke="#d3e1db"/>
+<text x="707.67" y="83" font-weight="700">50 s</text>
+<path d="M707.67 95V479" stroke="#98afa8" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="839.33" y="83" font-weight="400">62.5 s</text>
+<path d="M839.33 95V479" stroke="#d3e1db"/>
+<text x="971.00" y="83" font-weight="400">75 s</text>
+<path d="M971.00 95V479" stroke="#d3e1db"/>
+</g>
+<path d="M30 95H1110" stroke="#d1ded8" stroke-width="1"/>
+<text x="76" y="132" font-size="15" text-anchor="middle">679269694</text>
+<text x="149" y="120" font-size="14" fill="#117763" text-anchor="middle">微风</text>
+<path d="M181 115H971" stroke="#117763" opacity=".12"/>
+<text x="1057" y="120" font-size="15" fill="#117763" text-anchor="middle">14 / 8.17 s</text>
+<rect x="189.637" y="109" height="12" width="8.216" rx="1.5" fill="#117763"><title>679269694 · 微风 · 0.83 s，空中 0.78 s</title></rect>
+<rect x="242.831" y="109" height="12" width="7.268" rx="1.5" fill="#117763"><title>679269694 · 微风 · 5.88 s，空中 0.69 s</title></rect>
+<rect x="326.465" y="109" height="12" width="7.163" rx="1.5" fill="#117763"><title>679269694 · 微风 · 13.82 s，空中 0.68 s</title></rect>
+<rect x="390.297" y="109" height="12" width="7.584" rx="1.5" fill="#117763"><title>679269694 · 微风 · 19.88 s，空中 0.72 s</title></rect>
+<rect x="437.171" y="109" height="12" width="5.793" rx="1.5" fill="#117763"><title>679269694 · 微风 · 24.33 s，空中 0.55 s</title></rect>
+<rect x="501.003" y="109" height="12" width="3.055" rx="1.5" fill="#117763"><title>679269694 · 微风 · 30.39 s，空中 0.29 s</title></rect>
+<rect x="574.525" y="109" height="12" width="5.583" rx="1.5" fill="#117763"><title>679269694 · 微风 · 37.37 s，空中 0.53 s</title></rect>
+<rect x="620.872" y="109" height="12" width="7.163" rx="1.5" fill="#117763"><title>679269694 · 微风 · 41.77 s，空中 0.68 s</title></rect>
+<rect x="693.552" y="109" height="12" width="7.689" rx="1.5" fill="#117763"><title>679269694 · 微风 · 48.67 s，空中 0.73 s</title></rect>
+<rect x="733.263" y="109" height="12" width="4.740" rx="1.5" fill="#117763"><title>679269694 · 微风 · 52.44 s，空中 0.45 s</title></rect>
+<rect x="779.188" y="109" height="12" width="7.584" rx="1.5" fill="#117763"><title>679269694 · 微风 · 56.80 s，空中 0.72 s</title></rect>
+<rect x="840.176" y="109" height="12" width="3.476" rx="1.5" fill="#117763"><title>679269694 · 微风 · 62.59 s，空中 0.33 s</title></rect>
+<rect x="878.201" y="109" height="12" width="5.477" rx="1.5" fill="#117763"><title>679269694 · 微风 · 66.20 s，空中 0.52 s</title></rect>
+<rect x="925.707" y="109" height="12" width="5.267" rx="1.5" fill="#117763"><title>679269694 · 微风 · 70.71 s，空中 0.50 s</title></rect>
+<text x="149" y="144" font-size="14" fill="#506b9a" text-anchor="middle">静风</text>
+<path d="M181 139H971" stroke="#506b9a" opacity=".12"/>
+<text x="1057" y="144" font-size="15" fill="#506b9a" text-anchor="middle">12 / 6.72 s</text>
+<rect x="189.743" y="133" height="12" width="7.584" rx="1.5" fill="#506b9a"><title>679269694 · 静风 · 0.84 s，空中 0.72 s</title></rect>
+<rect x="242.620" y="133" height="12" width="8.111" rx="1.5" fill="#506b9a"><title>679269694 · 静风 · 5.86 s，空中 0.77 s</title></rect>
+<rect x="326.360" y="133" height="12" width="7.057" rx="1.5" fill="#506b9a"><title>679269694 · 静风 · 13.81 s，空中 0.67 s</title></rect>
+<rect x="390.297" y="133" height="12" width="6.215" rx="1.5" fill="#506b9a"><title>679269694 · 静风 · 19.88 s，空中 0.59 s</title></rect>
+<rect x="437.171" y="133" height="12" width="4.213" rx="1.5" fill="#506b9a"><title>679269694 · 静风 · 24.33 s，空中 0.40 s</title></rect>
+<rect x="572.945" y="133" height="12" width="4.635" rx="1.5" fill="#506b9a"><title>679269694 · 静风 · 37.22 s，空中 0.44 s</title></rect>
+<rect x="621.083" y="133" height="12" width="3.581" rx="1.5" fill="#506b9a"><title>679269694 · 静风 · 41.79 s，空中 0.34 s</title></rect>
+<rect x="693.552" y="133" height="12" width="3.897" rx="1.5" fill="#506b9a"><title>679269694 · 静风 · 48.67 s，空中 0.37 s</title></rect>
+<rect x="740.952" y="133" height="12" width="6.847" rx="1.5" fill="#506b9a"><title>679269694 · 静风 · 53.17 s，空中 0.65 s</title></rect>
+<rect x="800.676" y="133" height="12" width="7.689" rx="1.5" fill="#506b9a"><title>679269694 · 静风 · 58.84 s，空中 0.73 s</title></rect>
+<rect x="878.096" y="133" height="12" width="5.899" rx="1.5" fill="#506b9a"><title>679269694 · 静风 · 66.19 s，空中 0.56 s</title></rect>
+<rect x="925.812" y="133" height="12" width="5.056" rx="1.5" fill="#506b9a"><title>679269694 · 静风 · 70.72 s，空中 0.48 s</title></rect>
+<path d="M30 159H1110" stroke="#d1ded8" stroke-width="1"/>
+<text x="76" y="196" font-size="15" text-anchor="middle">1345831553</text>
+<text x="149" y="184" font-size="14" fill="#117763" text-anchor="middle">微风</text>
+<path d="M181 179H971" stroke="#117763" opacity=".12"/>
+<text x="1057" y="184" font-size="15" fill="#117763" text-anchor="middle">16 / 7.78 s</text>
+<rect x="188.689" y="173" height="12" width="4.951" rx="1.5" fill="#117763"><title>1345831553 · 微风 · 0.74 s，空中 0.47 s</title></rect>
+<rect x="238.617" y="173" height="12" width="4.108" rx="1.5" fill="#117763"><title>1345831553 · 微风 · 5.48 s，空中 0.39 s</title></rect>
+<rect x="307.295" y="173" height="12" width="4.635" rx="1.5" fill="#117763"><title>1345831553 · 微风 · 12.00 s，空中 0.44 s</title></rect>
+<rect x="371.127" y="173" height="12" width="5.372" rx="1.5" fill="#117763"><title>1345831553 · 微风 · 18.06 s，空中 0.51 s</title></rect>
+<rect x="405.255" y="173" height="12" width="7.373" rx="1.5" fill="#117763"><title>1345831553 · 微风 · 21.30 s，空中 0.70 s</title></rect>
+<rect x="448.441" y="173" height="12" width="5.899" rx="1.5" fill="#117763"><title>1345831553 · 微风 · 25.40 s，空中 0.56 s</title></rect>
+<rect x="496.789" y="173" height="12" width="8.427" rx="1.5" fill="#117763"><title>1345831553 · 微风 · 29.99 s，空中 0.80 s</title></rect>
+<rect x="560.937" y="173" height="12" width="7.268" rx="1.5" fill="#117763"><title>1345831553 · 微风 · 36.08 s，空中 0.69 s</title></rect>
+<rect x="600.543" y="173" height="12" width="2.423" rx="1.5" fill="#117763"><title>1345831553 · 微风 · 39.84 s，空中 0.23 s</title></rect>
+<rect x="642.044" y="173" height="12" width="3.265" rx="1.5" fill="#117763"><title>1345831553 · 微风 · 43.78 s，空中 0.31 s</title></rect>
+<rect x="673.223" y="173" height="12" width="4.003" rx="1.5" fill="#117763"><title>1345831553 · 微风 · 46.74 s，空中 0.38 s</title></rect>
+<rect x="727.048" y="173" height="12" width="1.369" rx="1.5" fill="#117763"><title>1345831553 · 微风 · 51.85 s，空中 0.13 s</title></rect>
+<rect x="754.751" y="173" height="12" width="4.951" rx="1.5" fill="#117763"><title>1345831553 · 微风 · 54.48 s，空中 0.47 s</title></rect>
+<rect x="814.053" y="173" height="12" width="3.792" rx="1.5" fill="#117763"><title>1345831553 · 微风 · 60.11 s，空中 0.36 s</title></rect>
+<rect x="857.977" y="173" height="12" width="5.899" rx="1.5" fill="#117763"><title>1345831553 · 微风 · 64.28 s，空中 0.56 s</title></rect>
+<rect x="906.325" y="173" height="12" width="8.216" rx="1.5" fill="#117763"><title>1345831553 · 微风 · 68.87 s，空中 0.78 s</title></rect>
+<text x="149" y="208" font-size="14" fill="#506b9a" text-anchor="middle">静风</text>
+<path d="M181 203H971" stroke="#506b9a" opacity=".12"/>
+<text x="1057" y="208" font-size="15" fill="#506b9a" text-anchor="middle">14 / 7.66 s</text>
+<rect x="188.689" y="197" height="12" width="4.845" rx="1.5" fill="#506b9a"><title>1345831553 · 静风 · 0.74 s，空中 0.46 s</title></rect>
+<rect x="251.679" y="197" height="12" width="5.688" rx="1.5" fill="#506b9a"><title>1345831553 · 静风 · 6.72 s，空中 0.54 s</title></rect>
+<rect x="307.505" y="197" height="12" width="5.056" rx="1.5" fill="#506b9a"><title>1345831553 · 静风 · 12.02 s，空中 0.48 s</title></rect>
+<rect x="371.127" y="197" height="12" width="8.111" rx="1.5" fill="#506b9a"><title>1345831553 · 静风 · 18.06 s，空中 0.77 s</title></rect>
+<rect x="427.901" y="197" height="12" width="8.953" rx="1.5" fill="#506b9a"><title>1345831553 · 静风 · 23.45 s，空中 0.85 s</title></rect>
+<rect x="496.579" y="197" height="12" width="4.951" rx="1.5" fill="#506b9a"><title>1345831553 · 静风 · 29.97 s，空中 0.47 s</title></rect>
+<rect x="543.768" y="197" height="12" width="7.057" rx="1.5" fill="#506b9a"><title>1345831553 · 静风 · 34.45 s，空中 0.67 s</title></rect>
+<rect x="596.961" y="197" height="12" width="4.213" rx="1.5" fill="#506b9a"><title>1345831553 · 静风 · 39.50 s，空中 0.40 s</title></rect>
+<rect x="656.580" y="197" height="12" width="3.897" rx="1.5" fill="#506b9a"><title>1345831553 · 静风 · 45.16 s，空中 0.37 s</title></rect>
+<rect x="726.943" y="197" height="12" width="3.265" rx="1.5" fill="#506b9a"><title>1345831553 · 静风 · 51.84 s，空中 0.31 s</title></rect>
+<rect x="766.759" y="197" height="12" width="7.163" rx="1.5" fill="#506b9a"><title>1345831553 · 静风 · 55.62 s，空中 0.68 s</title></rect>
+<rect x="813.948" y="197" height="12" width="5.267" rx="1.5" fill="#506b9a"><title>1345831553 · 静风 · 60.10 s，空中 0.50 s</title></rect>
+<rect x="857.661" y="197" height="12" width="6.952" rx="1.5" fill="#506b9a"><title>1345831553 · 静风 · 64.25 s，空中 0.66 s</title></rect>
+<rect x="906.325" y="197" height="12" width="5.267" rx="1.5" fill="#506b9a"><title>1345831553 · 静风 · 68.87 s，空中 0.50 s</title></rect>
+<path d="M30 223H1110" stroke="#d1ded8" stroke-width="1"/>
+<text x="76" y="260" font-size="15" text-anchor="middle">1966706389</text>
+<text x="149" y="248" font-size="14" fill="#117763" text-anchor="middle">微风</text>
+<path d="M181 243H971" stroke="#117763" opacity=".12"/>
+<text x="1057" y="248" font-size="15" fill="#117763" text-anchor="middle">5 / 3.15 s</text>
+<rect x="189.848" y="237" height="12" width="5.267" rx="1.5" fill="#117763"><title>1966706389 · 微风 · 0.85 s，空中 0.50 s</title></rect>
+<rect x="262.739" y="237" height="12" width="5.688" rx="1.5" fill="#117763"><title>1966706389 · 微风 · 7.77 s，空中 0.54 s</title></rect>
+<rect x="319.197" y="237" height="12" width="8.637" rx="1.5" fill="#117763"><title>1966706389 · 微风 · 13.13 s，空中 0.82 s</title></rect>
+<rect x="380.607" y="237" height="12" width="8.637" rx="1.5" fill="#117763"><title>1966706389 · 微风 · 18.96 s，空中 0.82 s</title></rect>
+<rect x="430.956" y="237" height="12" width="4.951" rx="1.5" fill="#117763"><title>1966706389 · 微风 · 23.74 s，空中 0.47 s</title></rect>
+<text x="149" y="272" font-size="14" fill="#506b9a" text-anchor="middle">静风</text>
+<path d="M181 267H971" stroke="#506b9a" opacity=".12"/>
+<text x="1057" y="272" font-size="15" fill="#506b9a" text-anchor="middle">15 / 8.39 s</text>
+<rect x="189.848" y="261" height="12" width="5.161" rx="1.5" fill="#506b9a"><title>1966706389 · 静风 · 0.85 s，空中 0.49 s</title></rect>
+<rect x="292.653" y="261" height="12" width="6.741" rx="1.5" fill="#506b9a"><title>1966706389 · 静风 · 10.61 s，空中 0.64 s</title></rect>
+<rect x="357.855" y="261" height="12" width="5.899" rx="1.5" fill="#506b9a"><title>1966706389 · 静风 · 16.80 s，空中 0.56 s</title></rect>
+<rect x="405.149" y="261" height="12" width="7.479" rx="1.5" fill="#506b9a"><title>1966706389 · 静风 · 21.29 s，空中 0.71 s</title></rect>
+<rect x="450.864" y="261" height="12" width="6.952" rx="1.5" fill="#506b9a"><title>1966706389 · 静风 · 25.63 s，空中 0.66 s</title></rect>
+<rect x="488.679" y="261" height="12" width="7.373" rx="1.5" fill="#506b9a"><title>1966706389 · 静风 · 29.22 s，空中 0.70 s</title></rect>
+<rect x="541.135" y="261" height="12" width="7.584" rx="1.5" fill="#506b9a"><title>1966706389 · 静风 · 34.20 s，空中 0.72 s</title></rect>
+<rect x="577.685" y="261" height="12" width="6.741" rx="1.5" fill="#506b9a"><title>1966706389 · 静风 · 37.67 s，空中 0.64 s</title></rect>
+<rect x="634.460" y="261" height="12" width="4.319" rx="1.5" fill="#506b9a"><title>1966706389 · 静风 · 43.06 s，空中 0.41 s</title></rect>
+<rect x="675.119" y="261" height="12" width="7.373" rx="1.5" fill="#506b9a"><title>1966706389 · 静风 · 46.92 s，空中 0.70 s</title></rect>
+<rect x="769.813" y="261" height="12" width="4.740" rx="1.5" fill="#506b9a"><title>1966706389 · 静风 · 55.91 s，空中 0.45 s</title></rect>
+<rect x="806.680" y="261" height="12" width="8.005" rx="1.5" fill="#506b9a"><title>1966706389 · 静风 · 59.41 s，空中 0.75 s</title></rect>
+<rect x="852.184" y="261" height="12" width="4.635" rx="1.5" fill="#506b9a"><title>1966706389 · 静风 · 63.73 s，空中 0.44 s</title></rect>
+<rect x="909.380" y="261" height="12" width="4.529" rx="1.5" fill="#506b9a"><title>1966706389 · 静风 · 69.16 s，空中 0.43 s</title></rect>
+<rect x="970.052" y="261" height="12" width="0.948" rx="1.5" fill="#506b9a"><title>1966706389 · 静风 · 74.92 s，空中 0.09 s</title></rect>
+<path d="M30 287H1110" stroke="#d1ded8" stroke-width="1"/>
+<text x="76" y="324" font-size="15" text-anchor="middle">3751473719</text>
+<text x="149" y="312" font-size="14" fill="#117763" text-anchor="middle">微风</text>
+<path d="M181 307H971" stroke="#117763" opacity=".12"/>
+<text x="1057" y="312" font-size="15" fill="#117763" text-anchor="middle">15 / 8.49 s</text>
+<rect x="190.901" y="301" height="12" width="6.215" rx="1.5" fill="#117763"><title>3751473719 · 微风 · 0.95 s，空中 0.59 s</title></rect>
+<rect x="251.995" y="301" height="12" width="8.743" rx="1.5" fill="#117763"><title>3751473719 · 微风 · 6.75 s，空中 0.83 s</title></rect>
+<rect x="314.247" y="301" height="12" width="4.529" rx="1.5" fill="#117763"><title>3751473719 · 微风 · 12.66 s，空中 0.43 s</title></rect>
+<rect x="344.583" y="301" height="12" width="8.216" rx="1.5" fill="#117763"><title>3751473719 · 微风 · 15.54 s，空中 0.78 s</title></rect>
+<rect x="405.887" y="301" height="12" width="4.951" rx="1.5" fill="#117763"><title>3751473719 · 微风 · 21.36 s，空中 0.47 s</title></rect>
+<rect x="446.545" y="301" height="12" width="5.267" rx="1.5" fill="#117763"><title>3751473719 · 微风 · 25.22 s，空中 0.50 s</title></rect>
+<rect x="505.848" y="301" height="12" width="5.583" rx="1.5" fill="#117763"><title>3751473719 · 微风 · 30.85 s，空中 0.53 s</title></rect>
+<rect x="548.929" y="301" height="12" width="6.320" rx="1.5" fill="#117763"><title>3751473719 · 微风 · 34.94 s，空中 0.60 s</title></rect>
+<rect x="653.209" y="301" height="12" width="6.741" rx="1.5" fill="#117763"><title>3751473719 · 微风 · 44.84 s，空中 0.64 s</title></rect>
+<rect x="693.868" y="301" height="12" width="4.635" rx="1.5" fill="#117763"><title>3751473719 · 微风 · 48.70 s，空中 0.44 s</title></rect>
+<rect x="750.537" y="301" height="12" width="5.267" rx="1.5" fill="#117763"><title>3751473719 · 微风 · 54.08 s，空中 0.50 s</title></rect>
+<rect x="814.053" y="301" height="12" width="2.844" rx="1.5" fill="#117763"><title>3751473719 · 微风 · 60.11 s，空中 0.27 s</title></rect>
+<rect x="864.297" y="301" height="12" width="6.425" rx="1.5" fill="#117763"><title>3751473719 · 微风 · 64.88 s，空中 0.61 s</title></rect>
+<rect x="903.587" y="301" height="12" width="6.952" rx="1.5" fill="#117763"><title>3751473719 · 微风 · 68.61 s，空中 0.66 s</title></rect>
+<rect x="959.413" y="301" height="12" width="6.741" rx="1.5" fill="#117763"><title>3751473719 · 微风 · 73.91 s，空中 0.64 s</title></rect>
+<text x="149" y="336" font-size="14" fill="#506b9a" text-anchor="middle">静风</text>
+<path d="M181 331H971" stroke="#506b9a" opacity=".12"/>
+<text x="1057" y="336" font-size="15" fill="#506b9a" text-anchor="middle">15 / 8.27 s</text>
+<rect x="190.901" y="325" height="12" width="7.479" rx="1.5" fill="#506b9a"><title>3751473719 · 静风 · 0.95 s，空中 0.71 s</title></rect>
+<rect x="238.617" y="325" height="12" width="7.900" rx="1.5" fill="#506b9a"><title>3751473719 · 静风 · 5.48 s，空中 0.75 s</title></rect>
+<rect x="289.072" y="325" height="12" width="4.951" rx="1.5" fill="#506b9a"><title>3751473719 · 静风 · 10.27 s，空中 0.47 s</title></rect>
+<rect x="343.319" y="325" height="12" width="6.847" rx="1.5" fill="#506b9a"><title>3751473719 · 静风 · 15.42 s，空中 0.65 s</title></rect>
+<rect x="405.887" y="325" height="12" width="3.476" rx="1.5" fill="#506b9a"><title>3751473719 · 静风 · 21.36 s，空中 0.33 s</title></rect>
+<rect x="446.440" y="325" height="12" width="6.531" rx="1.5" fill="#506b9a"><title>3751473719 · 静风 · 25.21 s，空中 0.62 s</title></rect>
+<rect x="505.743" y="325" height="12" width="3.055" rx="1.5" fill="#506b9a"><title>3751473719 · 静风 · 30.84 s，空中 0.29 s</title></rect>
+<rect x="548.824" y="325" height="12" width="6.952" rx="1.5" fill="#506b9a"><title>3751473719 · 静风 · 34.93 s，空中 0.66 s</title></rect>
+<rect x="653.315" y="325" height="12" width="5.056" rx="1.5" fill="#506b9a"><title>3751473719 · 静风 · 44.85 s，空中 0.48 s</title></rect>
+<rect x="693.657" y="325" height="12" width="6.004" rx="1.5" fill="#506b9a"><title>3751473719 · 静风 · 48.68 s，空中 0.57 s</title></rect>
+<rect x="750.432" y="325" height="12" width="6.952" rx="1.5" fill="#506b9a"><title>3751473719 · 静风 · 54.07 s，空中 0.66 s</title></rect>
+<rect x="821.637" y="325" height="12" width="1.369" rx="1.5" fill="#506b9a"><title>3751473719 · 静风 · 60.83 s，空中 0.13 s</title></rect>
+<rect x="853.448" y="325" height="12" width="6.004" rx="1.5" fill="#506b9a"><title>3751473719 · 静风 · 63.85 s，空中 0.57 s</title></rect>
+<rect x="902.849" y="325" height="12" width="8.532" rx="1.5" fill="#506b9a"><title>3751473719 · 静风 · 68.54 s，空中 0.81 s</title></rect>
+<rect x="959.413" y="325" height="12" width="6.004" rx="1.5" fill="#506b9a"><title>3751473719 · 静风 · 73.91 s，空中 0.57 s</title></rect>
+<path d="M30 351H1110" stroke="#d1ded8" stroke-width="1"/>
+<text x="76" y="388" font-size="15" text-anchor="middle">3797734093</text>
+<text x="149" y="376" font-size="14" fill="#117763" text-anchor="middle">微风</text>
+<path d="M181 371H971" stroke="#117763" opacity=".12"/>
+<text x="1057" y="376" font-size="15" fill="#117763" text-anchor="middle">13 / 6.99 s</text>
+<rect x="188.584" y="365" height="12" width="6.636" rx="1.5" fill="#117763"><title>3797734093 · 微风 · 0.73 s，空中 0.63 s</title></rect>
+<rect x="261.053" y="365" height="12" width="7.795" rx="1.5" fill="#117763"><title>3797734093 · 微风 · 7.61 s，空中 0.74 s</title></rect>
+<rect x="314.036" y="365" height="12" width="3.476" rx="1.5" fill="#117763"><title>3797734093 · 微风 · 12.64 s，空中 0.33 s</title></rect>
+<rect x="366.597" y="365" height="12" width="6.636" rx="1.5" fill="#117763"><title>3797734093 · 微风 · 17.63 s，空中 0.61 s</title></rect>
+<rect x="413.576" y="365" height="12" width="6.320" rx="1.5" fill="#117763"><title>3797734093 · 微风 · 22.09 s，空中 0.60 s</title></rect>
+<rect x="457.816" y="365" height="12" width="8.111" rx="1.5" fill="#117763"><title>3797734093 · 微风 · 26.29 s，空中 0.77 s</title></rect>
+<rect x="557.145" y="365" height="12" width="3.581" rx="1.5" fill="#117763"><title>3797734093 · 微风 · 35.72 s，空中 0.34 s</title></rect>
+<rect x="608.548" y="365" height="12" width="4.003" rx="1.5" fill="#117763"><title>3797734093 · 微风 · 40.60 s，空中 0.38 s</title></rect>
+<rect x="705.876" y="365" height="12" width="6.636" rx="1.5" fill="#117763"><title>3797734093 · 微风 · 49.84 s，空中 0.63 s</title></rect>
+<rect x="742.005" y="365" height="12" width="5.267" rx="1.5" fill="#117763"><title>3797734093 · 微风 · 53.27 s，空中 0.50 s</title></rect>
+<rect x="808.576" y="365" height="12" width="5.583" rx="1.5" fill="#117763"><title>3797734093 · 微风 · 59.59 s，空中 0.53 s</title></rect>
+<rect x="884.837" y="365" height="12" width="4.213" rx="1.5" fill="#117763"><title>3797734093 · 微风 · 66.83 s，空中 0.40 s</title></rect>
+<rect x="950.144" y="365" height="12" width="5.583" rx="1.5" fill="#117763"><title>3797734093 · 微风 · 73.03 s，空中 0.53 s</title></rect>
+<text x="149" y="400" font-size="14" fill="#506b9a" text-anchor="middle">静风</text>
+<path d="M181 395H971" stroke="#506b9a" opacity=".12"/>
+<text x="1057" y="400" font-size="15" fill="#506b9a" text-anchor="middle">12 / 6.95 s</text>
+<rect x="188.689" y="389" height="12" width="6.215" rx="1.5" fill="#506b9a"><title>3797734093 · 静风 · 0.74 s，空中 0.59 s</title></rect>
+<rect x="260.948" y="389" height="12" width="8.216" rx="1.5" fill="#506b9a"><title>3797734093 · 静风 · 7.60 s，空中 0.78 s</title></rect>
+<rect x="300.343" y="389" height="12" width="5.372" rx="1.5" fill="#506b9a"><title>3797734093 · 静风 · 11.34 s，空中 0.51 s</title></rect>
+<rect x="343.213" y="389" height="12" width="6.215" rx="1.5" fill="#506b9a"><title>3797734093 · 静风 · 15.41 s，空中 0.59 s</title></rect>
+<rect x="436.117" y="389" height="12" width="5.056" rx="1.5" fill="#506b9a"><title>3797734093 · 静风 · 24.23 s，空中 0.48 s</title></rect>
+<rect x="468.349" y="389" height="12" width="4.424" rx="1.5" fill="#506b9a"><title>3797734093 · 静风 · 27.29 s，空中 0.42 s</title></rect>
+<rect x="573.893" y="389" height="12" width="9.059" rx="1.5" fill="#506b9a"><title>3797734093 · 静风 · 37.31 s，空中 0.86 s</title></rect>
+<rect x="705.665" y="389" height="12" width="7.057" rx="1.5" fill="#506b9a"><title>3797734093 · 静风 · 49.82 s，空中 0.67 s</title></rect>
+<rect x="742.005" y="389" height="12" width="5.161" rx="1.5" fill="#506b9a"><title>3797734093 · 静风 · 53.27 s，空中 0.49 s</title></rect>
+<rect x="799.833" y="389" height="12" width="4.108" rx="1.5" fill="#506b9a"><title>3797734093 · 静风 · 58.76 s，空中 0.39 s</title></rect>
+<rect x="884.943" y="389" height="12" width="4.845" rx="1.5" fill="#506b9a"><title>3797734093 · 静风 · 66.84 s，空中 0.46 s</title></rect>
+<rect x="950.144" y="389" height="12" width="7.479" rx="1.5" fill="#506b9a"><title>3797734093 · 静风 · 73.03 s，空中 0.71 s</title></rect>
+<path d="M30 415H1110" stroke="#d1ded8" stroke-width="1"/>
+<text x="76" y="452" font-size="15" text-anchor="middle">4064653977</text>
+<text x="149" y="440" font-size="14" fill="#117763" text-anchor="middle">微风</text>
+<path d="M181 435H971" stroke="#117763" opacity=".12"/>
+<text x="1057" y="440" font-size="15" fill="#117763" text-anchor="middle">12 / 6.45 s</text>
+<rect x="224.819" y="429" height="12" width="3.476" rx="1.5" fill="#117763"><title>4064653977 · 微风 · 4.17 s，空中 0.33 s</title></rect>
+<rect x="270.533" y="429" height="12" width="7.584" rx="1.5" fill="#117763"><title>4064653977 · 微风 · 8.51 s，空中 0.72 s</title></rect>
+<rect x="312.035" y="429" height="12" width="4.951" rx="1.5" fill="#117763"><title>4064653977 · 微风 · 12.45 s，空中 0.47 s</title></rect>
+<rect x="386.400" y="429" height="12" width="7.268" rx="1.5" fill="#117763"><title>4064653977 · 微风 · 19.51 s，空中 0.69 s</title></rect>
+<rect x="440.752" y="429" height="12" width="6.320" rx="1.5" fill="#117763"><title>4064653977 · 微风 · 24.67 s，空中 0.60 s</title></rect>
+<rect x="527.863" y="429" height="12" width="5.688" rx="1.5" fill="#117763"><title>4064653977 · 微风 · 32.94 s，空中 0.54 s</title></rect>
+<rect x="587.165" y="429" height="12" width="6.636" rx="1.5" fill="#117763"><title>4064653977 · 微风 · 38.57 s，空中 0.63 s</title></rect>
+<rect x="665.533" y="429" height="12" width="8.111" rx="1.5" fill="#117763"><title>4064653977 · 微风 · 46.01 s，空中 0.76 s</title></rect>
+<rect x="716.620" y="429" height="12" width="3.160" rx="1.5" fill="#117763"><title>4064653977 · 微风 · 50.86 s，空中 0.30 s</title></rect>
+<rect x="752.328" y="429" height="12" width="3.581" rx="1.5" fill="#117763"><title>4064653977 · 微风 · 54.25 s，空中 0.34 s</title></rect>
+<rect x="820.163" y="429" height="12" width="5.267" rx="1.5" fill="#117763"><title>4064653977 · 微风 · 60.69 s，空中 0.50 s</title></rect>
+<rect x="897.688" y="429" height="12" width="6.004" rx="1.5" fill="#117763"><title>4064653977 · 微风 · 68.05 s，空中 0.57 s</title></rect>
+<text x="149" y="464" font-size="14" fill="#506b9a" text-anchor="middle">静风</text>
+<path d="M181 459H971" stroke="#506b9a" opacity=".12"/>
+<text x="1057" y="464" font-size="15" fill="#506b9a" text-anchor="middle">3 / 1.69 s</text>
+<rect x="224.713" y="453" height="12" width="5.899" rx="1.5" fill="#506b9a"><title>4064653977 · 静风 · 4.16 s，空中 0.56 s</title></rect>
+<rect x="270.533" y="453" height="12" width="8.953" rx="1.5" fill="#506b9a"><title>4064653977 · 静风 · 8.51 s，空中 0.84 s</title></rect>
+<rect x="312.351" y="453" height="12" width="3.055" rx="1.5" fill="#506b9a"><title>4064653977 · 静风 · 12.48 s，空中 0.29 s</title></rect>
+<path d="M30 479H1110" stroke="#d1ded8" stroke-width="1"/>
+<text x="32" y="522" font-size="15" fill="#47605c">虚线分隔三个 25 秒窗口。每一色段表示一次飞行，合并 80 ms 内的短暂停顿。右栏只累计符合飞行条件的时间。</text>
+</g></svg>

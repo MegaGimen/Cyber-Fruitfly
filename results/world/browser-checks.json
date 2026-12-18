@@ -1,0 +1,219 @@
+{
+  "platform": "Chromium 146.0.7680.153, Linux x86_64",
+  "units": {
+    "tick": "10 ms",
+    "x": "mm",
+    "y": "mm",
+    "thoraxHeight": "mm",
+    "bodyTemperature": "degC"
+  },
+  "blankWorker": {
+    "seed": 495,
+    "ticks": 1200,
+    "starts": [
+      79,
+      447,
+      815
+    ],
+    "airTicks": 171,
+    "invertedTicks": 0,
+    "spikes": 1957462,
+    "ttmPulses": [
+      3,
+      3
+    ]
+  },
+  "interfaceExports": [
+    {
+      "takeoffTicks": [
+        79,
+        447
+      ],
+      "foodIntake": 0,
+      "sips": 0,
+      "lastSwallow": null,
+      "mouthVolume": 0,
+      "jumpPulses": [
+        2,
+        2
+      ],
+      "jumpActivation": [
+        0.004593857014305459,
+        0.005186233307999844
+      ],
+      "up": 0.8733748061333949,
+      "x": 28.923600634111022,
+      "y": 17.80973238601883,
+      "thoraxHeight": 12.63272002383966,
+      "bodyTemperature": 25.04778180139607,
+      "hunger": 0.992620119484807,
+      "energy": 0.5799178909553213,
+      "h": {
+        "insulin": 0.31451900677132105,
+        "akh": 0.4561832080173141,
+        "tyramine": 0.5288253307409494,
+        "dh31": 0,
+        "sp": 0,
+        "satiety": 0,
+        "load": 0
+      },
+      "cns": {
+        "clock": 45200,
+        "fired": 274,
+        "motor": 32,
+        "sensory": 143,
+        "edges": 132212,
+        "total": 739879,
+        "wingSpikes": 6914,
+        "gfcSpikes": 4,
+        "jumpSpikes": 14,
+        "active": 9914,
+        "mn": 0,
+        "ifm": 0.3069859406678006,
+        "legSignal": 1.543231147754667,
+        "dm1": 0
+      },
+      "label": "blank",
+      "scene": "空白对照",
+      "seed": 495,
+      "condition": "intact",
+      "mode": "full",
+      "jump": "tdt",
+      "tick": 452,
+      "seconds": 4.5200000000000005,
+      "initialEnergy": 0.58,
+      "initialPortion": null,
+      "remaining": [],
+      "poseSHA256": "9ddf44c2b280cd198e58a0c4dd5672e1ca8481da73b276042570917eb67013d9"
+    },
+    {
+      "takeoffTicks": [
+        57,
+        356
+      ],
+      "foodIntake": 0.01,
+      "sips": 1,
+      "lastSwallow": 654,
+      "mouthVolume": 0,
+      "jumpPulses": [
+        2,
+        2
+      ],
+      "jumpActivation": [
+        4.469714935803757e-157,
+        4.5570014007064064e-157
+      ],
+      "up": 0.9939549488190605,
+      "x": 22.63294887432985,
+      "y": 8.48471793231616,
+      "thoraxHeight": 1.239192520783291,
+      "bodyTemperature": 25.063724101575325,
+      "hunger": 0.9991615784333796,
+      "energy": 0.580293030234709,
+      "h": {
+        "insulin": 0.3143544661581015,
+        "akh": 0.45598502194515816,
+        "tyramine": 0.5287560159189213,
+        "dh31": 0.0005041149796389693,
+        "sp": 0,
+        "satiety": 0,
+        "load": 0
+      },
+      "cns": {
+        "clock": 65500,
+        "fired": 1076,
+        "motor": 8,
+        "sensory": 848,
+        "edges": 203784,
+        "total": 987153,
+        "wingSpikes": 9922,
+        "gfcSpikes": 4,
+        "jumpSpikes": 23,
+        "active": 10578,
+        "mn": 0,
+        "ifm": 1.401298464324817e-45,
+        "legSignal": 3.299502885181443,
+        "dm1": 1
+      },
+      "label": "ingestion",
+      "scene": "单侧果香",
+      "seed": 495,
+      "condition": "intact",
+      "mode": "full",
+      "jump": "tdt",
+      "tick": 655,
+      "seconds": 6.55,
+      "initialEnergy": 0.58,
+      "initialPortion": 0.01,
+      "remaining": [
+        0
+      ],
+      "poseSHA256": "92bb0b747989d42135bd9b7c9a89ac6745d06422dffd8abc54572ce67c7da359"
+    },
+    {
+      "takeoffTicks": [
+        57,
+        356,
+        830
+      ],
+      "foodIntake": 0.01,
+      "sips": 1,
+      "lastSwallow": 654,
+      "mouthVolume": 0,
+      "jumpPulses": [
+        3,
+        3
+      ],
+      "jumpActivation": [
+        0.0023861791828426117,
+        0.002182767976481971
+      ],
+      "up": 0.8175919785387887,
+      "x": 23.624643444904358,
+      "y": 11.115450107274455,
+      "thoraxHeight": 13.64970336605027,
+      "bodyTemperature": 25.066267279880126,
+      "hunger": 0.9983911298284924,
+      "energy": 0.5802716756156637,
+      "h": {
+        "insulin": 0.33405792344578766,
+        "akh": 0.44296030799004116,
+        "tyramine": 0.542063196054226,
+        "dh31": 0.008196298167486668,
+        "sp": 0,
+        "satiety": 0,
+        "load": 0
+      },
+      "cns": {
+        "clock": 83500,
+        "fired": 488,
+        "motor": 43,
+        "sensory": 322,
+        "edges": 123346,
+        "total": 1283097,
+        "wingSpikes": 10444,
+        "gfcSpikes": 4,
+        "jumpSpikes": 24,
+        "active": 10581,
+        "mn": 0,
+        "ifm": 0.2678166698509206,
+        "legSignal": 0.7613692261028164,
+        "dm1": 0.5
+      },
+      "label": "departure",
+      "scene": "单侧果香",
+      "seed": 495,
+      "condition": "intact",
+      "mode": "full",
+      "jump": "tdt",
+      "tick": 835,
+      "seconds": 8.35,
+      "initialEnergy": 0.58,
+      "initialPortion": 0.01,
+      "remaining": [
+        0
+      ],
+      "poseSHA256": "f8f8bffc7a679b8b62cd8dd4a21f9d5b256db4e1481c13f348f8b85dfe96f2ae"
+    }
+  ]
+}

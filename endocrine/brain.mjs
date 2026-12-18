@@ -105,10 +105,11 @@ export class Brain{
   const receptor=va(uniform(net.scent,live(cut,'pheromone')*s.social))
   const pC=pher(receptor)
   lp('chem',mean(pC)*2.75,.055)
-  const sweet=s.sweet*live(cut,'taste')
+  const sweet=this.environment?this.environment.taste(s,cut):s.sweet*live(cut,'taste')
   lp('gustatory',sweet,.018)
   lp('tyrR',fire(.85*this.akhr+.35*this.pn+.6*this.gustatory-.81*h.tyramine-.5*this.ast,.12,9),.064)
-  lp('hunger',fire(.9*this.akhr+.8*this.tyrR-.48*this.ast,.57,8),.07)
+  const stretch=s.native&&!cut.Piezo?fire(s.crop,.36,18):0
+  lp('hunger',fire(-.96*stretch+.9*this.akhr+.8*this.tyrR-.48*this.ast,.57,8),.07)
   const tasteIn=taste.map(w=>tanh(.05*w*this.gustatory))
   this.rawMN9=clamp(sum(net.taste[1].w.map(w=>dot(w,tasteIn)))/10)
   const {lc,v}=this
@@ -136,11 +137,11 @@ export class Brain{
   lp('contact',s.touch,.052)
   // Abdominal opposing populations. Contact recruits persistent excitation and slower inhibition.
   lp('copDA',this.male*this.pressure*(.6+.4*this.dopamine),.075)
-  lp('copGABA',live(cut,'copGABA')*this.male*this.pressure,1.06)
+  lp('copGABA',live(cut,'copGABA')*this.male*this.pressure,s.native?680:1.06)
   // Abdominal corazonin and downstream serotonergic output are functional
   // populations. Do not substitute the brain's CRZ01/02 or a release event.
-  lp('vCrz',this.male*live(cut,'vCrz')*this.pressure,.39)
-  lp('ssft',live(cut,'ssft')*this.pressure*this.vCrz*fire(this.vCrz,.63,18),.095)
+  lp('vCrz',this.male*live(cut,'vCrz')*this.pressure,s.native?280:.39)
+  lp('ssft',live(cut,'ssft')*this.pressure*this.vCrz*fire(this.vCrz,.63,18),s.native?95:.095)
   lp('release',this.male*fire(1.5*this.copGABA-.62*this.copDA,.55,18),.072)
   // Female-specific v783 circuit. No numeric ID is ever shared with the male graph.
   // SP receptor occupancy rather than a linear decrement of ascending excitation.
@@ -167,10 +168,13 @@ export class Brain{
   this.gf=mean(this.wings.gf)
   this.jump=mean(this.wings.jump)
   lp('alarm',clamp(1.95*this.wings.startle+this.alarm*.81),.046)
-  lp('mn',live(cut,'MN9')*this.rawMN9*fire(this.hunger+.48*this.mn-.8*this.ovi-.9*this.alarm-.25*this.ast,.32,12),.035)
-  this.mouth.update(this.gustatory,this.mn,cut)
+  lp('mn',live(cut,'MN9')*this.rawMN9*fire(this.hunger+.48*this.mn-.64*stretch-.8*this.ovi-.9*this.alarm-.25*this.ast,.32,12),.035)
+  this.mouth.update(this.gustatory,this.mn,cut,s.oral)
   this.feeding.update(s,this.mouth.pump,cut)
-  lp('songMotor',fire(this.pip*2+this.contact*.86-this.pressure-1.5*this.alarm,1.01,14)*this.pip,.07)
+  const field=this.environment
+  if(field)field.songAdapt+=.017*(this.songMotor-field.songAdapt)
+  const adaptation=field?3.1*field.songAdapt-.58*this.songMotor:0
+  lp('songMotor',fire(this.pip*2+this.contact*.86-(s.native?3.8:1)*this.pressure-1.5*this.alarm-adaptation,1.01,14)*this.pip,.07)
   lp('mate',fire(1.6*this.songMotor+this.contact-.9*this.alarm-1.6*this.pressure-2*this.release,1.22,13)*this.male,.22)
   const patchSeek=clamp(this.eggSignal*1.9-1.1*this.oviIN)
   lp('food',tanh(this.pn*20)*clamp(this.hunger+patchSeek),.058)
@@ -181,27 +185,36 @@ export class Brain{
   lp('wander',s.diffuse,.16)
   lp('fatigue',this.advance,2.8)
   lp('rest',fire(this.fatigue-1.3*this.spontaneous-this.goal-this.food,.79,15),.13)
-  const antennal=mean(jo(uniform(M.groom,s.dust)))
+  const antennal=s.native?1.63*s.groomReflex:mean(jo(uniform(M.groom,s.dust)))
   lp('grooming',live(cut,'groom')*fire(antennal+this.rest*.56-this.goal-this.food-2*this.alarm,.86,16),.11)
-  const off=-mean(offPath(uniform(M.halt[0],this.gustatory)))
+  const off=-mean(offPath(uniform(M.halt[0],this.environment?.segment??this.gustatory)))
   lp('halt',live(cut,'halt')*off*clamp(this.mn*2.5+this.ovi*2),.027)
-  lp('brake',clamp(this.halt+this.grooming+this.rest+2*this.vpo+3*this.songMotor+this.pressure+this.ovi),.03)
+  const impact=s.native?this.contact*(.7+.45*this.P1):0
+  // Singing commonly coexists with locomotion. Preserve deceleration
+  // without stopping the leg rhythm for the duration of the bout.
+  const songBrake=field?.36*this.songMotor+.52*this.vpo:2*this.vpo+3*this.songMotor
+  lp('brake',clamp(impact+this.halt+this.grooming+this.rest+songBrake+this.pressure+this.ovi),.03)
+  const m=this.environment
+  if(m){m.sense(s,cut);m.premotor(this,s,cut);this.legs.tempo=s.tempo}
   const wall=s.wallR-s.wallL
-  const avoid=cut.blind?0:tanh(4*wall+1.3*this.wander*s.front)*max(s.wallL,s.wallR,s.front)
+  const avoid=cut.blind?0:tanh(4*wall+1.3*this.wander*s.front+(m?2*m.bias:0))*max(s.wallL,s.wallR,s.front)
   // Optional mushroom-body output. The arena never passes an odor ID or chosen action.
   const recall=this.memory?.sample(s,h,cut,dt)??0
   const wind=this.compass.step(s,this.pn,cut)
   const persistence=this.compass.confidence
   const steering=(1+.32*this.compass.turnGain)*wind*(.12+.88*this.hunger)
-  const orientation=live(cut,'DNa02')*(recall+this.food*tanh(560*this.olf)*(1-.62*persistence)+steering+this.goal*this.visual)
+  const orientation=live(cut,'DNa02')*(recall+this.food*tanh((m?2120:560)*this.olf)*(1-.62*persistence)+steering+this.goal*this.visual)
   const explore=this.wander*1.34*exp(-5*(this.food+this.goal))
-  const direction=orientation*(1-abs(avoid))+1.4*avoid+explore
+  const direction=m
+   ? (orientation*m.steerGain+(cut.DNa02?0:m.turn+1.45*m.sugarTurn)+m.explore)*(1-abs(avoid))+1.55*avoid
+   : orientation*(1-abs(avoid))+1.4*avoid+explore
   lp('turnL',rectify(direction),.028);lp('turnR',rectify(-direction),.028)
   this.steer=tanh(this.turnL-this.turnR)
-  const search=.51+.16*this.akhr+.08*this.spontaneous
-  lp('advance',live(cut,'walk')*clamp((search+.55*this.goal+.39*this.food)*(1-this.brake)+this.alarm),.044)
-  lp('landing',clamp(this.contact+this.brake+fire(this.pn,.65)*this.food+.6*this.wings.reach),.038)
+  const search=(.51+.16*this.akhr+.08*this.spontaneous)*(m?m.vigor:1)
+  lp('advance',live(cut,'walk')*clamp((search+.55*this.goal+.39*this.food)*(1-this.brake)*(m?1-m.brake:1)+this.alarm),.044)
+  lp('landing',clamp(this.contact+this.brake+(m?m.landing:0)+fire(this.pn,.65)*this.food+.6*this.wings.reach),.038)
   this.wings.recruit(this,s,cut)
+  if(s.native)this.jump=mean(this.wings.jump)
   this.wings.thoracic(cut)
   this.flight=mean(this.wings.drive)
   this.power=mean(this.wings.power.rate)
@@ -209,7 +222,10 @@ export class Brain{
   this.legs.postureDrive(this.wings.long,cut)
   this.legs.landingDrive(this.wings.land)
   const ground=s.pads??clamp(s.foot+mean(this.legs.extension)*.2)
-  this.legs.update(this.advance,this.turnL,this.turnR,ground,cut)
+  // MDN/LBL40 can recruit the leg network even when the forward
+  // drive is inhibited. This shared rhythm input is a hypothesis.
+  const reverse=m&&!cut.walk&&!cut.reverseDrive?mean(this.legs.rev):0
+  this.legs.update(clamp(this.advance+1.1*reverse),this.turnL,this.turnR,ground,cut)
   this.phase=this.legs.phase[0]
   this.activity=this.legs.activity
   lp('eject',this.ovi*(1-this.alarm)*(1-this.pressure),.1)

@@ -1,0 +1,42 @@
+{
+  "agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/146.0.0.0 Safari/537.36",
+  "inputs": {
+    "reset": 4,
+    "seed": 495,
+    "epoch": 1,
+    "whole": true,
+    "tdt": true,
+    "frontAdapt": true,
+    "grip": "feedback",
+    "cut": "intact",
+    "energy": 0.58
+  },
+  "starts": [
+    79,
+    447,
+    815
+  ],
+  "airTicks": 163,
+  "spikes": 1985545,
+  "pulses": [
+    3,
+    3
+  ],
+  "digest": "61a2548febeb4929f648857298db751e2be4d6187df75000d8665f5c5d4c3004",
+  "ui": {
+    "tick": 452,
+    "sha256": "a0782ca855fb8a6085fa8daee2beeedd5426bb53b7f57c953db28e09e0c1a1e5",
+    "spikes": 274,
+    "motor": 32,
+    "takeoffTicks": [
+      79,
+      447
+    ],
+    "front": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

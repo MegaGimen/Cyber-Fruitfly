@@ -1,0 +1,174 @@
+{
+  "source": "MaleCNS v1.0, Traced",
+  "creators": "Janelia FlyEM, Google Research and collaborators",
+  "sourceUrl": "https://male-cns.janelia.org/",
+  "citation": "https://doi.org/10.1016/j.cell.2026.08.015",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "changes": "Traced induced graph in shared CSR order. Edges sorted by target, delta and variable-length encoded. Transmitter sign estimates via Lulzx/fly-brain.",
+  "n": 165122,
+  "edges": 25563197,
+  "contacts": 124025046,
+  "singles": 10292924,
+  "digest": "9c35807261d5f2e84c25307bf89762d3250ab5276737ab23348db11c069d9e9a",
+  "nodes": {
+    "file": "nodes-2b85e3c9a4af.gz",
+    "bytes": 687388,
+    "sha256": "2b85e3c9a4af1f5fff607e9fe11f600a7cb5d561228468891adac772c5d9730a",
+    "raw": 2311724,
+    "contentHash": "dbf3af93dbcbaed75b7843fd74f9e35d3f4d96ad08c9bbc755a8690a9db7246e"
+  },
+  "parts": [
+    {
+      "first": 0,
+      "after": 1914,
+      "edges": 1800574,
+      "file": "part00-d1adee8500a9.gz",
+      "bytes": 2778398,
+      "sha256": "d1adee8500a9bff15c03a37e19e2cf852798f2930dd7eb37f4072b8b97d175c1",
+      "raw": 3966987,
+      "contentHash": "aa199c3d58c5e08f59d75b25daea7f9ad932ccb08b810511113a42fc2bf7a7f4"
+    },
+    {
+      "first": 1914,
+      "after": 6182,
+      "edges": 1800007,
+      "file": "part01-ae3574798415.gz",
+      "bytes": 3134327,
+      "sha256": "ae35747984152657a5bdd29e14a9aca062694609168f3be98e837d192c4a29b0",
+      "raw": 4292391,
+      "contentHash": "20da9989f3533630182663b07c2dac60019b644dfc99e7b67bc6db3f92b90cc9"
+    },
+    {
+      "first": 6182,
+      "after": 12520,
+      "edges": 1800654,
+      "file": "part02-bf134f3ceee7.gz",
+      "bytes": 3297119,
+      "sha256": "bf134f3ceee79d426e933dc9f2cf6691790614609356a6d0cf6d55e1afd9ec26",
+      "raw": 4494789,
+      "contentHash": "750845d898345ed31e0806615399f6388439af51597cf1abe0150cd7d856e1b4"
+    },
+    {
+      "first": 12520,
+      "after": 20981,
+      "edges": 1800146,
+      "file": "part03-46ab8ece2bf6.gz",
+      "bytes": 3406340,
+      "sha256": "46ab8ece2bf631194312967f98ea6009e06c837633d0c012789d87d54844f6c7",
+      "raw": 4644456,
+      "contentHash": "c66419f2d53ec7fe78637e575c48e14b6e613f44cb5b55861e3d090c194f6d68"
+    },
+    {
+      "first": 20981,
+      "after": 31242,
+      "edges": 1800098,
+      "file": "part04-588438ffc0d9.gz",
+      "bytes": 3509097,
+      "sha256": "588438ffc0d9580477a140d7cc234166a41d88e14a94d548cb513924e8c5504e",
+      "raw": 4784947,
+      "contentHash": "c7ba3a98b6669cb3abce8e0816df69b5f1b5e11734668f06da863d187d07a5ca"
+    },
+    {
+      "first": 31242,
+      "after": 42448,
+      "edges": 1800253,
+      "file": "part05-d2a2556c9835.gz",
+      "bytes": 3584460,
+      "sha256": "d2a2556c9835027cc2d51e86fc8cefc66ef3bdb616178beff0e3e311535d53bd",
+      "raw": 4889254,
+      "contentHash": "1e27392b7770f481e480ae65d5e776d4323dd0dbaaf6743030430d366f9de1fd"
+    },
+    {
+      "first": 42448,
+      "after": 54734,
+      "edges": 1800061,
+      "file": "part06-6db349bd221f.gz",
+      "bytes": 3617681,
+      "sha256": "6db349bd221fecf984ac7278c83f089e3f6353648251afe2c4a4962d6439b2c6",
+      "raw": 4950402,
+      "contentHash": "2703aa11d69ebab19ea37455c9d0a8b631eff56227aa8ffbf35c36f680b64d01"
+    },
+    {
+      "first": 54734,
+      "after": 68858,
+      "edges": 1800075,
+      "file": "part07-840d41c78368.gz",
+      "bytes": 3664788,
+      "sha256": "840d41c78368fb15a7d626993a2851f68d5e28f05796c5c1172e0f4adbae1ffc",
+      "raw": 4993520,
+      "contentHash": "1feca8012633d9734879173aadbaedb30f62b725fb8a2b5d0dcda583315b3abb"
+    },
+    {
+      "first": 68858,
+      "after": 86788,
+      "edges": 1800085,
+      "file": "part08-0ca61c671579.gz",
+      "bytes": 3743974,
+      "sha256": "0ca61c671579ba038b6b7c4e5a689d19bac53785433ecfda937948ae07d54daa",
+      "raw": 5054291,
+      "contentHash": "80bfd4ae146216e3b89b6aeb38b929d501cbee65eb4d7f495ca629c672f22dc4"
+    },
+    {
+      "first": 86788,
+      "after": 107115,
+      "edges": 1800068,
+      "file": "part09-ac37e85b3547.gz",
+      "bytes": 3762816,
+      "sha256": "ac37e85b3547e3f0f15ded9dd2f24136e5133edd3362b86ec781a0797edbbef4",
+      "raw": 5081638,
+      "contentHash": "ca3f976fa1fed3f8506e0036e2f697205bbcfc8e6d563b1362d8ce048566fe3d"
+    },
+    {
+      "first": 107115,
+      "after": 126650,
+      "edges": 1800038,
+      "file": "part10-6b18cc2ad20e.gz",
+      "bytes": 3625870,
+      "sha256": "6b18cc2ad20e6f5ae07d827bbac6ee7070fa073e019968158a0d3b8640076552",
+      "raw": 4902523,
+      "contentHash": "cd8a4b6df6316a8b360be6dbe18eedbbe7f72d896953a5c3be0ea2b83fe87196"
+    },
+    {
+      "first": 126650,
+      "after": 136005,
+      "edges": 1800096,
+      "file": "part11-58218e85e0de.gz",
+      "bytes": 3433249,
+      "sha256": "58218e85e0deb4c66462aff66fa7e8cdded5bbf04b2cc512b738680e66936797",
+      "raw": 4665603,
+      "contentHash": "0d3e7d28556f19b5a8d91acf7174e698640869223efa94b9323a3ae1be5cfab9"
+    },
+    {
+      "first": 136005,
+      "after": 146388,
+      "edges": 1800069,
+      "file": "part12-a0152360a12f.gz",
+      "bytes": 3244821,
+      "sha256": "a0152360a12f57bb9f96bad60f056be1facd896c7b3d706017b9ad34f5847a5d",
+      "raw": 4419726,
+      "contentHash": "30cb37ef227d21c40c0d259b08ce64f91dcbe5ea7678e1a15d773e3c8942af03"
+    },
+    {
+      "first": 146388,
+      "after": 161056,
+      "edges": 1800009,
+      "file": "part13-64c19b5f2d26.gz",
+      "bytes": 3224224,
+      "sha256": "64c19b5f2d2637a3853523a891160d66fcfa5d8ca80ebb760cef29f20521a42a",
+      "raw": 4433916,
+      "contentHash": "c359b7cc8e3fe979fec4925d79b67655cb1eb8c85fa534b0c1f7df458559dba6"
+    },
+    {
+      "first": 161056,
+      "after": 165122,
+      "edges": 360964,
+      "file": "part14-741b6fedf8e1.gz",
+      "bytes": 675461,
+      "sha256": "741b6fedf8e15dbaf0a3bd204d3b1850d8d9fe381c91d5473804daf590c2982c",
+      "raw": 918352,
+      "contentHash": "9ec309f2f4462a9858fb57569e0298f892f18c5c7375f05408110a896bf0df5a"
+    }
+  ],
+  "bytes": 49390013
+}

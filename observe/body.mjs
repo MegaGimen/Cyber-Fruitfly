@@ -39,14 +39,14 @@ export function anatomy(data,buffer,lod){
     if(bodies[parent])bodies[parent].add(obj)
     obj.position.fromArray(pos)
     const q=new T.Quaternion(quat[1],quat[2],quat[3],quat[0])
-    const degrees=axes.map(([id,vector,range,,rest])=>joints[id]={angle:0,axis:new T.Vector3(...vector),range,rest})
+    const degrees=axes.map(([id,vector,range,adr,rest])=>joints[id]={angle:0,axis:new T.Vector3(...vector),physical:new T.Vector3(...data.physicsAxes[id]),adr,range,rest})
     bones.push({obj,q,degrees})
   }
   const gait=data.gait,stroke=data.stroke
   const fold=[1.5,.7,-1]
   for(const m of meshes)m.userData.full=m.material
   let old
-  function pose(a,t,pixels,cheap){
+  function pose(a,t,pixels,cheap,raw=a.qpos){
     if(old!==cheap){
       for(const m of meshes){
         m.geometry=cheap?lite.get(m.name):m.userData.high
@@ -59,6 +59,18 @@ export function anatomy(data,buffer,lod){
     for(const h of hairs)h.visible=!cheap&&pixels>155&&h.userData.longSetae
     for(const h of sexComb)h.visible=!cheap&&sex==='M'&&pixels>155
     for(const m of meshes)m.castShadow=pixels>24&&!m.material.transparent
+    if(raw){
+     for(const {obj,q,degrees} of bones){
+       obj.quaternion.copy(q)
+       for(const joint of degrees)obj.quaternion.multiply(axisQ.setFromAxisAngle(joint.physical,raw[joint.adr]))
+     }
+     group.quaternion.set(raw[4],raw[5],raw[6],raw[3]).normalize()
+     group.position.set(10*raw[0],10*raw[1],10*raw[2])
+     shade.rotation.z=a.yaw
+     shade.position.set(group.position.x-.25,group.position.y+.16,.011)
+     shade.material.opacity=.48/(1+max(0,group.position.z-1.3))
+     return
+    }
     for(const sd of ['left','right']){
       const sign=sd==='left'?1:-1
       for(const seg of ['T1','T2','T3']){

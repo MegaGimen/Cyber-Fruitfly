@@ -23,6 +23,7 @@ export class ObstacleWorld extends World{
  }
  sense(a){
   const s=super.sense(a)
+  const prior=[s.expansion,s.expandL,s.expandR]
   if(this.boxes.some(b=>inside(a.x,a.y,b)&&a.z<=b.height+.05))s.foot=1
   if(this.variant==='passive')return s
   // Physical anterior contact remains available in the touch-only arm.
@@ -64,21 +65,38 @@ export class ObstacleWorld extends World{
   // entering the field have no previous sample and cannot trigger a false onset.
   const previous=this.hist.get(a)||[]
   const angles=[]
-  let expansion=0,lateral=0
+  angles.x=a.x;angles.y=a.y;angles.eye=eye
+  let expansion=0,lateral=0,vertical=0,ventral=0
   for(let i=-4;i<=4;i++){
    const ray=a.yaw+i*.12
-   let best=Infinity,angle=0
+   let best=Infinity,angle=0,surface=null
    for(const b of this.boxes){
     const near=hit(a.x,a.y,cos(ray),sin(ray),b)
     if(near<best){
-     best=near
+     best=near;surface=b
      angle=atan2(b.height-eye,near)+atan2(eye,near)
     }
    }
-   const before=previous[i+4]
+   let before=previous[i+4]
+   if(this.rig&&surface&&previous.eye!==undefined){
+     // Compare the same surface along the same world direction. Turning
+     // the head alone must not count as a rapidly growing dark object.
+     const old=hit(previous.x,previous.y,cos(ray),sin(ray),surface)
+     before=Number.isFinite(old)?atan2(surface.height-previous.eye,old)+atan2(previous.eye,old):0
+   }
    if(before>0){
      const delta=max(0,angle-before)
-     expansion+=delta
+     if(this.rig){
+     // A large static facade occupies the upper field too. Separate it
+     // from a localized expanding patch or edge against open sky.
+     const elevation=angle-atan2(eye,best)
+     vertical+=delta*max(0,elevation)
+     // Positive expansion weighted by the portion below the equator.
+     // Use angular motion, never transmit surface height to the controller.
+     const lower=atan2(eye,best)
+     ventral+=delta*max(0,min(1,(lower-elevation)/max(.05,angle)))
+    }
+    expansion+=delta
      lateral+=delta*i*.25
    }
    angles.push(angle)
@@ -88,6 +106,14 @@ export class ObstacleWorld extends World{
   s.expansion=max(s.expansion,min(1,expansion/(9*.08)))
   s.expandL=max(s.expandL,min(1,(expansion+lateral)/(9*.08)))
   s.expandR=max(s.expandR,min(1,(expansion-lateral)/(9*.08)))
+  if(this.rig){
+    s.ventral=min(1,ventral/(9*.052))
+    const upper=vertical/(expansion+1e-10)
+    const contrast=Math.exp(-10*upper**2)
+    s.expansion=max(prior[0],contrast*s.expansion)
+    s.expandL=max(prior[1],contrast*s.expandL)
+    s.expandR=max(prior[2],contrast*s.expandR)
+  }
   return s
  }
  move(a){

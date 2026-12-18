@@ -1,0 +1,4846 @@
+[
+  {
+    "seed": 495,
+    "scene": 4,
+    "tdt": false,
+    "cut": "intact",
+    "set": "development",
+    "durationMs": 1800,
+    "inputMs": [],
+    "openingMs": 569.375,
+    "driveMs": 630,
+    "pulseMs": null,
+    "firstFreeMs": 788.95,
+    "pulseLeadMs": null,
+    "comMm": [
+      [
+        -6.5195643,
+        -0.0598573,
+        1.3736109
+      ],
+      [
+        -6.4999069,
+        -0.0635886,
+        1.3823287
+      ],
+      [
+        -6.4803519,
+        -0.067296,
+        1.3902999
+      ],
+      [
+        -6.4608508,
+        -0.0709915,
+        1.3975754
+      ],
+      [
+        -6.4413773,
+        -0.0746689,
+        1.4046784
+      ],
+      [
+        -6.4223336,
+        -0.0781913,
+        1.4124662
+      ],
+      [
+        -6.4043628,
+        -0.0813585,
+        1.4215514
+      ],
+      [
+        -6.3877379,
+        -0.0840892,
+        1.4320034
+      ],
+      [
+        -6.3721589,
+        -0.0864835,
+        1.4433639
+      ]
+    ],
+    "comSpeedMmSec": 82.9855599,
+    "bilateralPulses": null,
+    "network": {
+      "wingCS": 0,
+      "gfc2": 3,
+      "ttmn": 11,
+      "ttmnThroughTriggerWindow": null,
+      "firstTTMnWindow": 11
+    },
+    "takeoffs": 1,
+    "confirmed": [
+      {
+        "tick": 80,
+        "confirmed": 84,
+        "meanSupport": 10.4552532
+      }
+    ],
+    "unsupportedOnly": 0,
+    "upwardImpulseMicroNs": 4.4649499,
+    "peakMm": 12.2450103,
+    "minimumCosine": 0.8845821,
+    "invertedMs": 0,
+    "longestInversionMs": 0,
+    "wingContacts": 0,
+    "rimTicks": 0,
+    "escapeCount": 0,
+    "digest": "fc2ee51d9ef4c9a8ac543333c11ef393050bb94d860438efca9031e577b49282"
+  },
+  {
+    "seed": 495,
+    "scene": 4,
+    "tdt": true,
+    "cut": "intact",
+    "set": "development",
+    "durationMs": 1800,
+    "inputMs": [],
+    "openingMs": 569.375,
+    "driveMs": 630,
+    "pulseMs": 767,
+    "firstFreeMs": 772.95,
+    "pulseLeadMs": 5.95,
+    "comMm": [
+      [
+        -6.923079,
+        -0.2069822,
+        1.910877
+      ],
+      [
+        -6.9108605,
+        -0.2133798,
+        1.9830734
+      ],
+      [
+        -6.8991393,
+        -0.2196615,
+        2.0546181
+      ],
+      [
+        -6.8877081,
+        -0.2258487,
+        2.1251317
+      ],
+      [
+        -6.8762386,
+        -0.2320195,
+        2.1946834
+      ],
+      [
+        -6.8646271,
+        -0.2382007,
+        2.2636128
+      ],
+      [
+        -6.8525967,
+        -0.2444534,
+        2.332007
+      ],
+      [
+        -6.8399796,
+        -0.250817,
+        2.3996618
+      ],
+      [
+        -6.8268269,
+        -0.2572881,
+        2.4663919
+      ]
+    ],
+    "comSpeedMmSec": 283.0343723,
+    "bilateralPulses": [
+      1,
+      1
+    ],
+    "network": {
+      "wingCS": 6426,
+      "gfc2": 3,
+      "ttmn": 11,
+      "ttmnThroughTriggerWindow": 4,
+      "firstTTMnWindow": 11
+    },
+    "takeoffs": 1,
+    "confirmed": [
+      {
+        "tick": 79,
+        "confirmed": 83,
+        "meanSupport": 8.6175357
+      }
+    ],
+    "unsupportedOnly": 0,
+    "upwardImpulseMicroNs": 5.6154745,
+    "peakMm": 26.7570869,
+    "minimumCosine": 0.8593046,
+    "invertedMs": 0,
+    "longestInversionMs": 0,
+    "wingContacts": 0,
+    "rimTicks": 0,
+    "escapeCount": 0,
+    "digest": "391d499b12c6ccf1a58a3f1fba31a8b5eb8f7515df046e67b6bbafd9ac58aba4"
+  },
+  {
+    "seed": 495,
+    "scene": 15,
+    "tdt": false,
+    "cut": "intact",
+    "set": "development",
+    "durationMs": 1800,
+    "inputMs": [
+      550
+    ],
+    "openingMs": 571.2,
+    "driveMs": 550,
+    "pulseMs": null,
+    "firstFreeMs": 608.2,
+    "pulseLeadMs": null,
+    "comMm": [
+      [
+        -7.4010733,
+        -0.2923805,
+        1.5052781
+      ],
+      [
+        -7.3787872,
+        -0.2958091,
+        1.5097722
+      ],
+      [
+        -7.3565531,
+        -0.299231,
+        1.5135836
+      ],
+      [
+        -7.3343991,
+        -0.3026217,
+        1.517234
+      ],
+      [
+        -7.3127847,
+        -0.3058841,
+        1.5215841
+      ],
+      [
+        -7.2923349,
+        -0.3089045,
+        1.527213
+      ],
+      [
+        -7.2732258,
+        -0.3116535,
+        1.5341177
+      ],
+      [
+        -7.2550927,
+        -0.3142013,
+        1.5417852
+      ],
+      [
+        -7.2375042,
+        -0.3166359,
+        1.549612
+      ]
+    ],
+    "comSpeedMmSec": 85.9937857,
+    "bilateralPulses": null,
+    "network": {
+      "wingCS": 0,
+      "gfc2": 2,
+      "ttmn": 11,
+      "ttmnThroughTriggerWindow": null,
+      "firstTTMnWindow": 11
+    },
+    "takeoffs": 1,
+    "confirmed": [
+      {
+        "tick": 62,
+        "confirmed": 66,
+        "meanSupport": 9.9359927
+      }
+    ],
+    "unsupportedOnly": 0,
+    "upwardImpulseMicroNs": 4.5996326,
+    "peakMm": 6.1926279,
+    "minimumCosine": 0.8747836,
+    "invertedMs": 0,
+    "longestInversionMs": 0,
+    "wingContacts": 0,
+    "rimTicks": 0,
+    "escapeCount": 1,
+    "digest": "ddd50e5bf5ecb6929f644702d32245a1d95bbec841835d624a97c8d07db1c770"
+  },
+  {
+    "seed": 495,
+    "scene": 15,
+    "tdt": true,
+    "cut": "intact",
+    "set": "development",
+    "durationMs": 1800,
+    "inputMs": [
+      550
+    ],
+    "openingMs": 571.2,
+    "driveMs": 550,
+    "pulseMs": 573,
+    "firstFreeMs": 577.45,
+    "pulseLeadMs": 4.45,
+    "comMm": [
+      [
+        -8.6262731,
+        0.0694021,
+        2.0483368
+      ],
+      [
+        -8.6493736,
+        0.069838,
+        2.1550719
+      ],
+      [
+        -8.6720311,
+        0.070234,
+        2.2609479
+      ],
+      [
+        -8.694265,
+        0.070589,
+        2.3657636
+      ],
+      [
+        -8.7160306,
+        0.0708976,
+        2.469465
+      ],
+      [
+        -8.737266,
+        0.071155,
+        2.5722137
+      ],
+      [
+        -8.757996,
+        0.0713614,
+        2.674027
+      ],
+      [
+        -8.778592,
+        0.0715484,
+        2.7747478
+      ],
+      [
+        -8.7993323,
+        0.0717444,
+        2.8744728
+      ]
+    ],
+    "comSpeedMmSec": 422.039119,
+    "bilateralPulses": [
+      1,
+      1
+    ],
+    "network": {
+      "wingCS": 6625,
+      "gfc2": 4,
+      "ttmn": 18,
+      "ttmnThroughTriggerWindow": 5,
+      "firstTTMnWindow": 11
+    },
+    "takeoffs": 1,
+    "confirmed": [
+      {
+        "tick": 59,
+        "confirmed": 63,
+        "meanSupport": 5.5571104
+      }
+    ],
+    "unsupportedOnly": 0,
+    "upwardImpulseMicroNs": 5.8563386,
+    "peakMm": 30.6202874,
+    "minimumCosine": 0.8848576,
+    "invertedMs": 0,
+    "longestInversionMs": 0,
+    "wingContacts": 3,
+    "rimTicks": 0,
+    "escapeCount": 1,
+    "digest": "6d88eee86d39e0fcd2d1dc30ef9dc36d1bcfcdbafc6b9590364823cf3331b00b"
+  },
+  {
+    "seed": 8011,
+    "scene": 4,
+    "tdt": false,
+    "cut": "intact",
+    "set": "development",
+    "durationMs": 1800,
+    "inputMs": [],
+    "openingMs": 496.125,
+    "driveMs": 560,
+    "pulseMs": null,
+    "firstFreeMs": 717.7,
+    "pulseLeadMs": null,
+    "comMm": [
+      [
+        -7.7206642,
+        1.3344922,
+        1.4022534
+      ],
+      [
+        -7.7021655,
+        1.3376859,
+        1.412731
+      ],
+      [
+        -7.6832463,
+        1.3409901,
+        1.4228998
+      ],
+      [
+        -7.6643784,
+        1.3442818,
+        1.4323716
+      ],
+      [
+        -7.6455922,
+        1.3475533,
+        1.4410974
+      ],
+      [
+        -7.6268179,
+        1.350821,
+        1.4494577
+      ],
+      [
+        -7.6083614,
+        1.3540027,
+        1.4582637
+      ],
+      [
+        -7.5908929,
+        1.356922,
+        1.468193
+      ],
+      [
+        -7.5748499,
+        1.3594667,
+        1.4794428
+      ]
+    ],
+    "comSpeedMmSec": 83.5679808,
+    "bilateralPulses": null,
+    "network": {
+      "wingCS": 0,
+      "gfc2": 6,
+      "ttmn": 10,
+      "ttmnThroughTriggerWindow": null,
+      "firstTTMnWindow": 11
+    },
+    "takeoffs": 1,
+    "confirmed": [
+      {
+        "tick": 73,
+        "confirmed": 77,
+        "meanSupport": 10.3239127
+      }
+    ],
+    "unsupportedOnly": 0,
+    "upwardImpulseMicroNs": 4.7907421,
+    "peakMm": 11.7877503,
+    "minimumCosine": 0.8674143,
+    "invertedMs": 0,
+    "longestInversionMs": 0,
+    "wingContacts": 0,
+    "rimTicks": 0,
+    "escapeCount": 0,
+    "digest": "0c8832760718f72810eabcd7250b1b803213c73231366c197fb9a2c4942b6bb4"
+  },
+  {
+    "seed": 8011,
+    "scene": 4,
+    "tdt": true,
+    "cut": "intact",
+    "set": "development",
+    "durationMs": 1800,
+    "inputMs": [],
+    "openingMs": 496.125,
+    "driveMs": 560,
+    "pulseMs": 697,
+    "firstFreeMs": 702.45,
+    "pulseLeadMs": 5.45,
+    "comMm": [
+      [
+        -8.1797742,
+        1.351573,
+        1.9154447
+      ],
+      [
+        -8.1684719,
+        1.3558576,
+        1.9918428
+      ],
+      [
+        -8.1571363,
+        1.3601892,
+        2.067313
+      ],
+      [
+        -8.1456806,
+        1.3645982,
+        2.1421704
+      ],
+      [
+        -8.1338709,
+        1.3692358,
+        2.216518
+      ],
+      [
+        -8.1215272,
+        1.3742434,
+        2.2901722
+      ],
+      [
+        -8.1086631,
+        1.3796314,
+        2.3629422
+      ],
+      [
+        -8.0953834,
+        1.3853285,
+        2.4348416
+      ],
+      [
+        -8.0817297,
+        1.3912945,
+        2.5060167
+      ]
+    ],
+    "comSpeedMmSec": 300.033078,
+    "bilateralPulses": [
+      1,
+      1
+    ],
+    "network": {
+      "wingCS": 7231,
+      "gfc2": 4,
+      "ttmn": 9,
+      "ttmnThroughTriggerWindow": 4,
+      "firstTTMnWindow": 11
+    },
+    "takeoffs": 1,
+    "confirmed": [
+      {
+        "tick": 72,
+        "confirmed": 76,
+        "meanSupport": 8.1350665
+      }
+    ],
+    "unsupportedOnly": 0,
+    "upwardImpulseMicroNs": 6.2965435,
+    "peakMm": 29.8986837,
+    "minimumCosine": 0.8110085,
+    "invertedMs": 0,
+    "longestInversionMs": 0,
+    "wingContacts": 2,
+    "rimTicks": 0,
+    "escapeCount": 0,
+    "digest": "fee36881434c8134a0b668a809e68425bb23a6f5a6639e3e1a606133ec037249"
+  },
+  {
+    "seed": 8011,
+    "scene": 15,
+    "tdt": false,
+    "cut": "intact",
+    "set": "development",
+    "durationMs": 1800,
+    "inputMs": [
+      550
+    ],
+    "openingMs": 496.125,
+    "driveMs": 550,
+    "pulseMs": null,
+    "firstFreeMs": 613.95,
+    "pulseLeadMs": null,
+    "comMm": [
+      [
+        -7.8090633,
+        1.2617256,
+        1.4782886
+      ],
+      [
+        -7.7843206,
+        1.2699754,
+        1.4867559
+      ],
+      [
+        -7.7597008,
+        1.2781823,
+        1.4944549
+      ],
+      [
+        -7.7350913,
+        1.2863832,
+        1.5015973
+      ],
+      [
+        -7.7106163,
+        1.2945517,
+        1.5089672
+      ],
+      [
+        -7.6869446,
+        1.3025099,
+        1.5174767
+      ],
+      [
+        -7.6647078,
+        1.3100865,
+        1.5275307
+      ],
+      [
+        -7.6438771,
+        1.3172926,
+        1.5388506
+      ],
+      [
+        -7.6239449,
+        1.3242648,
+        1.5507648
+      ]
+    ],
+    "comSpeedMmSec": 104.5959437,
+    "bilateralPulses": null,
+    "network": {
+      "wingCS": 0,
+      "gfc2": 7,
+      "ttmn": 16,
+      "ttmnThroughTriggerWindow": null,
+      "firstTTMnWindow": 11
+    },
+    "takeoffs": 1,
+    "confirmed": [
+      {
+        "tick": 63,
+        "confirmed": 67,
+        "meanSupport": 9.6601584
+      }
+    ],
+    "unsupportedOnly": 0,
+    "upwardImpulseMicroNs": 5.9075235,
+    "peakMm": 10.6408364,
+    "minimumCosine": 0.879854,
+    "invertedMs": 0,
+    "longestInversionMs": 0,
+    "wingContacts": 0,
+    "rimTicks": 0,
+    "escapeCount": 1,
+    "digest": "5ae0e3b7316bf0545e2fa312879854f81963f7e8a3bc8ab41a573b447078dd13"
+  },
+  {
+    "seed": 8011,
+    "scene": 15,
+    "tdt": true,
+    "cut": "intact",
+    "set": "development",
+    "durationMs": 1800,
+    "inputMs": [
+      550
+    ],
+    "openingMs": 496.125,
+    "driveMs": 550,
+    "pulseMs": 578,
+    "firstFreeMs": 582.45,
+    "pulseLeadMs": 4.45,
+    "comMm": [
+      [
+        -9.2078849,
+        0.9174043,
+        2.0549169
+      ],
+      [
+        -9.2267396,
+        0.9089149,
+        2.1641131
+      ],
+      [
+        -9.2455788,
+        0.9004336,
+        2.2725408
+      ],
+      [
+        -9.2643412,
+        0.89199,
+        2.3802728
+      ],
+      [
+        -9.2837194,
+        0.8833199,
+        2.4881197
+      ],
+      [
+        -9.3043947,
+        0.8741177,
+        2.595628
+      ],
+      [
+        -9.3256508,
+        0.8646602,
+        2.7019553
+      ],
+      [
+        -9.3469067,
+        0.8551969,
+        2.8073338
+      ],
+      [
+        -9.3680933,
+        0.8457589,
+        2.9118778
+      ]
+    ],
+    "comSpeedMmSec": 437.4103155,
+    "bilateralPulses": [
+      1,
+      1
+    ],
+    "network": {
+      "wingCS": 6616,
+      "gfc2": 6,
+      "ttmn": 15,
+      "ttmnThroughTriggerWindow": 6,
+      "firstTTMnWindow": 11
+    },
+    "takeoffs": 1,
+    "confirmed": [
+      {
+        "tick": 60,
+        "confirmed": 64,
+        "meanSupport": 5.3126447
+      }
+    ],
+    "unsupportedOnly": 0,
+    "upwardImpulseMicroNs": 5.6278652,
+    "peakMm": 26.7302907,
+    "minimumCosine": 0.8659232,
+    "invertedMs": 0,
+    "longestInversionMs": 0,
+    "wingContacts": 22,
+    "rimTicks": 3,
+    "escapeCount": 1,
+    "digest": "dd04ce520d87661fc0265b54fa1800e7ebce202063c39f820632e9cb0696b1d0"
+  },
+  {
+    "seed": 40567,
+    "scene": 4,
+    "tdt": false,
+    "cut": "intact",
+    "set": "development",
+    "durationMs": 1800,
+    "inputMs": [],
+    "openingMs": 534.375,
+    "driveMs": 610,
+    "pulseMs": null,
+    "firstFreeMs": 765.2,
+    "pulseLeadMs": null,
+    "comMm": [
+      [
+        -7.1013627,
+        1.3374903,
+        1.5155093
+      ],
+      [
+        -7.0838119,
+        1.3428541,
+        1.5260281
+      ],
+      [
+        -7.0663214,
+        1.3482049,
+        1.5358092
+      ],
+      [
+        -7.0488638,
+        1.353548,
+        1.5452854
+      ],
+      [
+        -7.0318514,
+        1.3587841,
+        1.5552492
+      ],
+      [
+        -7.0160122,
+        1.3637282,
+        1.566286
+      ],
+      [
+        -7.0017464,
+        1.368266,
+        1.5785024
+      ],
+      [
+        -6.9888009,
+        1.3724476,
+        1.591535
+      ],
+      [
+        -6.9766305,
+        1.3764091,
+        1.604826
+      ]
+    ],
+    "comSpeedMmSec": 79.7023331,
+    "bilateralPulses": null,
+    "network": {
+      "wingCS": 0,
+      "gfc2": 4,
+      "ttmn": 8,
+      "ttmnThroughTriggerWindow": null,
+      "firstTTMnWindow": 11
+    },
+    "takeoffs": 1,
+    "confirmed": [
+      {
+        "tick": 78,
+        "confirmed": 82,
+        "meanSupport": 10.2276744
+      }
+    ],
+    "unsupportedOnly": 0,
+    "upwardImpulseMicroNs": 3.8030209,
+    "peakMm": 10.8355323,
+    "minimumCosine": 0.553498,
+    "invertedMs": 0,
+    "longestInversionMs": 0,
+    "wingContacts": 11,
+    "rimTicks": 0,
+    "escapeCount": 0,
+    "digest": "f9b7ac5501210f209569635a83a283cedacd99b7bd4cfe7e0193689cfc5be21f"
+  },
+  {
+    "seed": 40567,
+    "scene": 4,
+    "tdt": true,
+    "cut": "intact",
+    "set": "development",
+    "durationMs": 1800,
+    "inputMs": [],
+    "openingMs": 534.375,
+    "driveMs": 610,
+    "pulseMs": 738,
+    "firstFreeMs": 743.7,
+    "pulseLeadMs": 5.7,
+    "comMm": [
+      [
+        -7.6700149,
+        1.119898,
+        2.0051458
+      ],
+      [
+        -7.6662197,
+        1.1200772,
+        2.0806564
+      ],
+      [
+        -7.6626728,
+        1.1201985,
+        2.1557268
+      ],
+      [
+        -7.6595243,
+        1.1202462,
+        2.2304368
+      ],
+      [
+        -7.6568276,
+        1.1202274,
+        2.3047384
+      ],
+      [
+        -7.6545309,
+        1.1201634,
+        2.3785144
+      ],
+      [
+        -7.6526299,
+        1.120065,
+        2.4517108
+      ],
+      [
+        -7.6512641,
+        1.1199389,
+        2.5241192
+      ],
+      [
+        -7.6500568,
+        1.1198318,
+        2.5954116
+      ]
+    ],
+    "comSpeedMmSec": 295.3221146,
+    "bilateralPulses": [
+      1,
+      1
+    ],
+    "network": {
+      "wingCS": 5678,
+      "gfc2": 6,
+      "ttmn": 12,
+      "ttmnThroughTriggerWindow": 6,
+      "firstTTMnWindow": 11
+    },
+    "takeoffs": 1,
+    "confirmed": [
+      {
+        "tick": 76,
+        "confirmed": 80,
+        "meanSupport": 8.0845877
+      }
+    ],
+    "unsupportedOnly": 0,
+    "upwardImpulseMicroNs": 4.8903279,
+    "peakMm": 27.3959739,
+    "minimumCosine": 0.7883354,
+    "invertedMs": 0,
+    "longestInversionMs": 0,
+    "wingContacts": 0,
+    "rimTicks": 0,
+    "escapeCount": 0,
+    "digest": "766006de69fdea8639e3d857058c0b30dfb7c1d3adda80687f8c1458de057b0f"
+  },
+  {
+    "seed": 40567,
+    "scene": 15,
+    "tdt": false,
+    "cut": "intact",
+    "set": "development",
+    "durationMs": 1800,
+    "inputMs": [
+      550
+    ],
+    "openingMs": 534.375,
+    "driveMs": 550,
+    "pulseMs": null,
+    "firstFreeMs": 614.2,
+    "pulseLeadMs": null,
+    "comMm": [
+      [
+        -6.9950186,
+        1.1752531,
+        1.6103886
+      ],
+      [
+        -6.9672942,
+        1.1822049,
+        1.6183335
+      ],
+      [
+        -6.939666,
+        1.1891231,
+        1.6254961
+      ],
+      [
+        -6.9120791,
+        1.1960301,
+        1.631998
+      ],
+      [
+        -6.8846352,
+        1.2029449,
+        1.6384788
+      ],
+      [
+        -6.8579586,
+        1.2097762,
+        1.645789
+      ],
+      [
+        -6.8327594,
+        1.2163769,
+        1.6544094
+      ],
+      [
+        -6.8091406,
+        1.2226967,
+        1.6642244
+      ],
+      [
+        -6.7866088,
+        1.2288133,
+        1.6746677
+      ]
+    ],
+    "comSpeedMmSec": 112.546641,
+    "bilateralPulses": null,
+    "network": {
+      "wingCS": 0,
+      "gfc2": 8,
+      "ttmn": 13,
+      "ttmnThroughTriggerWindow": null,
+      "firstTTMnWindow": 11
+    },
+    "takeoffs": 1,
+    "confirmed": [
+      {
+        "tick": 63,
+        "confirmed": 67,
+        "meanSupport": 9.597091
+      }
+    ],
+    "unsupportedOnly": 0,
+    "upwardImpulseMicroNs": 6.3405194,
+    "peakMm": 5.6153358,
+    "minimumCosine": 0.8747267,
+    "invertedMs": 0,
+    "longestInversionMs": 0,
+    "wingContacts": 0,
+    "rimTicks": 0,
+    "escapeCount": 1,
+    "digest": "a8ee18229d104103c04a849270c582e9912f6ebb9f1a7b76a97804ff85e87263"
+  },
+  {
+    "seed": 40567,
+    "scene": 15,
+    "tdt": true,
+    "cut": "intact",
+    "set": "development",
+    "durationMs": 1800,
+    "inputMs": [
+      550
+    ],
+    "openingMs": 534.375,
+    "driveMs": 550,
+    "pulseMs": 574,
+    "firstFreeMs": 578.45,
+    "pulseLeadMs": 4.45,
+    "comMm": [
+      [
+        -9.0034792,
+        0.8176669,
+        2.0330617
+      ],
+      [
+        -9.0269107,
+        0.8115188,
+        2.1411336
+      ],
+      [
+        -9.0506105,
+        0.8053124,
+        2.2483925
+      ],
+      [
+        -9.0743929,
+        0.7990845,
+        2.3546543
+      ],
+      [
+        -9.0980738,
+        0.7928783,
+        2.4600602
+      ],
+      [
+        -9.1215088,
+        0.786727,
+        2.5647699
+      ],
+      [
+        -9.1445283,
+        0.7806648,
+        2.6686425
+      ],
+      [
+        -9.1671457,
+        0.7746876,
+        2.7714712
+      ],
+      [
+        -9.1894961,
+        0.7687676,
+        2.873251
+      ]
+    ],
+    "comSpeedMmSec": 430.9628394,
+    "bilateralPulses": [
+      1,
+      1
+    ],
+    "network": {
+      "wingCS": 8215,
+      "gfc2": 4,
+      "ttmn": 15,
+      "ttmnThroughTriggerWindow": 5,
+      "firstTTMnWindow": 11
+    },
+    "takeoffs": 1,
+    "confirmed": [
+      {
+        "tick": 59,
+        "confirmed": 63,
+        "meanSupport": 5.254413
+      }
+    ],
+    "unsupportedOnly": 0,
+    "upwardImpulseMicroNs": 7.1652846,
+    "peakMm": 31.7326084,
+    "minimumCosine": 0.8821747,
+    "invertedMs": 0,
+    "longestInversionMs": 0,
+    "wingContacts": 2,
+    "rimTicks": 0,
+    "escapeCount": 1,
+    "digest": "7ebace2fc3ee597def52dd68dd07868aea24a82df1baa2458947773d7ff4c937"
+  },
+  {
+    "seed": 2207,
+    "scene": 4,
+    "tdt": false,
+    "cut": "intact",
+    "set": "test",
+    "durationMs": 1800,
+    "inputMs": [],
+    "openingMs": 508.875,
+    "driveMs": 590,
+    "pulseMs": null,
+    "firstFreeMs": 750.7,
+    "pulseLeadMs": null,
+    "comMm": [
+      [
+        -7.3031291,
+        1.5373173,
+        1.3923235
+      ],
+      [
+        -7.2848967,
+        1.5455011,
+        1.4023238
+      ],
+      [
+        -7.2662899,
+        1.5538733,
+        1.4120217
+      ],
+      [
+        -7.2477413,
+        1.5622189,
+        1.4210198
+      ],
+      [
+        -7.2292689,
+        1.5705289,
+        1.4292711
+      ],
+      [
+        -7.2108046,
+        1.5788318,
+        1.4371672
+      ],
+      [
+        -7.1926289,
+        1.5869732,
+        1.4455363
+      ],
+      [
+        -7.175352,
+        1.594631,
+        1.4550668
+      ],
+      [
+        -7.1593602,
+        1.601603,
+        1.4659536
+      ]
+    ],
+    "comSpeedMmSec": 87.0566712,
+    "bilateralPulses": null,
+    "network": {
+      "wingCS": 0,
+      "gfc2": 1,
+      "ttmn": 8,
+      "ttmnThroughTriggerWindow": null,
+      "firstTTMnWindow": 12
+    },
+    "takeoffs": 1,
+    "confirmed": [
+      {
+        "tick": 77,
+        "confirmed": 81,
+        "meanSupport": 10.4596811
+      }
+    ],
+    "unsupportedOnly": 0,
+    "upwardImpulseMicroNs": 4.2258165,
+    "peakMm": 9.6839541,
+    "minimumCosine": 0.8843577,
+    "invertedMs": 0,
+    "longestInversionMs": 0,
+    "wingContacts": 0,
+    "rimTicks": 0,
+    "escapeCount": 0,
+    "digest": "f7a0062fb8b3dd014a9bcab6c965e9cc7e6c0bade84dde92fb7a4bd7d88b2e8a"
+  },
+  {
+    "seed": 2207,
+    "scene": 4,
+    "tdt": true,
+    "cut": "intact",
+    "set": "test",
+    "durationMs": 1800,
+    "inputMs": [],
+    "openingMs": 508.875,
+    "driveMs": 590,
+    "pulseMs": 728,
+    "firstFreeMs": 733.95,
+    "pulseLeadMs": 5.95,
+    "comMm": [
+      [
+        -7.5823966,
+        1.378123,
+        1.9282776
+      ],
+      [
+        -7.5744405,
+        1.3795521,
+        2.0046589
+      ],
+      [
+        -7.56691,
+        1.3807838,
+        2.0803386
+      ],
+      [
+        -7.5596174,
+        1.3819536,
+        2.1549822
+      ],
+      [
+        -7.5522826,
+        1.3831882,
+        2.2286507
+      ],
+      [
+        -7.544827,
+        1.3845125,
+        2.301692
+      ],
+      [
+        -7.5369893,
+        1.3860468,
+        2.3742777
+      ],
+      [
+        -7.5285393,
+        1.387897,
+        2.4462581
+      ],
+      [
+        -7.5194609,
+        1.390055,
+        2.5174351
+      ]
+    ],
+    "comSpeedMmSec": 296.3316456,
+    "bilateralPulses": [
+      1,
+      1
+    ],
+    "network": {
+      "wingCS": 5822,
+      "gfc2": 0,
+      "ttmn": 11,
+      "ttmnThroughTriggerWindow": 5,
+      "firstTTMnWindow": 12
+    },
+    "takeoffs": 1,
+    "confirmed": [
+      {
+        "tick": 75,
+        "confirmed": 79,
+        "meanSupport": 7.9404572
+      }
+    ],
+    "unsupportedOnly": 0,
+    "upwardImpulseMicroNs": 5.1293055,
+    "peakMm": 26.7670551,
+    "minimumCosine": 0.8078893,
+    "invertedMs": 0,
+    "longestInversionMs": 0,
+    "wingContacts": 0,
+    "rimTicks": 0,
+    "escapeCount": 0,
+    "digest": "cc54c3b601fab6f57da5557af0d5ef194605578a13f76eb60379783df69e31cc"
+  },
+  {
+    "seed": 2207,
+    "scene": 15,
+    "tdt": false,
+    "cut": "intact",
+    "set": "test",
+    "durationMs": 1800,
+    "inputMs": [
+      550
+    ],
+    "openingMs": 508.875,
+    "driveMs": 550,
+    "pulseMs": null,
+    "firstFreeMs": 609.7,
+    "pulseLeadMs": null,
+    "comMm": [
+      [
+        -7.8215698,
+        1.0919857,
+        1.2949405
+      ],
+      [
+        -7.8005956,
+        1.100176,
+        1.3023266
+      ],
+      [
+        -7.7794113,
+        1.1084196,
+        1.309198
+      ],
+      [
+        -7.7583497,
+        1.116621,
+        1.315321
+      ],
+      [
+        -7.7373052,
+        1.1248125,
+        1.3208698
+      ],
+      [
+        -7.716317,
+        1.1329786,
+        1.3265852
+      ],
+      [
+        -7.6959256,
+        1.140959,
+        1.3334192
+      ],
+      [
+        -7.6767346,
+        1.1485563,
+        1.3419022
+      ],
+      [
+        -7.6587812,
+        1.155737,
+        1.3518325
+      ]
+    ],
+    "comSpeedMmSec": 92.1709555,
+    "bilateralPulses": null,
+    "network": {
+      "wingCS": 0,
+      "gfc2": 2,
+      "ttmn": 14,
+      "ttmnThroughTriggerWindow": null,
+      "firstTTMnWindow": 12
+    },
+    "takeoffs": 1,
+    "confirmed": [
+      {
+        "tick": 62,
+        "confirmed": 66,
+        "meanSupport": 10.3103628
+      }
+    ],
+    "unsupportedOnly": 0,
+    "upwardImpulseMicroNs": 6.2984938,
+    "peakMm": 6.8578158,
+    "minimumCosine": 0.8708748,
+    "invertedMs": 0,
+    "longestInversionMs": 0,
+    "wingContacts": 1,
+    "rimTicks": 0,
+    "escapeCount": 1,
+    "digest": "28d2bf2a40fe1140a01844221e1b3c7ae5ee8cc133c3bb845f67be136e8b1d3f"
+  },
+  {
+    "seed": 2207,
+    "scene": 15,
+    "tdt": true,
+    "cut": "intact",
+    "set": "test",
+    "durationMs": 1800,
+    "inputMs": [
+      550
+    ],
+    "openingMs": 508.875,
+    "driveMs": 550,
+    "pulseMs": 577,
+    "firstFreeMs": 581.45,
+    "pulseLeadMs": 4.45,
+    "comMm": [
+      [
+        -8.8442491,
+        0.8084677,
+        2.0652794
+      ],
+      [
+        -8.8660057,
+        0.7992718,
+        2.1736129
+      ],
+      [
+        -8.8877443,
+        0.7900848,
+        2.2811802
+      ],
+      [
+        -8.9094022,
+        0.7809408,
+        2.3880585
+      ],
+      [
+        -8.9317459,
+        0.7715781,
+        2.4950895
+      ],
+      [
+        -8.9554823,
+        0.7616861,
+        2.6018216
+      ],
+      [
+        -8.9798216,
+        0.7515551,
+        2.7073495
+      ],
+      [
+        -9.0041565,
+        0.7414243,
+        2.8119082
+      ],
+      [
+        -9.0284237,
+        0.7313235,
+        2.9156406
+      ]
+    ],
+    "comSpeedMmSec": 436.7873269,
+    "bilateralPulses": [
+      1,
+      1
+    ],
+    "network": {
+      "wingCS": 6920,
+      "gfc2": 3,
+      "ttmn": 15,
+      "ttmnThroughTriggerWindow": 5,
+      "firstTTMnWindow": 12
+    },
+    "takeoffs": 1,
+    "confirmed": [
+      {
+        "tick": 60,
+        "confirmed": 64,
+        "meanSupport": 5.7142003
+      }
+    ],
+    "unsupportedOnly": 0,
+    "upwardImpulseMicroNs": 6.2559635,
+    "peakMm": 25.7056195,
+    "minimumCosine": 0.885618,
+    "invertedMs": 0,
+    "longestInversionMs": 0,
+    "wingContacts": 5,
+    "rimTicks": 0,
+    "escapeCount": 1,
+    "digest": "7c6562b94352919bd57fa3604dee440bc33840fe3cf8e4cffbe55199d95b30dd"
+  },
+  {
+    "seed": 10151,
+    "scene": 4,
+    "tdt": false,
+    "cut": "intact",
+    "set": "test",
+    "durationMs": 1800,
+    "inputMs": [],
+    "openingMs": 450.875,
+    "driveMs": 500,
+    "pulseMs": null,
+    "firstFreeMs": 669.2,
+    "pulseLeadMs": null,
+    "comMm": [
+      [
+        -8.291834,
+        0.6683482,
+        1.5136865
+      ],
+      [
+        -8.2686839,
+        0.6669041,
+        1.5230195
+      ],
+      [
+        -8.2451692,
+        0.6654405,
+        1.5320942
+      ],
+      [
+        -8.2217242,
+        0.6639816,
+        1.5404841
+      ],
+      [
+        -8.1983597,
+        0.6625271,
+        1.5481215
+      ],
+      [
+        -8.1750084,
+        0.6610865,
+        1.5553819
+      ],
+      [
+        -8.1520083,
+        0.6597063,
+        1.5630765
+      ],
+      [
+        -8.1300954,
+        0.6584403,
+        1.5718825
+      ],
+      [
+        -8.1097563,
+        0.6572991,
+        1.5819968
+      ]
+    ],
+    "comSpeedMmSec": 97.5000228,
+    "bilateralPulses": null,
+    "network": {
+      "wingCS": 0,
+      "gfc2": 2,
+      "ttmn": 8,
+      "ttmnThroughTriggerWindow": null,
+      "firstTTMnWindow": 12
+    },
+    "takeoffs": 1,
+    "confirmed": [
+      {
+        "tick": 68,
+        "confirmed": 72,
+        "meanSupport": 10.5621445
+      }
+    ],
+    "unsupportedOnly": 0,
+    "upwardImpulseMicroNs": 5.32743,
+    "peakMm": 8.0794216,
+    "minimumCosine": 0.8718248,
+    "invertedMs": 0,
+    "longestInversionMs": 0,
+    "wingContacts": 0,
+    "rimTicks": 0,
+    "escapeCount": 0,
+    "digest": "72d2831f8d9c0faa9644175bc8b871c13a0ad9a1398ea9e6258c890f08aac414"
+  },
+  {
+    "seed": 10151,
+    "scene": 4,
+    "tdt": true,
+    "cut": "intact",
+    "set": "test",
+    "durationMs": 1800,
+    "inputMs": [],
+    "openingMs": 450.875,
+    "driveMs": 500,
+    "pulseMs": 642,
+    "firstFreeMs": 647.45,
+    "pulseLeadMs": 5.45,
+    "comMm": [
+      [
+        -8.7180419,
+        0.7077106,
+        1.9713278
+      ],
+      [
+        -8.715057,
+        0.7080054,
+        2.046275
+      ],
+      [
+        -8.7121744,
+        0.7082809,
+        2.1205982
+      ],
+      [
+        -8.709557,
+        0.7085205,
+        2.1945203
+      ],
+      [
+        -8.707376,
+        0.7087229,
+        2.2681246
+      ],
+      [
+        -8.7056851,
+        0.7089004,
+        2.3413485
+      ],
+      [
+        -8.7044255,
+        0.7090705,
+        2.4140562
+      ],
+      [
+        -8.7035913,
+        0.7092463,
+        2.4861833
+      ],
+      [
+        -8.7033591,
+        0.7094597,
+        2.5575593
+      ]
+    ],
+    "comSpeedMmSec": 293.2318798,
+    "bilateralPulses": [
+      1,
+      1
+    ],
+    "network": {
+      "wingCS": 7392,
+      "gfc2": 4,
+      "ttmn": 12,
+      "ttmnThroughTriggerWindow": 5,
+      "firstTTMnWindow": 12
+    },
+    "takeoffs": 1,
+    "confirmed": [
+      {
+        "tick": 66,
+        "confirmed": 70,
+        "meanSupport": 7.5804684
+      }
+    ],
+    "unsupportedOnly": 0,
+    "upwardImpulseMicroNs": 6.2964858,
+    "peakMm": 26.572015,
+    "minimumCosine": 0.7124948,
+    "invertedMs": 0,
+    "longestInversionMs": 0,
+    "wingContacts": 2,
+    "rimTicks": 0,
+    "escapeCount": 0,
+    "digest": "36c20928bf377b886f0ec29e14910c37f18823e07d4df0679cc2cb14e718bd14"
+  },
+  {
+    "seed": 10151,
+    "scene": 15,
+    "tdt": false,
+    "cut": "intact",
+    "set": "test",
+    "durationMs": 1800,
+    "inputMs": [
+      550
+    ],
+    "openingMs": 450.875,
+    "driveMs": 500,
+    "pulseMs": null,
+    "firstFreeMs": 631.7,
+    "pulseLeadMs": null,
+    "comMm": [
+      [
+        -8.487993,
+        0.8507767,
+        1.5300152
+      ],
+      [
+        -8.4661641,
+        0.8567229,
+        1.5400682
+      ],
+      [
+        -8.4458195,
+        0.8623807,
+        1.5514292
+      ],
+      [
+        -8.4267073,
+        0.8677875,
+        1.5636976
+      ],
+      [
+        -8.4083048,
+        0.8730418,
+        1.576252
+      ],
+      [
+        -8.390241,
+        0.8782248,
+        1.5884138
+      ],
+      [
+        -8.3722469,
+        0.8833997,
+        1.5996866
+      ],
+      [
+        -8.3542485,
+        0.8885756,
+        1.6102746
+      ],
+      [
+        -8.3357572,
+        0.8938119,
+        1.6209457
+      ]
+    ],
+    "comSpeedMmSec": 91.3528757,
+    "bilateralPulses": null,
+    "network": {
+      "wingCS": 0,
+      "gfc2": 5,
+      "ttmn": 17,
+      "ttmnThroughTriggerWindow": null,
+      "firstTTMnWindow": 12
+    },
+    "takeoffs": 1,
+    "confirmed": [
+      {
+        "tick": 65,
+        "confirmed": 69,
+        "meanSupport": 9.9666486
+      }
+    ],
+    "unsupportedOnly": 0,
+    "upwardImpulseMicroNs": 6.278479,
+    "peakMm": 9.503016,
+    "minimumCosine": 0.8806267,
+    "invertedMs": 0,
+    "longestInversionMs": 0,
+    "wingContacts": 0,
+    "rimTicks": 0,
+    "escapeCount": 1,
+    "digest": "9f7cdd8ca9a3f3b569a473cd47c2cd6b048edfcbb95b4133472f244f721a6e97"
+  },
+  {
+    "seed": 10151,
+    "scene": 15,
+    "tdt": true,
+    "cut": "intact",
+    "set": "test",
+    "durationMs": 1800,
+    "inputMs": [
+      550
+    ],
+    "openingMs": 450.875,
+    "driveMs": 500,
+    "pulseMs": 567,
+    "firstFreeMs": 571.45,
+    "pulseLeadMs": 4.45,
+    "comMm": [
+      [
+        -8.891063,
+        0.6937295,
+        2.0722259
+      ],
+      [
+        -8.8953322,
+        0.6944737,
+        2.184711
+      ],
+      [
+        -8.8996134,
+        0.6952185,
+        2.2964195
+      ],
+      [
+        -8.9039068,
+        0.695964,
+        2.4073536
+      ],
+      [
+        -8.9082129,
+        0.6967104,
+        2.5175137
+      ],
+      [
+        -8.9125318,
+        0.6974576,
+        2.6268993
+      ],
+      [
+        -8.9168639,
+        0.6982057,
+        2.7355128
+      ],
+      [
+        -8.9212102,
+        0.6989546,
+        2.8433581
+      ],
+      [
+        -8.9255715,
+        0.6997045,
+        2.9504373
+      ]
+    ],
+    "comSpeedMmSec": 439.4549028,
+    "bilateralPulses": [
+      1,
+      1
+    ],
+    "network": {
+      "wingCS": 1385,
+      "gfc2": 3,
+      "ttmn": 13,
+      "ttmnThroughTriggerWindow": 4,
+      "firstTTMnWindow": 12
+    },
+    "takeoffs": 1,
+    "confirmed": [
+      {
+        "tick": 61,
+        "confirmed": 65,
+        "meanSupport": 3.5300975
+      }
+    ],
+    "unsupportedOnly": 0,
+    "upwardImpulseMicroNs": 1.0074929,
+    "peakMm": 9.6167876,
+    "minimumCosine": 0.298013,
+    "invertedMs": 0,
+    "longestInversionMs": 0,
+    "wingContacts": 3,
+    "rimTicks": 0,
+    "escapeCount": 1,
+    "digest": "ec9bde463298df83482a9e3d1a61e7bebdaa6b0a2be1891495a4c16a77e59cd4"
+  },
+  {
+    "seed": 20143,
+    "scene": 4,
+    "tdt": false,
+    "cut": "intact",
+    "set": "test",
+    "durationMs": 1800,
+    "inputMs": [],
+    "openingMs": 482.125,
+    "driveMs": 550,
+    "pulseMs": null,
+    "firstFreeMs": 696.95,
+    "pulseLeadMs": null,
+    "comMm": [
+      [
+        -9.4155779,
+        3.2094045,
+        1.3987665
+      ],
+      [
+        -9.4044335,
+        3.2267529,
+        1.4083444
+      ],
+      [
+        -9.3933483,
+        3.244015,
+        1.4171852
+      ],
+      [
+        -9.3822947,
+        3.2612282,
+        1.425317
+      ],
+      [
+        -9.3712574,
+        3.2784221,
+        1.433234
+      ],
+      [
+        -9.3604841,
+        3.2952656,
+        1.4417894
+      ],
+      [
+        -9.3503875,
+        3.3111977,
+        1.4516101
+      ],
+      [
+        -9.3411631,
+        3.3259578,
+        1.4627905
+      ],
+      [
+        -9.3326357,
+        3.3397854,
+        1.4748991
+      ]
+    ],
+    "comSpeedMmSec": 86.4808384,
+    "bilateralPulses": null,
+    "network": {
+      "wingCS": 0,
+      "gfc2": 4,
+      "ttmn": 9,
+      "ttmnThroughTriggerWindow": null,
+      "firstTTMnWindow": 11
+    },
+    "takeoffs": 1,
+    "confirmed": [
+      {
+        "tick": 71,
+        "confirmed": 75,
+        "meanSupport": 10.2531198
+      }
+    ],
+    "unsupportedOnly": 0,
+    "upwardImpulseMicroNs": 4.9650942,
+    "peakMm": 10.5674048,
+    "minimumCosine": 0.8851171,
+    "invertedMs": 0,
+    "longestInversionMs": 0,
+    "wingContacts": 1,
+    "rimTicks": 0,
+    "escapeCount": 0,
+    "digest": "4c116dc863b970ca00055b75d21da39d881992389dcfa577c6981c389d7322da"
+  },
+  {
+    "seed": 20143,
+    "scene": 4,
+    "tdt": true,
+    "cut": "intact",
+    "set": "test",
+    "durationMs": 1800,
+    "inputMs": [],
+    "openingMs": 482.125,
+    "driveMs": 550,
+    "pulseMs": 677,
+    "firstFreeMs": 682.7,
+    "pulseLeadMs": 5.7,
+    "comMm": [
+      [
+        -9.6351423,
+        2.8165542,
+        1.9778053
+      ],
+      [
+        -9.6288196,
+        2.825844,
+        2.0521005
+      ],
+      [
+        -9.6225657,
+        2.834926,
+        2.1259802
+      ],
+      [
+        -9.6164245,
+        2.8436905,
+        2.1995282
+      ],
+      [
+        -9.6104172,
+        2.8521027,
+        2.272696
+      ],
+      [
+        -9.6045371,
+        2.8601991,
+        2.3453708
+      ],
+      [
+        -9.5987978,
+        2.8679561,
+        2.4175146
+      ],
+      [
+        -9.593282,
+        2.8752049,
+        2.4889107
+      ],
+      [
+        -9.5878611,
+        2.8822933,
+        2.5591978
+      ]
+    ],
+    "comSpeedMmSec": 293.5140155,
+    "bilateralPulses": [
+      1,
+      1
+    ],
+    "network": {
+      "wingCS": 7018,
+      "gfc2": 6,
+      "ttmn": 11,
+      "ttmnThroughTriggerWindow": 3,
+      "firstTTMnWindow": 11
+    },
+    "takeoffs": 1,
+    "confirmed": [
+      {
+        "tick": 70,
+        "confirmed": 74,
+        "meanSupport": 8.1013687
+      }
+    ],
+    "unsupportedOnly": 0,
+    "upwardImpulseMicroNs": 5.8472368,
+    "peakMm": 31.6569522,
+    "minimumCosine": 0.8179079,
+    "invertedMs": 0,
+    "longestInversionMs": 0,
+    "wingContacts": 0,
+    "rimTicks": 0,
+    "escapeCount": 0,
+    "digest": "fef372a604c70e491b8c97213c7fb4a10b42be12365fe72d4a170f5a36a2ca22"
+  },
+  {
+    "seed": 20143,
+    "scene": 15,
+    "tdt": false,
+    "cut": "intact",
+    "set": "test",
+    "durationMs": 1800,
+    "inputMs": [
+      550
+    ],
+    "openingMs": 482.125,
+    "driveMs": 550,
+    "pulseMs": null,
+    "firstFreeMs": 629.7,
+    "pulseLeadMs": null,
+    "comMm": [
+      [
+        -9.1188571,
+        3.260244,
+        1.3873892
+      ],
+      [
+        -9.1047926,
+        3.2853232,
+        1.3970548
+      ],
+      [
+        -9.0902359,
+        3.3113049,
+        1.4065331
+      ],
+      [
+        -9.0756006,
+        3.3374295,
+        1.4155066
+      ],
+      [
+        -9.0610121,
+        3.3634642,
+        1.4237448
+      ],
+      [
+        -9.0464403,
+        3.3894662,
+        1.4313941
+      ],
+      [
+        -9.0319247,
+        3.4153805,
+        1.4391121
+      ],
+      [
+        -9.0177351,
+        3.4407485,
+        1.4477508
+      ],
+      [
+        -9.0041759,
+        3.465038,
+        1.4577848
+      ]
+    ],
+    "comSpeedMmSec": 122.582793,
+    "bilateralPulses": null,
+    "network": {
+      "wingCS": 0,
+      "gfc2": 4,
+      "ttmn": 16,
+      "ttmnThroughTriggerWindow": null,
+      "firstTTMnWindow": 11
+    },
+    "takeoffs": 1,
+    "confirmed": [
+      {
+        "tick": 64,
+        "confirmed": 68,
+        "meanSupport": 10.0590159
+      }
+    ],
+    "unsupportedOnly": 0,
+    "upwardImpulseMicroNs": 6.0864889,
+    "peakMm": 7.4361312,
+    "minimumCosine": 0.8716668,
+    "invertedMs": 0,
+    "longestInversionMs": 0,
+    "wingContacts": 0,
+    "rimTicks": 0,
+    "escapeCount": 1,
+    "digest": "82a387720b3b2cd009f247f8d4b530e17dd0c8d7761a47fa202639e699d36c15"
+  },
+  {
+    "seed": 20143,
+    "scene": 15,
+    "tdt": true,
+    "cut": "intact",
+    "set": "test",
+    "durationMs": 1800,
+    "inputMs": [
+      550
+    ],
+    "openingMs": 482.125,
+    "driveMs": 550,
+    "pulseMs": 579,
+    "firstFreeMs": 585.45,
+    "pulseLeadMs": 6.45,
+    "comMm": [
+      [
+        -10.2615879,
+        2.2503358,
+        2.0649686
+      ],
+      [
+        -10.2777111,
+        2.2489972,
+        2.1317867
+      ],
+      [
+        -10.2936926,
+        2.2475419,
+        2.197656
+      ],
+      [
+        -10.3095718,
+        2.2460096,
+        2.2625712
+      ],
+      [
+        -10.3253133,
+        2.2445913,
+        2.3265611
+      ],
+      [
+        -10.3408863,
+        2.2434124,
+        2.3894713
+      ],
+      [
+        -10.3565015,
+        2.2422175,
+        2.4512085
+      ],
+      [
+        -10.3723042,
+        2.2408115,
+        2.512037
+      ],
+      [
+        -10.3881502,
+        2.2393508,
+        2.5721896
+      ]
+    ],
+    "comSpeedMmSec": 261.4510446,
+    "bilateralPulses": [
+      1,
+      1
+    ],
+    "network": {
+      "wingCS": 5166,
+      "gfc2": 4,
+      "ttmn": 12,
+      "ttmnThroughTriggerWindow": 4,
+      "firstTTMnWindow": 11
+    },
+    "takeoffs": 1,
+    "confirmed": [
+      {
+        "tick": 60,
+        "confirmed": 75,
+        "meanSupport": 3.233753
+      }
+    ],
+    "unsupportedOnly": 0,
+    "upwardImpulseMicroNs": 3.75176,
+    "peakMm": 21.2931461,
+    "minimumCosine": -0.2597332,
+    "invertedMs": 20.75,
+    "longestInversionMs": 19.5,
+    "wingContacts": 30,
+    "rimTicks": 0,
+    "escapeCount": 1,
+    "digest": "500a9d16f468f53e25198133af6905ea7026054c38184fcf58ace9c10e029a0a"
+  },
+  {
+    "seed": 30059,
+    "scene": 4,
+    "tdt": false,
+    "cut": "intact",
+    "set": "test",
+    "durationMs": 1800,
+    "inputMs": [],
+    "openingMs": 1128.375,
+    "driveMs": 1200,
+    "pulseMs": null,
+    "firstFreeMs": 1349.45,
+    "pulseLeadMs": null,
+    "comMm": [
+      [
+        -2.8173473,
+        0.0595765,
+        1.2897531
+      ],
+      [
+        -2.8082092,
+        0.0525125,
+        1.2999347
+      ],
+      [
+        -2.7990017,
+        0.0454073,
+        1.3095307
+      ],
+      [
+        -2.7898663,
+        0.0383602,
+        1.3183579
+      ],
+      [
+        -2.7807462,
+        0.0313241,
+        1.3266402
+      ],
+      [
+        -2.7717896,
+        0.0243961,
+        1.3351065
+      ],
+      [
+        -2.7634831,
+        0.0179244,
+        1.3445348
+      ],
+      [
+        -2.7562394,
+        0.012214,
+        1.3552897
+      ],
+      [
+        -2.7500138,
+        0.0072378,
+        1.3671879
+      ]
+    ],
+    "comSpeedMmSec": 57.9757352,
+    "bilateralPulses": null,
+    "network": {
+      "wingCS": 0,
+      "gfc2": 2,
+      "ttmn": 4,
+      "ttmnThroughTriggerWindow": null,
+      "firstTTMnWindow": 11
+    },
+    "takeoffs": 1,
+    "confirmed": [
+      {
+        "tick": 136,
+        "confirmed": 140,
+        "meanSupport": 10.6415371
+      }
+    ],
+    "unsupportedOnly": 0,
+    "upwardImpulseMicroNs": 4.1310299,
+    "peakMm": 10.0748331,
+    "minimumCosine": 0.8769251,
+    "invertedMs": 0,
+    "longestInversionMs": 0,
+    "wingContacts": 0,
+    "rimTicks": 0,
+    "escapeCount": 0,
+    "digest": "485bf950319ee390316fde343b08b3bad4775bc7580303c4d4b179007e347a56"
+  },
+  {
+    "seed": 30059,
+    "scene": 4,
+    "tdt": true,
+    "cut": "intact",
+    "set": "test",
+    "durationMs": 1800,
+    "inputMs": [],
+    "openingMs": 1128.375,
+    "driveMs": 1200,
+    "pulseMs": 1328,
+    "firstFreeMs": 1333.95,
+    "pulseLeadMs": 5.95,
+    "comMm": [
+      [
+        -2.9892138,
+        0.0214015,
+        1.9255357
+      ],
+      [
+        -2.9892914,
+        0.0154742,
+        2.000127
+      ],
+      [
+        -2.9896557,
+        0.009752,
+        2.0743605
+      ],
+      [
+        -2.9903426,
+        0.0042983,
+        2.1481999
+      ],
+      [
+        -2.9913082,
+        -0.0008927,
+        2.2215284
+      ],
+      [
+        -2.9925412,
+        -0.0058178,
+        2.2942896
+      ],
+      [
+        -2.9941401,
+        -0.010353,
+        2.3663122
+      ],
+      [
+        -2.995852,
+        -0.014713,
+        2.4372421
+      ],
+      [
+        -2.9974689,
+        -0.0191247,
+        2.5071959
+      ]
+    ],
+    "comSpeedMmSec": 291.580019,
+    "bilateralPulses": [
+      1,
+      1
+    ],
+    "network": {
+      "wingCS": 4383,
+      "gfc2": 4,
+      "ttmn": 9,
+      "ttmnThroughTriggerWindow": 7,
+      "firstTTMnWindow": 11
+    },
+    "takeoffs": 1,
+    "confirmed": [
+      {
+        "tick": 135,
+        "confirmed": 139,
+        "meanSupport": 8.0362101
+      }
+    ],
+    "unsupportedOnly": 0,
+    "upwardImpulseMicroNs": 4.0308,
+    "peakMm": 25.7079641,
+    "minimumCosine": 0.7868893,
+    "invertedMs": 0,
+    "longestInversionMs": 0,
+    "wingContacts": 0,
+    "rimTicks": 0,
+    "escapeCount": 0,
+    "digest": "26aac932bf0e12d0f6506c93e454eac690abe942906c5b5598ab37633b521978"
+  },
+  {
+    "seed": 30059,
+    "scene": 15,
+    "tdt": false,
+    "cut": "intact",
+    "set": "test",
+    "durationMs": 1800,
+    "inputMs": [
+      550
+    ],
+    "openingMs": 574.45,
+    "driveMs": 550,
+    "pulseMs": null,
+    "firstFreeMs": 609.7,
+    "pulseLeadMs": null,
+    "comMm": [
+      [
+        -7.6446645,
+        1.4018374,
+        1.487731
+      ],
+      [
+        -7.6189911,
+        1.4078352,
+        1.4950943
+      ],
+      [
+        -7.5928522,
+        1.4139165,
+        1.5021624
+      ],
+      [
+        -7.5667501,
+        1.4199789,
+        1.5085261
+      ],
+      [
+        -7.5407243,
+        1.4260234,
+        1.5141562
+      ],
+      [
+        -7.5147451,
+        1.4320751,
+        1.5195103
+      ],
+      [
+        -7.4892368,
+        1.4380785,
+        1.5254739
+      ],
+      [
+        -7.4649237,
+        1.4438903,
+        1.5327247
+      ],
+      [
+        -7.4421263,
+        1.4494088,
+        1.5413567
+      ]
+    ],
+    "comSpeedMmSec": 107.5386546,
+    "bilateralPulses": null,
+    "network": {
+      "wingCS": 0,
+      "gfc2": 8,
+      "ttmn": 16,
+      "ttmnThroughTriggerWindow": null,
+      "firstTTMnWindow": 11
+    },
+    "takeoffs": 1,
+    "confirmed": [
+      {
+        "tick": 62,
+        "confirmed": 66,
+        "meanSupport": 9.9062495
+      }
+    ],
+    "unsupportedOnly": 0,
+    "upwardImpulseMicroNs": 6.3297905,
+    "peakMm": 8.8674124,
+    "minimumCosine": 0.8699351,
+    "invertedMs": 0,
+    "longestInversionMs": 0,
+    "wingContacts": 2,
+    "rimTicks": 0,
+    "escapeCount": 1,
+    "digest": "f3532aba3469afd47f6be200bf93597ed4bc5d16cd1ba4efd25144b115600979"
+  },
+  {
+    "seed": 30059,
+    "scene": 15,
+    "tdt": true,
+    "cut": "intact",
+    "set": "test",
+    "durationMs": 1800,
+    "inputMs": [
+      550
+    ],
+    "openingMs": 574.45,
+    "driveMs": 550,
+    "pulseMs": 575,
+    "firstFreeMs": 579.45,
+    "pulseLeadMs": 4.45,
+    "comMm": [
+      [
+        -9.2962394,
+        1.0621433,
+        2.0890483
+      ],
+      [
+        -9.3198828,
+        1.0566524,
+        2.1916946
+      ],
+      [
+        -9.3431027,
+        1.051244,
+        2.2935388
+      ],
+      [
+        -9.3658846,
+        1.0459193,
+        2.3943668
+      ],
+      [
+        -9.388352,
+        1.0406514,
+        2.4941345
+      ],
+      [
+        -9.4104703,
+        1.0354456,
+        2.5929663
+      ],
+      [
+        -9.4321376,
+        1.0303241,
+        2.6908991
+      ],
+      [
+        -9.4536102,
+        1.0252503,
+        2.7877483
+      ],
+      [
+        -9.4752268,
+        1.0201686,
+        2.8835542
+      ]
+    ],
+    "comSpeedMmSec": 407.7508301,
+    "bilateralPulses": [
+      1,
+      1
+    ],
+    "network": {
+      "wingCS": 8656,
+      "gfc2": 6,
+      "ttmn": 17,
+      "ttmnThroughTriggerWindow": 6,
+      "firstTTMnWindow": 11
+    },
+    "takeoffs": 1,
+    "confirmed": [
+      {
+        "tick": 59,
+        "confirmed": 63,
+        "meanSupport": 5.3994017
+      }
+    ],
+    "unsupportedOnly": 0,
+    "upwardImpulseMicroNs": 7.4026741,
+    "peakMm": 36.5426362,
+    "minimumCosine": 0.8805133,
+    "invertedMs": 0,
+    "longestInversionMs": 0,
+    "wingContacts": 2,
+    "rimTicks": 0,
+    "escapeCount": 1,
+    "digest": "195c648d7e06852bbfd609dd09f103e9317fcc6989fc28169b72aef2cd8e969c"
+  },
+  {
+    "seed": 84101,
+    "scene": 4,
+    "tdt": false,
+    "cut": "intact",
+    "set": "test",
+    "durationMs": 1800,
+    "inputMs": [],
+    "openingMs": 540.875,
+    "driveMs": 660,
+    "pulseMs": null,
+    "firstFreeMs": 812.45,
+    "pulseLeadMs": null,
+    "comMm": [
+      [
+        -6.7257442,
+        0.8183864,
+        1.3822475
+      ],
+      [
+        -6.7111421,
+        0.8146207,
+        1.3903758
+      ],
+      [
+        -6.6974824,
+        0.8110188,
+        1.3996052
+      ],
+      [
+        -6.6851995,
+        0.8076563,
+        1.4101644
+      ],
+      [
+        -6.6741274,
+        0.8045099,
+        1.421738
+      ],
+      [
+        -6.6637704,
+        0.801497,
+        1.4337279
+      ],
+      [
+        -6.6537391,
+        0.7985498,
+        1.4455848
+      ],
+      [
+        -6.6438057,
+        0.7956262,
+        1.456709
+      ],
+      [
+        -6.6338667,
+        0.7927054,
+        1.466985
+      ]
+    ],
+    "comSpeedMmSec": 64.2981707,
+    "bilateralPulses": null,
+    "network": {
+      "wingCS": 0,
+      "gfc2": 6,
+      "ttmn": 7,
+      "ttmnThroughTriggerWindow": null,
+      "firstTTMnWindow": 11
+    },
+    "takeoffs": 1,
+    "confirmed": [
+      {
+        "tick": 83,
+        "confirmed": 87,
+        "meanSupport": 10.3446995
+      }
+    ],
+    "unsupportedOnly": 0,
+    "upwardImpulseMicroNs": 5.0704334,
+    "peakMm": 13.3714398,
+    "minimumCosine": 0.8729537,
+    "invertedMs": 0,
+    "longestInversionMs": 0,
+    "wingContacts": 1,
+    "rimTicks": 0,
+    "escapeCount": 0,
+    "digest": "c08c29aa9613bc63fbc78fddb1c771e911b10c50c711454fea69c68323a6a695"
+  },
+  {
+    "seed": 84101,
+    "scene": 4,
+    "tdt": true,
+    "cut": "intact",
+    "set": "test",
+    "durationMs": 1800,
+    "inputMs": [],
+    "openingMs": 540.875,
+    "driveMs": 660,
+    "pulseMs": 793,
+    "firstFreeMs": 798.7,
+    "pulseLeadMs": 5.7,
+    "comMm": [
+      [
+        -6.8480651,
+        0.9306249,
+        1.9664769
+      ],
+      [
+        -6.8318453,
+        0.9301538,
+        2.040139
+      ],
+      [
+        -6.8159345,
+        0.929631,
+        2.1133044
+      ],
+      [
+        -6.8004245,
+        0.9290562,
+        2.1858102
+      ],
+      [
+        -6.7851289,
+        0.92848,
+        2.2573447
+      ],
+      [
+        -6.7698032,
+        0.9279302,
+        2.327964
+      ],
+      [
+        -6.7543111,
+        0.9273857,
+        2.3979962
+      ],
+      [
+        -6.7383196,
+        0.9268749,
+        2.467542
+      ],
+      [
+        -6.7216189,
+        0.9264483,
+        2.536387
+      ]
+    ],
+    "comSpeedMmSec": 291.9028124,
+    "bilateralPulses": [
+      1,
+      1
+    ],
+    "network": {
+      "wingCS": 7866,
+      "gfc2": 2,
+      "ttmn": 6,
+      "ttmnThroughTriggerWindow": 2,
+      "firstTTMnWindow": 11
+    },
+    "takeoffs": 1,
+    "confirmed": [
+      {
+        "tick": 81,
+        "confirmed": 85,
+        "meanSupport": 7.4498763
+      }
+    ],
+    "unsupportedOnly": 0,
+    "upwardImpulseMicroNs": 6.7947776,
+    "peakMm": 30.0413274,
+    "minimumCosine": 0.8343202,
+    "invertedMs": 0,
+    "longestInversionMs": 0,
+    "wingContacts": 4,
+    "rimTicks": 0,
+    "escapeCount": 0,
+    "digest": "769bc0f505639440cab47532fc4e4ed13b40fb83743ecb5718cc6b171cd70afc"
+  },
+  {
+    "seed": 84101,
+    "scene": 15,
+    "tdt": false,
+    "cut": "intact",
+    "set": "test",
+    "durationMs": 1800,
+    "inputMs": [
+      550
+    ],
+    "openingMs": 540.875,
+    "driveMs": 550,
+    "pulseMs": null,
+    "firstFreeMs": 618.45,
+    "pulseLeadMs": null,
+    "comMm": [
+      [
+        -6.3693032,
+        0.9025574,
+        1.6006134
+      ],
+      [
+        -6.3396009,
+        0.9050162,
+        1.6069265
+      ],
+      [
+        -6.3099928,
+        0.9074577,
+        1.6124701
+      ],
+      [
+        -6.2804181,
+        0.9099103,
+        1.6175688
+      ],
+      [
+        -6.2511956,
+        0.9124049,
+        1.6230457
+      ],
+      [
+        -6.2230792,
+        0.9149279,
+        1.6296675
+      ],
+      [
+        -6.196581,
+        0.9174463,
+        1.6376938
+      ],
+      [
+        -6.1714746,
+        0.9199519,
+        1.6467623
+      ],
+      [
+        -6.1471364,
+        0.9224512,
+        1.6561618
+      ]
+    ],
+    "comSpeedMmSec": 115.2256906,
+    "bilateralPulses": null,
+    "network": {
+      "wingCS": 0,
+      "gfc2": 7,
+      "ttmn": 12,
+      "ttmnThroughTriggerWindow": null,
+      "firstTTMnWindow": 11
+    },
+    "takeoffs": 1,
+    "confirmed": [
+      {
+        "tick": 63,
+        "confirmed": 67,
+        "meanSupport": 9.6911221
+      }
+    ],
+    "unsupportedOnly": 0,
+    "upwardImpulseMicroNs": 6.6295058,
+    "peakMm": 8.5458535,
+    "minimumCosine": 0.8881472,
+    "invertedMs": 0,
+    "longestInversionMs": 0,
+    "wingContacts": 0,
+    "rimTicks": 0,
+    "escapeCount": 1,
+    "digest": "6df1848124f14b89e7300cfb60887133d8f2311708a8e01b5fe0721da2641805"
+  },
+  {
+    "seed": 84101,
+    "scene": 15,
+    "tdt": true,
+    "cut": "intact",
+    "set": "test",
+    "durationMs": 1800,
+    "inputMs": [
+      550
+    ],
+    "openingMs": 540.875,
+    "driveMs": 550,
+    "pulseMs": 574,
+    "firstFreeMs": 578.45,
+    "pulseLeadMs": 4.45,
+    "comMm": [
+      [
+        -8.8311852,
+        0.873056,
+        2.0274607
+      ],
+      [
+        -8.8548016,
+        0.8703373,
+        2.1372133
+      ],
+      [
+        -8.8786997,
+        0.8675974,
+        2.2461519
+      ],
+      [
+        -8.902686,
+        0.8648473,
+        2.3540931
+      ],
+      [
+        -8.9265662,
+        0.8621041,
+        2.4611737
+      ],
+      [
+        -8.9501797,
+        0.8593788,
+        2.5675489
+      ],
+      [
+        -8.9733519,
+        0.8566797,
+        2.6730692
+      ],
+      [
+        -8.9960993,
+        0.8540066,
+        2.7775276
+      ],
+      [
+        -9.0185373,
+        0.8513543,
+        2.8809052
+      ]
+    ],
+    "comSpeedMmSec": 437.0194613,
+    "bilateralPulses": [
+      1,
+      1
+    ],
+    "network": {
+      "wingCS": 8446,
+      "gfc2": 7,
+      "ttmn": 15,
+      "ttmnThroughTriggerWindow": 4,
+      "firstTTMnWindow": 11
+    },
+    "takeoffs": 1,
+    "confirmed": [
+      {
+        "tick": 59,
+        "confirmed": 63,
+        "meanSupport": 5.1670901
+      }
+    ],
+    "unsupportedOnly": 0,
+    "upwardImpulseMicroNs": 7.5400822,
+    "peakMm": 33.7177648,
+    "minimumCosine": 0.8770806,
+    "invertedMs": 0,
+    "longestInversionMs": 0,
+    "wingContacts": 1,
+    "rimTicks": 0,
+    "escapeCount": 1,
+    "digest": "7f38d718b4384cbef8ae2fcf7828759b82598742ad2400bcc1edafa196fc5341"
+  },
+  {
+    "seed": 537895,
+    "scene": 4,
+    "tdt": false,
+    "cut": "intact",
+    "set": "test",
+    "durationMs": 1800,
+    "inputMs": [],
+    "openingMs": 515.875,
+    "driveMs": 640,
+    "pulseMs": null,
+    "firstFreeMs": 776.2,
+    "pulseLeadMs": null,
+    "comMm": [
+      [
+        -6.6590299,
+        1.8593384,
+        1.4235276
+      ],
+      [
+        -6.6413955,
+        1.8686259,
+        1.4322387
+      ],
+      [
+        -6.6238557,
+        1.8778761,
+        1.4401835
+      ],
+      [
+        -6.606328,
+        1.8871263,
+        1.4476494
+      ],
+      [
+        -6.5890301,
+        1.896322,
+        1.4554074
+      ],
+      [
+        -6.5725868,
+        1.905255,
+        1.4642012
+      ],
+      [
+        -6.5574946,
+        1.9137375,
+        1.47433
+      ],
+      [
+        -6.5436738,
+        1.9217728,
+        1.4855451
+      ],
+      [
+        -6.5306529,
+        1.9295098,
+        1.4972647
+      ]
+    ],
+    "comSpeedMmSec": 82.3877348,
+    "bilateralPulses": null,
+    "network": {
+      "wingCS": 0,
+      "gfc2": 4,
+      "ttmn": 10,
+      "ttmnThroughTriggerWindow": null,
+      "firstTTMnWindow": 11
+    },
+    "takeoffs": 1,
+    "confirmed": [
+      {
+        "tick": 79,
+        "confirmed": 83,
+        "meanSupport": 10.4120566
+      }
+    ],
+    "unsupportedOnly": 0,
+    "upwardImpulseMicroNs": 5.6514069,
+    "peakMm": 12.3055627,
+    "minimumCosine": 0.8719707,
+    "invertedMs": 0,
+    "longestInversionMs": 0,
+    "wingContacts": 0,
+    "rimTicks": 0,
+    "escapeCount": 0,
+    "digest": "d768ded262d3e2e7e21ff340e6a39796fc68a5634e7f7ce42f87282b657374da"
+  },
+  {
+    "seed": 537895,
+    "scene": 4,
+    "tdt": true,
+    "cut": "intact",
+    "set": "test",
+    "durationMs": 1800,
+    "inputMs": [],
+    "openingMs": 515.875,
+    "driveMs": 640,
+    "pulseMs": 751,
+    "firstFreeMs": 756.95,
+    "pulseLeadMs": 5.95,
+    "comMm": [
+      [
+        -6.810672,
+        1.6075654,
+        1.9106769
+      ],
+      [
+        -6.7933595,
+        1.613216,
+        1.9797776
+      ],
+      [
+        -6.7765552,
+        1.6187451,
+        2.048306
+      ],
+      [
+        -6.760083,
+        1.6242168,
+        2.1158401
+      ],
+      [
+        -6.743618,
+        1.6297052,
+        2.1824015
+      ],
+      [
+        -6.7270047,
+        1.6352778,
+        2.2483518
+      ],
+      [
+        -6.7098687,
+        1.6410477,
+        2.3138264
+      ],
+      [
+        -6.6919544,
+        1.6470526,
+        2.3786087
+      ],
+      [
+        -6.6732713,
+        1.6532471,
+        2.4424659
+      ]
+    ],
+    "comSpeedMmSec": 275.6091005,
+    "bilateralPulses": [
+      1,
+      1
+    ],
+    "network": {
+      "wingCS": 6597,
+      "gfc2": 3,
+      "ttmn": 11,
+      "ttmnThroughTriggerWindow": 4,
+      "firstTTMnWindow": 11
+    },
+    "takeoffs": 1,
+    "confirmed": [
+      {
+        "tick": 77,
+        "confirmed": 81,
+        "meanSupport": 7.9888829
+      }
+    ],
+    "unsupportedOnly": 0,
+    "upwardImpulseMicroNs": 5.7720486,
+    "peakMm": 28.4355206,
+    "minimumCosine": 0.8713113,
+    "invertedMs": 0,
+    "longestInversionMs": 0,
+    "wingContacts": 5,
+    "rimTicks": 0,
+    "escapeCount": 0,
+    "digest": "ee6d3e8808bcd04719a5edca4fb7d3229b22bd5d5f785f7e44eaf6c2c7b0cef7"
+  },
+  {
+    "seed": 537895,
+    "scene": 15,
+    "tdt": false,
+    "cut": "intact",
+    "set": "test",
+    "durationMs": 1800,
+    "inputMs": [
+      550
+    ],
+    "openingMs": 515.875,
+    "driveMs": 550,
+    "pulseMs": null,
+    "firstFreeMs": 609.2,
+    "pulseLeadMs": null,
+    "comMm": [
+      [
+        -7.7323769,
+        1.1030789,
+        1.4612615
+      ],
+      [
+        -7.7095727,
+        1.1109259,
+        1.4684007
+      ],
+      [
+        -7.6868572,
+        1.1187409,
+        1.4748007
+      ],
+      [
+        -7.6641485,
+        1.126557,
+        1.480798
+      ],
+      [
+        -7.6417168,
+        1.1343081,
+        1.4872534
+      ],
+      [
+        -7.6202405,
+        1.1418031,
+        1.4949469
+      ],
+      [
+        -7.6001517,
+        1.148906,
+        1.5040918
+      ],
+      [
+        -7.5812518,
+        1.1556601,
+        1.5142814
+      ],
+      [
+        -7.5630646,
+        1.162199,
+        1.5248666
+      ]
+    ],
+    "comSpeedMmSec": 95.5522644,
+    "bilateralPulses": null,
+    "network": {
+      "wingCS": 0,
+      "gfc2": 4,
+      "ttmn": 13,
+      "ttmnThroughTriggerWindow": null,
+      "firstTTMnWindow": 11
+    },
+    "takeoffs": 1,
+    "confirmed": [
+      {
+        "tick": 62,
+        "confirmed": 66,
+        "meanSupport": 10.1885032
+      }
+    ],
+    "unsupportedOnly": 0,
+    "upwardImpulseMicroNs": 5.4829308,
+    "peakMm": 8.9772216,
+    "minimumCosine": 0.8809222,
+    "invertedMs": 0,
+    "longestInversionMs": 0,
+    "wingContacts": 0,
+    "rimTicks": 0,
+    "escapeCount": 1,
+    "digest": "3290f1ec5f0cc3b9e74dc12f817e037dee4c8cf48799cd3ead2a0e29eb60aede"
+  },
+  {
+    "seed": 537895,
+    "scene": 15,
+    "tdt": true,
+    "cut": "intact",
+    "set": "test",
+    "durationMs": 1800,
+    "inputMs": [
+      550
+    ],
+    "openingMs": 515.875,
+    "driveMs": 550,
+    "pulseMs": 579,
+    "firstFreeMs": 583.45,
+    "pulseLeadMs": 4.45,
+    "comMm": [
+      [
+        -8.9619969,
+        0.7779528,
+        2.0434038
+      ],
+      [
+        -8.9845363,
+        0.7683041,
+        2.1504641
+      ],
+      [
+        -9.0066137,
+        0.7588944,
+        2.2566061
+      ],
+      [
+        -9.028522,
+        0.7496233,
+        2.3616487
+      ],
+      [
+        -9.0505599,
+        0.7403476,
+        2.4656452
+      ],
+      [
+        -9.0726569,
+        0.7310605,
+        2.5688695
+      ],
+      [
+        -9.0948223,
+        0.7217291,
+        2.671523
+      ],
+      [
+        -9.1171315,
+        0.712299,
+        2.7737275
+      ],
+      [
+        -9.1396215,
+        0.7027429,
+        2.8754742
+      ]
+    ],
+    "comSpeedMmSec": 427.0722063,
+    "bilateralPulses": [
+      1,
+      1
+    ],
+    "network": {
+      "wingCS": 7162,
+      "gfc2": 6,
+      "ttmn": 18,
+      "ttmnThroughTriggerWindow": 5,
+      "firstTTMnWindow": 11
+    },
+    "takeoffs": 1,
+    "confirmed": [
+      {
+        "tick": 60,
+        "confirmed": 64,
+        "meanSupport": 6.277626
+      }
+    ],
+    "unsupportedOnly": 0,
+    "upwardImpulseMicroNs": 6.1286122,
+    "peakMm": 35.4968617,
+    "minimumCosine": 0.8836923,
+    "invertedMs": 0,
+    "longestInversionMs": 0,
+    "wingContacts": 1,
+    "rimTicks": 0,
+    "escapeCount": 1,
+    "digest": "1730ced34b3d00bbb71e7a936e4f596917c4ebfdcc58f04a38c0025f6bd5b312"
+  },
+  {
+    "seed": 495,
+    "scene": 4,
+    "tdt": true,
+    "cut": "tdtWing",
+    "set": "control",
+    "durationMs": 1800,
+    "inputMs": [],
+    "openingMs": 569.375,
+    "driveMs": 630,
+    "pulseMs": null,
+    "firstFreeMs": 788.45,
+    "pulseLeadMs": null,
+    "comMm": [
+      [
+        -7.1364093,
+        -0.1281981,
+        1.2773953
+      ],
+      [
+        -7.1250409,
+        -0.1307383,
+        1.2849615
+      ],
+      [
+        -7.1135739,
+        -0.1333001,
+        1.2919551
+      ],
+      [
+        -7.1022129,
+        -0.1358432,
+        1.2981896
+      ],
+      [
+        -7.090865,
+        -0.1383833,
+        1.3038612
+      ],
+      [
+        -7.0796173,
+        -0.1408907,
+        1.3096836
+      ],
+      [
+        -7.0689751,
+        -0.1432432,
+        1.3164889
+      ],
+      [
+        -7.0594405,
+        -0.1453199,
+        1.3247197
+      ],
+      [
+        -7.0510286,
+        -0.1471143,
+        1.33423
+      ]
+    ],
+    "comSpeedMmSec": 52.5287119,
+    "bilateralPulses": [
+      0,
+      0
+    ],
+    "network": {
+      "wingCS": 0,
+      "gfc2": 3,
+      "ttmn": 9,
+      "ttmnThroughTriggerWindow": null,
+      "firstTTMnWindow": 11
+    },
+    "takeoffs": 1,
+    "confirmed": [
+      {
+        "tick": 80,
+        "confirmed": 84,
+        "meanSupport": 10.4043285
+      }
+    ],
+    "unsupportedOnly": 0,
+    "upwardImpulseMicroNs": 4.7062924,
+    "peakMm": 12.5457331,
+    "minimumCosine": 0.8765333,
+    "invertedMs": 0,
+    "longestInversionMs": 0,
+    "wingContacts": 1,
+    "rimTicks": 0,
+    "escapeCount": 0,
+    "digest": "dd9ec71f32db03685ca09c9103cee7439b3e46de478ea6707499ace8d608f077"
+  },
+  {
+    "seed": 495,
+    "scene": 4,
+    "tdt": true,
+    "cut": "tdtRelay",
+    "set": "control",
+    "durationMs": 1800,
+    "inputMs": [],
+    "openingMs": 569.375,
+    "driveMs": 630,
+    "pulseMs": null,
+    "firstFreeMs": 788.45,
+    "pulseLeadMs": null,
+    "comMm": [
+      [
+        -7.1364093,
+        -0.1281981,
+        1.2773953
+      ],
+      [
+        -7.1250409,
+        -0.1307383,
+        1.2849615
+      ],
+      [
+        -7.1135739,
+        -0.1333001,
+        1.2919551
+      ],
+      [
+        -7.1022129,
+        -0.1358432,
+        1.2981896
+      ],
+      [
+        -7.090865,
+        -0.1383833,
+        1.3038612
+      ],
+      [
+        -7.0796173,
+        -0.1408907,
+        1.3096836
+      ],
+      [
+        -7.0689751,
+        -0.1432432,
+        1.3164889
+      ],
+      [
+        -7.0594405,
+        -0.1453199,
+        1.3247197
+      ],
+      [
+        -7.0510286,
+        -0.1471143,
+        1.33423
+      ]
+    ],
+    "comSpeedMmSec": 52.5287119,
+    "bilateralPulses": [
+      0,
+      0
+    ],
+    "network": {
+      "wingCS": 5128,
+      "gfc2": 3,
+      "ttmn": 9,
+      "ttmnThroughTriggerWindow": null,
+      "firstTTMnWindow": 11
+    },
+    "takeoffs": 1,
+    "confirmed": [
+      {
+        "tick": 80,
+        "confirmed": 84,
+        "meanSupport": 10.4159532
+      }
+    ],
+    "unsupportedOnly": 0,
+    "upwardImpulseMicroNs": 4.8249476,
+    "peakMm": 13.3308427,
+    "minimumCosine": 0.8766889,
+    "invertedMs": 0,
+    "longestInversionMs": 0,
+    "wingContacts": 2,
+    "rimTicks": 0,
+    "escapeCount": 0,
+    "digest": "23a8d8be88401f3ce9d79329b676a0e968c6e1d429fc4ad099d69fb70b1dbc82"
+  },
+  {
+    "seed": 495,
+    "scene": 4,
+    "tdt": true,
+    "cut": "tdtFoot",
+    "set": "control",
+    "durationMs": 1800,
+    "inputMs": [],
+    "openingMs": 569.375,
+    "driveMs": 630,
+    "pulseMs": 768,
+    "firstFreeMs": 773.7,
+    "pulseLeadMs": 5.7,
+    "comMm": [
+      [
+        -6.9301594,
+        -0.1469487,
+        1.985113
+      ],
+      [
+        -6.9195961,
+        -0.1503426,
+        2.0573623
+      ],
+      [
+        -6.9088832,
+        -0.1537437,
+        2.1289933
+      ],
+      [
+        -6.8977267,
+        -0.1571961,
+        2.2001038
+      ],
+      [
+        -6.8859422,
+        -0.1607379,
+        2.2704908
+      ],
+      [
+        -6.8735777,
+        -0.1643729,
+        2.3399658
+      ],
+      [
+        -6.860727,
+        -0.1680936,
+        2.4085598
+      ],
+      [
+        -6.84731,
+        -0.1719226,
+        2.4764488
+      ],
+      [
+        -6.8335599,
+        -0.1758337,
+        2.5435037
+      ]
+    ],
+    "comSpeedMmSec": 283.7689239,
+    "bilateralPulses": [
+      1,
+      1
+    ],
+    "network": {
+      "wingCS": 6104,
+      "gfc2": 2,
+      "ttmn": 11,
+      "ttmnThroughTriggerWindow": 4,
+      "firstTTMnWindow": 11
+    },
+    "takeoffs": 1,
+    "confirmed": [
+      {
+        "tick": 79,
+        "confirmed": 83,
+        "meanSupport": 8.5155262
+      }
+    ],
+    "unsupportedOnly": 0,
+    "upwardImpulseMicroNs": 5.2894367,
+    "peakMm": 28.7297073,
+    "minimumCosine": 0.8451235,
+    "invertedMs": 0,
+    "longestInversionMs": 0,
+    "wingContacts": 3,
+    "rimTicks": 0,
+    "escapeCount": 0,
+    "digest": "b6eac1d822b36269e0e446a9aa36eabee2bb6a7e8f0d8c8ca2498f06f3644532"
+  },
+  {
+    "seed": 495,
+    "scene": 4,
+    "tdt": true,
+    "cut": "tdtStance",
+    "set": "control",
+    "durationMs": 1800,
+    "inputMs": [],
+    "openingMs": 569.375,
+    "driveMs": 630,
+    "pulseMs": 767,
+    "firstFreeMs": 772.95,
+    "pulseLeadMs": 5.95,
+    "comMm": [
+      [
+        -6.923079,
+        -0.2069822,
+        1.910877
+      ],
+      [
+        -6.9108605,
+        -0.2133798,
+        1.9830734
+      ],
+      [
+        -6.8991393,
+        -0.2196615,
+        2.0546181
+      ],
+      [
+        -6.8877081,
+        -0.2258487,
+        2.1251317
+      ],
+      [
+        -6.8762386,
+        -0.2320195,
+        2.1946834
+      ],
+      [
+        -6.8646271,
+        -0.2382007,
+        2.2636128
+      ],
+      [
+        -6.8525967,
+        -0.2444534,
+        2.332007
+      ],
+      [
+        -6.8399796,
+        -0.250817,
+        2.3996618
+      ],
+      [
+        -6.8268269,
+        -0.2572881,
+        2.4663919
+      ]
+    ],
+    "comSpeedMmSec": 283.0343723,
+    "bilateralPulses": [
+      1,
+      1
+    ],
+    "network": {
+      "wingCS": 6426,
+      "gfc2": 3,
+      "ttmn": 11,
+      "ttmnThroughTriggerWindow": 4,
+      "firstTTMnWindow": 11
+    },
+    "takeoffs": 1,
+    "confirmed": [
+      {
+        "tick": 79,
+        "confirmed": 83,
+        "meanSupport": 8.6175357
+      }
+    ],
+    "unsupportedOnly": 0,
+    "upwardImpulseMicroNs": 5.6154745,
+    "peakMm": 26.7570869,
+    "minimumCosine": 0.8593046,
+    "invertedMs": 0,
+    "longestInversionMs": 0,
+    "wingContacts": 0,
+    "rimTicks": 0,
+    "escapeCount": 0,
+    "digest": "391d499b12c6ccf1a58a3f1fba31a8b5eb8f7515df046e67b6bbafd9ac58aba4"
+  },
+  {
+    "seed": 495,
+    "scene": 4,
+    "tdt": true,
+    "cut": "tdtCord",
+    "set": "control",
+    "durationMs": 1800,
+    "inputMs": [],
+    "openingMs": 569.375,
+    "driveMs": 630,
+    "pulseMs": 767,
+    "firstFreeMs": 772.95,
+    "pulseLeadMs": 5.95,
+    "comMm": [
+      [
+        -6.9262316,
+        -0.2064368,
+        1.9114924
+      ],
+      [
+        -6.9141435,
+        -0.2128032,
+        1.98373
+      ],
+      [
+        -6.9025525,
+        -0.2190536,
+        2.0553139
+      ],
+      [
+        -6.8912499,
+        -0.2252098,
+        2.1258659
+      ],
+      [
+        -6.879908,
+        -0.2313497,
+        2.1954566
+      ],
+      [
+        -6.868424,
+        -0.2375003,
+        2.2644254
+      ],
+      [
+        -6.8565211,
+        -0.2437224,
+        2.3328593
+      ],
+      [
+        -6.844032,
+        -0.2500556,
+        2.4005538
+      ],
+      [
+        -6.8310079,
+        -0.2564961,
+        2.4673244
+      ]
+    ],
+    "comSpeedMmSec": 283.092,
+    "bilateralPulses": [
+      1,
+      1
+    ],
+    "network": {
+      "wingCS": 0,
+      "gfc2": 3,
+      "ttmn": 12,
+      "ttmnThroughTriggerWindow": 4,
+      "firstTTMnWindow": 11
+    },
+    "takeoffs": 1,
+    "confirmed": [
+      {
+        "tick": 79,
+        "confirmed": 83,
+        "meanSupport": 8.5597909
+      }
+    ],
+    "unsupportedOnly": 0,
+    "upwardImpulseMicroNs": 5.1586962,
+    "peakMm": 25.762367,
+    "minimumCosine": 0.8588858,
+    "invertedMs": 0,
+    "longestInversionMs": 0,
+    "wingContacts": 2,
+    "rimTicks": 0,
+    "escapeCount": 0,
+    "digest": "ae4a7be7a3d678f967d4981e8d44d5f348d6ecb4011ba4929b07f683ab236a7b"
+  },
+  {
+    "seed": 495,
+    "scene": 4,
+    "tdt": true,
+    "cut": "tdtReturn",
+    "set": "control",
+    "durationMs": 1800,
+    "inputMs": [],
+    "openingMs": 569.375,
+    "driveMs": 630,
+    "pulseMs": 767,
+    "firstFreeMs": 772.95,
+    "pulseLeadMs": 5.95,
+    "comMm": [
+      [
+        -6.9262316,
+        -0.2064368,
+        1.9114924
+      ],
+      [
+        -6.9141435,
+        -0.2128032,
+        1.98373
+      ],
+      [
+        -6.9025525,
+        -0.2190536,
+        2.0553139
+      ],
+      [
+        -6.8912499,
+        -0.2252098,
+        2.1258659
+      ],
+      [
+        -6.879908,
+        -0.2313497,
+        2.1954566
+      ],
+      [
+        -6.868424,
+        -0.2375003,
+        2.2644254
+      ],
+      [
+        -6.8565211,
+        -0.2437224,
+        2.3328593
+      ],
+      [
+        -6.844032,
+        -0.2500556,
+        2.4005538
+      ],
+      [
+        -6.8310079,
+        -0.2564961,
+        2.4673244
+      ]
+    ],
+    "comSpeedMmSec": 283.092,
+    "bilateralPulses": [
+      1,
+      1
+    ],
+    "network": {
+      "wingCS": 6051,
+      "gfc2": 3,
+      "ttmn": 12,
+      "ttmnThroughTriggerWindow": 4,
+      "firstTTMnWindow": 11
+    },
+    "takeoffs": 1,
+    "confirmed": [
+      {
+        "tick": 79,
+        "confirmed": 83,
+        "meanSupport": 8.6152259
+      }
+    ],
+    "unsupportedOnly": 0,
+    "upwardImpulseMicroNs": 5.2954807,
+    "peakMm": 26.7712959,
+    "minimumCosine": 0.8588698,
+    "invertedMs": 0,
+    "longestInversionMs": 0,
+    "wingContacts": 2,
+    "rimTicks": 0,
+    "escapeCount": 0,
+    "digest": "06aa3658c617024bec1d750ff670c39556590c4adfe083ddc1aceb8cbc553304"
+  },
+  {
+    "seed": 495,
+    "scene": 4,
+    "tdt": true,
+    "cut": "TTMn",
+    "set": "control",
+    "durationMs": 1800,
+    "inputMs": [],
+    "openingMs": 569.375,
+    "driveMs": null,
+    "pulseMs": null,
+    "firstFreeMs": 790.2,
+    "pulseLeadMs": null,
+    "comMm": [
+      [
+        -5.5649888,
+        -0.5457453,
+        1.3380586
+      ],
+      [
+        -5.5451122,
+        -0.5553098,
+        1.3450647
+      ],
+      [
+        -5.5253269,
+        -0.5648228,
+        1.3513173
+      ],
+      [
+        -5.5055498,
+        -0.5743337,
+        1.357135
+      ],
+      [
+        -5.4859498,
+        -0.5837136,
+        1.3633324
+      ],
+      [
+        -5.4670354,
+        -0.5926035,
+        1.370682
+      ],
+      [
+        -5.449193,
+        -0.6007344,
+        1.3794835
+      ],
+      [
+        -5.4323315,
+        -0.6081721,
+        1.3894445
+      ],
+      [
+        -5.4160678,
+        -0.6151895,
+        1.3999357
+      ]
+    ],
+    "comSpeedMmSec": 88.2256366,
+    "bilateralPulses": [
+      0,
+      0
+    ],
+    "network": {
+      "wingCS": 4558,
+      "gfc2": 1,
+      "ttmn": 0,
+      "ttmnThroughTriggerWindow": null,
+      "firstTTMnWindow": null
+    },
+    "takeoffs": 1,
+    "confirmed": [
+      {
+        "tick": 80,
+        "confirmed": 84,
+        "meanSupport": 10.664178
+      }
+    ],
+    "unsupportedOnly": 0,
+    "upwardImpulseMicroNs": 4.2159304,
+    "peakMm": 11.3776419,
+    "minimumCosine": 0.8845737,
+    "invertedMs": 0,
+    "longestInversionMs": 0,
+    "wingContacts": 3,
+    "rimTicks": 0,
+    "escapeCount": 0,
+    "digest": "dae1b2776e143ee7e86aff98cfc91377f47bdaca66adb58efd12aea0406a10c1"
+  },
+  {
+    "seed": 495,
+    "scene": 4,
+    "tdt": true,
+    "cut": "ifm",
+    "set": "control",
+    "durationMs": 1800,
+    "inputMs": [],
+    "openingMs": 569.375,
+    "driveMs": 630,
+    "pulseMs": null,
+    "firstFreeMs": null,
+    "pulseLeadMs": null,
+    "comMm": null,
+    "comSpeedMmSec": null,
+    "bilateralPulses": [
+      0,
+      0
+    ],
+    "network": {
+      "wingCS": 0,
+      "gfc2": 2,
+      "ttmn": 6,
+      "ttmnThroughTriggerWindow": null,
+      "firstTTMnWindow": 11
+    },
+    "takeoffs": 0,
+    "confirmed": [],
+    "unsupportedOnly": 0,
+    "upwardImpulseMicroNs": 0.0071662,
+    "peakMm": 0.1342223,
+    "minimumCosine": 0.9297821,
+    "invertedMs": 0,
+    "longestInversionMs": 0,
+    "wingContacts": 0,
+    "rimTicks": 0,
+    "escapeCount": 0,
+    "digest": "95e06a5ddcd1f3ae01255b0c5c527651099aab5af8030c1612963128bd7fcea6"
+  },
+  {
+    "seed": 495,
+    "scene": 4,
+    "tdt": true,
+    "cut": "noAir",
+    "set": "control",
+    "durationMs": 1800,
+    "inputMs": [],
+    "openingMs": 569.125,
+    "driveMs": 630,
+    "pulseMs": 766,
+    "firstFreeMs": 771.45,
+    "pulseLeadMs": 5.45,
+    "comMm": [
+      [
+        -7.1391781,
+        0.8563033,
+        1.8904992
+      ],
+      [
+        -7.1243165,
+        0.856252,
+        1.9638817
+      ],
+      [
+        -7.1094609,
+        0.8561982,
+        2.0366308
+      ],
+      [
+        -7.0945945,
+        0.8561442,
+        2.1087626
+      ],
+      [
+        -7.0797227,
+        0.8560907,
+        2.180282
+      ],
+      [
+        -7.0648445,
+        0.8560388,
+        2.2511897
+      ],
+      [
+        -7.0499462,
+        0.8559899,
+        2.3214929
+      ],
+      [
+        -7.035002,
+        0.8559437,
+        2.3912448
+      ],
+      [
+        -7.0200188,
+        0.8559009,
+        2.4604443
+      ]
+    ],
+    "comSpeedMmSec": 291.1370063,
+    "bilateralPulses": [
+      1,
+      1
+    ],
+    "network": {
+      "wingCS": 2178,
+      "gfc2": 3,
+      "ttmn": 9,
+      "ttmnThroughTriggerWindow": 5,
+      "firstTTMnWindow": 12
+    },
+    "takeoffs": 0,
+    "confirmed": [],
+    "unsupportedOnly": 1,
+    "upwardImpulseMicroNs": 0,
+    "peakMm": 5.2943282,
+    "minimumCosine": -0.9893807,
+    "invertedMs": 23,
+    "longestInversionMs": 14.75,
+    "wingContacts": 12,
+    "rimTicks": 0,
+    "escapeCount": 0,
+    "digest": "e49c66b29697485fc052abe963da24f83c30dcc43b248d6d3349340055184d8d"
+  },
+  {
+    "seed": 495,
+    "scene": 15,
+    "tdt": true,
+    "cut": "tdtWing",
+    "set": "control",
+    "durationMs": 1800,
+    "inputMs": [
+      550
+    ],
+    "openingMs": 571.2,
+    "driveMs": 550,
+    "pulseMs": 577,
+    "firstFreeMs": 581.45,
+    "pulseLeadMs": 4.45,
+    "comMm": [
+      [
+        -8.5716954,
+        0.0695576,
+        2.052105
+      ],
+      [
+        -8.5907421,
+        0.0703872,
+        2.16108
+      ],
+      [
+        -8.6093831,
+        0.0711813,
+        2.269397
+      ],
+      [
+        -8.6271414,
+        0.0719115,
+        2.3769693
+      ],
+      [
+        -8.6439638,
+        0.0725847,
+        2.4834621
+      ],
+      [
+        -8.6600297,
+        0.0732269,
+        2.5887529
+      ],
+      [
+        -8.6754844,
+        0.0738564,
+        2.6930031
+      ],
+      [
+        -8.6904259,
+        0.0744848,
+        2.7963029
+      ],
+      [
+        -8.7052014,
+        0.0751303,
+        2.89851
+      ]
+    ],
+    "comSpeedMmSec": 428.4697295,
+    "bilateralPulses": [
+      1,
+      1
+    ],
+    "network": {
+      "wingCS": 0,
+      "gfc2": 4,
+      "ttmn": 16,
+      "ttmnThroughTriggerWindow": 5,
+      "firstTTMnWindow": 11
+    },
+    "takeoffs": 1,
+    "confirmed": [
+      {
+        "tick": 60,
+        "confirmed": 64,
+        "meanSupport": 6.2408212
+      }
+    ],
+    "unsupportedOnly": 0,
+    "upwardImpulseMicroNs": 5.854534,
+    "peakMm": 32.835919,
+    "minimumCosine": 0.8666205,
+    "invertedMs": 0,
+    "longestInversionMs": 0,
+    "wingContacts": 0,
+    "rimTicks": 0,
+    "escapeCount": 1,
+    "digest": "ef57e7bf19f09be1e81937f278fe80250ceeaa9dcb91d88ca0b183d3a1ca2c4a"
+  },
+  {
+    "seed": 495,
+    "scene": 15,
+    "tdt": true,
+    "cut": "tdtRelay",
+    "set": "control",
+    "durationMs": 1800,
+    "inputMs": [
+      550
+    ],
+    "openingMs": 571.2,
+    "driveMs": 550,
+    "pulseMs": 577,
+    "firstFreeMs": 581.45,
+    "pulseLeadMs": 4.45,
+    "comMm": [
+      [
+        -8.5738311,
+        0.0701531,
+        2.0531019
+      ],
+      [
+        -8.5930598,
+        0.0710513,
+        2.1622163
+      ],
+      [
+        -8.611881,
+        0.0719132,
+        2.2706725
+      ],
+      [
+        -8.629818,
+        0.0727078,
+        2.378382
+      ],
+      [
+        -8.6468249,
+        0.0734414,
+        2.4850108
+      ],
+      [
+        -8.663081,
+        0.0741397,
+        2.5904339
+      ],
+      [
+        -8.6787286,
+        0.0748211,
+        2.6948118
+      ],
+      [
+        -8.693865,
+        0.0754976,
+        2.798237
+      ],
+      [
+        -8.7088356,
+        0.0761885,
+        2.9005682
+      ]
+    ],
+    "comSpeedMmSec": 429.112213,
+    "bilateralPulses": [
+      1,
+      1
+    ],
+    "network": {
+      "wingCS": 6954,
+      "gfc2": 4,
+      "ttmn": 17,
+      "ttmnThroughTriggerWindow": 5,
+      "firstTTMnWindow": 11
+    },
+    "takeoffs": 1,
+    "confirmed": [
+      {
+        "tick": 60,
+        "confirmed": 64,
+        "meanSupport": 6.2326238
+      }
+    ],
+    "unsupportedOnly": 0,
+    "upwardImpulseMicroNs": 5.9994467,
+    "peakMm": 34.8472558,
+    "minimumCosine": 0.862991,
+    "invertedMs": 0,
+    "longestInversionMs": 0,
+    "wingContacts": 0,
+    "rimTicks": 0,
+    "escapeCount": 1,
+    "digest": "b1d758ccf73f0452463b9fca6c19de5f375ec12f3caefcf7f3f75990ff7a87b2"
+  },
+  {
+    "seed": 495,
+    "scene": 15,
+    "tdt": true,
+    "cut": "tdtFoot",
+    "set": "control",
+    "durationMs": 1800,
+    "inputMs": [
+      550
+    ],
+    "openingMs": 571.2,
+    "driveMs": 550,
+    "pulseMs": 573,
+    "firstFreeMs": 577.45,
+    "pulseLeadMs": 4.45,
+    "comMm": [
+      [
+        -8.6261034,
+        0.0694101,
+        2.0482593
+      ],
+      [
+        -8.6491873,
+        0.0698472,
+        2.1549846
+      ],
+      [
+        -8.6718284,
+        0.0702445,
+        2.2608508
+      ],
+      [
+        -8.6940459,
+        0.0706007,
+        2.3656569
+      ],
+      [
+        -8.7157952,
+        0.0709104,
+        2.4693487
+      ],
+      [
+        -8.7370144,
+        0.0711688,
+        2.5720882
+      ],
+      [
+        -8.7577283,
+        0.071376,
+        2.6738923
+      ],
+      [
+        -8.7783081,
+        0.0715637,
+        2.7746041
+      ],
+      [
+        -8.799032,
+        0.0717605,
+        2.8743201
+      ]
+    ],
+    "comSpeedMmSec": 421.9889489,
+    "bilateralPulses": [
+      1,
+      1
+    ],
+    "network": {
+      "wingCS": 6538,
+      "gfc2": 4,
+      "ttmn": 17,
+      "ttmnThroughTriggerWindow": 5,
+      "firstTTMnWindow": 11
+    },
+    "takeoffs": 1,
+    "confirmed": [
+      {
+        "tick": 59,
+        "confirmed": 63,
+        "meanSupport": 5.5587611
+      }
+    ],
+    "unsupportedOnly": 0,
+    "upwardImpulseMicroNs": 5.7149416,
+    "peakMm": 30.2952957,
+    "minimumCosine": 0.8829872,
+    "invertedMs": 0,
+    "longestInversionMs": 0,
+    "wingContacts": 2,
+    "rimTicks": 0,
+    "escapeCount": 1,
+    "digest": "3120d7ebbff4ac934de9abd6b8e33d3b8ce3e8a7b8c23cb9657c6425b5460c6f"
+  },
+  {
+    "seed": 495,
+    "scene": 15,
+    "tdt": true,
+    "cut": "tdtStance",
+    "set": "control",
+    "durationMs": 1800,
+    "inputMs": [
+      550
+    ],
+    "openingMs": 570.95,
+    "driveMs": 550,
+    "pulseMs": 550,
+    "firstFreeMs": 554.7,
+    "pulseLeadMs": 4.7,
+    "comMm": [
+      [
+        -8.4123053,
+        0.1331768,
+        2.0712734
+      ],
+      [
+        -8.4258184,
+        0.1424434,
+        2.1718149
+      ],
+      [
+        -8.4393311,
+        0.1517219,
+        2.271582
+      ],
+      [
+        -8.4528439,
+        0.1610124,
+        2.3705759
+      ],
+      [
+        -8.4663562,
+        0.170315,
+        2.4687962
+      ],
+      [
+        -8.4798685,
+        0.1796295,
+        2.5662459
+      ],
+      [
+        -8.4933821,
+        0.1889565,
+        2.6629288
+      ],
+      [
+        -8.5068977,
+        0.1982959,
+        2.758847
+      ],
+      [
+        -8.5204152,
+        0.2076479,
+        2.854002
+      ]
+    ],
+    "comSpeedMmSec": 396.8324199,
+    "bilateralPulses": [
+      1,
+      1
+    ],
+    "network": {
+      "wingCS": 3876,
+      "gfc2": 3,
+      "ttmn": 11,
+      "ttmnThroughTriggerWindow": 3,
+      "firstTTMnWindow": 11
+    },
+    "takeoffs": 1,
+    "confirmed": [
+      {
+        "tick": 58,
+        "confirmed": 62,
+        "meanSupport": 3.5738389
+      }
+    ],
+    "unsupportedOnly": 0,
+    "upwardImpulseMicroNs": 3.2916628,
+    "peakMm": 8.1916086,
+    "minimumCosine": 0.4153051,
+    "invertedMs": 0,
+    "longestInversionMs": 0,
+    "wingContacts": 0,
+    "rimTicks": 0,
+    "escapeCount": 1,
+    "digest": "82cb01e04ba4774bd5c4de7a41ca8d24f06e66ed5c15cbaf0c69f4e34b0264f5"
+  },
+  {
+    "seed": 495,
+    "scene": 15,
+    "tdt": true,
+    "cut": "tdtCord",
+    "set": "control",
+    "durationMs": 1800,
+    "inputMs": [
+      550
+    ],
+    "openingMs": 571.2,
+    "driveMs": 550,
+    "pulseMs": 573,
+    "firstFreeMs": 577.45,
+    "pulseLeadMs": 4.45,
+    "comMm": [
+      [
+        -8.6262731,
+        0.0694021,
+        2.0483368
+      ],
+      [
+        -8.6493736,
+        0.069838,
+        2.1550719
+      ],
+      [
+        -8.6720311,
+        0.070234,
+        2.2609479
+      ],
+      [
+        -8.694265,
+        0.070589,
+        2.3657636
+      ],
+      [
+        -8.7160306,
+        0.0708976,
+        2.469465
+      ],
+      [
+        -8.737266,
+        0.071155,
+        2.5722137
+      ],
+      [
+        -8.757996,
+        0.0713614,
+        2.674027
+      ],
+      [
+        -8.778592,
+        0.0715484,
+        2.7747478
+      ],
+      [
+        -8.7993323,
+        0.0717444,
+        2.8744728
+      ]
+    ],
+    "comSpeedMmSec": 422.039119,
+    "bilateralPulses": [
+      1,
+      1
+    ],
+    "network": {
+      "wingCS": 0,
+      "gfc2": 4,
+      "ttmn": 17,
+      "ttmnThroughTriggerWindow": 5,
+      "firstTTMnWindow": 11
+    },
+    "takeoffs": 1,
+    "confirmed": [
+      {
+        "tick": 59,
+        "confirmed": 63,
+        "meanSupport": 5.5832516
+      }
+    ],
+    "unsupportedOnly": 0,
+    "upwardImpulseMicroNs": 5.5609268,
+    "peakMm": 28.4603337,
+    "minimumCosine": 0.884327,
+    "invertedMs": 0,
+    "longestInversionMs": 0,
+    "wingContacts": 1,
+    "rimTicks": 0,
+    "escapeCount": 1,
+    "digest": "74268b1f7b917741d89647a7792e325e2300717472e2575a013d52871459abc9"
+  },
+  {
+    "seed": 495,
+    "scene": 15,
+    "tdt": true,
+    "cut": "tdtReturn",
+    "set": "control",
+    "durationMs": 1800,
+    "inputMs": [
+      550
+    ],
+    "openingMs": 571.2,
+    "driveMs": 550,
+    "pulseMs": 573,
+    "firstFreeMs": 577.45,
+    "pulseLeadMs": 4.45,
+    "comMm": [
+      [
+        -8.6262731,
+        0.0694021,
+        2.0483368
+      ],
+      [
+        -8.6493736,
+        0.069838,
+        2.1550719
+      ],
+      [
+        -8.6720311,
+        0.070234,
+        2.2609479
+      ],
+      [
+        -8.694265,
+        0.070589,
+        2.3657636
+      ],
+      [
+        -8.7160306,
+        0.0708976,
+        2.469465
+      ],
+      [
+        -8.737266,
+        0.071155,
+        2.5722137
+      ],
+      [
+        -8.757996,
+        0.0713614,
+        2.674027
+      ],
+      [
+        -8.778592,
+        0.0715484,
+        2.7747478
+      ],
+      [
+        -8.7993323,
+        0.0717444,
+        2.8744728
+      ]
+    ],
+    "comSpeedMmSec": 422.039119,
+    "bilateralPulses": [
+      1,
+      1
+    ],
+    "network": {
+      "wingCS": 6588,
+      "gfc2": 4,
+      "ttmn": 18,
+      "ttmnThroughTriggerWindow": 5,
+      "firstTTMnWindow": 11
+    },
+    "takeoffs": 1,
+    "confirmed": [
+      {
+        "tick": 59,
+        "confirmed": 63,
+        "meanSupport": 5.5571088
+      }
+    ],
+    "unsupportedOnly": 0,
+    "upwardImpulseMicroNs": 5.8263004,
+    "peakMm": 30.560771,
+    "minimumCosine": 0.8840579,
+    "invertedMs": 0,
+    "longestInversionMs": 0,
+    "wingContacts": 0,
+    "rimTicks": 0,
+    "escapeCount": 1,
+    "digest": "024a860235cb98cd61c6d0246371810faa7fb55d2e609a648888ed142ffa4b80"
+  },
+  {
+    "seed": 495,
+    "scene": 15,
+    "tdt": true,
+    "cut": "TTMn",
+    "set": "control",
+    "durationMs": 1800,
+    "inputMs": [
+      550
+    ],
+    "openingMs": 571.2,
+    "driveMs": null,
+    "pulseMs": null,
+    "firstFreeMs": 600.95,
+    "pulseLeadMs": null,
+    "comMm": [
+      [
+        -7.7886211,
+        0.0916397,
+        1.4314825
+      ],
+      [
+        -7.7730775,
+        0.0906402,
+        1.4402417
+      ],
+      [
+        -7.7588376,
+        0.0899247,
+        1.4501764
+      ],
+      [
+        -7.7454882,
+        0.0894015,
+        1.4607185
+      ],
+      [
+        -7.7326118,
+        0.0889776,
+        1.4712574
+      ],
+      [
+        -7.7199522,
+        0.0885881,
+        1.4811036
+      ],
+      [
+        -7.7073182,
+        0.0881957,
+        1.4900727
+      ],
+      [
+        -7.6945786,
+        0.0877904,
+        1.4986103
+      ],
+      [
+        -7.6808482,
+        0.0872303,
+        1.5075002
+      ]
+    ],
+    "comSpeedMmSec": 66.0798608,
+    "bilateralPulses": [
+      0,
+      0
+    ],
+    "network": {
+      "wingCS": 5986,
+      "gfc2": 3,
+      "ttmn": 0,
+      "ttmnThroughTriggerWindow": null,
+      "firstTTMnWindow": null
+    },
+    "takeoffs": 1,
+    "confirmed": [
+      {
+        "tick": 62,
+        "confirmed": 66,
+        "meanSupport": 9.8502584
+      }
+    ],
+    "unsupportedOnly": 0,
+    "upwardImpulseMicroNs": 5.5064185,
+    "peakMm": 8.9638126,
+    "minimumCosine": 0.8841564,
+    "invertedMs": 0,
+    "longestInversionMs": 0,
+    "wingContacts": 0,
+    "rimTicks": 0,
+    "escapeCount": 1,
+    "digest": "7764185c86cd6390bd7eca5e07f38936a451a6ebb989382eb88c4373961286e9"
+  },
+  {
+    "seed": 495,
+    "scene": 15,
+    "tdt": true,
+    "cut": "ifm",
+    "set": "control",
+    "durationMs": 1800,
+    "inputMs": [
+      550
+    ],
+    "openingMs": 571.2,
+    "driveMs": 550,
+    "pulseMs": 576,
+    "firstFreeMs": 580.45,
+    "pulseLeadMs": 4.45,
+    "comMm": [
+      [
+        -8.5877887,
+        0.0532742,
+        2.0413449
+      ],
+      [
+        -8.6103216,
+        0.053246,
+        2.1509288
+      ],
+      [
+        -8.6328551,
+        0.0532189,
+        2.2597392
+      ],
+      [
+        -8.6553886,
+        0.053193,
+        2.3677793
+      ],
+      [
+        -8.6779207,
+        0.0531681,
+        2.475049
+      ],
+      [
+        -8.7004509,
+        0.0531446,
+        2.5815493
+      ],
+      [
+        -8.7229789,
+        0.0531223,
+        2.687283
+      ],
+      [
+        -8.7455051,
+        0.0531016,
+        2.7922533
+      ],
+      [
+        -8.7680293,
+        0.0530828,
+        2.8964618
+      ]
+    ],
+    "comSpeedMmSec": 436.9553508,
+    "bilateralPulses": [
+      1,
+      1
+    ],
+    "network": {
+      "wingCS": 0,
+      "gfc2": 2,
+      "ttmn": 11,
+      "ttmnThroughTriggerWindow": 5,
+      "firstTTMnWindow": 11
+    },
+    "takeoffs": 0,
+    "confirmed": [],
+    "unsupportedOnly": 0,
+    "upwardImpulseMicroNs": 0.0512899,
+    "peakMm": 9.6882397,
+    "minimumCosine": -0.9576328,
+    "invertedMs": 1087,
+    "longestInversionMs": 1087,
+    "wingContacts": 4962,
+    "rimTicks": 0,
+    "escapeCount": 1,
+    "digest": "87ebc286f3d2f5fa884272d600fd4c956a16d0fb246f46ffdea891827ef33c31"
+  },
+  {
+    "seed": 495,
+    "scene": 15,
+    "tdt": true,
+    "cut": "noAir",
+    "set": "control",
+    "durationMs": 1800,
+    "inputMs": [
+      550
+    ],
+    "openingMs": 570.95,
+    "driveMs": 550,
+    "pulseMs": 573,
+    "firstFreeMs": 577.45,
+    "pulseLeadMs": 4.45,
+    "comMm": [
+      [
+        -8.8641912,
+        0.6161122,
+        2.0564466
+      ],
+      [
+        -8.8837501,
+        0.6117203,
+        2.1666666
+      ],
+      [
+        -8.9033155,
+        0.6073227,
+        2.2762757
+      ],
+      [
+        -8.9228817,
+        0.602923,
+        2.3852738
+      ],
+      [
+        -8.9424575,
+        0.598522,
+        2.4936724
+      ],
+      [
+        -8.9620601,
+        0.5941169,
+        2.6015243
+      ],
+      [
+        -8.9816765,
+        0.5897093,
+        2.7088472
+      ],
+      [
+        -9.0013205,
+        0.5853005,
+        2.8155732
+      ],
+      [
+        -9.0210611,
+        0.5808829,
+        2.9216331
+      ]
+    ],
+    "comSpeedMmSec": 440.0007289,
+    "bilateralPulses": [
+      1,
+      1
+    ],
+    "network": {
+      "wingCS": 1984,
+      "gfc2": 4,
+      "ttmn": 10,
+      "ttmnThroughTriggerWindow": 4,
+      "firstTTMnWindow": 12
+    },
+    "takeoffs": 0,
+    "confirmed": [],
+    "unsupportedOnly": 1,
+    "upwardImpulseMicroNs": 0,
+    "peakMm": 10.5742881,
+    "minimumCosine": -0.9998589,
+    "invertedMs": 113.5,
+    "longestInversionMs": 59.25,
+    "wingContacts": 32,
+    "rimTicks": 0,
+    "escapeCount": 1,
+    "digest": "315330b0fa483643cc21236ab31deca8f37e8d3febf330d6cba6b19a5ae34e72"
+  }
+]

@@ -1,0 +1,238 @@
+{
+  "status": "pilot",
+  "change": "SNpp53 (bodyId 933318) contributed twice before de-duplication. This run is not part of the released feedback comparison.",
+  "simulation": {
+    "scene": 4,
+    "seed": 2901033527,
+    "steps": 7500,
+    "tdt": true,
+    "grip": "feedback",
+    "stimulus": [],
+    "substeps": 742320,
+    "poseDigest": "b2bd62c02624e1e5604e67f9742641818fb39d2d189e650327ab301fa2e2964a",
+    "environment": {
+      "temperature": 25,
+      "humidity": 55,
+      "pressure": 101.325,
+      "windX": 0,
+      "windY": 0,
+      "gradient": 0,
+      "gust": 0
+    },
+    "airDensity": 1.176228,
+    "viscosity": 1.8e-05,
+    "animals": [
+      {
+        "flights": [
+          {
+            "start": 99,
+            "confirmed": 103,
+            "upwardMicroN": 7.299898,
+            "air": 57,
+            "peak": 25.870874,
+            "last": 155
+          },
+          {
+            "start": 670,
+            "confirmed": 674,
+            "upwardMicroN": 7.871312,
+            "air": 28,
+            "peak": 15.088798,
+            "last": 697
+          },
+          {
+            "start": 973,
+            "confirmed": 977,
+            "upwardMicroN": 8.136249,
+            "air": 80,
+            "peak": 21.087812,
+            "last": 1052
+          },
+          {
+            "start": 2211,
+            "confirmed": 2215,
+            "upwardMicroN": 7.994687,
+            "air": 25,
+            "peak": 7.86799,
+            "last": 2235
+          },
+          {
+            "start": 2693,
+            "confirmed": 2697,
+            "upwardMicroN": 7.198618,
+            "air": 71,
+            "peak": 25.26607,
+            "last": 2763
+          },
+          {
+            "start": 3078,
+            "confirmed": 3082,
+            "upwardMicroN": 8.001666,
+            "air": 58,
+            "peak": 19.079633,
+            "last": 3135
+          },
+          {
+            "start": 3667,
+            "confirmed": 3671,
+            "upwardMicroN": 7.752647,
+            "air": 76,
+            "peak": 22.66154,
+            "last": 3742
+          },
+          {
+            "start": 4100,
+            "confirmed": 4104,
+            "upwardMicroN": 8.396957,
+            "air": 69,
+            "peak": 20.447656,
+            "last": 4168
+          },
+          {
+            "start": 4665,
+            "confirmed": 4669,
+            "upwardMicroN": 7.66802,
+            "air": 38,
+            "peak": 19.071249,
+            "last": 4702
+          },
+          {
+            "start": 4981,
+            "confirmed": 4985,
+            "upwardMicroN": 7.866609,
+            "air": 13,
+            "peak": 2.360519,
+            "last": 4993
+          },
+          {
+            "start": 5350,
+            "confirmed": 5354,
+            "upwardMicroN": 7.927968,
+            "air": 45,
+            "peak": 24.672418,
+            "last": 5394
+          },
+          {
+            "start": 5641,
+            "confirmed": 5645,
+            "upwardMicroN": 7.086982,
+            "air": 50,
+            "peak": 20.689469,
+            "last": 5690
+          },
+          {
+            "start": 6311,
+            "confirmed": 6315,
+            "upwardMicroN": 7.990705,
+            "air": 51,
+            "peak": 22.071102,
+            "last": 6361
+          },
+          {
+            "start": 6774,
+            "confirmed": 6778,
+            "upwardMicroN": 8.128366,
+            "air": 55,
+            "peak": 23.140845,
+            "last": 6828
+          },
+          {
+            "start": 7411,
+            "confirmed": 7415,
+            "upwardMicroN": 7.451985,
+            "air": 32,
+            "peak": 16.181264,
+            "last": 7442
+          }
+        ],
+        "takeoffs": 15,
+        "airTicks": 748,
+        "unsupportedOnly": 0,
+        "jumpPulses": [
+          15,
+          14
+        ],
+        "heightMm": 27.268599,
+        "minUprightCos": -0.99701,
+        "invertedTicks": 133,
+        "longestInversion": 133,
+        "endUprightCos": 0.993964,
+        "rimTicks": 57,
+        "wingContactSamples": 4504,
+        "maxWingIndentMm": 0.290751,
+        "contactTicks": 0,
+        "brushTicks": 0,
+        "firstBrush": null,
+        "dust": 0.231154,
+        "stationary": 2405,
+        "maxSpeed": 150.833124,
+        "targetFrontalFraction": null,
+        "peakHz": 239.944044,
+        "strongWingTicks": 782,
+        "medianHz": 223.47507,
+        "medianSweepRadPerSec": 968.328288,
+        "peakMeanSweepRadPerSec": 1180.195833,
+        "peakSweepGain": 1,
+        "meanFluidMicroN": [
+          0.010095,
+          0.009509,
+          0.910034
+        ],
+        "tasteTicks": 0,
+        "firstLipContact": null,
+        "firstIngestion": null,
+        "intake": 0,
+        "crop": 0,
+        "energy": 0.578868,
+        "water": 0.939328,
+        "thoraxC": 25.103303,
+        "ambientC": 25,
+        "peakTemperatureTurn": 0,
+        "preflightStartle": 0,
+        "peaks": {
+          "oa": 0.978248,
+          "upper": 0.63546,
+          "lower": 0.490551,
+          "startle": 0.03724,
+          "brake": 0.999094,
+          "wings": 1.085296,
+          "launch": 0.999999,
+          "protraction": 0.819172
+        },
+        "endMm": [
+          -34.394483,
+          30.379753,
+          1.258253
+        ],
+        "plasticSynapses": 0,
+        "cns": {
+          "spikes": 12597915,
+          "sensory": 11184525,
+          "motor": 107915,
+          "wingSpikes": 82799,
+          "jumpSpikes": 166,
+          "gfcSpikes": 92,
+          "active": 11766,
+          "transmitted": 1306526464,
+          "poolResponseIntegral": {
+            "leg": 19533.423678,
+            "ifm": 147.227082,
+            "mn9": 0
+          }
+        }
+      }
+    ],
+    "counts": {
+      "meals": 0,
+      "eggs": 0,
+      "mates": 0,
+      "births": 0,
+      "escapes": 0,
+      "takeoffs": 15,
+      "deaths": 0,
+      "displays": 0
+    },
+    "remaining": [],
+    "prefix": "139001c527b365fd441ec1118a59447c84cf09088007702486042b2c212b6579"
+  }
+}

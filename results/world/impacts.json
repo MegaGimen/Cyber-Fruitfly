@@ -1,0 +1,2179 @@
+[
+  {
+    "source": "tdt-scene-4",
+    "kind": "control",
+    "grip": false,
+    "prefixSteps": 1200,
+    "prefix": "ae6453eb70b580ae4d11c1655eba9e66f12359ea8ab6adfc3485057f0d56a486",
+    "steps": 1200,
+    "seed": 495,
+    "scene": 4,
+    "tdt": true,
+    "cut": "intact",
+    "env": {
+      "temperature": 25,
+      "humidity": 55,
+      "pressure": 101.325,
+      "windX": 0,
+      "windY": 0,
+      "gradient": 0,
+      "gust": 0
+    },
+    "poseDigest": "ae6453eb70b580ae4d11c1655eba9e66f12359ea8ab6adfc3485057f0d56a486",
+    "animals": [
+      {
+        "firstPressure": null,
+        "firstInversion": null,
+        "lastInversion": null,
+        "firstFirm": null,
+        "invertedAtBoundary": 0,
+        "invertedOnSupport": 0,
+        "invertedFree": 0,
+        "mediateTicks": 0,
+        "unpressuredUpsideDown": 0,
+        "stable": null,
+        "stableSupport": null,
+        "maxGrip": 0,
+        "preContactDigest": "ae6453eb70b580ae4d11c1655eba9e66f12359ea8ab6adfc3485057f0d56a486",
+        "takeoffs": [
+          79,
+          447,
+          814
+        ],
+        "inverted": 0,
+        "maxConsecutive": 0,
+        "endUp": 0.951968
+      }
+    ]
+  },
+  {
+    "source": "tdt-scene-4",
+    "kind": "control",
+    "grip": true,
+    "prefixSteps": 1200,
+    "prefix": "ae6453eb70b580ae4d11c1655eba9e66f12359ea8ab6adfc3485057f0d56a486",
+    "steps": 1200,
+    "seed": 495,
+    "scene": 4,
+    "tdt": true,
+    "cut": "intact",
+    "env": {
+      "temperature": 25,
+      "humidity": 55,
+      "pressure": 101.325,
+      "windX": 0,
+      "windY": 0,
+      "gradient": 0,
+      "gust": 0
+    },
+    "poseDigest": "ae6453eb70b580ae4d11c1655eba9e66f12359ea8ab6adfc3485057f0d56a486",
+    "animals": [
+      {
+        "firstPressure": null,
+        "firstInversion": null,
+        "lastInversion": null,
+        "firstFirm": null,
+        "invertedAtBoundary": 0,
+        "invertedOnSupport": 0,
+        "invertedFree": 0,
+        "mediateTicks": 0,
+        "unpressuredUpsideDown": 0,
+        "stable": null,
+        "stableSupport": null,
+        "maxGrip": 0,
+        "preContactDigest": "ae6453eb70b580ae4d11c1655eba9e66f12359ea8ab6adfc3485057f0d56a486",
+        "takeoffs": [
+          79,
+          447,
+          814
+        ],
+        "inverted": 0,
+        "maxConsecutive": 0,
+        "endUp": 0.951968
+      }
+    ]
+  },
+  {
+    "source": "tdt-scene-4",
+    "kind": "control",
+    "grip": "feedback",
+    "prefixSteps": 1200,
+    "prefix": "ae6453eb70b580ae4d11c1655eba9e66f12359ea8ab6adfc3485057f0d56a486",
+    "steps": 1200,
+    "seed": 495,
+    "scene": 4,
+    "tdt": true,
+    "cut": "intact",
+    "env": {
+      "temperature": 25,
+      "humidity": 55,
+      "pressure": 101.325,
+      "windX": 0,
+      "windY": 0,
+      "gradient": 0,
+      "gust": 0
+    },
+    "poseDigest": "ae6453eb70b580ae4d11c1655eba9e66f12359ea8ab6adfc3485057f0d56a486",
+    "animals": [
+      {
+        "firstPressure": null,
+        "firstInversion": null,
+        "lastInversion": null,
+        "firstFirm": null,
+        "invertedAtBoundary": 0,
+        "invertedOnSupport": 0,
+        "invertedFree": 0,
+        "mediateTicks": 0,
+        "unpressuredUpsideDown": 0,
+        "stable": null,
+        "stableSupport": null,
+        "maxGrip": 0,
+        "preContactDigest": "ae6453eb70b580ae4d11c1655eba9e66f12359ea8ab6adfc3485057f0d56a486",
+        "takeoffs": [
+          79,
+          447,
+          814
+        ],
+        "inverted": 0,
+        "maxConsecutive": 0,
+        "endUp": 0.951968
+      }
+    ]
+  },
+  {
+    "source": "tdt-noAir-4",
+    "kind": "retest",
+    "grip": false,
+    "prefixSteps": 800,
+    "prefix": "ce1f48947412fc843df59bcbbb258a1d590d4b27d5545458192e3b91c507b4fb",
+    "steps": 1200,
+    "seed": 495,
+    "scene": 4,
+    "tdt": true,
+    "cut": "noAir",
+    "env": {
+      "temperature": 25,
+      "humidity": 55,
+      "pressure": 101.325,
+      "windX": 0,
+      "windY": 0,
+      "gradient": 0,
+      "gust": 0
+    },
+    "poseDigest": "81d88ff38ca03cf12a637beff37942129b44acb284006474dc2fa234c27e11e4",
+    "animals": [
+      {
+        "firstPressure": 85,
+        "firstInversion": 84,
+        "lastInversion": 813,
+        "firstFirm": null,
+        "invertedAtBoundary": 0,
+        "invertedOnSupport": 2,
+        "invertedFree": 3,
+        "mediateTicks": 18,
+        "unpressuredUpsideDown": 4,
+        "stable": 815,
+        "stableSupport": 815,
+        "maxGrip": 0,
+        "preContactDigest": "bb64989d85f2c98dba4d2582620b0ff7c426be7a231d878104981365de7b1d14",
+        "takeoffs": [],
+        "inverted": 5,
+        "maxConsecutive": 3,
+        "endUp": 0.97744
+      }
+    ]
+  },
+  {
+    "source": "tdt-noAir-4",
+    "kind": "retest",
+    "grip": true,
+    "prefixSteps": 800,
+    "prefix": "61b058fad4088e25b7292c11548a4cdfb06d423460b60bb15b1cbcbdb0ce7b73",
+    "steps": 1200,
+    "seed": 495,
+    "scene": 4,
+    "tdt": true,
+    "cut": "noAir",
+    "env": {
+      "temperature": 25,
+      "humidity": 55,
+      "pressure": 101.325,
+      "windX": 0,
+      "windY": 0,
+      "gradient": 0,
+      "gust": 0
+    },
+    "poseDigest": "e5841ee696feb9e73cded6287f466220ecab085769b47fbe6fe993ae01e0d0f9",
+    "animals": [
+      {
+        "firstPressure": 85,
+        "firstInversion": 84,
+        "lastInversion": 817,
+        "firstFirm": 113,
+        "invertedAtBoundary": 2,
+        "invertedOnSupport": 5,
+        "invertedFree": 15,
+        "mediateTicks": 66,
+        "unpressuredUpsideDown": 20,
+        "stable": 818,
+        "stableSupport": 818,
+        "maxGrip": 0.088884,
+        "preContactDigest": "bb64989d85f2c98dba4d2582620b0ff7c426be7a231d878104981365de7b1d14",
+        "takeoffs": [],
+        "inverted": 22,
+        "maxConsecutive": 5,
+        "endUp": 0.970071
+      }
+    ]
+  },
+  {
+    "source": "tdt-noAir-4",
+    "kind": "retest",
+    "grip": "feedback",
+    "prefixSteps": 800,
+    "prefix": "ce1f48947412fc843df59bcbbb258a1d590d4b27d5545458192e3b91c507b4fb",
+    "steps": 1200,
+    "seed": 495,
+    "scene": 4,
+    "tdt": true,
+    "cut": "noAir",
+    "env": {
+      "temperature": 25,
+      "humidity": 55,
+      "pressure": 101.325,
+      "windX": 0,
+      "windY": 0,
+      "gradient": 0,
+      "gust": 0
+    },
+    "poseDigest": "81d88ff38ca03cf12a637beff37942129b44acb284006474dc2fa234c27e11e4",
+    "animals": [
+      {
+        "firstPressure": 85,
+        "firstInversion": 84,
+        "lastInversion": 813,
+        "firstFirm": null,
+        "invertedAtBoundary": 0,
+        "invertedOnSupport": 2,
+        "invertedFree": 3,
+        "mediateTicks": 18,
+        "unpressuredUpsideDown": 4,
+        "stable": 815,
+        "stableSupport": 815,
+        "maxGrip": 0,
+        "preContactDigest": "bb64989d85f2c98dba4d2582620b0ff7c426be7a231d878104981365de7b1d14",
+        "takeoffs": [],
+        "inverted": 5,
+        "maxConsecutive": 3,
+        "endUp": 0.97744
+      }
+    ]
+  },
+  {
+    "source": "tdt-haltere-15",
+    "kind": "retest",
+    "grip": false,
+    "prefixSteps": 300,
+    "prefix": "c7cee6d8fcb40274704ea9f7cd1b00fa15024e2ff477a247ab90967d9df8a2e1",
+    "steps": 1200,
+    "seed": 495,
+    "scene": 15,
+    "tdt": true,
+    "cut": "haltere",
+    "env": {
+      "temperature": 25,
+      "humidity": 55,
+      "pressure": 101.325,
+      "windX": 0,
+      "windY": 0,
+      "gradient": 0,
+      "gust": 0
+    },
+    "poseDigest": "ff454e2f095153ae916d9f8df8d79f06d66052dc3b67886733a919bb3c7585a4",
+    "animals": [
+      {
+        "firstPressure": 823,
+        "firstInversion": 64,
+        "lastInversion": 1088,
+        "firstFirm": null,
+        "invertedAtBoundary": 0,
+        "invertedOnSupport": 4,
+        "invertedFree": 32,
+        "mediateTicks": 50,
+        "unpressuredUpsideDown": 32,
+        "stable": 1091,
+        "stableSupport": 1091,
+        "maxGrip": 0,
+        "preContactDigest": "90fe34b2f120025bb6b95588dc0b687b1eb7d7f97d72eba6668f4275764bd8e8",
+        "takeoffs": [
+          59
+        ],
+        "inverted": 36,
+        "maxConsecutive": 8,
+        "endUp": 0.944429
+      }
+    ]
+  },
+  {
+    "source": "tdt-haltere-15",
+    "kind": "retest",
+    "grip": true,
+    "prefixSteps": 300,
+    "prefix": "c7cee6d8fcb40274704ea9f7cd1b00fa15024e2ff477a247ab90967d9df8a2e1",
+    "steps": 1200,
+    "seed": 495,
+    "scene": 15,
+    "tdt": true,
+    "cut": "haltere",
+    "env": {
+      "temperature": 25,
+      "humidity": 55,
+      "pressure": 101.325,
+      "windX": 0,
+      "windY": 0,
+      "gradient": 0,
+      "gust": 0
+    },
+    "poseDigest": "ffedf83cbedb72f28ebd785a8f12bff7a26c009d8fec07a425bc2fe762e4b8f0",
+    "animals": [
+      {
+        "firstPressure": 823,
+        "firstInversion": 64,
+        "lastInversion": 1080,
+        "firstFirm": 824,
+        "invertedAtBoundary": 0,
+        "invertedOnSupport": 7,
+        "invertedFree": 25,
+        "mediateTicks": 51,
+        "unpressuredUpsideDown": 26,
+        "stable": 1082,
+        "stableSupport": 1083,
+        "maxGrip": 0.13232,
+        "preContactDigest": "90fe34b2f120025bb6b95588dc0b687b1eb7d7f97d72eba6668f4275764bd8e8",
+        "takeoffs": [
+          59,
+          1053
+        ],
+        "inverted": 32,
+        "maxConsecutive": 5,
+        "endUp": 0.946492
+      }
+    ]
+  },
+  {
+    "source": "tdt-haltere-15",
+    "kind": "retest",
+    "grip": "feedback",
+    "prefixSteps": 300,
+    "prefix": "c7cee6d8fcb40274704ea9f7cd1b00fa15024e2ff477a247ab90967d9df8a2e1",
+    "steps": 1200,
+    "seed": 495,
+    "scene": 15,
+    "tdt": true,
+    "cut": "haltere",
+    "env": {
+      "temperature": 25,
+      "humidity": 55,
+      "pressure": 101.325,
+      "windX": 0,
+      "windY": 0,
+      "gradient": 0,
+      "gust": 0
+    },
+    "poseDigest": "ff454e2f095153ae916d9f8df8d79f06d66052dc3b67886733a919bb3c7585a4",
+    "animals": [
+      {
+        "firstPressure": 823,
+        "firstInversion": 64,
+        "lastInversion": 1088,
+        "firstFirm": null,
+        "invertedAtBoundary": 0,
+        "invertedOnSupport": 4,
+        "invertedFree": 32,
+        "mediateTicks": 50,
+        "unpressuredUpsideDown": 32,
+        "stable": 1091,
+        "stableSupport": 1091,
+        "maxGrip": 0,
+        "preContactDigest": "90fe34b2f120025bb6b95588dc0b687b1eb7d7f97d72eba6668f4275764bd8e8",
+        "takeoffs": [
+          59
+        ],
+        "inverted": 36,
+        "maxConsecutive": 8,
+        "endUp": 0.944429
+      }
+    ]
+  },
+  {
+    "source": "tdt-ifm-15",
+    "kind": "retest",
+    "grip": false,
+    "prefixSteps": 300,
+    "prefix": "043ea0bbc55b1469f0983aa605e6f6cdd32e2bccc664f28275b500948a650310",
+    "steps": 1200,
+    "seed": 495,
+    "scene": 15,
+    "tdt": true,
+    "cut": "ifm",
+    "env": {
+      "temperature": 25,
+      "humidity": 55,
+      "pressure": 101.325,
+      "windX": 0,
+      "windY": 0,
+      "gradient": 0,
+      "gust": 0
+    },
+    "poseDigest": "9b1ca69d245be71ed62fb4f2765bd6bb659d1991c92794a791b7414c8141d4a9",
+    "animals": [
+      {
+        "firstPressure": 72,
+        "firstInversion": 72,
+        "lastInversion": 1200,
+        "firstFirm": null,
+        "invertedAtBoundary": 0,
+        "invertedOnSupport": 1129,
+        "invertedFree": 0,
+        "mediateTicks": 1128,
+        "unpressuredUpsideDown": 0,
+        "stable": null,
+        "stableSupport": null,
+        "maxGrip": 0,
+        "preContactDigest": "000d94515e6210158b0651cb8f2bddd2d5dcaafa5ba11102db13d97340129b7e",
+        "takeoffs": [],
+        "inverted": 1129,
+        "maxConsecutive": 1129,
+        "endUp": -0.764968
+      }
+    ]
+  },
+  {
+    "source": "tdt-ifm-15",
+    "kind": "retest",
+    "grip": true,
+    "prefixSteps": 300,
+    "prefix": "5526c0c8f05c756640b46aa5df1762cd6315765662df2f3ebe0b7050bb9c383e",
+    "steps": 1200,
+    "seed": 495,
+    "scene": 15,
+    "tdt": true,
+    "cut": "ifm",
+    "env": {
+      "temperature": 25,
+      "humidity": 55,
+      "pressure": 101.325,
+      "windX": 0,
+      "windY": 0,
+      "gradient": 0,
+      "gust": 0
+    },
+    "poseDigest": "41fd0f7850bbdf8f2cfd7ad198e3a2e8acee02f2578919c3ae2d8de23843c7d1",
+    "animals": [
+      {
+        "firstPressure": 72,
+        "firstInversion": 72,
+        "lastInversion": 213,
+        "firstFirm": 73,
+        "invertedAtBoundary": 0,
+        "invertedOnSupport": 142,
+        "invertedFree": 0,
+        "mediateTicks": 159,
+        "unpressuredUpsideDown": 19,
+        "stable": 218,
+        "stableSupport": 218,
+        "maxGrip": 0.993098,
+        "preContactDigest": "000d94515e6210158b0651cb8f2bddd2d5dcaafa5ba11102db13d97340129b7e",
+        "takeoffs": [],
+        "inverted": 142,
+        "maxConsecutive": 142,
+        "endUp": 0.985722
+      }
+    ]
+  },
+  {
+    "source": "tdt-ifm-15",
+    "kind": "retest",
+    "grip": "feedback",
+    "prefixSteps": 300,
+    "prefix": "ce38d970b66f477591bd2f1e345b0ad85d9e8ce14d3b154ff4753f02149a6c6e",
+    "steps": 1200,
+    "seed": 495,
+    "scene": 15,
+    "tdt": true,
+    "cut": "ifm",
+    "env": {
+      "temperature": 25,
+      "humidity": 55,
+      "pressure": 101.325,
+      "windX": 0,
+      "windY": 0,
+      "gradient": 0,
+      "gust": 0
+    },
+    "poseDigest": "3e1a4596d2a128916887bc71a427190a247219fc3f84943d917292dfe2a045e6",
+    "animals": [
+      {
+        "firstPressure": 72,
+        "firstInversion": 72,
+        "lastInversion": 213,
+        "firstFirm": 78,
+        "invertedAtBoundary": 0,
+        "invertedOnSupport": 142,
+        "invertedFree": 0,
+        "mediateTicks": 159,
+        "unpressuredUpsideDown": 16,
+        "stable": 218,
+        "stableSupport": 218,
+        "maxGrip": 0.996092,
+        "preContactDigest": "000d94515e6210158b0651cb8f2bddd2d5dcaafa5ba11102db13d97340129b7e",
+        "takeoffs": [],
+        "inverted": 142,
+        "maxConsecutive": 142,
+        "endUp": 0.983229
+      }
+    ]
+  },
+  {
+    "source": "tdt-repeat-shadow",
+    "kind": "retest",
+    "grip": false,
+    "prefixSteps": 1000,
+    "prefix": "525830edf5aa6047b93d97e7e261dd17a00ca347eed5b0cc26acd28b0a3da5ce",
+    "steps": 1200,
+    "seed": 495,
+    "scene": 15,
+    "tdt": true,
+    "cut": "initiation",
+    "env": {
+      "temperature": 25,
+      "humidity": 55,
+      "pressure": 101.325,
+      "windX": 0,
+      "windY": 0,
+      "gradient": 0,
+      "gust": 0
+    },
+    "poseDigest": "241f91c654ba2807e5b53f6b548945debbf86dac16e6449f80d187759e9e2163",
+    "animals": [
+      {
+        "firstPressure": 362,
+        "firstInversion": 357,
+        "lastInversion": 373,
+        "firstFirm": null,
+        "invertedAtBoundary": 5,
+        "invertedOnSupport": 3,
+        "invertedFree": 6,
+        "mediateTicks": 25,
+        "unpressuredUpsideDown": 12,
+        "stable": 376,
+        "stableSupport": 381,
+        "maxGrip": 0,
+        "preContactDigest": "c5d09ed1ae5bf80c464b57e3cc5dc039501a9fbcf18aee61fb69d16c5f3125f9",
+        "takeoffs": [
+          59,
+          659,
+          959
+        ],
+        "inverted": 14,
+        "maxConsecutive": 11,
+        "endUp": 0.993566
+      }
+    ]
+  },
+  {
+    "source": "tdt-repeat-shadow",
+    "kind": "retest",
+    "grip": true,
+    "prefixSteps": 1000,
+    "prefix": "19a9fcf8f2f75f840f1e20cda982a3752a71fa764d5c6e07b43de0e0944688e9",
+    "steps": 1200,
+    "seed": 495,
+    "scene": 15,
+    "tdt": true,
+    "cut": "initiation",
+    "env": {
+      "temperature": 25,
+      "humidity": 55,
+      "pressure": 101.325,
+      "windX": 0,
+      "windY": 0,
+      "gradient": 0,
+      "gust": 0
+    },
+    "poseDigest": "bf5c9873c39d7f2e321c793a438e87956503dc8726ba68c4b37c35fc96ddb37e",
+    "animals": [
+      {
+        "firstPressure": 362,
+        "firstInversion": 357,
+        "lastInversion": 372,
+        "firstFirm": 365,
+        "invertedAtBoundary": 5,
+        "invertedOnSupport": 3,
+        "invertedFree": 4,
+        "mediateTicks": 25,
+        "unpressuredUpsideDown": 10,
+        "stable": 376,
+        "stableSupport": 376,
+        "maxGrip": 0.001334,
+        "preContactDigest": "c5d09ed1ae5bf80c464b57e3cc5dc039501a9fbcf18aee61fb69d16c5f3125f9",
+        "takeoffs": [
+          59,
+          659,
+          958
+        ],
+        "inverted": 12,
+        "maxConsecutive": 11,
+        "endUp": 0.963248
+      }
+    ]
+  },
+  {
+    "source": "tdt-repeat-shadow",
+    "kind": "retest",
+    "grip": "feedback",
+    "prefixSteps": 1000,
+    "prefix": "525830edf5aa6047b93d97e7e261dd17a00ca347eed5b0cc26acd28b0a3da5ce",
+    "steps": 1200,
+    "seed": 495,
+    "scene": 15,
+    "tdt": true,
+    "cut": "initiation",
+    "env": {
+      "temperature": 25,
+      "humidity": 55,
+      "pressure": 101.325,
+      "windX": 0,
+      "windY": 0,
+      "gradient": 0,
+      "gust": 0
+    },
+    "poseDigest": "241f91c654ba2807e5b53f6b548945debbf86dac16e6449f80d187759e9e2163",
+    "animals": [
+      {
+        "firstPressure": 362,
+        "firstInversion": 357,
+        "lastInversion": 373,
+        "firstFirm": null,
+        "invertedAtBoundary": 5,
+        "invertedOnSupport": 3,
+        "invertedFree": 6,
+        "mediateTicks": 25,
+        "unpressuredUpsideDown": 12,
+        "stable": 376,
+        "stableSupport": 381,
+        "maxGrip": 0,
+        "preContactDigest": "c5d09ed1ae5bf80c464b57e3cc5dc039501a9fbcf18aee61fb69d16c5f3125f9",
+        "takeoffs": [
+          59,
+          659,
+          959
+        ],
+        "inverted": 14,
+        "maxConsecutive": 11,
+        "endUp": 0.993566
+      }
+    ]
+  },
+  {
+    "source": "tdt-t-21",
+    "kind": "retest",
+    "grip": false,
+    "prefixSteps": 260,
+    "prefix": "4ff5a548d7d3c1f3e20fae72304099a05f1973ff5cc0d82f7af4e780208467ca",
+    "steps": 1200,
+    "seed": 495,
+    "scene": 15,
+    "tdt": true,
+    "cut": "intact",
+    "env": {
+      "temperature": 21,
+      "humidity": 55,
+      "pressure": 101.325,
+      "windX": 0,
+      "windY": 0,
+      "gradient": 0,
+      "gust": 0
+    },
+    "poseDigest": "77fdeb014aa89db690ec18223b1518e93c5913c706e98d75e0548dccf0a847bd",
+    "animals": [
+      {
+        "firstPressure": 116,
+        "firstInversion": 105,
+        "lastInversion": 139,
+        "firstFirm": null,
+        "invertedAtBoundary": 1,
+        "invertedOnSupport": 14,
+        "invertedFree": 15,
+        "mediateTicks": 43,
+        "unpressuredUpsideDown": 17,
+        "stable": 150,
+        "stableSupport": 152,
+        "maxGrip": 0,
+        "preContactDigest": "bfbc001a0b0c561ca06d8da7b1d63cf25b6de2e543a60389beb1c1312878399e",
+        "takeoffs": [
+          59
+        ],
+        "inverted": 30,
+        "maxConsecutive": 19,
+        "endUp": 0.951357
+      }
+    ]
+  },
+  {
+    "source": "tdt-t-21",
+    "kind": "retest",
+    "grip": true,
+    "prefixSteps": 260,
+    "prefix": "9bd52802f03c6ccf4d319e684b4f9544ee53294163424451e6225a1c4ebe2b08",
+    "steps": 1200,
+    "seed": 495,
+    "scene": 15,
+    "tdt": true,
+    "cut": "intact",
+    "env": {
+      "temperature": 21,
+      "humidity": 55,
+      "pressure": 101.325,
+      "windX": 0,
+      "windY": 0,
+      "gradient": 0,
+      "gust": 0
+    },
+    "poseDigest": "e44e7efa30d708cd95968e3104d62d5f386c4cf23a67213dc83113164a3d67a3",
+    "animals": [
+      {
+        "firstPressure": 116,
+        "firstInversion": 105,
+        "lastInversion": 141,
+        "firstFirm": 122,
+        "invertedAtBoundary": 1,
+        "invertedOnSupport": 11,
+        "invertedFree": 14,
+        "mediateTicks": 42,
+        "unpressuredUpsideDown": 17,
+        "stable": 146,
+        "stableSupport": 146,
+        "maxGrip": 0.086978,
+        "preContactDigest": "bfbc001a0b0c561ca06d8da7b1d63cf25b6de2e543a60389beb1c1312878399e",
+        "takeoffs": [
+          59
+        ],
+        "inverted": 26,
+        "maxConsecutive": 7,
+        "endUp": 0.969912
+      }
+    ]
+  },
+  {
+    "source": "tdt-t-21",
+    "kind": "retest",
+    "grip": "feedback",
+    "prefixSteps": 260,
+    "prefix": "4ff5a548d7d3c1f3e20fae72304099a05f1973ff5cc0d82f7af4e780208467ca",
+    "steps": 1200,
+    "seed": 495,
+    "scene": 15,
+    "tdt": true,
+    "cut": "intact",
+    "env": {
+      "temperature": 21,
+      "humidity": 55,
+      "pressure": 101.325,
+      "windX": 0,
+      "windY": 0,
+      "gradient": 0,
+      "gust": 0
+    },
+    "poseDigest": "77fdeb014aa89db690ec18223b1518e93c5913c706e98d75e0548dccf0a847bd",
+    "animals": [
+      {
+        "firstPressure": 116,
+        "firstInversion": 105,
+        "lastInversion": 139,
+        "firstFirm": null,
+        "invertedAtBoundary": 1,
+        "invertedOnSupport": 14,
+        "invertedFree": 15,
+        "mediateTicks": 43,
+        "unpressuredUpsideDown": 17,
+        "stable": 150,
+        "stableSupport": 152,
+        "maxGrip": 0,
+        "preContactDigest": "bfbc001a0b0c561ca06d8da7b1d63cf25b6de2e543a60389beb1c1312878399e",
+        "takeoffs": [
+          59
+        ],
+        "inverted": 30,
+        "maxConsecutive": 19,
+        "endUp": 0.951357
+      }
+    ]
+  },
+  {
+    "source": "tdt-wind-300",
+    "kind": "retest",
+    "grip": false,
+    "prefixSteps": 260,
+    "prefix": "5f36955b686d82413ed88c2124f8b6981688b67e901d4339190b3160447ec55f",
+    "steps": 1200,
+    "seed": 495,
+    "scene": 15,
+    "tdt": true,
+    "cut": "intact",
+    "env": {
+      "temperature": 25,
+      "humidity": 55,
+      "pressure": 101.325,
+      "windX": 300,
+      "windY": 0,
+      "gradient": 0,
+      "gust": 0
+    },
+    "poseDigest": "ec7a3ffa19c3256067633dc049e1fa9b0c05302ff408711a31095664cf359602",
+    "animals": [
+      {
+        "firstPressure": 85,
+        "firstInversion": 80,
+        "lastInversion": 825,
+        "firstFirm": null,
+        "invertedAtBoundary": 2,
+        "invertedOnSupport": 1,
+        "invertedFree": 7,
+        "mediateTicks": 40,
+        "unpressuredUpsideDown": 10,
+        "stable": 829,
+        "stableSupport": 829,
+        "maxGrip": 0,
+        "preContactDigest": "53d9b301fcf93d3f9193ca30bffe61f0876bbbf492f82c4d884bd5369edef94d",
+        "takeoffs": [
+          60,
+          439,
+          814
+        ],
+        "inverted": 10,
+        "maxConsecutive": 3,
+        "endUp": 0.952941
+      }
+    ]
+  },
+  {
+    "source": "tdt-wind-300",
+    "kind": "retest",
+    "grip": true,
+    "prefixSteps": 260,
+    "prefix": "cec515b1052974d0cc7b709aa1c2a2a729dda290298f8f750a104a20c5827f5c",
+    "steps": 1200,
+    "seed": 495,
+    "scene": 15,
+    "tdt": true,
+    "cut": "intact",
+    "env": {
+      "temperature": 25,
+      "humidity": 55,
+      "pressure": 101.325,
+      "windX": 300,
+      "windY": 0,
+      "gradient": 0,
+      "gust": 0
+    },
+    "poseDigest": "dee3f26656450eb2fa3283f3dde3bae4bf9e0d7d2112f408003b104660dcef4c",
+    "animals": [
+      {
+        "firstPressure": 85,
+        "firstInversion": 80,
+        "lastInversion": 825,
+        "firstFirm": null,
+        "invertedAtBoundary": 2,
+        "invertedOnSupport": 1,
+        "invertedFree": 3,
+        "mediateTicks": 18,
+        "unpressuredUpsideDown": 6,
+        "stable": 831,
+        "stableSupport": 831,
+        "maxGrip": 0,
+        "preContactDigest": "53d9b301fcf93d3f9193ca30bffe61f0876bbbf492f82c4d884bd5369edef94d",
+        "takeoffs": [
+          60,
+          437,
+          814
+        ],
+        "inverted": 6,
+        "maxConsecutive": 2,
+        "endUp": 0.97044
+      }
+    ]
+  },
+  {
+    "source": "tdt-wind-300",
+    "kind": "retest",
+    "grip": "feedback",
+    "prefixSteps": 260,
+    "prefix": "5f36955b686d82413ed88c2124f8b6981688b67e901d4339190b3160447ec55f",
+    "steps": 1200,
+    "seed": 495,
+    "scene": 15,
+    "tdt": true,
+    "cut": "intact",
+    "env": {
+      "temperature": 25,
+      "humidity": 55,
+      "pressure": 101.325,
+      "windX": 300,
+      "windY": 0,
+      "gradient": 0,
+      "gust": 0
+    },
+    "poseDigest": "ec7a3ffa19c3256067633dc049e1fa9b0c05302ff408711a31095664cf359602",
+    "animals": [
+      {
+        "firstPressure": 85,
+        "firstInversion": 80,
+        "lastInversion": 825,
+        "firstFirm": null,
+        "invertedAtBoundary": 2,
+        "invertedOnSupport": 1,
+        "invertedFree": 7,
+        "mediateTicks": 40,
+        "unpressuredUpsideDown": 10,
+        "stable": 829,
+        "stableSupport": 829,
+        "maxGrip": 0,
+        "preContactDigest": "53d9b301fcf93d3f9193ca30bffe61f0876bbbf492f82c4d884bd5369edef94d",
+        "takeoffs": [
+          60,
+          439,
+          814
+        ],
+        "inverted": 10,
+        "maxConsecutive": 3,
+        "endUp": 0.952941
+      }
+    ]
+  },
+  {
+    "source": "tdt-ventral-6",
+    "kind": "retest",
+    "grip": false,
+    "prefixSteps": 1000,
+    "prefix": "28783fc5b88af78153d26e7a5344a9d3ef5bedf16cdf0e63ea06750a824431bf",
+    "steps": 1200,
+    "seed": 495,
+    "scene": 6,
+    "tdt": true,
+    "cut": "ventral",
+    "env": {
+      "temperature": 25,
+      "humidity": 55,
+      "pressure": 101.325,
+      "windX": 0,
+      "windY": 0,
+      "gradient": 0,
+      "gust": 0
+    },
+    "poseDigest": "3192f0dbdf925b55c7e419336d595f5c864636b222a396618d707ed322443851",
+    "animals": [
+      {
+        "firstPressure": 63,
+        "firstInversion": 63,
+        "lastInversion": 1200,
+        "firstFirm": null,
+        "invertedAtBoundary": 0,
+        "invertedOnSupport": 973,
+        "invertedFree": 0,
+        "mediateTicks": 1015,
+        "unpressuredUpsideDown": 0,
+        "stable": null,
+        "stableSupport": null,
+        "maxGrip": 0,
+        "preContactDigest": "fec7fb304fb058c0425cb0bcc59651d5a50fe8794462a0db7cca22da6c98fca1",
+        "takeoffs": [
+          41
+        ],
+        "inverted": 973,
+        "maxConsecutive": 969,
+        "endUp": -0.908149
+      }
+    ]
+  },
+  {
+    "source": "tdt-ventral-6",
+    "kind": "retest",
+    "grip": true,
+    "prefixSteps": 1000,
+    "prefix": "7bbb83203e827778fa68c794c54f5e40389bd58768f99568b14311d4aec69a61",
+    "steps": 1200,
+    "seed": 495,
+    "scene": 6,
+    "tdt": true,
+    "cut": "ventral",
+    "env": {
+      "temperature": 25,
+      "humidity": 55,
+      "pressure": 101.325,
+      "windX": 0,
+      "windY": 0,
+      "gradient": 0,
+      "gust": 0
+    },
+    "poseDigest": "10bfce5f17af21482f23b302dab5d53005a449c97f741838cb4b9d03a37bc48c",
+    "animals": [
+      {
+        "firstPressure": 63,
+        "firstInversion": 63,
+        "lastInversion": 361,
+        "firstFirm": 64,
+        "invertedAtBoundary": 0,
+        "invertedOnSupport": 257,
+        "invertedFree": 0,
+        "mediateTicks": 296,
+        "unpressuredUpsideDown": 43,
+        "stable": 366,
+        "stableSupport": 391,
+        "maxGrip": 0.99329,
+        "preContactDigest": "fec7fb304fb058c0425cb0bcc59651d5a50fe8794462a0db7cca22da6c98fca1",
+        "takeoffs": [
+          41,
+          366,
+          712
+        ],
+        "inverted": 257,
+        "maxConsecutive": 255,
+        "endUp": 0.983651
+      }
+    ]
+  },
+  {
+    "source": "tdt-ventral-6",
+    "kind": "retest",
+    "grip": "feedback",
+    "prefixSteps": 1000,
+    "prefix": "c3b7fa47134741c5adcbb4777d996dd8e147080cfc45a32fe473a56d02c1ed40",
+    "steps": 1200,
+    "seed": 495,
+    "scene": 6,
+    "tdt": true,
+    "cut": "ventral",
+    "env": {
+      "temperature": 25,
+      "humidity": 55,
+      "pressure": 101.325,
+      "windX": 0,
+      "windY": 0,
+      "gradient": 0,
+      "gust": 0
+    },
+    "poseDigest": "d1897f9ca199d43ca7b244b6c122db4a9efa7aa62f5f5d69ca784769df7e519c",
+    "animals": [
+      {
+        "firstPressure": 63,
+        "firstInversion": 63,
+        "lastInversion": 425,
+        "firstFirm": 237,
+        "invertedAtBoundary": 0,
+        "invertedOnSupport": 198,
+        "invertedFree": 0,
+        "mediateTicks": 257,
+        "unpressuredUpsideDown": 35,
+        "stable": 428,
+        "stableSupport": 428,
+        "maxGrip": 0.995879,
+        "preContactDigest": "fec7fb304fb058c0425cb0bcc59651d5a50fe8794462a0db7cca22da6c98fca1",
+        "takeoffs": [
+          41,
+          463
+        ],
+        "inverted": 198,
+        "maxConsecutive": 194,
+        "endUp": 0.996445
+      }
+    ]
+  },
+  {
+    "source": "tdt-thin-cold-noAir",
+    "kind": "retest",
+    "grip": false,
+    "prefixSteps": 260,
+    "prefix": "fac3b9ac9963354750d6e2149acae10d8680a11f54c6696f71f26e12df5ebc45",
+    "steps": 1200,
+    "seed": 495,
+    "scene": 15,
+    "tdt": true,
+    "cut": "noAir",
+    "env": {
+      "temperature": 18,
+      "humidity": 55,
+      "pressure": 65,
+      "windX": 0,
+      "windY": 0,
+      "gradient": 0,
+      "gust": 0
+    },
+    "poseDigest": "4cb1ea7e14c999d2d1f62bd0c5164a7170197d7a6a8e9ec0ee0d3e9023f92c06",
+    "animals": [
+      {
+        "firstPressure": 66,
+        "firstInversion": 61,
+        "lastInversion": 1200,
+        "firstFirm": null,
+        "invertedAtBoundary": 0,
+        "invertedOnSupport": 1077,
+        "invertedFree": 21,
+        "mediateTicks": 1132,
+        "unpressuredUpsideDown": 27,
+        "stable": null,
+        "stableSupport": null,
+        "maxGrip": 0,
+        "preContactDigest": "c559e30e6457501362cd18d3554b1e246e22709f4244c73cde5b62a86f2372c7",
+        "takeoffs": [],
+        "inverted": 1098,
+        "maxConsecutive": 1071,
+        "endUp": -0.704361
+      }
+    ]
+  },
+  {
+    "source": "tdt-thin-cold-noAir",
+    "kind": "retest",
+    "grip": true,
+    "prefixSteps": 260,
+    "prefix": "61da15a9c3997c78a3545129018c17b3601af79d4d31e6b4d2f3e5dea04c1e4e",
+    "steps": 1200,
+    "seed": 495,
+    "scene": 15,
+    "tdt": true,
+    "cut": "noAir",
+    "env": {
+      "temperature": 18,
+      "humidity": 55,
+      "pressure": 65,
+      "windX": 0,
+      "windY": 0,
+      "gradient": 0,
+      "gust": 0
+    },
+    "poseDigest": "cbdc08ec303f083b0cdb17cdae133729e0e5c69fe45bdbe3d851f8f1abeedd77",
+    "animals": [
+      {
+        "firstPressure": 66,
+        "firstInversion": 61,
+        "lastInversion": 138,
+        "firstFirm": 67,
+        "invertedAtBoundary": 4,
+        "invertedOnSupport": 8,
+        "invertedFree": 22,
+        "mediateTicks": 80,
+        "unpressuredUpsideDown": 27,
+        "stable": 143,
+        "stableSupport": 143,
+        "maxGrip": 0.071274,
+        "preContactDigest": "c559e30e6457501362cd18d3554b1e246e22709f4244c73cde5b62a86f2372c7",
+        "takeoffs": [],
+        "inverted": 34,
+        "maxConsecutive": 6,
+        "endUp": 0.990861
+      }
+    ]
+  },
+  {
+    "source": "tdt-thin-cold-noAir",
+    "kind": "retest",
+    "grip": "feedback",
+    "prefixSteps": 260,
+    "prefix": "b687b226908b7a01e4fca4127eb0e2cff65baf934171b75253799d2e0bf12504",
+    "steps": 1200,
+    "seed": 495,
+    "scene": 15,
+    "tdt": true,
+    "cut": "noAir",
+    "env": {
+      "temperature": 18,
+      "humidity": 55,
+      "pressure": 65,
+      "windX": 0,
+      "windY": 0,
+      "gradient": 0,
+      "gust": 0
+    },
+    "poseDigest": "4496bb02515fa84a84f8c4f23b564d47a2659cb4f7ea527697c689982df5f5e4",
+    "animals": [
+      {
+        "firstPressure": 66,
+        "firstInversion": 61,
+        "lastInversion": 170,
+        "firstFirm": 140,
+        "invertedAtBoundary": 0,
+        "invertedOnSupport": 47,
+        "invertedFree": 21,
+        "mediateTicks": 121,
+        "unpressuredUpsideDown": 32,
+        "stable": 174,
+        "stableSupport": 174,
+        "maxGrip": 0.993981,
+        "preContactDigest": "c559e30e6457501362cd18d3554b1e246e22709f4244c73cde5b62a86f2372c7",
+        "takeoffs": [],
+        "inverted": 68,
+        "maxConsecutive": 41,
+        "endUp": 0.98423
+      }
+    ]
+  },
+  {
+    "source": "graded-scene-4",
+    "kind": "control",
+    "grip": false,
+    "prefixSteps": 1200,
+    "prefix": "ce718b7148c2eaf2b3e3a5520a8f1d963991ad61b370fb16adaf606ae6915fb6",
+    "steps": 1200,
+    "seed": 495,
+    "scene": 4,
+    "tdt": false,
+    "cut": "intact",
+    "env": {
+      "temperature": 25,
+      "humidity": 55,
+      "pressure": 101.325,
+      "windX": 0,
+      "windY": 0,
+      "gradient": 0,
+      "gust": 0
+    },
+    "poseDigest": "ce718b7148c2eaf2b3e3a5520a8f1d963991ad61b370fb16adaf606ae6915fb6",
+    "animals": [
+      {
+        "firstPressure": null,
+        "firstInversion": null,
+        "lastInversion": null,
+        "firstFirm": null,
+        "invertedAtBoundary": 0,
+        "invertedOnSupport": 0,
+        "invertedFree": 0,
+        "mediateTicks": 0,
+        "unpressuredUpsideDown": 0,
+        "stable": null,
+        "stableSupport": null,
+        "maxGrip": 0,
+        "preContactDigest": "ce718b7148c2eaf2b3e3a5520a8f1d963991ad61b370fb16adaf606ae6915fb6",
+        "takeoffs": [
+          80,
+          474,
+          819
+        ],
+        "inverted": 0,
+        "maxConsecutive": 0,
+        "endUp": 0.980834
+      }
+    ]
+  },
+  {
+    "source": "graded-scene-4",
+    "kind": "control",
+    "grip": true,
+    "prefixSteps": 1200,
+    "prefix": "ce718b7148c2eaf2b3e3a5520a8f1d963991ad61b370fb16adaf606ae6915fb6",
+    "steps": 1200,
+    "seed": 495,
+    "scene": 4,
+    "tdt": false,
+    "cut": "intact",
+    "env": {
+      "temperature": 25,
+      "humidity": 55,
+      "pressure": 101.325,
+      "windX": 0,
+      "windY": 0,
+      "gradient": 0,
+      "gust": 0
+    },
+    "poseDigest": "ce718b7148c2eaf2b3e3a5520a8f1d963991ad61b370fb16adaf606ae6915fb6",
+    "animals": [
+      {
+        "firstPressure": null,
+        "firstInversion": null,
+        "lastInversion": null,
+        "firstFirm": null,
+        "invertedAtBoundary": 0,
+        "invertedOnSupport": 0,
+        "invertedFree": 0,
+        "mediateTicks": 0,
+        "unpressuredUpsideDown": 0,
+        "stable": null,
+        "stableSupport": null,
+        "maxGrip": 0,
+        "preContactDigest": "ce718b7148c2eaf2b3e3a5520a8f1d963991ad61b370fb16adaf606ae6915fb6",
+        "takeoffs": [
+          80,
+          474,
+          819
+        ],
+        "inverted": 0,
+        "maxConsecutive": 0,
+        "endUp": 0.980834
+      }
+    ]
+  },
+  {
+    "source": "graded-scene-4",
+    "kind": "control",
+    "grip": "feedback",
+    "prefixSteps": 1200,
+    "prefix": "ce718b7148c2eaf2b3e3a5520a8f1d963991ad61b370fb16adaf606ae6915fb6",
+    "steps": 1200,
+    "seed": 495,
+    "scene": 4,
+    "tdt": false,
+    "cut": "intact",
+    "env": {
+      "temperature": 25,
+      "humidity": 55,
+      "pressure": 101.325,
+      "windX": 0,
+      "windY": 0,
+      "gradient": 0,
+      "gust": 0
+    },
+    "poseDigest": "ce718b7148c2eaf2b3e3a5520a8f1d963991ad61b370fb16adaf606ae6915fb6",
+    "animals": [
+      {
+        "firstPressure": null,
+        "firstInversion": null,
+        "lastInversion": null,
+        "firstFirm": null,
+        "invertedAtBoundary": 0,
+        "invertedOnSupport": 0,
+        "invertedFree": 0,
+        "mediateTicks": 0,
+        "unpressuredUpsideDown": 0,
+        "stable": null,
+        "stableSupport": null,
+        "maxGrip": 0,
+        "preContactDigest": "ce718b7148c2eaf2b3e3a5520a8f1d963991ad61b370fb16adaf606ae6915fb6",
+        "takeoffs": [
+          80,
+          474,
+          819
+        ],
+        "inverted": 0,
+        "maxConsecutive": 0,
+        "endUp": 0.980834
+      }
+    ]
+  },
+  {
+    "source": "graded-haltere-15",
+    "kind": "retest",
+    "grip": false,
+    "prefixSteps": 300,
+    "prefix": "26b55eca2f633209caba23149eb394d70f1d27ad5bf9471f3889717f83a1362f",
+    "steps": 1200,
+    "seed": 495,
+    "scene": 15,
+    "tdt": false,
+    "cut": "haltere",
+    "env": {
+      "temperature": 25,
+      "humidity": 55,
+      "pressure": 101.325,
+      "windX": 0,
+      "windY": 0,
+      "gradient": 0,
+      "gust": 0
+    },
+    "poseDigest": "7bc032dca73aa3060af8ebfff205b98b7f296b9104f66f7d964487e12df9e6c6",
+    "animals": [
+      {
+        "firstPressure": 65,
+        "firstInversion": 64,
+        "lastInversion": 836,
+        "firstFirm": null,
+        "invertedAtBoundary": 0,
+        "invertedOnSupport": 14,
+        "invertedFree": 20,
+        "mediateTicks": 77,
+        "unpressuredUpsideDown": 20,
+        "stable": 841,
+        "stableSupport": 841,
+        "maxGrip": 0,
+        "preContactDigest": "bc44b4cbcfe9ef8f1df6cdd748846c3e879f7fb78114e15a66884dc2aaf71ca0",
+        "takeoffs": [
+          63
+        ],
+        "inverted": 34,
+        "maxConsecutive": 12,
+        "endUp": 0.955588
+      }
+    ]
+  },
+  {
+    "source": "graded-haltere-15",
+    "kind": "retest",
+    "grip": true,
+    "prefixSteps": 300,
+    "prefix": "4cb17725ab5b48ee1cd6245cb975c03bd10558efdc2e717fa4342d608441d4ae",
+    "steps": 1200,
+    "seed": 495,
+    "scene": 15,
+    "tdt": false,
+    "cut": "haltere",
+    "env": {
+      "temperature": 25,
+      "humidity": 55,
+      "pressure": 101.325,
+      "windX": 0,
+      "windY": 0,
+      "gradient": 0,
+      "gust": 0
+    },
+    "poseDigest": "0af813492df32137a239653f768b0cfe96d7272862af9f8fcca68a2d2ddf38d6",
+    "animals": [
+      {
+        "firstPressure": 65,
+        "firstInversion": 64,
+        "lastInversion": 867,
+        "firstFirm": 67,
+        "invertedAtBoundary": 1,
+        "invertedOnSupport": 24,
+        "invertedFree": 23,
+        "mediateTicks": 126,
+        "unpressuredUpsideDown": 24,
+        "stable": 870,
+        "stableSupport": 870,
+        "maxGrip": 0.470666,
+        "preContactDigest": "bc44b4cbcfe9ef8f1df6cdd748846c3e879f7fb78114e15a66884dc2aaf71ca0",
+        "takeoffs": [
+          63,
+          814
+        ],
+        "inverted": 48,
+        "maxConsecutive": 9,
+        "endUp": 0.980433
+      }
+    ]
+  },
+  {
+    "source": "graded-haltere-15",
+    "kind": "retest",
+    "grip": "feedback",
+    "prefixSteps": 300,
+    "prefix": "26b55eca2f633209caba23149eb394d70f1d27ad5bf9471f3889717f83a1362f",
+    "steps": 1200,
+    "seed": 495,
+    "scene": 15,
+    "tdt": false,
+    "cut": "haltere",
+    "env": {
+      "temperature": 25,
+      "humidity": 55,
+      "pressure": 101.325,
+      "windX": 0,
+      "windY": 0,
+      "gradient": 0,
+      "gust": 0
+    },
+    "poseDigest": "7bc032dca73aa3060af8ebfff205b98b7f296b9104f66f7d964487e12df9e6c6",
+    "animals": [
+      {
+        "firstPressure": 65,
+        "firstInversion": 64,
+        "lastInversion": 836,
+        "firstFirm": null,
+        "invertedAtBoundary": 0,
+        "invertedOnSupport": 14,
+        "invertedFree": 20,
+        "mediateTicks": 77,
+        "unpressuredUpsideDown": 20,
+        "stable": 841,
+        "stableSupport": 841,
+        "maxGrip": 0,
+        "preContactDigest": "bc44b4cbcfe9ef8f1df6cdd748846c3e879f7fb78114e15a66884dc2aaf71ca0",
+        "takeoffs": [
+          63
+        ],
+        "inverted": 34,
+        "maxConsecutive": 12,
+        "endUp": 0.955588
+      }
+    ]
+  },
+  {
+    "source": "graded-wind-300",
+    "kind": "retest",
+    "grip": false,
+    "prefixSteps": 260,
+    "prefix": "8b7de602d06eae17e8db93af37cd97c43677877be05d47471dc1cb0a053f072d",
+    "steps": 1200,
+    "seed": 495,
+    "scene": 15,
+    "tdt": false,
+    "cut": "intact",
+    "env": {
+      "temperature": 25,
+      "humidity": 55,
+      "pressure": 101.325,
+      "windX": 300,
+      "windY": 0,
+      "gradient": 0,
+      "gust": 0
+    },
+    "poseDigest": "4923d2e3828960100849e52ab7c5b6207deb03a1cc595c542a1969b9d7ffcaae",
+    "animals": [
+      {
+        "firstPressure": 122,
+        "firstInversion": 122,
+        "lastInversion": 1200,
+        "firstFirm": null,
+        "invertedAtBoundary": 0,
+        "invertedOnSupport": 1079,
+        "invertedFree": 0,
+        "mediateTicks": 1078,
+        "unpressuredUpsideDown": 9,
+        "stable": null,
+        "stableSupport": null,
+        "maxGrip": 0,
+        "preContactDigest": "0b5597869f895c7739c1456960d82725090fa0c3a3f6769494fbea7038928f02",
+        "takeoffs": [
+          62
+        ],
+        "inverted": 1079,
+        "maxConsecutive": 1079,
+        "endUp": -0.935166
+      }
+    ]
+  },
+  {
+    "source": "graded-wind-300",
+    "kind": "retest",
+    "grip": true,
+    "prefixSteps": 260,
+    "prefix": "efcf9d9682468580137224f38a80f28dd155a8ccb600b5dbe2ff0b064400240e",
+    "steps": 1200,
+    "seed": 495,
+    "scene": 15,
+    "tdt": false,
+    "cut": "intact",
+    "env": {
+      "temperature": 25,
+      "humidity": 55,
+      "pressure": 101.325,
+      "windX": 300,
+      "windY": 0,
+      "gradient": 0,
+      "gust": 0
+    },
+    "poseDigest": "21b9bb288e60cfbc167f99ad956687a53ada70402bc73068bf9c4566ebe4a821",
+    "animals": [
+      {
+        "firstPressure": 122,
+        "firstInversion": 122,
+        "lastInversion": 1075,
+        "firstFirm": 123,
+        "invertedAtBoundary": 0,
+        "invertedOnSupport": 817,
+        "invertedFree": 0,
+        "mediateTicks": 956,
+        "unpressuredUpsideDown": 120,
+        "stable": 1082,
+        "stableSupport": 1082,
+        "maxGrip": 0.996288,
+        "preContactDigest": "0b5597869f895c7739c1456960d82725090fa0c3a3f6769494fbea7038928f02",
+        "takeoffs": [
+          62
+        ],
+        "inverted": 817,
+        "maxConsecutive": 339,
+        "endUp": 0.989684
+      }
+    ]
+  },
+  {
+    "source": "graded-wind-300",
+    "kind": "retest",
+    "grip": "feedback",
+    "prefixSteps": 260,
+    "prefix": "70cf33724105c674922d4546fd429edd900031637f5e4d4258dbc278154eba05",
+    "steps": 1200,
+    "seed": 495,
+    "scene": 15,
+    "tdt": false,
+    "cut": "intact",
+    "env": {
+      "temperature": 25,
+      "humidity": 55,
+      "pressure": 101.325,
+      "windX": 300,
+      "windY": 0,
+      "gradient": 0,
+      "gust": 0
+    },
+    "poseDigest": "db3932ffa2c2e54440cd97c9de093fd9d82897bccc42b363d713a99c11acd2e1",
+    "animals": [
+      {
+        "firstPressure": 122,
+        "firstInversion": 122,
+        "lastInversion": 947,
+        "firstFirm": 128,
+        "invertedAtBoundary": 0,
+        "invertedOnSupport": 757,
+        "invertedFree": 0,
+        "mediateTicks": 821,
+        "unpressuredUpsideDown": 123,
+        "stable": 951,
+        "stableSupport": 951,
+        "maxGrip": 0.996324,
+        "preContactDigest": "0b5597869f895c7739c1456960d82725090fa0c3a3f6769494fbea7038928f02",
+        "takeoffs": [
+          62
+        ],
+        "inverted": 757,
+        "maxConsecutive": 482,
+        "endUp": 0.983351
+      }
+    ]
+  },
+  {
+    "source": "cold-17351",
+    "kind": "probe",
+    "grip": false,
+    "prefixSteps": 1200,
+    "prefix": "666f74a91aa01e624dc235505c085b281192df8840201dc7b4eaea702bc93358",
+    "steps": 1200,
+    "seed": 17351,
+    "scene": 15,
+    "tdt": true,
+    "cut": "intact",
+    "env": {
+      "temperature": 21,
+      "humidity": 55,
+      "pressure": 101.325,
+      "windX": 0,
+      "windY": 0,
+      "gradient": 0,
+      "gust": 0
+    },
+    "poseDigest": "666f74a91aa01e624dc235505c085b281192df8840201dc7b4eaea702bc93358",
+    "animals": [
+      {
+        "firstPressure": null,
+        "firstInversion": null,
+        "lastInversion": null,
+        "firstFirm": null,
+        "invertedAtBoundary": 0,
+        "invertedOnSupport": 0,
+        "invertedFree": 0,
+        "mediateTicks": 0,
+        "unpressuredUpsideDown": 0,
+        "stable": null,
+        "stableSupport": null,
+        "maxGrip": 0,
+        "preContactDigest": "666f74a91aa01e624dc235505c085b281192df8840201dc7b4eaea702bc93358",
+        "takeoffs": [
+          59
+        ],
+        "inverted": 0,
+        "maxConsecutive": 0,
+        "endUp": 0.988128
+      }
+    ]
+  },
+  {
+    "source": "cold-17351",
+    "kind": "probe",
+    "grip": true,
+    "prefixSteps": 1200,
+    "prefix": "666f74a91aa01e624dc235505c085b281192df8840201dc7b4eaea702bc93358",
+    "steps": 1200,
+    "seed": 17351,
+    "scene": 15,
+    "tdt": true,
+    "cut": "intact",
+    "env": {
+      "temperature": 21,
+      "humidity": 55,
+      "pressure": 101.325,
+      "windX": 0,
+      "windY": 0,
+      "gradient": 0,
+      "gust": 0
+    },
+    "poseDigest": "666f74a91aa01e624dc235505c085b281192df8840201dc7b4eaea702bc93358",
+    "animals": [
+      {
+        "firstPressure": null,
+        "firstInversion": null,
+        "lastInversion": null,
+        "firstFirm": null,
+        "invertedAtBoundary": 0,
+        "invertedOnSupport": 0,
+        "invertedFree": 0,
+        "mediateTicks": 0,
+        "unpressuredUpsideDown": 0,
+        "stable": null,
+        "stableSupport": null,
+        "maxGrip": 0,
+        "preContactDigest": "666f74a91aa01e624dc235505c085b281192df8840201dc7b4eaea702bc93358",
+        "takeoffs": [
+          59
+        ],
+        "inverted": 0,
+        "maxConsecutive": 0,
+        "endUp": 0.988128
+      }
+    ]
+  },
+  {
+    "source": "cold-17351",
+    "kind": "probe",
+    "grip": "feedback",
+    "prefixSteps": 1200,
+    "prefix": "666f74a91aa01e624dc235505c085b281192df8840201dc7b4eaea702bc93358",
+    "steps": 1200,
+    "seed": 17351,
+    "scene": 15,
+    "tdt": true,
+    "cut": "intact",
+    "env": {
+      "temperature": 21,
+      "humidity": 55,
+      "pressure": 101.325,
+      "windX": 0,
+      "windY": 0,
+      "gradient": 0,
+      "gust": 0
+    },
+    "poseDigest": "666f74a91aa01e624dc235505c085b281192df8840201dc7b4eaea702bc93358",
+    "animals": [
+      {
+        "firstPressure": null,
+        "firstInversion": null,
+        "lastInversion": null,
+        "firstFirm": null,
+        "invertedAtBoundary": 0,
+        "invertedOnSupport": 0,
+        "invertedFree": 0,
+        "mediateTicks": 0,
+        "unpressuredUpsideDown": 0,
+        "stable": null,
+        "stableSupport": null,
+        "maxGrip": 0,
+        "preContactDigest": "666f74a91aa01e624dc235505c085b281192df8840201dc7b4eaea702bc93358",
+        "takeoffs": [
+          59
+        ],
+        "inverted": 0,
+        "maxConsecutive": 0,
+        "endUp": 0.988128
+      }
+    ]
+  },
+  {
+    "source": "wind-17351",
+    "kind": "probe",
+    "grip": false,
+    "prefixSteps": 1200,
+    "prefix": "23ea4c7ea45193f1e9b361bf0ec2ca43a66fc70c5a8f71ef11712942c58471c8",
+    "steps": 1200,
+    "seed": 17351,
+    "scene": 15,
+    "tdt": true,
+    "cut": "intact",
+    "env": {
+      "temperature": 25,
+      "humidity": 55,
+      "pressure": 101.325,
+      "windX": 300,
+      "windY": 0,
+      "gradient": 0,
+      "gust": 0
+    },
+    "poseDigest": "23ea4c7ea45193f1e9b361bf0ec2ca43a66fc70c5a8f71ef11712942c58471c8",
+    "animals": [
+      {
+        "firstPressure": 164,
+        "firstInversion": 164,
+        "lastInversion": 1200,
+        "firstFirm": null,
+        "invertedAtBoundary": 0,
+        "invertedOnSupport": 1037,
+        "invertedFree": 0,
+        "mediateTicks": 1036,
+        "unpressuredUpsideDown": 3,
+        "stable": null,
+        "stableSupport": null,
+        "maxGrip": 0,
+        "preContactDigest": "ff4633c759b63c63a6e662340ece2b89f40afcc716bfebf6273ad797f0563fab",
+        "takeoffs": [
+          60
+        ],
+        "inverted": 1037,
+        "maxConsecutive": 1037,
+        "endUp": -0.848652
+      }
+    ]
+  },
+  {
+    "source": "wind-17351",
+    "kind": "probe",
+    "grip": true,
+    "prefixSteps": 1200,
+    "prefix": "f2c7e59f0575cd30109cc75f0a740d73bfe4592e4cd6e447283abf54e89ccda3",
+    "steps": 1200,
+    "seed": 17351,
+    "scene": 15,
+    "tdt": true,
+    "cut": "intact",
+    "env": {
+      "temperature": 25,
+      "humidity": 55,
+      "pressure": 101.325,
+      "windX": 300,
+      "windY": 0,
+      "gradient": 0,
+      "gust": 0
+    },
+    "poseDigest": "f2c7e59f0575cd30109cc75f0a740d73bfe4592e4cd6e447283abf54e89ccda3",
+    "animals": [
+      {
+        "firstPressure": 164,
+        "firstInversion": 164,
+        "lastInversion": 607,
+        "firstFirm": 167,
+        "invertedAtBoundary": 0,
+        "invertedOnSupport": 397,
+        "invertedFree": 0,
+        "mediateTicks": 448,
+        "unpressuredUpsideDown": 54,
+        "stable": 613,
+        "stableSupport": 613,
+        "maxGrip": 0.99616,
+        "preContactDigest": "ff4633c759b63c63a6e662340ece2b89f40afcc716bfebf6273ad797f0563fab",
+        "takeoffs": [
+          60
+        ],
+        "inverted": 397,
+        "maxConsecutive": 375,
+        "endUp": 0.983819
+      }
+    ]
+  },
+  {
+    "source": "wind-17351",
+    "kind": "probe",
+    "grip": "feedback",
+    "prefixSteps": 1200,
+    "prefix": "acdd02f7d2363a5582d448d64c8cce6659c607bbfdbcacb6b76fed5b4879caea",
+    "steps": 1200,
+    "seed": 17351,
+    "scene": 15,
+    "tdt": true,
+    "cut": "intact",
+    "env": {
+      "temperature": 25,
+      "humidity": 55,
+      "pressure": 101.325,
+      "windX": 300,
+      "windY": 0,
+      "gradient": 0,
+      "gust": 0
+    },
+    "poseDigest": "acdd02f7d2363a5582d448d64c8cce6659c607bbfdbcacb6b76fed5b4879caea",
+    "animals": [
+      {
+        "firstPressure": 164,
+        "firstInversion": 164,
+        "lastInversion": 190,
+        "firstFirm": 173,
+        "invertedAtBoundary": 0,
+        "invertedOnSupport": 27,
+        "invertedFree": 0,
+        "mediateTicks": 46,
+        "unpressuredUpsideDown": 4,
+        "stable": 194,
+        "stableSupport": 194,
+        "maxGrip": 0.992488,
+        "preContactDigest": "ff4633c759b63c63a6e662340ece2b89f40afcc716bfebf6273ad797f0563fab",
+        "takeoffs": [
+          60
+        ],
+        "inverted": 27,
+        "maxConsecutive": 27,
+        "endUp": 0.988871
+      }
+    ]
+  },
+  {
+    "source": "cold-208987",
+    "kind": "probe",
+    "grip": false,
+    "prefixSteps": 1200,
+    "prefix": "9a856471509b5938dd3bf3f95e8542defe98dc6f7544c9c6554022da7141de02",
+    "steps": 1200,
+    "seed": 208987,
+    "scene": 15,
+    "tdt": true,
+    "cut": "intact",
+    "env": {
+      "temperature": 21,
+      "humidity": 55,
+      "pressure": 101.325,
+      "windX": 0,
+      "windY": 0,
+      "gradient": 0,
+      "gust": 0
+    },
+    "poseDigest": "9a856471509b5938dd3bf3f95e8542defe98dc6f7544c9c6554022da7141de02",
+    "animals": [
+      {
+        "firstPressure": null,
+        "firstInversion": 93,
+        "lastInversion": 93,
+        "firstFirm": null,
+        "invertedAtBoundary": 1,
+        "invertedOnSupport": 0,
+        "invertedFree": 0,
+        "mediateTicks": 0,
+        "unpressuredUpsideDown": 1,
+        "stable": 97,
+        "stableSupport": 104,
+        "maxGrip": 0,
+        "preContactDigest": "9a856471509b5938dd3bf3f95e8542defe98dc6f7544c9c6554022da7141de02",
+        "takeoffs": [
+          59
+        ],
+        "inverted": 1,
+        "maxConsecutive": 1,
+        "endUp": 0.98821
+      }
+    ]
+  },
+  {
+    "source": "cold-208987",
+    "kind": "probe",
+    "grip": true,
+    "prefixSteps": 1200,
+    "prefix": "9a856471509b5938dd3bf3f95e8542defe98dc6f7544c9c6554022da7141de02",
+    "steps": 1200,
+    "seed": 208987,
+    "scene": 15,
+    "tdt": true,
+    "cut": "intact",
+    "env": {
+      "temperature": 21,
+      "humidity": 55,
+      "pressure": 101.325,
+      "windX": 0,
+      "windY": 0,
+      "gradient": 0,
+      "gust": 0
+    },
+    "poseDigest": "9a856471509b5938dd3bf3f95e8542defe98dc6f7544c9c6554022da7141de02",
+    "animals": [
+      {
+        "firstPressure": null,
+        "firstInversion": 93,
+        "lastInversion": 93,
+        "firstFirm": null,
+        "invertedAtBoundary": 1,
+        "invertedOnSupport": 0,
+        "invertedFree": 0,
+        "mediateTicks": 0,
+        "unpressuredUpsideDown": 1,
+        "stable": 97,
+        "stableSupport": 104,
+        "maxGrip": 0,
+        "preContactDigest": "9a856471509b5938dd3bf3f95e8542defe98dc6f7544c9c6554022da7141de02",
+        "takeoffs": [
+          59
+        ],
+        "inverted": 1,
+        "maxConsecutive": 1,
+        "endUp": 0.98821
+      }
+    ]
+  },
+  {
+    "source": "cold-208987",
+    "kind": "probe",
+    "grip": "feedback",
+    "prefixSteps": 1200,
+    "prefix": "9a856471509b5938dd3bf3f95e8542defe98dc6f7544c9c6554022da7141de02",
+    "steps": 1200,
+    "seed": 208987,
+    "scene": 15,
+    "tdt": true,
+    "cut": "intact",
+    "env": {
+      "temperature": 21,
+      "humidity": 55,
+      "pressure": 101.325,
+      "windX": 0,
+      "windY": 0,
+      "gradient": 0,
+      "gust": 0
+    },
+    "poseDigest": "9a856471509b5938dd3bf3f95e8542defe98dc6f7544c9c6554022da7141de02",
+    "animals": [
+      {
+        "firstPressure": null,
+        "firstInversion": 93,
+        "lastInversion": 93,
+        "firstFirm": null,
+        "invertedAtBoundary": 1,
+        "invertedOnSupport": 0,
+        "invertedFree": 0,
+        "mediateTicks": 0,
+        "unpressuredUpsideDown": 1,
+        "stable": 97,
+        "stableSupport": 104,
+        "maxGrip": 0,
+        "preContactDigest": "9a856471509b5938dd3bf3f95e8542defe98dc6f7544c9c6554022da7141de02",
+        "takeoffs": [
+          59
+        ],
+        "inverted": 1,
+        "maxConsecutive": 1,
+        "endUp": 0.98821
+      }
+    ]
+  },
+  {
+    "source": "wind-208987",
+    "kind": "probe",
+    "grip": false,
+    "prefixSteps": 1200,
+    "prefix": "ea305f13685a6d01afb7d9a94fc779752cee0b983ea131fd294f3601ce04cb63",
+    "steps": 1200,
+    "seed": 208987,
+    "scene": 15,
+    "tdt": true,
+    "cut": "intact",
+    "env": {
+      "temperature": 25,
+      "humidity": 55,
+      "pressure": 101.325,
+      "windX": 300,
+      "windY": 0,
+      "gradient": 0,
+      "gust": 0
+    },
+    "poseDigest": "ea305f13685a6d01afb7d9a94fc779752cee0b983ea131fd294f3601ce04cb63",
+    "animals": [
+      {
+        "firstPressure": null,
+        "firstInversion": null,
+        "lastInversion": null,
+        "firstFirm": null,
+        "invertedAtBoundary": 0,
+        "invertedOnSupport": 0,
+        "invertedFree": 0,
+        "mediateTicks": 0,
+        "unpressuredUpsideDown": 0,
+        "stable": null,
+        "stableSupport": null,
+        "maxGrip": 0,
+        "preContactDigest": "ea305f13685a6d01afb7d9a94fc779752cee0b983ea131fd294f3601ce04cb63",
+        "takeoffs": [
+          60,
+          540,
+          1113
+        ],
+        "inverted": 0,
+        "maxConsecutive": 0,
+        "endUp": 0.999936
+      }
+    ]
+  },
+  {
+    "source": "wind-208987",
+    "kind": "probe",
+    "grip": true,
+    "prefixSteps": 1200,
+    "prefix": "ea305f13685a6d01afb7d9a94fc779752cee0b983ea131fd294f3601ce04cb63",
+    "steps": 1200,
+    "seed": 208987,
+    "scene": 15,
+    "tdt": true,
+    "cut": "intact",
+    "env": {
+      "temperature": 25,
+      "humidity": 55,
+      "pressure": 101.325,
+      "windX": 300,
+      "windY": 0,
+      "gradient": 0,
+      "gust": 0
+    },
+    "poseDigest": "ea305f13685a6d01afb7d9a94fc779752cee0b983ea131fd294f3601ce04cb63",
+    "animals": [
+      {
+        "firstPressure": null,
+        "firstInversion": null,
+        "lastInversion": null,
+        "firstFirm": null,
+        "invertedAtBoundary": 0,
+        "invertedOnSupport": 0,
+        "invertedFree": 0,
+        "mediateTicks": 0,
+        "unpressuredUpsideDown": 0,
+        "stable": null,
+        "stableSupport": null,
+        "maxGrip": 0,
+        "preContactDigest": "ea305f13685a6d01afb7d9a94fc779752cee0b983ea131fd294f3601ce04cb63",
+        "takeoffs": [
+          60,
+          540,
+          1113
+        ],
+        "inverted": 0,
+        "maxConsecutive": 0,
+        "endUp": 0.999936
+      }
+    ]
+  },
+  {
+    "source": "wind-208987",
+    "kind": "probe",
+    "grip": "feedback",
+    "prefixSteps": 1200,
+    "prefix": "ea305f13685a6d01afb7d9a94fc779752cee0b983ea131fd294f3601ce04cb63",
+    "steps": 1200,
+    "seed": 208987,
+    "scene": 15,
+    "tdt": true,
+    "cut": "intact",
+    "env": {
+      "temperature": 25,
+      "humidity": 55,
+      "pressure": 101.325,
+      "windX": 300,
+      "windY": 0,
+      "gradient": 0,
+      "gust": 0
+    },
+    "poseDigest": "ea305f13685a6d01afb7d9a94fc779752cee0b983ea131fd294f3601ce04cb63",
+    "animals": [
+      {
+        "firstPressure": null,
+        "firstInversion": null,
+        "lastInversion": null,
+        "firstFirm": null,
+        "invertedAtBoundary": 0,
+        "invertedOnSupport": 0,
+        "invertedFree": 0,
+        "mediateTicks": 0,
+        "unpressuredUpsideDown": 0,
+        "stable": null,
+        "stableSupport": null,
+        "maxGrip": 0,
+        "preContactDigest": "ea305f13685a6d01afb7d9a94fc779752cee0b983ea131fd294f3601ce04cb63",
+        "takeoffs": [
+          60,
+          540,
+          1113
+        ],
+        "inverted": 0,
+        "maxConsecutive": 0,
+        "endUp": 0.999936
+      }
+    ]
+  }
+]

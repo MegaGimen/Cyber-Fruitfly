@@ -1,0 +1,1512 @@
+[
+  {
+    "trial": "scene-0",
+    "seed": 495,
+    "scene": 0,
+    "steps": 700,
+    "frontAdapt": false,
+    "poseDigest": "9f6ff7874e5fea0a582f4d6bb6c3ebb3b59d7d9c6e8875920ab07ad63d142493",
+    "subjects": [
+      {
+        "peakTilt": 32.8402932,
+        "peakTick": 1450,
+        "firstBelow": null,
+        "lastBelow": null,
+        "count": 0,
+        "maxRun": 0,
+        "nearDown": 0,
+        "episodes": [],
+        "coarseBelow": 0,
+        "atPeak": {
+          "xMm": -6.3885468,
+          "yMm": -1.2254381,
+          "zMm": 9.6996957,
+          "up": 0.8401854,
+          "rollDeg": 8.1205139,
+          "pitchDeg": -31.9299674,
+          "rimDuring10ms": false,
+          "supportDuring10ms": false,
+          "maxWingIndentThroughBinMm": 0,
+          "pressureDuring10ms": 0
+        },
+        "tenMsInverted": 0,
+        "ending": 0.917867
+      }
+    ]
+  },
+  {
+    "trial": "scene-0",
+    "seed": 495,
+    "scene": 0,
+    "steps": 700,
+    "frontAdapt": true,
+    "poseDigest": "0b5179f6768baf5e7a6ba16a512aa67609a7daf6719bbf2aad9ad043268c0e49",
+    "subjects": [
+      {
+        "peakTilt": 42.0220165,
+        "peakTick": 9448,
+        "firstBelow": null,
+        "lastBelow": null,
+        "count": 0,
+        "maxRun": 0,
+        "nearDown": 0,
+        "episodes": [],
+        "coarseBelow": 0,
+        "atPeak": {
+          "xMm": 40.83251,
+          "yMm": -30.1187444,
+          "zMm": 4.6429437,
+          "up": 0.7428877,
+          "rollDeg": 5.7145322,
+          "pitchDeg": -41.7034622,
+          "rimDuring10ms": true,
+          "supportDuring10ms": false,
+          "maxWingIndentThroughBinMm": 0.1048313,
+          "pressureDuring10ms": 0
+        },
+        "tenMsInverted": 0,
+        "ending": 0.960909
+      }
+    ]
+  },
+  {
+    "trial": "scene-1",
+    "seed": 495,
+    "scene": 1,
+    "steps": 900,
+    "frontAdapt": false,
+    "poseDigest": "085535642d4d01a8915043e0d348b6b89ebe14045053964fab52c5bbed2b7e7c",
+    "subjects": [
+      {
+        "peakTilt": 29.3293668,
+        "peakTick": 7171,
+        "firstBelow": null,
+        "lastBelow": null,
+        "count": 0,
+        "maxRun": 0,
+        "nearDown": 0,
+        "episodes": [],
+        "coarseBelow": 0,
+        "atPeak": {
+          "xMm": 25.6867981,
+          "yMm": -2.9248178,
+          "zMm": 8.4255379,
+          "up": 0.8718183,
+          "rollDeg": 17.8210493,
+          "pitchDeg": -23.6862285,
+          "rimDuring10ms": false,
+          "supportDuring10ms": false,
+          "maxWingIndentThroughBinMm": 0,
+          "pressureDuring10ms": 0
+        },
+        "tenMsInverted": 0,
+        "ending": 0.999301
+      }
+    ]
+  },
+  {
+    "trial": "scene-1",
+    "seed": 495,
+    "scene": 1,
+    "steps": 900,
+    "frontAdapt": true,
+    "poseDigest": "38d20c00ac346e2e1e5c71b811712a7d746b99eb2caa05322922aa150647d441",
+    "subjects": [
+      {
+        "peakTilt": 31.6830226,
+        "peakTick": 7139,
+        "firstBelow": null,
+        "lastBelow": null,
+        "count": 0,
+        "maxRun": 0,
+        "nearDown": 0,
+        "episodes": [],
+        "coarseBelow": 0,
+        "atPeak": {
+          "xMm": 24.9563241,
+          "yMm": -2.8013819,
+          "zMm": 8.2218468,
+          "up": 0.8509668,
+          "rollDeg": 18.6964405,
+          "pitchDeg": -26.0548749,
+          "rimDuring10ms": false,
+          "supportDuring10ms": false,
+          "maxWingIndentThroughBinMm": 0,
+          "pressureDuring10ms": 0
+        },
+        "tenMsInverted": 0,
+        "ending": 0.998572
+      }
+    ]
+  },
+  {
+    "trial": "scene-2",
+    "seed": 495,
+    "scene": 2,
+    "steps": 1000,
+    "frontAdapt": false,
+    "poseDigest": "d6bc6fc38ef01d77a88f804051dc00ce672bd12ed37322c96bebe55b6dc6f2de",
+    "subjects": [
+      {
+        "peakTilt": 38.6537346,
+        "peakTick": 1000,
+        "firstBelow": null,
+        "lastBelow": null,
+        "count": 0,
+        "maxRun": 0,
+        "nearDown": 0,
+        "episodes": [],
+        "coarseBelow": 0,
+        "atPeak": {
+          "xMm": -9.0398282,
+          "yMm": -0.0570746,
+          "zMm": 5.440352,
+          "up": 0.780935,
+          "rollDeg": 8.5333448,
+          "pitchDeg": -37.8446623,
+          "rimDuring10ms": false,
+          "supportDuring10ms": false,
+          "maxWingIndentThroughBinMm": 0,
+          "pressureDuring10ms": 0
+        },
+        "tenMsInverted": 0,
+        "ending": 0.997705
+      }
+    ]
+  },
+  {
+    "trial": "scene-2",
+    "seed": 495,
+    "scene": 2,
+    "steps": 1000,
+    "frontAdapt": true,
+    "poseDigest": "d6bc6fc38ef01d77a88f804051dc00ce672bd12ed37322c96bebe55b6dc6f2de",
+    "subjects": [
+      {
+        "peakTilt": 38.6537346,
+        "peakTick": 1000,
+        "firstBelow": null,
+        "lastBelow": null,
+        "count": 0,
+        "maxRun": 0,
+        "nearDown": 0,
+        "episodes": [],
+        "coarseBelow": 0,
+        "atPeak": {
+          "xMm": -9.0398282,
+          "yMm": -0.0570746,
+          "zMm": 5.440352,
+          "up": 0.780935,
+          "rollDeg": 8.5333448,
+          "pitchDeg": -37.8446623,
+          "rimDuring10ms": false,
+          "supportDuring10ms": false,
+          "maxWingIndentThroughBinMm": 0,
+          "pressureDuring10ms": 0
+        },
+        "tenMsInverted": 0,
+        "ending": 0.997705
+      }
+    ]
+  },
+  {
+    "trial": "scene-3",
+    "seed": 495,
+    "scene": 3,
+    "steps": 700,
+    "frontAdapt": false,
+    "poseDigest": "c5cd7b2ce44581074363c02c9d0972c2acfac2e41408218348407e176843fc23",
+    "subjects": [
+      {
+        "peakTilt": 32.9559075,
+        "peakTick": 4762,
+        "firstBelow": null,
+        "lastBelow": null,
+        "count": 0,
+        "maxRun": 0,
+        "nearDown": 0,
+        "episodes": [],
+        "coarseBelow": 0,
+        "atPeak": {
+          "xMm": 0.7270725,
+          "yMm": 3.5222372,
+          "zMm": 1.6875964,
+          "up": 0.8390895,
+          "rollDeg": -0.1014628,
+          "pitchDeg": -32.955769,
+          "rimDuring10ms": false,
+          "supportDuring10ms": true,
+          "maxWingIndentThroughBinMm": 0,
+          "pressureDuring10ms": 0
+        },
+        "tenMsInverted": 0,
+        "ending": 0.998722
+      },
+      {
+        "peakTilt": 54.0170184,
+        "peakTick": 8474,
+        "firstBelow": null,
+        "lastBelow": null,
+        "count": 0,
+        "maxRun": 0,
+        "nearDown": 0,
+        "episodes": [],
+        "coarseBelow": 0,
+        "atPeak": {
+          "xMm": 4.4183832,
+          "yMm": 3.0375522,
+          "zMm": 1.9473553,
+          "up": 0.5875449,
+          "rollDeg": 17.2546698,
+          "pitchDeg": -52.0311466,
+          "rimDuring10ms": false,
+          "supportDuring10ms": true,
+          "maxWingIndentThroughBinMm": 0.0199225,
+          "pressureDuring10ms": 0
+        },
+        "tenMsInverted": 0,
+        "ending": 0.99834
+      }
+    ]
+  },
+  {
+    "trial": "scene-3",
+    "seed": 495,
+    "scene": 3,
+    "steps": 700,
+    "frontAdapt": true,
+    "poseDigest": "c5cd7b2ce44581074363c02c9d0972c2acfac2e41408218348407e176843fc23",
+    "subjects": [
+      {
+        "peakTilt": 32.9559075,
+        "peakTick": 4762,
+        "firstBelow": null,
+        "lastBelow": null,
+        "count": 0,
+        "maxRun": 0,
+        "nearDown": 0,
+        "episodes": [],
+        "coarseBelow": 0,
+        "atPeak": {
+          "xMm": 0.7270725,
+          "yMm": 3.5222372,
+          "zMm": 1.6875964,
+          "up": 0.8390895,
+          "rollDeg": -0.1014628,
+          "pitchDeg": -32.955769,
+          "rimDuring10ms": false,
+          "supportDuring10ms": true,
+          "maxWingIndentThroughBinMm": 0,
+          "pressureDuring10ms": 0
+        },
+        "tenMsInverted": 0,
+        "ending": 0.998722
+      },
+      {
+        "peakTilt": 54.0170184,
+        "peakTick": 8474,
+        "firstBelow": null,
+        "lastBelow": null,
+        "count": 0,
+        "maxRun": 0,
+        "nearDown": 0,
+        "episodes": [],
+        "coarseBelow": 0,
+        "atPeak": {
+          "xMm": 4.4183832,
+          "yMm": 3.0375522,
+          "zMm": 1.9473553,
+          "up": 0.5875449,
+          "rollDeg": 17.2546698,
+          "pitchDeg": -52.0311466,
+          "rimDuring10ms": false,
+          "supportDuring10ms": true,
+          "maxWingIndentThroughBinMm": 0.0199225,
+          "pressureDuring10ms": 0
+        },
+        "tenMsInverted": 0,
+        "ending": 0.99834
+      }
+    ]
+  },
+  {
+    "trial": "scene-4",
+    "seed": 495,
+    "scene": 4,
+    "steps": 1200,
+    "frontAdapt": false,
+    "poseDigest": "ae6453eb70b580ae4d11c1655eba9e66f12359ea8ab6adfc3485057f0d56a486",
+    "subjects": [
+      {
+        "peakTilt": 30.7329533,
+        "peakTick": 1611,
+        "firstBelow": null,
+        "lastBelow": null,
+        "count": 0,
+        "maxRun": 0,
+        "nearDown": 0,
+        "episodes": [],
+        "coarseBelow": 0,
+        "atPeak": {
+          "xMm": -4.6360689,
+          "yMm": -1.3087593,
+          "zMm": 8.9280891,
+          "up": 0.8595585,
+          "rollDeg": 7.7507124,
+          "pitchDeg": -29.8324748,
+          "rimDuring10ms": false,
+          "supportDuring10ms": false,
+          "maxWingIndentThroughBinMm": 0,
+          "pressureDuring10ms": 0
+        },
+        "tenMsInverted": 0,
+        "ending": 0.951968
+      }
+    ]
+  },
+  {
+    "trial": "scene-4",
+    "seed": 495,
+    "scene": 4,
+    "steps": 1200,
+    "frontAdapt": true,
+    "poseDigest": "b57a3580d242a4ea452704bf0fe4341f6b271b2fa01e6c2d39e630b19d15e544",
+    "subjects": [
+      {
+        "peakTilt": 30.7329533,
+        "peakTick": 1611,
+        "firstBelow": null,
+        "lastBelow": null,
+        "count": 0,
+        "maxRun": 0,
+        "nearDown": 0,
+        "episodes": [],
+        "coarseBelow": 0,
+        "atPeak": {
+          "xMm": -4.6360689,
+          "yMm": -1.3087593,
+          "zMm": 8.9280891,
+          "up": 0.8595585,
+          "rollDeg": 7.7507124,
+          "pitchDeg": -29.8324748,
+          "rimDuring10ms": false,
+          "supportDuring10ms": false,
+          "maxWingIndentThroughBinMm": 0,
+          "pressureDuring10ms": 0
+        },
+        "tenMsInverted": 0,
+        "ending": 0.95563
+      }
+    ]
+  },
+  {
+    "trial": "scene-5",
+    "seed": 495,
+    "scene": 5,
+    "steps": 800,
+    "frontAdapt": false,
+    "poseDigest": "41c5d2fa442a583e419aceb2763c992a4a7abca016f5ee2d2d28be3855847e3d",
+    "subjects": [
+      {
+        "peakTilt": 31.3377944,
+        "peakTick": 7319,
+        "firstBelow": null,
+        "lastBelow": null,
+        "count": 0,
+        "maxRun": 0,
+        "nearDown": 0,
+        "episodes": [],
+        "coarseBelow": 0,
+        "atPeak": {
+          "xMm": -1.4273109,
+          "yMm": 4.1309795,
+          "zMm": 1.6138443,
+          "up": 0.854116,
+          "rollDeg": -1.8396908,
+          "pitchDeg": -31.2892353,
+          "rimDuring10ms": false,
+          "supportDuring10ms": true,
+          "maxWingIndentThroughBinMm": 0,
+          "pressureDuring10ms": 0
+        },
+        "tenMsInverted": 0,
+        "ending": 0.998938
+      },
+      {
+        "peakTilt": 25.9055622,
+        "peakTick": 3501,
+        "firstBelow": null,
+        "lastBelow": null,
+        "count": 0,
+        "maxRun": 0,
+        "nearDown": 0,
+        "episodes": [],
+        "coarseBelow": 0,
+        "atPeak": {
+          "xMm": -0.1796967,
+          "yMm": 3.9415541,
+          "zMm": 1.5431599,
+          "up": 0.8995154,
+          "rollDeg": 5.2695458,
+          "pitchDeg": -25.4002838,
+          "rimDuring10ms": false,
+          "supportDuring10ms": true,
+          "maxWingIndentThroughBinMm": 0,
+          "pressureDuring10ms": 0
+        },
+        "tenMsInverted": 0,
+        "ending": 0.999274
+      }
+    ]
+  },
+  {
+    "trial": "scene-5",
+    "seed": 495,
+    "scene": 5,
+    "steps": 800,
+    "frontAdapt": true,
+    "poseDigest": "41c5d2fa442a583e419aceb2763c992a4a7abca016f5ee2d2d28be3855847e3d",
+    "subjects": [
+      {
+        "peakTilt": 31.3377944,
+        "peakTick": 7319,
+        "firstBelow": null,
+        "lastBelow": null,
+        "count": 0,
+        "maxRun": 0,
+        "nearDown": 0,
+        "episodes": [],
+        "coarseBelow": 0,
+        "atPeak": {
+          "xMm": -1.4273109,
+          "yMm": 4.1309795,
+          "zMm": 1.6138443,
+          "up": 0.854116,
+          "rollDeg": -1.8396908,
+          "pitchDeg": -31.2892353,
+          "rimDuring10ms": false,
+          "supportDuring10ms": true,
+          "maxWingIndentThroughBinMm": 0,
+          "pressureDuring10ms": 0
+        },
+        "tenMsInverted": 0,
+        "ending": 0.998938
+      },
+      {
+        "peakTilt": 25.9055622,
+        "peakTick": 3501,
+        "firstBelow": null,
+        "lastBelow": null,
+        "count": 0,
+        "maxRun": 0,
+        "nearDown": 0,
+        "episodes": [],
+        "coarseBelow": 0,
+        "atPeak": {
+          "xMm": -0.1796967,
+          "yMm": 3.9415541,
+          "zMm": 1.5431599,
+          "up": 0.8995154,
+          "rollDeg": 5.2695458,
+          "pitchDeg": -25.4002838,
+          "rimDuring10ms": false,
+          "supportDuring10ms": true,
+          "maxWingIndentThroughBinMm": 0,
+          "pressureDuring10ms": 0
+        },
+        "tenMsInverted": 0,
+        "ending": 0.999274
+      }
+    ]
+  },
+  {
+    "trial": "scene-6",
+    "seed": 495,
+    "scene": 6,
+    "steps": 1000,
+    "frontAdapt": false,
+    "poseDigest": "f03b1d2d2019fe854eb14bf083bcc2d1f818bc262f7502d4340218883fbce6e1",
+    "subjects": [
+      {
+        "peakTilt": 29.2809004,
+        "peakTick": 1703,
+        "firstBelow": null,
+        "lastBelow": null,
+        "count": 0,
+        "maxRun": 0,
+        "nearDown": 0,
+        "episodes": [],
+        "coarseBelow": 0,
+        "atPeak": {
+          "xMm": 22.0593238,
+          "yMm": -15.2425349,
+          "zMm": 2.4118839,
+          "up": 0.8722324,
+          "rollDeg": -6.6870776,
+          "pitchDeg": -28.5731917,
+          "rimDuring10ms": false,
+          "supportDuring10ms": true,
+          "maxWingIndentThroughBinMm": 0,
+          "pressureDuring10ms": 0
+        },
+        "tenMsInverted": 0,
+        "ending": 0.997221
+      }
+    ]
+  },
+  {
+    "trial": "scene-6",
+    "seed": 495,
+    "scene": 6,
+    "steps": 1000,
+    "frontAdapt": true,
+    "poseDigest": "f03b1d2d2019fe854eb14bf083bcc2d1f818bc262f7502d4340218883fbce6e1",
+    "subjects": [
+      {
+        "peakTilt": 29.2809004,
+        "peakTick": 1703,
+        "firstBelow": null,
+        "lastBelow": null,
+        "count": 0,
+        "maxRun": 0,
+        "nearDown": 0,
+        "episodes": [],
+        "coarseBelow": 0,
+        "atPeak": {
+          "xMm": 22.0593238,
+          "yMm": -15.2425349,
+          "zMm": 2.4118839,
+          "up": 0.8722324,
+          "rollDeg": -6.6870776,
+          "pitchDeg": -28.5731917,
+          "rimDuring10ms": false,
+          "supportDuring10ms": true,
+          "maxWingIndentThroughBinMm": 0,
+          "pressureDuring10ms": 0
+        },
+        "tenMsInverted": 0,
+        "ending": 0.997221
+      }
+    ]
+  },
+  {
+    "trial": "scene-7",
+    "seed": 495,
+    "scene": 7,
+    "steps": 1000,
+    "frontAdapt": false,
+    "poseDigest": "57b7ce520f71924939f827810446a6aad9185fd4890d2111ea6ed52d053be2f7",
+    "subjects": [
+      {
+        "peakTilt": 42.8156037,
+        "peakTick": 1812,
+        "firstBelow": null,
+        "lastBelow": null,
+        "count": 0,
+        "maxRun": 0,
+        "nearDown": 0,
+        "episodes": [],
+        "coarseBelow": 0,
+        "atPeak": {
+          "xMm": -8.6749381,
+          "yMm": -3.0206558,
+          "zMm": 5.3787535,
+          "up": 0.7335448,
+          "rollDeg": 0.5442228,
+          "pitchDeg": -42.8128139,
+          "rimDuring10ms": false,
+          "supportDuring10ms": false,
+          "maxWingIndentThroughBinMm": 0,
+          "pressureDuring10ms": 0
+        },
+        "tenMsInverted": 0,
+        "ending": 0.997512
+      }
+    ]
+  },
+  {
+    "trial": "scene-7",
+    "seed": 495,
+    "scene": 7,
+    "steps": 1000,
+    "frontAdapt": true,
+    "poseDigest": "2606a84a4f33036ff3c0df048459243a6d26f3b8e5554d5e8145cd1b38f434ce",
+    "subjects": [
+      {
+        "peakTilt": 36.1955096,
+        "peakTick": 1834,
+        "firstBelow": null,
+        "lastBelow": null,
+        "count": 0,
+        "maxRun": 0,
+        "nearDown": 0,
+        "episodes": [],
+        "coarseBelow": 0,
+        "atPeak": {
+          "xMm": -9.0206528,
+          "yMm": -3.2706913,
+          "zMm": 9.4256687,
+          "up": 0.8070066,
+          "rollDeg": 3.5463478,
+          "pitchDeg": -36.0450186,
+          "rimDuring10ms": false,
+          "supportDuring10ms": false,
+          "maxWingIndentThroughBinMm": 0,
+          "pressureDuring10ms": 0
+        },
+        "tenMsInverted": 0,
+        "ending": 0.99891
+      }
+    ]
+  },
+  {
+    "trial": "scene-8",
+    "seed": 495,
+    "scene": 8,
+    "steps": 1100,
+    "frontAdapt": false,
+    "poseDigest": "03d586e343a77bc94ea55294bde5cb3ab11b5e33e8d7e622db3ba86437229af7",
+    "subjects": [
+      {
+        "peakTilt": 29.8432125,
+        "peakTick": 6789,
+        "firstBelow": null,
+        "lastBelow": null,
+        "count": 0,
+        "maxRun": 0,
+        "nearDown": 0,
+        "episodes": [],
+        "coarseBelow": 0,
+        "atPeak": {
+          "xMm": 24.1711187,
+          "yMm": 4.4688842,
+          "zMm": 1.6135775,
+          "up": 0.8673904,
+          "rollDeg": -1.9362693,
+          "pitchDeg": -29.7861077,
+          "rimDuring10ms": false,
+          "supportDuring10ms": true,
+          "maxWingIndentThroughBinMm": 0,
+          "pressureDuring10ms": 0
+        },
+        "tenMsInverted": 0,
+        "ending": 0.961803
+      }
+    ]
+  },
+  {
+    "trial": "scene-8",
+    "seed": 495,
+    "scene": 8,
+    "steps": 1100,
+    "frontAdapt": true,
+    "poseDigest": "03d586e343a77bc94ea55294bde5cb3ab11b5e33e8d7e622db3ba86437229af7",
+    "subjects": [
+      {
+        "peakTilt": 29.8432125,
+        "peakTick": 6789,
+        "firstBelow": null,
+        "lastBelow": null,
+        "count": 0,
+        "maxRun": 0,
+        "nearDown": 0,
+        "episodes": [],
+        "coarseBelow": 0,
+        "atPeak": {
+          "xMm": 24.1711187,
+          "yMm": 4.4688842,
+          "zMm": 1.6135775,
+          "up": 0.8673904,
+          "rollDeg": -1.9362693,
+          "pitchDeg": -29.7861077,
+          "rimDuring10ms": false,
+          "supportDuring10ms": true,
+          "maxWingIndentThroughBinMm": 0,
+          "pressureDuring10ms": 0
+        },
+        "tenMsInverted": 0,
+        "ending": 0.961803
+      }
+    ]
+  },
+  {
+    "trial": "scene-9",
+    "seed": 495,
+    "scene": 9,
+    "steps": 500,
+    "frontAdapt": false,
+    "poseDigest": "b5bd1c3a9803f716d47764532f92ed926ad6678951e7409082ba8a5fcacd17ac",
+    "subjects": [
+      {
+        "peakTilt": 28.9416987,
+        "peakTick": 7624,
+        "firstBelow": null,
+        "lastBelow": null,
+        "count": 0,
+        "maxRun": 0,
+        "nearDown": 0,
+        "episodes": [],
+        "coarseBelow": 0,
+        "atPeak": {
+          "xMm": 28.7420011,
+          "yMm": 18.0124319,
+          "zMm": 13.2355332,
+          "up": 0.8751126,
+          "rollDeg": -9.4285491,
+          "pitchDeg": -27.4893478,
+          "rimDuring10ms": false,
+          "supportDuring10ms": false,
+          "maxWingIndentThroughBinMm": 0.0441189,
+          "pressureDuring10ms": 0
+        },
+        "tenMsInverted": 0,
+        "ending": 0.98821
+      }
+    ]
+  },
+  {
+    "trial": "scene-9",
+    "seed": 495,
+    "scene": 9,
+    "steps": 500,
+    "frontAdapt": true,
+    "poseDigest": "27ef884c04c5d899352b5a769714e4fdcad4819d843cc5f641512bac3237d835",
+    "subjects": [
+      {
+        "peakTilt": 35.7898246,
+        "peakTick": 7144,
+        "firstBelow": null,
+        "lastBelow": null,
+        "count": 0,
+        "maxRun": 0,
+        "nearDown": 0,
+        "episodes": [],
+        "coarseBelow": 0,
+        "atPeak": {
+          "xMm": 33.3165026,
+          "yMm": -1.9917977,
+          "zMm": 8.107928,
+          "up": 0.8111677,
+          "rollDeg": 13.0070183,
+          "pitchDeg": -33.6406634,
+          "rimDuring10ms": false,
+          "supportDuring10ms": false,
+          "maxWingIndentThroughBinMm": 0,
+          "pressureDuring10ms": 0
+        },
+        "tenMsInverted": 0,
+        "ending": 0.978637
+      }
+    ]
+  },
+  {
+    "trial": "scene-10",
+    "seed": 495,
+    "scene": 10,
+    "steps": 600,
+    "frontAdapt": false,
+    "poseDigest": "c9d03fa1ace56bbb665b7938781374f6e60a4a20618c9c718872e838feaefaaa",
+    "subjects": [
+      {
+        "peakTilt": 28.9416987,
+        "peakTick": 7624,
+        "firstBelow": null,
+        "lastBelow": null,
+        "count": 0,
+        "maxRun": 0,
+        "nearDown": 0,
+        "episodes": [],
+        "coarseBelow": 0,
+        "atPeak": {
+          "xMm": 28.7420011,
+          "yMm": 18.0124319,
+          "zMm": 13.2355332,
+          "up": 0.8751126,
+          "rollDeg": -9.4285491,
+          "pitchDeg": -27.4893478,
+          "rimDuring10ms": false,
+          "supportDuring10ms": false,
+          "maxWingIndentThroughBinMm": 0.0441189,
+          "pressureDuring10ms": 0
+        },
+        "tenMsInverted": 0,
+        "ending": 0.997786
+      }
+    ]
+  },
+  {
+    "trial": "scene-10",
+    "seed": 495,
+    "scene": 10,
+    "steps": 600,
+    "frontAdapt": true,
+    "poseDigest": "a730711af81a39434b22b030782afc645aabd9890e9382ae6c6b201429dbee94",
+    "subjects": [
+      {
+        "peakTilt": 35.7898246,
+        "peakTick": 7144,
+        "firstBelow": null,
+        "lastBelow": null,
+        "count": 0,
+        "maxRun": 0,
+        "nearDown": 0,
+        "episodes": [],
+        "coarseBelow": 0,
+        "atPeak": {
+          "xMm": 33.3165026,
+          "yMm": -1.9917977,
+          "zMm": 8.107928,
+          "up": 0.8111677,
+          "rollDeg": 13.0070183,
+          "pitchDeg": -33.6406634,
+          "rimDuring10ms": false,
+          "supportDuring10ms": false,
+          "maxWingIndentThroughBinMm": 0,
+          "pressureDuring10ms": 0
+        },
+        "tenMsInverted": 0,
+        "ending": 0.97961
+      }
+    ]
+  },
+  {
+    "trial": "scene-11",
+    "seed": 495,
+    "scene": 11,
+    "steps": 1000,
+    "frontAdapt": false,
+    "poseDigest": "57143f94a53598cdd54bea0593abed89c4e759af245014048509178bb63907d7",
+    "subjects": [
+      {
+        "peakTilt": 42.899572,
+        "peakTick": 1630,
+        "firstBelow": null,
+        "lastBelow": null,
+        "count": 0,
+        "maxRun": 0,
+        "nearDown": 0,
+        "episodes": [],
+        "coarseBelow": 0,
+        "atPeak": {
+          "xMm": -5.7704699,
+          "yMm": 9.6489334,
+          "zMm": 39.2818928,
+          "up": 0.732548,
+          "rollDeg": 13.0850627,
+          "pitchDeg": -41.2295051,
+          "rimDuring10ms": true,
+          "supportDuring10ms": false,
+          "maxWingIndentThroughBinMm": 0.071387,
+          "pressureDuring10ms": 0
+        },
+        "tenMsInverted": 0,
+        "ending": 0.998392
+      }
+    ]
+  },
+  {
+    "trial": "scene-11",
+    "seed": 495,
+    "scene": 11,
+    "steps": 1000,
+    "frontAdapt": true,
+    "poseDigest": "e1c0075526c144e7419f973aba1e690b86c29e740c046ead383bed38e1f40439",
+    "subjects": [
+      {
+        "peakTilt": 42.899572,
+        "peakTick": 1630,
+        "firstBelow": null,
+        "lastBelow": null,
+        "count": 0,
+        "maxRun": 0,
+        "nearDown": 0,
+        "episodes": [],
+        "coarseBelow": 0,
+        "atPeak": {
+          "xMm": -5.7704699,
+          "yMm": 9.6489334,
+          "zMm": 39.2818928,
+          "up": 0.732548,
+          "rollDeg": 13.0850627,
+          "pitchDeg": -41.2295051,
+          "rimDuring10ms": true,
+          "supportDuring10ms": false,
+          "maxWingIndentThroughBinMm": 0.071387,
+          "pressureDuring10ms": 0
+        },
+        "tenMsInverted": 0,
+        "ending": 0.99838
+      }
+    ]
+  },
+  {
+    "trial": "scene-12",
+    "seed": 495,
+    "scene": 12,
+    "steps": 800,
+    "frontAdapt": false,
+    "poseDigest": "d2e4c3ce862ac3d60cce8451a4769bc6a5732cf725bc396be2c19e569b2a1e1d",
+    "subjects": [
+      {
+        "peakTilt": 29.3293668,
+        "peakTick": 7171,
+        "firstBelow": null,
+        "lastBelow": null,
+        "count": 0,
+        "maxRun": 0,
+        "nearDown": 0,
+        "episodes": [],
+        "coarseBelow": 0,
+        "atPeak": {
+          "xMm": 25.6867981,
+          "yMm": -2.9248178,
+          "zMm": 8.4255379,
+          "up": 0.8718183,
+          "rollDeg": 17.8210493,
+          "pitchDeg": -23.6862285,
+          "rimDuring10ms": false,
+          "supportDuring10ms": false,
+          "maxWingIndentThroughBinMm": 0,
+          "pressureDuring10ms": 0
+        },
+        "tenMsInverted": 0,
+        "ending": 0.970003
+      }
+    ]
+  },
+  {
+    "trial": "scene-12",
+    "seed": 495,
+    "scene": 12,
+    "steps": 800,
+    "frontAdapt": true,
+    "poseDigest": "5853e3374d68d166c928b6b165ca794e4cf97ee9d64a5c325d92f36a48dfb333",
+    "subjects": [
+      {
+        "peakTilt": 31.6830226,
+        "peakTick": 7139,
+        "firstBelow": null,
+        "lastBelow": null,
+        "count": 0,
+        "maxRun": 0,
+        "nearDown": 0,
+        "episodes": [],
+        "coarseBelow": 0,
+        "atPeak": {
+          "xMm": 24.9563241,
+          "yMm": -2.8013819,
+          "zMm": 8.2218468,
+          "up": 0.8509668,
+          "rollDeg": 18.6964405,
+          "pitchDeg": -26.0548749,
+          "rimDuring10ms": false,
+          "supportDuring10ms": false,
+          "maxWingIndentThroughBinMm": 0,
+          "pressureDuring10ms": 0
+        },
+        "tenMsInverted": 0,
+        "ending": 0.963358
+      }
+    ]
+  },
+  {
+    "trial": "scene-13",
+    "seed": 495,
+    "scene": 13,
+    "steps": 900,
+    "frontAdapt": false,
+    "poseDigest": "ac63285d496e129f07b2b6f0770c13ec1492ed4dcec201686aadf981a68df009",
+    "subjects": [
+      {
+        "peakTilt": 93.3018519,
+        "peakTick": 1623,
+        "firstBelow": 1621,
+        "lastBelow": 1625,
+        "count": 5,
+        "maxRun": 5,
+        "nearDown": 0,
+        "episodes": [
+          {
+            "start": 1621,
+            "last": 1625
+          }
+        ],
+        "coarseBelow": 0,
+        "atPeak": {
+          "xMm": -28.6503243,
+          "yMm": 9.3257374,
+          "zMm": 34.8243952,
+          "up": -0.0575963,
+          "rollDeg": -94.2216074,
+          "pitchDeg": -38.518569,
+          "rimDuring10ms": false,
+          "supportDuring10ms": false,
+          "maxWingIndentThroughBinMm": 0.1566492,
+          "pressureDuring10ms": 0
+        },
+        "tenMsInverted": 0,
+        "ending": 0.990066
+      }
+    ]
+  },
+  {
+    "trial": "scene-13",
+    "seed": 495,
+    "scene": 13,
+    "steps": 900,
+    "frontAdapt": true,
+    "poseDigest": "3ddabffc53f07f73b978dbfb75d77355f6bf58b8782b7c0af59d70eb1c2d5545",
+    "subjects": [
+      {
+        "peakTilt": 103.2908704,
+        "peakTick": 1622,
+        "firstBelow": 1618,
+        "lastBelow": 1651,
+        "count": 34,
+        "maxRun": 34,
+        "nearDown": 0,
+        "episodes": [
+          {
+            "start": 1618,
+            "last": 1651
+          }
+        ],
+        "coarseBelow": 2,
+        "atPeak": {
+          "xMm": -28.6956,
+          "yMm": 9.3226445,
+          "zMm": 34.5582342,
+          "up": -0.2298947,
+          "rollDeg": -103.2948029,
+          "pitchDeg": 1.3810086,
+          "rimDuring10ms": false,
+          "supportDuring10ms": false,
+          "maxWingIndentThroughBinMm": 0.177905,
+          "pressureDuring10ms": 0
+        },
+        "tenMsInverted": 2,
+        "ending": 0.944653
+      }
+    ]
+  },
+  {
+    "trial": "scene-14",
+    "seed": 495,
+    "scene": 14,
+    "steps": 1000,
+    "frontAdapt": false,
+    "poseDigest": "82f0a4c35801f4b7f1e95f9fb8683f53caa33ddd6b7aadf77e2ea0c85d5bb4eb",
+    "subjects": [
+      {
+        "peakTilt": 40.7994405,
+        "peakTick": 1012,
+        "firstBelow": null,
+        "lastBelow": null,
+        "count": 0,
+        "maxRun": 0,
+        "nearDown": 0,
+        "episodes": [],
+        "coarseBelow": 0,
+        "atPeak": {
+          "xMm": -8.9466149,
+          "yMm": -0.0343017,
+          "zMm": 5.965243,
+          "up": 0.7570014,
+          "rollDeg": 6.6890529,
+          "pitchDeg": -40.3423791,
+          "rimDuring10ms": false,
+          "supportDuring10ms": false,
+          "maxWingIndentThroughBinMm": 0,
+          "pressureDuring10ms": 0
+        },
+        "tenMsInverted": 0,
+        "ending": 0.997784
+      }
+    ]
+  },
+  {
+    "trial": "scene-14",
+    "seed": 495,
+    "scene": 14,
+    "steps": 1000,
+    "frontAdapt": true,
+    "poseDigest": "82f0a4c35801f4b7f1e95f9fb8683f53caa33ddd6b7aadf77e2ea0c85d5bb4eb",
+    "subjects": [
+      {
+        "peakTilt": 40.7994405,
+        "peakTick": 1012,
+        "firstBelow": null,
+        "lastBelow": null,
+        "count": 0,
+        "maxRun": 0,
+        "nearDown": 0,
+        "episodes": [],
+        "coarseBelow": 0,
+        "atPeak": {
+          "xMm": -8.9466149,
+          "yMm": -0.0343017,
+          "zMm": 5.965243,
+          "up": 0.7570014,
+          "rollDeg": 6.6890529,
+          "pitchDeg": -40.3423791,
+          "rimDuring10ms": false,
+          "supportDuring10ms": false,
+          "maxWingIndentThroughBinMm": 0,
+          "pressureDuring10ms": 0
+        },
+        "tenMsInverted": 0,
+        "ending": 0.997784
+      }
+    ]
+  },
+  {
+    "trial": "scene-15",
+    "seed": 495,
+    "scene": 15,
+    "steps": 1100,
+    "frontAdapt": false,
+    "poseDigest": "958bb54a4c0c82bbcd135b3c137a7a4ecd323ee86be3acfd608f301a0e2552af",
+    "subjects": [
+      {
+        "peakTilt": 37.6553291,
+        "peakTick": 16366,
+        "firstBelow": null,
+        "lastBelow": null,
+        "count": 0,
+        "maxRun": 0,
+        "nearDown": 0,
+        "episodes": [],
+        "coarseBelow": 0,
+        "atPeak": {
+          "xMm": -11.4171052,
+          "yMm": 9.4038481,
+          "zMm": 5.6866467,
+          "up": 0.7917001,
+          "rollDeg": 14.4101665,
+          "pitchDeg": -35.172964,
+          "rimDuring10ms": false,
+          "supportDuring10ms": false,
+          "maxWingIndentThroughBinMm": 0.0554822,
+          "pressureDuring10ms": 0
+        },
+        "tenMsInverted": 0,
+        "ending": 0.967925
+      }
+    ]
+  },
+  {
+    "trial": "scene-15",
+    "seed": 495,
+    "scene": 15,
+    "steps": 1100,
+    "frontAdapt": true,
+    "poseDigest": "8322ca9776e1b8957fa39e8aa568600f553f50168bc0771e88af5de2a8560754",
+    "subjects": [
+      {
+        "peakTilt": 37.6553291,
+        "peakTick": 16366,
+        "firstBelow": null,
+        "lastBelow": null,
+        "count": 0,
+        "maxRun": 0,
+        "nearDown": 0,
+        "episodes": [],
+        "coarseBelow": 0,
+        "atPeak": {
+          "xMm": -11.4171052,
+          "yMm": 9.4038481,
+          "zMm": 5.6866467,
+          "up": 0.7917001,
+          "rollDeg": 14.4101665,
+          "pitchDeg": -35.172964,
+          "rimDuring10ms": false,
+          "supportDuring10ms": false,
+          "maxWingIndentThroughBinMm": 0.0554822,
+          "pressureDuring10ms": 0
+        },
+        "tenMsInverted": 0,
+        "ending": 0.967843
+      }
+    ]
+  },
+  {
+    "trial": "scene-16",
+    "seed": 495,
+    "scene": 16,
+    "steps": 400,
+    "frontAdapt": false,
+    "poseDigest": "fddd4b1c9ecde75a051603a44f725495972e3385920e37c1a832442f1ee63ca5",
+    "subjects": [
+      {
+        "peakTilt": 22.945356,
+        "peakTick": 1743,
+        "firstBelow": null,
+        "lastBelow": null,
+        "count": 0,
+        "maxRun": 0,
+        "nearDown": 0,
+        "episodes": [],
+        "coarseBelow": 0,
+        "atPeak": {
+          "xMm": -10.5218816,
+          "yMm": -5.2687842,
+          "zMm": 1.5408009,
+          "up": 0.9208771,
+          "rollDeg": 1.8100676,
+          "pitchDeg": -22.8776971,
+          "rimDuring10ms": false,
+          "supportDuring10ms": true,
+          "maxWingIndentThroughBinMm": 0,
+          "pressureDuring10ms": 0
+        },
+        "tenMsInverted": 0,
+        "ending": 0.987111
+      }
+    ]
+  },
+  {
+    "trial": "scene-16",
+    "seed": 495,
+    "scene": 16,
+    "steps": 400,
+    "frontAdapt": true,
+    "poseDigest": "fddd4b1c9ecde75a051603a44f725495972e3385920e37c1a832442f1ee63ca5",
+    "subjects": [
+      {
+        "peakTilt": 22.945356,
+        "peakTick": 1743,
+        "firstBelow": null,
+        "lastBelow": null,
+        "count": 0,
+        "maxRun": 0,
+        "nearDown": 0,
+        "episodes": [],
+        "coarseBelow": 0,
+        "atPeak": {
+          "xMm": -10.5218816,
+          "yMm": -5.2687842,
+          "zMm": 1.5408009,
+          "up": 0.9208771,
+          "rollDeg": 1.8100676,
+          "pitchDeg": -22.8776971,
+          "rimDuring10ms": false,
+          "supportDuring10ms": true,
+          "maxWingIndentThroughBinMm": 0,
+          "pressureDuring10ms": 0
+        },
+        "tenMsInverted": 0,
+        "ending": 0.987111
+      }
+    ]
+  },
+  {
+    "trial": "scene-17",
+    "seed": 495,
+    "scene": 17,
+    "steps": 1100,
+    "frontAdapt": false,
+    "poseDigest": "cb70713df54a66e0779e259bda5d7fcaf1027c3c2fef8ca4475657fa4a170a12",
+    "subjects": [
+      {
+        "peakTilt": 27.1250306,
+        "peakTick": 9259,
+        "firstBelow": null,
+        "lastBelow": null,
+        "count": 0,
+        "maxRun": 0,
+        "nearDown": 0,
+        "episodes": [],
+        "coarseBelow": 0,
+        "atPeak": {
+          "xMm": 39.0121746,
+          "yMm": 14.2025149,
+          "zMm": 20.0798917,
+          "up": 0.8900137,
+          "rollDeg": -10.422076,
+          "pitchDeg": -25.1843108,
+          "rimDuring10ms": false,
+          "supportDuring10ms": false,
+          "maxWingIndentThroughBinMm": 0.0507087,
+          "pressureDuring10ms": 0
+        },
+        "tenMsInverted": 0,
+        "ending": 0.928569
+      }
+    ]
+  },
+  {
+    "trial": "scene-17",
+    "seed": 495,
+    "scene": 17,
+    "steps": 1100,
+    "frontAdapt": true,
+    "poseDigest": "2078e256442f8bceacebf43a0a6c7ffbfcf6bddd763785c95ec85b59b02dc2ba",
+    "subjects": [
+      {
+        "peakTilt": 31.3137471,
+        "peakTick": 16362,
+        "firstBelow": null,
+        "lastBelow": null,
+        "count": 0,
+        "maxRun": 0,
+        "nearDown": 0,
+        "episodes": [],
+        "coarseBelow": 0,
+        "atPeak": {
+          "xMm": -9.3482423,
+          "yMm": -5.3206325,
+          "zMm": 11.8818998,
+          "up": 0.8543342,
+          "rollDeg": 4.2577238,
+          "pitchDeg": -31.0521143,
+          "rimDuring10ms": false,
+          "supportDuring10ms": false,
+          "maxWingIndentThroughBinMm": 0.0507087,
+          "pressureDuring10ms": 0
+        },
+        "tenMsInverted": 0,
+        "ending": 0.977649
+      }
+    ]
+  },
+  {
+    "trial": "scene-18",
+    "seed": 495,
+    "scene": 18,
+    "steps": 1200,
+    "frontAdapt": false,
+    "poseDigest": "978cfcf0160e18f4898cf08a48b4514c106219c38ab7ed01d91e76e42573f90d",
+    "subjects": [
+      {
+        "peakTilt": 39.6258136,
+        "peakTick": 16398,
+        "firstBelow": null,
+        "lastBelow": null,
+        "count": 0,
+        "maxRun": 0,
+        "nearDown": 0,
+        "episodes": [],
+        "coarseBelow": 0,
+        "atPeak": {
+          "xMm": -13.5492289,
+          "yMm": 7.1439648,
+          "zMm": 5.0623095,
+          "up": 0.770226,
+          "rollDeg": 23.9218448,
+          "pitchDeg": -32.5836234,
+          "rimDuring10ms": false,
+          "supportDuring10ms": false,
+          "maxWingIndentThroughBinMm": 0,
+          "pressureDuring10ms": 0
+        },
+        "tenMsInverted": 0,
+        "ending": 0.962347
+      }
+    ]
+  },
+  {
+    "trial": "scene-18",
+    "seed": 495,
+    "scene": 18,
+    "steps": 1200,
+    "frontAdapt": true,
+    "poseDigest": "d9696c15044158b4571044678fa0febb56a6e0b75efd823b1c06ea4a9da4f8d3",
+    "subjects": [
+      {
+        "peakTilt": 33.9418659,
+        "peakTick": 9310,
+        "firstBelow": null,
+        "lastBelow": null,
+        "count": 0,
+        "maxRun": 0,
+        "nearDown": 0,
+        "episodes": [],
+        "coarseBelow": 0,
+        "atPeak": {
+          "xMm": 39.6410942,
+          "yMm": 14.0046012,
+          "zMm": 9.3195605,
+          "up": 0.8296045,
+          "rollDeg": -0.1639479,
+          "pitchDeg": -33.9415174,
+          "rimDuring10ms": false,
+          "supportDuring10ms": false,
+          "maxWingIndentThroughBinMm": 0,
+          "pressureDuring10ms": 0
+        },
+        "tenMsInverted": 0,
+        "ending": 0.963245
+      }
+    ]
+  },
+  {
+    "trial": "scene-19",
+    "seed": 495,
+    "scene": 19,
+    "steps": 400,
+    "frontAdapt": false,
+    "poseDigest": "b1edfc171cdb3dbf82b0907102a7521d72c588c3c6e0fefcfe6a79e97355a23c",
+    "subjects": [
+      {
+        "peakTilt": 21.4136542,
+        "peakTick": 2176,
+        "firstBelow": null,
+        "lastBelow": null,
+        "count": 0,
+        "maxRun": 0,
+        "nearDown": 0,
+        "episodes": [],
+        "coarseBelow": 0,
+        "atPeak": {
+          "xMm": -9.8428988,
+          "yMm": -0.0675913,
+          "zMm": 1.4104919,
+          "up": 0.9309688,
+          "rollDeg": 3.7567166,
+          "pitchDeg": -21.0968122,
+          "rimDuring10ms": false,
+          "supportDuring10ms": true,
+          "maxWingIndentThroughBinMm": 0,
+          "pressureDuring10ms": 0
+        },
+        "tenMsInverted": 0,
+        "ending": 0.985397
+      }
+    ]
+  },
+  {
+    "trial": "scene-19",
+    "seed": 495,
+    "scene": 19,
+    "steps": 400,
+    "frontAdapt": true,
+    "poseDigest": "b1edfc171cdb3dbf82b0907102a7521d72c588c3c6e0fefcfe6a79e97355a23c",
+    "subjects": [
+      {
+        "peakTilt": 21.4136542,
+        "peakTick": 2176,
+        "firstBelow": null,
+        "lastBelow": null,
+        "count": 0,
+        "maxRun": 0,
+        "nearDown": 0,
+        "episodes": [],
+        "coarseBelow": 0,
+        "atPeak": {
+          "xMm": -9.8428988,
+          "yMm": -0.0675913,
+          "zMm": 1.4104919,
+          "up": 0.9309688,
+          "rollDeg": 3.7567166,
+          "pitchDeg": -21.0968122,
+          "rimDuring10ms": false,
+          "supportDuring10ms": true,
+          "maxWingIndentThroughBinMm": 0,
+          "pressureDuring10ms": 0
+        },
+        "tenMsInverted": 0,
+        "ending": 0.985397
+      }
+    ]
+  }
+]
