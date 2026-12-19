@@ -2,7 +2,7 @@
 
 [实验记录](../../essay.md) · [运行方式](../../observe/WORLD.md) · [全部结果](README.md) · [书目数据](references.json)
 
-按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 145 条，包括 139 份期刊条目、3 份预印本、1 份经评议的预印本、1 份学位论文、1 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
+按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 152 条，包括 146 份期刊条目、3 份预印本、1 份经评议的预印本、1 份学位论文、1 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
 
 题录在 2026 年 12 月按原链接核对，使用了 [PubMed](https://pubmed.ncbi.nlm.nih.gov/)、[Crossref](https://www.crossref.org/)、[DataCite](https://datacite.org/)及学位论文首页。同一论文的网上首发年和卷期年份可能不同。预印本按所引用的版本标注。网站、代码仓库和另列的补充文件可从正文直接打开。此表限于本项目实际引用的资料。
 
@@ -96,9 +96,9 @@
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
 | 5.1 | 进食启动研究 | [Taste quality and hunger interactions in a feeding sensorimotor circuit](https://doi.org/10.7554/eLife.79887) | Shiu PK · 2022 · eLife |
-| 5.1、9.5 | 口器运动研究 | [Controlling motor neurons of every muscle for fly proboscis reaching](https://doi.org/10.7554/elife.54978) | McKellar CE · 2020 · eLife |
-| 5.1 | 咽泵实验 | [Motor neurons controlling fluid ingestion in Drosophila](https://doi.org/10.1073/pnas.1120305109) | Manzo A · 2012 · PNAS |
-| 5.1 | 机械感受研究 | [Pharyngeal mechanosensory neurons control food swallow in Drosophila melanogaster](https://doi.org/10.7554/eLife.88614) | Qin J · 2024 · eLife |
+| 5.1、9.5、9.10 | 口器运动研究 | [Controlling motor neurons of every muscle for fly proboscis reaching](https://doi.org/10.7554/elife.54978) | McKellar CE · 2020 · eLife |
+| 5.1、9.10 | 咽泵实验 | [Motor neurons controlling fluid ingestion in Drosophila](https://doi.org/10.1073/pnas.1120305109) | Manzo A · 2012 · PNAS |
+| 5.1、9.10 | 机械感受研究 | [Pharyngeal mechanosensory neurons control food swallow in Drosophila melanogaster](https://doi.org/10.7554/eLife.88614) | Qin J · 2024 · eLife |
 | 5.1 | Cui 等的补充表 4 | [A gut–brain sensory-motor circuit regulates sugar ingestion in Drosophila](https://doi.org/10.1038/s41586-026-11315-8) | Cui X · 2026 · Nature |
 | 5.1、9.5 | Giakoumas 等 | [Connectomic mapping of pharyngeal and gut sensory circuits in adult Drosophila](https://doi.org/10.1016/j.isci.2026.117359) | Giakoumas DS · 2026 · iScience |
 
@@ -110,7 +110,7 @@
 | 5.2 | 体内糖感受 | [A novel satiety sensor detects circulating glucose and suppresses food consumption via insulin-producing cells in Drosophila](https://doi.org/10.1038/s41422-020-00449-7) | Qi W · 2021 · Cell Res |
 | 5.2 | 饥饿与 sNPFR1 | [Presynaptic facilitation by neuropeptide signaling mediates odor-driven food search](https://doi.org/10.1016/j.cell.2011.02.008) | Root CM · 2011 · Cell |
 | 5.2、9.1 | 饥饿相关运动 | [Regulation of starvation-induced hyperactivity by insulin and glucagon signaling in adult Drosophila](https://doi.org/10.7554/eLife.15693) | Yu Y · 2016 · eLife |
-| 5.2 | ISN 与 BiT | [Hunger- and thirst-sensing neurons modulate a neuroendocrine network to coordinate sugar and water ingestion](https://doi.org/10.7554/elife.88143) | González Segarra AJ · 2023 · eLife |
+| 5.2、9.10 | ISN 与 BiT | [Hunger- and thirst-sensing neurons modulate a neuroendocrine network to coordinate sugar and water ingestion](https://doi.org/10.7554/elife.88143) | González Segarra AJ · 2023 · eLife |
 | 5.2 | 膳食氨基酸与 AKH | [Dietary amino acids promote glucagon-like hormone release to generate global calcium waves in adipose tissues in Drosophila](https://doi.org/10.1038/s41467-024-55371-y) | Ahmad M · 2025 · Nature Communications |
 | 5.2 | Cheriyamkunnel 等，图 3M | [A neuronal mechanism controlling the choice between feeding and sexual behaviors in Drosophila](https://doi.org/10.1016/j.cub.2021.07.029) | Cheriyamkunnel SJ · 2021 · Current Biology |
 | 5.2 | 氨基酸诱发肠源 Dh31 | [A nutrient-specific gut hormone arbitrates between courtship and feeding](https://doi.org/10.1038/s41586-022-04408-7) | Lin HH · 2022 · Nature |
@@ -198,7 +198,7 @@
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
 | 9.3 | 分布式运动控制研究 | [Distributed control circuits across a brain-and-cord connectome](https://doi.org/10.1038/s41586-026-10735-w) | Bates AS · 2026 · Nature |
-| 9.3 | 全脑积分发放模型 | [A Drosophila computational brain model reveals sensorimotor processing](https://doi.org/10.1038/s41586-024-07763-9) | Shiu PK · 2024 · Nature |
+| 9.3、9.10 | 全脑积分发放模型 | [A Drosophila computational brain model reveals sensorimotor processing](https://doi.org/10.1038/s41586-024-07763-9) | Shiu PK · 2024 · Nature |
 | 9.3 | 果蝇嗅觉增益控制 | [Lateral presynaptic inhibition mediates gain control in an olfactory circuit](https://doi.org/10.1038/nature06864) | Olsen SR · 2008 · Nature |
 | 9.3 | 适应研究 | [Slow presynaptic mechanisms that mediate adaptation in the olfactory pathway of Drosophila](https://doi.org/10.7554/eLife.43735) | Martelli C · 2019 · eLife |
 | 9.3 | 运动神经元记录 | [A size principle for recruitment of Drosophila leg motor neurons](https://doi.org/10.7554/elife.56754) | Azevedo AW · 2020 · eLife |
@@ -212,7 +212,7 @@
 | 9.4 | 热偏好研究 | [Evolution of temperature preference in flies of the genus Drosophila](https://doi.org/10.1038/s41586-025-08682-z) | Capek M · 2025 · Nature |
 | 9.4 | 温湿感觉连接图 | [Connectomics Analysis Reveals First-, Second-, and Third-Order Thermosensory and Hygrosensory Neurons in the Adult Drosophila Brain](https://doi.org/10.1016/j.cub.2020.06.028) | Marin EC · 2020 · Current Biology |
 | 9.4 | 干湿感受器研究 | [Ionotropic Receptor-dependent moist and dry cells control hygrosensation in Drosophila](https://doi.org/10.7554/elife.26654) | Knecht ZA · 2017 · eLife |
-| 9.4 | 缺水状态依赖的感受调制 | [Thirst-driven hygrosensory suppression promotes water seeking in Drosophila](https://doi.org/10.1073/pnas.2404454121) | Chu LA · 2024 · PNAS |
+| 9.4、9.10 | 缺水状态依赖的感受调制 | [Thirst-driven hygrosensory suppression promotes water seeking in Drosophila](https://doi.org/10.1073/pnas.2404454121) | Chu LA · 2024 · PNAS |
 | 9.4 | 成虫热趋避实验 | [Robustness and plasticity in Drosophila heat avoidance](https://doi.org/10.1038/s41467-021-22322-w) | Simões JM · 2021 · Nature Communications |
 | 9.4 | 快速温变实验 | [Rapid threat assessment in the Drosophila thermosensory system](https://doi.org/10.1038/s41467-023-42864-5) | Jouandet GC · 2023 · Nature Communications |
 | 9.4 | 2026 年的成虫群体分析 | [A quantitative framework dissects collective heat avoidance in Drosophila melanogaster](https://doi.org/10.7554/eLife.108515) | Moradi Z · 2026 · eLife |
@@ -270,3 +270,15 @@
 | 9.7 | Soibam 等的开放场试验 | [Open-field arena boundary is a primary object of exploration for Drosophila](https://doi.org/10.1002/brb3.36) | Soibam B · 2012 · Brain and Behavior |
 | 9.7 | Dau 等的研究 | [Evidence for Dynamic Network Regulation of Drosophila Photoreceptor Function from Mutants Lacking the Neurotransmitter Histamine](https://doi.org/10.3389/fncir.2016.00019) | Dau A · 2016 · Frontiers in Neural Circuits |
 | 9.7 | Ketkar 等图 2 | [First-order visual interneurons distribute distinct contrast and luminance information across ON and OFF pathways to achieve stable behavior](https://doi.org/10.7554/eLife.74937) | Ketkar MD · 2022 · eLife |
+
+## 9.10　水与糖怎样分别影响口器
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.10 | Jourjine 等，图 6 | [Coupled Sensing of Hunger and Thirst Signals Balances Sugar and Water Consumption](https://doi.org/10.1016/j.cell.2016.06.046) | Jourjine N · 2016 · Cell |
+| 9.10 | 水味受体实验 | [The molecular basis for water taste in Drosophila](https://doi.org/10.1038/nature09011) | Cameron P · 2010 · Nature |
+| 9.10 | 成虫味觉连接组 | [The complete gustatory connectome of adult Drosophila reveals how taste guides feeding, foraging, and social behavior](https://doi.org/10.1016/j.cell.2026.08.016) | Tastekin I · 2026 · Cell |
+| 9.10 | 前足水刺激实验 | [Function of desiccate in gustatory sensilla of drosophila melanogaster](https://doi.org/10.1038/srep17195) | Kawano T · 2015 · Sci Rep |
+| 9.10 | 伸吻与运动互抑 | [A pair of interneurons influences the choice between feeding and locomotion in Drosophila](https://doi.org/10.1016/j.neuron.2013.06.018) | Mann K · 2013 · Neuron |
+| 9.10 | Pool 等的对照餐 | [Four GABAergic interneurons impose feeding restraint in Drosophila](https://doi.org/10.1016/j.neuron.2014.05.006) | Pool AH · 2014 · Neuron |
+| 9.10 | 消化道转运实验 | [Defective gut function in drop-dead mutant Drosophila](https://doi.org/10.1016/j.jinsphys.2009.05.011) | Peller CR · 2009 · J Insect Physiol |

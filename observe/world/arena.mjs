@@ -1,3 +1,4 @@
+import { hydration } from '../../endocrine/hydration.mjs'
 import { Grooming } from '../../motor/grooming.mjs'
 import { Recovery } from '../../motor/recovery.mjs'
 import { Grasp } from '../../motor/grasp.mjs'
@@ -59,10 +60,13 @@ function taste(w, a, q) {
     sweet = 0,
     texture = 0
   const tarsal = [0, 0, 0, 0, 0, 0]
+  const waterLips = [0,0]
+  let waterFoot = 0
   const lipTouch = [0, 0]
   for (const [j, v] of q.lips.entries()) {
     const food = source(w, ...v)
     if (food) {
+      if (food.pure) waterLips[j] = 1
       lipTouch[j] = 1
       mouth = food
       sweet = max(sweet, food.sweetness)
@@ -72,11 +76,12 @@ function taste(w, a, q) {
   for (const [i, v] of q.pads.entries()) {
     const food = source(w, ...v)
     if (food && q.contact[i] > 0) {
+      if (food.pure && i < 2) waterFoot = max(waterFoot, Math.sqrt(min(1,q.contact[i])))
       tarsal[i] = food.sweetness * Math.sqrt(min(1, q.contact[i]))
       texture = 1
     }
   }
-  return { mouth, sweet, texture, tarsal, lipTouch }
+  return { mouth, sweet, texture, tarsal, lipTouch, waterLips, waterFoot }
 }
 
 export class Embodiment {
@@ -86,7 +91,8 @@ export class Embodiment {
     this.options = cfg
     this.env = ambient({ windX: w.wind, windY: w.windY, ...cfg.env })
     this.air = weather(this.env, 0)
-    this.volatiles = w.food.length && !w.cut.staticOdor ? new Volatiles(w.food, w.boxes, this.air) : null
+    const scented = w.food.filter(f => !f.pure)
+    this.volatiles = scented.length && !w.cut.staticOdor ? new Volatiles(scented, w.boxes, this.air) : null
     this.solver = new Solver(
       { ...runtime, G: { ...runtime.G, stroke_gain: cfg.gain ?? 1.09 } },
       w.flies,
@@ -157,6 +163,8 @@ export class Embodiment {
         )
       }
       a.thermal = thermalBody(a, temperatureAt(this.env, a.x, a.y))
+      const initialWater = cfg.initialWater ?? scenes[cfg.id].initialWater
+      if (initialWater !== undefined) hydration(a.thermal, initialWater)
       prepare(a, rig)
       antennae(w, a, {}, this.air)
     }
@@ -199,7 +207,8 @@ export class Embodiment {
   sense(a, s) {
     const w = this.world,
       q = a.physical.senses
-    const { sweet, texture, mouth, tarsal, lipTouch } = taste(w, a, q)
+    const { sweet, texture, mouth, tarsal, lipTouch, waterLips, waterFoot } = taste(w, a, q)
+    if (a.thermal.fluid) Object.assign(s,{waterLips,waterFoot,biT:a.endocrine.prwIn[0]})
     s.lipTouch = lipTouch
     s.oral = a.oral
     a.oral?.input(s, w.cut)

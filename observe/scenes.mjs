@@ -12,6 +12,7 @@ export function create(id,seed,prior=null,swapped=false,initialEnergy=.58){
  if(s.peer)w.addFly(14,6,'F',Math.PI,.72)
  if(s.memory)exposeFood(w,s.food,swapped?odors.slice().reverse():odors,prior)
  else for(const f of s.food||[])w.addFood(...f)
+ for(const patch of s.water||[])w.addWater(...patch)
  if(s.lure)w.lure={x:s.lure[0],y:s.lure[1]}
  // A moving stimulus is part of the environment. No object coordinates
  // or trajectory parameters enter a motor component.

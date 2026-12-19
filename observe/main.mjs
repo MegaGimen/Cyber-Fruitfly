@@ -41,10 +41,12 @@ async function init(){
  const floorMaterial=plate.material,lowFloor=new T.MeshBasicMaterial({map:plate.material.map,color:0xfff9e9})
  const [bytes,code,lod]=await Promise.all([unpack(data.mesh),physical?null:unpack(data.worker),unpack(data.lod)])
  const makeFly=anatomy(data.body,bytes,lod),flies=[],food=[fruit(),fruit()]
+ const fruitMaterial=food.map(m=>m.material)
+ const liquid=new T.MeshStandardMaterial({color:0x57bce6,roughness:.19})
  const dot=new T.Mesh(new T.SphereGeometry(1.65,40,28),new T.MeshStandardMaterial({color:0x2b3b3a,roughness:.4}))
  dot.castShadow=true
  scene.add(...food,dot)
- const url=physical?'./lab/arena.js?v=0.4.0':URL.createObjectURL(new Blob([code],{type:'text/javascript'}))
+ const url=physical?'./lab/arena.js?v=0.4.1':URL.createObjectURL(new Blob([code],{type:'text/javascript'}))
  const worker=new Worker(url,physical?{type:'module'}:undefined)
  let arena=false,subject=0,macro=false,stepPending=false
  const hormones=$('endocrine')
@@ -134,7 +136,12 @@ async function init(){
    yaw=-1.57;tilt=.81;center.set(5,0,1.8)
    distance=80
   }
-  food.forEach((m,i)=>{m.visible=!!spec.food?.[i];if(m.visible)m.position.set(...spec.food[i],.02)})
+  const patches=[...spec.food||[],...spec.water||[]]
+  food.forEach((m,i)=>{
+    m.visible=!!patches[i]
+    m.material=i<(spec.food?.length||0)?fruitMaterial[i]:liquid
+    if(m.visible)m.position.set(patches[i][0],patches[i][1],.02)
+  })
   dot.visible=!!spec.lure;if(dot.visible)dot.position.set(...spec.lure,1.65)
   $('prev').disabled=$('next').disabled=$('start').disabled=true
   for(const option of cut.options) if(option.value.startsWith('tdt')){
@@ -263,7 +270,7 @@ async function init(){
  }
  scenes.forEach((s,i)=>{if(physical||!s.physicalOnly)menu.add(new Option(s.name,i))});menu.onchange=()=>{menu.blur();reset()}
  const key=args.get('scene')
- const sceneId=({wall:6,touch:10,chase:11,sweetener:12,plume:13,memory:14,loom:15,heat:16,gust:17,fruit:1,social:3,blank:4,free:18,dust:19})[key]??(key==null&&physical?18:Number(key))
+ const sceneId=({wall:6,touch:10,chase:11,sweetener:12,plume:13,memory:14,loom:15,heat:16,gust:17,fruit:1,social:3,blank:4,free:18,dust:19,water:20,hydrated:21,seekWater:22,choice:23})[key]??(key==null&&physical?18:Number(key))
  if(scenes[sceneId]&&(physical||!scenes[sceneId].physicalOnly))menu.value=String(sceneId)
  if(choices.some(([id])=>id===args.get('cut')))cut.value=args.get('cut')
  if(/^\d{1,10}$/.test(args.get('seed')))seed=Number(args.get('seed'))>>>0

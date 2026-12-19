@@ -253,13 +253,13 @@ export function panel(mode, send, freeze, settings) {
             $('startRoll').add(new Option('侧倾 ' + roll + '°', String(roll)))
         }
         const dose = Number(args.get('portion') ?? NaN)
-        if (scenes[id].food && physical && dose >= 0 && dose <= 10) portion = Math.round(dose * 100) / 100
+        if ((scenes[id].food || scenes[id].water) && physical && dose >= 0 && dose <= 10) portion = Math.round(dose * 100) / 100
         $('showOdor').checked = args.get('scent') === '1'
         const start = Number(args.get('energy'))
         if (Number.isInteger(start) && start >= 5 && start <= 100) energy = start
       }
       $('scentRow').hidden = !physical || !scenes[id].food
-      $('portionRow').hidden = $('sourceRow').hidden = !physical || !scenes[id].food
+      $('portionRow').hidden = $('sourceRow').hidden = !physical || !(scenes[id].food || scenes[id].water)
       movable = foodAway = false
       $('moveFood').disabled = true
       $('available').textContent = ''

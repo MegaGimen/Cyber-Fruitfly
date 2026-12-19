@@ -1,6 +1,8 @@
 // Experimental recurrent branch for the entire traced MaleCNS graph.
 // Sensory current and optional input from identified local *nonmotor* cells.
 // Only spikes of mapped motor pools in this branch can modulate the plant.
+import { dpReceptors } from '../../motor/hygro.mjs'
+import { waterIDs } from '../../motor/water.mjs'
 import { NerveCord } from './cns.mjs'
 import map from '../../fly-brain/public/data/bodymap.json' with { type: 'json' }
 import local from '../../ecology/circuits.json' with { type: 'json' }
@@ -184,6 +186,9 @@ export class SensorimotorNetwork {
       const id = field.groups.jo[j]
       n.inject(id, max(n.current[id], 21 * s.windSense.jo[j]))
     }
+    if (s.waterLips) for (const [id,side] of dpReceptors)
+      n.inject(id,25*a.brain.environment.ir8a[side])
+    if (a.brain.water) waterIDs.forEach((id,j)=>n.inject(id,28*a.brain.water.afferent[j]))
     for (const i of local.taste[0].src) n.inject(i, C.taste || C.labellar ? 0 : 28 * s.sweet)
     if (a.oral) {
       for (const k of ['bristle', 'pharynx']) {

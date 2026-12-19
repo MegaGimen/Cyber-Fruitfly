@@ -1,6 +1,7 @@
 // Central projections are signed by the presynaptic transmitter estimate.
 // All time constants, sensitivities and tonic inputs are hypotheses. Each
 // specimen index maps to the original MaleCNS bodyId in periphery.json.
+import { humidityOpponent } from './hygro.mjs'
 import { Thermal } from './thermal.mjs'
 import net from './periphery.json' with { type: 'json' }
 const { exp, min, max, abs, tanh } = Math
@@ -47,6 +48,7 @@ export class EnvironmentCircuit {
     this.opponent = new Chain()
     this.sensory = new Chain()
     this.common = new Chain()
+    this.ir8a = [0,0]
     this.rate = new Float64Array(8)
     this.adapt = [NaN, NaN]
     this.input = [0, 0]
@@ -125,7 +127,12 @@ export class EnvironmentCircuit {
     const dynamic =
       this.temporal.project(this.thermal.spatial, false) - this.opponent.project(this.thermal.spatial, true)
     this.avoid = raw - baseline + k * dynamic
-    this.turn += 0.22 * ((cut.heatBridge ? 0 : tanh(155 * this.avoid)) - this.turn)
+    let opponent = 0
+    if (s.waterLips) {
+      const contrast = humidityOpponent(s,cut,this.rate,this.ir8a)
+      if (!cut.hygroOpponent) opponent = contrast
+    }
+    this.turn += 0.22 * ((cut.heatBridge ? 0 : tanh(155 * this.avoid + 8 * opponent)) - this.turn)
     return this.turn
   }
 }

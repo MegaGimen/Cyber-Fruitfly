@@ -33,6 +33,9 @@ export class World{
  addFood(x,y,amount=3.4,protein=.7,nutrition=1,sweetness=1){
   this.food.push({x,y,amount,initial:amount,r:5.8,protein,nutrition:clamp(nutrition),sweetness})
  }
+ addWater(x,y,amount=3.4){
+  this.food.push({x,y,amount,initial:amount,r:5.8,protein:0,nutrition:0,sweetness:0,pure:true,waterFraction:1})
+ }
  addFly(x,y,sex,yaw=0,e=.64){
   const a={x,y,sex,id:++this.serial,yaw,z:0,e,mode:'search',brain:new Brain(sex),body:new Thorax(),panorama:imageBuffer(),elevation:new Float32Array(180),radius:new Float32Array(180),digest:gut(),endocrine:new Endocrine(e),turn:0,speed:0,vz:0,time:0,
    pair:0,partner:0,fertile:0,expanded:0,dist:0,foodIntake:0,life:0,alive:true,dust:.15,
@@ -50,6 +53,7 @@ export class World{
    s.odorL=a.odorL.fill(0);s.odorR=a.odorR.fill(0)
   }
   for(const f of this.food){
+   if(f.pure)continue
    const atmosphere=this.rig?.volatiles
    if(f.amount<=0&&!atmosphere)continue
    const dx=f.x-noseX,dy=f.y-noseY
@@ -162,6 +166,7 @@ export class World{
   const b=a.body
   const effort=clamp(.5*(b.left+b.right)*b.frequency/218,0,1.085)**3
   a.burn=a.thermal?a.thermal.metabolic/4.1:.0066*(1+.10*b.legWork+5*effort)
+  if(a.thermal?.fluid) a.thermal.fluid.spentEnergy+=min(a.e,dt*a.burn)
   a.e-=dt*a.burn
   a.life+=dt
   if(a.e<=0){a.alive=false;a.e=0;this.emit('deaths',a,'能量耗尽')}
@@ -177,7 +182,7 @@ export class World{
    if(a.physical&&a.digest.sips>before)a.physical.lastSwallow=Math.round(this.t/dt)
    a.mealRate=mix(a.mealRate,a.intake,.19)
    const site=this.rig?a.physical.tail:[a.x,a.y,0]
-   const substrate=this.rig?this.food.some(q=>q.amount>0&&hypot(site[0]-q.x,site[1]-q.y)<q.r&&site[2]<.75):f&&a.z<.26
+   const substrate=this.rig?this.food.some(q=>!q.pure&&q.amount>0&&hypot(site[0]-q.x,site[1]-q.y)<q.r&&site[2]<.75):f&&a.z<.26
    if(substrate){
     if(m.egg>.65&&a.fertile){
       this.brood.push({x:site[0],y:site[1],age:0,stage:'egg',dead:false,pharynx:0,pump:0,nutrition:0})

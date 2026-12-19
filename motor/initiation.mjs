@@ -80,7 +80,7 @@ export class Initiation {
       searching +
       0.29 * this.visual +
       0.26 * min(1, 3.1 * change) +
-      0.13 * clip(s.thirst) +
+      (s.waterLips ? 0 : 0.13 * clip(s.thirst)) +
       0.17 * max(m.hot, m.cool)
     const fatigue = 1.35 * this.habituation + 1.7 * f.arrest + 0.45 * s.stroke + 0.85 * b.alarm
     // Hypothesis based on diminished spontaneous flight in the cold.

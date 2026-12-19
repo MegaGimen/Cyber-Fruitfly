@@ -42,4 +42,8 @@ export const scenes = [
   { name: '风中飞行', physicalOnly:true,shadow:{x:-7,y:0,time:.55},climate:{windX:-28,gust:64} },
   { name: '自由活动',physicalOnly:true,climate:{windX:-6,gust:12} },
   { name: '头部落尘',physicalOnly:true,debris:.96 },
+  { name: '缺水 · 近水源', physicalOnly:true, water:[[-11,0]], initialWater:.64 },
+  { name: '水足 · 同一水源', physicalOnly:true, water:[[-11,0]], initialWater:.94 },
+  { name: '缺水 · 远水源', physicalOnly:true, water:[[0,0]], initialWater:.64 },
+  { name: '水与果实', physicalOnly:true, food:[[0,9]], water:[[0,-9]], initialWater:.64 },
 ]

@@ -36,6 +36,12 @@ export const interventions = [
 ]
 
 export const physicalCuts=[
+ ['Lkr','阻断湿度通路 Lkr','去掉缺水对 IR8a 的抑制'],
+ ['hygroOpponent','关闭湿度偏好近似','保留连接组中的温湿中继和全图'],
+ ['ppk28','阻断唇瓣水味','关闭 LB3a 候选水味输入，保留足部接触'],
+ ['waterRelay','阻断水味局部中继','关闭局部两跳投射，全图支路保留'],
+ ['BiT','抑制 BiT 候选','关闭 PRW004，观察水和糖的摄入'],
+ ['Nan','阻断 ISN 渗透感受','保留 AKH 与湿度感觉'],
  ['thermo','切断温度感觉','抑制 VP2、VP3a，保留物理温度效应'],
  ['hot','抑制热感受','抑制 VP2 输入'],
  ['cool','抑制冷感受','抑制 VP3a 输入'],

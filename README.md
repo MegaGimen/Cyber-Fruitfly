@@ -4,6 +4,12 @@
 
 [启动观察室](https://megagimen.github.io/Cyber-Fruitfly/) · [自选飞行冲击](https://megagimen.github.io/Cyber-Fruitfly/physics.html?trial=lab) · [身体物理回放](https://megagimen.github.io/Cyber-Fruitfly/physics.html) · [激素干预](https://megagimen.github.io/Cyber-Fruitfly/hormones.html) · [条件化实验](https://megagimen.github.io/Cyber-Fruitfly/learning.html)
 
+## 饮水实验 · 缺水后会去找水吗？
+
+[近水源](https://megagimen.github.io/Cyber-Fruitfly/?scene=water&seed=495) · [水足对照](https://megagimen.github.io/Cyber-Fruitfly/?scene=hydrated&seed=495) · [远水源](https://megagimen.github.io/Cyber-Fruitfly/?scene=seekWater&seed=495) · [水与果实](https://megagimen.github.io/Cyber-Fruitfly/?scene=choice&seed=36437) · [实验和缺口](results/world/water.md)
+
+蓝色圆片是无糖水。按启动后可以暂停，用左右箭头逐帧查看饮水量、吸收量和 ISN、BiT 候选活动。新模型限以上四个场景。近水源从前足可接触范围开始，尚不能证明果蝇能稳定找到远处的水。计算资源有限可用[局部回路与关节身体](https://megagimen.github.io/Cyber-Fruitfly/?mode=body&scene=water&seed=495)。
+
 ## 0.4 · 落地以后还会再飞吗？
 
 **[看它降落后再次起飞](https://megagimen.github.io/Cyber-Fruitfly/long.html?event=again)**。这段记录从第一次落地前开始播放。75 秒里它飞了 5 段，落地后自行复飞 4 次，累计在空中 56.26 秒，没碰侧壁或顶盖。左右键每步 10 ms，配合 Shift 可看 0.5 ms 的姿态。使用的是实验设置，首页默认仍为小观察室。

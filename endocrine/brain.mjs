@@ -1,3 +1,4 @@
+import { WaterTaste } from '../motor/water.mjs'
 import {Compass} from '../motor/compass.mjs'
 import {Proboscis} from '../motor/proboscis.mjs'
 import {Feeding} from './feeding.mjs'
@@ -168,8 +169,15 @@ export class Brain{
   this.gf=mean(this.wings.gf)
   this.jump=mean(this.wings.jump)
   lp('alarm',clamp(1.95*this.wings.startle+this.alarm*.81),.046)
-  lp('mn',live(cut,'MN9')*this.rawMN9*fire(this.hunger+.48*this.mn-.64*stretch-.8*this.ovi-.9*this.alarm-.25*this.ast,.32,12),.035)
-  this.mouth.update(this.gustatory,this.mn,cut,s.oral)
+  let waterDrive=0
+  if(s.waterLips){
+   this.water??=new WaterTaste()
+   waterDrive=this.water.sample(s,cut)*s.thirst*s.biT*(1-stretch)*(1-this.alarm)
+  }
+  const sugarGain=s.waterLips?(1-.5*s.biT):1
+  const sugarDrive=sugarGain*this.rawMN9*fire(this.hunger+.48*this.mn-.64*stretch-.8*this.ovi-.9*this.alarm-.25*this.ast,.32,12)
+  lp('mn',live(cut,'MN9')*clamp(waterDrive+sugarDrive),.035)
+  this.mouth.update(this.gustatory,this.mn,cut,s.oral,this.water?.input)
   this.feeding.update(s,this.mouth.pump,cut)
   const field=this.environment
   if(field)field.songAdapt+=.017*(this.songMotor-field.songAdapt)
@@ -193,7 +201,7 @@ export class Brain{
   // Singing commonly coexists with locomotion. Preserve deceleration
   // without stopping the leg rhythm for the duration of the bout.
   const songBrake=field?.36*this.songMotor+.52*this.vpo:2*this.vpo+3*this.songMotor
-  lp('brake',clamp(impact+this.halt+this.grooming+this.rest+songBrake+this.pressure+this.ovi),.03)
+  lp('brake',clamp((s.waterLips&&!cut.perBrake?this.mouth.pump:0)+impact+this.halt+this.grooming+this.rest+songBrake+this.pressure+this.ovi),.03)
   const m=this.environment
   if(m){m.sense(s,cut);m.premotor(this,s,cut);this.legs.tempo=s.tempo}
   const wall=s.wallR-s.wallL

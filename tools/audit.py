@@ -46,6 +46,15 @@ assert struct.unpack_from("<4sII", data) == (b"CFN1", 165122, 25563197)
 packed_ids = struct.unpack_from(f"<{n}I", data, 16 + 4 * n)
 assert all(packed_ids[i] == bid for i, bid in alignment.items())
 assert len(set(packed_ids)) == n
+# Independent experimental tables are outside the historical 0.4 union.
+for src in ("water", "dp1m"):
+    db = read(f"motor/{src}.json")
+    assert all(packed_ids[int(i)] == row[0] for i, row in db["cells"].items())
+    for name, entries in db["edges"].items():
+        a, b = (db["groups"][key] for key in name.split(">"))
+        assert len(entries) % 3 == 0
+        for i, j, count in zip(entries[::3], entries[1::3], entries[2::3]):
+            assert 0 <= i < len(b) and 0 <= j < len(a) and count > 0
 local = {packed_ids[i] for i in [*alignment, *cam["motion"], *cam["inhibitory"]]}
 learned = {i for group in learn["ids"].values() for i in group}
 assert learned <= set(packed_ids)

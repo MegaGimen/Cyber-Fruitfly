@@ -1,5 +1,6 @@
 // Sugar ingestion. The feeding pump and endocrine cells occupy separate
 // specimens. Chemical transmission between the two is by body variables only.
+import { mealNL, pumpVolume, internalState } from './hydration.mjs'
 import g from './feeding.json' with { type: 'json' }
 import { clip, mean, vec, positive } from '../motor/connect.mjs'
 const { tanh, exp, min, max } = Math
@@ -101,7 +102,7 @@ export class Feeding {
 }
 export function gut() {
   return {
-    volume: 0,
+    volume: 0, waterNL: 0, pureNL: 0,
     nutrient: 0,
     protein: 0,
     taste: 0,
@@ -114,42 +115,63 @@ export function gut() {
 }
 export function oralSenses(a, s) {
   const q = a.digest
-  s.bolus = q.volume / capacity
+  s.bolus = q.volume / (a.thermal?.fluid ? pumpVolume : capacity)
   s.ingestedSugar = clip(q.foregut / 0.032)
   s.tasteBolus = q.volume > 1e-9 ? q.taste / q.volume : 0
 }
 export function ingest(a, f) {
   const q = a.digest,
     u = a.command
+  const fluid = a.thermal?.fluid
+  const chamber = fluid ? pumpVolume : capacity
+  const scale = chamber / capacity
+  // Mechanical hysteresis. Close the inlet while compressing and the
+  // outlet while filling. A sustained contraction cannot drain the source.
+  const compression = (u.swallow || 0) > .4 || (q.compressing && (u.swallow || 0) >= .2)
   // First transfer into the mouth. This is not yet stored food or energy.
-  if (f) {
+  if (f && !(fluid && compression)) {
     // The valve and compressor must overcome passive muscle tension.
     const aperture = clip(1.4 * (u.hinge || 0) * ((u.labL || 0) + (u.labR || 0)) * 0.5)
     const draw = max(
       0,
       min(
         f.amount,
-        capacity - q.volume,
-        1 - a.e - q.nutrient,
+        chamber - q.volume,
+        fluid ? Infinity : 1 - a.e - q.nutrient,
         1 - q.crop - q.volume,
-        dt * 1.25 * aperture * positive((u.suction || 0) - 0.035) * positive((u.pharynx || 0) - 0.035),
+        dt * 1.25 * scale * aperture * positive((u.suction || 0) - 0.035) * positive((u.pharynx || 0) - 0.035),
       ),
     )
     f.amount -= draw
     q.volume += draw
+    if (fluid) {
+      q.waterNL += draw * mealNL * (f.waterFraction ?? 1)
+      if (f.pure) q.pureNL += draw * mealNL
+    }
     q.nutrient += draw * f.nutrition
     q.protein += draw * f.protein
     q.taste += draw * f.sweetness
   }
   // Delayed swallowing can finish after losing contact with the patch.
-  const volume = min(q.volume, dt * 2.1 * positive((u.swallow || 0) - 0.025) * (0.17 + 0.83 * (u.duct || 0)))
+  const volume = fluid && !compression ? 0 : min(q.volume, dt * 2.1 * scale * positive((u.swallow || 0) - 0.025) * (0.17 + 0.83 * (u.duct || 0)))
   a.intake = volume / dt
   if (volume > 0) {
     const fraction = volume / q.volume
     const nutrient = q.nutrient * fraction,
       protein = q.protein * fraction,
       tasted = q.taste * fraction
-    a.e += nutrient*(a.thermal?.042:1)
+    const reserve = nutrient * (a.thermal ? .042 : 1)
+    if (!fluid) a.e += reserve
+    else {
+      fluid.ingestedEnergy += reserve
+      const nl = q.waterNL * fraction
+      fluid.swallowed += nl
+      fluid.gut += nl
+      q.pureSwallow = q.pureNL > 0
+      fluid.pure += q.pureNL * fraction
+      q.waterNL *= 1 - fraction
+      q.pureNL *= 1 - fraction
+    }
     a.foodIntake += volume
     a.gut += nutrient
     a.protein += protein
@@ -160,9 +182,9 @@ export function ingest(a, f) {
     // Oral and enteric sweetness can be separated from caloric reward.
     q.foregut += tasted
     q.crop += volume
-    q.stored += nutrient*(a.thermal?.042:1)
+    q.stored += reserve
   }
-  // Diagnostic only. Never read by the controller.
+  // Count only compression onsets that actually transfer a bolus.
   if (!q.compressing && u.swallow > 0.4 && volume > 0) {
     q.sips++
     q.compressing = true
@@ -185,21 +207,29 @@ export class Endocrine {
     const release = a.thermal?139/a.thermal.tempo:.51
     const absorbed = q.stored * (1 - exp(-dt / release))
     q.stored -= absorbed
+    const fluid = a.thermal?.fluid
+    if (fluid) {
+      const mobilized = min(absorbed, max(0,1-a.e))
+      a.e += mobilized
+      fluid.unstoredEnergy += absorbed - mobilized
+    }
     q.crop *= exp(-dt / release)
     q.foregut *= exp(-dt / 0.14)
     a.gut *= exp(-dt / 1.3)
     a.protein *= exp(-dt / 3)
-    // E includes ingested chemical reserve. Only mobilized or absorbed
-    // nutrient enters the circulating signal. Time in this arena is compressed.
-    const available = a.e - q.stored + (a.thermal?.28*clip(q.stored/.02):0)
+    // Legacy E includes unabsorbed reserve. Hydration trials keep it separate.
+    const available = fluid ? a.e : a.e - q.stored + (a.thermal?.28*clip(q.stored/.02):0)
     this.glucose = relax(this.glucose, clip((available - 0.36) * 2.2 + (0.85 * absorbed) / dt), 0.12)
     const akh = clip((0.77 - available) * 2.4 - (1.05 * absorbed) / dt + 0.13 * a.protein)
     h.akh = relax(h.akh, cut.AKH ? 0 : akh, 0.31)
     // ISN -> BiT candidate (PRW004 / CB4203) -> inhibitory IPC input.
     // A tonic glucose-dependent input to PRW075 is a testable assumption.
-    this.isn.fill(cut.ISN ? 0 : clip(h.akh))
+    this.isn.fill(a.thermal?.fluid ? internalState(a.thermal,h.akh,cut).isn : cut.ISN ? 0 : clip(h.akh))
+    // Measured net inhibition overrides transmitter sign in the hydration study.
+    // Keep the historical projection for published 0.4 controls.
+    const isnCurrent = dot(weights['isn>prwIn'][0], this.isn) / 442
     const drive =
-      dot(weights['isn>prwIn'][0], this.isn) / 442 + (0.2 * dot(weights['prw>prwIn'][0], this.prw)) / 346
+      (a.thermal?.fluid ? 1 - isnCurrent : isnCurrent) + (0.2 * dot(weights['prw>prwIn'][0], this.prw)) / 346
     this.prwIn[0] = cut.BiT ? 0 : relax(this.prwIn[0], clip(drive), 0.072)
     for (let i = 0; i < this.prw.length; i++) {
       const u = 0.23 + 0.78 * this.glucose + dot(weights['prwIn>prw'][i], this.prwIn) / 350

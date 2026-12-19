@@ -1,6 +1,7 @@
 // Public units °C, kPa, percent, mm/s, kg/m³ and Pa s. MuJoCo conversion
 // is confined to Solver.weather. The visual worker receives SI densities.
 const { min, max, exp, hypot, tanh, cos, sin, PI } = Math
+import { waterStep, osmo } from '../../endocrine/hydration.mjs'
 export const standard = {
   temperature: 25,
   humidity: 55,
@@ -94,7 +95,8 @@ export function heat(a, env, cut = {}) {
   // micrograms/minute at 30 °C, treating the desiccant as a dry sink.
   const dryRate = (a.sex === 'F' ? 0.98 : 0.8) / 60000
   const loss = ((vapour * dryRate) / saturation(30)) * (1 + 0.05 * Math.sqrt(Re)) * (1 + 1.8 * strength)
-  h.water = max(0, min(1, h.water + 0.3 * (a.intake || 0) * 0.01 - (loss * 0.01) / h.waterCapacity))
+  if (h.fluid) waterStep(h, loss, .01)
+  else h.water = max(0, min(1, h.water + 0.3 * (a.intake || 0) * 0.01 - (loss * 0.01) / h.waterCapacity))
   const basal = 0.000038 * 2 ** ((h.thorax - 25) / 10)
   // Extra sweep has a cost even if a bout fails to lift the body.
   const excursion = a.physical.sweepGain ?? 1
@@ -125,7 +127,7 @@ export function antennae(w, a, s, env) {
   })
   s.temperature = row.map((v) => v[0])
   s.humidity = row.map((v) => v[1])
-  s.thirst = min(1, max(0, (0.94 - a.thermal.water) * 3))
+  s.thirst = a.thermal.fluid ? min(1,max(0,osmo(a.thermal)/55)) : min(1, max(0, (0.94 - a.thermal.water) * 3))
   a.thermal.ambientL = s.temperature[0]
   a.thermal.ambientR = s.temperature[1]
 }

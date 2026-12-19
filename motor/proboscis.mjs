@@ -15,7 +15,7 @@ export class Proboscis {
     this.open = 0
     this.pump = 0
   }
-  update(sweet, extension, cut, oral) {
+  update(sweet, extension, cut, oral, water) {
     const { taste, fdg, primary, secondary, motor, input, lab } = this
     taste.fill(sweet)
     P['taste>fdg'](taste, fdg.fill(0), 1 / 10)
@@ -26,6 +26,7 @@ export class Proboscis {
     for (let i = 0; i < secondary.length; i++) secondary[i] = tanh(secondary[i] * gain.fdgIN[i])
     P['tasteIN>proboscis'](primary, input.fill(0))
     P['fdgIN>proboscis'](secondary, input, 0.68)
+    if (water) for(let i=0;i<input.length;i++) input[i] += water[i]
     // Local motor time scale (20 ms). Saturating muscle activation.
     settle(motor, input, 0.39347, 1 / 17)
     let jaw = 0,
