@@ -43,3 +43,5 @@ python3 tools/motion_report.py --complete --clamps
 ```
 
 后一个命令要求主试验与新对照都有完整记录。核对已经发布的各组可用 `npm run test:motion`，缺失组不会算通过。
+
+[新相位的 36 场结果](../results/life/moving.md)单列。相位控制用 `node --expose-gc --max-old-space-size=94 motion/phase.mjs` 和追加 `--new` 的另一组运行，条件在[配对规则](PHASES.md)中。
