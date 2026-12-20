@@ -12,6 +12,9 @@ export class Monitor {
     this.maxWater = 0
     this.minWater = 1
     this.eventTimes = []
+    this.peakC = -Infinity
+    this.lowC = Infinity
+    this.spendFrames = 0
     this.lastEvent = -1
     this.lastLive = 0
   }
@@ -21,6 +24,10 @@ export class Monitor {
       b = a.brain,
       h = a.thermal
     this.peak = max(this.peak, t?.air.total ?? 0)
+    this.peakC = max(h.thorax, this.peakC)
+    this.lowC = min(h.thorax, this.lowC)
+    if (!(h.metabolic > 0)) throw Error('missing activity expenditure on live step')
+    this.spendFrames++
     this.maxWater = max(this.maxWater, h.water)
     this.minWater = min(this.minWater, h.water)
     this.maxSurface = max(this.maxSurface, m.lastImpact)
@@ -51,6 +58,11 @@ export class Monitor {
           at: e.at,
           type: e.type,
           exposed: 0,
+          alarm: 0,
+          gf: 0,
+          wingAfter: 0,
+          displacement: 0,
+          start: [a.x, a.y, a.z],
           firstMove: null,
           firstSip: null,
           tookWater: null,
@@ -68,7 +80,15 @@ export class Monitor {
       if (a.intake > 0) r.firstSip ??= w.t
       if (a.stats.foodNL - r.food >= 1) r.tookFood ??= w.t
       if (a.stats.waterNL - r.water >= 1) r.tookWater ??= w.t
-      if (w.threat) r.exposed = max(r.exposed, a.stimulus.expansion)
+      if (w.threat) {
+        r.exposed = max(r.exposed, a.stimulus.expansion)
+        r.gf = max(r.gf, ...b.wings.gf)
+        r.alarm = max(r.alarm, b.alarm)
+      }
+      if (w.t - r.at < 5) {
+        r.wingAfter = max(r.wingAfter, a.body.stroke)
+        r.displacement = max(r.displacement, hypot(a.x - r.start[0], a.y - r.start[1], a.z - r.start[2]))
+      }
     }
     // The center may land on the top of an obstacle but cannot reside in it.
     const { x, y, z } = a,

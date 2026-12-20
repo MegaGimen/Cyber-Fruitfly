@@ -7,8 +7,13 @@ import { integrate } from './facility.mjs'
 const dev = process.argv.includes('--dev'),
   temp = process.argv.includes('--temperature')
 const extended = process.argv.includes('--hall')
-const label = extended ? 'hall' : 'room'
-const seeds = dev ? [40000, 40173, 40346] : [168283, 213384, 300217, 178505, 901810, 740399]
+const variant = process.argv.includes('--revision')
+const label = (extended ? 'hall' : 'room') + (variant ? '-profile' : '')
+const seeds = dev
+  ? [40000, 40173, 40346]
+  : variant
+    ? [331177, 621732, 913181, 476773, 680642, 701749]
+    : [168283, 213384, 300217, 178505, 901810, 740399]
 const rows = []
 const duration = 75
 const cuts = dev

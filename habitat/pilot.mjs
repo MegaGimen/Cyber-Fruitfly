@@ -21,6 +21,13 @@ if (process.argv.includes('--rich')) {
   })
 }
 
+if (process.argv.includes('--debris')) {
+  cfg.events.push(
+    { at: 600, type: 'dust', load: [0.85, 0, 0.65] },
+    { at: 30 * H + 120, type: 'dust', load: [0, 0.82, 0] },
+  )
+  cfg.events.sort((a, b) => a.at - b.at)
+}
 const w = new Habitat(cfg),
   trace = [],
   start = performance.now()

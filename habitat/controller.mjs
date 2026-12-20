@@ -44,10 +44,17 @@ export function command(a, s, dt, cut) {
   lp('spontaneous', s.noise, 0.22)
   lp('wander', s.diffuse, 0.16)
   lp('contact', s.touch, 0.052)
+  if (a.clean?.active) a.clean.motor(b, s, cut, dt)
   b.pauseInput(cut, dt)
   lp(
     'brake',
-    clamp(b.halt + (1 - s.wake) + (cut.perBrake ? 0 : b.mouth.pump * (0.3 + 0.7 * touch)) + b.contact * 0.7),
+    clamp(
+      b.halt +
+        b.grooming +
+        (1 - s.wake) +
+        (cut.perBrake ? 0 : b.mouth.pump * (0.3 + 0.7 * touch)) +
+        b.contact * 0.7,
+    ),
     0.03,
   )
   // Spatial contrast from the same temperature and humidity pathways.

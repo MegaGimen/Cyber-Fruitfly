@@ -11,6 +11,7 @@ export function integrate(cfg, options = {}) {
     sweepFeedback: 0.08,
     stripes: 16,
     history: true,
+    groom: true,
     memory: true,
     spatial: true,
     ...options,

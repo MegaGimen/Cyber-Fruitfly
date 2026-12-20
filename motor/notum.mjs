@@ -29,7 +29,8 @@ export class Notum {
   }
   input(s, head, cut) {
     for (let j = 0; j < this.notum.length; j++)
-      this.notum[j] = cut.groom || cut.notum ? 0 : this.load[touchSide[j]]
+      this.notum[j] =
+        cut.groom || cut.notum ? 0 : this.load[touchSide[j]] * (s.bristleSensitivity?.[1 + touchSide[j]] ?? 1)
     this.wing.fill(cut.UMGT ? 0 : clip(max(s.stroke, s.wingDeflection ?? 0)))
     const { buf } = this
     P['wing>inh'](this.wing, buf.inh.fill(0), 1 / 160)

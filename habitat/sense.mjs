@@ -20,6 +20,8 @@ const sight = [
   [0, 2],
   [0.34, 3],
   [-0.34, 4],
+  [1.31, 5],
+  [-1.31, 6],
 ]
 // Preflight for adaptive stepping. Same lip kinematics as the actual
 // sampler, used solely by the numerical integrator.
@@ -40,8 +42,13 @@ function rays(w, a, s, dt) {
     z = a.z + 1.32
   let best = 0,
     loom = 0
-  const limit = 7 + min(9, v * 0.06)
+  const gain = s.stroke * clip((v - 18) / 45)
+  const limit = 7 + min(9, v * 0.06) + 8 * s.stroke + 7 * gain
   for (const [angle, i] of sight) {
+    if (i > 4 && s.stroke < 0.01) {
+      s.retina[i] = 0
+      continue
+    }
     const theta = a.yaw + angle
     const dx = cos(theta),
       dy = sin(theta)
@@ -72,11 +79,12 @@ function rays(w, a, s, dt) {
     best = max(best, s.retina[i])
     loom = max(loom, s.retina[i] * clip(v / 55))
   }
-  s.wallL = max(s.retina[0], s.retina[3])
-  s.wallR = max(s.retina[1], s.retina[4])
+  s.wallL = max(s.retina[0], s.retina[3], s.retina[5])
+  s.wallR = max(s.retina[1], s.retina[4], s.retina[6])
   s.front = s.retina[2]
   s.near = best
-  s.flowSide = s.wallL - s.wallR
+  // Same polarity as the articulated retina. Left wall suppresses left turns.
+  s.flowSide = s.wallR - s.wallL
   s.flow = w.cut.blind ? 0 : (18 * a.vz) / (18 ** 2 + a.mech.clearance ** 2)
   s.surface = w.cut.blind ? 0 : clip(1 - a.mech.clearance / 5)
   s.motion = w.cut.blind ? 0 : clip(v / 75 + abs(a.turn) / 15)
@@ -130,7 +138,7 @@ export function sensors() {
     native: 1,
     humidity: [0, 0],
     temperature: [0, 0],
-    retina: [0, 0, 0, 0, 0],
+    retina: [0, 0, 0, 0, 0, 0, 0],
     tarsal: [0, 0, 0, 0, 0, 0],
     waterPads: [0, 0],
     waterLips: [0, 0],

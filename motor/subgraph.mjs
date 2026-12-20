@@ -6,10 +6,19 @@ export function projectors(db) {
   function projector(name) {
     const [src] = name.split('>')
     const e = edges[name]
-    const w = Float64Array.from(e)
-    for (let i = 0; i < e.length; i += 3) w[i + 2] *= cells[groups[src][e[i + 1]]][3]
+    // Keep the original order of additions. Integer indexing avoids
+    // converting an IEEE coefficient to a subscript for every synapse.
+    const n = e.length / 3
+    const pre = new Uint32Array(n),
+      post = new Uint32Array(n),
+      w = new Float64Array(n)
+    for (let k = 0; k < n; k++) {
+      post[k] = e[3 * k]
+      pre[k] = e[3 * k + 1]
+      w[k] = e[3 * k + 2] * cells[groups[src][pre[k]]][3]
+    }
     return (x, y, scale = 1) => {
-      for (let j = 0; j < w.length; j += 3) y[w[j]] += x[w[j + 1]] * w[j + 2] * scale
+      for (let j = 0; j < n; j++) y[post[j]] += x[pre[j]] * w[j] * scale
     }
   }
   const P = Object.fromEntries(Object.keys(edges).map((k) => [k, projector(k)]))

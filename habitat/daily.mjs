@@ -61,6 +61,8 @@ export function environment(w, until) {
     } else if (e.type === 'remove') {
       f.removed = f.amount
       f.amount = 0
+    } else if (e.type === 'dust') {
+      for (const a of w.flies) a.clean?.add(e.load)
     } else if (e.type === 'vibration') w.shakeUntil = w.t + e.duration
     else if (e.type === 'shadow') w.loom(e.x, e.y)
     else throw Error('unknown perturbation')
@@ -118,6 +120,8 @@ export function sample(w) {
             legs: a.thorax.legsOut,
             slowing: a.thorax.decelerating,
             ceiling: a.thorax.ceilingHits,
+            roofSeconds: a.thorax.roofSeconds,
+            wallSeconds: a.thorax.wallSeconds,
             longest: a.thorax.maxDuration,
             spikes: a.thorax.spikes,
             repeat: a.thorax.repeat,
@@ -147,6 +151,14 @@ export function summary(w) {
     stock: w.food,
     flies: w.flies.map((a) => ({
       ...a.stats,
+      cleaning: a.clean
+        ? {
+            head: a.clean.head,
+            back: a.clean.back.load,
+            exposure: a.clean.deposited,
+            removed: a.clean.contact,
+          }
+        : null,
       monitor: a.monitor,
       alive: a.alive,
       e: a.e,
@@ -162,6 +174,8 @@ export function summary(w) {
             legs: a.thorax.legsOut,
             slowing: a.thorax.decelerating,
             ceiling: a.thorax.ceilingHits,
+            roofSeconds: a.thorax.roofSeconds,
+            wallSeconds: a.thorax.wallSeconds,
             longest: a.thorax.maxDuration,
             spikes: a.thorax.spikes,
             repeat: a.thorax.repeat,

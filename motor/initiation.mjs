@@ -70,8 +70,8 @@ export class Initiation {
     // Hypothesis. Short-term odor evidence persists in clean air and
     // biases the balance between local locomotion and exploratory launch.
     // The startle pathway is downstream and can still interrupt either.
-    if(this.history&&!s.historyUpdated)this.history.update(b.pn,.01,cut)
-    const plume=this.history&&!cut.odorHistory?tanh(6*this.history.on)*b.hunger:0
+    if (this.history && !s.historyUpdated) this.history.update(b.pn, 0.01, cut)
+    const plume = this.history && !cut.odorHistory ? tanh(6 * this.history.on) * b.hunger : 0
     const local =
       1.25 * (s.recovery || 0) +
       1.35 * (b.searchMap?.charge ?? 0) +
@@ -111,7 +111,19 @@ export class Initiation {
         const key = k + 'IN',
           x = this[key],
           v = this.buf[key].fill(0)
-        P[k + '>' + key](get(b), v, 1 / g)
+        // The LC10a bank is exactly quiescent in an arena without
+        // small visual targets. Its linear projection is then zero.
+        const source = get(b)
+        if (k === 'lc') {
+          let j = 0
+          while (j < source.length && source[j] === 0) j++
+          if (j === source.length) {
+            j = 0
+            while (j < x.length && x[j] === 0) j++
+            if (j === x.length) continue
+          }
+        }
+        P[k + '>' + key](source, v, 1 / g)
         relax(x, v, 0.33)
         P[key + '>drive'](x, u, 1 / h)
       }

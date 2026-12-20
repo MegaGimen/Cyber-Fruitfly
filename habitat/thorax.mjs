@@ -8,6 +8,7 @@ const clip = (x) => min(1, max(0, x))
 export class ThoraxTransfer {
   constructor() {
     this.wing = {}
+    this.loss = this.obstruction = this.roofSeconds = this.wallSeconds = 0
     this.force = this.moment = this.residual = this.extension = 0
     this.spikes = 0
     this.pads = new Float64Array(6).fill(1)
@@ -73,12 +74,16 @@ export class ThoraxTransfer {
       const wing = this.wing
       wing.wingBrake = 0
       f.write(wing)
+      wing.wingBrake += this.loss
       for (let j = 0; j < 10; j++) {
         const mask = awake > 0 ? f.power.spikes[j] : 0
         this.pulses += +(mask !== 0)
         p.millisecond(mask, wing, cut.noAir ? 0 : a.thermal.relativeDensity, cut, a.thermal.wbf)
-        force += p.fl + p.fr
-        diff += p.fr - p.fl
+        // Truncating the angular excursion reduces the squared velocity
+        // term in the aerodynamic force. Disk collisions dissipate energy.
+        const accessible = (1 - this.obstruction) ** 2
+        force += (p.fl + p.fr) * accessible
+        diff += (p.fr - p.fl) * accessible
       }
     }
     this.spikes += this.pulses

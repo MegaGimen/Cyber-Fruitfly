@@ -1,5 +1,7 @@
 import { contact as resolveContact, prepare as prepareContacts } from './contact.mjs'
 import { WaterDemand } from '../motor/thirst.mjs'
+import { collision } from './wing-contact.mjs'
+import { Cleaning } from './cleaning.mjs'
 import { Monitor } from './monitor.mjs'
 import { FlightModulation } from '../motor/maintenance.mjs'
 import mod from './modulation.json' with { type: 'json' }
@@ -91,6 +93,10 @@ export class Habitat extends World {
     }
     a.mech.clearance = 0
     a.mech.foot = 1
+    if (this.cfg.groom) {
+      a.clean = new Cleaning()
+      if (this.cfg.dust) a.clean.add(this.cfg.dust)
+    }
     a.stimulus = sensors()
     if (this.cfg.integrated) a.stimulus.sweepFeedback = this.cfg.sweepFeedback ?? 0.22
     a.odorHistory = new OdorHistory()
@@ -173,6 +179,7 @@ export class Habitat extends World {
               a.mech.clearance > 0 ||
               b.wings.tonic > 0.022 ||
               this.food.some((f) => f.amount > 0 && (f.x - a.x) ** 2 + (f.y - a.y) ** 2 < (f.r + 2) ** 2))) ||
+          (a.clean && (a.clean.reach > 0.001 || a.clean.drive > 0.28)) ||
           s.waterFoot ||
           s.sweet ||
           s.lipTouch[0] ||
@@ -211,15 +218,18 @@ export class Habitat extends World {
         s.panorama = pitch
           ? verticalImage(0, a.panorama, (2 * Math.PI * a.z) / (14 * pitch))
           : verticalImage(a.mech.clearance, a.panorama)
+        a.clean?.sense(s, this.cut, dt)
         a.demand?.step(s, a.h, dt, this.cut)
         rhythm(this, a, s, dt)
         if (a.thorax) {
           a.thermal.relativeDensity = env.rho / 1.28
           a.thorax.feedback(a, s, this.cut)
+          collision(this, a, dt, this.cut)
         }
         const modulation = a.brain.environment.flight.maintenance
         if (modulation) modulation.seconds = dt
         command(a, s, dt, this.light === 0 ? this.dark : this.cut)
+        a.clean?.step(a.brain, s, this.cut, dt)
         a.thorax?.activate(a, a.drive, dt, this.cut)
       }
     for (const a of live)
