@@ -71,3 +71,16 @@ python3 tools/sites_report.py --repeat --held
 ```
 
 原始标注由参考脚本按提交号下载到仓库上级的 `Cury_and_Axel_2023/data`，依赖 NumPy 和 SciPy，可用 `CYBER_BURROW` 指定已有文件夹。只提交统计和文件校验值。后两组试验每场完成后保存，恢复时加 `--resume` 并沿用组别。
+
+[50 场同初态复测](../results/reproduction/sites-repeat.md)使用新的上行支路，保留未交配组 0/8 的退化。以下复核会另外生成包含产卵器触压反馈的连续双体记录，完整试验只调整神经和材料反馈，开局时仍然没有给雌蝇放入精子。两个中断试验的雌性力学版本与 `--local` 一致。
+
+```bash
+node --max-old-space-size=110 reproduction/continuous.mjs heldA separate 700 --local
+node --max-old-space-size=110 reproduction/continuous.mjs heldA mid 700 --local
+node --max-old-space-size=110 reproduction/continuous.mjs heldA intact 4500 --probe
+node --max-old-space-size=96 reproduction/burrow/material-clamp.mjs --check
+node --max-old-space-size=96 reproduction/burrow/material-trials.mjs
+node --max-old-space-size=96 reproduction/burrow/material-trials.mjs --held
+```
+
+`--probe` 包含 `--local`，另加入雌蝇的上行通路和掘入反馈。材料对照比较相同解剖通路和驱动下的两种组织响应，见[比较规则](burrow/PROTOCOL.md)。两种解释都要求实际接触和收缩。截取运动开始前的同一段神经信号只能验证可重复性。活体从子宫到排出的力学仍须用直接测量验证。

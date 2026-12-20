@@ -12,6 +12,7 @@ import { saveTree, restoreTree } from '../observe/world/checkpoint.mjs'
 import { revision as base } from '../habitat/checkpoint.mjs'
 import { mean } from '../motor/connect.mjs'
 import { release } from './mating.mjs'
+import { install as installProbe, ProbeCircuit } from './burrow/probe.mjs'
 import { LocalCord } from './detachment.mjs'
 import { ReproductivePair } from './arena.mjs'
 const out = fileURLToPath(new URL('../results/reproduction/', import.meta.url))
@@ -34,6 +35,17 @@ const motorHash = createHash('sha256').update(revision)
 for (const file of ['detachment.mjs', 'grip.json'])
   motorHash.update(readFileSync(new URL(file, import.meta.url)))
 export const motorRevision = motorHash.digest('hex')
+// Keep both earlier primary arms byte-compatible with their saved experiments.
+const probeHash = createHash('sha256').update(motorRevision)
+for (const f of [
+  'burrow/probe.mjs',
+  'burrow/afferents.json',
+  'presets.mjs',
+  '../results/reproduction/surface-reference.json',
+]) {
+  probeHash.update(readFileSync(new URL(f, import.meta.url)))
+}
+export const probeRevision = probeHash.digest('hex')
 const { abs, max, hypot, min } = Math
 const round = (x) => +x.toFixed(6)
 const originalColumns =
@@ -41,6 +53,17 @@ const originalColumns =
     ' ',
   )
 const localColumns = [...originalColumns, 'request', 'sensory', 'localGaba', 'localMotor']
+const probeColumns = [
+  ...localColumns,
+  'ascendingI',
+  'ascendingE',
+  'amplitude',
+  'phase',
+  'penetration',
+  'tipX',
+  'tipY',
+  'site',
+]
 function point(w) {
   const a = w.male,
     f = w.female,
@@ -109,7 +132,22 @@ function point(w) {
     t.eggs.length,
   ]
   if (s instanceof LocalCord) n.push(s.request, s.sensory, s.localGaba, s.localMotor)
-  assert.equal(n.length, (s instanceof LocalCord ? localColumns : originalColumns).length)
+  if (c instanceof ProbeCircuit)
+    n.push(
+      c.biasI,
+      c.biasE,
+      c.amplitude,
+      c.phase,
+      v.sensor.penetration,
+      v.sensor.x,
+      v.sensor.y,
+      v.sensor.contact?.index ?? -1,
+    )
+  assert.equal(
+    n.length,
+    (c instanceof ProbeCircuit ? probeColumns : s instanceof LocalCord ? localColumns : originalColumns)
+      .length,
+  )
   assert.ok(n.every(Number.isFinite))
   return n.map(round)
 }
@@ -133,22 +171,24 @@ function scene(key) {
   cfg.substrates = [{ x: 0, y: 0, r: 65, compliance: 1, sucrose: 0 }]
   return cfg
 }
-export async function run(key, arm, duration, smoke = false, local = false) {
-  const model = local ? motorRevision : revision
-  const columns = local ? localColumns : originalColumns
+export async function run(key, arm, duration, smoke = false, local = false, probe = false) {
+  local = local || probe
+  const model = probe ? probeRevision : local ? motorRevision : revision
+  const columns = probe ? probeColumns : local ? localColumns : originalColumns
   assert.ok(Number.isFinite(duration) && duration > 0)
   assert.ok(/^[a-zA-Z0-9]+$/.test(arm))
   const cfg = scene(key)
   if (!['intact', 'separate', 'mid'].includes(arm)) cfg.cut[arm] = true
   const onset = arm === 'separate' ? 240 : arm === 'mid' ? 500 : Infinity
   const tag = JSON.stringify([model, key, arm, duration, cfg])
-  const id = 'continuous-' + (local ? 'motor-' : '') + key + '-' + arm
+  const id = 'continuous-' + (probe ? 'probe-' : local ? 'motor-' : '') + key + '-' + arm
   const home = process.env.CYBER_REPRO_CHECKPOINTS ?? join(tmpdir(), 'cyber-repro-' + model.slice(0, 12))
   const checkpoint = join(home, id + '.v8.gz')
   const file = join(out, id + '.json')
   const createWorld = () => {
     const w = new ReproductivePair(cfg)
     if (local) w.male.reproductive.cord = new LocalCord()
+    if (probe) installProbe(w)
     return w
   }
   const fresh = () => ({
@@ -349,5 +389,6 @@ if (fileURLToPath(import.meta.url) === process.argv[1]) {
     smoke ? 5 : Number(args.slice(2).find((x) => !x.startsWith('--')) ?? 4500),
     smoke,
     args.includes('--local'),
+    args.includes('--probe'),
   )
 }

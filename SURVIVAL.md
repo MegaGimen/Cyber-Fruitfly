@@ -72,7 +72,7 @@
 | 编号 | 状态 | 达到基本完成还要证明什么 |
 |---|---|---|
 | G1 长时运行 | ☑ **基本完成（长时模式，24.25 小时）** · [活动续算](results/habitat/restart-active.json)跨进程 42,585 步一致，另有[开销与失水死亡](results/habitat/)、[关节短窗](results/life/checkpoint.json) | 连续运行跨昼夜，记录仿真时间、真实耗时、内存、异常值、能量和水分误差。断点恢复保留神经、身体、记忆、激素与随机状态，并与连续运行比对。 |
-| G2 无人干预生存 | ☐ 进行中 · [冻结参数](results/cohort/frozen.json)和[逐场结果](results/cohort/README.md)、[交互时间轴](https://megagimen.github.io/Cyber-Fruitfly/life.html) | 执行下方同一套整合实验并公开完整结果。所有关键行为必须在同一配置中共存，不能为每项切换到最有利的控制器。 |
+| G2 无人干预生存 | ☐ 进行中 · [冻结参数](results/cohort/frozen.json)和[逐场结果](results/cohort/README.md)、[交互时间轴](https://megagimen.github.io/Cyber-Fruitfly/life.html)、[按原初态重跑](https://megagimen.github.io/Cyber-Fruitfly/adult.html) | 执行下方同一套整合实验并公开完整结果。所有关键行为必须在同一配置中共存，不能为每项切换到最有利的控制器。 |
 
 ## 跨昼夜整合试验
 
@@ -90,7 +90,7 @@
 
 - [x] R1 **求偶与接受（短时双体）**。[32 场自由运动和断路](results/reproduction/courtship.md)。完整组 8/8 在同一场有接近、鸣唱、听觉传入、开启、前足抓握与接合。性肽预置的两组拒绝相关伸出增加且未接合，关闭 SPR 后恢复。接合时长不足以独立证明转移。
 - [ ] R2 **交配与射精**。已从[MANC 原标本](reproduction/abdominal.json)提取四个 Crz 和七个 CDN 候选。[固定压力对照](results/reproduction/)显示早期中断零转移、中途断开后不漏流。仍需验证自由双体维持、实际转移、分离与中断。
-- [ ] R3 **产卵**。[独立生殖道](reproduction/organs.mjs)分开卵成熟、排卵、储精、受精与实际排出。[两枚子宫运动神经元](reproduction/banc.json)及其上游有定点断路记录。[46 场单雌自由运动](results/reproduction/sites.md)中完整组 5/8 落卵，未交配组 4/8 落下未受精卵。后端受阻时收回不可靠。[新一轮末端反馈验证](reproduction/burrow/PROTOCOL.md)和同一对从求偶到落卵仍须完成。主观察室仍用 `fertile` 代理，[双体观察页](https://megagimen.github.io/Cyber-Fruitfly/pair.html)单独计算储精、排卵、受精和落卵。
+- [ ] R3 **产卵**。[独立生殖道](reproduction/organs.mjs)分开卵成熟、排卵、储精、受精与实际排出。[两枚子宫运动神经元](reproduction/banc.json)及其上游有定点断路记录。[46 场单雌自由运动](results/reproduction/sites.md)中完整组 5/8 落卵，未交配组 4/8 落下未受精卵。后端受阻时收回不可靠。[新一轮末端反馈验证](reproduction/burrow/PROTOCOL.md)和同一对从求偶到落卵仍须完成。[50 场上行反馈复测](results/reproduction/sites-repeat.md)未交配组退化到 0/8。主观察室仍用 `fertile` 代理，[双体观察页](https://megagimen.github.io/Cyber-Fruitfly/pair.html)单独计算储精、排卵、受精和落卵。
 
 ## 更新记录
 
@@ -115,3 +115,4 @@
 | 2026-12-20 | [繁殖分项 R1](results/reproduction/courtship.md) | 独立初态各 14 秒。8/8 同一窗口内具有接近、发声和接触。两组交换化学或神经输入后开启与接合改变，复原重跑一致。跨标本编号严格分开 | 关闭前足性梳后两例仍短暂接合。有一场完整试验的最长接合 0.85 秒。R2 和 R3 尚需独立实测，不并入 21 项 |
 | 2026-12-20 | [自由选址](results/reproduction/sites.md)与[上行反馈](essay.md#938-产卵器压到硬地以后怎样收回) | 46 场各 30 秒，关闭 oviDN、子宫前运动支路和 CMU 均 0/2 落卵。完整组两面均访问后落卵两次，两侧各一枚。另有 176 段论文标注和 70 场固定位置对照 | 初始有卵。不能单凭落卵数推断偏好，也不能当作已经完成生殖。新反馈的中等顺应性固定组比旧版差，保留这一退化 |
 | 2026-12-20 | [9 场剥夺对照](results/cohort/controls.md) | 无食和甜液无热量各 3/3 都耗尽储备。撤去独立水源后 2/3 依靠食物中的水活到 48 小时，另一只失水。所有对照均来自预先登记的初态 | 饥饿时振翅能耗高，无热量组过量饮入。正常供给 30 场和 3 场共处单列，G2 尚未通过 |
+| 2026-12-20 | [末端反馈复测](results/reproduction/sites-repeat.md) | 50 场含原有 46 场及 4 场断路。已有储精组仍为 5/8，未交配组由 4/8 变为 0/8。原先压在软面外的个体能收回，未见在 30 秒内换位再压 | 未交配组有四只触及软面却未能排出。[同一组神经输出的力学比较](reproduction/burrow/PROTOCOL.md)单列，不替换原记录 |

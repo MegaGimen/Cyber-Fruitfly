@@ -11,7 +11,15 @@ import assert from 'node:assert/strict'
 const { max } = Math
 const args = process.argv.slice(2)
 const r = (v) => +v.toFixed(6)
-export function sample(form, arm, params = {}, virgin = false, dt = 0.01, history = true) {
+export function sample(
+  form,
+  arm,
+  params = {},
+  virgin = false,
+  dt = 0.01,
+  history = true,
+  Tip = CompliantTip,
+) {
   const a = {
     e: 0.88,
     h: { akh: 0.24, load: 0, sp: 0 },
@@ -43,7 +51,7 @@ export function sample(form, arm, params = {}, virgin = false, dt = 0.01, histor
   const cut = old || arm === 'intact' ? {} : { [arm]: true }
   const t = new Ovaries({ ripe: 1 }),
     c = old ? new ReproductiveCircuit() : new ProbeCircuit(params),
-    tip = old ? new Ovipositor() : new CompliantTip(params)
+    tip = old ? new Ovipositor() : new Tip(params)
   reserves(a)
   const initial = preload(a, t, !virgin, cut)
   const historyRows = []
