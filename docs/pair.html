@@ -55,6 +55,10 @@ dialog::backdrop{background:#112d254f}dialog p{line-height:1.75;font-size:13px}d
 .signals summary{cursor:pointer}.signals summary:hover{color:#085547}.signals summary::marker{font-size:10px;color:#749686}
 @media(min-width:900px){#aim{flex-direction:row;top:var(--gap)}.signals{max-height:calc(100dvh - 224px)}} 
 @media(max-width:360px){#board{font-size:11px}.controls #seek{order:2;min-width:100%}.controls{justify-content:space-between}#aim{gap:4px}.signals{max-height:23dvh}.stage,#view{height:calc(100dvh - 23dvh - 168px)}}
+header .recording{text-decoration:none;white-space:nowrap}header .recording:hover{background:#e0ebe0}
+@media(max-width:1020px){header:has(.recording)~#aim{top:calc(var(--gap) + 54px)}}
+@media(max-width:660px){header:has(.recording)~#aim{top:50px}header:has(.recording) #scene{max-width:31vw}}
+@media(max-width:365px){header:has(.recording) h1{font-size:12px}header:has(.recording) #scene{max-width:27vw}}
 </style>
 </head>
 <body>
@@ -63,6 +67,7 @@ dialog::backdrop{background:#112d254f}dialog p{line-height:1.75;font-size:13px}d
 <a href="./" class="glass back" title="返回观察室">‹ <span>观察室</span></a>
 <h1>求偶与产卵</h1>
 <select class="glass" id="scene" aria-label="实验初态"></select>
+<a href="cycle.html" class="glass recording" title="查看 75 分钟及中断对照">记录</a>
 <button id="help" class="glass" aria-label="模型与实验说明">说明</button>
 </header>
 <main>

@@ -12,6 +12,10 @@
 
 想看喝水时，可以从[第三场地的单水源对照](https://megagimen.github.io/Cyber-Fruitfly/adult.html?run=3-01-noFood)启动。Node 24 的记录中，39.45 秒首次触液并抽入口腔，39.55 秒开始吞咽。每步抽入和实际吞咽在屏幕底部分开。它能喝水，后来仍会因缺食死亡。浏览器硬件可能导致轨迹分离。[正式时间轴](https://megagimen.github.io/Cyber-Fruitfly/life.html)按 5 分钟抽样，事件时刻保留原值。
 
+## 可以看到从相遇到落卵的全过程吗？
+
+[打开 75 分钟时间轴](https://megagimen.github.io/Cyber-Fruitfly/cycle.html)或[直接跳到卵排出前后](https://megagimen.github.io/Cyber-Fruitfly/cycle.html?run=continuous-motor-heldA-intact&s=3675.07)。用左右键看前后两条保存记录，也可切换到提前分开和转移中断的对照。[同一对成虫的连续记录](results/reproduction/held-pair.md)从两只身体分开开始，雌蝇已有成熟卵，子宫和储精器官为空。第 61 分 15.07 秒，第一枚受精卵实际落到软面。这里没有模拟孵化。时间轴只画已保存的真实坐标和读数。[实时场景](https://megagimen.github.io/Cyber-Fruitfly/pair.html?scene=heldA)从头进行 3D 计算。
+
 ## 能自己飞、落地再起飞吗？
 
 [连续飞行和着陆](results/habitat/flight.md) · [爬墙与负荷反馈](results/life/incline.md) · [从墙面离地](results/life/peel.md) · [长时模型的误差](results/habitat/agreement.md)

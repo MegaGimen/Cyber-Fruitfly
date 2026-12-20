@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f6ef">
+<link rel="icon" href="data:,">
+<title>双体记录 · Cyber-Fruitfly</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<header>
+<a href="pair.html">‹ 实时双体</a><h1>从相遇到落卵</h1>
+<select id="trial" aria-label="切换完整试验"></select>
+</header>
+<div role="status" id="status">正在载入记录…</div>
+<main hidden>
+<section id="ledger" class="card" aria-label="选中时刻的物质账目"></section>
+<div class="layout">
+<section id="organs" class="card side"></section>
+<div class="core">
+<section class="card" id="room">
+<div class="head"><h2>身体位置</h2><span id="gap"></span></div>
+<svg id="map" viewBox="-54 -34 108 68" aria-label="毫米坐标，雄蝇橙色，雌蝇绿色。只显示实测位置"></svg>
+<div class="key"><span>雄蝇</span><span>雌蝇</span><span id="point"></span><button id="closer">放大接触点</button></div>
+</section>
+<section class="card" id="transport">
+<div class="head"><time id="current"></time><span id="detail"></span><span id="num"></span></div>
+<div class="controls">
+<button id="play" class="filled">播放</button>
+<button id="prev" aria-label="前一条记录">‹</button>
+<button id="next" aria-label="后一条记录">›</button>
+<input type="range" id="seek" aria-label="按模拟时间选择记录" min="0" max="4500" step="0.01" value="0">
+<select id="rate" aria-label="播放速度"><option value="1">1×</option><option value="10">10×</option><option value="60" selected>60×</option><option value="300">300×</option></select>
+</div>
+<div id="plots"></div>
+<p id="note">横轴为仿真时间。箭头逐条查看原始样本，样本间不补帧。</p>
+</section>
+</div>
+<section id="neural" class="card side"></section>
+</div>
+<section class="card log"><div class="head"><h2>事件时刻</h2><span>点击查看该事件当时或之后的首条记录</span></div><div id="times"></div></section>
+<section class="lower">
+<p id="summary"></p>
+<details><summary>时刻、信号和证据范围</summary>
+<p>程序在同一场试验里从头计算每 10 毫秒的一步。前 30 秒和显著弯腹时每 0.1 秒保存一次，其他时段每 2 秒一次，另存接合变化、首个精子和外界出现卵的时刻。事件按钮给的是逐步检测到的时刻，当前指针给的是实际保存帧，两者可能相差近两秒。播放按仿真时间前进，左右键每次只换一个保存帧。位置是胸部的水平投影，短线表示朝向，紫点是实际落卵的位置。</p>
+<p>转入、储存、消耗和落卵分别记账。子宫内有卵时仍可能没有受精或没有排出。两只成虫开局时没有接合，雌蝇有成熟卵，子宫为空、没有精子。局部回路和器官变量以相对值表示。机械中断组的分离载荷由实验提供，其他场次没有这一干预。模型未模拟后代发育。</p>
+<code id="identity"></code>
+</details>
+<nav><a id="live" href="pair.html">重跑这一初态</a><a id="raw" target="_blank" rel="noopener">完整原始数据 ↗</a><a href="https://github.com/MegaGimen/Cyber-Fruitfly/blob/main/reproduction/PROTOCOL.md" target="_blank" rel="noopener">判据与初态 ↗</a></nav>
+</section>
+</main>
+<script>window.cycles=/*MANIFEST*/</script>
+<script type="module">/*VIEW*/</script>
+</body>
+</html>

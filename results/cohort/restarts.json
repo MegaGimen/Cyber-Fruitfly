@@ -64,5 +64,23 @@
       "1-02-normal": 104400000
     },
     "note": "One worker terminated. Continue from its recorded state under the identical version. Partial intervals before rollback do not count toward CPU seconds."
+  },
+  {
+    "observedUTC": "2026-12-20T11:15:18Z",
+    "resumedUTC": "2026-12-20T11:15:34Z",
+    "exit": 143,
+    "cases": {
+      "2-02-normal": 97200000
+    },
+    "note": "One worker terminated. Continue from its recorded state under the identical version. Partial intervals before rollback do not count toward CPU seconds."
+  },
+  {
+    "observedUTC": "2026-12-20T11:16:05Z",
+    "resumedUTC": "2026-12-20T11:16:19Z",
+    "exit": 143,
+    "cases": {
+      "3-02-normal": 68400000
+    },
+    "note": "One worker terminated. Continue from its recorded state under the identical version. Partial intervals before rollback do not count toward CPU seconds."
   }
 ]
