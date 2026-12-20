@@ -1,4 +1,4 @@
-import { cases, blocks } from './config.mjs'
+import { cases, blocks, permitted } from './config.mjs'
 import { viewer } from './viewer.mjs'
 const $ = (x) => document.getElementById(x)
 const text = (k, v) => {
@@ -23,7 +23,8 @@ let client,
   title = []
 const counts = []
 function content() {
-  const single = $('scene').value === 'laying' || $('scene').value === 'virgin'
+  const id = $('scene').value
+  const { single, probe } = cases[id]
   const male = {
     title: '雄蝇 · MaleCNS / MANC',
     key: 'male',
@@ -83,9 +84,7 @@ function content() {
   title = []
   counts.length = 0
   for (const option of $('block').options) {
-    const permitted = !single || ['intact', 'SPR', 'oviDN', 'premotorBridge', 'CMU'].includes(option.value)
-    option.hidden = !permitted
-    option.disabled = !permitted
+    option.hidden = option.disabled = !permitted(id, option.value)
   }
   if ($('block').selectedOptions[0]?.disabled) $('block').value = 'intact'
   function panel(id, specs) {
@@ -111,7 +110,15 @@ function content() {
     wrap.parentElement.scrollTop = 0
   }
   panel('tissue', single ? [body('F'), organs] : [body('M'), body('F'), organs, timer])
-  panel('currents', single ? [female] : [male, female])
+  const signals = single ? [female] : [male, female]
+  if (probe)
+    signals.push({
+      title: '末端反馈',
+      key: 'probe',
+      lines: ['上行均值', '节律幅度', '周期分量', '局部受阻', '累计推进'],
+      color: '#795a92',
+    })
+  panel('currents', signals)
   $('track').hidden = single
 }
 function readings() {
@@ -163,7 +170,7 @@ function readings() {
           ? '已落下受精卵'
           : '已落下未受精卵'
         : '单雌 · 子宫内已有卵'
-      : '两体间距 ' + f.distance.toFixed(2) + ' mm'
+      : (f.shear ? '外力分离 · ' : '') + '两体间距 ' + f.distance.toFixed(2) + ' mm'
   text('frameLabel', (stage.webgl ? '' : '俯视 · ') + (f.tick !== end ? '回看 · ' : '') + age)
   const precision = f.t < 1000 ? 2 : 1
   text('clock', f.t.toFixed(precision) + ' s')
@@ -234,6 +241,7 @@ async function init() {
     stage.draw(m.frame)
     $('export').disabled = false
     readings()
+    if (m.ticket) requestAnimationFrame(() => client.postMessage({ epoch: m.epoch, consumed: m.ticket }))
   }
   window.addEventListener('pagehide', () => {
     send({ visible: false })
@@ -297,6 +305,7 @@ async function init() {
       female: 'sound aperture extrusion SPSN SAG pC1 oviIN oviDN interneuron leftCMU rightCMU'.split(' '),
       cell: 'CaMKII cAMP integrationSeconds satiety'.split(' '),
       health: 'energy water insulin akh'.split(' '),
+      probe: 'ascending amplitude phaseFraction strain penetration'.split(' '),
       state: 'SP ovulin OA Lgr3 tension contraction indentation'.split(' '),
     }
     const h = document.createElement('a')

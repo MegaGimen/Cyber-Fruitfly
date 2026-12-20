@@ -257,6 +257,7 @@ async function init() {
     }
     series = m
     refresh()
+    if (m.ticket) requestAnimationFrame(() => client.postMessage({ epoch: m.epoch, consumed: m.ticket }))
   }
   $('scene').onchange = () => reset()
   $('animal').onchange = (e) => {

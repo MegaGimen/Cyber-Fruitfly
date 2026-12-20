@@ -69,3 +69,60 @@ assert.equal(fertile.used, 1)
 assert.throws(() => create('encounter', -1, 'intact'))
 assert.throws(() => create('encounter', 1, 'nonexistent'))
 console.log('Verified', checked, 'independently recorded samples and', length, 'browser history frames.')
+// The paired interruption arms must use exactly the same free release.
+const hold = rows.find((q) => q.key === 'heldA')
+for (const [arm, at] of [
+  ['intact', Infinity],
+  ['separate', 240],
+  ['mid', 500],
+]) {
+  const prepared = new Record('heldA', 52249, arm)
+  assert.deepEqual(prepared.w.cfg, hold.cfg)
+  assert.equal(prepared.shearAt, at)
+  assert.equal(prepared.read().frame.shear, 0)
+}
+assert.throws(() => create('laying', 53417, 'separate'))
+assert.throws(() => create('encounter', 84971, 'ANXXX254'))
+const probe = new Record('probe', 52249, 'intact')
+assert.deepEqual(probe.w.cfg, hold.cfg)
+assert.ok(probe.read().frame.probe.every((x) => x === 0))
+const warmed = new Record('probeLaying', 53417, 'intact')
+const ref = JSON.parse(await readFile(new URL('../results/reproduction/sites-repeat.json', import.meta.url)))
+const i = ref.trials.findIndex((c) => c.seed === 53417 && c.side === 1 && c.arm === 'intact')
+assert.deepEqual(warmed.w.cfg, ref.trials[i].cfg)
+const history = new Map(
+  ref.rows[i].history.map((t) => [
+    Math.round(100 * t[0]),
+    Object.fromEntries(ref.columns.map((key, k) => [key, t[k]])),
+  ]),
+)
+let matched = 0
+for (let k = 1; k <= 1000; k++) {
+  warmed.advance()
+  const f = warmed.read().frame,
+    h = history.get(k)
+  if (!h) continue
+  const obs = {
+    tipX: f.tip[0],
+    tipY: f.tip[1],
+    tipZ: f.tip[2],
+    indent: f.state[6],
+    amplitude: f.probe[1],
+    penetration: f.probe[4],
+    eggSite: f.eggs[0]?.index ?? -1,
+  }
+  for (const [key, n] of Object.entries(obs)) assert.ok(Math.abs(h[key] - n) < 0.000006, '#' + k + ' ' + key)
+  matched++
+}
+assert.ok(matched >= 100)
+assert.equal(warmed.read().frame.eggs.length, 1)
+assert.equal(warmed.read().frame.eggs[0].fertilized, true)
+warmed.seek(949)
+assert.equal(warmed.read().frame.eggs.length, 0)
+warmed.advance()
+assert.equal(warmed.read().frame.eggs.length, 1)
+console.log(
+  'Verified identical paired releases and',
+  matched,
+  'posterior contact samples including the new egg.',
+)

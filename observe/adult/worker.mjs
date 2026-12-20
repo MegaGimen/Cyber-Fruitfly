@@ -7,7 +7,14 @@ let series,
   timer,
   debt = 0,
   stamp = 0
-const emit = () => postMessage({ epoch, run, ...series.read() })
+// A slow renderer may otherwise queue a long series of obsolete poses.
+// Limit outstanding playback frames. A direct pause or seek always wins.
+let serial = 0,
+  waiting = 0
+function emit() {
+  waiting = run && visible ? ++serial : 0
+  postMessage({ epoch, run, ticket: waiting, ...series.read() })
+}
 function failure(e) {
   run = false
   clearInterval(timer)
@@ -19,6 +26,7 @@ function pump() {
   stamp = performance.now()
   timer = setInterval(() => {
     try {
+      if (waiting) return
       const t = performance.now()
       debt = rate === 0 ? 0 : Math.min(1000 + rate * 250, debt + rate * Math.min(200, t - stamp))
       stamp = t
@@ -48,6 +56,10 @@ self.onmessage = ({ data: m }) => {
       series = new AdultRecord(m.reset)
     }
     if (!series || epoch !== m.epoch) return
+    if (m.consumed !== undefined) {
+      if (m.consumed === waiting) waiting = 0
+      return
+    }
     if (m.rate !== undefined) rate = m.rate
     if (m.visible !== undefined) visible = m.visible
     if (m.run !== undefined) {

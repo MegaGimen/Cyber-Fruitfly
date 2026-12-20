@@ -6,7 +6,11 @@
 
 ## 实时观察
 
-打开[求偶与产卵](https://megagimen.github.io/Cyber-Fruitfly/pair.html)后按启动。两只个体没有共享目标、行为状态或激素。相遇不保证接合，接合也不保证转移。按左右键每次回看 10 ms，保留最近 12 秒。更换初态、通路或种子会重新释放。导出的帧包含当前读数和列名。使用「已接收性肽」与关闭 SPR 的对照检查接受行为。两个选址场景使用给定的成熟卵和预先运行的器官，启动时子宫已有一枚卵，这个短窗不能代替自由双体的完整观察。
+打开[求偶与产卵](https://megagimen.github.io/Cyber-Fruitfly/pair.html)后按启动。两只个体没有共享目标、行为状态或激素。相遇不保证接合，接合也不保证转移。按左右键每次回看 10 ms，保留最近 12 秒。更换初态、通路或种子会重新释放。导出的帧包含当前读数和列名。使用「已接收性肽」与关闭 SPR 的对照检查接受行为。单雌选址场景使用给定的成熟卵和预先运行的器官，启动时子宫已有一枚卵，这个短窗不能代替自由双体的完整观察。
+
+[留出双体](https://megagimen.github.io/Cyber-Fruitfly/pair.html?scene=heldA)对应 52249、纵向间距 4.3 mm、横向偏移 0.34 mm。可在同一初态选择[提前机械分开](https://megagimen.github.io/Cyber-Fruitfly/pair.html?scene=heldA&cut=separate)或[中途分开](https://megagimen.github.io/Cyber-Fruitfly/pair.html?scene=heldA&cut=mid)。[两次中断实验](../results/reproduction/interruptions.md)均持续 700 秒。选择「完整输入」不施加这两种外力。
+
+[单雌触压反馈](https://megagimen.github.io/Cyber-Fruitfly/pair.html?scene=probeLaying)使用 53417 号的软面试验初态。紫色小环标出后端与软面接触的位置。终端实测的第 949 步卵在子宫内，第 950 步卵落到外界。可在 9.5 秒附近暂停后用左右键检查。此场景开局已在器官中置入受精卵，不能拿 9.5 秒当作从交配到产卵的时长。
 
 每次更新在 Worker 内运行相同的局部神经和器官模型。关节姿态按运动输出生成，仅作为示意。实际接触在简化身体和末端接触点之间计算，不按画面上的网格相交判断。视角和历史操作不会传入神经系统。
 

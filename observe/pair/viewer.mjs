@@ -22,6 +22,7 @@ export function viewer(canvas, bytes, lod, assets) {
     sheets = [],
     eggs = []
   const animal = ctx ? anatomy(assets.body, bytes, lod) : null
+  let probeMark
   const models = ctx ? [animal(scene, 'M'), animal(scene, 'F')] : []
   let az = 0.11,
     el = 0.65,
@@ -40,6 +41,12 @@ export function viewer(canvas, bytes, lod, assets) {
     scene.background = new T.Color(0xe5eeeb)
     scene.fog = new T.FogExp2(0xe5eeeb, 0.012)
     surface(scene)
+    probeMark = paint(new T.RingGeometry(0.2, 0.24, 40), 0x764693)
+    probeMark.material.depthTest = false
+    probeMark.material.transparent = true
+    probeMark.material.opacity = 0.86
+    probeMark.visible = false
+    probeMark.renderOrder = 20
     const sun = new T.DirectionalLight(0xfff7e4, 2.35)
     sun.position.set(3, -3, 6)
     const edge = new T.DirectionalLight(0xfff9e8, 1.31)
@@ -146,6 +153,13 @@ export function viewer(canvas, bytes, lod, assets) {
         flat.fill()
         flat.restore()
       }
+      if (frame.touch != null) {
+        flat.beginPath()
+        flat.strokeStyle = '#784493'
+        flat.lineWidth = 0.04
+        flat.arc(frame.tip[0], frame.tip[1], 0.22, 0, 2 * PI)
+        flat.stroke()
+      }
       flat.restore()
       return
     }
@@ -176,6 +190,8 @@ export function viewer(canvas, bytes, lod, assets) {
       mesh.visible = !!egg
       if (egg) mesh.position.set(egg.x, egg.y, 0.085)
     })
+    probeMark.visible = frame.touch != null
+    if (probeMark.visible) probeMark.position.set(frame.tip[0], frame.tip[1], 0.012)
     renderer.render(scene, cam)
     last = 0.84 * last + 0.16 * (performance.now() - start)
     if (quality && last > 26) {

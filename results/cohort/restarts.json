@@ -55,5 +55,14 @@
       "3-01-noWater": 154800000
     },
     "note": "Resume from last complete hourly state after termination. Saved CPU seconds exclude work done since the previous checkpoint."
+  },
+  {
+    "observedUTC": "2026-12-20T10:27:40Z",
+    "resumedUTC": "2026-12-20T10:28:01Z",
+    "exit": 143,
+    "cases": {
+      "1-02-normal": 104400000
+    },
+    "note": "One worker terminated. Continue from its recorded state under the identical version. Partial intervals before rollback do not count toward CPU seconds."
   }
 ]
