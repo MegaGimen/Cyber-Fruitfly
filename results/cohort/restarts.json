@@ -103,5 +103,50 @@
       "1-03-normal": 90000000
     },
     "note": "Resume from last complete hourly state after termination. Saved CPU seconds exclude work done since the previous checkpoint."
+  },
+  {
+    "observedUTC": "2026-12-20T14:56:03Z",
+    "resumedUTC": "2026-12-20T14:56:28Z",
+    "exit": 143,
+    "cases": {
+      "2-05-normal": 36000000
+    },
+    "note": "One worker terminated. Continue from its recorded state under the identical version. Partial intervals before rollback do not count toward CPU seconds."
+  },
+  {
+    "observedUTC": "2026-12-20T14:56:03Z",
+    "resumedUTC": "2026-12-20T14:56:29Z",
+    "exit": 143,
+    "cases": {
+      "3-11-shared": 39600000
+    },
+    "note": "One worker terminated. Continue from its recorded state under the identical version. Partial intervals before rollback do not count toward CPU seconds."
+  },
+  {
+    "observedUTC": "2026-12-20T14:57:14Z",
+    "resumedUTC": "2026-12-20T14:57:31Z",
+    "exit": 143,
+    "cases": {
+      "1-05-normal": 64800000
+    },
+    "note": "One worker terminated. Continue from its recorded state under the identical version. Partial intervals before rollback do not count toward CPU seconds."
+  },
+  {
+    "observedUTC": "2026-12-20T15:03:24Z",
+    "resumedUTC": "2026-12-20T15:03:36Z",
+    "exit": 143,
+    "cases": {
+      "2-05-normal": 57600000
+    },
+    "note": "One worker terminated. Continue from its recorded state under the identical version. Partial intervals before rollback do not count toward CPU seconds."
+  },
+  {
+    "observedUTC": "2026-12-20T15:03:24Z",
+    "resumedUTC": "2026-12-20T15:03:37Z",
+    "exit": 143,
+    "cases": {
+      "1-05-normal": 72000000
+    },
+    "note": "One worker terminated. Continue from its recorded state under the identical version. Partial intervals before rollback do not count toward CPU seconds."
   }
 ]

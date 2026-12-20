@@ -222,7 +222,7 @@
 | 9.4 | Dillon 与 Frazier | [Drosophila melanogaster locomotion in cold thin air](https://doi.org/10.1242/jeb.01999) | Dillon ME · 2006 · Journal of Experimental Biology |
 | 9.4、9.23、9.44、9.47 | 翼感觉细胞解剖 | [Peripheral anatomy and central connectivity of proprioceptive sensory neurons in the Drosophila wing](https://doi.org/10.7554/elife.107867.3) | Lesser E · 2026 · eLife |
 | 9.4 | 负荷与翼拍实验 | [Ambient temperature affects free-flight performance in the fruit fly Drosophila melanogaster](https://doi.org/10.1007/s003600050207) | Lehmann FO · 1999 · J Comp Physiol B |
-| 9.4、9.43、9.47 | 触角与视觉联合调速 | [Flying Drosophila stabilize their vision-based velocity controller by sensing wind with their antennae](https://doi.org/10.1073/pnas.1323529111) | Fuller SB · 2014 · PNAS |
+| 9.4、9.43、9.47、9.55 | 触角与视觉联合调速 | [Flying Drosophila stabilize their vision-based velocity controller by sensing wind with their antennae](https://doi.org/10.1073/pnas.1323529111) | Fuller SB · 2014 · PNAS |
 | 9.4 | 主动触角定位 | [Active antennal movements in Drosophila can tune wind encoding](https://doi.org/10.1016/j.cub.2023.01.020) | Suver MP · 2023 · Current Biology |
 | 9.4、9.47 | 飞行时的机械感觉 | [Multisensory integration for active mechanosensation in Drosophila flight](https://doi.org/10.1016/j.cub.2025.11.029) | Mills KM · 2026 · Current Biology |
 | 9.4、9.15、9.29 | 水分实验 | [Cuticular hydrocarbons promote desiccation resistance by preventing transpiration in Drosophila melanogaster](https://doi.org/10.1242/jeb.247752) | Nayal K · 2024 · Journal of Experimental Biology |
