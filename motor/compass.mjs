@@ -139,4 +139,4 @@ export class Compass {
 
 // Reuse the very same MaleCNS projections for a separate candidate source
 // of FC2 input. Keeping the split explicit permits separate interventions.
-export const projectCompass = (edge,from,to,gain=1) => matrices[edge](from,to,gain)
+export const projectCompass = (edge, from, to, gain = 1) => matrices[edge](from, to, gain)

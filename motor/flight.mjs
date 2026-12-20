@@ -254,6 +254,14 @@ export class Flight {
       for (let i = 0; i < this.long.length; i++) if (cut[types.long[i]]) this.long[i] = 0
     }
     P['loom>land'](this.expanding, buf.land.fill(0), (stroke * underneath) / 850)
+    if (s.lower && !cut.blind && !cut.padImage) {
+      // A second local loom is seen in the substrate. Graded in-flight
+      // gain is inferred from tarsal unloading and the wing afferents.
+      const q = s.lower * this.unloaded ** 2
+      const lower = (this.lowerLoom ??= vector('loom'))
+      lower.fill(tanh(2.7 * q))
+      P['loom>land'](lower, buf.land, stroke / 850)
+    }
     P['moon>land'](this.moon, buf.land, 1 / 215)
     P['swerve>suppress'](this.swerve, buf.suppress.fill(0), 1 / 85)
     settle(this.suppress, buf.suppress, 0.61)
@@ -265,7 +273,12 @@ export class Flight {
     P['loom>vertical'](this.expanding, buf.vertical, stroke / 900)
     P['land>vertical'](this.land, buf.vertical, 1 / 240)
     if (s.windSense) for (let i = 0; i < 2; i++) buf.vertical[i] += s.windSense.vertical[i]
-    settle(this.vertical, buf.vertical, 0.65, cut.DNa10 ? 0 : underneath, gain.vertical)
+    const ascentCue = s.lower && !cut.padImage ? exp(-1.25 * s.lower) : 1
+    // A contracting overhead gap produces downward peripheral flow,
+    // expanding lower-field texture has the opposite effect.
+    if ((s.upper || s.canopy) && !cut.blind && !cut.ceilingFlow)
+      for (let i = 0; i < 2; i++) buf.vertical[i] += (s.upper ?? 0) * 1.2 + (s.canopy ?? 0) * 1.3
+    settle(this.vertical, buf.vertical, 0.65, cut.DNa10 ? 0 : underneath * ascentCue, gain.vertical)
     // Mixed electrical / chemical contacts are known on these two paths.
     P['gf>psi'](this.gf, buf.psi.fill(0), 1 / 16)
     P['gf>gfc'](this.gf, buf.gfc.fill(0), 1 / 27)
@@ -306,21 +319,33 @@ export class Flight {
     const initiative = context?.flight?.update(b, s, cut) ?? 0
     const appetite = context ? (0.13 + 1.35 * context.moving) * exp(-4.0 * context.social - 1.75 * s.near) : 1
     const far = sat(0.16 - b.retina, 0, 0.05) * appetite
+    // In the integrated model, pad load has a stronger effect on
+    // cessation of flapping than an expanding image alone.
+    const landed = s.sweepFeedback && !cut.earlyStop ? exp(-2.5 * this.unloaded) : 1
     const arrest =
-      (context?.landing || 0) * 0.65 +
+      (context?.landing || 0) * 0.65 * landed +
       2.5 * this.arrest +
       b.brake +
       b.contact +
-      0.68 * b.landing +
+      0.68 * b.landing * landed +
       1.8 * this.pressure +
-      0.55 * this.reach
+      0.55 * this.reach * landed
     const recruit = cut.voluntary
       ? 0
       : b.goal * far * (0.64 + 1.7 * visual) + b.food * exp(-3.9 * b.pn) * (0.42 + 0.78 * odor)
     // DNg02 modulates stroke, it is not sufficient to trigger the launch alone.
     const escape = 1.6 * this.startle + 0.93 * b.alarm
     const commitment = initiative + (context?.flight?.persistence || 0) * 0.68
-    const command = positive(recruit + escape + commitment + 0.26 * this.motorState - 1.15 * arrest)
+    // Candidate proprioceptive loop. Persistent hinge strain and
+    // unloading support the flight drive. Remove it independently of
+    // slow OAMB modulation. Exact recipients/gain are unknown.
+    let proprio = 0
+    if (s.sweepFeedback && !cut.airFeedback) {
+      const down = positive(0.32 - mean(this.flow))
+      const lift = s.sweepFeedback + (cut.flowLift ? 0 : 1.2 * down + 0.68 * (s.lower ?? 0))
+      proprio = lift * mean(this.wingCS) * this.unloaded
+    }
+    const command = positive(recruit + escape + commitment + 0.26 * this.motorState + proprio - 1.15 * arrest)
     this.tonic += 0.41 * (sat(command, 0.43, 0.115) - this.tonic)
     this.motorState += 0.22 * (clip((s.stroke || 0) + mean(this.raise)) - this.motorState)
     // Tarsal load and courtship drive depress bilateral power recruitment.

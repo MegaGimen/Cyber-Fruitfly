@@ -5,7 +5,10 @@ import { Notum } from '../../motor/notum.mjs'
 import { Grooming } from '../../motor/grooming.mjs'
 import { Recovery } from '../../motor/recovery.mjs'
 import { Grasp } from '../../motor/grasp.mjs'
+import {Attachment} from '../../motor/attachment.mjs'
 import { FeedbackGrip } from '../../motor/traction.mjs'
+import { WaterDemand } from '../../motor/thirst.mjs'
+import { LocalSearch } from '../../motor/local-search.mjs'
 import { OdorHistory } from '../../motor/odor-history.mjs'
 import { Initiation } from '../../motor/initiation.mjs'
 import { FlightModulation, extractCircuit } from '../../motor/maintenance.mjs'
@@ -147,6 +150,7 @@ export class Embodiment {
       if (w.cut.shortening) a.hinge.shortening = 0
       for (const cut in w.cut) if (w.cut[cut]) rig.reflex.configure(cut)
       a.eye = new Retina(cfg.frontAdapt)
+      if(cfg.pulvilli)a.attachment=new Attachment(cfg.pulvilli)
       if (w.bounds) a.chamber = new ChamberImage(cfg.habitat, runtime.graph ? eye : [])
       a.court = new CourtshipWings()
       if (scenes[cfg.id]?.debris !== undefined) a.dust = scenes[cfg.id].debris
@@ -167,6 +171,8 @@ export class Embodiment {
       a.brain.environment = new EnvironmentCircuit()
       a.brain.environment.flight = Object.assign(new Initiation(), cfg.launch)
       if (cfg.history) a.brain.environment.flight.history = new OdorHistory()
+      if (cfg.spatial) a.brain.searchMap = new LocalSearch(!w.cut.noPFNBalance)
+      if(cfg.osmotic)a.demand=new WaterDemand()
       if (a.cord && w.cut.slowPAM) {
         a.brain.environment.flight.maintenance = new FlightModulation(
           a.cord.core,
@@ -215,6 +221,16 @@ export class Embodiment {
     this.windTravel[1] += dt * env.windY
     w.wind = env.windX
     w.windY = env.windY
+    if(this.solver.moving){
+      for(const b of w.boxes)if(b.motion){
+        const {cy,half,frequency,amplitude,phase}=b.motion
+        const y=cy+amplitude*sin(2*Math.PI*frequency*w.t+phase)
+        b.vy=(y-.5*(b.bottom+b.top))/dt
+        b.bottom=y-half
+        b.top=y+half
+      }
+      this.volatiles?.obstruct(w.boxes)
+    }
     this.volatiles?.advance(env, dt)
     for (const a of w.flies) if(a.alive){ heat(a, env, w.cut); guard(w,a,dt) }
     this.solver.weather(w.cut.noAir ? { ...env, rho: 0, mu: 0 } : env)
@@ -255,6 +271,14 @@ export class Embodiment {
     s.crop = a.digest.crop
     s.pressure *= a.physical.pressure || 0
     const p = a.physical
+    if(a.brain.searchMap){
+      // Receptor approximation for translation along and across the body.
+      // All components are measured before neural update.
+      const f=cos(a.yaw),l=sin(a.yaw)
+      s.forward=p.stepFwd??(f*a.body.vx+l*a.body.vy)
+      s.slip=p.stepSide??(f*a.body.vy-l*a.body.vx)
+      s.pathRotation=p.stepTurn??s.rotation
+    }
     s.sweepSpeed = p.sweepSpeed
     s.sweepLoad = sweepLoad(this.air.rho, a.thermal.wbf)
     s.dorsal = p.dorsal || [0, 0]
@@ -263,6 +287,10 @@ export class Embodiment {
     s.touch = p.meet.size > 0 ? 1 : 0
     s.bristleL = max(s.bristleL || 0, p.anterior?.[0] || 0)
     s.bristleR = max(s.bristleR || 0, p.anterior?.[1] || 0)
+    if(this.options.measuredBristles){
+      s.bristleL=p.anterior?.[0]??0
+      s.bristleR=p.anterior?.[1]??0
+    }
     if (w.cut.bristle) s.bristleL = s.bristleR = 0
     a.eye.sense(w, a, s)
     a.chamber?.sense(a, s)
@@ -278,6 +306,7 @@ export class Embodiment {
     if (w.cut.JOwind) s.driftL = s.driftR = 0
     s.tempo = a.thermal.tempo
     antennae(w, a, s, this.air)
+    a.demand?.step(s,a.h,dt,w.cut)
     rhythm(w,a,s,dt)
     a.physical.olfactory = [s.left, s.right]
     a.physical.stimulus = s
@@ -311,7 +340,7 @@ export class Embodiment {
     }
     p.legWork = min(1, l.impulse.reduce((v, x) => v + abs(x), 0) / 75)
     const drive = {
-      wings,
+      wings,sky:this.sky,
       tdt: a.tdt,
       liftInterneurons: a.brain.wings.raise,
       sweepGain: a.brain.wings.sweepGain,
@@ -327,7 +356,7 @@ export class Embodiment {
       fill: u.suction,
       lab: [u.labL, u.labR],
     }
-    a.hinge.link(a, drive, this.solver.flies[w.flies.indexOf(a)])
+    a.hinge.link(a, drive, this.solver.flies[w.flies.indexOf(a)],w.cut)
     if (a.cord) {
       a.cord.update(a.physical.stimulus, this.solver.flies[w.flies.indexOf(a)], a)
       a.cord.output(drive)
@@ -359,6 +388,15 @@ export class Embodiment {
       const frame = info[i]
       p.micro = micro?.[i] || null
       prepare(a, r)
+      if(a.brain.searchMap&&!w.cut.pointSample){
+        // Average the path covered in the previous 10 ms. Instantaneous
+        // velocity at a single leg impact aliases the stance cycle.
+        const f=cos(a.yaw), l=sin(a.yaw)
+        const dx=a.x-last.x,dy=a.y-last.y,q=a.yaw-last.yaw
+        p.stepFwd=(f*dx+l*dy)/dt
+        p.stepSide=(f*dy-l*dx)/dt
+        p.stepTurn=Math.atan2(sin(q),cos(q))/dt
+      }
       p.support = frame.support
       p.meet = frame.meet
       p.anterior = frame.anterior

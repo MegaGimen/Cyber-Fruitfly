@@ -1,5 +1,6 @@
 // External forcings are functions of simulation time, never of intake,
 // location or behavior. Coordinates are in millimetres and times in seconds.
+import { daytime } from '../physiology/sleep.mjs'
 import { Habitat, target } from './world.mjs'
 import { weather, ambient } from '../observe/world/weather.mjs'
 const { cos, sin, max, min, PI, hypot } = Math
@@ -68,12 +69,14 @@ export function environment(w, until) {
   if (w.weatherTick !== Math.floor(w.ms / 1000)) {
     w.weatherTick = Math.floor(w.ms / 1000)
     w.env = forcing(w.cfg, w.weatherTick)
+    if (w.cfg.blackout) w.light = daytime(w.weatherTick)
   }
   return min(until, next * 1000, (w.weatherTick + 1) * 1000)
 }
 export function sample(w) {
   return {
     second: w.t,
+    light: w.light ?? daytime(w.t),
     temperature: w.env.temperature,
     humidity: w.env.humidity,
     stock: w.food.map((f) => f.amount),
@@ -94,9 +97,34 @@ export function sample(w) {
       slept: a.stats.asleep,
       awake: a.sleep.wake,
       pressure: a.sleep.pressure,
+      itp: a.h.itp,
+      NPFR: a.demand?.value,
+      crop: a.digest.crop,
+      hunger: a.brain.hunger,
+      thirst: a.stimulus.thirst,
+      glucose: a.reserves.sugar,
+      lipid: a.reserves.lipid,
+      glycogen: a.reserves.glycogen,
+      tension: a.drive.reverse,
+      jam: a.monitor?.jammed,
       flights: a.stats.flights,
       air: a.mech.timeAir,
       collisions: a.mech.hits,
+      motor: a.thorax
+        ? {
+            sustained: a.thorax.air.total,
+            air: a.thorax.air.air * 0.01,
+            landings: a.thorax.landed,
+            legs: a.thorax.legsOut,
+            slowing: a.thorax.decelerating,
+            ceiling: a.thorax.ceilingHits,
+            longest: a.thorax.maxDuration,
+            spikes: a.thorax.spikes,
+            repeat: a.thorax.repeat,
+            resolved: a.thorax.resolved,
+            impact: a.thorax.preImpact,
+          }
+        : null,
       alive: a.alive,
       capacity: a.vital.capacity,
     })),
@@ -113,16 +141,34 @@ export function summary(w) {
   return {
     ms: w.ms,
     steps: w.steps,
+    interaction: w.interaction,
     maxError: w.maxError,
+    errors: w.errors,
     stock: w.food,
     flies: w.flies.map((a) => ({
       ...a.stats,
+      monitor: a.monitor,
       alive: a.alive,
       e: a.e,
       water: a.thermal.water,
       dist: a.mech.travel,
       timeAir: a.mech.timeAir,
       collisions: a.mech.hits,
+      motor: a.thorax
+        ? {
+            sustained: a.thorax.air.total,
+            air: a.thorax.air.air * 0.01,
+            landings: a.thorax.landed,
+            legs: a.thorax.legsOut,
+            slowing: a.thorax.decelerating,
+            ceiling: a.thorax.ceilingHits,
+            longest: a.thorax.maxDuration,
+            spikes: a.thorax.spikes,
+            repeat: a.thorax.repeat,
+            resolved: a.thorax.resolved,
+            impact: a.thorax.preImpact,
+          }
+        : null,
       death: a.vital.cause,
       failedAt: a.vital.failedAt,
       budget: a.reserves,

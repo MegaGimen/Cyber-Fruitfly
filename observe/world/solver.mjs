@@ -35,16 +35,25 @@ function assemble(base, flies, walls, closed, bounds) {
     arena += block('canopy', 0, 0, height + 1, x + 2, y + 2, 1)
   }
   const fixed = closed ? 5 : 0
-  for (const [i, w] of walls.entries())
+  // MuJoCo assigns world-body geoms first. If a single obstacle moves
+  // give *all* obstacles a kinematic body to keep their ordering stable.
+  const kinematic = walls.some((w) => w.motion)
+  for (const [i, w] of walls.entries()) {
+    const x = (w.left + w.right) / 2,
+      y = (w.top + w.bottom) / 2
+    if (kinematic)
+      arena += '<body name="screen' + i + '" mocap="true" pos="' + [x / 10, y / 10, 0].join(' ') + '">'
     arena += block(
       'wall' + i,
-      (w.left + w.right) * 0.5,
-      (w.top + w.bottom) * 0.5,
+      kinematic ? 0 : x,
+      kinematic ? 0 : y,
       w.height * 0.5,
       (w.right - w.left) * 0.5,
       (w.top - w.bottom) * 0.5,
       w.height * 0.5,
     )
+    if (kinematic) arena += '</body>'
+  }
   const duplicate = (part) => Array.from({ length: flies }, (_, i) => prefix(part, i)).join('\n')
   let xml = base.replace(
     /(<worldbody>[\s\S]*?<geom name="floor".*?\/>)([\s\S]*?)(<\/worldbody>)/,
@@ -63,7 +72,7 @@ function solveModel(mj, G, flies, walls, closed, bounds) {
   const m = mj.MjModel.from_xml_string(xml)
   try {
     for (const k of ['nq', 'nv', 'nu']) if (m[k] !== flies * G[k]) throw Error(k + ' 多个身体的自由度不匹配')
-    if (m.nbody !== 1 + (G.nbody - 1) * flies) throw Error('多身体顺序不匹配')
+    if (m.nbody !== 1 + m.nmocap + (G.nbody - 1) * flies) throw Error('多身体顺序不匹配')
     for (const [key, values] of Object.entries(G.override)) {
       if (m[key].length !== values.length * flies) throw Error('模型表不匹配 ' + key)
       for (let i = 0; i < flies; i++) m[key].set(values, i * values.length)
@@ -118,6 +127,7 @@ export class Solver {
   constructor(runtime, flies, walls = [], closed = true, prior = null, bounds = prior?.bounds) {
     this.runtime = runtime
     this.walls = walls
+    this.moving = walls.some((w) => w.motion)
     this.closed = closed
     const { mj, G } = runtime
     this.bounds = bounds
@@ -131,7 +141,7 @@ export class Solver {
     }
     this.flies = flies.map((fly, k) => {
       const offG = extra + k * geom,
-        offB = k * (G.nbody - 1)
+        offB = m.nmocap + k * (G.nbody - 1)
       const previous = prior?.flies[k]
       const view = localView(d, m, G, k, geom, offB, offG, previous?.d.start ?? d.time)
       const props = {
@@ -280,6 +290,7 @@ export class Solver {
               if (joint >= 2 && joint <= 7) s.brush[side]++
             }
           } else {
+            if (this.observePair) this.observePair(j, k, part, a - this.flies[k].offG, contact.dist * 10)
             s.meet.add(k)
             info[k].meet.add(j)
             this.touch(s, j, part, contact.pos)
@@ -315,12 +326,29 @@ export class Solver {
         sweepSpeed: [0, 0],
       }),
     )
+    const mocap = this.moving ? d.mocap_pos : null
+    const path = mocap
+      ? this.walls.map((b, i) => [
+          mocap[i * 3],
+          mocap[i * 3 + 1],
+          (b.left + b.right) * 0.05,
+          (b.bottom + b.top) * 0.05,
+        ])
+      : null
     const controls = flies.map((b, i) => b.control(info[i], null, N))
     const micro = this.trace ? flies.map(() => new Float32Array(20 * G.nq)) : null
     for (let n = 0; n < N * 10; n++) {
       for (const controller of controls) if (controller.next().done) throw Error('关节驱动提前结束')
       if (n % (N / 4) === 0 && !d.ctrl.every(Number.isFinite)) throw Error('非有限肌肉输入')
+      if (path)
+        for (let i = 0; i < path.length; i++) {
+          const [x, y, u, v] = path[i],
+            alpha = (n + 1) / (N * 10)
+          mocap[3 * i] = x + alpha * (u - x)
+          mocap[3 * i + 1] = y + alpha * (v - y)
+        }
       mj.mj_step(m, d)
+      if (this.supportProbe) this.supportProbe(d, N)
       if (this.fullContact || n % (N / 4) === N / 4 - 1) this.contact(info)
       if (n % (N / 2) === N / 2 - 1) {
         const index = Math.floor(n / (N / 2))

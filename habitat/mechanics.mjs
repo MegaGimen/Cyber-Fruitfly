@@ -44,12 +44,12 @@ export class Mechanics {
   integrate(a, drive, env, limits, boxes, dt) {
     const p = a.body,
       { limb, air } = this
-    const contact = clip(1 - a.z / 0.15)
+    const contact = a.thorax ? this.foot : clip(1 - this.clearance / 0.15)
     const turn = tanh(drive.left - drive.right)
     interpolate(limb, drive.gait, turn, leg.advance, leg.steering, leg.data)
     // Quasi-static leg strength is separated from the instantaneous stance phase.
     const strength = drive.capacity
-    const vx = (limb[0] + limb[1]) * 0.5 * strength
+    const vx = (limb[0] + limb[1]) * 0.5 * strength * (1 - 2 * clip(3 * (drive.reverse ?? 0)))
     const moment = ((limb[1] - limb[0]) / 1.84) * strength
     this.swing = (this.swing + 2 * Math.PI * limb[3] * dt) % (2 * Math.PI)
     p.legWork = clip(((abs(limb[0]) + abs(limb[1])) * 3 * contact) / 75)
@@ -82,17 +82,28 @@ export class Mechanics {
     p.vy += 0.31 * impulse * sin(a.yaw)
     // Motion contrast and bilateral steering select a neighborhood of the
     // isolated thorax preparations. Envelope dynamics still run in real seconds.
-    interpolate(air, drive.flow, turn, wing.flow, wing.turn, wing.data)
-    const power = drive.lift * strength
-    this.energy += (power - this.energy) * -Math.expm1(-dt / (power > this.energy ? 0.012 : 0.105))
+    const t = a.thorax
     const density = env.rho / 1.28
-    const amplitude = air[1] * this.energy
-    p.stroke = amplitude
-    p.left = amplitude - 0.5 * this.energy * air[2]
-    p.right = amplitude + 0.5 * this.energy * air[2]
-    p.frequency = air[3] * a.thermal.wbf
-    this.wingForce = air[0] * this.energy ** 2 * density * a.thermal.wbf ** 2
-    const fwd = (0.135 * this.wingForce * 1000) / mass
+    let fwd, yawMoment
+    if (t) {
+      this.wingForce = t.force * cos(0.057 - p.pitch)
+      fwd = (Math.tan(0.057 - p.pitch) * this.wingForce * 1000) / mass
+      yawMoment = 116 * t.moment
+    } else {
+      interpolate(air, drive.flow, turn, wing.flow, wing.turn, wing.data)
+      const power = drive.lift * strength
+      this.energy += (power - this.energy) * -Math.expm1(-dt / (power > this.energy ? 0.012 : 0.105))
+
+      const amplitude = air[1] * this.energy
+      p.stroke = amplitude
+      p.left = amplitude - 0.5 * this.energy * air[2]
+      p.right = amplitude + 0.5 * this.energy * air[2]
+      p.frequency = air[3] * a.thermal.wbf
+      this.wingForce = air[0] * this.energy ** 2 * density * a.thermal.wbf ** 2
+      fwd = (0.135 * this.wingForce * 1000) / mass
+      yawMoment = 116 * this.wingForce * air[2]
+    }
+    const amplitude = p.stroke
     const ca = cos(a.yaw),
       sa = sin(a.yaw)
     const drag = 16 * density * clip(amplitude)
@@ -100,7 +111,7 @@ export class Mechanics {
     const resistance = 1 + dt * (drag + tread)
     p.vx = (p.vx + dt * (ca * (fwd + tread * vx) + drag * env.windX)) / resistance
     p.vy = (p.vy + dt * (sa * (fwd + tread * vx) + drag * env.windY)) / resistance
-    const yawMoment = 116 * this.wingForce * air[2]
+
     p.rot = (p.rot + dt * (tread * moment + yawMoment)) / (1 + dt * (tread + 19 * density * amplitude))
     a.yaw = atan2(sin(a.yaw + dt * p.rot), cos(a.yaw + dt * p.rot))
     a.turn = p.rot
@@ -110,9 +121,15 @@ export class Mechanics {
       ceil(dt / (this.clearance > 0 || a.vz > 0 ? 0.001 : 0.01)),
     )
     const ds = dt / n
+    // Distal pad reach is a consequence of the landing motor pool.
+    // A compliant spring-damper acts only within the measured clearance.
+    const span = t && !this.tdt.cut.stiffLanding ? 0.46 * t.flex : 0
+    let compression = 0,
+      padLoad = 0
+    this.firstImpact = null
     this.side = this.tip = 0
     this.lastImpact = 0
-    const airDrag = density * (2 + 1.5 * amplitude)
+    const airDrag = density * (t ? 14 + 54 * amplitude : 2 + 1.5 * amplitude)
     let collided = false
     for (let j = 0; j < n; j++) {
       const x = a.x,
@@ -161,11 +178,23 @@ export class Mechanics {
         } else throw Error('solid overlap')
         collided = true
       }
+      compression = max(0, floor + span - a.z)
+      padLoad = 0
+      if (compression > 0 && span > 1e-5 && ds <= 0.0011) {
+        this.firstImpact ??= max(0, -a.vz)
+        // 0.08 N/m summed stiffness, damping ratio about 0.8.
+        const reaction = max(0, 81000 * compression - 450 * a.vz)
+        padLoad = clip(reaction / gravity)
+        a.vz += ds * reaction
+      }
       if (a.z <= floor) {
-        this.lastImpact = max(this.lastImpact, -a.vz)
+        this.firstImpact ??= max(0, -a.vz)
+        padLoad = 1
+        if (z > floor) this.lastImpact = max(this.lastImpact, -a.vz)
         a.z = floor
         a.vz = max(0, a.vz)
       } else if (a.z >= limits.z) {
+        if (t) t.ceilingHits++
         a.z = limits.z
         a.vz = min(a.vz, 0)
         collided = true
@@ -178,15 +207,21 @@ export class Mechanics {
     this.hits += +(collided && !this.strike)
     this.strike = +collided
     a.speed = hypot(p.vx, p.vy)
-    a.physical.support = +(this.clearance < 0.1)
-    this.foot = clip(1 - this.clearance / 0.15)
+    a.physical.support = t ? +(this.clearance < 1e-7 || padLoad > 0) : +(this.clearance < 0.1)
+    this.foot = t ? padLoad : clip(1 - this.clearance / 0.15)
   }
   impact(a, nx, ny) {
     const p = a.body
     const approach = min(0, p.vx * nx + p.vy * ny)
     p.vx -= nx * approach
     p.vy -= ny * approach
-    this.tip = 1
-    this.side = sin(a.yaw) * nx - cos(a.yaw) * ny
+    // The anterior bristle field only touches surfaces in front of the
+    // head. A contact on the abdomen must not recruit a retreat into it.
+    const front = clip(-2.5 * (nx * cos(a.yaw) + ny * sin(a.yaw)))
+    const strength = this.tdt.cut.uniformTouch ? 1 : front
+    if (strength > this.tip || this.tdt.cut.uniformTouch) {
+      this.tip = strength
+      this.side = sin(a.yaw) * nx - cos(a.yaw) * ny
+    }
   }
 }

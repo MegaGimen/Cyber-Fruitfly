@@ -1,10 +1,26 @@
 import { writeFile } from 'node:fs/promises'
-import { Habitat } from './world.mjs'
+import { Habitat, target } from './world.mjs'
+import { integrate } from './facility.mjs'
 import { advance, culture, summary, H } from './daily.mjs'
 const hours = Number(process.argv[2] ?? 24),
   seed = Number(process.argv[3] ?? 72341),
   label = process.argv[4] ?? 'pilot'
-const cfg = culture(seed)
+const control = process.argv[5] ?? 'normal'
+let cfg = culture(seed, control)
+if (process.argv.includes('--integrated')) {
+  cfg = integrate(cfg)
+}
+if (process.argv.includes('--rich')) {
+  cfg.food[1] = target(25, -11, {
+    acv: 1,
+    units: control === 'noFood' ? 0 : 15,
+    protein: 0.7,
+    channel: 1,
+    molarity: 1,
+    caloric: control !== 'sweetOnly',
+  })
+}
+
 const w = new Habitat(cfg),
   trace = [],
   start = performance.now()
@@ -25,6 +41,8 @@ for (let i = 1; i <= 2 * hours && w.flies[0].alive; i++) {
       a.waterNL,
       a.asleep / H,
       a.dist,
+      a.flights,
+      state.steps,
       state.maxError,
       meta.seconds,
     ].map((x) => +x.toFixed(5)),

@@ -1,3 +1,9 @@
+import { contact as resolveContact, prepare as prepareContacts } from './contact.mjs'
+import { WaterDemand } from '../motor/thirst.mjs'
+import { Monitor } from './monitor.mjs'
+import { FlightModulation } from '../motor/maintenance.mjs'
+import mod from './modulation.json' with { type: 'json' }
+import { ThoraxTransfer } from './thorax.mjs'
 import { LocalSearch } from '../motor/local-search.mjs'
 import { Forager } from '../learning/forager.mjs'
 import { OdorHistory } from '../motor/odor-history.mjs'
@@ -13,7 +19,7 @@ import { bindLife, guard, rhythm } from '../physiology/embodiment.mjs'
 import { die } from '../physiology/vital.mjs'
 import { verticalImage } from '../motor/retina.mjs'
 import { command } from './controller.mjs'
-import { sense, sensors } from './sense.mjs'
+import { atLip, sense, sensors } from './sense.mjs'
 import { Mechanics, radius } from './mechanics.mjs'
 const { sin, cos, abs, min, max, hypot, PI } = Math
 export const target = (x, y, options = {}) => {
@@ -60,9 +66,11 @@ export class Habitat extends World {
     this.boxes = structuredClone(cfg.boxes ?? [])
     this.limits = cfg.limits ?? { x: 52, y: 32, z: 38 }
     this.cut = cfg.cut ?? {}
+    this.dark = { ...this.cut, blind: true }
     this.ms = 0
     this.steps = 0
     this.maxError = 0
+    this.errors = { liquid: 0, water: 0, energy: 0, protein: 0 }
     this.env = weather(ambient(cfg.env), 0)
     this.initialEnv = { ...this.env }
     this.baseStep = cfg.stepMs ?? 40
@@ -77,10 +85,16 @@ export class Habitat extends World {
     reserves(a)
     bindLife(this, a, { clock })
     a.mech = new Mechanics(this.cut)
+    if (this.cfg.integrated) {
+      a.thorax = new ThoraxTransfer()
+      a.monitor = new Monitor()
+    }
     a.mech.clearance = 0
     a.mech.foot = 1
     a.stimulus = sensors()
+    if (this.cfg.integrated) a.stimulus.sweepFeedback = this.cfg.sweepFeedback ?? 0.22
     a.odorHistory = new OdorHistory()
+    if (this.cfg.osmotic) a.demand = new WaterDemand()
     if (this.cfg.memory) a.memory = new Forager()
     if (this.cfg.spatial) a.brain.searchMap = new LocalSearch()
     a.physical = { support: 1, travel: 0 }
@@ -93,6 +107,12 @@ export class Habitat extends World {
     a.brain.environment = new EnvironmentCircuit()
     a.brain.environment.flight = new Initiation()
     if (this.cfg.history) a.brain.environment.flight.history = a.odorHistory
+    if (this.cfg.modulation) {
+      const init = a.brain.environment.flight
+      const block = ['PAM', 'OAMB', 'MBON'].find((key) => this.cut[key])
+      init.maintenance = new FlightModulation(null, mod, { gain: this.cfg.modulation, block })
+      init.maintenance.rates = init.oct
+    }
     a.initial = { energy, water }
     a.stats = {
       foodNL: 0,
@@ -105,6 +125,10 @@ export class Habitat extends World {
       foodMeals: [],
       flights: 0,
       contacts: 0,
+      intakeBySource: this.food.map(() => 0),
+      firstDraw: this.food.map(() => null),
+      lastDraw: this.food.map(() => null),
+
       asleep: 0,
       awakenings: 0,
       wasAsleep: false,
@@ -120,8 +144,35 @@ export class Habitat extends World {
         const b = a.brain,
           s = a.stimulus
         const quiet = a.sleep.wake === 0 && a.speed < 0.1 && a.z === 0 && a.body.stroke < 0.01 && !this.threat
+        // If a resting animal has dry lips and a stationary proboscis,
+        // foot contact alone should not require a 0.5 ms swallowing solve.
+        // An active bolus and any possible new lip contact retain full rate.
+        if (
+          quiet &&
+          this.cfg.restingContact &&
+          !a.thorax?.active &&
+          !a.intake &&
+          !s.waterFoot &&
+          !s.sweet &&
+          !s.lipTouch[0] &&
+          !s.lipTouch[1] &&
+          s.bolus < 1e-7 &&
+          Math.abs(a.proboscis - b.mouth.hinge) < 1e-6 &&
+          this.t > 1 &&
+          a.sleep.quiet > 5 &&
+          !atLip(this, a)
+        ) {
+          ms = min(ms, 250)
+          continue
+        }
         if (!quiet) ms = min(ms, this.baseStep)
         if (
+          (a.thorax &&
+            (a.thorax.active ||
+              a.mech.tip ||
+              a.mech.clearance > 0 ||
+              b.wings.tonic > 0.022 ||
+              this.food.some((f) => f.amount > 0 && (f.x - a.x) ** 2 + (f.y - a.y) ** 2 < (f.r + 2) ** 2))) ||
           s.waterFoot ||
           s.sweet ||
           s.lipTouch[0] ||
@@ -138,7 +189,8 @@ export class Habitat extends World {
         )
           ms = min(ms, 10)
       }
-    if (ms <= 0) throw RangeError('nonpositive step')
+    if (live.length > 1) ms = prepareContacts(this, ms)
+    if (ms <= 0 || ms % 10 !== 0) throw RangeError('integration requires a positive multiple of 10 ms')
     const env = this.env
     const dt = ms * 0.001
     this.steps++
@@ -153,15 +205,31 @@ export class Habitat extends World {
         a.endocrine.secrete(a, this.cut, dt)
         const s = a.stimulus
         a.mouthSource = sense(this, a, env, dt)
-        s.panorama = verticalImage(a.mech.clearance, a.panorama)
+        // A fixed horizontal grating covers the full height. Avoid
+        // treating a tall chamber as a single edge at ground level.
+        const pitch = this.cfg.stripes
+        s.panorama = pitch
+          ? verticalImage(0, a.panorama, (2 * Math.PI * a.z) / (14 * pitch))
+          : verticalImage(a.mech.clearance, a.panorama)
+        a.demand?.step(s, a.h, dt, this.cut)
         rhythm(this, a, s, dt)
-        command(a, s, dt, this.cut)
+        if (a.thorax) {
+          a.thermal.relativeDensity = env.rho / 1.28
+          a.thorax.feedback(a, s, this.cut)
+        }
+        const modulation = a.brain.environment.flight.maintenance
+        if (modulation) modulation.seconds = dt
+        command(a, s, dt, this.light === 0 ? this.dark : this.cut)
+        a.thorax?.activate(a, a.drive, dt, this.cut)
       }
     for (const a of live)
       if (a.alive) {
         const old = a.z
         a.mech.integrate(a, a.drive, env, this.limits, this.boxes, dt)
-        if (old <= 1 && a.z > 1) a.stats.flights++
+        if (a.thorax) {
+          a.thorax.observe(this, a, dt)
+          a.stats.flights = a.thorax.air.total
+        } else if (old <= 1 && a.z > 1) a.stats.flights++
         a.physical.travel = a.speed
         a.brain.activity = a.mech.limb[4]
         spend(a, (a.thermal.metabolic * dt) / 4.1, dt)
@@ -176,7 +244,15 @@ export class Habitat extends World {
         if (!a.vital.coma && a.brain.feeding.batch) {
           const q = a.mouthSource
           if (q && a.stimulus.lipTouch[0] + a.stimulus.lipTouch[1] === 0) throw Error('dry transfer')
+          const available = q?.amount
           ingest(a, q)
+          if (q && available > q.amount) {
+            const j = this.food.indexOf(q)
+            if (j === -1 || (a.thorax && ms !== 10)) throw Error('invalid contact interval @ ' + this.t)
+            a.stats.intakeBySource[j] += (available - q.amount) * mealNL
+            a.stats.firstDraw[j] ??= this.t
+            a.stats.lastDraw[j] = this.t
+          }
           if (q) a.stats.contacts += dt
         } else a.intake = 0
         const water = f.pure - pre,
@@ -203,6 +279,8 @@ export class Habitat extends World {
         }
         if (a.sleep.quiet >= 300) r.wasAsleep = true
       }
+    if (live.length > 1) resolveContact(this, dt)
+    for (const a of live) if (a.alive && a.monitor) a.monitor.observe(this, a, dt)
     this.check()
     return ms
   }
@@ -245,6 +323,11 @@ export class Habitat extends World {
       )
         throw Error('non-finite state at ' + this.t)
     }
+    const er = this.errors
+    er.liquid = max(er.liquid, abs(liquid))
+    er.water = max(er.water, abs(water))
+    er.energy = max(er.energy, abs(energy))
+    er.protein = max(er.protein, abs(protein))
     this.maxError = max(this.maxError, abs(liquid), abs(water), abs(energy), abs(protein))
     if (!(this.maxError < 1e-5))
       throw Error('budget error ' + [this.t, liquid, water, energy, protein, this.maxError])

@@ -184,7 +184,7 @@ export class Body {
       let U, H
       for (let j = 0; j < substeps; j++) {
         if (j % perSense === 0) {
-          if (s.clock % 8 === 0) s.light = eye(G, xx)
+          if (s.clock % 8 === 0) s.light = eye(G, xx,u.sky)
           H = sensilla(G, q, vel)
           if (input) this.halteres = [H[0][4], H[1][4]]
           U = this.reflex.update(H, hz, s.light, abs(vel[G.wl]) - abs(vel[G.wr]))

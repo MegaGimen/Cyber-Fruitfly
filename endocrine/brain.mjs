@@ -241,11 +241,13 @@ export class Brain{
   const avoid=cut.blind?0:tanh(4*wall+1.3*this.wander*s.front+(m?2*m.bias:0))*max(s.wallL,s.wallR,s.front)
   // Optional mushroom-body output. The arena never passes an odor ID or chosen action.
   const recall=this.memory?.sample(s,h,cut,dt)??0
+  this.searchMap?.orient(s,cut,dt)
   const wind=this.compass.step(s,this.pn,cut)
+  const home=this.searchMap?.guide(s,this,cut,dt)??0
   const persistence=this.compass.confidence
   const steering=(1+.32*this.compass.turnGain)*wind*(.12+.88*this.hunger)
   const odorGuide=m?.flight?.history?pursuitMix(this,wind,cut,true):this.food*tanh((m?2120:560)*this.olf)*(1-.62*persistence)+steering
-  const orientation=live(cut,'DNa02')*(recall+odorGuide+this.goal*this.visual-this.dm5Turn)
+  const orientation=live(cut,'DNa02')*(recall+home+odorGuide+this.goal*this.visual-this.dm5Turn)
   const explore=this.wander*1.34*exp(-5*(this.food+this.goal))
   const direction=m
    ? (orientation*m.steerGain+(cut.DNa02?0:m.turn+1.45*m.sugarTurn)+m.explore)*(1-abs(avoid))+1.55*avoid

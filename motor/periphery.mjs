@@ -133,7 +133,8 @@ export class EnvironmentCircuit {
       const contrast = humidityOpponent(s,cut,this.rate,this.ir8a)
       if (!cut.hygroOpponent) opponent = contrast
       // Janu-like population, no assigned anatomical path to the flight pool.
-      const seeking = cut.Janu ? 0 : s.thirst * (s.biT ?? 0) * clip(this.moist - .2)
+      const gain=s.waterValue??0
+      const seeking = cut.Janu ? 0 : s.thirst * (s.biT ?? 0) * (1+gain) * clip(this.moist - .2*(1-.87*gain))
       this.janu += .18 * (seeking - this.janu)
     }
     this.turn += 0.22 * ((cut.heatBridge ? 0 : tanh(155 * this.avoid + (8 + 110 * this.janu / (.06 + this.moist)) * opponent)) - this.turn)

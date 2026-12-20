@@ -86,16 +86,23 @@ export class FlightModulation {
   }
   add(input, unloaded) {
     const { groups, paths: p, relaySigns } = this.data
-    const spikes = this.core.spikes
-    this.previousSpikes = this.oaPresynaptic.reduce((n, id) => n + spikes[id], 0)
+    const rates = this.rates
+    const step = rates ? this.seconds : interval
+    const spikes = this.core?.spikes
+    this.previousSpikes = rates ? null : this.oaPresynaptic.reduce((n, id) => n + spikes[id], 0)
     // A first-order occupancy proxy, driven only by OA spikes arriving
     // through measured edges. Unconnected cells have no drive.
     const stim = this.pamInput.fill(0)
-    if (this.block !== 'OAMB') for (const [i, j, n] of p.oa) stim[j] += n * spikes[groups.oa[i]]
+    if (this.block !== 'OAMB')
+      for (const [i, j, n] of p.oa) {
+        // Experimental alternative. Inputs are normalized rates from the
+        // same OA population. Never substitute them for an observed raster.
+        stim[j] += n * (rates ? rates[i] * oaReferenceHz * step : spikes[groups.oa[i]])
+      }
     for (let j = 0; j < this.pam.length; j++) {
-      const bind = stim[j] / ((this.pamN[j] || 1) * oaReferenceHz * interval * this.tauOn)
+      const bind = stim[j] / ((this.pamN[j] || 1) * oaReferenceHz * step * this.tauOn)
       const rate = bind + 1 / this.tauOff
-      this.pam[j] += -expm1(-interval * rate) * (bind / rate - this.pam[j])
+      this.pam[j] += -expm1(-step * rate) * (bind / rate - this.pam[j])
     }
     // Local change relative to an assumed ongoing GABAergic tone. A
     // decrease in inhibition can disinhibit downstream recipients. These

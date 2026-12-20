@@ -2,7 +2,7 @@
 
 [实验记录](../../essay.md) · [运行方式](../../observe/WORLD.md) · [全部结果](README.md) · [书目数据](references.json)
 
-按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 188 条，包括 182 份期刊条目、3 份预印本、1 份经评议的预印本、1 份学位论文、1 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
+按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 199 条，包括 192 份期刊条目、4 份预印本、1 份经评议的预印本、1 份学位论文、1 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
 
 题录在 2026 年 12 月按原链接核对，使用了 [PubMed](https://pubmed.ncbi.nlm.nih.gov/)、[Crossref](https://www.crossref.org/)、[DataCite](https://datacite.org/)及学位论文首页。同一论文的网上首发年和卷期年份可能不同。预印本按所引用的版本标注。网站、代码仓库和另列的补充文件可从正文直接打开。此表限于本项目实际引用的资料。
 
@@ -45,7 +45,7 @@
 | 3.2 | 连接梯度研究 | [Synaptic gradients transform object location to action](https://doi.org/10.1038/s41586-022-05562-8) | Dombrovski M · 2023 · Nature |
 | 3.2 | AN08B098 的轴突调节 | [The Drosophila connectome reveals axo-axonic synapses on descending neurons](https://doi.org/10.1016/j.isci.2026.115624) | Ceballos C · 2026 · iScience |
 | 3.2、9.1 | 神经索投射分析 | [Organization of circuits linking descending input to motor output in the Drosophila Male Adult Nerve Cord connectome](https://doi.org/10.7554/eLife.96084) | Cheong HSJ · 2026 · eLife |
-| 3.2 | DNg02 研究 | [A population of descending neurons that regulates the flight motor of Drosophila](https://doi.org/10.1016/j.cub.2022.01.008) | Namiki S · 2022 · Current Biology |
+| 3.2、9.23 | DNg02 研究 | [A population of descending neurons that regulates the flight motor of Drosophila](https://doi.org/10.1016/j.cub.2022.01.008) | Namiki S · 2022 · Current Biology |
 | 3.2 | 飞行状态研究 | [Organization of an ascending circuit that conveys flight motor state in Drosophila](https://doi.org/10.1016/j.cub.2024.01.071) | Cheong HSJ · 2024 · Current Biology |
 
 ## 3.3　每秒几次放电，怎样产生每秒两百多次翼拍？
@@ -63,9 +63,9 @@
 | 3.4、9.2 | DNp03 侧向避让 | [Drosophila DNp03 descending neurons serve as a hub within a flight saccade network](https://doi.org/10.1016/j.cub.2025.11.035) | Croke H · 2026 · Current Biology |
 | 3.4 | 平衡棒反射 | [Haltere-mediated equilibrium reflexes of the fruit fly, Drosophila melanogaster](https://doi.org/10.1098/rstb.1999.0442) | Dickinson MH · 1999 · Philos Trans R Soc Lond B Biol Sci |
 | 3.4 | 运动拮抗回路 | [Multilevel visual motion opponency in Drosophila](https://doi.org/10.1038/s41593-023-01443-z) | Ammer G · 2023 · Nature Neuroscience |
-| 3.4、9.4、9.8 | 高度调节研究 | [A neural circuit mediating altitude control in Drosophila](https://doi.org/10.1016/j.cub.2026.10.049) | Erickson AL · 2026 · Current Biology |
-| 3.4、9.2 | 着陆下行细胞 | [State-dependent decoupling of sensory and motor circuits underlies behavioral flexibility in Drosophila](https://doi.org/10.1038/s41593-019-0413-4) | Ache JM · 2019 · Nature Neuroscience |
-| 3.4、9.2 | 足部接触研究 | [Sticking the landing: leg mechanosensory feedback coordinates the transition from flight to landing](https://doi.org/10.64898/2026.09.14.751322) | Kuo TW · 2026 · bioRxiv · 预印本 |
+| 3.4、9.4、9.8、9.23 | 高度调节研究 | [A neural circuit mediating altitude control in Drosophila](https://doi.org/10.1016/j.cub.2026.10.049) | Erickson AL · 2026 · Current Biology |
+| 3.4、9.2、9.23 | 着陆下行细胞 | [State-dependent decoupling of sensory and motor circuits underlies behavioral flexibility in Drosophila](https://doi.org/10.1038/s41593-019-0413-4) | Ache JM · 2019 · Nature Neuroscience |
+| 3.4、9.2、9.23 | 足部接触研究 | [Sticking the landing: leg mechanosensory feedback coordinates the transition from flight to landing](https://doi.org/10.64898/2026.09.14.751322) | Kuo TW · 2026 · bioRxiv · 预印本 |
 
 ## 4.1　触角、饥饿与方向
 
@@ -220,7 +220,7 @@
 | 9.4 | Szlachcic 等的补充数据 | [Thermal and Oxygen Flight Sensitivity in Ageing Drosophila melanogaster Flies: Links to Rapamycin-Induced Cell Size Changes](https://doi.org/10.3390/biology10090861) | Szlachcic E · 2021 · Biology |
 | 9.4 | 成虫代谢研究 | [Influence of temperature and activity on the metabolic rate of adult Drosophila melanogaster](https://doi.org/10.1016/s0300-9629(97)00030-3) | Berrigan D · 1997 · Comp Biochem Physiol A Physiol |
 | 9.4 | Dillon 与 Frazier | [Drosophila melanogaster locomotion in cold thin air](https://doi.org/10.1242/jeb.01999) | Dillon ME · 2006 · Journal of Experimental Biology |
-| 9.4 | 翼感觉细胞解剖 | [Peripheral anatomy and central connectivity of proprioceptive sensory neurons in the Drosophila wing](https://doi.org/10.7554/elife.107867.3) | Lesser E · 2026 · eLife |
+| 9.4、9.23 | 翼感觉细胞解剖 | [Peripheral anatomy and central connectivity of proprioceptive sensory neurons in the Drosophila wing](https://doi.org/10.7554/elife.107867.3) | Lesser E · 2026 · eLife |
 | 9.4 | 负荷与翼拍实验 | [Ambient temperature affects free-flight performance in the fruit fly Drosophila melanogaster](https://doi.org/10.1007/s003600050207) | Lehmann FO · 1999 · J Comp Physiol B |
 | 9.4 | 触角与视觉联合调速 | [Flying Drosophila stabilize their vision-based velocity controller by sensing wind with their antennae](https://doi.org/10.1073/pnas.1323529111) | Fuller SB · 2014 · PNAS |
 | 9.4 | 主动触角定位 | [Active antennal movements in Drosophila can tune wind encoding](https://doi.org/10.1016/j.cub.2023.01.020) | Suver MP · 2023 · Current Biology |
@@ -295,7 +295,7 @@
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
 | 9.12 | Landayan 等，图 1 | [Thirst interneurons that promote water seeking and limit feeding behavior in Drosophila](https://doi.org/10.7554/elife.66286) | Landayan D · 2021 · Elife |
-| 9.12 | 水奖赏实验 | [Neural correlates of water reward in thirsty Drosophila](https://doi.org/10.1038/nn.3827) | Lin S · 2014 · Nat Neurosci |
+| 9.12、9.24 | 水奖赏实验 | [Neural correlates of water reward in thirsty Drosophila](https://doi.org/10.1038/nn.3827) | Lin S · 2014 · Nat Neurosci |
 | 9.12 | 行为优先级随情境改变 | [Behavior choices amongst grooming, feeding and courting in Drosophila show contextual flexibility, not an absolute hierarchy of needs](https://doi.org/10.1242/jeb.250826) | Ladd CE · 2025 · J Exp Biol |
 
 ## 9.13　两处都潮湿时，额外气味怎样影响选择
@@ -368,3 +368,34 @@
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
 | 9.20 | 饥饿对味觉末梢的调制 | [Visualizing neuromodulation in vivo: TANGO-mapping of dopamine signaling reveals appetite control of sugar sensing](https://doi.org/10.1016/j.cell.2011.12.022) | Inagaki HK · 2012 · Cell |
+
+## 9.21　足爪负荷与攀爬
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.21 | 成虫朝向与负重实验 | [Kinematic responses to changes in walking orientation and gravitational load in Drosophila melanogaster](https://doi.org/10.1371/journal.pone.0109204) | Mendes CS · 2014 · PLoS One |
+| 9.21 | 地面反作用力研究 | [Ground reaction force measurement of fruit flies using a tilt-adjustable biaxial micro force plate](https://doi.org/10.1299/mej.26-00125) | Ono N · 2026 · Mechanical Engineering Journal |
+| 9.21 | 攀爬与三足步态研究 | [Climbing favours the tripod gait over alternative faster insect gaits](https://doi.org/10.1038/ncomms14494) | Ramdya P · 2017 · Nat Commun |
+| 9.21 | 腿部钟形感器研究预印本 | [Role of leg campaniform sensilla proprioceptive feedback in Drosophila melanogaster adaptive walking](https://doi.org/10.64898/2026.07.22.740025) | Custódio RD · 2026 · bioRxiv · 预印本 |
+| 9.21 | 攀爬测量方法研究 | [High-resolution, high-throughput analysis of Drosophila geotactic behavior](https://doi.org/10.1242/jeb.248029) | Canic T · 2025 · J Exp Biol |
+
+## 9.22　残留气味、障碍物和身体接触
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.22 | 碰撞几何研究 | [Neural mechanisms to exploit positional geometry for collision avoidance](https://doi.org/10.1016/j.cub.2022.04.023) | Tanaka R · 2022 · Curr Biol |
+| 9.22 | 障碍诱发后退研究 | [Neuronal control of Drosophila walking direction](https://doi.org/10.1126/science.1249964) | Bidaye SS · 2014 · Science |
+
+## 9.23　从胸部神经放电到离地和触地
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.23 | 自由着陆实验 | [The visual control of landing and obstacle avoidance in the fruit fly Drosophila melanogaster](https://doi.org/10.1242/jeb.066498) | van Breugel F · 2012 · J Exp Biol |
+
+## 9.24　缺水的慢调制和动机
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.24 | 离子转运肽 ITP | [The thirsty fly: Ion transport peptide (ITP) is a novel endocrine regulator of water homeostasis in Drosophila](https://doi.org/10.1371/journal.pgen.1007618) | Gáliková M · 2018 · PLoS Genet |
+| 9.24 | 高糖和饮水实验 | [Sugar-Induced Obesity and Insulin Resistance Are Uncoupled from Shortened Survival in Drosophila](https://doi.org/10.1016/j.cmet.2020.02.016) | van Dam E · 2020 · Cell Metab |
+| 9.24 | NPFR 和雄性觅水研究 | [A Single NPFR Neuropeptide F Receptor Neuron That Regulates Thirst Behaviors in Drosophila](https://doi.org/10.1523/eneuro.0259-25.2025) | Orozco Ramirez D · 2025 · eNeuro |

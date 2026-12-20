@@ -5,12 +5,19 @@ const { cos, sin, tanh, min, max, round } = Math
 const cap = (x, a, b) => max(a, min(x, b))
 const zeros = (n) => Array(n).fill(0)
 
-export function eye(rig, mat) {
+export function eye(rig, mat, sky) {
   const k = 9 * rig.headID + 6
+  // Thorax and head can be expressed in a tilted chamber frame.
+  // Project the *external* light axis into the current head basis.
+  const along = (i) =>
+    sky ? mat[k - 6 + i] * sky[0] + mat[k - 3 + i] * sky[1] + mat[k + i] * sky[2] : mat[k + i]
+  const x = along(0),
+    y = along(1),
+    z = along(2)
   const light = zeros(4)
   for (let i = 0; i < rig.rays.length; i++) {
     const v = rig.rays[i]
-    light[i % 4] += 0.5 + 0.5 * tanh(6 * (v[0] * mat[k] + v[1] * mat[k + 1] + v[2] * mat[k + 2]))
+    light[i % 4] += 0.5 + 0.5 * tanh(6 * (v[0] * x + v[1] * y + v[2] * z))
   }
   return [(1.49 * (light[0] - light[2])) / 16, (1.49 * (light[1] - light[3])) / 16]
 }

@@ -24,7 +24,7 @@
     "research:basic": "node observe/world/overturn.mjs --basic && node observe/world/takeoff-study.mjs --basic && node observe/world/food-access.mjs --basic && node observe/world/replication.mjs --basic && node observe/world/study.mjs --basic && node observe/world/study.mjs --tdt --basic",
     "test:habitat": "node habitat/check.mjs && node habitat/restart.mjs --quick && python3 tools/learning_report.py --check",
     "research:memory": "node habitat/conditioning.mjs && node habitat/search.mjs && python3 tools/learning_report.py",
-    "test:life": "python3 tools/odor_report.py --check && npm run test:habitat && node physiology/check.mjs && node observe/world/checkpoint-study.mjs --check",
+    "test:life": "python3 tools/peel_report.py --check && python3 tools/traction_report.py --check && python3 tools/odor_report.py --check && npm run test:habitat && node physiology/check.mjs && node observe/world/checkpoint-study.mjs --check",
     "research:life": "node physiology/sleep-study.mjs && node physiology/sleep-body.mjs && node physiology/stress-study.mjs && node observe/world/groom-study.mjs && node observe/world/checkpoint-study.mjs && npm run test:life"
   },
   "dependencies": {

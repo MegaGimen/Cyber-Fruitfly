@@ -50,17 +50,19 @@ export class Retina {
             (Math.sign(dy || 1) * halfY - a.y) / (dy || 1e-9),
           )
         : Infinity
-      let top = w.bounds?.roof ?? roof
+      let top = w.bounds?.roof ?? roof,
+        relative = 0
       for (const wall of barriers) {
         const gap = hit(a.x, a.y, dx, dy, wall)
         if (gap < d && wall.height > eye - 0.06) {
           d = gap
           top = wall.height
+          relative = dx * (wall.vx ?? 0) + dy * (wall.vy ?? 0)
         }
       }
       const upper = clamp(atan2(top - eye, max(0.1, d)) / 0.78)
       const cover = clamp(atan2(top - eye, d) + atan2(eye, d))
-      const approach = max(0, dx * v.vx + dy * v.vy)
+      const approach = max(0, dx * v.vx + dy * v.vy - relative)
       const expansion = approach / max(1, d)
       // Angular expansion of the nearest visible surface. A frontal
       // approach drives leg extension, lateral expansion also recruits DNp03.

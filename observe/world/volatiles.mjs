@@ -159,6 +159,32 @@ export class Volatiles {
     this.previous = null
     this.advance(air, 0)
   }
+  obstruct(walls) {
+    const key = walls
+      .map((b) =>
+        [
+          ceil((b.left + W) / dx - 0.5),
+          floor((b.right + W) / dx - 0.5),
+          ceil((b.bottom + H) / dx - 0.5),
+          floor((b.top + H) / dx - 0.5),
+          ceil(b.height / dx),
+        ].join('/'),
+      )
+      .join(',')
+    if (key === this.stencil) return
+    this.stencil = key
+    const next = grid(walls),
+      old = this.room
+    for (const f of this.sources.values()) {
+      // An evacuated voxel starts empty. Only the local mask changes,
+      // existing vapor is neither translated with the screen nor reset.
+      for (let i = 0; i < size; i++) if (!next.valid[i] || !old.valid[i]) f.data[i] = f.buffer[i] = 0
+      f.place(next)
+    }
+    this.room = next
+    this.previous = null
+    this.slice = null
+  }
   advance(air, dt = 0.01) {
     const { neighbors: n, active } = this.room
     // Inflow boundaries exchange gas with the exterior. Outflow has zero

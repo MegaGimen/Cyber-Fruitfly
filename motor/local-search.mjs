@@ -24,7 +24,8 @@ function center(xs) {
   for (let i = 0; i < xs.length; i++) xs[i] -= u
 }
 export class MotionMap {
-  constructor() {
+  constructor(balance = false) {
+    this.balance = balance
     for (const k of Object.keys(groups)) this[k] = vec(k)
     this.tmp = vec('PFNd')
     this.tmp2 = vec('PFNd')
@@ -47,7 +48,8 @@ export class MotionMap {
       center(a)
       // PFNd prefers ipsilateral-forward, PFNv contralateral-backward.
       for (let j = 0; j < a.length; j++) {
-        const translation = max(0, d * (f + side[key][j] * v) * Math.SQRT1_2)
+        const axial = this.balance && d < 0 ? frames.back : 1
+        const translation = max(0, d * (f + side[key][j] * v) * Math.SQRT1_2) * axial
         a[j] = cut[key] ? 0 : max(0, 0.1 + a[j]) * translation
       }
       const to = this.shift.fill(0)
@@ -104,6 +106,14 @@ function reference() {
     const r = map.process(c, 1, 0)
     speed += hypot(r.x, r.y)
   }
+  let back = 0
+  for (const c of raw) {
+    const r = map.process(c, -1, 0)
+    back += hypot(r.x, r.y)
+  }
+  // Equal-magnitude forward and backward translation in an isolated
+  // preparation. No resource location or behavioral score measured.
+  frames.back = speed / back
   frames.gain = raw.length / speed
 }
 reference()
@@ -115,8 +125,8 @@ const co = compass.fc.map((v) => cos(((v - 1) * PI) / 4))
 const si = compass.fc.map((v) => sin(((v - 1) * PI) / 4))
 const empty = (k) => new Float64Array(compass.groups[k].length)
 export class LocalSearch {
-  constructor() {
-    this.travel = new MotionMap()
+  constructor(balance = false) {
+    this.travel = new MotionMap(balance)
     this.integral = empty('goal')
     this.bridge = empty('goal')
     this.pfl = empty('steer')
@@ -131,7 +141,7 @@ export class LocalSearch {
     const p = this.bearing,
       u = p[0],
       v = p[1]
-    const a = cut.PEN ? 0 : -s.rotation * dt
+    const a = cut.PEN ? 0 : -(s.pathRotation ?? s.rotation) * dt
     const x = u * cos(a) - v * sin(a),
       y = v * cos(a) + u * sin(a)
     const wt = cut.blind || cut.compassVision || !s.stripe ? 0 : -Math.expm1(-dt / 0.08)

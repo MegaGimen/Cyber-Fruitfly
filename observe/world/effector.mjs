@@ -24,7 +24,7 @@ export class Hinge {
     this.reach = new Float64Array(6)
     this.bank = 0
   }
-  link(a, drive, rig) {
+  link(a, drive, rig, cut = {}) {
     const { G } = this,
       b = a.brain
     const steering = b.wings.bank[0] - b.wings.bank[1]
@@ -58,9 +58,10 @@ export class Hinge {
         }
       }
       a.care.reach(targets, pads)
-      a.notum?.reach(targets,pads)
+      a.notum?.reach(targets, pads)
       if (a.grip) a.grip.update(a.recovery, a.physical.pads, rig, targets, pads)
       else a.recovery.reach(targets, pads)
+      a.attachment?.update(b.legs, rig, a.physical.pads, cut, pads, targets)
       if (!this.presets) this.presets = targets.slice()
       for (let k = 0; k < 42; k++)
         targets[k] = this.presets[k] += this.smoothing * (targets[k] - this.presets[k])
@@ -85,6 +86,12 @@ export class Hinge {
         ctrl[G.adh[i]] = max(ctrl[G.adh[i]], this.adhesion * a)
       }
     }
+    const baseLoads = drive.legLoads
+    if (a.attachment)
+      drive.legLoads = (ctrl, release, wing) => {
+        baseLoads(ctrl, release, wing)
+        a.attachment.sole(ctrl, rig, release, cut)
+      }
     drive.hingeLoads = (ctrl, s, active, v, U, dt) => {
       if (!active) {
         if (a.recovery.tone) a.recovery.open(G, a.physical.pose, ctrl)

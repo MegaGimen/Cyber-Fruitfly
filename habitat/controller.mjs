@@ -11,7 +11,11 @@ export function command(a, s, dt, cut) {
   const lp = (key, value, tau) => (b[key] = mix(b[key], value, tau, dt))
   s.dopamineGain = b.akhr * (1 - a.h.tyramine)
   const { stretch } = b.chemistry(s, a.h, cut, dt)
-  lp('alarm', cut.escape ? 0 : clamp(1.95 * f.startle + 0.81 * b.alarm + 1.5 * s.expansion), 0.046)
+  lp(
+    'alarm',
+    cut.escape ? 0 : clamp(1.95 * f.startle + 0.81 * b.alarm + (a.thorax ? 0 : 1.5 * s.expansion)),
+    0.046,
+  )
   // Only anatomical contact or retained fluid can exchange material. Integrate
   // rapidly when a motor state is active; no threshold creates a swallow.
   const inMouth = s.waterFoot + s.sweet + s.waterLips[0] + s.waterLips[1] + b.gustatory + b.mn + s.bolus
