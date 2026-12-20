@@ -50,6 +50,10 @@ export class JumpMuscle {
       this.angle[i] = clip(abs(q[fem] + 0.1) / 0.48)
       this.pads[i] += 0.3 * (+(sen[G.feet[2 + i]] > 0) - this.pads[i])
     }
+    this.project(raise)
+  }
+  project(raise) {
+    const {cut}=this
     for (let i = 0; i < ws.length; i++) this.wingCS[i] = cut.wingCS || cut.tdtWing ? 0 : this.angular[ws[i]]
     for (let i = 0; i < ts.length; i++) this.tarsal[i] = cut.tdtFoot || cut.legTouch ? 0 : this.pads[ts[i]]
     for (let i = 0; i < js.length; i++)
@@ -76,6 +80,9 @@ export class JumpMuscle {
   // its own. The weaker drive can combine with the sensory branch above.
   step(input, raise, q, vel, sen, m, G) {
     this.afferents(raise, q, vel, sen, m, G)
+    return this.contract(input)
+  }
+  contract(input){
     // Working hypothesis for coordination: simultaneous loading of both
     // tarsi facilitates recruitment. Stance is read from contact sensors,
     // never from a countdown, a scene flag or the body's altitude.

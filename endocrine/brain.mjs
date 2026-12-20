@@ -15,7 +15,7 @@ export const clamp=(v,lo=0,hi=1)=>min(hi,max(lo,v))
 export const turn=a=>Math.atan2(sin(a),cos(a))
 const sum=x=>x.reduce((s,t)=>s+t,0), dot=(row,x)=>{let s=0;for(let i=0;i<row.length;i++)s+=row[i]*x[i];return s}
 const zeros=n=>new Float64Array(n)
-export const mix=(x,y,period)=>x+(y-x)*(1-exp(-dt/period))
+export const mix=(x,y,period,seconds=dt)=>x+(y-x)*(1-exp(-seconds/period))
 function sparse(row){return row.flatMap((v,i)=>v?[[i,v]]:[])}
 const sparseDot=(row,x)=>{
  let s=0
@@ -86,9 +86,9 @@ export class Brain{
   this.pc=zeros(10);this.inh=zeros(2);this.ex=zeros(2)
   for(const key of 'mn pip gf jump pn olf chem retina steer visual snpfr akhr tyrR P1 ast crz dopamine pCd food vpo ovi oviIN sag sound grip contact pressure vCrz ssft copDA copGABA dismount release spr brake halt goal display mate grooming flight descend power fatigue wander rest advance senseL senseR turnL turnR hunger scent alarm landing eggSignal proximity songMotor eject rawMN9 gustatory spontaneous'.split(' '))this[key]=0
  }
- update(s,h,cut={}){
+ chemistry(s,h,cut={},seconds=dt){
   // Peripheral presynaptic facilitation. Receptor abundance responds slowly to insulin.
-  const lp=(key,x,period)=>this[key]=mix(this[key],x,period)
+  const lp=(key,x,period)=>this[key]=mix(this[key],x,period,seconds)
   lp('snpfr',live(cut,'sNPF')*(1-h.insulin),.36)
   lp('akhr',live(cut,'AKHR')*fire(h.akh-.52*h.insulin,.15,7),.13)
   lp('ast',live(cut,'Dh31R')*h.dh31,.14)
@@ -101,7 +101,7 @@ export class Brain{
   // separate response curve. No negative valence assigned to pure water.
   if(s.dm5L!==undefined&&!cut.DM5&&!cut.smell){
    this.dm5=dm5(s,h.insulin,cut)
-   this.dm5Turn=cut.localDM5?0:mix(this.dm5Turn||0,tanh(2120*this.dm5.bias)*.5*(this.dm5.left+this.dm5.right),.033)
+   this.dm5Turn=cut.localDM5?0:mix(this.dm5Turn||0,tanh(2120*this.dm5.bias)*.5*(this.dm5.left+this.dm5.right),.033,seconds)
   }else{this.dm5=null;this.dm5Turn=0}
   const pn=[this.senseL,this.senseR]
   this.pn=mean(pn)
@@ -116,12 +116,41 @@ export class Brain{
   const pC=pher(receptor)
   lp('chem',mean(pC)*2.75,.055)
   const sweet=this.environment?this.environment.taste(s,cut):s.sweet*live(cut,'taste')
-  lp('gustatory',sweet,.018)
+  // Gr5a terminal gain in the nutritional preparation. Only the s.taste
+  // signal is facilitated; pure water never recruits the sweet pathway.
+  const facilitation=cut.DopEcR?0:(s.dopamineGain??0)
+  lp('gustatory',facilitation?clamp(sweet*(1+facilitation)):sweet,.018)
   lp('tyrR',fire(.85*this.akhr+.35*this.pn+.6*this.gustatory-.81*h.tyramine-.5*this.ast,.12,9),.064)
   const stretch=s.native&&!cut.Piezo?fire(s.waterLips?s.crop*150/374:s.crop,.36,18):0
   lp('hunger',fire(-.96*stretch+.9*this.akhr+.8*this.tyrR-.48*this.ast,.57,8),.07)
   const tasteIn=taste.map(w=>tanh(.05*w*this.gustatory))
   this.rawMN9=clamp(sum(net.taste[1].w.map(w=>dot(w,tasteIn)))/10)
+  return {pC,stretch}
+ }
+ pauseInput(cut,seconds=dt){
+  const waterBrake=this.water&&!cut.waterHalt?-mean(waterStop(this.water.afferent)):0
+  const off=waterBrake-mean(offPath(uniform(M.halt[0],this.environment?.segment??this.gustatory)))
+  this.halt=mix(this.halt,live(cut,'halt')*off*clamp(this.mn*2.5+this.ovi*2),.027,seconds)
+ }
+ oral(s,stretch,cut={}){
+  const lp=(key,x,period)=>this[key]=mix(this[key],x,period)
+  let waterDrive=0
+  if(s.waterLips){
+   this.water??=new WaterTaste()
+   // Saturating osmosensory gain and a tonic feeding restraint.
+   const drive=s.thirst*s.biT
+   const acceptance=drive*drive/(drive*drive+.24**2)
+   waterDrive=this.water.sample(s,cut)*acceptance*(1-stretch)*(1-this.alarm)
+  }
+  const sugarGain=s.waterLips?(1-s.biT**2):1
+  const sugarDrive=sugarGain*this.rawMN9*fire(this.hunger+.48*this.mn-.64*stretch-.8*this.ovi-.9*this.alarm-.25*this.ast,.32,12)
+  lp('mn',live(cut,'MN9')*clamp(waterDrive+sugarDrive),.035)
+  this.mouth.update(this.gustatory,this.mn,cut,s.oral,this.water?.input)
+  this.feeding.update(s,this.mouth.pump,cut)
+ }
+ update(s,h,cut={}){
+  const lp=(key,x,period)=>this[key]=mix(this[key],x,period)
+  const {pC,stretch}=this.chemistry(s,h,cut)
   const {lc,v}=this
   const peak=this.pursuit.update(this,s,cut)
   this.retina=peak
@@ -178,19 +207,7 @@ export class Brain{
   this.gf=mean(this.wings.gf)
   this.jump=mean(this.wings.jump)
   lp('alarm',clamp(1.95*this.wings.startle+this.alarm*.81),.046)
-  let waterDrive=0
-  if(s.waterLips){
-   this.water??=new WaterTaste()
-   // Saturating osmosensory gain and a tonic feeding restraint.
-   const drive=s.thirst*s.biT
-   const acceptance=drive*drive/(drive*drive+.24**2)
-   waterDrive=this.water.sample(s,cut)*acceptance*(1-stretch)*(1-this.alarm)
-  }
-  const sugarGain=s.waterLips?(1-s.biT**2):1
-  const sugarDrive=sugarGain*this.rawMN9*fire(this.hunger+.48*this.mn-.64*stretch-.8*this.ovi-.9*this.alarm-.25*this.ast,.32,12)
-  lp('mn',live(cut,'MN9')*clamp(waterDrive+sugarDrive),.035)
-  this.mouth.update(this.gustatory,this.mn,cut,s.oral,this.water?.input)
-  this.feeding.update(s,this.mouth.pump,cut)
+  this.oral(s,stretch,cut)
   const field=this.environment
   if(field)field.songAdapt+=.017*(this.songMotor-field.songAdapt)
   const adaptation=field?3.1*field.songAdapt-.58*this.songMotor:0
@@ -210,9 +227,7 @@ export class Brain{
   lp('rest',fire(this.fatigue-1.3*this.spontaneous-this.goal-this.food,.79,15),.13)
   const antennal=s.native?1.63*s.groomReflex:mean(jo(uniform(M.groom,s.dust)))
   lp('grooming',live(cut,'groom')*fire(antennal+this.rest*.56-this.goal-this.food-2*this.alarm,.86,16),.11)
-  const waterBrake=this.water&&!cut.waterHalt?-mean(waterStop(this.water.afferent)):0
-  const off=waterBrake-mean(offPath(uniform(M.halt[0],this.environment?.segment??this.gustatory)))
-  lp('halt',live(cut,'halt')*off*clamp(this.mn*2.5+this.ovi*2),.027)
+  this.pauseInput(cut)
   const impact=s.native?this.contact*(.7+.45*this.P1):0
   // Singing commonly coexists with locomotion. Preserve deceleration
   // without stopping the leg rhythm for the duration of the bout.

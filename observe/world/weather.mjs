@@ -80,7 +80,7 @@ export function thermalBody(a, T) {
 
 // Lumped body heat balance. Thermal capacitance, effective area, gas-side
 // heat transfer and evaporative conductance are approximate, in SI units.
-export function heat(a, env, cut = {}) {
+export function heat(a, env, cut = {}, dt=.01) {
   const h = a.thermal
   const t = temperatureAt(env, a.x, a.y, a.z)
   const speed = hypot(a.body.vx - env.windX, a.body.vy - env.windY, a.vz - env.windZ) * 0.001
@@ -95,7 +95,7 @@ export function heat(a, env, cut = {}) {
   // micrograms/minute at 30 °C, treating the desiccant as a dry sink.
   const dryRate = (a.sex === 'F' ? 0.98 : 0.8) / 60000
   const loss = ((vapour * dryRate) / saturation(30)) * (1 + 0.05 * Math.sqrt(Re)) * (1 + 1.8 * strength)
-  if (h.fluid) waterStep(h, loss, .01)
+  if (h.fluid) waterStep(h, loss, dt)
   else h.water = max(0, min(1, h.water + 0.3 * (a.intake || 0) * 0.01 - (loss * 0.01) / h.waterCapacity))
   const basal = 0.000038 * 2 ** ((h.thorax - 25) / 10)
   // Extra sweep has a cost even if a bout fails to lift the body.
@@ -105,7 +105,7 @@ export function heat(a, env, cut = {}) {
     : 0
   const conductance = airK + contact * 0.00008 + 0.00022 * strength
   const heatInput = 0.84 * metabolic - loss * 2.43
-  h.thorax += (t - h.thorax + heatInput / conductance) * (1 - exp((-0.01 * conductance) / 0.00335))
+  h.thorax += (t - h.thorax + heatInput / conductance) * (1 - exp((-dt * conductance) / 0.00335))
   h.air = t
   h.basal = a.alive ? basal : 0
   h.walking = h.basal * .12 * a.body.legWork

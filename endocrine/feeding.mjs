@@ -231,7 +231,10 @@ export class Endocrine {
     this.prwIn[0] = clip((0.77 - e) * 2.4)
     this.tdc = clip((e - 0.35) * 2.3)
   }
-  secrete(a, cut) {
+  secrete(a, cut, dt=.01) {
+    // Arbitrary duration only for the long-run, coarse solver. The
+    // observation chamber continues to integrate every 10 ms.
+    const relax=(v,x,t)=>v+(x-v)*-Math.expm1(-dt/t)
     const h = a.h,
       q = a.digest
     const release = a.thermal?139/a.thermal.tempo:.51
