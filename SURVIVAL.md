@@ -90,7 +90,7 @@
 
 - [x] R1 **求偶与接受（短时双体）**。[32 场自由运动和断路](results/reproduction/courtship.md)。完整组 8/8 在同一场有接近、鸣唱、听觉传入、开启、前足抓握与接合。性肽预置的两组拒绝相关伸出增加且未接合，关闭 SPR 后恢复。接合时长不足以独立证明转移。
 - [x] R2 **交配与射精（指定初态、带反向载荷的对照）**。[自然配对 75 分钟](results/reproduction/held-pair.md)中，接合持续 1,302.57 秒，实际转入 4,000 个模型精子，之后无外力分离。[240 秒中断](results/reproduction/interruptions.md)零转移，500 秒中断前转入 966 个，之后零新增。断路与复原见[器官对照](results/reproduction/README.md)。[旧模型](results/reproduction/continuous-develop-intact.json)同样发生过转移，但直到结束仍然没有松开。
-- [x] R3 **产卵（已有成熟卵、软面、两个起点）**。同一只雌蝇开局没有储精和子宫卵，经过接合、储精、分离和排卵，在第 2,884.83 秒使用一个储存的模型精子，在第 3,675.07 秒将卵排到外界。[查看落卵前后](https://megagimen.github.io/Cyber-Fruitfly/cycle.html?run=continuous-motor-heldA-intact&s=3675.07)。[最初 46 场单雌对照](results/reproduction/sites.md)包括未交配产卵和关闭子宫运动输出。[上行反馈同初态复测](results/reproduction/sites-repeat.md)未交配组退化到 0/8，[新初态的 60 秒试验](results/reproduction/sites-held.md)中已有储精组 8/8、未交配 4/8、关闭 CMU 后 0/8。不能据此断定真实生育率、换位重试或种群延续。[增加掘入反馈的同一初态](https://megagimen.github.io/Cyber-Fruitfly/cycle.html?run=continuous-probe-heldA-intact&s=3689.53)与[另一个开发初态](results/reproduction/continuous.md)分别在 3,689.53 和 3,678.98 秒落下一枚受精卵。原主观察室仍保留 `fertile` 代理。
+- [x] R3 **产卵（已有成熟卵、软面、两个起点）**。同一只雌蝇开局没有储精和子宫卵，经过接合、储精、分离和排卵，在第 2,884.83 秒使用一个储存的模型精子，在第 3,675.07 秒将卵排到外界。[查看落卵前后](https://megagimen.github.io/Cyber-Fruitfly/cycle.html?run=continuous-motor-heldA-intact&s=3675.07)。[最初 46 场单雌对照](results/reproduction/sites.md)包括未交配产卵和关闭子宫运动输出。[上行反馈同初态复测](results/reproduction/sites-repeat.md)未交配组退化到 0/8，[新初态的 60 秒试验](results/reproduction/sites-held.md)中已有储精组 8/8、未交配 4/8、关闭 CMU 后 0/8。不能据此断定真实生育率、换位重试或种群延续。[增加掘入反馈的同一初态](https://megagimen.github.io/Cyber-Fruitfly/cycle.html?run=continuous-probe-heldA-intact&s=3689.53)与[另一个开发初态](results/reproduction/continuous.md)分别在 3,689.53 和 3,678.98 秒落下一枚受精卵。[独立的器官力学比较](results/reproduction/travel.md)中，未交配落卵 6/8，关掉 CMU 后 0/8。原主观察室仍保留 `fertile` 代理。
 
 ## 更新记录
 
@@ -158,3 +158,4 @@
 | 2026-12-21 | [后胸中继和电耦合的关节对照](results/life/mdn-transfer.md) | 28 场新增刺激与相同原始状态配对。两侧一起刺激 LC16 或 MDN 时，4/4 能净后退并承重 | 单侧刺激后左右方向均符合的仍为 0/4。没有反转标签或按刺激侧规定执行器 |
 | 2026-12-21 | [PLP213 投射](results/night/plp.md) | e1a8a90。49 组单独输入、32 场短跳和 66 场约束测试。四次短跳均延长，峰高中位数从 0.94 增至 2.38 mm | 延长一秒且安全落地为 0/4，净空五秒 0/4。约束组全窗振翅从 48/66 降至 47/66，不采用该版 |
 | 2026-12-21 | [相同起点固定墙对照](results/life/motion.md) | 关节身体。固定高墙、宽墙各 6/6 提前侧移且最终吞咽，遮挡分别为 0/6 吞咽。无墙 6/6 吞咽 | 宽墙仍有 3/6 发生接触。最初移动相位下遮挡时的无碰成功率更高，仍须看独立相位 |
+| 2026-12-21 | [产卵器接触和累计推进](results/reproduction/travel.md) | 50 个原有配对和 24 个新配对。新初态使用累计推进后，未交配落卵从 3/8 增至 6/8，有储精维持 7/8，关 CMU 后 0/8 | 尚无证据说明落卵一定成功埋入，不能把左右交换当成八个独立种子 |
