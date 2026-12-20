@@ -165,14 +165,14 @@ def comparisons(a, b, i):
     )
 
 
-def summarize(file, records, pairs, treatments, title):
+def summarize(file, records, pairs, treatments, title, display=labels):
     values = list(records.values())
     rows = [
         f"## [{title}]({file})",
         "",
         f"三个初态分别为 {'、'.join(str(n) for n,s in pairs if s==1)}，各有两个侧别。共 {len(values)} 场，累计 CPU {sum(r['cpu']for r in values):.2f} 秒，记录中最高内存 {max(r['peakKiB']for r in values)/1024:.1f} MiB。每对无内墙场景中开关遮挡得到完全相同的逐点读数。",
         "",
-        "| 时间 s | 内墙 | 处理 | 身体碰墙 | 接触 s | 外壁 s | 翅干涉 s | 提前侧移 | 起飞 | 清出 | 实吞 | 干净绕行后实吞 |",
+        "| 时间 s | 内墙 | 处理 | 身体碰墙 | 接触 s | 外壁 s | 翅干涉 s | 提前侧移 | 起飞 | 清出 | 实吞 | 无碰绕行后实吞 |",
         "|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     results = {}
@@ -186,7 +186,7 @@ def summarize(file, records, pairs, treatments, title):
                 branch = [records[k, s, form, arm] for k, s in pairs]
                 z = cond[arm] = aggregate([q["clips"][i] for q in branch])
                 rows.append(
-                    f"| {end} | {word} | {labels[arm]} | {z['hit']} | {z['contact']/1000:.2f} | {z['rim']/1000:.2f} | {z['wing']:.2f} | {z['shift']} | {z['fly']} | {z['clear']} | {z['sip']} | {z['clean']} |"
+                    f"| {end} | {word} | {display[arm]} | {z['hit']} | {z['contact']/1000:.2f} | {z['rim']/1000:.2f} | {z['wing']:.2f} | {z['shift']} | {z['fly']} | {z['clear']} | {z['sip']} | {z['clean']} |"
                 )
                 if form != "empty" and arm != "intact":
                     diffs = [
