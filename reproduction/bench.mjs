@@ -134,16 +134,8 @@ function maturation(arm) {
   assert.ok(abs(initial - a.e - t.provisioned) < 1e-8 && abs(a.reserves.eggs - t.provisioned) < 1e-9)
   return { arm, hours: first == null ? null : first / 3600, ripe: t.ripe, energy: t.provisioned }
 }
-export function preload(a, t, mated, cut = {}) {
-  t.receive(mated ? 4000 : 0, mated ? 1 : 0, cut)
-  for (let i = 0; i < 7200 && t.tension < 1; i++) {
-    a.life++
-    t.advance(a, 1, cut)
-  }
-  assert.ok(t.uterus && t.tension === 1)
-  t.check()
-  return a.life
-}
+import { preload } from './presets.mjs'
+export { preload }
 function coupon(mated, mode) {
   const j = mode === 'sweet' ? 500 : 0
   const compliance = mode === 'rigid' ? 0.05 : mode === 'medium' ? 0.71 : 1

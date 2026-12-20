@@ -12,6 +12,7 @@ import { saveTree, restoreTree } from '../observe/world/checkpoint.mjs'
 import { revision as base } from '../habitat/checkpoint.mjs'
 import { mean } from '../motor/connect.mjs'
 import { release } from './mating.mjs'
+import { LocalCord } from './detachment.mjs'
 import { ReproductivePair } from './arena.mjs'
 const out = fileURLToPath(new URL('../results/reproduction/', import.meta.url))
 const digest = createHash('sha256').update(base)
@@ -29,12 +30,17 @@ for (const file of [
 ])
   digest.update(readFileSync(new URL(file, import.meta.url)))
 export const revision = digest.digest('hex')
+const motorHash = createHash('sha256').update(revision)
+for (const file of ['detachment.mjs', 'grip.json'])
+  motorHash.update(readFileSync(new URL(file, import.meta.url)))
+export const motorRevision = motorHash.digest('hex')
 const { abs, max, hypot, min } = Math
 const round = (x) => +x.toFixed(6)
-const columns =
+const originalColumns =
   'time x1 y1 z1 yaw1 x2 y2 z2 yaw2 energy1 energy2 water1 water2 visual P1 wing song vpoEN opening extrusion aSP22 terminal combs gap clasp seal crz cAMP CaMKII ssft tauCDN CDN release sperm stored used SP ovulin Lgr3 OA uterus load spsn sag pC1 oviIN oviEN oviDN bristles ppk premotor CMU_L CMU_R bend tipZ indent expulsion eggs'.split(
     ' ',
   )
+const localColumns = [...originalColumns, 'request', 'sensory', 'localGaba', 'localMotor']
 function point(w) {
   const a = w.male,
     f = w.female,
@@ -102,7 +108,8 @@ function point(w) {
     t.expulsion,
     t.eggs.length,
   ]
-  assert.equal(n.length, columns.length)
+  if (s instanceof LocalCord) n.push(s.request, s.sensory, s.localGaba, s.localMotor)
+  assert.equal(n.length, (s instanceof LocalCord ? localColumns : originalColumns).length)
   assert.ok(n.every(Number.isFinite))
   return n.map(round)
 }
@@ -126,17 +133,26 @@ function scene(key) {
   cfg.substrates = [{ x: 0, y: 0, r: 65, compliance: 1, sucrose: 0 }]
   return cfg
 }
-export async function run(key, arm, duration, smoke = false) {
+export async function run(key, arm, duration, smoke = false, local = false) {
+  const model = local ? motorRevision : revision
+  const columns = local ? localColumns : originalColumns
+  assert.ok(Number.isFinite(duration) && duration > 0)
+  assert.ok(/^[a-zA-Z0-9]+$/.test(arm))
   const cfg = scene(key)
   if (!['intact', 'separate', 'mid'].includes(arm)) cfg.cut[arm] = true
   const onset = arm === 'separate' ? 240 : arm === 'mid' ? 500 : Infinity
-  const tag = JSON.stringify([revision, key, arm, duration, cfg])
-  const id = 'continuous-' + key + '-' + arm
-  const home = process.env.CYBER_REPRO_CHECKPOINTS ?? join(tmpdir(), 'cyber-repro-' + revision.slice(0, 12))
+  const tag = JSON.stringify([model, key, arm, duration, cfg])
+  const id = 'continuous-' + (local ? 'motor-' : '') + key + '-' + arm
+  const home = process.env.CYBER_REPRO_CHECKPOINTS ?? join(tmpdir(), 'cyber-repro-' + model.slice(0, 12))
   const checkpoint = join(home, id + '.v8.gz')
   const file = join(out, id + '.json')
+  const createWorld = () => {
+    const w = new ReproductivePair(cfg)
+    if (local) w.male.reproductive.cord = new LocalCord()
+    return w
+  }
   const fresh = () => ({
-    w: new ReproductivePair(cfg),
+    w: createWorld(),
     history: [],
     first: {},
     peak: {},
@@ -157,7 +173,7 @@ export async function run(key, arm, duration, smoke = false) {
       if (e.code !== 'ENOENT') throw e
     }
     if (finished) {
-      assert.equal(finished.revision, revision)
+      assert.equal(finished.revision, model)
       assert.equal(finished.duration, duration)
       assert.deepEqual(finished.cfg, cfg)
       console.log('archived', id)
@@ -221,6 +237,12 @@ export async function run(key, arm, duration, smoke = false) {
     if (w.combs.grasp > 0.35) first.grasp ??= w.t
     if (v.population > 0.5) first.recruitment ??= w.t
     if (v.release > 0.5) first.release ??= w.t
+    if (local) {
+      if (v.request > 0.3) first.request ??= w.t
+      peak.local = max(peak.local ?? 0, v.localGaba)
+      peak.request = max(peak.request ?? 0, v.request)
+      if (n > 0 && !l.engaged) first.separated ??= w.t
+    }
     if (t.spermReceived > 0) first.sperm ??= w.t
     if (t.spermReceived > n) first.lastSperm = w.t
     if (t.stored > 0) first.stored ??= w.t
@@ -290,7 +312,7 @@ export async function run(key, arm, duration, smoke = false) {
   update()
   const r = {
     id,
-    revision,
+    revision: model,
     base,
     key,
     arm,
@@ -321,5 +343,11 @@ if (fileURLToPath(import.meta.url) === process.argv[1]) {
   const key = args[0] ?? 'develop',
     arm = args[1] ?? 'intact',
     smoke = args.includes('--smoke')
-  await run(key, arm, smoke ? 5 : Number(args[2] ?? 4500), smoke)
+  await run(
+    key,
+    arm,
+    smoke ? 5 : Number(args.slice(2).find((x) => !x.startsWith('--')) ?? 4500),
+    smoke,
+    args.includes('--local'),
+  )
 }

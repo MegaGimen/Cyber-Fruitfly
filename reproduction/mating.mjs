@@ -5,19 +5,8 @@ import { writeFile, rename } from 'node:fs/promises'
 import { ReproductivePair } from './arena.mjs'
 import { fileURLToPath } from 'node:url'
 const { max, abs, hypot } = Math
-export function release(distance, seed, offset = 0, angle = 0, arm = 'intact') {
-  const cut = arm === 'intact' || arm === 'separate' ? {} : { [arm]: true }
-  return {
-    seed,
-    cut,
-    food: [],
-    flies: [
-      { sex: 'M', x: -distance, y: offset, yaw: angle, energy: 0.89, water: 0.94 },
-      { sex: 'F', x: 0, y: 0, yaw: 0, energy: 0.86, water: 0.94 },
-    ],
-    female: { ripe: 3 },
-  }
-}
+import { release } from './presets.mjs'
+export { release }
 const cols =
   'time mx my fx fy P1 song sound open pC2 reject aSP22 terminalMN combs clasp pressure vCrz ssft outlet release gap alignment sperm fluid SP storage lost free maleE femaleE maleWater femaleWater CaMKII cAMP tauCDN suppression gain'.split(
     ' ',

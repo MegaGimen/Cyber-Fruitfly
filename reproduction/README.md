@@ -13,7 +13,8 @@ node --max-old-space-size=100 reproduction/bench.mjs --check
 node --max-old-space-size=100 reproduction/continuous.mjs develop intact --smoke
 node --max-old-space-size=100 reproduction/behavior.mjs
 node --max-old-space-size=100 reproduction/behavior.mjs --sites
-node --max-old-space-size=100 reproduction/continuous.mjs develop intact 4500
+node --max-old-space-size=110 reproduction/continuous.mjs develop intact 4500
+node --max-old-space-size=110 reproduction/continuous.mjs heldA intact 4500 --local
 ```
 
 前两条核对钳制结果及短时状态树。后两类长测将结果写入 `results/reproduction`。短窗组使用 `--resume` 从最近完成的个体续跑。完整试验每 120 仿真秒保存本机状态树，文件夹由 `CYBER_REPRO_CHECKPOINTS` 或系统临时目录决定。再次运行同一命令时自动核对版本、参数、Node 版本及数据完整性，只解码自己生成的检查点。已经完成的个体保留原件，重新独立复现宜使用另一个干净的工作树。
@@ -21,6 +22,7 @@ node --max-old-space-size=100 reproduction/continuous.mjs develop intact 4500
 - `bench.mjs` 研究固定输入下的机制。没有把这些钳制值传入自由个体。
 - `behavior.mjs` 的求偶组全程自由运动。选址组的初始卵由恒定营养的独立器官实验产生。它只检验该给定生理状态下的后续运动和落卵。
 - `continuous.mjs` 给出同一对成虫的接触历史、激素、神经群和物质守恒。用 `separate` 与 `mid` 替换 `intact` 可在预定时刻施加机械分离。时间并不发送给神经回路。
+- `--local` 把终止信号和局部松开反射分开。默认的线性版本仍可复查受困情况。[固定间距对照与 30 秒受试组](../results/reproduction/release.md)另列。
 - `mating.mjs --dev --aggregate` 用于检查早期标量腹部模型。原始记录另包含当时输出的累计未满足流量。已修改累加器，不再为耗尽的器官积攒待释放量。
 
 ## 重新提取
@@ -42,6 +44,7 @@ python3 tools/data.py
 python3 native_fly/build.py
 python3 reproduction/extract_male.py
 python3 reproduction/extract_abdominal.py --check
+python3 reproduction/extract_grip.py --check
 ```
 
 前一文件放在 `connectome-fly-closedloop/neuron-properties.feather`，后一文件在 `vnc-connectome/downloads/traced-connections.csv`。MANC、BANC、FAFB、MaleCNS 的 ID 空间彼此独立。MANC 的跨标本对照仅使用明确一对一的对应，缺失和多对一情况写入 `abdominal.json`。文件内的配对同源编号是不同标本上的候选，不是额外的突触。

@@ -458,9 +458,9 @@
 
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
-| 9.34 | 配对协调研究 | [Neural circuitry coordinating male copulation](https://doi.org/10.7554/elife.20713) | Pavlou HJ · 2016 · Elife |
-| 9.34 | Piezo 实验 | [Piezo-mediated mechanosensation contributes to stabilizing copulation posture and reproductive success in Drosophila males](https://doi.org/10.1016/j.isci.2023.106617) | Yamanouchi HM · 2023 · iScience |
-| 9.34 | 雄性机械感觉研究 | [Mechanosensory feedback circuits for copulation control in Drosophila males](https://doi.org/10.1016/j.cub.2026.08.052) | Wang M · 2026 · Curr Biol |
+| 9.34、9.36 | 配对协调研究 | [Neural circuitry coordinating male copulation](https://doi.org/10.7554/elife.20713) | Pavlou HJ · 2016 · Elife |
+| 9.34、9.36 | Piezo 实验 | [Piezo-mediated mechanosensation contributes to stabilizing copulation posture and reproductive success in Drosophila males](https://doi.org/10.1016/j.isci.2023.106617) | Yamanouchi HM · 2023 · iScience |
+| 9.34、9.36 | 雄性机械感觉研究 | [Mechanosensory feedback circuits for copulation control in Drosophila males](https://doi.org/10.1016/j.cub.2026.08.052) | Wang M · 2026 · Curr Biol |
 | 9.34 | CaMKII 的分钟级变化 | [CaMKII Measures the Passage of Time to Coordinate Behavior and Motivational State](https://doi.org/10.1016/j.neuron.2019.10.018) | Thornquist SC · 2020 · Neuron |
 | 9.34 | cAMP 与群体反馈 | [Biochemical evidence accumulates across neurons to drive a network-level eruption](https://doi.org/10.1016/j.molcel.2020.12.029) | Thornquist SC · 2021 · Molecular Cell |
 
