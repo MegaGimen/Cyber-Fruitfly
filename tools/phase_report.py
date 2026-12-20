@@ -173,8 +173,11 @@ def main():
             and x["frequency"] == y["frequency"]
         )
         assert abs(y["phase"] - x["phase"] - pi) < 1e-9
-    new = scores("独立初态与四种相位", batch(True))
-    data = [prev, old, new]
+    supplement = "--counter" in sys.argv
+    data = [prev, old]
+    if not supplement:
+        new = scores("独立初态与四种相位", batch(True))
+        data.append(new)
     out = [
         "# 横移障碍的配对结果",
         "",
@@ -186,6 +189,11 @@ def main():
         "",
         "表中并排的三个数依次为完整、原版、遮住墙面。破折号表示没有出现事件。首碰和首吞为实际 10 ms 事件时刻。",
     ]
+    if supplement:
+        out[0] = "# 只把横移墙提前半个周期"
+        out[
+            2
+        ] = "[事前方案](../../motion/PHASES.md) · [原相位](moving.md) · [相位加 π 的全部记录](counter-phase.json) · [逐对复核](counter-pairs.json)"
     for z in data:
         out.extend(document(z))
     out += [
@@ -206,6 +214,24 @@ def main():
         ]
         assert sum(c) == 6
         out.append("| " + label + " | " + " | ".join(map(str, c)) + " |")
+    if supplement:
+        out += [
+            "",
+            "在原相位与加 π 的同六个起点中，视觉组和遮挡组都有三次在对方碰撞时成功，出现有利结果的相位完全相反。加 π 后有一对是原版和遮挡都发生碰撞、完整组成功。这一组用于定位原因，三个种子不能当成十二个独立初态。不能从中推断在其他相位普遍有利。",
+            "",
+            "可在浏览器从同一个初态 95387 对照[原相位](https://megagimen.github.io/Cyber-Fruitfly/obstacle.html?seed=95387&phase=0)、[相位加 π](https://megagimen.github.io/Cyber-Fruitfly/obstacle.html?seed=95387&phase=2)与[后者遮挡](https://megagimen.github.io/Cyber-Fruitfly/obstacle.html?seed=95387&phase=2&arm=occluded)。左右键步进。",
+            "",
+            "复核用 `python3 tools/phase_report.py --counter --check`。其他两个种子的四种相位独立判读。",
+        ]
+        assert prev["counts"]["better"] == old["counts"]["reverse"] == 0
+        assert prev["counts"]["reverse"] == old["counts"]["better"] == 3
+        assert old["counts"]["priorHit"] == 1
+        write(
+            "counter-pairs.json", json.dumps(data, indent=2, ensure_ascii=False) + "\n"
+        )
+        write("counter.md", "\n".join(out) + "\n")
+        print([d["counts"] for d in data])
+        return
     a, b = [new["stats"][k] for k in ("intact", "occluded")]
     q = new["counts"]
     more = (
