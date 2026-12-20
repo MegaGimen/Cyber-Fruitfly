@@ -1,0 +1,1446 @@
+{
+  "missing": [],
+  "pairs": [
+    {
+      "seed": 314159,
+      "side": 1,
+      "ms": 1040,
+      "scores": {
+        "intact": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": true
+        },
+        "occluded": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0.29,
+          "reverse": false
+        },
+        "deafferent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": true
+        },
+        "absent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": 940,
+          "success": true,
+          "slowed": true,
+          "wing": 0,
+          "reverse": false
+        },
+        "maskedAbsent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": 940,
+          "success": true,
+          "slowed": true,
+          "wing": 0,
+          "reverse": false
+        }
+      },
+      "diff": 23.91766467577167,
+      "win": false,
+      "loss": false
+    },
+    {
+      "seed": 314159,
+      "side": -1,
+      "ms": 1040,
+      "scores": {
+        "intact": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": false
+        },
+        "occluded": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0.29,
+          "reverse": false
+        },
+        "deafferent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": false
+        },
+        "absent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": 940,
+          "success": true,
+          "slowed": true,
+          "wing": 0,
+          "reverse": false
+        },
+        "maskedAbsent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": 940,
+          "success": true,
+          "slowed": true,
+          "wing": 0,
+          "reverse": false
+        }
+      },
+      "diff": 17.884565264409513,
+      "win": false,
+      "loss": false
+    },
+    {
+      "seed": 271828,
+      "side": 1,
+      "ms": 1300,
+      "scores": {
+        "intact": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": false
+        },
+        "occluded": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0.38,
+          "reverse": false
+        },
+        "deafferent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": false
+        },
+        "absent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": true
+        },
+        "maskedAbsent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": true
+        }
+      },
+      "diff": 19.93128837955671,
+      "win": false,
+      "loss": false
+    },
+    {
+      "seed": 271828,
+      "side": -1,
+      "ms": 1300,
+      "scores": {
+        "intact": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": true
+        },
+        "occluded": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0.5,
+          "reverse": false
+        },
+        "deafferent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": true
+        },
+        "absent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": true
+        },
+        "maskedAbsent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": true
+        }
+      },
+      "diff": 23.512600116868857,
+      "win": false,
+      "loss": false
+    },
+    {
+      "seed": 141421,
+      "side": 1,
+      "ms": 1140,
+      "scores": {
+        "intact": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": false
+        },
+        "occluded": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0.11,
+          "reverse": false
+        },
+        "deafferent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": false
+        },
+        "absent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": 820,
+          "success": true,
+          "slowed": true,
+          "wing": 0,
+          "reverse": false
+        },
+        "maskedAbsent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": 820,
+          "success": true,
+          "slowed": true,
+          "wing": 0,
+          "reverse": false
+        }
+      },
+      "diff": 10.422307785061127,
+      "win": false,
+      "loss": false
+    },
+    {
+      "seed": 141421,
+      "side": -1,
+      "ms": 1140,
+      "scores": {
+        "intact": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": false
+        },
+        "occluded": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0.38,
+          "reverse": false
+        },
+        "deafferent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": false
+        },
+        "absent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": 820,
+          "success": true,
+          "slowed": true,
+          "wing": 0,
+          "reverse": false
+        },
+        "maskedAbsent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": 820,
+          "success": true,
+          "slowed": true,
+          "wing": 0,
+          "reverse": false
+        }
+      },
+      "diff": 12.609363105113975,
+      "win": false,
+      "loss": false
+    },
+    {
+      "seed": 173205,
+      "side": 1,
+      "ms": 710,
+      "scores": {
+        "intact": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": true
+        },
+        "occluded": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": false
+        },
+        "deafferent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": true
+        },
+        "absent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": false
+        },
+        "maskedAbsent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": false
+        }
+      },
+      "diff": 30.750572471162933,
+      "win": false,
+      "loss": false
+    },
+    {
+      "seed": 173205,
+      "side": -1,
+      "ms": 710,
+      "scores": {
+        "intact": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": true
+        },
+        "occluded": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": false
+        },
+        "deafferent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": true
+        },
+        "absent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": false
+        },
+        "maskedAbsent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": false
+        }
+      },
+      "diff": 34.25844627173342,
+      "win": false,
+      "loss": false
+    },
+    {
+      "seed": 223607,
+      "side": 1,
+      "ms": 950,
+      "scores": {
+        "intact": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": true
+        },
+        "occluded": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0.24,
+          "reverse": false
+        },
+        "deafferent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": true
+        },
+        "absent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": 1020,
+          "success": true,
+          "slowed": true,
+          "wing": 0,
+          "reverse": false
+        },
+        "maskedAbsent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": 1020,
+          "success": true,
+          "slowed": true,
+          "wing": 0,
+          "reverse": false
+        }
+      },
+      "diff": 27.544434590228324,
+      "win": false,
+      "loss": false
+    },
+    {
+      "seed": 223607,
+      "side": -1,
+      "ms": 950,
+      "scores": {
+        "intact": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": true
+        },
+        "occluded": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0.29,
+          "reverse": false
+        },
+        "deafferent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": true
+        },
+        "absent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": 1020,
+          "success": true,
+          "slowed": true,
+          "wing": 0,
+          "reverse": false
+        },
+        "maskedAbsent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": 1020,
+          "success": true,
+          "slowed": true,
+          "wing": 0,
+          "reverse": false
+        }
+      },
+      "diff": 21.135188297340957,
+      "win": false,
+      "loss": false
+    },
+    {
+      "seed": 244949,
+      "side": 1,
+      "ms": 980,
+      "scores": {
+        "intact": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": true
+        },
+        "occluded": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0.52,
+          "reverse": false
+        },
+        "deafferent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": true
+        },
+        "absent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": 820,
+          "success": true,
+          "slowed": true,
+          "wing": 0,
+          "reverse": false
+        },
+        "maskedAbsent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": 820,
+          "success": true,
+          "slowed": true,
+          "wing": 0,
+          "reverse": false
+        }
+      },
+      "diff": 25.36517217617859,
+      "win": false,
+      "loss": false
+    },
+    {
+      "seed": 244949,
+      "side": -1,
+      "ms": 980,
+      "scores": {
+        "intact": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": true
+        },
+        "occluded": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0.52,
+          "reverse": false
+        },
+        "deafferent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": true
+        },
+        "absent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": 820,
+          "success": true,
+          "slowed": true,
+          "wing": 0,
+          "reverse": false
+        },
+        "maskedAbsent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": 820,
+          "success": true,
+          "slowed": true,
+          "wing": 0,
+          "reverse": false
+        }
+      },
+      "diff": 26.390822026363143,
+      "win": false,
+      "loss": false
+    },
+    {
+      "seed": 264575,
+      "side": 1,
+      "ms": 700,
+      "scores": {
+        "intact": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": true
+        },
+        "occluded": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": false
+        },
+        "deafferent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": true
+        },
+        "absent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": true
+        },
+        "maskedAbsent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": true
+        }
+      },
+      "diff": 37.3425721971591,
+      "win": false,
+      "loss": false
+    },
+    {
+      "seed": 264575,
+      "side": -1,
+      "ms": 700,
+      "scores": {
+        "intact": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": true
+        },
+        "occluded": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": true
+        },
+        "deafferent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": true
+        },
+        "absent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": true
+        },
+        "maskedAbsent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": true
+        }
+      },
+      "diff": 29.783426349846508,
+      "win": false,
+      "loss": false
+    },
+    {
+      "seed": 282843,
+      "side": 1,
+      "ms": 770,
+      "scores": {
+        "intact": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": true
+        },
+        "occluded": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0.25,
+          "reverse": false
+        },
+        "deafferent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": true
+        },
+        "absent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": 970,
+          "success": true,
+          "slowed": true,
+          "wing": 0,
+          "reverse": false
+        },
+        "maskedAbsent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": 970,
+          "success": true,
+          "slowed": true,
+          "wing": 0,
+          "reverse": false
+        }
+      },
+      "diff": 26.747827012814245,
+      "win": false,
+      "loss": false
+    },
+    {
+      "seed": 282843,
+      "side": -1,
+      "ms": 770,
+      "scores": {
+        "intact": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": true
+        },
+        "occluded": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": 970,
+          "success": true,
+          "slowed": true,
+          "wing": 0,
+          "reverse": false
+        },
+        "deafferent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": true
+        },
+        "absent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": 970,
+          "success": true,
+          "slowed": true,
+          "wing": 0,
+          "reverse": false
+        },
+        "maskedAbsent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": 970,
+          "success": true,
+          "slowed": true,
+          "wing": 0,
+          "reverse": false
+        }
+      },
+      "diff": 26.471699892691277,
+      "win": false,
+      "loss": false
+    },
+    {
+      "seed": 316228,
+      "side": 1,
+      "ms": 1100,
+      "scores": {
+        "intact": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": false
+        },
+        "occluded": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0.57,
+          "reverse": false
+        },
+        "deafferent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": false
+        },
+        "absent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": 2000,
+          "success": true,
+          "slowed": true,
+          "wing": 0,
+          "reverse": false
+        },
+        "maskedAbsent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": 2000,
+          "success": true,
+          "slowed": true,
+          "wing": 0,
+          "reverse": false
+        }
+      },
+      "diff": 18.590176518702258,
+      "win": false,
+      "loss": false
+    },
+    {
+      "seed": 316228,
+      "side": -1,
+      "ms": 1100,
+      "scores": {
+        "intact": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": true
+        },
+        "occluded": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": false
+        },
+        "deafferent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": true
+        },
+        "absent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": 2000,
+          "success": true,
+          "slowed": true,
+          "wing": 0,
+          "reverse": false
+        },
+        "maskedAbsent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": 2000,
+          "success": true,
+          "slowed": true,
+          "wing": 0,
+          "reverse": false
+        }
+      },
+      "diff": 14.282346605358343,
+      "win": false,
+      "loss": false
+    },
+    {
+      "seed": 331662,
+      "side": 1,
+      "ms": 740,
+      "scores": {
+        "intact": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": true
+        },
+        "occluded": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": true
+        },
+        "deafferent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": true
+        },
+        "absent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": true
+        },
+        "maskedAbsent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": true
+        }
+      },
+      "diff": 11.805991687881145,
+      "win": false,
+      "loss": false
+    },
+    {
+      "seed": 331662,
+      "side": -1,
+      "ms": 740,
+      "scores": {
+        "intact": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": true
+        },
+        "occluded": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": true
+        },
+        "deafferent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": true
+        },
+        "absent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": true
+        },
+        "maskedAbsent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": true
+        }
+      },
+      "diff": 8.930239746941004,
+      "win": false,
+      "loss": false
+    },
+    {
+      "seed": 346410,
+      "side": 1,
+      "ms": 1000,
+      "scores": {
+        "intact": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": true
+        },
+        "occluded": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0.7,
+          "reverse": false
+        },
+        "deafferent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": true
+        },
+        "absent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": 790,
+          "success": true,
+          "slowed": true,
+          "wing": 0,
+          "reverse": false
+        },
+        "maskedAbsent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": 790,
+          "success": true,
+          "slowed": true,
+          "wing": 0,
+          "reverse": false
+        }
+      },
+      "diff": 28.6452737685921,
+      "win": false,
+      "loss": false
+    },
+    {
+      "seed": 346410,
+      "side": -1,
+      "ms": 1000,
+      "scores": {
+        "intact": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": true
+        },
+        "occluded": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0.7,
+          "reverse": false
+        },
+        "deafferent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": true
+        },
+        "absent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": 790,
+          "success": true,
+          "slowed": true,
+          "wing": 0,
+          "reverse": false
+        },
+        "maskedAbsent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": 790,
+          "success": true,
+          "slowed": true,
+          "wing": 0,
+          "reverse": false
+        }
+      },
+      "diff": 29.01453959117849,
+      "win": false,
+      "loss": false
+    },
+    {
+      "seed": 360555,
+      "side": 1,
+      "ms": 1100,
+      "scores": {
+        "intact": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": false
+        },
+        "occluded": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0.43,
+          "reverse": false
+        },
+        "deafferent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": false
+        },
+        "absent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": false,
+          "wing": 0,
+          "reverse": false
+        },
+        "maskedAbsent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": false,
+          "wing": 0,
+          "reverse": false
+        }
+      },
+      "diff": 29.273108788049935,
+      "win": false,
+      "loss": false
+    },
+    {
+      "seed": 360555,
+      "side": -1,
+      "ms": 1100,
+      "scores": {
+        "intact": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": true
+        },
+        "occluded": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0.05,
+          "reverse": false
+        },
+        "deafferent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": true,
+          "wing": 0,
+          "reverse": true
+        },
+        "absent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": false,
+          "wing": 0,
+          "reverse": false
+        },
+        "maskedAbsent": {
+          "hit": null,
+          "other": null,
+          "land": null,
+          "clear": null,
+          "success": false,
+          "slowed": false,
+          "wing": 0,
+          "reverse": false
+        }
+      },
+      "diff": 26.860256720483587,
+      "win": false,
+      "loss": false
+    }
+  ],
+  "passed": false
+}
