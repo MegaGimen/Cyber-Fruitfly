@@ -105,6 +105,7 @@ export class SleepCircuit {
     const acute = max(
       mechanical,
       clamp(input.alarm ?? 0),
+      clamp(input.monoamine ?? 0),
       clamp(input.motion ?? 0),
       clamp(input.contact ?? 0),
     )

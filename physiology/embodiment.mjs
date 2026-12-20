@@ -1,3 +1,4 @@
+import { Arousal } from './arousal.mjs'
 import { SleepCircuit, daytime } from './sleep.mjs'
 import { vitalState, stress, sensitivity, die } from './vital.mjs'
 const { max, min } = Math
@@ -6,6 +7,7 @@ export function bindLife(w, a, cfg) {
   const clock = cfg.clock ?? {}
   a.zeitgeber = (clock.zeitgeber ?? 0) * 3600
   a.sleep = new SleepCircuit(clock)
+  if (cfg.arousal) a.arousal = new Arousal((w.seed ^ Math.imul(0x9e3779b9, a.id)) >>> 0, a.sex)
   if (clock.preDays) {
     if (!Number.isInteger(clock.preDays) || clock.preDays < 0 || clock.preDays > 30)
       throw RangeError('昼夜预适应范围错误')
@@ -38,6 +40,7 @@ export function rhythm(w, a, s, dt) {
       hunger,
       thirst: s.thirst,
       alarm: arousal,
+      monoamine: a.arousal?.step(dt, light, w.cut) ?? 0,
       motion,
       vibration: max(s.vibration ?? 0, w.vibration ?? 0, Number(w.t < (w.shakeUntil ?? 0))),
       contact: max(s.sweet ?? 0, (s.waterFoot ?? 0) * s.thirst),

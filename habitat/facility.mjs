@@ -5,6 +5,7 @@ export function integrate(cfg, options = {}) {
     ...cfg,
     integrated: true,
     osmotic: true,
+    arousal: true,
     restingContact: true,
     blackout: true,
     modulation: 0.75,

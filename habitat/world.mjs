@@ -85,7 +85,7 @@ export class Habitat extends World {
     a.thermal = thermalBody(a, this.env.temperature)
     hydration(a.thermal, water)
     reserves(a)
-    bindLife(this, a, { clock })
+    bindLife(this, a, { clock, arousal: this.cfg.arousal })
     a.mech = new Mechanics(this.cut)
     if (this.cfg.integrated) {
       a.thorax = new ThoraxTransfer()

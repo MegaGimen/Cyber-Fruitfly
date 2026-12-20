@@ -9,6 +9,7 @@ export class Monitor {
     this.hold = this.maxHold = this.maxSurface = 0
     this.firstAir = this.lastAir = this.firstSit = this.firstWake = null
     this.peak = this.airPower = this.contactTime = 0
+    this.longestQuiet = 0
     this.maxWater = 0
     this.minWater = 1
     this.eventTimes = []
@@ -23,6 +24,7 @@ export class Monitor {
       t = a.thorax,
       b = a.brain,
       h = a.thermal
+    this.longestQuiet = max(this.longestQuiet, a.sleep.quiet)
     this.peak = max(this.peak, t?.air.total ?? 0)
     this.peakC = max(h.thorax, this.peakC)
     this.lowC = min(h.thorax, this.lowC)

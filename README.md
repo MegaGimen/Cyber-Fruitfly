@@ -4,6 +4,12 @@
 
 [启动观察室](https://megagimen.github.io/Cyber-Fruitfly/) · [自选飞行冲击](https://megagimen.github.io/Cyber-Fruitfly/physics.html?trial=lab) · [身体物理回放](https://megagimen.github.io/Cyber-Fruitfly/physics.html) · [激素干预](https://megagimen.github.io/Cyber-Fruitfly/hormones.html) · [条件化实验](https://megagimen.github.io/Cyber-Fruitfly/learning.html)
 
+## 能自己飞、落地再起飞吗？
+
+[连续飞行和着陆](results/habitat/flight.md) · [爬墙与负荷反馈](results/life/incline.md) · [从墙面离地](results/life/peel.md) · [长时模型的误差](results/habitat/agreement.md)
+
+用 6 个留出初态和 2 种风况做 12 场 75 秒小室试验，每场都出现了至少一次持续飞行、减速、伸足、落地承重和复飞。这个结果来自带飞行肌放电的长时求解器。滚转和翻身另外用关节身体测试。两者的局限见生存清单。
+
 ## 能记住刚才的食源吗？
 
 [连续摄入、奖赏反转和消退](results/habitat/memory.md) · [跨昼夜的初试与失败](results/habitat/) · [感官对照](results/life/sensory.json)

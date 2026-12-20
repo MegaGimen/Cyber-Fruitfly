@@ -151,6 +151,7 @@ export function summary(w) {
     stock: w.food,
     flies: w.flies.map((a) => ({
       ...a.stats,
+      arousalPulses: a.arousal?.pulses,
       cleaning: a.clean
         ? {
             head: a.clean.head,

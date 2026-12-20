@@ -2,7 +2,7 @@
 
 [实验记录](../../essay.md) · [运行方式](../../observe/WORLD.md) · [全部结果](README.md) · [书目数据](references.json)
 
-按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 199 条，包括 192 份期刊条目、4 份预印本、1 份经评议的预印本、1 份学位论文、1 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
+按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 207 条，包括 200 份期刊条目、4 份预印本、1 份经评议的预印本、1 份学位论文、1 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
 
 题录在 2026 年 12 月按原链接核对，使用了 [PubMed](https://pubmed.ncbi.nlm.nih.gov/)、[Crossref](https://www.crossref.org/)、[DataCite](https://datacite.org/)及学位论文首页。同一论文的网上首发年和卷期年份可能不同。预印本按所引用的版本标注。网站、代码仓库和另列的补充文件可从正文直接打开。此表限于本项目实际引用的资料。
 
@@ -152,7 +152,7 @@
 
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
-| 8 | Vaxenburg 等的全身物理模型 | [Whole-body physics simulation of fruit fly locomotion](https://doi.org/10.1038/s41586-025-09029-4) | Vaxenburg R · 2025 · Nature |
+| 8、9.25 | Vaxenburg 等的全身物理模型 | [Whole-body physics simulation of fruit fly locomotion](https://doi.org/10.1038/s41586-025-09029-4) | Vaxenburg R · 2025 · Nature |
 
 ## 8.1　为什么去掉姿态辅助会翻倒
 
@@ -399,3 +399,21 @@
 | 9.24 | 离子转运肽 ITP | [The thirsty fly: Ion transport peptide (ITP) is a novel endocrine regulator of water homeostasis in Drosophila](https://doi.org/10.1371/journal.pgen.1007618) | Gáliková M · 2018 · PLoS Genet |
 | 9.24 | 高糖和饮水实验 | [Sugar-Induced Obesity and Insulin Resistance Are Uncoupled from Shortened Survival in Drosophila](https://doi.org/10.1016/j.cmet.2020.02.016) | van Dam E · 2020 · Cell Metab |
 | 9.24 | NPFR 和雄性觅水研究 | [A Single NPFR Neuropeptide F Receptor Neuron That Regulates Thirst Behaviors in Drosophila](https://doi.org/10.1523/eneuro.0259-25.2025) | Orozco Ramirez D · 2025 · eNeuro |
+
+## 9.26　分区清洁的长时近似
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.26 | ANP 刚毛持续偏转实验 | [Adaptation and fatigue of a mechanosensory neuron in wild-type Drosophila and in memory mutants](https://doi.org/10.1523/jneurosci.10-02-00491.1990) | Corfas G · 1990 · J Neurosci |
+| 9.26 | 清洁序列研究 | [Drosophila melanogaster grooming possesses syntax with distinct rules at different temporal scales](https://doi.org/10.1371/journal.pcbi.1007105) | Mueller JM · 2019 · PLoS Comput Biol |
+
+## 9.28　睡眠分段与重新获得感官反馈
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.28 | 休息段统计研究 | [Quantitative investigation reveals distinct phases in Drosophila sleep](https://doi.org/10.1038/s42003-021-01883-y) | Xu X · 2021 · Commun Biol |
+| 9.28 | 概率分析 | [Covert sleep-related biological processes are revealed by probabilistic analysis in Drosophila](https://doi.org/10.1073/pnas.1917573117) | Wiggin TD · 2020 · Proc Natl Acad Sci U S A |
+| 9.28 | 唤醒相关多巴胺细胞 | [Two dopaminergic neurons signal to the dorsal fan-shaped body to promote wakefulness in Drosophila](https://doi.org/10.1016/j.cub.2012.09.008) | Liu Q · 2012 · Curr Biol |
+| 9.28 | 睡眠开关研究 | [Operation of a homeostatic sleep switch](https://doi.org/10.1038/nature19055) | Pimentel D · 2016 · Nature |
+| 9.28 | Hulse 等图 48–50 | [A connectome of the Drosophila central complex reveals network motifs suitable for flexible navigation and context-dependent action selection](https://doi.org/10.7554/elife.66039) | Hulse BK · 2021 · Elife |
+| 9.28 | 异质性研究 | [The dorsal fan-shaped body is a neurochemically heterogeneous sleep-regulating center in Drosophila](https://doi.org/10.1371/journal.pbio.3003014) | Jones JD · 2025 · PLoS Biol |
