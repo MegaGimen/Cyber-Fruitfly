@@ -2,7 +2,7 @@
 
 [实验记录](../../essay.md) · [运行方式](../../observe/WORLD.md) · [全部结果](README.md) · [书目数据](references.json)
 
-按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 207 条，包括 200 份期刊条目、4 份预印本、1 份经评议的预印本、1 份学位论文、1 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
+按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 211 条，包括 204 份期刊条目、4 份预印本、1 份经评议的预印本、1 份学位论文、1 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
 
 题录在 2026 年 12 月按原链接核对，使用了 [PubMed](https://pubmed.ncbi.nlm.nih.gov/)、[Crossref](https://www.crossref.org/)、[DataCite](https://datacite.org/)及学位论文首页。同一论文的网上首发年和卷期年份可能不同。预印本按所引用的版本标注。网站、代码仓库和另列的补充文件可从正文直接打开。此表限于本项目实际引用的资料。
 
@@ -72,7 +72,7 @@
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
 | 4.1、9.19 | 双侧嗅觉实验 | [Asymmetric neurotransmitter release enables rapid odour lateralization in Drosophila](https://doi.org/10.1038/nature11747) | Gaudry Q · 2012 · Nature |
-| 4.1 | 下行神经元记录 | [Neural circuit mechanisms for steering control in walking Drosophila](https://doi.org/10.7554/elife.102230) | Rayshubskiy A · 2025 · eLife |
+| 4.1、9.29 | 下行神经元记录 | [Neural circuit mechanisms for steering control in walking Drosophila](https://doi.org/10.7554/elife.102230) | Rayshubskiy A · 2025 · eLife |
 
 ## 4.2　加入风以后
 
@@ -225,7 +225,7 @@
 | 9.4 | 触角与视觉联合调速 | [Flying Drosophila stabilize their vision-based velocity controller by sensing wind with their antennae](https://doi.org/10.1073/pnas.1323529111) | Fuller SB · 2014 · PNAS |
 | 9.4 | 主动触角定位 | [Active antennal movements in Drosophila can tune wind encoding](https://doi.org/10.1016/j.cub.2023.01.020) | Suver MP · 2023 · Current Biology |
 | 9.4 | 飞行时的机械感觉 | [Multisensory integration for active mechanosensation in Drosophila flight](https://doi.org/10.1016/j.cub.2025.11.029) | Mills KM · 2026 · Current Biology |
-| 9.4、9.15 | 水分实验 | [Cuticular hydrocarbons promote desiccation resistance by preventing transpiration in Drosophila melanogaster](https://doi.org/10.1242/jeb.247752) | Nayal K · 2024 · Journal of Experimental Biology |
+| 9.4、9.15、9.29 | 水分实验 | [Cuticular hydrocarbons promote desiccation resistance by preventing transpiration in Drosophila melanogaster](https://doi.org/10.1242/jeb.247752) | Nayal K · 2024 · Journal of Experimental Biology |
 | 9.4、9.19 | 气味导航实验 | [Neural dynamics for working memory and evidence integration during olfactory navigation in Drosophila](https://doi.org/10.1038/s41467-026-75945-2) | Kathman ND · 2026 · Nature Communications |
 
 ## 9.5　取食、同伴接触、清洁和翻身
@@ -383,7 +383,7 @@
 
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
-| 9.22 | 碰撞几何研究 | [Neural mechanisms to exploit positional geometry for collision avoidance](https://doi.org/10.1016/j.cub.2022.04.023) | Tanaka R · 2022 · Curr Biol |
+| 9.22、9.31 | 碰撞几何研究 | [Neural mechanisms to exploit positional geometry for collision avoidance](https://doi.org/10.1016/j.cub.2022.04.023) | Tanaka R · 2022 · Curr Biol |
 | 9.22 | 障碍诱发后退研究 | [Neuronal control of Drosophila walking direction](https://doi.org/10.1126/science.1249964) | Bidaye SS · 2014 · Science |
 
 ## 9.23　从胸部神经放电到离地和触地
@@ -417,3 +417,17 @@
 | 9.28 | 睡眠开关研究 | [Operation of a homeostatic sleep switch](https://doi.org/10.1038/nature19055) | Pimentel D · 2016 · Nature |
 | 9.28 | Hulse 等图 48–50 | [A connectome of the Drosophila central complex reveals network motifs suitable for flexible navigation and context-dependent action selection](https://doi.org/10.7554/elife.66039) | Hulse BK · 2021 · Elife |
 | 9.28 | 异质性研究 | [The dorsal fan-shaped body is a neurochemically heterogeneous sleep-regulating center in Drosophila](https://doi.org/10.1371/journal.pbio.3003014) | Jones JD · 2025 · PLoS Biol |
+
+## 9.29　走动时的方向波动与局部湿度
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.29 | 行走气味追踪研究，图 4 | [Walking Drosophila navigate complex plumes using stochastic decisions biased by the timing of odor encounters](https://doi.org/10.7554/elife.57524) | Demir M · 2020 · Elife |
+| 9.29 | 另一项自由行走研究，图 8 | [Visual and motor signatures of locomotion dynamically shape a population code for feature detection in Drosophila](https://doi.org/10.7554/elife.82587) | Turner MH · 2022 · Elife |
+
+## 9.30　换源、消化与餐次
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.30 | 自由摄食研究 | [Prandiology of Drosophila and the CAFE assay](https://doi.org/10.1073/pnas.0702726104) | Ja WW · 2007 · Proc Natl Acad Sci U S A |
+| 9.30 | 手动供液试验 | [A quantitative feeding assay in adult Drosophila reveals rapid modulation of food ingestion by its nutritional value](https://doi.org/10.1186/s13041-015-0179-x) | Qi W · 2015 · Mol Brain |

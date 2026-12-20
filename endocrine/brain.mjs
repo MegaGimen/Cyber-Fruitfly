@@ -249,8 +249,9 @@ export class Brain{
   const odorGuide=m?.flight?.history?pursuitMix(this,wind,cut,true):this.food*tanh((m?2120:560)*this.olf)*(1-.62*persistence)+steering
   const orientation=live(cut,'DNa02')*(recall+home+odorGuide+this.goal*this.visual-this.dm5Turn)
   const explore=this.wander*1.34*exp(-5*(this.food+this.goal))
+  const spontaneous=this.tonicNoise?.step(s,dt,cut)??0
   const direction=m
-   ? (orientation*m.steerGain+(cut.DNa02?0:m.turn+1.45*m.sugarTurn)+m.explore)*(1-abs(avoid))+1.55*avoid
+   ? (orientation*m.steerGain+spontaneous+(cut.DNa02?0:m.turn+1.45*m.sugarTurn)+m.explore)*(1-abs(avoid))+1.55*avoid
    : orientation*(1-abs(avoid))+1.4*avoid+explore
   lp('turnL',rectify(direction),.028);lp('turnR',rectify(-direction),.028)
   this.steer=tanh(this.turnL-this.turnR)

@@ -7,6 +7,7 @@ import { Recovery } from '../../motor/recovery.mjs'
 import { Grasp } from '../../motor/grasp.mjs'
 import {Attachment} from '../../motor/attachment.mjs'
 import { FeedbackGrip } from '../../motor/traction.mjs'
+import { Fluctuation } from '../../motor/reorient.mjs'
 import { WaterDemand } from '../../motor/thirst.mjs'
 import { LocalSearch } from '../../motor/local-search.mjs'
 import { OdorHistory } from '../../motor/odor-history.mjs'
@@ -172,6 +173,7 @@ export class Embodiment {
       a.brain.environment.flight = Object.assign(new Initiation(), cfg.launch)
       if (cfg.history) a.brain.environment.flight.history = new OdorHistory()
       if (cfg.spatial) a.brain.searchMap = new LocalSearch(!w.cut.noPFNBalance)
+      if(cfg.fluctuation)a.brain.tonicNoise=new Fluctuation(cfg.seed??w.seed,a.id)
       if(cfg.osmotic)a.demand=new WaterDemand()
       if (a.cord && w.cut.slowPAM) {
         a.brain.environment.flight.maintenance = new FlightModulation(
@@ -232,7 +234,7 @@ export class Embodiment {
       this.volatiles?.obstruct(w.boxes)
     }
     this.volatiles?.advance(env, dt)
-    for (const a of w.flies) if(a.alive){ heat(a, env, w.cut); guard(w,a,dt) }
+    for (const a of w.flies) if(a.alive){ heat(a, env, w.cut, dt, this.options.localVapour?w.food:null); guard(w,a,dt) }
     this.solver.weather(w.cut.noAir ? { ...env, rho: 0, mu: 0 } : env)
   }
   sense(a, s) {

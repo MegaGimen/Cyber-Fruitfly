@@ -80,7 +80,18 @@ export function thermalBody(a, T) {
 
 // Lumped body heat balance. Thermal capacitance, effective area, gas-side
 // heat transfer and evaporative conductance are approximate, in SI units.
-export function heat(a, env, cut = {}, dt=.01) {
+export function humidityAt(env, food, x, y, z) {
+  // Same continuous vapour field as at the two antennae. It modifies
+  // evaporation only. No liquid can enter the body via this function.
+  let humidity = env.humidity
+  for (const f of food)
+    if (f.amount > 0 && !f.dry) {
+      const d = hypot(x - f.x, y - f.y, z)
+      humidity += 0.66 * (100 - humidity) * exp(-Math.max(0, d - f.r) / 6)
+    }
+  return humidity
+}
+export function heat(a, env, cut = {}, dt=.01, food=null) {
   const h = a.thermal
   const t = temperatureAt(env, a.x, a.y, a.z)
   const speed = hypot(a.body.vx - env.windX, a.body.vy - env.windY, a.vz - env.windZ) * 0.001
@@ -90,7 +101,9 @@ export function heat(a, env, cut = {}, dt=.01) {
   const airK = ((Nu * 0.026) / length) * 5e-6
   const strength = Math.min(1.35, a.body.stroke)
   const contact = a.physical.support || 0
-  const vapour = max(0, saturation(h.thorax) - saturation(t) * env.humidity * 0.01)
+  const rh = food && !cut.bulkHumidity ? humidityAt(env, food, a.x, a.y, a.z + 1.15) : env.humidity
+  if(food)h.humidity=rh
+  const vapour = max(0, saturation(h.thorax) - saturation(t) * rh * 0.01)
   // Estimated wild-type desiccation rates (Fig. 4A, JEB 247752) in
   // micrograms/minute at 30 °C, treating the desiccant as a dry sink.
   const dryRate = (a.sex === 'F' ? 0.98 : 0.8) / 60000
@@ -119,12 +132,7 @@ export function heat(a, env, cut = {}, dt=.01) {
 export function antennae(w, a, s, env) {
   const row = a.physical.arista.map(([x, y, z]) => {
     const t = temperatureAt(env, x, y, z)
-    let humidity = env.humidity
-    for (const f of w.food)
-      if (f.amount > 0 && !f.dry) {
-        const d = hypot(x - f.x, y - f.y, z)
-        humidity += 0.66 * (100 - humidity) * exp(-Math.max(0, d - f.r) / 6)
-      }
+    const humidity = humidityAt(env, w.food, x, y, z)
     return [t, humidity]
   })
   s.temperature = row.map((v) => v[0])

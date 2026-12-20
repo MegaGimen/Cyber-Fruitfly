@@ -76,7 +76,8 @@ export function command(a, s, dt, cut) {
   const signal = cut.DNa02
     ? 0
     : (orient + recall + home) * m.steerGain + m.turn + 1.45 * m.sugarTurn * (1 - s.biT * s.thirst)
-  const direction = (signal + m.explore + 3 * a.odorHistory.off * b.wander) * (1 - abs(avoid)) + 1.55 * avoid
+  const spontaneous = b.tonicNoise?.step(s, dt, cut) ?? 0
+  const direction = (signal + spontaneous + m.explore + 3 * a.odorHistory.off * b.wander) * (1 - abs(avoid)) + 1.55 * avoid
   lp('turnL', max(0, direction), 0.028)
   lp('turnR', max(0, -direction), 0.028)
   b.steer = tanh(b.turnL - b.turnR)

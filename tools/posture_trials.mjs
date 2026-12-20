@@ -1,21 +1,43 @@
 // Independent articulated failures. Initial conditions and the imposed
 // brief loss of grip do not alter any root coordinate after release.
 import { loadRuntime, createPhysical } from '../observe/world/node.mjs'
-import { writeFile } from 'node:fs/promises'
+import assert from 'node:assert/strict'
+import { readFile, writeFile } from 'node:fs/promises'
 const { sin, cos, PI, hypot, max, min } = Math
 const rt = await loadRuntime(false)
 const rows = [],
   dev = process.argv.includes('--dev')
-const seeds = dev ? [329] : [46127, 54689, 72195, 82639, 96311, 114137]
+const extend = process.argv.includes('--long')
+const challenge = process.argv.includes('--new')
+assert.ok(!(dev && extend) && !(dev && challenge))
+const seeds = dev
+  ? [329]
+  : challenge
+    ? [8839, 69811, 77353, 83947, 92581, 90139]
+    : [46127, 54689, 72195, 82639, 96311, 114137]
+const original =
+  extend && !challenge
+    ? JSON.parse(await readFile(new URL('../results/life/posture.json', import.meta.url)))
+    : null
+const config = challenge ? { fluctuation: true, localVapour: true } : {}
+const suffix = (dev ? '-pilot' : '') + (extend ? '-long' : '') + (challenge ? '-new' : '')
+const path = new URL('../results/life/posture' + suffix + '.json', import.meta.url)
+if (process.argv.includes('--resume')) {
+  const prior = JSON.parse(await readFile(path))
+  assert.deepEqual(prior.seeds, seeds)
+  assert.deepEqual(prior.config, config)
+  rows.push(...prior.rows)
+}
 const tilt = dev ? [172] : [103, 127, 152, 183, 211, 254]
 function run(seed, j, scene) {
   const side = j % 2 ? 1 : -1
   const pocket = scene === 'corner'
   const roll = scene === 'roll' ? tilt[j] : 0
-  const steps = pocket ? (dev ? 480 : 900) : 530
+  const steps = pocket ? (dev ? 480 : extend ? 3000 : 900) : 530
   const w = createPhysical(rt, pocket ? 6 : 4, seed, {
     initialWater: 0.92,
     initialEnergy: 0.49,
+    ...config,
     tdt: true,
     frontAdapt: true,
     startRoll: roll,
@@ -112,6 +134,10 @@ function run(seed, j, scene) {
           ].map((x) => +x.toFixed(5)),
         )
     }
+    if (original) {
+      const first = original.rows.find((x) => x.scene === scene && x.seed === seed)
+      assert.deepEqual(r.profile.slice(0, 180), first.profile)
+    }
     r.bouts = p.flights.total
     r.end = p.up
     console.log(
@@ -134,9 +160,7 @@ function run(seed, j, scene) {
   }
 }
 for (const [j, seed] of seeds.entries()) {
-  for (const scene of ['roll', 'slip', 'corner']) run(seed, j, scene)
-  await writeFile(
-    new URL('../results/life/posture' + (dev ? '-pilot' : '') + '.json', import.meta.url),
-    JSON.stringify({ seeds, tilt, rows }) + '\n',
-  )
+  if (rows.some((r) => r.seed === seed)) continue
+  for (const scene of extend ? ['corner'] : ['roll', 'slip', 'corner']) run(seed, j, scene)
+  await writeFile(path, JSON.stringify({ seeds, tilt, config, rows }) + '\n')
 }

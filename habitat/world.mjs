@@ -1,4 +1,5 @@
 import { contact as resolveContact, prepare as prepareContacts } from './contact.mjs'
+import { Fluctuation } from '../motor/reorient.mjs'
 import { WaterDemand } from '../motor/thirst.mjs'
 import { collision } from './wing-contact.mjs'
 import { Cleaning } from './cleaning.mjs'
@@ -100,6 +101,7 @@ export class Habitat extends World {
     a.stimulus = sensors()
     if (this.cfg.integrated) a.stimulus.sweepFeedback = this.cfg.sweepFeedback ?? 0.22
     a.odorHistory = new OdorHistory()
+    if (this.cfg.fluctuation) a.brain.tonicNoise = new Fluctuation(this.cfg.seed ?? 495, a.id)
     if (this.cfg.osmotic) a.demand = new WaterDemand()
     if (this.cfg.memory) a.memory = new Forager()
     if (this.cfg.spatial) a.brain.searchMap = new LocalSearch()
@@ -206,7 +208,7 @@ export class Habitat extends World {
     if (this.threat && this.t - this.threat.start > 0.36) this.threat = null
     for (const a of live)
       if (a.alive) {
-        heat(a, env, this.cut, dt)
+        heat(a, env, this.cut, dt, this.cfg.localVapour ? this.food : null)
         guard(this, a, dt)
         if (!a.alive) continue
         a.endocrine.secrete(a, this.cut, dt)

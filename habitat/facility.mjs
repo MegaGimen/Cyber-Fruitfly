@@ -6,6 +6,8 @@ export function integrate(cfg, options = {}) {
     integrated: true,
     osmotic: true,
     arousal: true,
+    localVapour: true,
+    fluctuation: true,
     restingContact: true,
     blackout: true,
     modulation: 0.75,

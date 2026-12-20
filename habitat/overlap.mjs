@@ -30,6 +30,8 @@ const trial = (key, temperature, cut) => {
       frontAdapt: true,
       tdt: true,
       osmotic: true,
+      localVapour: true,
+      fluctuation: true,
       env,
       customize(w) {
         w.food[0].x = -11
@@ -62,7 +64,7 @@ const trial = (key, temperature, cut) => {
       for (const name of ['support', 'sweepGain']) surface.physical[name] = native.physical[name]
       w.step()
       isolated.t = w.t
-      heat(surface, w.rig.air, w.cut, 0.01)
+      heat(surface, w.rig.air, w.cut, 0.01, w.food)
       guard(isolated, test, 0.01)
       test.endocrine.secrete(test, w.cut, 0.01)
       const s = {

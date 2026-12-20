@@ -93,6 +93,8 @@ export function sample(w) {
       mn: a.brain.mn,
       speed: a.speed,
       bodyTemp: a.thermal.thorax,
+      bodyRH: a.thermal.humidity ?? w.env.humidity,
+      events: a.brain.tonicNoise?.events,
       consumed: a.stats.foodNL,
       drank: a.stats.waterNL,
       dist: a.mech.travel,
