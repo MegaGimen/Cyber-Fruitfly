@@ -3,6 +3,7 @@
 import { Habitat } from '../../habitat/world.mjs'
 import { integrate } from '../../habitat/facility.mjs'
 import { ambient, weather } from '../world/weather.mjs'
+import { coupled } from './pressure.mjs'
 import { opponent } from '../../night/model/opponent.mjs'
 const parameters = { multiplier: 0.5 }
 const variants = [
@@ -35,7 +36,7 @@ export const flights = variants.map(([id, label, settings]) => ({
 const light = (q, t) => (q.edge === undefined ? q.light : +(t < q.edge))
 export function chamber(item) {
   const q = item.condition
-  const env = ambient({ windX: 0, gust: 0, temperature: q.temperature })
+  const env = ambient({ windX: q.gust ? -6 : 0, gust: q.gust ? 12 : 0, temperature: q.temperature })
   const cfg = integrate({
     seed: item.seed,
     env,
@@ -44,7 +45,8 @@ export function chamber(item) {
     flies: [{ x: -12, y: 0, energy: q.energy, water: q.water }],
   })
   const w = new Habitat(cfg)
-  if (!q.prior) opponent(w, q.params)
+  if (item.control === 'pressure') coupled(w, q.params)
+  else if (!q.prior) opponent(w, q.params)
   w.light = light(q, 0)
   return w
 }

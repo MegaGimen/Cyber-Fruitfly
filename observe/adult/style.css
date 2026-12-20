@@ -26,3 +26,7 @@
  #weather{font-size:10px}#end{display:none}
 }
 @media(max-height:520px){header{top:6px}#aim{top:6px}main{top:50px}#board{padding:6px 9px;gap:3px;bottom:4px}.signals{max-height:calc(100dvh - 168px)}.reading{min-height:20px}}
+
+#pressureChoice{margin:8px 0}#release{font:inherit;width:100%;padding:5px 6px;border-radius:7px;border:1px solid #acc4ba;background:#fafdfb;color:inherit;font-size:12px}
+#groundInputs{border-top:1px solid #c2cfca;margin:4px 0;padding-top:4px}
+#pressureChoice[hidden],#groundInputs[hidden]{display:none}

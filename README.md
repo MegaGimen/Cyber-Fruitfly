@@ -20,6 +20,8 @@
 
 > **想观察起飞与着陆，可以打开[第 4 秒关灯](https://megagimen.github.io/Cyber-Fruitfly/adult.html?run=light-dusk)**，按启动，暂停后用左右键逐步查看。只控制外部照明，动作在浏览器中实时计算。左侧下方可看触角、竖直气动力和速度，右侧展开“着陆与起飞”可看下行读数。还可以比较[持续黑暗](https://megagimen.github.io/Cyber-Fruitfly/adult.html?run=light-dark)、[断开气流维持调制](https://megagimen.github.io/Cyber-Fruitfly/adult.html?run=light-signal)与[原暗处对照](https://megagimen.github.io/Cyber-Fruitfly/adult.html?run=light-legacy)。这五种 75 秒试验共用一个开发初态。[原有 42 场](results/cohort/)保留冻结版本，分开复核。
 
+**第二轮飞行复测**可从[持续暗处](https://megagimen.github.io/Cyber-Fruitfly/adult.html?run=floor-dark)开始。左侧选择初态和风况，再试[撤下近地力](https://megagimen.github.io/Cyber-Fruitfly/adult.html?run=floor-noGround)、[断开振翅维持调制](https://megagimen.github.io/Cyber-Fruitfly/adult.html?run=floor-noCoupling)或[第 4 秒关灯](https://megagimen.github.io/Cyber-Fruitfly/adult.html?run=floor-transition)。还可打开[带食水和屏障的两昼夜初态](https://megagimen.github.io/Cyber-Fruitfly/adult.html?run=life-floor-1)。这些是从头运行的独立场景，原有 42 场仍使用原来的控制器。详见[复测说明](observe/adult/)和[全部 132 场短窗记录](results/night/floor1/)。
+
 ## 可以看到从相遇到落卵的全过程吗？
 
 [打开 75 分钟时间轴](https://megagimen.github.io/Cyber-Fruitfly/cycle.html)或[直接跳到卵排出前后](https://megagimen.github.io/Cyber-Fruitfly/cycle.html?run=continuous-motor-heldA-intact&s=3675.07)。用左右键看前后两条保存记录，也可切换到提前分开和转移中断的对照。[同一对成虫的连续记录](results/reproduction/held-pair.md)从两只身体分开开始，雌蝇已有成熟卵，子宫和储精器官为空。第 61 分 15.07 秒，第一枚受精卵实际落到软面。这里没有模拟孵化。时间轴只画已保存的真实坐标和读数。[实时场景](https://megagimen.github.io/Cyber-Fruitfly/pair.html?scene=heldA)从头进行 3D 计算。

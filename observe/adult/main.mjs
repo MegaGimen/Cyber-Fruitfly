@@ -93,6 +93,7 @@ const airInputs = keyRows('airInputs', [
   '足端承重',
   '复飞',
 ])
+const groundInputs = keyRows('groundInputs', ['躯体上托', '最高增力', '尾流相对量'])
 const budget = keyRows('costs', ['已耗能', '口腔留存', '总摄入水', '胸部温度'])
 const supplies = keyRows('stocks', ['糖液 1', '糖液 2', '独立水'])
 const motion = keyRows('motion', ['高度', '地面速度', '翼频', '飞行次数', '碰撞', '休息累计'])
@@ -129,7 +130,7 @@ function refresh() {
     a.temperature.toFixed(1) + ' °C',
   ])
   const flight = a.flight
-  if (spec.trial) {
+  if (spec.trial || spec.control === 'pressureLife') {
     airInputs([
       flight.tm9 === null ? '—' : flight.tm9.toFixed(3),
       flight.wind ? flight.wind.map((x) => x.toFixed(2)).join(' / ') : '—',
@@ -138,7 +139,10 @@ function refresh() {
       flight.stance ? '有' : '无',
       String(a.repeat),
     ])
-  } else supplies(f.food.map((z) => (z.initial ? z.stock.toFixed(1) : '移除')))
+    const g = flight.ground
+    if (g) groundInputs([g.support.toFixed(3) + ' µN', g.maximum.toFixed(3) + ' µN', g.induced.toFixed(3)])
+  }
+  if (!spec.trial) supplies(f.food.map((z) => (z.initial ? z.stock.toFixed(1) : '移除')))
   motion([
     a.pose.z.toFixed(2) + ' mm',
     a.speed.toFixed(1) + ' mm/s',
@@ -163,7 +167,7 @@ function refresh() {
     'sun',
     (f.light > 0.1 ? '光期' : '暗期') +
       ' · ' +
-      (spec.trial ? '75 秒试验' : f.ms < 86400000 ? '第 1 天' : '第 2 天'),
+      (spec.trial ? spec.condition.seconds + ' 秒试验' : f.ms < 86400000 ? '第 1 天' : '第 2 天'),
   )
   t('weather', f.temperature.toFixed(1) + ' °C · ' + f.humidity.toFixed(0) + '% RH')
   $('weather').title =
@@ -178,7 +182,7 @@ function refresh() {
     ? loss[a.reason]
     : f.done
       ? spec.trial
-        ? '完成 75 秒'
+        ? '完成 ' + spec.condition.seconds + ' 秒'
         : '完成 48 小时'
       : f.shadow
         ? '阴影'
@@ -186,7 +190,9 @@ function refresh() {
           ? events[what.type]
           : f.tick === 0
             ? spec.trial
-              ? '明暗试验 · 开发初态'
+              ? spec.family
+                ? '近地力 · 复测初态'
+                : '明暗试验 · 开发初态'
               : '从登记初态开始'
             : a.draw > 1e-9
               ? '触唇 · 已抽入'
@@ -230,10 +236,14 @@ function updateLink() {
   link.searchParams.set('run', spec.id)
   link.searchParams.set('fly', body)
   if (location.protocol !== 'file:') history.replaceState({}, '', link)
-  t('record', spec.trial ? '试验记录 ↗' : '生存记录 ↗')
-  $('record').href = spec.trial
-    ? 'https://github.com/MegaGimen/Cyber-Fruitfly/blob/main/results/night/sensory.md'
-    : 'life.html?run=' + spec.id + '&fly=' + body
+  t('record', spec.trial || spec.control === 'pressureLife' ? '试验记录 ↗' : '生存记录 ↗')
+  $('record').href = spec.family
+    ? 'https://github.com/MegaGimen/Cyber-Fruitfly/tree/main/results/night/floor1'
+    : spec.control === 'pressureLife'
+      ? 'https://github.com/MegaGimen/Cyber-Fruitfly/blob/main/night/VALIDATION.md'
+      : spec.trial
+        ? 'https://github.com/MegaGimen/Cyber-Fruitfly/blob/main/results/night/sensory.md'
+        : 'life.html?run=' + spec.id + '&fly=' + body
   t(
     'identity',
     '场次 ' + spec.id + ' · 种子 ' + spec.seed + ' · 模型 ' + (spec.variant ?? revision.slice(0, 12)),
@@ -242,7 +252,17 @@ function updateLink() {
 function reset(preferred = 0) {
   series = null
   epoch++
-  spec = all.find((v) => v.id === $('scene').value)
+  const group = $('scene').value
+  spec = all.find((v) => v.id === group)
+  if (spec.family) spec = all.find((v) => v.family === group && v.order === Number($('release').value))
+  $('pressureChoice').hidden = !spec.family
+  $('release').title = '种子 ' + spec.seed
+  const pressure = spec.family || spec.control === 'pressureLife'
+  $('groundInputs').hidden = !pressure
+  $('airPanel').open = !!spec.trial
+  if (spec.family) $('pressureChoice').after($('airPanel'))
+  else $('stockPanel').before($('airPanel'))
+  if (spec.family) $('physiology').scrollTop = 0
   body = spec.flies > 1 && preferred === 1 ? 1 : 0
   $('animal').hidden = spec.flies === 1
   $('animal').value = String(body)
@@ -250,7 +270,7 @@ function reset(preferred = 0) {
   for (const k of ['start', 'export', 'next', 'end', 'prev', 'seek']) $(k).disabled = true
   t('frameLabel', '准备中…')
   $('stockPanel').hidden = !!spec.trial
-  $('airPanel').hidden = !spec.trial
+  $('airPanel').hidden = !spec.trial && !pressure
   const lab = spec.trial ? ['伸足', '接地', '减速', '伸足且减速'] : ['取食', '饮水', '本步抽入', '吞咽']
   lab.forEach((s, i) => t('lab' + i, s))
   stage.set(spec)
@@ -276,7 +296,7 @@ async function init() {
   client.onerror = (e) => fail(e.message)
   client.onmessage = ({ data: m }) => {
     if (m.configurations) {
-      all = [...m.configurations, ...m.flights]
+      all = [...m.configurations, ...m.flights, ...m.rooms, ...m.spanning]
       revision = m.fate
       $('scene').replaceChildren()
       for (const [control, label] of Object.entries(conditions)) {
@@ -292,8 +312,23 @@ async function init() {
       group.label = '明暗飞行 · 75 秒'
       for (const p of m.flights) group.append(new Option(p.label, p.id))
       $('scene').prepend(group)
+      for (const [label, items] of [
+        ['近地力 · 两昼夜', m.spanning],
+        ['近地力 · 飞行复测', m.rooms.filter((v) => v.order === 0)],
+      ]) {
+        const g = document.createElement('optgroup')
+        g.label = label
+        for (const p of items) g.append(new Option(p.label, p.id))
+        $('scene').prepend(g)
+      }
+      for (let k = 0; k < 12; k++)
+        $('release').append(
+          new Option('初态 ' + (1 + Math.floor(k / 2)) + (k % 2 ? ' · 阵风' : ' · 静风'), String(k)),
+        )
       const id = link.searchParams.get('run')
-      $('scene').value = all.some((x) => x.id === id) ? id : '1-01-normal'
+      const option = all.find((x) => x.id === id)
+      $('release').value = String(option?.order ?? 0)
+      $('scene').value = option?.family ?? option?.id ?? '1-01-normal'
       $('scene').disabled = false
       reset(Number(link.searchParams.get('fly')))
       URL.revokeObjectURL(path)
@@ -309,6 +344,7 @@ async function init() {
     if (m.ticket) requestAnimationFrame(() => client.postMessage({ epoch: m.epoch, consumed: m.ticket }))
   }
   $('scene').onchange = () => reset()
+  $('release').onchange = () => reset()
   $('animal').onchange = (e) => {
     body = Number(e.target.value)
     updateLink()
