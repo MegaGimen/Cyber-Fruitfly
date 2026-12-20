@@ -1,4 +1,4 @@
-import {pumpVolume} from '../endocrine/hydration.mjs'
+import {pumpVolume,mealNL} from '../endocrine/hydration.mjs'
 const $=id=>document.getElementById(id)
 const rows=[
  ['状态','state'],['胰岛素','insulin'],['AKH','akh'],['酪胺','taRatio'],['Dh31','dh31'],
@@ -31,6 +31,8 @@ export function instrument(change,replaySwallow){
     if(!ingestion&&(k==='sips'||k==='mouthVolume'))return flies.map(()=>null)
     if(sex&&!flies.some(f=>f.sex===sex))return flies.map(()=>null)
     if([1,8].includes(rows.findIndex(r=>r[1]===k)))tr.className='group'
+    if(flies[0].fluid && k==='mouthVolume')label='口中 nL'
+    if(flies[0].fluid && k==='crop')label='嗉囊 nL'
     tr.innerHTML='<td>'+label+'</td>'
     $('levels').append(tr)
     return flies.map((f,i)=>{
@@ -61,8 +63,13 @@ export function instrument(change,replaySwallow){
       cell.value.textContent=String(val)+(cell.value.disabled?'':' ↶')
       return
     }
-    cell.value.textContent=k==='state'?(frame.tick===0?'待启动':f.pair?'配对':val):val.toFixed(3)
-    if(cell.bar)cell.bar.style.width=Math.min(100,val*100/(k==='mouthVolume'?(f.fluid?pumpVolume:.077):1))+'%'
+    if(k==='energy'&&f.reserves){
+      const r=f.reserves
+      cell.td.title='能量占满储备的比例 · 可用糖 '+r.sugar.toFixed(4)+' · 糖原 '+r.glycogen.toFixed(4)+' · 脂质 '+r.lipid.toFixed(4)+' · 已吸收蛋白（模型单位）'+r.amino.toFixed(4)
+    }
+    const scaled=f.fluid&&(k==='mouthVolume'||k==='crop')?val*mealNL:val
+    cell.value.textContent=k==='state'?(frame.tick===0?'待启动':f.pair?'配对':val):scaled.toFixed(3)
+    if(cell.bar)cell.bar.style.width=Math.min(100,val*100/(k==='mouthVolume'?(f.fluid?pumpVolume:.077):k==='crop'&&f.fluid?374/mealNL:1))+'%'
    })
   })
  }

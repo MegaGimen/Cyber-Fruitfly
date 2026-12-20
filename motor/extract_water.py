@@ -67,3 +67,11 @@ export(
     turn,
     group("DP1m_adPN", "DP1m_vPN").tolist(),
 )
+
+# Test direct input to the already published sugar-to-stop intermediates.
+from map import matrix
+
+halt = json.loads((here.parent / "endocrine/extra.json").read_text())["male"]["halt"]
+rows = matrix(np.array(water), np.array(halt[0]["dst"]))
+print("LB3a to candidate stop relays", np.sum(rows["w"]))
+(here / "water-halt.json").write_text(json.dumps(rows, separators=(",", ":")) + "\n")

@@ -65,11 +65,12 @@ export class Initiation {
     this.memory += 0.038 * (s.noise - this.memory)
     const correlated = this.noise * (0.6 * this.memory + 0.48 * m.arousal)
     const searching = this.hunger * b.hunger + 0.11 * b.akhr + 0.13 * b.activity + 0.12
-    const taste = max(m.segment, b.gustatory)
+    const taste = max(m.segment, b.gustatory, s.waterLips ? b.mouth.pump : 0)
     this.frontalInhibition = 0.33 * (cut.frontFlight ? 0 : (s.frontContrast ?? s.front))
     const local =
       1.25 * (s.recovery || 0) +
       1.6 * taste +
+      (cut.seekFlight ? 0 : 2.0 * ((m.janu ?? 0) + (s.waterLips ? b.food * b.pn : 0))) +
       0.9 * b.brake +
       0.56 * b.contact +
       0.56 * m.social +

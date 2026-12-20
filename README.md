@@ -4,11 +4,17 @@
 
 [启动观察室](https://megagimen.github.io/Cyber-Fruitfly/) · [自选飞行冲击](https://megagimen.github.io/Cyber-Fruitfly/physics.html?trial=lab) · [身体物理回放](https://megagimen.github.io/Cyber-Fruitfly/physics.html) · [激素干预](https://megagimen.github.io/Cyber-Fruitfly/hormones.html) · [条件化实验](https://megagimen.github.io/Cyber-Fruitfly/learning.html)
 
+## 水与食物 · 保持场景不变，只改体内状态
+
+[缺水](https://megagimen.github.io/Cyber-Fruitfly/?scene=vinegar&mode=body&energy=85&hydration=64&vision=static&seed=58963) · [饥饿](https://megagimen.github.io/Cyber-Fruitfly/?scene=vinegar&mode=body&energy=32&hydration=94&vision=static&seed=58963) · [全图与局部断路](results/world/decision.md) · [能量和营养](results/world/reserves.md)
+
+在醋香场景，同一个种子可以分别观察纯水和果实的首次吞入。普通水果和醋香果实分开验证。普通水果也会释出水汽，缺水组在普通水果旁的独立复测为 0/6 喝到纯水。全部失败样本保留。
+
 ## 饮水实验 · 缺水后会去找水吗？
 
 [近水源](https://megagimen.github.io/Cyber-Fruitfly/?scene=water&seed=495) · [水足对照](https://megagimen.github.io/Cyber-Fruitfly/?scene=hydrated&seed=495) · [远水源](https://megagimen.github.io/Cyber-Fruitfly/?scene=seekWater&seed=495) · [水与果实](https://megagimen.github.io/Cyber-Fruitfly/?scene=choice&seed=36437) · [实验和缺口](results/world/water.md)
 
-蓝色圆片是无糖水。按启动后可以暂停，用左右箭头逐帧查看饮水量、吸收量和 ISN、BiT 候选活动。新模型限以上四个场景。近水源从前足可接触范围开始，尚不能证明果蝇能稳定找到远处的水。计算资源有限可用[局部回路与关节身体](https://megagimen.github.io/Cyber-Fruitfly/?mode=body&scene=water&seed=495)。
+蓝色圆片是无糖水。按启动后可以暂停，用左右箭头逐帧查看饮水量、吸收量和 ISN、BiT 候选活动。在环境菜单中可以分别调整能量和体水。近水源从前足可接触范围开始，远水源必须自己接近。在新种子的单水源左右互换试验中，完整组 6/6 喝到，关闭湿度感受后 0/6。自由活动 300 秒体水从 64% 回升到 82.71%，仍低于 94% 的参考水位。计算资源有限可用[局部回路与关节身体](https://megagimen.github.io/Cyber-Fruitfly/?mode=body&scene=water&seed=495)。
 
 ## 0.4 · 落地以后还会再飞吗？
 

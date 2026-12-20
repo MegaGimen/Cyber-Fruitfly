@@ -1,6 +1,7 @@
 import {traceOdor,panorama} from '../motor/plume.mjs'
 import {verticalImage,imageBuffer} from '../motor/retina.mjs'
 import {Endocrine,gut,ingest,oralSenses} from './feeding.mjs'
+import {spend} from './reserves.mjs'
 import {Thorax} from '../motor/body.mjs'
 import {Brain,larvalPump,dt,W,H,clamp,mix,turn} from './brain.mjs'
 export {dt,W,H}
@@ -53,7 +54,7 @@ export class World{
    s.odorL=a.odorL.fill(0);s.odorR=a.odorR.fill(0)
   }
   for(const f of this.food){
-   if(f.pure)continue
+   if(f.pure||f.dry)continue
    const atmosphere=this.rig?.volatiles
    if(f.amount<=0&&!atmosphere)continue
    const dx=f.x-noseX,dy=f.y-noseY
@@ -166,8 +167,8 @@ export class World{
   const b=a.body
   const effort=clamp(.5*(b.left+b.right)*b.frequency/218,0,1.085)**3
   a.burn=a.thermal?a.thermal.metabolic/4.1:.0066*(1+.10*b.legWork+5*effort)
-  if(a.thermal?.fluid) a.thermal.fluid.spentEnergy+=min(a.e,dt*a.burn)
-  a.e-=dt*a.burn
+  if(a.thermal?.fluid) spend(a,dt*a.burn,dt)
+  else a.e-=dt*a.burn
   a.life+=dt
   if(a.e<=0){a.alive=false;a.e=0;this.emit('deaths',a,'能量耗尽')}
  }
@@ -186,7 +187,10 @@ export class World{
    if(substrate){
     if(m.egg>.65&&a.fertile){
       this.brood.push({x:site[0],y:site[1],age:0,stage:'egg',dead:false,pharynx:0,pump:0,nutrition:0})
-      a.fertile=0;a.e=max(0,a.e-.14);this.emit('eggs',a,'果面产卵')
+      a.fertile=0
+      if(a.thermal?.fluid) spend(a,.14,dt,true)
+      else a.e=max(0,a.e-.14)
+      this.emit('eggs',a,'果面产卵')
     }
    }
   }

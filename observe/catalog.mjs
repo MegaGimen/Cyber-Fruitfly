@@ -46,4 +46,5 @@ export const scenes = [
   { name: '水足 · 同一水源', physicalOnly:true, water:[[-11,0]], initialWater:.94 },
   { name: '缺水 · 远水源', physicalOnly:true, water:[[0,0]], initialWater:.64 },
   { name: '水与果实', physicalOnly:true, food:[[0,9]], water:[[0,-9]], initialWater:.64 },
+  { name: '水与醋香果实', physicalOnly:true, food:[[-2,6]], water:[[-2,-6]], initialWater:.64, vinegar:true },
 ]

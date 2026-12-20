@@ -1,3 +1,4 @@
+import { reserves } from '../../endocrine/reserves.mjs'
 import { hydration } from '../../endocrine/hydration.mjs'
 import { Grooming } from '../../motor/grooming.mjs'
 import { Recovery } from '../../motor/recovery.mjs'
@@ -68,7 +69,7 @@ function taste(w, a, q) {
     if (food) {
       if (food.pure) waterLips[j] = 1
       lipTouch[j] = 1
-      mouth = food
+      if (!food.dry) mouth = food
       sweet = max(sweet, food.sweetness)
       texture = 1
     }
@@ -91,7 +92,7 @@ export class Embodiment {
     this.options = cfg
     this.env = ambient({ windX: w.wind, windY: w.windY, ...cfg.env })
     this.air = weather(this.env, 0)
-    const scented = w.food.filter(f => !f.pure)
+    const scented = w.food.filter(f => !f.pure && !f.dry)
     this.volatiles = scented.length && !w.cut.staticOdor ? new Volatiles(scented, w.boxes, this.air) : null
     this.solver = new Solver(
       { ...runtime, G: { ...runtime.G, stroke_gain: cfg.gain ?? 1.09 } },
@@ -164,7 +165,10 @@ export class Embodiment {
       }
       a.thermal = thermalBody(a, temperatureAt(this.env, a.x, a.y))
       const initialWater = cfg.initialWater ?? scenes[cfg.id].initialWater
-      if (initialWater !== undefined) hydration(a.thermal, initialWater)
+      if (initialWater !== undefined) {
+        hydration(a.thermal, initialWater)
+        reserves(a)
+      }
       prepare(a, rig)
       antennae(w, a, {}, this.air)
     }
@@ -212,6 +216,13 @@ export class Embodiment {
     s.lipTouch = lipTouch
     s.oral = a.oral
     a.oral?.input(s, w.cut)
+    // In an ACV-like blend the same odor field stimulates another receptor.
+    // No coordinates or patch labels pass to the brain.
+    const blend = this.options.vinegar ?? scenes[this.options.id].vinegar
+    if (blend) {
+      s.dm5L = s.left
+      s.dm5R = s.right
+    }
     s.sweet = sweet
     s.texture = texture
     s.tarsal = tarsal

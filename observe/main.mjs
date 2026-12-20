@@ -46,7 +46,7 @@ async function init(){
  const dot=new T.Mesh(new T.SphereGeometry(1.65,40,28),new T.MeshStandardMaterial({color:0x2b3b3a,roughness:.4}))
  dot.castShadow=true
  scene.add(...food,dot)
- const url=physical?'./lab/arena.js?v=0.4.1':URL.createObjectURL(new Blob([code],{type:'text/javascript'}))
+ const url=physical?'./lab/arena.js?v=0.4.2':URL.createObjectURL(new Blob([code],{type:'text/javascript'}))
  const worker=new Worker(url,physical?{type:'module'}:undefined)
  let arena=false,subject=0,macro=false,stepPending=false
  const hormones=$('endocrine')
@@ -270,7 +270,7 @@ async function init(){
  }
  scenes.forEach((s,i)=>{if(physical||!s.physicalOnly)menu.add(new Option(s.name,i))});menu.onchange=()=>{menu.blur();reset()}
  const key=args.get('scene')
- const sceneId=({wall:6,touch:10,chase:11,sweetener:12,plume:13,memory:14,loom:15,heat:16,gust:17,fruit:1,social:3,blank:4,free:18,dust:19,water:20,hydrated:21,seekWater:22,choice:23})[key]??(key==null&&physical?18:Number(key))
+ const sceneId=({wall:6,touch:10,chase:11,sweetener:12,plume:13,memory:14,loom:15,heat:16,gust:17,fruit:1,social:3,blank:4,free:18,dust:19,water:20,hydrated:21,seekWater:22,choice:23,vinegar:24})[key]??(key==null&&physical?18:Number(key))
  if(scenes[sceneId]&&(physical||!scenes[sceneId].physicalOnly))menu.value=String(sceneId)
  if(choices.some(([id])=>id===args.get('cut')))cut.value=args.get('cut')
  if(/^\d{1,10}$/.test(args.get('seed')))seed=Number(args.get('seed'))>>>0

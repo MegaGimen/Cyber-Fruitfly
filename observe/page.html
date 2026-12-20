@@ -201,10 +201,10 @@ body.fast #sensors,body.fast #weatherSpeed,body.fast #fine,body.fast #extraSense
 #loadPanel{line-height:2.3;font-size:13px;color:#456e65}
 #loadPanel b{font-size:23px;color:#193f38;letter-spacing:.12em}
 #networkProgress{width:190px;accent-color:#188473;margin-right:10px}
-#reserveRow{display:flex;align-items:center;gap:9px;color:#245a50;font-size:13px;min-height:28px}
-#reserve{flex:1;min-width:45px;accent-color:#116252}
-#reserveText{min-width:36px;text-align:right;font-variant-numeric:tabular-nums}
-body.fast #reserveRow{display:none}
+#reserveRow,#hydrationRow{display:flex;align-items:center;gap:9px;color:#245a50;font-size:13px;min-height:28px}
+#reserve,#initialWater{flex:1;min-width:45px;accent-color:#116252}
+#reserveText,#waterText{min-width:36px;text-align:right;font-variant-numeric:tabular-nums}
+body.fast #reserveRow,#hydrationRow[hidden]{display:none}
 #scentRow{display:flex;align-items:center;gap:6px;margin:9px auto;font-size:13px;color:#17564e;cursor:pointer}
 #scentRow span{background:linear-gradient(90deg,#b5d8e5,#edc384);color:#3a4d47;border-radius:9px;font-size:11px;padding:1px 8px}
 #showOdor{accent-color:#136556}
@@ -242,7 +242,7 @@ body.fast #reserveRow{display:none}
 <p>起飞计数要求振翅离开支撑、累计至少 50 毫秒、抬高胸部至少 0.75 毫米，并且平均向上气动力达到体重的 30%。振翅离开支撑但仍待确认时，状态显示“离地”。短时触底不重复计数。点击起飞次数，回看该次离地前的准备动作。右侧“前视”显示正前方视野占据与起飞抑制。空白对照和自由活动还能在气温菜单中切换 36 厘米飞行箱。气温菜单可切换 L2 视觉适应，持续响应组的两项 L2 读数留空。右侧“起飞”能查看唤醒、抬翼、跳肌与触地抑制的相对信号。气温菜单可切换中腿的跳肌模型。点左侧吞咽次数可回看最近一次吞咽前的口器特写。</p>
 <p>左右方向键暂停并前后移动 10 毫秒，空格继续。回看最近 60 秒。关节模式还可用 Shift 加方向键逐步看最近 6 秒的 0.5 毫秒姿态，神经和激素仍按 10 毫秒更新。暗点可在最新帧拖动。点小地图切换视角，绿线为近 3 秒轨迹。</p>
 <p>“双味学习”使用乙酸异戊酯和 1-己醇。可保留突触变化重开，或交换位置。切换断路、重置、打开实验链接会清除记忆。断路和分享链接保留种子，重置会重抽。链接只含场景、初始条件和当前环境，不记录中途操作。</p>
-<p>水实验用蓝色圆片表示无糖水，橙色表示食物。近水源场景从足部可接触范围起步，远水源需要自行寻找。饮水量按吞入计，吸收量包括食物中的水，单位换算为估计值。两者和 ISN、BiT 可逐帧回看。</p>
+<p>水实验用蓝色圆片表示无糖水，橙色表示食物。环境菜单可分别调整初始能量和体水，修改会保留种子并从头开始。近水源场景从足部可接触范围起步，远水源需要自行寻找。饮水量按吞入计，吸收量包括食物中的水，单位换算为估计值。两者和 ISN、BiT 可逐帧回看。</p>
 <p>障碍物在关节模式下参与实体碰撞，气味按三维网格随风平流、扩散，空气绕流近似处理。气温菜单可显示离地 1 毫米的气味切片，颜色按相对浓度开方增强。“矮墙无感知”与“矮墙仅触觉”保留物理墙，分别关闭相应的墙体视觉和触觉输入。</p><p><a href="./flight.html">12 秒空场飞行记录</a> · <a href="./meal.html?event=taste">24 秒进食与复飞对照</a>　·　<a href="./late.html?event=after">75 秒取食</a> · <a href="./righting.html?event=impact">碰壁翻身</a> · <a href="./vision.html?event=after">近壁视觉与复飞</a> · <a href="./long.html?event=again">75 秒自主起落</a> · <a href="./hall.html?event=flight">飞行箱控高</a> · <a href="./physics.html?trial=lab">自选冲击</a> · <a href="./physics.html?trial=roll">飞行平衡与身体回放</a> · <a href="./learning.html">嗅觉学习</a> · <a href="./hormones.html">激素干预</a> · <a href="https://github.com/MegaGimen/Cyber-Fruitfly">GitHub</a> · <a href="https://github.com/MegaGimen/Cyber-Fruitfly/blob/main/NOTICE.md">数据许可</a></p><details><summary>来源与许可</summary><p>Janelia FlyEM、Google Research 等，MaleCNS v1.0，CC BY 4.0。FlyWire Consortium v783，CC BY-NC 4.0（非商业）。FlyBody / FlySuite、Lulzx/fly-brain、Three.js。网格和骨架经精简，回路按功能提取。</p><pre>LICENSE_TEXT</pre></details></dialog>
 <dialog id="climate" aria-labelledby="climateTitle">
 <div class="row"><h2 id="climateTitle">场地与空气</h2><button class="icon" id="weatherClose" aria-label="关闭环境面板">✕</button></div>
@@ -253,6 +253,7 @@ body.fast #reserveRow{display:none}
 <label class="modelChoice">中腿跳肌<select id="jumpMode"><option value="tdt">TDT 脉冲收缩</option><option value="graded">渐变收缩 · 对照</option></select></label>
 <label class="modelChoice" title="只影响正前方视野对探索起飞的抑制。切换后从相同初态开始。">前方视觉<select id="frontMode"><option value="l2">L2 视觉适应 · 假说</option><option value="static">持续响应 · 对照</option></select></label>
 <fieldset id="weatherFields"></fieldset>
+<label id="hydrationRow" hidden>初始体水<input type="range" id="initialWater" min="40" max="100" step="1" value="64"><output for="initialWater" id="waterText">64%</output></label>
 <label id="reserveRow">初始能量<input type="range" id="reserve" min="5" max="100" step="1" value="58"><output for="reserve" id="reserveText">58%</output></label>
 <label class="modelChoice" id="portionRow" hidden>初始食量（相对值）<input type="number" id="portion" min="0" max="10" step="0.01" value="3.4" required></label>
 <div id="sourceRow" hidden><output id="available"></output><button type="button" id="moveFood" disabled title="仅移动剩余食物。空气中的气味仍会扩散。">撤走食源</button></div>

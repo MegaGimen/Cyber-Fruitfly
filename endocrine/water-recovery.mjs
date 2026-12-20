@@ -9,7 +9,7 @@ import { writeFile } from 'node:fs/promises'
 import assert from 'node:assert/strict'
 
 const rows = []
-for (const available of [true, false]) {
+for (const available of [true, false, 'restore']) {
   const w = new World(574, 'solo')
   w.flies = []
   const a = w.addFly(0, 0, 'M', 0, 0.58)
@@ -29,7 +29,7 @@ for (const available of [true, false]) {
     a.physical = null
     a.endocrine.secrete(a, cut)
     const s = w.sense(a)
-    const touching = +(available && f.amount > 0)
+    const touching = +((available === true || (available === 'restore' && i > 6000)) && f.amount > 0)
     Object.assign(s, {
       oral,
       native: 1,
@@ -56,11 +56,26 @@ for (const available of [true, false]) {
     available,
     series.filter(([t]) => [1, 30, 60, 120, 240, 300].includes(t)),
   )
+  if (available === 'restore') {
+    assert.equal(series[59][2], 0)
+    assert.ok(series[59][1] < 0.64 && series[299][1] > series[59][1] && series[299][2] > 0)
+  }
   rows.push({ available, series })
 }
 await writeFile(
   new URL('../results/world/water-recovery.json', import.meta.url),
-  JSON.stringify({ columns: ['seconds', 'water', 'pureNL', 'absorbedNL', 'biT', 'crop', 'sips'], rows }) +
-    '\n',
+  JSON.stringify({
+    columns: ['seconds', 'water', 'pureNL', 'absorbedNL', 'biT', 'crop', 'sips'],
+    rows: rows.slice(0, 2),
+  }) + '\n',
 )
 assert.ok(rows[0].series.at(-1)[1] > 0.64 && rows[1].series.at(-1)[1] < 0.64)
+
+await writeFile(
+  new URL('../results/world/water-resupply.json', import.meta.url),
+  JSON.stringify({
+    onset: 60,
+    columns: ['seconds', 'water', 'pureNL', 'absorbedNL', 'biT', 'crop', 'sips'],
+    ...rows[2],
+  }) + '\n',
+)

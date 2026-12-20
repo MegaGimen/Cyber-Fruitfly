@@ -107,6 +107,8 @@ export function heat(a, env, cut = {}) {
   const heatInput = 0.84 * metabolic - loss * 2.43
   h.thorax += (t - h.thorax + heatInput / conductance) * (1 - exp((-0.01 * conductance) / 0.00335))
   h.air = t
+  h.basal = a.alive ? basal : 0
+  h.walking = h.basal * .12 * a.body.legWork
   h.metabolic = metabolic
   h.loss = loss
   // Relative slope from control/normoxia WBF medians. Measured air
@@ -119,7 +121,7 @@ export function antennae(w, a, s, env) {
     const t = temperatureAt(env, x, y, z)
     let humidity = env.humidity
     for (const f of w.food)
-      if (f.amount > 0) {
+      if (f.amount > 0 && !f.dry) {
         const d = hypot(x - f.x, y - f.y, z)
         humidity += 0.66 * (100 - humidity) * exp(-Math.max(0, d - f.r) / 6)
       }

@@ -1,11 +1,17 @@
 // Sugar ingestion. The feeding pump and endocrine cells occupy separate
 // specimens. Chemical transmission between the two is by body variables only.
+import { reserves, assimilate } from './reserves.mjs'
 import { mealNL, pumpVolume, internalState } from './hydration.mjs'
 import g from './feeding.json' with { type: 'json' }
 import { clip, mean, vec, positive } from '../motor/connect.mjs'
 const { tanh, exp, min, max } = Math
 const dt = 0.01
 const relax = (v, x, t) => v + (x - v) * -Math.expm1(-dt / t)
+// The fastest motor relaxation is 16 ms. Resolve the pressure feedback
+// and transfers on the same 0.5 ms grid as the articulated body.
+const oralSteps=20
+const oralDt=dt/oralSteps
+const oralRelax=(v,x,t)=>v+(x-v)*-Math.expm1(-oralDt/t)
 const sigmoid = (x, centre, width) => 0.5 + 0.5 * tanh((x - centre) / width)
 const dot = (row, x) => {
   let y = 0
@@ -30,7 +36,11 @@ export class Feeding {
     this.lumen = 0
     this.entry = 0.16
   }
-  update(s, extension, cut) {
+  update(s,extension,cut) {
+    this.batch=s.waterLips ? {oral:s.oral,extension,cut} : null
+    this.advance(s,extension,cut,this.batch ? oralRelax : relax)
+  }
+  advance(s, extension, cut, relax) {
     const oral = s.oral
     // The pharynx responds to contact and distension, even if the
     // rostrum is still extended by persistent sweetness at the feet.
@@ -119,9 +129,25 @@ export function oralSenses(a, s) {
   s.ingestedSugar = clip(q.foregut / 0.032)
   s.tasteBolus = q.volume > 1e-9 ? q.taste / q.volume : 0
 }
-export function ingest(a, f) {
-  const q = a.digest,
-    u = a.command
+export function ingest(a,f){
+  const pump=a.brain?.feeding
+  const batch=pump?.batch
+  if(!batch||!a.thermal?.fluid)return transfer(a,f,dt)
+  pump.batch=null
+  const u={...a.command}
+  let volume=0
+  for(let i=0;i<oralSteps;i++){
+    if(i){
+      oralSenses(a,batch)
+      pump.advance(batch,batch.extension,batch.cut,oralRelax)
+      pump.write(u)
+    }
+    volume+=transfer(a,f,oralDt,u)
+  }
+  a.intake=volume/dt
+}
+function transfer(a, f, dt, u=a.command) {
+  const q = a.digest
   const fluid = a.thermal?.fluid
   const chamber = fluid ? pumpVolume : capacity
   const scale = chamber / capacity
@@ -138,7 +164,7 @@ export function ingest(a, f) {
         f.amount,
         chamber - q.volume,
         fluid ? Infinity : 1 - a.e - q.nutrient,
-        1 - q.crop - q.volume,
+        (fluid ? 374 / mealNL : 1) - q.crop - q.volume,
         dt * 1.25 * scale * aperture * positive((u.suction || 0) - 0.035) * positive((u.pharynx || 0) - 0.035),
       ),
     )
@@ -163,6 +189,9 @@ export function ingest(a, f) {
     const reserve = nutrient * (a.thermal ? .042 : 1)
     if (!fluid) a.e += reserve
     else {
+      const r=reserves(a)
+      r.proteinIn+=protein
+      r.proteinGut+=protein
       fluid.ingestedEnergy += reserve
       const nl = q.waterNL * fraction
       fluid.swallowed += nl
@@ -174,7 +203,7 @@ export function ingest(a, f) {
     }
     a.foodIntake += volume
     a.gut += nutrient
-    a.protein += protein
+    if(!fluid) a.protein += protein
     q.volume -= volume
     q.nutrient -= nutrient
     q.protein -= protein
@@ -190,6 +219,7 @@ export function ingest(a, f) {
     q.compressing = true
   }
   if (u.swallow < 0.2) q.compressing = false
+  return volume
 }
 export class Endocrine {
   constructor(e) {
@@ -209,16 +239,15 @@ export class Endocrine {
     q.stored -= absorbed
     const fluid = a.thermal?.fluid
     if (fluid) {
-      const mobilized = min(absorbed, max(0,1-a.e))
-      a.e += mobilized
-      fluid.unstoredEnergy += absorbed - mobilized
+      assimilate(a,absorbed,1-exp(-dt/release),dt)
+      a.protein=a.reserves.proteinGut
     }
     q.crop *= exp(-dt / release)
     q.foregut *= exp(-dt / 0.14)
     a.gut *= exp(-dt / 1.3)
-    a.protein *= exp(-dt / 3)
+    if (!fluid) a.protein *= exp(-dt / 3)
     // Legacy E includes unabsorbed reserve. Hydration trials keep it separate.
-    const available = fluid ? a.e : a.e - q.stored + (a.thermal?.28*clip(q.stored/.02):0)
+    const available = fluid ? .8*a.e+.2*clip(a.reserves.sugar/.05) : a.e - q.stored + (a.thermal?.28*clip(q.stored/.02):0)
     this.glucose = relax(this.glucose, clip((available - 0.36) * 2.2 + (0.85 * absorbed) / dt), 0.12)
     const akh = clip((0.77 - available) * 2.4 - (1.05 * absorbed) / dt + 0.13 * a.protein)
     h.akh = relax(h.akh, cut.AKH ? 0 : akh, 0.31)
@@ -227,7 +256,7 @@ export class Endocrine {
     this.isn.fill(a.thermal?.fluid ? internalState(a.thermal,h.akh,cut).isn : cut.ISN ? 0 : clip(h.akh))
     // Measured net inhibition overrides transmitter sign in the hydration study.
     // Keep the historical projection for published 0.4 controls.
-    const isnCurrent = dot(weights['isn>prwIn'][0], this.isn) / 442
+    const isnCurrent = cut.isnBiT ? 0 : dot(weights['isn>prwIn'][0], this.isn) / 442
     const drive =
       (a.thermal?.fluid ? 1 - isnCurrent : isnCurrent) + (0.2 * dot(weights['prw>prwIn'][0], this.prw)) / 346
     this.prwIn[0] = cut.BiT ? 0 : relax(this.prwIn[0], clip(drive), 0.072)
@@ -246,7 +275,7 @@ export class Endocrine {
     // constrains endpoints only. Receptor input uses the dynamic range.
     this.tdc = relax(this.tdc, clip((available - 0.35) * 2.3 + (0.66 * absorbed) / dt), 0.18)
     h.tyramine = relax(h.tyramine, cut.Tdc2 ? 0 : this.tdc, 0.16)
-    h.dh31 = relax(h.dh31, clip(a.protein * 2), 0.2)
+    h.dh31 = relax(h.dh31, clip(a.protein * 2), fluid ? 120 : 0.2)
     h.sp *= exp(-dt / (a.thermal?86400:16))
     h.satiety *= exp(-dt / (a.thermal?1800:12))
     h.load = relax(h.load, a.fertile * clip((a.e - 0.12) * 4), a.thermal?3600:.36)

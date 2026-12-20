@@ -33,11 +33,15 @@ function trial(seed, x, cut = 'intact', initialWater = 0.64, steps = 80, energy 
       maxMN: 0,
       maxISN: 0,
       maxBiT: 0,
+      maxHalt: 0,
+      sample: [],
     }
     for (let k = 1; k <= steps; k++) {
       const last = w.food[0].amount
       w.step()
       const s = a.physical.stimulus
+      r.maxHalt = Math.max(r.maxHalt, a.brain.halt)
+      if (k % 10 === 0) r.sample.push([k, d.pure, a.digest.pureNL, a.digest.sips, a.brain.halt])
       r.foot += +(s.waterFoot > 0)
       r.lips += +s.waterLips.some(Boolean)
       r.maxMN = Math.max(r.maxMN, a.brain.mn)
@@ -97,3 +101,20 @@ assert.ok(
     .filter((r) => ['ppk28', 'waterRelay', 'MN11', 'MN9', 'BiT'].includes(r.cut) || r.initialWater === 0.94)
     .every((r) => r.drankNL === 0),
 )
+
+// Matched contact challenge. Keep it separate from the original 24 trials.
+if (!whole) {
+  const extras = []
+  for (const cut of ['intact', 'waterHalt', 'isnBiT', 'ISN']) {
+    trial(495, -11, cut, 0.64, 200)
+    extras.push(rows.pop())
+  }
+  await writeFile(
+    new URL('../../results/world/water-halt.json', import.meta.url),
+    JSON.stringify(
+      { dt: 0.01, columns: ['step', 'swallowedNL', 'mouthNL', 'sips', 'halt'], rows: extras },
+      null,
+      2,
+    ) + '\n',
+  )
+}

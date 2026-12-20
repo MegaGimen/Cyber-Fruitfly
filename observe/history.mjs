@@ -58,7 +58,7 @@ function flyFrame(a){
      tlhOnActivity:[...e.thermal.output],thermalDescendingResponse:[...e.thermal.dn],
      odor:ph.olfactory||[0,0],arista:ph.arista,head:ph.head,tail:ph.tail,
      deflection:[...a.windSense.deflection],antennaDrive:[...a.windSense.position],
-     ...(x.fluid?{pureNL:x.fluid.pure,absorbedNL:x.fluid.absorbed,isn:a.endocrine.isn[0],biT:a.endocrine.prwIn[0],fluid:{...x.fluid}}:{}),
+     ...(x.fluid?{pureNL:x.fluid.pure,absorbedNL:x.fluid.absorbed,isn:a.endocrine.isn[0],biT:a.endocrine.prwIn[0],fluid:{...x.fluid},reserves:{...a.reserves},waterSeek:e.janu}:{}),
      water:x.water,waterLossMgPerSecond:x.loss||0,watts:x.metabolic,legRate:x.tempo,heat:e.hot,cool:e.cool,
      wet:e.moist,dry:e.dry,drive:e.turn,haltSignal:e.brake,
      courtWings:[a.court.left,a.court.right],pulseFraction:a.court.modulation,touching:ph.meet.size>0,

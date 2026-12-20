@@ -149,6 +149,7 @@ async function reset(m) {
         trace: true,
         cut: m.cut,
         initialEnergy: m.energy,
+        initialWater: m.initialWater,
         tdt: m.tdt,
         portion: m.portion,
         startRoll: m.startRoll,

@@ -2,7 +2,7 @@
 
 [实验记录](../../essay.md) · [运行方式](../../observe/WORLD.md) · [全部结果](README.md) · [书目数据](references.json)
 
-按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 152 条，包括 146 份期刊条目、3 份预印本、1 份经评议的预印本、1 份学位论文、1 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
+按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 159 条，包括 153 份期刊条目、3 份预印本、1 份经评议的预印本、1 份学位论文、1 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
 
 题录在 2026 年 12 月按原链接核对，使用了 [PubMed](https://pubmed.ncbi.nlm.nih.gov/)、[Crossref](https://www.crossref.org/)、[DataCite](https://datacite.org/)及学位论文首页。同一论文的网上首发年和卷期年份可能不同。预印本按所引用的版本标注。网站、代码仓库和另列的补充文件可从正文直接打开。此表限于本项目实际引用的资料。
 
@@ -24,7 +24,7 @@
 | 2、9.5 | TwoLumps 研究 | [TwoLumps Ascending Neurons Mediate Touch-Evoked Reversal of Walking Direction in Drosophila](https://doi.org/10.1016/j.cub.2019.11.004) | Sen R · 2019 · Current Biology |
 | 2、9.5 | 后退运动回路 | [Distributed control of motor circuits for backward walking in Drosophila](https://doi.org/10.1038/s41467-020-19936-x) | Feng K · 2020 · Nature Communications |
 | 2、9.7 | 触角输入研究 | [Control of walking direction by descending and dopaminergic neurons in Drosophila](https://doi.org/10.1016/j.cub.2026.06.045) | Liessem S · 2026 · Current Biology |
-| 2、9.5 | Sapkal 等 | [Neural circuit mechanisms underlying context-specific halting in Drosophila](https://doi.org/10.1038/s41586-024-07854-7) | Sapkal N · 2024 · Nature |
+| 2、9.5、9.12 | Sapkal 等 | [Neural circuit mechanisms underlying context-specific halting in Drosophila](https://doi.org/10.1038/s41586-024-07854-7) | Sapkal N · 2024 · Nature |
 | 2、9.5 | 清洁相关感觉通路 | [Inhibitory circuits control leg movements during Drosophila grooming](https://doi.org/10.7554/elife.106446) | Syed DS · 2026 · eLife |
 
 ## 3.1　运动视觉与追逐
@@ -110,11 +110,11 @@
 | 5.2 | 体内糖感受 | [A novel satiety sensor detects circulating glucose and suppresses food consumption via insulin-producing cells in Drosophila](https://doi.org/10.1038/s41422-020-00449-7) | Qi W · 2021 · Cell Res |
 | 5.2 | 饥饿与 sNPFR1 | [Presynaptic facilitation by neuropeptide signaling mediates odor-driven food search](https://doi.org/10.1016/j.cell.2011.02.008) | Root CM · 2011 · Cell |
 | 5.2、9.1 | 饥饿相关运动 | [Regulation of starvation-induced hyperactivity by insulin and glucagon signaling in adult Drosophila](https://doi.org/10.7554/eLife.15693) | Yu Y · 2016 · eLife |
-| 5.2、9.10 | ISN 与 BiT | [Hunger- and thirst-sensing neurons modulate a neuroendocrine network to coordinate sugar and water ingestion](https://doi.org/10.7554/elife.88143) | González Segarra AJ · 2023 · eLife |
+| 5.2、9.10、9.11 | ISN 与 BiT | [Hunger- and thirst-sensing neurons modulate a neuroendocrine network to coordinate sugar and water ingestion](https://doi.org/10.7554/elife.88143) | González Segarra AJ · 2023 · eLife |
 | 5.2 | 膳食氨基酸与 AKH | [Dietary amino acids promote glucagon-like hormone release to generate global calcium waves in adipose tissues in Drosophila](https://doi.org/10.1038/s41467-024-55371-y) | Ahmad M · 2025 · Nature Communications |
 | 5.2 | Cheriyamkunnel 等，图 3M | [A neuronal mechanism controlling the choice between feeding and sexual behaviors in Drosophila](https://doi.org/10.1016/j.cub.2021.07.029) | Cheriyamkunnel SJ · 2021 · Current Biology |
-| 5.2 | 氨基酸诱发肠源 Dh31 | [A nutrient-specific gut hormone arbitrates between courtship and feeding](https://doi.org/10.1038/s41586-022-04408-7) | Lin HH · 2022 · Nature |
-| 5.2、9.5 | Piezo 饱腹通路 | [Visceral Mechano-sensing Neurons Control Drosophila Feeding by Using Piezo as a Sensor](https://doi.org/10.1016/j.neuron.2020.08.017) | Wang P · 2020 · Neuron |
+| 5.2、9.11 | 氨基酸诱发肠源 Dh31 | [A nutrient-specific gut hormone arbitrates between courtship and feeding](https://doi.org/10.1038/s41586-022-04408-7) | Lin HH · 2022 · Nature |
+| 5.2、9.5、9.12 | Piezo 饱腹通路 | [Visceral Mechano-sensing Neurons Control Drosophila Feeding by Using Piezo as a Sensor](https://doi.org/10.1016/j.neuron.2020.08.017) | Wang P · 2020 · Neuron |
 | 5.2 | Gr43a 果糖检测 | [A fructose receptor functions as a nutrient sensor in the Drosophila brain](https://doi.org/10.1016/j.cell.2012.10.024) | Miyamoto T · 2012 · Cell |
 
 ## 5.3　撤食、消耗与再次进食
@@ -282,3 +282,25 @@
 | 9.10 | 伸吻与运动互抑 | [A pair of interneurons influences the choice between feeding and locomotion in Drosophila](https://doi.org/10.1016/j.neuron.2013.06.018) | Mann K · 2013 · Neuron |
 | 9.10 | Pool 等的对照餐 | [Four GABAergic interneurons impose feeding restraint in Drosophila](https://doi.org/10.1016/j.neuron.2014.05.006) | Pool AH · 2014 · Neuron |
 | 9.10 | 消化道转运实验 | [Defective gut function in drop-dead mutant Drosophila](https://doi.org/10.1016/j.jinsphys.2009.05.011) | Peller CR · 2009 · J Insect Physiol |
+
+## 9.11　能量不足时身体怎样反馈给大脑
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.11 | Dus 等的禁食序列 | [Taste-independent detection of the caloric content of sugar in Drosophila](https://doi.org/10.1073/pnas.1017096108) | Dus M · 2011 · Proc Natl Acad Sci U S A |
+| 9.11 | Gáliková 等，成虫 AKH 突变体 | [Energy Homeostasis Control in Drosophila Adipokinetic Hormone Mutants](https://doi.org/10.1534/genetics.115.178897) | Gáliková M · 2015 · Genetics |
+
+## 9.12　缺水时的靠近、停步和吞咽
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.12 | Landayan 等，图 1 | [Thirst interneurons that promote water seeking and limit feeding behavior in Drosophila](https://doi.org/10.7554/elife.66286) | Landayan D · 2021 · Elife |
+| 9.12 | 水奖赏实验 | [Neural correlates of water reward in thirsty Drosophila](https://doi.org/10.1038/nn.3827) | Lin S · 2014 · Nat Neurosci |
+| 9.12 | 行为优先级随情境改变 | [Behavior choices amongst grooming, feeding and courting in Drosophila show contextual flexibility, not an absolute hierarchy of needs](https://doi.org/10.1242/jeb.250826) | Ladd CE · 2025 · J Exp Biol |
+
+## 9.13　两处都潮湿时，额外气味怎样影响选择
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.13 | Semmelhack 与 Wang | [Select Drosophila glomeruli mediate innate olfactory attraction and aversion](https://doi.org/10.1038/nature07983) | Semmelhack JL · 2009 · Nature |
+| 9.13 | Ko 等 | [Starvation promotes concerted modulation of appetitive olfactory behavior via parallel neuromodulatory circuits](https://doi.org/10.7554/elife.08298) | Ko KI · 2015 · Elife |

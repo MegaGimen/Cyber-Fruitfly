@@ -48,6 +48,7 @@ export class EnvironmentCircuit {
     this.opponent = new Chain()
     this.sensory = new Chain()
     this.common = new Chain()
+    this.janu = 0
     this.ir8a = [0,0]
     this.rate = new Float64Array(8)
     this.adapt = [NaN, NaN]
@@ -131,8 +132,11 @@ export class EnvironmentCircuit {
     if (s.waterLips) {
       const contrast = humidityOpponent(s,cut,this.rate,this.ir8a)
       if (!cut.hygroOpponent) opponent = contrast
+      // Janu-like population, no assigned anatomical path to the flight pool.
+      const seeking = cut.Janu ? 0 : s.thirst * (s.biT ?? 0) * clip(this.moist - .2)
+      this.janu += .18 * (seeking - this.janu)
     }
-    this.turn += 0.22 * ((cut.heatBridge ? 0 : tanh(155 * this.avoid + 8 * opponent)) - this.turn)
+    this.turn += 0.22 * ((cut.heatBridge ? 0 : tanh(155 * this.avoid + (8 + 110 * this.janu / (.06 + this.moist)) * opponent)) - this.turn)
     return this.turn
   }
 }
@@ -154,7 +158,7 @@ EnvironmentCircuit.prototype.premotor = function (b, s, cut) {
   this.arousal += 0.058 * (s.diffuse - this.arousal)
   this.fatigue += 0.007 * (b.activity - this.fatigue)
   const steering = abs(b.steer)
-  const motivated = clip(b.food + b.goal + b.olf * b.olf + b.alarm + s.touch + this.hot + this.cool)
+  const motivated = clip(this.janu + b.food + b.goal + b.olf * b.olf + b.alarm + s.touch + this.hot + this.cool)
   const fluctuation = this.pace * 3
   const current =
     1.85 * this.fatigue +
@@ -176,7 +180,7 @@ EnvironmentCircuit.prototype.premotor = function (b, s, cut) {
   P['halt>speed'](this.halt, this.stop, 520)
   this.brake += 0.144 * (clip(-mean(this.stop) * 0.99 - 0.25 * mean(this.speed)) - this.brake)
   this.imprecision = 0.42 * this.arousal + 1.3 * this.offset * this.arousal
-  this.explore = (2.1 * this.arousal + this.imprecision) * exp(-3.5 * (b.food + b.goal))
+  this.explore = (2.1 * this.arousal + this.imprecision) * exp(-3.5 * (b.food + b.goal + this.janu))
   this.steerGain = clip(1 + 0.18 * mean(this.outer) + 0.14 * mean(this.inner))
   this.vigor = clip(1 + 0.34 * mean(this.speed))
 }

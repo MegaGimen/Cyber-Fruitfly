@@ -1,3 +1,4 @@
+import { dm5 } from '../motor/dm5.mjs'
 import { WaterTaste } from '../motor/water.mjs'
 import {Compass} from '../motor/compass.mjs'
 import {Proboscis} from '../motor/proboscis.mjs'
@@ -44,7 +45,9 @@ function transform(mat,scale){
  return x=>rows.map(row=>1.75*tanh(.65*sparseDot(row,x)/scale))
 }
 const chain=(layers,scales)=>layers.map((m,i)=>transform(m,scales[i])).reduce((a,b)=>x=>b(a(x)))
+import waterHalt from '../motor/water-halt.json' with {type:'json'}
 const offPath=chain(M.halt,[160,120,760])
+const waterStop=chain([waterHalt,...M.halt.slice(1)],[160,120,760])
 // Keep absolute signed weights within each stage. Use a common scale per projection.
 // The untreated preparation preserves the anatomical side imbalance.
 // In the reference condition a common-mode interneuron subtracts the response
@@ -94,6 +97,12 @@ export class Brain{
   const l=live(cut,'smell')*gain*s.left, r=live(cut,'smell')*gain*s.right
   lp('senseL',odor[0]*l+(1-odor[0])*r,.022)
   lp('senseR',odor[1]*l+(1-odor[1])*r,.022)
+  // Strong vinegar stimuli also recruit DM5. Same physical odor field,
+  // separate response curve. No negative valence assigned to pure water.
+  if(s.dm5L!==undefined&&!cut.DM5&&!cut.smell){
+   this.dm5=dm5(s,h.insulin,cut)
+   this.dm5Turn=cut.localDM5?0:mix(this.dm5Turn||0,tanh(2120*this.dm5.bias)*.5*(this.dm5.left+this.dm5.right),.033)
+  }else{this.dm5=null;this.dm5Turn=0}
   const pn=[this.senseL,this.senseR]
   this.pn=mean(pn)
   const raw=Number(!!cut.noBalance)
@@ -109,7 +118,7 @@ export class Brain{
   const sweet=this.environment?this.environment.taste(s,cut):s.sweet*live(cut,'taste')
   lp('gustatory',sweet,.018)
   lp('tyrR',fire(.85*this.akhr+.35*this.pn+.6*this.gustatory-.81*h.tyramine-.5*this.ast,.12,9),.064)
-  const stretch=s.native&&!cut.Piezo?fire(s.crop,.36,18):0
+  const stretch=s.native&&!cut.Piezo?fire(s.waterLips?s.crop*150/374:s.crop,.36,18):0
   lp('hunger',fire(-.96*stretch+.9*this.akhr+.8*this.tyrR-.48*this.ast,.57,8),.07)
   const tasteIn=taste.map(w=>tanh(.05*w*this.gustatory))
   this.rawMN9=clamp(sum(net.taste[1].w.map(w=>dot(w,tasteIn)))/10)
@@ -172,9 +181,12 @@ export class Brain{
   let waterDrive=0
   if(s.waterLips){
    this.water??=new WaterTaste()
-   waterDrive=this.water.sample(s,cut)*s.thirst*s.biT*(1-stretch)*(1-this.alarm)
+   // Saturating osmosensory gain and a tonic feeding restraint.
+   const drive=s.thirst*s.biT
+   const acceptance=drive*drive/(drive*drive+.24**2)
+   waterDrive=this.water.sample(s,cut)*acceptance*(1-stretch)*(1-this.alarm)
   }
-  const sugarGain=s.waterLips?(1-.5*s.biT):1
+  const sugarGain=s.waterLips?(1-s.biT**2):1
   const sugarDrive=sugarGain*this.rawMN9*fire(this.hunger+.48*this.mn-.64*stretch-.8*this.ovi-.9*this.alarm-.25*this.ast,.32,12)
   lp('mn',live(cut,'MN9')*clamp(waterDrive+sugarDrive),.035)
   this.mouth.update(this.gustatory,this.mn,cut,s.oral,this.water?.input)
@@ -187,7 +199,10 @@ export class Brain{
   const patchSeek=clamp(this.eggSignal*1.9-1.1*this.oviIN)
   lp('food',tanh(this.pn*20)*clamp(this.hunger+patchSeek),.058)
   const visionDrive=fire(peak,.035,105)
-  lp('goal',visionDrive*(.35+.65*fire(this.P1+.55*h.tyramine,.3))*exp(-6*this.food-4*h.satiety),.051)
+  // In the internal-state model the hunger-sensitive TyrR/P1 relay
+  // modulates pursuit. Do not impose an additional food-first priority.
+  const foodVeto=s.waterLips?0:6*this.food
+  lp('goal',visionDrive*(.35+.65*fire(this.P1+.55*h.tyramine,.3))*exp(-foodVeto-4*h.satiety),.051)
   // Noise is independent of the sensory scene. Adaptation and sensory inhibition shape pauses.
   lp('spontaneous',s.noise,.22)
   lp('wander',s.diffuse,.16)
@@ -195,7 +210,8 @@ export class Brain{
   lp('rest',fire(this.fatigue-1.3*this.spontaneous-this.goal-this.food,.79,15),.13)
   const antennal=s.native?1.63*s.groomReflex:mean(jo(uniform(M.groom,s.dust)))
   lp('grooming',live(cut,'groom')*fire(antennal+this.rest*.56-this.goal-this.food-2*this.alarm,.86,16),.11)
-  const off=-mean(offPath(uniform(M.halt[0],this.environment?.segment??this.gustatory)))
+  const waterBrake=this.water&&!cut.waterHalt?-mean(waterStop(this.water.afferent)):0
+  const off=waterBrake-mean(offPath(uniform(M.halt[0],this.environment?.segment??this.gustatory)))
   lp('halt',live(cut,'halt')*off*clamp(this.mn*2.5+this.ovi*2),.027)
   const impact=s.native?this.contact*(.7+.45*this.P1):0
   // Singing commonly coexists with locomotion. Preserve deceleration
@@ -211,7 +227,7 @@ export class Brain{
   const wind=this.compass.step(s,this.pn,cut)
   const persistence=this.compass.confidence
   const steering=(1+.32*this.compass.turnGain)*wind*(.12+.88*this.hunger)
-  const orientation=live(cut,'DNa02')*(recall+this.food*tanh((m?2120:560)*this.olf)*(1-.62*persistence)+steering+this.goal*this.visual)
+  const orientation=live(cut,'DNa02')*(recall+this.food*tanh((m?2120:560)*this.olf)*(1-.62*persistence)+steering+this.goal*this.visual-this.dm5Turn)
   const explore=this.wander*1.34*exp(-5*(this.food+this.goal))
   const direction=m
    ? (orientation*m.steerGain+(cut.DNa02?0:m.turn+1.45*m.sugarTurn)+m.explore)*(1-abs(avoid))+1.55*avoid

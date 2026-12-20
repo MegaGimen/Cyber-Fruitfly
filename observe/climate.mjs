@@ -25,6 +25,7 @@ export function panel(mode, send, freeze, settings) {
     locked = false,
     defaults,
     energy = 58,
+    initialWater, waterDefault,
     portion = 3.4,
     foodAway = false,
     movable = false,
@@ -72,12 +73,14 @@ export function panel(mode, send, freeze, settings) {
     $('weatherFields').append(node)
     $(key).oninput = update
   }
-  $('weatherFields').append($('reserveRow'))
+  $('weatherFields').append($('reserveRow'), $('hydrationRow'))
   function warning() {
+    $('waterText').textContent = $('initialWater').value + '%'
     $('reserveText').textContent = $('reserve').value + '%'
     const reset =
       $('clockMode').value !== mode ||
       Number($('reserve').value) !== energy ||
+      (initialWater !== undefined && Number($('initialWater').value) !== initialWater) ||
       Number($('portion').value) !== portion ||
       Number($('startRoll').value) !== startRoll ||
       $('grip').value !== grip ||
@@ -91,7 +94,7 @@ export function panel(mode, send, freeze, settings) {
         ? '将用相同种子重开。已学习的记忆会清空。'
         : ''
   }
-  $('reserve').oninput = warning
+  $('initialWater').oninput = $('reserve').oninput = warning
   $('portion').oninput = warning
   $('jumpMode').onchange = warning
   $('startRoll').onchange = warning
@@ -105,6 +108,7 @@ export function panel(mode, send, freeze, settings) {
   function applyQuery(url) {
     for (const [key] of fields) url.searchParams.set(key, env[key])
     url.searchParams.set('mode', mode)
+    if (initialWater !== undefined) url.searchParams.set('hydration',initialWater)
     if (energy !== 58) url.searchParams.set('energy', energy)
     if (portion !== 3.4) url.searchParams.set('portion', portion)
     if (startRoll) url.searchParams.set('roll', startRoll)
@@ -138,6 +142,7 @@ export function panel(mode, send, freeze, settings) {
     $('portion').value = portion
     $('portion').disabled = !physical || locked || $('portionRow').hidden
     $('jumpMode').disabled = !physical || locked
+    if(initialWater!==undefined) $('initialWater').value = initialWater
     $('reserve').value = energy
     $('reserve').disabled = !physical || locked
     warning()
@@ -168,6 +173,7 @@ export function panel(mode, send, freeze, settings) {
   })
   $('resetWeather').onclick = () => {
     fill(defaults)
+    if(waterDefault!==undefined) $('initialWater').value=waterDefault
     $('reserve').value = 58
     $('jumpMode').value = 'tdt'
     $('startRoll').value = '0'
@@ -193,6 +199,7 @@ export function panel(mode, send, freeze, settings) {
     e.preventDefault()
     if (locked) return
     const target = $('clockMode').value
+    const water = initialWater === undefined ? undefined : Number($('initialWater').value)
     const next = Number($('reserve').value)
     const nextPortion = Number($('portion').value)
     const nextJump = target !== 'fast' && $('jumpMode').value === 'tdt'
@@ -202,7 +209,7 @@ export function panel(mode, send, freeze, settings) {
     const nextVision = target === 'fast' ? defaultFront : $('frontMode').value
     const nextHabitat = target === 'fast' || $('spaceRow').hidden ? 'room' : $('habitat').value
     const restart =
-      next !== energy ||
+      next !== energy || water !== initialWater ||
       nextJump !== tdt ||
       nextPortion !== portion ||
       nextRoll !== startRoll ||
@@ -215,6 +222,7 @@ export function panel(mode, send, freeze, settings) {
     vision = nextVision
     prelimit = nextLimit
     habitat = nextHabitat
+    initialWater = water
     energy = next
     portion = nextPortion
     tdt = nextJump
@@ -236,6 +244,11 @@ export function panel(mode, send, freeze, settings) {
   }
   return {
     setup(id, args) {
+      waterDefault = physical && scenes[id].water ? Math.round(scenes[id].initialWater*100) : undefined
+      initialWater = waterDefault
+      $('hydrationRow').hidden = waterDefault===undefined
+      const water = Number(args?.get('hydration'))
+      if(waterDefault!==undefined && Number.isInteger(water) && water>=40 && water<=100) initialWater=water
       portion = 3.4
       $('spaceRow').hidden = !physical || !permitsCube(id)
       if ($('spaceRow').hidden) habitat = 'room'
@@ -319,7 +332,7 @@ export function panel(mode, send, freeze, settings) {
       return tdt
     },
     get posture() {
-      return { startRoll, grip, frontAdapt: vision === 'l2', habitat, prelimit }
+      return { ...(initialWater===undefined ? {} : {initialWater:initialWater/100}), startRoll, grip, frontAdapt: vision === 'l2', habitat, prelimit }
     },
     get portion() {
       return portion === 3.4 ? undefined : portion

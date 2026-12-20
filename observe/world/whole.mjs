@@ -2,6 +2,7 @@
 // Sensory current and optional input from identified local *nonmotor* cells.
 // Only spikes of mapped motor pools in this branch can modulate the plant.
 import { dpReceptors } from '../../motor/hygro.mjs'
+import { dm5Afferents } from '../../motor/dm5.mjs'
 import { waterIDs } from '../../motor/water.mjs'
 import { NerveCord } from './cns.mjs'
 import map from '../../fly-brain/public/data/bodymap.json' with { type: 'json' }
@@ -188,6 +189,10 @@ export class SensorimotorNetwork {
     }
     if (s.waterLips) for (const [id,side] of dpReceptors)
       n.inject(id,25*a.brain.environment.ir8a[side])
+    if(a.brain.dm5){
+      const {left,right}=a.brain.dm5
+      for(const [id,side] of dm5Afferents)n.inject(id,30*(side===null?(left+right)/2:side?right:left))
+    }
     if (a.brain.water) waterIDs.forEach((id,j)=>n.inject(id,28*a.brain.water.afferent[j]))
     for (const i of local.taste[0].src) n.inject(i, C.taste || C.labellar ? 0 : 28 * s.sweet)
     if (a.oral) {

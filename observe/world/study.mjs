@@ -21,8 +21,8 @@ const median = (a) => {
 // Keep the published 0.4 protocol fixed. The water studies have their own
 // duration and paired controls, verified against raw runs by check-water.mjs.
 assert.equal(durations.length, 20)
-assert.deepEqual(scenes.flatMap((s,i)=>s.water ? [i] : []), [20,21,22,23])
-assert.equal(scenes.length, durations.length + 4)
+assert.deepEqual(scenes.flatMap((s,i)=>s.water ? [i] : []), [20,21,22,23,24])
+assert.equal(scenes.length, durations.length + 5)
 assert.equal(new Set(protocols.map((p) => p.trial)).size, protocols.length)
 const base = fileURLToPath(new URL('../../results/world/', import.meta.url))
 function initStats() {
