@@ -1,0 +1,34 @@
+# 行走时的视觉减速和后退
+
+[实验计划](PROTOCOL.md) · [证据和限制](../essay.md#937-移动目标会让它停步还是后退) · [先前的 96 场试验](../results/life/obstacles.md)
+
+这个扩展在关节模型上运行。光学台架只给出黑色图形及其运动，运动试验则从身体所处位置向外投影。世界坐标以毫米给出，视角以度给出。正偏航逆时针。所有接触在求解器中产生，反馈进入下一次神经计算。没有用食物的位置、障碍物的相位或碰撞得分来指定动作。已登记的跨昼夜试验沿用原版视觉。
+
+## 复查
+
+在仓库根目录运行。已有的投射表可以直接使用。重新提取需要同一版本的 MaleCNS CSR、节点文件和视柱注释，见[数据下载](../README.md)。接触表中的组员编号指向原始节点表的行号，从零开始。每条投射以目标组内索引、来源组内索引、接触数的顺序写入。推断的突触前递质另存。程序只通过接触数与符号估计电流，未测量单突触的电导和延迟。
+
+```bash
+OPENBLAS_NUM_THREADS=1 python3 motion/extract.py --check
+node motion/optics.mjs --early --check
+node motion/optics.mjs --check
+node motion/bench.mjs --check
+node motion/bench.mjs --rapid --check
+node motion/bench.mjs --rapid --tripod --check
+node motion/transients.mjs --check
+node motion/transients.mjs --highpass --check
+```
+
+首个采样方法只看感受野中心的高度，导致 100° 的竖条反应大于 10°。复查时保留这个失败。第二次对 ±20° 内的局部视野估计抑制范围。两个版本均在程序外对固定光学刺激进行比较。测试中的后退募集值依据足部步幅计算，在台架上无法证明真实后退或避碰。
+
+## 自由运动
+
+三个开发阶段依次运行早期网络、独立台架校准和加入时间适应的模型，分别保存。后续仍比较全部预登记的镜像、原版和断路。每场均实际推进 640 个 10 ms 步。记录压缩为每五步一行。碰撞、触唇、位置和摄入的首次时间逐步采集，不能用每 50 ms 的样本重新数所有接触。键 `firstBump`、`cleared` 等时刻的单位是步，`hitTime` 和 `retreat` 的单位是秒，`intake` 是累计吞咽 nL。缺失时刻用 null，零剂量保持为零。
+
+```bash
+for variant in --dev --calibrated --temporal --repeat --static ""; do
+  node --expose-gc --max-old-space-size=94 --max-semi-space-size=4 motion/screen_trials.mjs $variant
+done
+```
+
+每次完成一场才替换一份结果。中断后以同一版本、原参数和 `--resume` 继续。脚本会核对试验配置。复算时建议在独立工作树中执行，避免覆盖原始记录。
