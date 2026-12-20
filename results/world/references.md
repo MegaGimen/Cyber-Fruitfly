@@ -60,7 +60,7 @@
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
 | 3.4 | 翼关节力学 | [Machine learning reveals the control mechanics of an insect wing hinge](https://doi.org/10.1038/s41586-024-07293-4) | Melis JM · 2024 · Nature |
-| 3.4、9.2 | DNp03 侧向避让 | [Drosophila DNp03 descending neurons serve as a hub within a flight saccade network](https://doi.org/10.1016/j.cub.2025.11.035) | Croke H · 2026 · Current Biology |
+| 3.4、9.2、9.79 | DNp03 侧向避让 | [Drosophila DNp03 descending neurons serve as a hub within a flight saccade network](https://doi.org/10.1016/j.cub.2025.11.035) | Croke H · 2026 · Current Biology |
 | 3.4 | 平衡棒反射 | [Haltere-mediated equilibrium reflexes of the fruit fly, Drosophila melanogaster](https://doi.org/10.1098/rstb.1999.0442) | Dickinson MH · 1999 · Philos Trans R Soc Lond B Biol Sci |
 | 3.4 | 运动拮抗回路 | [Multilevel visual motion opponency in Drosophila](https://doi.org/10.1038/s41593-023-01443-z) | Ammer G · 2023 · Nature Neuroscience |
 | 3.4、9.4、9.8、9.23、9.41、9.66、9.67 | 高度调节研究 | [A neural circuit mediating altitude control in Drosophila](https://doi.org/10.1016/j.cub.2026.10.049) | Erickson AL · 2026 · Current Biology |
@@ -89,7 +89,7 @@
 
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
-| 4.3 | 视觉扩张研究 | [Spatial organization of visuomotor reflexes in Drosophila](https://doi.org/10.1242/jeb.00724) | Tammero LF · 2004 · Journal of Experimental Biology |
+| 4.3、9.79 | 视觉扩张研究 | [Spatial organization of visuomotor reflexes in Drosophila](https://doi.org/10.1242/jeb.00724) | Tammero LF · 2004 · Journal of Experimental Biology |
 
 ## 5.1　张嘴以后还有什么
 

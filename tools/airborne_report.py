@@ -5,7 +5,8 @@ import json, hashlib, math, sys
 base = Path(__file__).resolve().parents[1]
 out = base / "results/life"
 h = hashlib.sha256()
-angular = "--bearing" in sys.argv
+held = "--independent" in sys.argv
+angular = held or "--bearing" in sys.argv
 slug = "bearing" if angular else "airborne"
 files = ["airborne/PLAN.md", "airborne/trial.mjs", "wake/registration.json"]
 if angular:
@@ -16,6 +17,9 @@ if angular:
         "steering/field.mjs",
         "steering/inputs.json",
     ]
+if held:
+    slug = "air-load"
+    files += ["airborne/HELD.md", "airborne/loads.mjs"]
 for k in files:
     h.update((base / k).read_bytes())
 ref = json.loads((out / "airborne.json").read_bytes())
@@ -38,6 +42,22 @@ seeds = [
 arms = ["intact", "occluded", "deafferent", "absent", "maskedAbsent"]
 if angular:
     arms = ["intact", "occluded", "noDN", "central", "static", "deafferent"]
+if held:
+    seeds = [
+        410011,
+        420013,
+        430019,
+        440023,
+        450029,
+        460031,
+        470037,
+        480041,
+        490043,
+        500047,
+        510053,
+        520059,
+    ]
+    arms += ["prior", "absent", "maskedAbsent"]
 assert d["seeds"] == seeds and d["arms"] == arms
 cols = "ms forward side z vx vy speed yaw stroke near front hit rim roof supported flight wingWall wingRoof".split()
 assert d["columns"] == cols
@@ -46,6 +66,10 @@ names = ["完整", "遮挡", "关闭刚毛", "无墙", "无墙遮挡"]
 
 if angular:
     names = ["方位", "遮挡", "切断 DNp03", "无方位", "保留静态公式", "切断刚毛"]
+
+
+if held:
+    names += ["原公式", "无墙", "无墙遮挡"]
 
 
 def first(rows, test):
@@ -103,6 +127,57 @@ def compare(a, b, x, y):
     )
 
 
+def loadscore(t, f, z):
+    pulse = away = loss = clipped = 0
+    contact = rim = None
+    for r, v in zip(t["rows"][1:], t["loads"], strict=True):
+        assert len(v) == 5 and v[0] == r[0] + f["at"] and all(map(math.isfinite, v))
+        assert min(v[1:]) >= 0
+        if z["land"] is not None and r[0] >= z["land"]:
+            continue
+        pulse += v[1]
+        away += v[2]
+        loss += v[3]
+        clipped += v[4]
+        if v[1] and contact is None:
+            contact = r[0]
+        if v[2] and rim is None:
+            rim = r[0]
+    if t["arm"] in ("absent", "maskedAbsent"):
+        assert pulse == 0
+    clean = z["success"] and all(v is None or v > z["clear"] for v in [contact, rim])
+    z.update(
+        pulse=pulse,
+        away=away,
+        dissipation=loss,
+        clips=clipped,
+        wingHit=contact,
+        rimHit=rim,
+        clean=clean,
+    )
+
+
+def early(x, y, a, b):
+    gate = min(
+        v
+        for v in [2001]
+        + [z[k] for z in (a, b) for k in ["hit", "other", "land", "wingHit", "rimHit"]]
+        if v is not None
+    )
+    old = {p[0]: p for p in x["rows"] if p[0] < gate}
+    delta = max(
+        math.hypot(q[1] - old[q[0]][1], q[2] - old[q[0]][2])
+        for q in y["rows"]
+        if q[0] in old
+    )
+    return dict(
+        delta=delta,
+        win=a["clean"] and b["wingHit"] is not None and delta > 0.25,
+        loss=b["clean"] and a["wingHit"] is not None and delta > 0.25,
+        both=a["clean"] and b["clean"],
+    )
+
+
 data = []
 miss = []
 assert [r["seed"] for r in d["records"]] == seeds[: len(d["records"])]
@@ -130,11 +205,17 @@ for r in d["records"]:
         if not angular:
             assert trials[-1]["rows"] == trials[-2]["rows"]
         else:
-            baseline = ref["records"][seeds.index(seed)]
-            assert baseline["frame"] == f
-            expected = baseline["conditions"][0 if side == 1 else 1]["trials"][0]
-            assert trials[0]["rows"][0] == expected["rows"][0]
+            if held:
+                for k in ["loads", "rows", "signals"]:
+                    assert trials[-1][k] == trials[-2][k]
+            else:
+                baseline = ref["records"][seeds.index(seed)]
+                assert baseline["frame"] == f
+                expected = baseline["conditions"][0 if side == 1 else 1]["trials"][0]
+                assert trials[0]["rows"][0] == expected["rows"][0]
             for t in trials:
+                if t["arm"] == "prior":
+                    continue
                 for row, v in zip(t["rows"][1:], t["signals"], strict=True):
                     assert (
                         len(v) == 8
@@ -146,12 +227,20 @@ for r in d["records"]:
                     if t["arm"] == "central":
                         assert v[1] == 0 and v[2] == v[3]
         z = [score(f, side, q) for q in trials]
+        extra = {}
+        if held:
+            for t, a in zip(trials, z, strict=True):
+                loadscore(t, f, a)
+            extra["wingPairs"] = {
+                arms[j]: early(trials[0], trials[j], z[0], z[j]) for j in [1, 2]
+            }
         data.append(
             dict(
                 seed=seed,
                 side=side,
                 ms=f["at"],
                 scores=dict(zip(arms, z)),
+                **extra,
                 **compare(z[0], z[1], trials[0], trials[1]),
             )
         )
@@ -225,6 +314,8 @@ if angular:
         "|---|---:|---:|",
     ]
     for j, name in enumerate(names):
+        if arms[j] == "prior":
+            continue
         vals = [
             g["trials"][j]["signals"] for r in d["records"] for g in r["conditions"]
         ]
@@ -232,6 +323,37 @@ if angular:
             vals
         )
         lines.append(f"| {name} | {gap(4):.5f} | {gap(6):.5f} |")
+if held:
+    lines[0] = "# 空中屏障独立试验"
+    lines[
+        2
+    ] = "[登记方案](../../airborne/HELD.md) · [原始记录](air-load.json) · [逐对评分](air-load-scores.json)"
+    lines[4] = lines[4].replace("六种", "九种")
+    lines += [
+        "",
+        "## 翅接触的独立判据",
+        "",
+        "表中等效接触量由每次翼扫插值得到，可能为小数。只计原次飞行。外界列含房间边界和顶。无翅碰清出只统计通过前没有任何翼部负荷、躯干接触或落地的轨迹。无墙两组逐点复核一致。",
+        "",
+        "| 处理 | 碰内墙的场次 | 内墙等效接触量 | 外界等效接触量 | 无翅碰清出 |",
+        "|---|---:|---:|---:|---:|",
+    ]
+    for k, label in zip(arms, names):
+        a = [q["scores"][k] for q in data]
+        lines.append(
+            f"| {label} | {sum(z['pulse']>0 for z in a)} | {sum(z['pulse'] for z in a):.3f} | {sum(z['away'] for z in a):.3f} | {sum(z['clean'] for z in a)} |"
+        )
+    both = True
+    for k in ["occluded", "noDN"]:
+        picks = [u for u in data if u["wingPairs"][k]["win"]]
+        inverse = sum(u["wingPairs"][k]["loss"] for u in data)
+        count = len(set(u["seed"] for u in picks))
+        both = both and count >= 2 and len(picks) > inverse
+        lines += [
+            "",
+            f"对照为{names[arms.index(k)]}时，正向 {len(picks)} 对，来自 {count} 个种子，反向 {inverse} 对，两者均无翅碰通过 {sum(u['wingPairs'][k]['both'] for u in data)} 对。",
+        ]
+    lines += ["", ("达到" if both else "未达到") + "两项独立翅接触比较的登记条件。身体撞墙的判据仍在上方单列。"]
 for file, body in [
     (slug + ".md", "\n".join(lines) + "\n"),
     (
