@@ -25,24 +25,30 @@ def export(f, text):
         f.write_text(text)
 
 
-def make_record(path, expected=None, supplement=None):
+def make_record(path, expected=None, supplement=None, series="floor"):
     data = path.read_bytes()
     if expected:
         assert sha256(data).hexdigest() == expected
     d = json.loads(data)
-    assert d["status"] == "finished"
-    if supplement:
-        assert d["version"] == "floor1" and d["id"] == supplement["id"]
-        d["cfg"] = supplement["cfg"]
+    if series == "antenna":
+        assert d["grade"] and d["terminal"] and d["id"] == supplement["id"]
         d["state"] = d["final"]
-        d["trace"] = d["book"]["trace"]
+    else:
+        assert d["status"] == "finished"
+    if supplement:
+        if series != "antenna":
+            assert d["version"] == {"floor": "floor1", "room": "room100"}[series]
+            assert d["id"] == supplement["id"]
+            d["state"] = d["final"]
+            d["trace"] = d["book"]["trace"]
+        d["cfg"] = supplement["cfg"]
         d["meta"] = {k: d[k] for k in ("seconds", "peakKiB")}
-        d["id"] = "life-floor-" + str(d["cfg"]["layout"])
+        d["id"] = "life-" + series + "-" + str(d["cfg"]["layout"])
     cfg = d["cfg"]
     ident = d["id"]
     group = "development" if ident.startswith("develop-") else cfg["control"]
     if supplement:
-        group = "pressure"
+        group = "pressure" if series == "floor" else series
     animals = []
     for j, a in enumerate(d["state"]["flies"]):
         samples = []
@@ -94,6 +100,14 @@ def make_record(path, expected=None, supplement=None):
         steps=d["state"]["steps"],
         error=d["state"]["maxError"],
     )
+    if series == "room":
+        packed["limits"] = dict(x=152, y=132, z=138)
+        for a in animals:
+            for row in a["samples"]:
+                assert all(
+                    abs(row[columns.index(k)]) <= v + 1e-5
+                    for k, v in packed["limits"].items()
+                )
     payload = compact(packed) + "\n"
     export(target / (ident + ".json"), payload)
     return dict(
@@ -123,15 +137,26 @@ def build():
                 )
             )
         )
-    extra = base / "results/night/floor1/days"
-    audit = extra / "summary.json"
     additional = 0
-    if audit.exists():
-        completed = {r["id"] for r in json.loads(audit.read_bytes())["rows"]}
+    for series, subdir in [
+        ("floor", "floor1/days"),
+        ("room", "room100/days"),
+        ("antenna", "antenna"),
+    ]:
+        extra = base / "results/night" / subdir
+        audit = extra / ("pairs.json" if series == "antenna" else "summary.json")
+        if not audit.exists():
+            continue
+        report = json.loads(audit.read_bytes())
+        completed = (
+            set(report) if series == "antenna" else {r["id"] for r in report["rows"]}
+        )
         for spec in json.loads((base / "night/freeze.json").read_bytes())["crossing"]:
             if spec["id"] in completed:
                 records.append(
-                    make_record(extra / (spec["id"] + ".json"), supplement=spec)
+                    make_record(
+                        extra / (spec["id"] + ".json"), supplement=spec, series=series
+                    )
                 )
                 additional += 1
     assert len(records) == len(cache["runs"]) + 3 + additional

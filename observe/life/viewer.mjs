@@ -32,15 +32,17 @@ const labels = {
   shared: '两只共处',
   development: '开发预试',
   pressure: '近地力补测',
+  room: '扩大房间',
+  antenna: '触角接触补测',
 }
 const death = { water: '失水死亡', energy: '能量耗尽', heat: '热损伤' }
 const runs = manifest.records
 const byID = new Map(runs.map((x) => [x.id, x]))
 const url = new URL(location.href)
 const chosen = byID.get(url.searchParams.get('run')) ?? byID.get(manifest.default)
-const order = ['normal', 'noFood', 'noWater', 'sweetOnly', 'shared', 'pressure', 'development']
+const order = ['normal', 'noFood', 'noWater', 'sweetOnly', 'shared', 'pressure', 'room', 'antenna', 'development']
 const trialName = (r) => {
-  if (r.group === 'pressure') return '场地 ' + r.layout + ' · 第 12 只'
+  if (['pressure','room','antenna'].includes(r.group)) return '场地 ' + r.layout + ' · 第 12 只'
   if (r.group === 'development')
     return { '0d53399e': '局部湿度', a8a2a243: '分段唤醒', '918e5252': '早期整合' }[r.id.split('-').at(-1)]
   return '场地 ' + r.layout + (r.group === 'normal' ? ' · 第 ' + Number(r.id.split('-')[1]) + ' 只' : '')
@@ -248,18 +250,18 @@ function redraw() {
   select(at)
 }
 function position(now) {
-  const X = (x) => 260 + x * 5,
-    Y = (y) => 160 - y * 5
+  const limits=raw.limits??{x:52,y:32},u=Math.min(260/limits.x,160/limits.y)
+  const X=x=>260+x*u, Y=y=>160-y*u
   const night = !now.light
   const ink = night ? '#e0f1ec' : '#123c35'
   const ground = night ? '#16333c' : '#ebf1eb'
-  let h = rect(0, 0, 520, 320, ground)
-  for (let i = -50; i <= 50; i += 10)
-    for (let j = -30; j <= 30; j += 10) h += circle(X(i), Y(j), 1.2, ink, { opacity: 0.16 })
+  let h = rect(X(-limits.x),Y(limits.y),2*u*limits.x,2*u*limits.y,ground, {stroke:ink,'stroke-opacity':.5})
+  for (let i=-Math.floor(limits.x/10)*10;i<=limits.x;i+=10)
+    for (let j=-Math.floor(limits.y/10)*10;j<=limits.y;j+=10) h += circle(X(i), Y(j), 1.2, ink, { opacity: 0.16 })
   for (const b of raw.boxes) {
     const y = Y(b.top),
       x = X(b.left)
-    h += rect(x, y, (b.right - b.left) * 5, (b.top - b.bottom) * 5, night ? '#90a9ab' : '#91a89c', { rx: 1 })
+    h += rect(x, y, (b.right - b.left) * u, (b.top - b.bottom) * u, night ? '#90a9ab' : '#91a89c', { rx: 1 })
   }
   const amounts = raw.stock[at]
   raw.sources.forEach((f, i) => {
@@ -273,15 +275,15 @@ function position(now) {
       }
     const available = amounts[i] > 1e-7
     const paint = f.pure ? '#4498c5' : '#d99445'
-    h += circle(X(x), Y(y), f.r * 5, paint, {
+    h += circle(X(x), Y(y), f.r * u, paint, {
       'fill-opacity': available ? 0.27 : 0.02,
       stroke: paint,
       'stroke-width': 1.8,
       'stroke-dasharray': available ? 'none' : '5 4',
     })
-    h += label(X(x), Y(y) + 6, available ? (f.pure ? '水' : f.protein ? '糖+' : '糖') : '空', {
+    h += label(X(x), Y(y) + (raw.limits ? -10 : 6), available ? (f.pure ? '水' : f.protein ? '糖+' : '糖') : '空', {
       fill: ink,
-      'font-size': 17,
+      'font-size': raw.limits ? 13 : 17,
       'font-weight': 650,
     })
   })
@@ -301,11 +303,8 @@ function position(now) {
   h += circle(x, y, 12, 'none', { stroke: ink, 'stroke-width': 2, opacity: 0.55 })
   if (now.alive) h += circle(x, y, 6, ink, { stroke: ground, 'stroke-width': 1.5 })
   else h += line(x - 6, y - 6, x + 6, y + 6, ink, 3) + line(x + 6, y - 6, x - 6, y + 6, ink, 3)
-  h +=
-    line(15, 299, 65, 299, ink, 1.7) +
-    line(15, 295, 15, 303, ink, 1.7) +
-    line(65, 295, 65, 303, ink, 1.7) +
-    label(96, 303, '10 mm', { fill: ink, 'font-size': 14 })
+  const mm=raw.limits?40:10, x2=15+u*mm
+  h += line(15,299,x2,299,ink,1.7)+line(15,295,15,303,ink,1.7)+line(x2,295,x2,303,ink,1.7)+label(x2+31,303,mm+' mm',{fill:ink,'font-size':14})
   const enclosure = $('enclosure')
   enclosure.style.background = ground
   enclosure.innerHTML = svg(520, 320, h)
@@ -350,7 +349,7 @@ function select(n) {
   url.searchParams.set('run', trial.id)
   url.searchParams.set('fly', body)
   url.searchParams.set('s', s.sec)
-  const historic = trial.id.startsWith('develop-')
+  const historic = trial.id.startsWith('develop-') || ['room','antenna'].includes(trial.group)
   $('live').href = historic ? 'adult.html' : 'adult.html?run=' + trial.id + '&fly=' + body
   $('live').textContent = historic ? '3D 实验' : '3D 重跑'
   $('live').title = historic ? '选择登记实验' : '从相同初态重新运行'
@@ -415,7 +414,7 @@ function render(index, seconds) {
     'pill' + (terminal ? ' lost' : trial.group !== 'normal' || !current.passed ? ' neutral' : '')
   const outcome = terminal
     ? (death[terminal] ?? '终止')
-    : ['normal','pressure'].includes(trial.group)
+    : ['normal','pressure','room','antenna'].includes(trial.group)
       ? current.passed
         ? '通过'
         : '条件未全达成'
@@ -432,11 +431,11 @@ function render(index, seconds) {
     conservation: '物质收支异常',
   }
   const denied = current.errors.map((k) => reasons[k]).filter(Boolean)
-  $('detail').hidden = !['normal','pressure'].includes(trial.group) || !denied.length
+  $('detail').hidden = !['normal','pressure','room','antenna'].includes(trial.group) || !denied.length
   text('detail', '整合判据未满足 · ' + denied.join('、'))
   text('endpoint', '终点 · ' + outcome + ' · ' + ((current.at ?? end) / 3600).toFixed(2) + ' h')
   $('source').href = 'https://github.com/MegaGimen/Cyber-Fruitfly/blob/main/' + trial.source
-  text('scope', trial.group === 'pressure' ? '近地力补测 · 不计入原 42 场' : trial.group === 'development' ? '开发预试 · 不计入正式成绩' : '冻结版本 ' + manifest.revision)
+  text('scope', ['pressure','room','antenna'].includes(trial.group) ? labels[trial.group]+' · 不计入原 42 场' : trial.group === 'development' ? '开发预试 · 不计入正式成绩' : '冻结版本 ' + manifest.revision)
   text(
     'resource',
     '种子 ' +
