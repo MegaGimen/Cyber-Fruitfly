@@ -116,6 +116,10 @@ export class Grooming {
       const tip = ph.senses.pads[i],
         last = this.last[i]
       const relative = tip.map((x, j) => x - ph.head[j])
+      if(ph.localFrame){
+        const [a,b,c]=relative,R=ph.localFrame
+        for(let j=0;j<3;j++)relative[j]=a*R[j]+b*R[j+3]+c*R[j+6]
+      }
       const motion = last ? hypot(...relative.map((x, j) => x - last[j])) : 0
       this.contact[i] = ph.brush[i] * clip(motion / 0.07)
       this.last[i] = relative

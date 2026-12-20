@@ -22,7 +22,8 @@ const median = (a) => {
 // duration and paired controls, verified against raw runs by check-water.mjs.
 assert.equal(durations.length, 20)
 assert.deepEqual(scenes.flatMap((s,i)=>s.water ? [i] : []), [20,21,22,23,24])
-assert.equal(scenes.length, durations.length + 5)
+assert.deepEqual(scenes.flatMap((s,i)=>s.clock||s.regional ? [i] : []), [25,26,27,28,29])
+assert.equal(scenes.length, durations.length + 10)
 assert.equal(new Set(protocols.map((p) => p.trial)).size, protocols.length)
 const base = fileURLToPath(new URL('../../results/world/', import.meta.url))
 function initStats() {

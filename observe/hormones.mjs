@@ -5,14 +5,16 @@ const rows=[
  ['性肽 SP','sp','F'],['交配饱足','satiety'],['卵负荷','load','F'],
  ['能量','energy'],['饥饿响应','hunger'],['口器 MN9','mn'],['口中液量','mouthVolume'],['吞咽次数','sips'],['嗉囊储量','crop'],['求偶 pIP10','pip','M'],
  ['饮水 nL','pureNL'],['吸收水 nL','absorbedNL'],['ISN','isn'],['BiT 候选','biT'],
+ ['内钟 h','clockHour'],['睡眠压力','sleepPressure'],['唤醒驱动','arousalGate'],['ER5','er5'],['运动余量','capacity'],['热损伤','heatInjury'],
+ ['头部尘量','debris'],['左胸尘量','leftDust'],['右胸尘量','rightDust'],['气味透过','odorAccess'],
  ['接受 vpoDN','vpo','F'],['产卵 oviDN','ovi','F']
 ]
 export function instrument(change,replaySwallow){
- let signature='',buttons=[],cells=[]
+ let signature='',buttons=[],cells=[],display=rows
  return (frame,selected)=>{
   const flies=frame.flies
   const ingestion=!!(frame.physics&&frame.food.length)
-  const key=flies.map(f=>f.sex).join('')+(ingestion?'1':'0')+(flies[0].fluid?'w':'')
+  const key=flies.map(f=>f.sex).join('')+(ingestion?'1':'0')+(flies[0].fluid?'w':'')+(flies[0].notumDust?'dust':'')
   if(signature!==key){
    signature=key
    const tr=document.createElement('tr')
@@ -25,12 +27,17 @@ export function instrument(change,replaySwallow){
    })
    $('individuals').replaceChildren(tr)
    $('levels').replaceChildren()
-   cells=rows.map(([label,k,sex])=>{
+   const focus=flies[0].notumDust?['debris','leftDust','rightDust','odorAccess']:flies[0].fluid?['mouthVolume','sips','pureNL','absorbedNL','isn','biT']:['clockHour','sleepPressure','arousalGate']
+   const top=['state',...focus]
+   display=[...top.map(k=>rows.find(r=>r[1]===k)),...rows.filter(([,k])=>!top.includes(k))]
+   cells=display.map(([label,k,sex])=>{
     const tr=document.createElement('tr')
+    if(['leftDust','rightDust','debris','odorAccess'].includes(k)&&!flies[0].notumDust)return flies.map(()=>null)
+    if(['clockHour','sleepPressure','arousalGate','er5','capacity','heatInjury'].includes(k)&&!frame.physics)return flies.map(()=>null)
     if(['pureNL','absorbedNL','isn','biT'].includes(k)&&!flies[0].fluid)return flies.map(()=>null)
     if(!ingestion&&(k==='sips'||k==='mouthVolume'))return flies.map(()=>null)
     if(sex&&!flies.some(f=>f.sex===sex))return flies.map(()=>null)
-    if([1,8].includes(rows.findIndex(r=>r[1]===k)))tr.className='group'
+    if(['insulin','energy'].includes(k))tr.className='group'
     if(flies[0].fluid && k==='mouthVolume')label='口中 nL'
     if(flies[0].fluid && k==='crop')label='嗉囊 nL'
     tr.innerHTML='<td>'+label+'</td>'
@@ -46,7 +53,7 @@ export function instrument(change,replaySwallow){
        td.append(value)
        return {td,value}
      }
-     td.innerHTML=k==='state'||k.endsWith('NL')?'<span></span>':'<span></span><i><u></u></i>'
+     td.innerHTML=k==='state'||k==='clockHour'||k.endsWith('NL')?'<span></span>':'<span></span><i><u></u></i>'
      return {td,value:td.firstChild,bar:td.querySelector('u')}
     })
    })
@@ -54,7 +61,7 @@ export function instrument(change,replaySwallow){
   flies.forEach((f,i)=>{
    buttons[i].classList.toggle('chosen',selected===i)
    buttons[i].setAttribute('aria-pressed',String(selected===i))
-   rows.forEach(([,k],j)=>{
+   display.forEach(([,k],j)=>{
     const cell=cells[j][i];if(!cell)return
     cell.td.classList.toggle('focus',i===selected)
     const val=f.h[k]??f[k]

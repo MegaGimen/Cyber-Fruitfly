@@ -146,7 +146,7 @@ export function panel(mode, send, freeze, settings) {
     $('reserve').value = energy
     $('reserve').disabled = !physical || locked
     warning()
-    $('shadowNow').disabled = locked || !physical
+    $('vibrate').disabled = $('shadowNow').disabled = locked || !physical
     $('moveFood').disabled = locked || !physical || !movable
     $('weatherFields').disabled = !physical || locked
     $('resetWeather').disabled = locked || !physical
@@ -191,6 +191,7 @@ export function panel(mode, send, freeze, settings) {
     send({ foodAway: !foodAway })
     close()
   }
+  $('vibrate').onclick = () => { send({shake:true}); close() }
   $('shadowNow').onclick = () => {
     send({ shadow: true })
     close()

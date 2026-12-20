@@ -45,6 +45,35 @@ export function anatomy(data,buffer,lod){
   const gait=data.gait,stroke=data.stroke
   const fold=[1.5,.7,-1]
   for(const m of meshes)m.userData.full=m.material
+  // Display only. A stable mesh sample represents each region's load.
+  // It never writes to the simulation or consumes the animal's RNG.
+  let specks
+  function particles(){
+    let seed=493
+    const rand=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296)
+    const grain=new T.IcosahedronGeometry(.0014,0)
+    const mat=new T.MeshLambertMaterial({color:0xf6d997})
+    return ['head','thorax','thorax'].map((name,side)=>{
+      const geo=meshes.find(m=>m.name===name).userData.high
+      const pos=geo.attributes.position,norm=geo.attributes.normal
+      const available=[]
+      for(let i=0;i<pos.count;i++){
+        if(side && (pos.getY(i)*(side===1?1:-1)<0||pos.getZ(i)<-.005))continue
+        available.push(i)
+      }
+      const count=Math.min(180,available.length)
+      const m=new T.InstancedMesh(grain,mat,count),p=new T.Vector3(),matrix=new T.Matrix4()
+      for(let j=0;j<count;j++){
+        const i=available[Math.floor(rand()*available.length)]
+        p.fromBufferAttribute(pos,i).addScaledVector(new T.Vector3().fromBufferAttribute(norm,i),.0008)
+        const r=.6+rand()*.95
+        m.setMatrixAt(j,matrix.makeScale(r,r,r).setPosition(p))
+      }
+      m.userData.maxCount=count
+      bodies[name].add(m)
+      return m
+    })
+  }
   let old
   function pose(a,t,pixels,cheap,raw=a.qpos){
     if(old!==cheap){
@@ -55,6 +84,12 @@ export function anatomy(data,buffer,lod){
       old=cheap
     }
     group.visible=shade.visible=true
+    if(a.notumDust&&!specks)specks=particles()
+    if(specks)for(let k=0;k<3;k++){
+      const f=specks[k],v=a.notumDust?(k===0?a.debris:a.notumDust[k-1]):0
+      f.count=Math.round(f.userData.maxCount*min(1,max(0,v)))
+      f.visible=f.count>0&&pixels>28
+    }
     const air=min(1,max(a.wingL,a.wingR))
     for(const h of hairs)h.visible=!cheap&&pixels>155&&h.userData.longSetae
     for(const h of sexComb)h.visible=!cheap&&sex==='M'&&pixels>155

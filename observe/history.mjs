@@ -1,4 +1,5 @@
 import {snapshot,annotated,flightCells} from './activity.mjs'
+import {deathLabels} from '../physiology/vital.mjs'
 import {dt,labels} from '../endocrine/life.mjs'
 
 function flyFrame(a){
@@ -39,6 +40,7 @@ function flyFrame(a){
      frontOccupancy:ph.stimulus?.front??0,frontalInhibition:k.frontalInhibition??0,
      ...(a.eye?.front?{l2Input:a.eye.front.tone,l2Transient:a.eye.front.transient}:{}),
      ventralExpansion:b.wings.ventral,jumpSignal:b.jump,landingBrake:b.wings.arrest,startle:b.wings.startle,
+     ...(a.notum?{leftDust:a.notum.load[0],rightDust:a.notum.load[1],notumDust:[...a.notum.load],rearSweep:[...a.notum.friction],rearDrive:[...a.notum.level],mgt:[...a.notum.mgt],odorAccess:ph.stimulus?.odorAccess??1-.7*a.dust}:{}),
      debris:a.dust,brush:ph.brush||[0,0],forelegSweep:[...a.care.contact],cleaning:ph.cleaning||0,
      dorsal:ph.dorsal||[0,0],righting:a.recovery.tone,wingPenetration:ph.wingDepth||0,
      ...(a.grip?{grasp:[...a.grip.hold]}:{}),
@@ -59,10 +61,13 @@ function flyFrame(a){
      odor:ph.olfactory||[0,0],arista:ph.arista,head:ph.head,tail:ph.tail,
      deflection:[...a.windSense.deflection],antennaDrive:[...a.windSense.position],
      ...(x.fluid?{pureNL:x.fluid.pure,absorbedNL:x.fluid.absorbed,isn:a.endocrine.isn[0],biT:a.endocrine.prwIn[0],fluid:{...x.fluid},reserves:{...a.reserves},waterSeek:e.janu}:{}),
+     ...(a.sleep?{sleepDepth:a.sleep.depth,quietSeconds:a.sleep.quiet,sleepPressure:a.sleep.pressure,
+       clockHour:a.sleep.phase/3600,light:a.sleep.light,arousalGate:a.sleep.wake,er5:a.sleep.ring,
+       epgSleep:a.sleep.recruitment,capacity:a.vital.capacity,heatInjury:a.vital.neuralHeat,deathCause:a.vital.cause,coma:a.vital.coma}:{}),
      water:x.water,waterLossMgPerSecond:x.loss||0,watts:x.metabolic,legRate:x.tempo,heat:e.hot,cool:e.cool,
      wet:e.moist,dry:e.dry,drive:e.turn,haltSignal:e.brake,
      courtWings:[a.court.left,a.court.right],pulseFraction:a.court.modulation,touching:ph.meet.size>0,
-     state:!a.alive?labels.dead:ph.up<=0?'翻转':a.intake>0?(x.fluid&&a.digest.pureSwallow?'饮水':'吞咽'):on?(b.alarm>.42?labels.escape:b.goal>.5?labels.airtrack:labels.fly):inLift?'离地':a.mode==='fly'||a.mode==='airtrack'?'近地':(a.mode==='search'&&ph.travel<.8?'停歇':labels[a.mode])
+     state:!a.alive?(deathLabels[a.vital?.cause]??labels.dead):a.vital?.coma?labels.coma:a.sleep?.quiet>=300?'睡眠候选':ph.up<=0?'翻转':a.intake>0?(x.fluid&&a.digest.pureSwallow?'饮水':'吞咽'):on?(b.alarm>.42?labels.escape:b.goal>.5?labels.airtrack:labels.fly):inLift?'离地':a.mode==='fly'||a.mode==='airtrack'?'近地':(a.mode==='search'&&ph.travel<.8?'停歇':labels[a.mode])
    })
  }
  let in1=0
@@ -78,7 +83,7 @@ function flyFrame(a){
    meters.push(pose.frontOccupancy,pose.l2Input??null,pose.l2Transient??null,pose.frontalInhibition)
    if(pose.modulation)meters.push(pose.modulation.previousOASpikes,pose.modulation.pamOccupancy,pose.modulation.mbonReduction,pose.modulation.peakReturn)
  }
- const quiet=a.physical&&!a.alive
+ const quiet=a.physical&&(!a.alive||a.vital?.coma)
  if(quiet){neural.fill(0);meters.fill(0)}
  return {pose,neural,meters,...(a.cord?{raster:a.cord.core.raster()}:{}),spikes:quiet?new Uint32Array(10):Uint32Array.from(f.power.spikes)}
 }

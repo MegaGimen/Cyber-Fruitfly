@@ -2,6 +2,7 @@
 // Sensory current and optional input from identified local *nonmotor* cells.
 // Only spikes of mapped motor pools in this branch can modulate the plant.
 import { dpReceptors } from '../../motor/hygro.mjs'
+import { posteriorAfferents } from '../../motor/notum.mjs'
 import { dm5Afferents } from '../../motor/dm5.mjs'
 import { waterIDs } from '../../motor/water.mjs'
 import { NerveCord } from './cns.mjs'
@@ -189,6 +190,7 @@ export class SensorimotorNetwork {
     }
     if (s.waterLips) for (const [id,side] of dpReceptors)
       n.inject(id,25*a.brain.environment.ir8a[side])
+    if(a.notum)for(const [i,id] of posteriorAfferents.entries())n.inject(id,28*a.notum.notum[i])
     if(a.brain.dm5){
       const {left,right}=a.brain.dm5
       for(const [id,side] of dm5Afferents)n.inject(id,30*(side===null?(left+right)/2:side?right:left))

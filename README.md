@@ -4,6 +4,12 @@
 
 [启动观察室](https://megagimen.github.io/Cyber-Fruitfly/) · [自选飞行冲击](https://megagimen.github.io/Cyber-Fruitfly/physics.html?trial=lab) · [身体物理回放](https://megagimen.github.io/Cyber-Fruitfly/physics.html) · [激素干预](https://megagimen.github.io/Cyber-Fruitfly/hormones.html) · [条件化实验](https://megagimen.github.io/Cyber-Fruitfly/learning.html)
 
+## 昼夜与清洁
+
+[夜间唤醒](https://megagimen.github.io/Cyber-Fruitfly/?scene=night&mode=body&seed=97111&energy=85) · [清晨对照](https://megagimen.github.io/Cyber-Fruitfly/?scene=morning&mode=body&seed=97111&energy=85) · [分区清洁](https://megagimen.github.io/Cyber-Fruitfly/?scene=groom&mode=body&seed=17743) · [身体维护与检查点](results/life/README.md)
+
+夜间场景先让光照驯化回路。启动后到环境菜单按“振动 5 秒”，观察唤醒驱动和腿部运动。清洁场景可以在左侧读到各部位残留尘量。慢回路测试和短时关节试验分别记录，未把光照预适应时长当作个体存活时间。
+
 ## 水与食物 · 保持场景不变，只改体内状态
 
 [缺水](https://megagimen.github.io/Cyber-Fruitfly/?scene=vinegar&mode=body&energy=85&hydration=64&vision=static&seed=58963) · [饥饿](https://megagimen.github.io/Cyber-Fruitfly/?scene=vinegar&mode=body&energy=32&hydration=94&vision=static&seed=58963) · [全图与局部断路](results/world/decision.md) · [能量和营养](results/world/reserves.md)

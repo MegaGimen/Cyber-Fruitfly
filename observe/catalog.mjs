@@ -47,4 +47,9 @@ export const scenes = [
   { name: '缺水 · 远水源', physicalOnly:true, water:[[0,0]], initialWater:.64 },
   { name: '水与果实', physicalOnly:true, food:[[0,9]], water:[[0,-9]], initialWater:.64 },
   { name: '水与醋香果实', physicalOnly:true, food:[[-2,6]], water:[[-2,-6]], initialWater:.64, vinegar:true },
+  { name: '夜间唤醒', physicalOnly:true, clock:{zeitgeber:18,preDays:3} },
+  { name: '头部与胸部落尘', physicalOnly:true, regional:{head:.95,back:[.95,.95]} },
+  { name: '左胸落尘', physicalOnly:true, regional:{head:0,back:[.95,0]} },
+  { name: '右胸落尘', physicalOnly:true, regional:{head:0,back:[0,.95]} },
+  { name: '清晨对照', physicalOnly:true, clock:{zeitgeber:2,preDays:3} },
 ]

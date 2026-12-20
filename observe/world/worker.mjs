@@ -196,6 +196,10 @@ self.onmessage = ({ data: m }) => {
       history.w.rig.change(ambient(m.env))
       history.record()
     }
+    if(m.shake && history.latest){
+      history.w.shakeUntil=history.w.t+5
+      history.record()
+    }
     if (m.shadow && history.latest) {
       const a = history.w.flies[subject] || history.w.flies[0]
       history.w.loom(a.x + 2 * Math.cos(a.yaw), a.y + 2 * Math.sin(a.yaw))

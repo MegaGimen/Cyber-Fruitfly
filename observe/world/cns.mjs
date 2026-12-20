@@ -95,7 +95,7 @@ export class NerveCord {
     this.g = new Float32Array(n)
     this.refractory = new Uint8Array(n)
     this.current = new Float32Array(n)
-    this.last = new Int32Array(n).fill(-1)
+    this.last = new Float64Array(n).fill(-1)
     this.clock = 0
     this.active = new Uint32Array(n)
     this.flags = new Uint8Array(n)
@@ -109,7 +109,7 @@ export class NerveCord {
     this.gain = gain
     this.efficacy = Float32Array.from(graph.fanIn, (x) => load / (load + x) || 1)
     this.used = new Float32Array(n)
-    this.emission = new Int32Array(n)
+    this.emission = new Float64Array(n)
     this.depression = depression
     this.afferents = 0
     this.fired = 0

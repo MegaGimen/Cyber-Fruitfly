@@ -217,7 +217,8 @@ export class Brain{
   // Singing commonly coexists with locomotion. Preserve deceleration
   // without stopping the leg rhythm for the duration of the bout.
   const songBrake=field?.36*this.songMotor+.52*this.vpo:2*this.vpo+3*this.songMotor
-  lp('brake',clamp((s.waterLips&&!cut.perBrake?this.mouth.pump:0)+impact+this.halt+this.grooming+this.rest+songBrake+this.pressure+this.ovi),.03)
+  const wake=s.wake??1, capacity=s.capacity??1
+  lp('brake',clamp((1-wake)+(s.waterLips&&!cut.perBrake?this.mouth.pump:0)+impact+this.halt+this.grooming+this.rest+songBrake+this.pressure+this.ovi),.03)
   const m=this.environment
   if(m){m.sense(s,cut);m.premotor(this,s,cut);this.legs.tempo=s.tempo}
   const wall=s.wallR-s.wallL
@@ -249,7 +250,7 @@ export class Brain{
   // MDN/LBL40 can recruit the leg network even when the forward
   // drive is inhibited. This shared rhythm input is a hypothesis.
   const reverse=m&&!cut.walk&&!cut.reverseDrive?mean(this.legs.rev):0
-  this.legs.update(clamp(this.advance+1.1*reverse),this.turnL,this.turnR,ground,cut)
+  this.legs.update(capacity*wake*clamp(this.advance+1.1*reverse),wake*this.turnL,wake*this.turnR,ground,cut)
   this.phase=this.legs.phase[0]
   this.activity=this.legs.activity
   lp('eject',this.ovi*(1-this.alarm)*(1-this.pressure),.1)

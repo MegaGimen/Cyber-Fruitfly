@@ -12,7 +12,7 @@ export const standard = {
   gust: 0,
 }
 export const limits = {
-  temperature: [14, 36],
+  temperature: [14, 42.75],
   humidity: [10, 100],
   pressure: [65, 110],
   windX: [-300, 300],
@@ -50,7 +50,7 @@ export function sweepLoad(rho, frequencyRatio) {
   return (rho / referenceDensity) * frequencyRatio ** 2
 }
 export function temperatureAt(env, x, y, z = 0) {
-  return min(40, max(10, env.temperature + 0.5 * env.gradient * tanh(y / 14) * exp(-max(0, z) * 0.035)))
+  return min(42.75, max(10, env.temperature + 0.5 * env.gradient * tanh(y / 14) * exp(-max(0, z) * 0.035)))
 }
 export function weather(env, t) {
   const { temperature, humidity, pressure, gust } = env

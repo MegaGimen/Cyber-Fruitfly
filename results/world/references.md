@@ -2,7 +2,7 @@
 
 [实验记录](../../essay.md) · [运行方式](../../observe/WORLD.md) · [全部结果](README.md) · [书目数据](references.json)
 
-按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 159 条，包括 153 份期刊条目、3 份预印本、1 份经评议的预印本、1 份学位论文、1 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
+按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 176 条，包括 170 份期刊条目、3 份预印本、1 份经评议的预印本、1 份学位论文、1 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
 
 题录在 2026 年 12 月按原链接核对，使用了 [PubMed](https://pubmed.ncbi.nlm.nih.gov/)、[Crossref](https://www.crossref.org/)、[DataCite](https://datacite.org/)及学位论文首页。同一论文的网上首发年和卷期年份可能不同。预印本按所引用的版本标注。网站、代码仓库和另列的补充文件可从正文直接打开。此表限于本项目实际引用的资料。
 
@@ -225,7 +225,7 @@
 | 9.4 | 触角与视觉联合调速 | [Flying Drosophila stabilize their vision-based velocity controller by sensing wind with their antennae](https://doi.org/10.1073/pnas.1323529111) | Fuller SB · 2014 · PNAS |
 | 9.4 | 主动触角定位 | [Active antennal movements in Drosophila can tune wind encoding](https://doi.org/10.1016/j.cub.2023.01.020) | Suver MP · 2023 · Current Biology |
 | 9.4 | 飞行时的机械感觉 | [Multisensory integration for active mechanosensation in Drosophila flight](https://doi.org/10.1016/j.cub.2025.11.029) | Mills KM · 2026 · Current Biology |
-| 9.4 | 水分实验 | [Cuticular hydrocarbons promote desiccation resistance by preventing transpiration in Drosophila melanogaster](https://doi.org/10.1242/jeb.247752) | Nayal K · 2024 · Journal of Experimental Biology |
+| 9.4、9.15 | 水分实验 | [Cuticular hydrocarbons promote desiccation resistance by preventing transpiration in Drosophila melanogaster](https://doi.org/10.1242/jeb.247752) | Nayal K · 2024 · Journal of Experimental Biology |
 | 9.4 | 气味导航实验 | [Neural dynamics for working memory and evidence integration during olfactory navigation in Drosophila](https://doi.org/10.1038/s41467-026-75945-2) | Kathman ND · 2026 · Nature Communications |
 
 ## 9.5　取食、同伴接触、清洁和翻身
@@ -304,3 +304,35 @@
 |---|---|---|---|
 | 9.13 | Semmelhack 与 Wang | [Select Drosophila glomeruli mediate innate olfactory attraction and aversion](https://doi.org/10.1038/nature07983) | Semmelhack JL · 2009 · Nature |
 | 9.13 | Ko 等 | [Starvation promotes concerted modulation of appetitive olfactory behavior via parallel neuromodulatory circuits](https://doi.org/10.7554/elife.08298) | Ko KI · 2015 · Elife |
+
+## 9.14　内钟、唤醒和睡眠压力
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.14 | 成虫双过程模型 | [A two-process model of Drosophila sleep reveals an inter-dependence between circadian clock speed and the rate of sleep pressure decay](https://doi.org/10.1093/sleep/zsad277) | Abhilash L · 2024 · Sleep |
+| 9.14 | 果蝇光周期重同步实验 | [Parametric effects of light acting via multiple photoreceptors contribute to circadian entrainment in Drosophila melanogaster](https://doi.org/10.1098/rspb.2023.0149) | Abhilash L · 2023 · Proc Biol Sci |
+| 9.14 | ER5 的内钟调节 | [Circadian programming of the ellipsoid body sleep homeostat in Drosophila](https://doi.org/10.7554/elife.74327) | Andreani T · 2022 · Elife |
+| 9.14 | dFSB 的昼夜调节 | [Clock-dependent regulation of a homeostatic sleep center maintains daytime sleep and evening activity](https://doi.org/10.1016/j.cub.2025.06.003) | Hsu CT · 2025 · Curr Biol |
+| 9.14 | 成对电生理 | [Sleep need-dependent changes in functional connectivity facilitate transmission of homeostatic sleep drive](https://doi.org/10.1016/j.cub.2022.09.048) | Ho MCW · 2022 · Curr Biol |
+| 9.14 | 饥饿信号与睡眠 | [A single pair of leucokinin neurons are modulated by feeding state and regulate sleep-metabolism interactions](https://doi.org/10.1371/journal.pbio.2006409) | Yurgel ME · 2019 · PLoS Biol |
+| 9.14 | 睡眠强度 | [Drosophila insulin-like peptide 2 mediates dietary regulation of sleep intensity](https://doi.org/10.1371/journal.pgen.1008270) | Brown EB · 2020 · PLoS Genet |
+| 9.14 | 不同睡眠状态 | [Recognition of distinct sleep states in Drosophila uncovers previously obscured homeostatic and circadian control of sleep](https://doi.org/10.1016/j.cub.2026.01.015) | Abhilash L · 2026 · Curr Biol |
+
+## 9.15　身体损伤、恢复和死亡
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.15 | 静态温度耐受研究 | [A unifying model to estimate thermal tolerance limits in ectotherms across static, dynamic and fluctuating exposures to thermal stress](https://doi.org/10.1038/s41598-021-92004-6) | Jørgensen LB · 2021 · Sci Rep |
+| 9.15 | 热昏迷与致死的区别 | [Neural dysfunction correlates with heat coma and CTmax in Drosophila but does not set the boundaries for heat stress survival](https://doi.org/10.1242/jeb.218750) | Jørgensen LB · 2020 · J Exp Biol |
+| 9.15 | 不同群体一小时热冲击 | [Geographic Variation in Chill-Coma Recovery and Heat-Shock Mortality of Drosophila melanogaster Across an Eastern Mediterranean-Anatolian Transect](https://doi.org/10.3390/insects17111217) | Parlayan A · 2026 · Insects |
+| 9.15 | 热损伤修复实验 | [Integrating Physiological Rates of Thermal Stress and Repair Predicts Heat Failure During Temperature Fluctuations](https://doi.org/10.1111/ele.70398) | Ørsted M · 2026 · Ecol Lett |
+| 9.15 | 对变温生存预测的复核 | [Incorporating variation in death times improves predictions of ectotherm responses to stressful temperatures](https://doi.org/10.1371/journal.pbio.3003623) | Bullard GW · 2026 · PLoS Biol |
+
+## 9.16　局部污染能引发对应部位的清洁吗
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.16 | 空间比较实验 | [Spatial Comparisons of Mechanosensory Information Govern the Grooming Sequence in Drosophila](https://doi.org/10.1016/j.cub.2020.08.070) | Zhang N · 2020 · Curr Biol |
+| 9.16 | 胸部清洁研究和表 S3 | [Mechanosensory and command contributions to the Drosophila grooming sequence](https://doi.org/10.1016/j.cub.2024.04.003) | Yoshikawa S · 2024 · Curr Biol |
+| 9.16 | 粗刚毛长约 250–300 μm | [How to make a curved Drosophila bristle using straight actin bundles](https://doi.org/10.1073/pnas.0509437102) | Tilney LG · 2005 · Proc Natl Acad Sci U S A |
+| 9.16 | 昆虫触角维护实验 | [Insects groom their antennae to enhance olfactory acuity](https://doi.org/10.1073/pnas.1212466110) | Böröczky K · 2013 · Proc Natl Acad Sci U S A |

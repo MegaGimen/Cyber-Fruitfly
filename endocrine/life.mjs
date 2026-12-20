@@ -1,12 +1,13 @@
 import {traceOdor,panorama} from '../motor/plume.mjs'
 import {verticalImage,imageBuffer} from '../motor/retina.mjs'
 import {Endocrine,gut,ingest,oralSenses} from './feeding.mjs'
+import {die} from '../physiology/vital.mjs'
 import {spend} from './reserves.mjs'
 import {Thorax} from '../motor/body.mjs'
 import {Brain,larvalPump,dt,W,H,clamp,mix,turn} from './brain.mjs'
 export {dt,W,H}
 const {min,max,cos,sin,hypot,exp,PI,abs}=Math
-export const labels={search:'探索',rest:'停歇',groom:'清洁',odor:'循味',eat:'进食',pursue:'追踪',sing:'求偶振翅',mate:'配对',lay:'产卵',escape:'逃逸',fly:'飞行',airtrack:'空中追踪',dead:'死亡'}
+export const labels={coma:'热失能',search:'探索',rest:'停歇',groom:'清洁',odor:'循味',eat:'进食',pursue:'追踪',sing:'求偶振翅',mate:'配对',lay:'产卵',escape:'逃逸',fly:'飞行',airtrack:'空中追踪',dead:'死亡'}
 function coupled(a,b){
  if(!a.physical)return hypot(a.x-b.x,a.y-b.y,a.z-b.z)<4.3
  // The mesh lacks genitalia. Require aligned axes, posterior proximity
@@ -158,7 +159,7 @@ export class World{
   m.release=a.command.release;m.pump=pump;m.song=wing;m.groom=groom;m.open=open;m.grip=grip
   m.egg=mix(m.egg,ovipositor,.34)
   const accumulation=a.physical?.00075+.00002*min(a.speed,100):.02+.001*a.speed
-  a.dust=clamp(a.dust+dt*(accumulation-.8*(a.physical?a.physical.cleaning:groom)))
+  a.dust=clamp(a.dust+dt*(accumulation-.8*(a.physical?(this.cut.noWipe?0:a.physical.cleaning):groom)))
   this.expend(a)
  }
  expend(a){
@@ -170,10 +171,10 @@ export class World{
   if(a.thermal?.fluid) spend(a,dt*a.burn,dt)
   else a.e-=dt*a.burn
   a.life+=dt
-  if(a.e<=0){a.alive=false;a.e=0;this.emit('deaths',a,'能量耗尽')}
+  if(a.e<=0){a.e=0;die(this,a,'energy')}
  }
  interact(){
-  const live=this.flies.filter(a=>a.alive)
+  const live=this.flies.filter(a=>a.alive&&!a.vital?.coma)
   for(const a of live){
    const m=a.muscle
    a.intake=0
@@ -238,13 +239,14 @@ export class World{
  }
  // Read-only ethogram. Neither the controller nor physics reads these labels.
  observe(a){
+  if(!a.alive||a.vital?.coma){a.mode=a.alive?'coma':'dead';return}
   const b=a.brain,old=a.mode
   const p=a.physical
   const flight=p?Number(p.airborne):clamp(a.z)
   const motion=p?p.travel:a.speed
   const song=p?p.display:b.songMotor
   const states={dead:100*Number(!a.alive),mate:9*Number(a.pair>0),escape:b.alarm*6,
-    lay:b.eject*5,eat:a.mealRate*12,sing:song*6,groom:p?p.cleaning*3:b.grooming*3,
+    lay:b.eject*5,eat:a.mealRate*12,sing:song*6,groom:p?max(p.cleaning,a.notum?.sweep??0)*3:b.grooming*3,
     airtrack:b.goal*flight*3,fly:flight*2,odor:b.food,pursue:b.goal,
     search:.48*clamp(motion*.25),rest:.18}
   if(p){
@@ -270,6 +272,7 @@ export class World{
     this.secrete(a)
     const s=this.sense(a)
     this.rig?.sense(a,s)
+    if(a.vital?.coma)continue
     a.command=a.brain.update(s,{...a.h,...this.clamps},this.cut)
   }
   if(this.rig)this.rig.advance()

@@ -1,5 +1,7 @@
+import { bindLife, guard, rhythm } from '../../physiology/embodiment.mjs'
 import { reserves } from '../../endocrine/reserves.mjs'
 import { hydration } from '../../endocrine/hydration.mjs'
+import { Notum } from '../../motor/notum.mjs'
 import { Grooming } from '../../motor/grooming.mjs'
 import { Recovery } from '../../motor/recovery.mjs'
 import { Grasp } from '../../motor/grasp.mjs'
@@ -44,6 +46,7 @@ function prepare(a, rig) {
   })
   const model = rig.rig
   const xyz = (i) => Array.from(rig.d.geom_xpos.subarray(i * 3, i * 3 + 3), (t) => t * 10)
+  if(a.notum)a.physical.localFrame=h.slice(j,j+9)
   a.physical.arista = model.antennaGeom.map(xyz)
   a.physical.tail = xyz(model.tailGeom)
   a.physical.head = xyz(model.frontGeom)
@@ -147,6 +150,11 @@ export class Embodiment {
       a.court = new CourtshipWings()
       if (scenes[cfg.id]?.debris !== undefined) a.dust = scenes[cfg.id].debris
       a.care = new Grooming()
+      const regional=cfg.regional??scenes[cfg.id]?.regional
+      if(regional){
+        a.dust=regional.head
+        a.notum=new Notum(regional.back)
+      }
       a.windSense = new WindCircuit()
       a.recovery = Object.assign(new Recovery(), cfg.recovery)
       if (cfg.grip === true || cfg.grip === 'firm') a.grip = new Grasp()
@@ -163,6 +171,7 @@ export class Embodiment {
           extractCircuit(runtime.graph),
         )
       }
+      bindLife(w,a,{...cfg,clock:cfg.clock??scenes[cfg.id]?.clock})
       a.thermal = thermalBody(a, temperatureAt(this.env, a.x, a.y))
       const initialWater = cfg.initialWater ?? scenes[cfg.id].initialWater
       if (initialWater !== undefined) {
@@ -205,7 +214,7 @@ export class Embodiment {
     w.wind = env.windX
     w.windY = env.windY
     this.volatiles?.advance(env, dt)
-    for (const a of w.flies) heat(a, env, w.cut)
+    for (const a of w.flies) if(a.alive){ heat(a, env, w.cut); guard(w,a,dt) }
     this.solver.weather(w.cut.noAir ? { ...env, rho: 0, mu: 0 } : env)
   }
   sense(a, s) {
@@ -232,6 +241,15 @@ export class Embodiment {
     a.physical.mouth = mouth
     s.native = 1
     s.groomReflex = a.care.input(s, w.cut)
+    if(a.notum){
+      s.wingDeflection=w.wingDeflection??0
+      s.odorAccess=1-.7*min(1,a.dust)
+      s.left*=s.odorAccess
+      s.right*=s.odorAccess
+      if(s.dm5L!==undefined){s.dm5L*=s.odorAccess;s.dm5R*=s.odorAccess}
+      if(s.odorL)for(const field of [s.odorL,s.odorR])for(let j=0;j<field.length;j++)field[j]*=s.odorAccess
+      s.groomReflex=max(s.groomReflex,a.notum.input(s,s.groomReflex,w.cut))
+    }
     s.crop = a.digest.crop
     s.pressure *= a.physical.pressure || 0
     const p = a.physical
@@ -258,12 +276,13 @@ export class Embodiment {
     if (w.cut.JOwind) s.driftL = s.driftR = 0
     s.tempo = a.thermal.tempo
     antennae(w, a, s, this.air)
+    rhythm(w,a,s,dt)
     a.physical.olfactory = [s.left, s.right]
     a.physical.stimulus = s
   }
   actuate(a) {
     const w = this.world
-    if (!a.alive) {
+    if (!a.alive || a.vital.coma) {
       a.cord?.stop()
       a.tdt?.relax(this.solver.flies[w.flies.indexOf(a)])
       a.grip?.relax(this.solver.flies[w.flies.indexOf(a)])
@@ -276,6 +295,7 @@ export class Embodiment {
       l = a.brain.legs
     a.court.update(a.brain, w.cut)
     a.care.update(a.brain, a.physical.stimulus)
+    a.notum?.update(a.brain,a.physical.stimulus)
     const wings = []
     for (let k = 0; k < 10; k++) {
       p.millisecond(
@@ -354,8 +374,13 @@ export class Embodiment {
       a.body.lift = frame.airForce[2]
       if (w.boxes && i === 0) this.wallEvents(a, last, frame)
       a.dist += hypot(a.x - last.x, a.y - last.y)
-      p.cleaning = a.alive ? a.care.measure(p) : 0
-      if (a.alive) w.finish(a)
+      p.cleaning = a.alive && !a.vital.coma ? a.care.measure(p) : 0
+      if(a.notum && a.alive && !a.vital.coma){
+        a.notum.measure(this.solver,r,w.cut)
+        // Use instantaneous relative motion, not the filtered display value.
+        p.cleaning=max(...a.care.contact)*a.care.level
+      }
+      if (a.alive) { if(a.vital.coma)w.expend(a);else w.finish(a) }
       const signal = max(a.court.left, a.court.right)
       const actual = max(0, min(1, (1.5 - min(r.d.qpos[r.rig.idx[0]], r.d.qpos[r.rig.idx[3]])) / 0.78))
       a.muscle.song = a.alive ? signal * actual * max(0, 1 - a.body.stroke * 2) : 0

@@ -58,6 +58,7 @@ export class Hinge {
         }
       }
       a.care.reach(targets, pads)
+      a.notum?.reach(targets,pads)
       if (a.grip) a.grip.update(a.recovery, a.physical.pads, rig, targets, pads)
       else a.recovery.reach(targets, pads)
       if (!this.presets) this.presets = targets.slice()
