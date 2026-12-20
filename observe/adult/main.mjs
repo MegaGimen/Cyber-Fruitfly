@@ -84,6 +84,15 @@ add(
   '#197d8e',
 )
 add('currents', 'nerves', '步行与飞行', ['左转驱动', '右转驱动', 'MDN 退行', '飞行持续', '警觉'], '#b36e2f')
+add('currents', 'nerves', '着陆与起飞', ['DNa10', '着陆下行', '卸载传入', 'OA 启动池'], '#82528c', false)
+const airInputs = keyRows('airInputs', [
+  'Tm9 暗响应',
+  '触角偏转 · 左右',
+  '竖直气动力',
+  '竖直速度',
+  '足端承重',
+  '复飞',
+])
 const budget = keyRows('costs', ['已耗能', '口腔留存', '总摄入水', '胸部温度'])
 const supplies = keyRows('stocks', ['糖液 1', '糖液 2', '独立水'])
 const motion = keyRows('motion', ['高度', '地面速度', '翼频', '飞行次数', '碰撞', '休息累计'])
@@ -119,7 +128,17 @@ function refresh() {
     a.fluidIn.toFixed(2) + ' nL',
     a.temperature.toFixed(1) + ' °C',
   ])
-  supplies(f.food.map((z) => (z.initial ? z.stock.toFixed(1) : '移除')))
+  const flight = a.flight
+  if (spec.trial) {
+    airInputs([
+      flight.tm9 === null ? '—' : flight.tm9.toFixed(3),
+      flight.wind ? flight.wind.map((x) => x.toFixed(2)).join(' / ') : '—',
+      flight.force.toFixed(2) + ' µN',
+      flight.vz.toFixed(1) + ' mm/s',
+      flight.stance ? '有' : '无',
+      String(a.repeat),
+    ])
+  } else supplies(f.food.map((z) => (z.initial ? z.stock.toFixed(1) : '移除')))
   motion([
     a.pose.z.toFixed(2) + ' mm',
     a.speed.toFixed(1) + ' mm/s',
@@ -128,12 +147,24 @@ function refresh() {
     String(a.collisions),
     (a.asleep / 60).toFixed(1) + ' min',
   ])
-  t('meal', a.meals + ' 轮 · ' + a.food.toFixed(2) + ' nL')
-  t('drink', a.drinks + ' 轮 · ' + a.water.toFixed(2) + ' nL')
-  t('draw', tiny(a.draw) + ' nL')
-  t('swallow', tiny(a.sipFood + a.sipWater) + ' nL')
+  if (spec.trial) {
+    t('meal', flight.extension.toFixed(3))
+    t('drink', String(flight.contacts))
+    t('draw', String(flight.slowed))
+    t('swallow', String(flight.both))
+  } else {
+    t('meal', a.meals + ' 轮 · ' + a.food.toFixed(2) + ' nL')
+    t('drink', a.drinks + ' 轮 · ' + a.water.toFixed(2) + ' nL')
+    t('draw', tiny(a.draw) + ' nL')
+    t('swallow', tiny(a.sipFood + a.sipWater) + ' nL')
+  }
   t('clock', clock(f.ms))
-  t('sun', (f.light > 0.1 ? '光期' : '暗期') + ' · ' + (f.ms < 86400000 ? '第 1 天' : '第 2 天'))
+  t(
+    'sun',
+    (f.light > 0.1 ? '光期' : '暗期') +
+      ' · ' +
+      (spec.trial ? '75 秒试验' : f.ms < 86400000 ? '第 1 天' : '第 2 天'),
+  )
   t('weather', f.temperature.toFixed(1) + ' °C · ' + f.humidity.toFixed(0) + '% RH')
   $('weather').title =
     '空气密度 ' +
@@ -146,13 +177,17 @@ function refresh() {
   const info = a.reason
     ? loss[a.reason]
     : f.done
-      ? '完成 48 小时'
+      ? spec.trial
+        ? '完成 75 秒'
+        : '完成 48 小时'
       : f.shadow
         ? '阴影'
         : what && f.ms * 0.001 < what.at + 5
           ? events[what.type]
           : f.tick === 0
-            ? '从登记初态开始'
+            ? spec.trial
+              ? '明暗试验 · 开发初态'
+              : '从登记初态开始'
             : a.draw > 1e-9
               ? '触唇 · 已抽入'
               : a.sipFood + a.sipWater > 1e-9
@@ -195,8 +230,14 @@ function updateLink() {
   link.searchParams.set('run', spec.id)
   link.searchParams.set('fly', body)
   if (location.protocol !== 'file:') history.replaceState({}, '', link)
-  $('record').href = 'life.html?run=' + spec.id + '&fly=' + body
-  t('identity', '场次 ' + spec.id + ' · 种子 ' + spec.seed + ' · 模型 ' + revision.slice(0, 12))
+  t('record', spec.trial ? '试验记录 ↗' : '生存记录 ↗')
+  $('record').href = spec.trial
+    ? 'https://github.com/MegaGimen/Cyber-Fruitfly/blob/main/results/night/sensory.md'
+    : 'life.html?run=' + spec.id + '&fly=' + body
+  t(
+    'identity',
+    '场次 ' + spec.id + ' · 种子 ' + spec.seed + ' · 模型 ' + (spec.variant ?? revision.slice(0, 12)),
+  )
 }
 function reset(preferred = 0) {
   series = null
@@ -208,6 +249,10 @@ function reset(preferred = 0) {
   updateLink()
   for (const k of ['start', 'export', 'next', 'end', 'prev', 'seek']) $(k).disabled = true
   t('frameLabel', '准备中…')
+  $('stockPanel').hidden = !!spec.trial
+  $('airPanel').hidden = !spec.trial
+  const lab = spec.trial ? ['伸足', '接地', '减速', '伸足且减速'] : ['取食', '饮水', '本步抽入', '吞咽']
+  lab.forEach((s, i) => t('lab' + i, s))
   stage.set(spec)
   send({ reset: spec.id, rate: Number($('speed').value), visible: !document.hidden })
 }
@@ -231,7 +276,7 @@ async function init() {
   client.onerror = (e) => fail(e.message)
   client.onmessage = ({ data: m }) => {
     if (m.configurations) {
-      all = m.configurations
+      all = [...m.configurations, ...m.flights]
       revision = m.fate
       $('scene').replaceChildren()
       for (const [control, label] of Object.entries(conditions)) {
@@ -243,6 +288,10 @@ async function init() {
         }
         $('scene').append(group)
       }
+      const group = document.createElement('optgroup')
+      group.label = '明暗飞行 · 75 秒'
+      for (const p of m.flights) group.append(new Option(p.label, p.id))
+      $('scene').prepend(group)
       const id = link.searchParams.get('run')
       $('scene').value = all.some((x) => x.id === id) ? id : '1-01-normal'
       $('scene').disabled = false
@@ -285,6 +334,7 @@ async function init() {
     if (!series) return
     const raw = {
       revision,
+      flightVariant: spec.variant,
       spec,
       selected: body,
       historical: series.frame.tick !== series.end,

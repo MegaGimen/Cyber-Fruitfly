@@ -1,6 +1,7 @@
 // Browser access to one registered life, with bounded read-only history.
 // Never pass animation time or a renderer deadline to the numerical solver.
 import registry from '../../results/cohort/frozen.json' with { type: 'json' }
+import { flights, chamber, illuminate } from './lighting.mjs'
 import { Habitat } from '../../habitat/world.mjs'
 import { environment, summary, H } from '../../habitat/daily.mjs'
 import { grade } from '../../habitat/grades.mjs'
@@ -37,7 +38,7 @@ function animal(a, previous) {
     leg[i] = m.swing + ([1, 2, 5].includes(i) ? PI : 0)
     leg[i + 6] = step
     leg[i + 12] = clip(1 - 0.48 * side * ((u.left ?? 0) - (u.right ?? 0)), 0.45, 1.4)
-    leg[i + 18] = a.thorax.extension
+    leg[i + 18] = a.thorax.flex
     leg[i + 26] = clip(3 * (u.reverse ?? 0))
   }
   const pose = {
@@ -93,6 +94,10 @@ function animal(a, previous) {
     mean(b.legs.mdn),
     b.wings.tonic,
     b.alarm,
+    mean(b.wings.vertical),
+    mean(b.wings.land),
+    b.wings.unloaded,
+    b.environment.flight.oa,
   ]
   return {
     pose,
@@ -115,6 +120,21 @@ function animal(a, previous) {
     repeat: a.thorax.repeat,
     air: m.timeAir,
     wingHz: p.frequency,
+    flight: {
+      vz: a.vz,
+      airborne: a.thorax.air.airborne,
+      foot: m.foot,
+      extension: a.thorax.flex,
+      force: m.wingForce,
+      contacts: a.thorax.landed,
+      slowed: a.thorax.decelerating,
+      both: a.thorax.resolved,
+      legs: a.thorax.legsOut,
+      ceilingSteps: a.thorax.ceilingHits,
+      stance: !!a.physical.support,
+      tm9: s.dim ?? null,
+      wind: s.windSense ? [...s.windSense.deflection] : null,
+    },
     active: a.thorax.air.airborne,
     spikes: a.thorax.spikes,
     stopped: m.strike ?? 0,
@@ -127,7 +147,7 @@ function animal(a, previous) {
     reason: a.vital.cause ?? null,
   }
 }
-function capture(w, previous, done) {
+function capture(w, previous, done, short = false) {
   const frame = {
     ms: w.ms,
     dt: w.ms - (previous?.ms ?? 0),
@@ -151,17 +171,18 @@ function capture(w, previous, done) {
     flies: w.flies.map((a, i) => animal(a, previous?.flies[i])),
     done,
   }
-  if (done) frame.grades = grade(summary(w))
+  if (done && !short) frame.grades = grade(summary(w))
   return frame
 }
 export class AdultRecord {
   constructor(id) {
-    const item = registry.cases.find((r) => r.id === id)
+    this.trial = flights.find((r) => r.id === id)
+    const item = this.trial ?? registry.cases.find((r) => r.id === id)
     if (!item) throw RangeError('没有登记该场景')
     this.id = id
-    this.cfg = structuredClone(item.cfg)
-    this.horizon = item.hours * H * 1000
-    this.w = new Habitat(this.cfg)
+    this.w = this.trial ? chamber(item) : new Habitat(structuredClone(item.cfg))
+    this.cfg = this.w.cfg
+    this.horizon = this.trial ? item.condition.seconds * 1000 : item.hours * H * 1000
     this.current = this.end = 0
     this.frames = new Array(length)
     this.frames[0] = capture(this.w, null, false)
@@ -190,10 +211,10 @@ export class AdultRecord {
       w = this.w
     if (prev.done) return false
     const next = min(this.horizon, (Math.floor(w.ms / (H * 1000)) + 1) * H * 1000)
-    w.stepUntil(environment(w, next))
+    w.stepUntil(this.trial ? illuminate(w, this.trial.condition) : environment(w, next))
     const done = w.ms >= this.horizon || !w.flies.some((a) => a.alive)
     this.current = ++this.end
-    const f = capture(w, prev, done)
+    const f = capture(w, prev, done, !!this.trial)
     if (!(f.dt > 0 && f.dt <= 500 && f.tick === this.end)) throw Error('积分步与读数不同步')
     this.frames[this.end % length] = f
     return true

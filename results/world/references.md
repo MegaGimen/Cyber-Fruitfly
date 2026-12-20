@@ -220,11 +220,11 @@
 | 9.4 | Szlachcic 等的补充数据 | [Thermal and Oxygen Flight Sensitivity in Ageing Drosophila melanogaster Flies: Links to Rapamycin-Induced Cell Size Changes](https://doi.org/10.3390/biology10090861) | Szlachcic E · 2021 · Biology |
 | 9.4 | 成虫代谢研究 | [Influence of temperature and activity on the metabolic rate of adult Drosophila melanogaster](https://doi.org/10.1016/s0300-9629(97)00030-3) | Berrigan D · 1997 · Comp Biochem Physiol A Physiol |
 | 9.4 | Dillon 与 Frazier | [Drosophila melanogaster locomotion in cold thin air](https://doi.org/10.1242/jeb.01999) | Dillon ME · 2006 · Journal of Experimental Biology |
-| 9.4、9.23、9.44 | 翼感觉细胞解剖 | [Peripheral anatomy and central connectivity of proprioceptive sensory neurons in the Drosophila wing](https://doi.org/10.7554/elife.107867.3) | Lesser E · 2026 · eLife |
+| 9.4、9.23、9.44、9.47 | 翼感觉细胞解剖 | [Peripheral anatomy and central connectivity of proprioceptive sensory neurons in the Drosophila wing](https://doi.org/10.7554/elife.107867.3) | Lesser E · 2026 · eLife |
 | 9.4 | 负荷与翼拍实验 | [Ambient temperature affects free-flight performance in the fruit fly Drosophila melanogaster](https://doi.org/10.1007/s003600050207) | Lehmann FO · 1999 · J Comp Physiol B |
-| 9.4、9.43 | 触角与视觉联合调速 | [Flying Drosophila stabilize their vision-based velocity controller by sensing wind with their antennae](https://doi.org/10.1073/pnas.1323529111) | Fuller SB · 2014 · PNAS |
+| 9.4、9.43、9.47 | 触角与视觉联合调速 | [Flying Drosophila stabilize their vision-based velocity controller by sensing wind with their antennae](https://doi.org/10.1073/pnas.1323529111) | Fuller SB · 2014 · PNAS |
 | 9.4 | 主动触角定位 | [Active antennal movements in Drosophila can tune wind encoding](https://doi.org/10.1016/j.cub.2023.01.020) | Suver MP · 2023 · Current Biology |
-| 9.4 | 飞行时的机械感觉 | [Multisensory integration for active mechanosensation in Drosophila flight](https://doi.org/10.1016/j.cub.2025.11.029) | Mills KM · 2026 · Current Biology |
+| 9.4、9.47 | 飞行时的机械感觉 | [Multisensory integration for active mechanosensation in Drosophila flight](https://doi.org/10.1016/j.cub.2025.11.029) | Mills KM · 2026 · Current Biology |
 | 9.4、9.15、9.29 | 水分实验 | [Cuticular hydrocarbons promote desiccation resistance by preventing transpiration in Drosophila melanogaster](https://doi.org/10.1242/jeb.247752) | Nayal K · 2024 · Journal of Experimental Biology |
 | 9.4、9.19 | 气味导航实验 | [Neural dynamics for working memory and evidence integration during olfactory navigation in Drosophila](https://doi.org/10.1038/s41467-026-75945-2) | Kathman ND · 2026 · Nature Communications |
 
@@ -498,7 +498,7 @@
 
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
-| 9.40、9.45 | 自由飞行实验 | [Flight in the dark: different responses to darkness in flying insects](https://doi.org/10.1242/jeb.251675) | Maya R · 2026 · Journal of Experimental Biology |
+| 9.40、9.45、9.47 | 自由飞行实验 | [Flight in the dark: different responses to darkness in flying insects](https://doi.org/10.1242/jeb.251675) | Maya R · 2026 · Journal of Experimental Biology |
 | 9.40 | 亮度信息实验 | [Luminance Information Is Required for the Accurate Estimation of Contrast in Rapidly Changing Visual Contexts](https://doi.org/10.1016/j.cub.2019.12.038) | Ketkar MD · 2020 · Current Biology |
 
 ## 9.41　没有成像与完全切断视动细胞的区别

@@ -175,6 +175,10 @@ export function viewer(canvas, mesh, lod, assets) {
     sky.intensity = 0.84 + light * 0.66
     sun.intensity = 0.46 + light * 1.74
     sky.color.setHex(light > 0.1 ? 0xf8fffd : 0x93bcfa)
+    for (let j = frame.food.length; j < drops.length; j++) {
+      drops[j].pool.visible = false
+      drops[j].rim.visible = false
+    }
     frame.food.forEach((f, i) => {
       const { pool, rim } = drops[i]
       const v = f.initial > 0 ? clip(f.stock / f.initial) : 0

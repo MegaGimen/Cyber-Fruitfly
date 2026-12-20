@@ -1,4 +1,5 @@
 import { AdultRecord, configurations, fate } from './engine.mjs'
+import { flights } from './lighting.mjs'
 let series,
   epoch = 0,
   run = false,
@@ -78,4 +79,4 @@ self.onmessage = ({ data: m }) => {
     failure(e)
   }
 }
-postMessage({ configurations, fate })
+postMessage({ configurations, fate, flights })

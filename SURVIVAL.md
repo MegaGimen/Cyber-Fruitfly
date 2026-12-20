@@ -31,7 +31,7 @@
 |---|---|---|
 | B1 步行与附着 | ☑ **基本完成（分表面测试）** · [关节上爬 4/4](results/life/incline.md)、[大箱离墙 8/8，小箱 1/8](results/life/peel.md)。[凹槽 9 秒通过 3/6，30 秒 6/6](results/life/recovery.md)。未证明地板连续过渡到竖直面 | 能转向、倒退、攀爬、附着并重新离开表面。遇到死角或失足后能恢复，身体位置与朝向始终由力学积分产生。 |
 | B2 降落后复飞 | ☑ **基本完成（限定场景）** · [默认小室](results/world/contrast.md)的独立验证 12/12 场在三个 25 秒窗口都有起飞，146 次复飞有[地面支撑记录](results/world/contrast.csv) | 回归时保留两种风况、所有未复飞的末尾和[飞行判据](observe/world/flights.mjs)。更换控制器或身体后须复测。最终以 G2 同一配置复测通过为准。 |
-| B3 持续飞行与安全着陆 | ☐ **进行中（重开）** · [明期 75 秒小室 12/12 通过](results/habitat/flight.md)。前两只跨昼夜个体的[暗期 1,579 次触地均未记录到主动伸足](results/night/)。[503 次离地的逐次复核](results/night/incident.md)、[诊断方案](night/PROTOCOL.md)和[关节记录](results/world/extended-chamber.md) | 保持同一长期配置复测长飞行、主动减速、伸足、接地和再次起飞。记录触顶、撞壁和实际支撑。长时模型缺滚转自由度，倒置须另查关节结果。 |
+| B3 持续飞行与安全着陆 | ☐ **进行中（重开）** · [明期 75 秒小室 12/12 通过](results/habitat/flight.md)。前两只跨昼夜个体的[暗期 1,579 次触地均未记录到主动伸足](results/night/)。[503 次离地的逐次复核](results/night/incident.md)、[气流反馈](results/night/sensory.md)、[第 4 秒关灯](https://megagimen.github.io/Cyber-Fruitfly/adult.html?run=light-dusk)、[诊断方案](night/PROTOCOL.md)和[关节记录](results/world/extended-chamber.md) | 保持同一长期配置复测长飞行、主动减速、伸足、接地和再次起飞。记录触顶、撞壁和实际支撑。长时模型缺滚转自由度，倒置须另查关节结果。 |
 | B4 主动避障与逃逸 | ☐ 进行中 · [96 场关节对照](results/life/obstacles.md)，固定高墙与宽墙各 6/6 绕行并吞咽，遮挡时均 0/6。移动屏障均发生碰撞，5/6 最终吞咽。[36 场新移动试验](results/life/moving.md)中完整组 1/6 无碰绕过并吞咽，遮挡 4/6 | 用不同高度、侧方通路、不可飞越的墙及移动障碍，比较完整、遮挡视觉、关闭触觉和无障碍四组。量化碰撞、绕行、危险后恢复和到达食源的结果，区分主动避障与偶然飞得高。 |
 | B5 失衡与长期卡住 | ☑ **基本完成（回正和持续受压核查）** · [初始翻转和失黏各 6/6 站稳后起飞，自然碰撞后回正、失水静止核对](results/life/recovery.md)。[靠墙时仍可能长期不复飞](results/world/edge.md) | 从自然碰撞和多种初姿恢复。分别统计接触、沿壁移动、翻倒、重新站稳和复飞。核查长时间静止的原因，排除数值卡死或持续抵墙。 |
 
@@ -123,3 +123,4 @@
 | 2026-12-20 | [同一对 450,000 步](results/reproduction/held-pair.md)和[时间轴](https://megagimen.github.io/Cyber-Fruitfly/cycle.html) | R2、R3 在规定条件下基本完成。两种中断分别与自然组的前 426、557 个保存帧一致。终止压力与接合解除分开记录，转移、储存、损失及受精逐项守恒。最终一枚受精卵在体外 | 只确认均匀软面上的一次连续链条。起始已有成熟卵。接合姿态、卵的受精过程和材料力学仍为简化，不能视为完整种群生活史 |
 | 2026-12-20 | [1-01 暗处重算](results/night/incident.md)和[129 场照明与飞行对照](results/night/preliminary.md) | 从原初态至第 16 小时，192 个五分钟采样一致。503 次离地有 402 次不超过 0.1 秒。原版五分钟 42 次离地中有 40 次伴跳肌脉冲 | 翅部反力组五分钟内接地 11 次，均有伸足，减速 0/11。B3 保持开放 |
 | 2026-12-20 | [3-02 液体摄入](results/habitat/choice-3-02.md) · [正式记录](results/cohort/3-02-normal.json) | 第 3,600 秒同状态，完整组 12 秒内足触糖液 4.20 秒，唇未接触、摄入 0。关闭 BiT 时吞入 62.71 nL。未经干预的个体随后先饮水再摄糖，48 小时实际取食 9 轮、饮水 3 轮 | 这是事后复核，不能证明先饮水是普遍规则。G2 六只正常个体均通过，待测正常组仍有 24 只 |
+| 2026-12-20 | [触角和振翅维持](results/night/sensory.md) · [冻结参数](https://github.com/MegaGimen/Cyber-Fruitfly/tree/59ce86b/night) | 新增维持调制后，3 个开发初态的暗处接地 7/7 同时伸足和减速，同一异常时段为 9/9，关闭调制为 0/10。明期原初态 12/12 通过 75 秒完整循环。新增[可运行的 5 种光照条件](https://megagimen.github.io/Cyber-Fruitfly/adult.html?run=light-dusk) | 开发数据用于选择参数。新初态已经观察到暗处未减速触地，B3 保持开放 |
