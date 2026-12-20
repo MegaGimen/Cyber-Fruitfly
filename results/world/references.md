@@ -486,7 +486,7 @@
 
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
-| 9.37、9.48 | 视觉诱发的退行 | [Moonwalker Descending Neurons Mediate Visually Evoked Retreat in Drosophila](https://doi.org/10.1016/j.cub.2017.02.008) | Sen R · 2017 · Curr Biol |
+| 9.37、9.48、9.54 | 视觉诱发的退行 | [Moonwalker Descending Neurons Mediate Visually Evoked Retreat in Drosophila](https://doi.org/10.1016/j.cub.2017.02.008) | Sen R · 2017 · Curr Biol |
 
 ## 9.38　产卵器压到硬地以后怎样收回
 
