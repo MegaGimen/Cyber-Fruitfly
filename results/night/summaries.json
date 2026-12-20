@@ -60,5 +60,36 @@
     },
     "maxHour": 40,
     "maxCount": 86
+  },
+  {
+    "id": "3-01-normal",
+    "light": {
+      "seconds": 86400,
+      "sustained": 13,
+      "air": 107.58,
+      "landings": 13,
+      "legs": 13,
+      "slowing": 13,
+      "resolved": 13,
+      "repeat": 12,
+      "ceiling": 0,
+      "roofSeconds": 0.0,
+      "wallSeconds": 360.8399999998168
+    },
+    "dark": {
+      "seconds": 86400,
+      "sustained": 481,
+      "air": 224.70000000000005,
+      "landings": 481,
+      "legs": 0,
+      "slowing": 24,
+      "resolved": 0,
+      "repeat": 481,
+      "ceiling": 640,
+      "roofSeconds": 12.009999999999788,
+      "wallSeconds": 89.90999999991823
+    },
+    "maxHour": 37,
+    "maxCount": 225
   }
 ]
