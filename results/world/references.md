@@ -2,7 +2,7 @@
 
 [实验记录](../../essay.md) · [运行方式](../../observe/WORLD.md) · [全部结果](README.md) · [书目数据](references.json)
 
-按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 259 条，包括 249 份期刊条目、6 份预印本、1 份经评议的预印本、1 份学位论文、2 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
+按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 266 条，包括 256 份期刊条目、6 份预印本、1 份经评议的预印本、1 份学位论文、2 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
 
 题录在 2026 年 12 月按原链接核对，使用了 [PubMed](https://pubmed.ncbi.nlm.nih.gov/)、[Crossref](https://www.crossref.org/)、[DataCite](https://datacite.org/)及学位论文首页。同一论文的网上首发年和卷期年份可能不同。预印本按所引用的版本标注。网站、代码仓库和另列的补充文件可从正文直接打开。此表限于本项目实际引用的资料。
 
@@ -79,7 +79,7 @@
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
 | 4.2 | 风向编码 | [Encoding and control of orientation to airflow by a set of Drosophila fan-shaped body neurons](https://doi.org/10.7554/elife.61510) | Currier TA · 2020 · eLife |
-| 4.2 | 气味与风向汇合 | [A neural circuit for wind-guided olfactory navigation](https://doi.org/10.1038/s41467-022-32247-7) | Matheson AMM · 2022 · Nature Communications |
+| 4.2、9.63 | 气味与风向汇合 | [A neural circuit for wind-guided olfactory navigation](https://doi.org/10.1038/s41467-022-32247-7) | Matheson AMM · 2022 · Nature Communications |
 | 4.2、9.19 | 气味边界追踪 | [A vector-based strategy for olfactory navigation in Drosophila](https://doi.org/10.1038/s41586-026-10827-7) | Siliciano AF · 2026 · Nature |
 | 4.2 | 飞行中的视觉再传入 | [Odor tracking in flying Drosophila requires visual reafference and compass neurons](https://doi.org/10.1073/pnas.2609141123) | Paul Currea J · 2026 · PNAS |
 | 4.2、9.18 | PFL3 的左右误差比较 | [Transforming a head direction signal into a goal-oriented steering command](https://doi.org/10.1038/s41586-024-07039-2) | Westeinde EA · 2024 · Nature |
@@ -269,7 +269,7 @@
 |---|---|---|---|
 | 9.7 | Soibam 等的开放场试验 | [Open-field arena boundary is a primary object of exploration for Drosophila](https://doi.org/10.1002/brb3.36) | Soibam B · 2012 · Brain and Behavior |
 | 9.7 | Dau 等的研究 | [Evidence for Dynamic Network Regulation of Drosophila Photoreceptor Function from Mutants Lacking the Neurotransmitter Histamine](https://doi.org/10.3389/fncir.2016.00019) | Dau A · 2016 · Frontiers in Neural Circuits |
-| 9.7、9.40 | Ketkar 等图 2 | [First-order visual interneurons distribute distinct contrast and luminance information across ON and OFF pathways to achieve stable behavior](https://doi.org/10.7554/eLife.74937) | Ketkar MD · 2022 · eLife |
+| 9.7、9.40、9.64 | Ketkar 等图 2 | [First-order visual interneurons distribute distinct contrast and luminance information across ON and OFF pathways to achieve stable behavior](https://doi.org/10.7554/eLife.74937) | Ketkar MD · 2022 · eLife |
 
 ## 9.10　水与糖怎样分别影响口器
 
@@ -564,3 +564,20 @@
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
 | 9.60 | 光感受器的细胞内记录 | [Microsaccadic sampling of moving image information provides Drosophila hyperacute vision](https://doi.org/10.7554/elife.26117) | Juusola M · 2017 · eLife |
+
+## 9.63　建立局部风场后左右触角的浓度差还一样吗
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.63 | 九速度格子玻尔兹曼 | [Lattice BGK Models for Navier-Stokes Equation](https://doi.org/10.1209/0295-5075/17/6/001) | Qian YH · 1992 · Europhysics Letters |
+| 9.63 | 半程反弹边界 | [On pressure and velocity boundary conditions for the lattice Boltzmann BGK model](https://doi.org/10.1063/1.869307) | Zou Q · 1997 · Physics of Fluids |
+| 9.63 | 压力投影 | [Numerical solution of the Navier-Stokes equations](https://doi.org/10.1090/s0025-5718-1968-0242392-2) | Chorin AJ · 1968 · Mathematics of Computation |
+| 9.63 | 气相扩散估计 | [New method for prediction of binary gas-phase diffusion coefficients](https://doi.org/10.1021/ie50677a007) | Fuller EN · 1966 · Industrial & Engineering Chemistry |
+| 9.63 | 气味运动辨别 | [Odour motion sensing enhances navigation of complex plumes](https://doi.org/10.1038/s41586-022-05423-4) | Kadakia N · 2022 · Nature |
+
+## 9.64　为什么要把身体转动与前方物体扩大分开
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.64 | 飞行期间的视觉传出副本 | [Cellular evidence for efference copy in Drosophila visuomotor processing](https://doi.org/10.1038/nn.4083) | Kim AJ · 2015 · Nature Neuroscience |
+| 9.64 | 转向类型差异 | [Suppression of motion vision during course-changing, but not course-stabilizing, navigational turns](https://doi.org/10.1016/j.cub.2021.09.068) | Fenk LM · 2021 · Current Biology |
