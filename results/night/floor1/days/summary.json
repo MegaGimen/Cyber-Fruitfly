@@ -1,0 +1,229 @@
+{
+  "complete": false,
+  "criteria": {
+    "survived": false,
+    "lower": false,
+    "joint": true,
+    "repeat": true
+  },
+  "passed": false,
+  "rows": [
+    {
+      "id": "1-12-normal",
+      "night": {
+        "starts": 419,
+        "repeated": 419,
+        "landed": 418,
+        "legs": 418,
+        "slowing": 407,
+        "resolved": 407,
+        "short": 1,
+        "ceiling": 0,
+        "maxImpact": 46.302737113713206,
+        "roofMs": 0,
+        "recent": 345,
+        "activeThrust": 345,
+        "after": 418,
+        "repeatResolved": 407,
+        "same": 406,
+        "clear": 0,
+        "ongoing": 1,
+        "hours": 16.25735277777778,
+        "peakHour": 161,
+        "top": 0.0
+      },
+      "day": {
+        "starts": 142,
+        "repeated": 141,
+        "landed": 142,
+        "legs": 142,
+        "slowing": 134,
+        "resolved": 134,
+        "short": 0,
+        "ceiling": 0,
+        "maxImpact": 8.00549274420888,
+        "roofMs": 0,
+        "recent": 86,
+        "activeThrust": 72,
+        "after": 142,
+        "repeatResolved": 134,
+        "same": 132,
+        "clear": 44,
+        "hours": 24.0,
+        "peakHour": 68,
+        "top": 0.0
+      },
+      "periods": [
+        {
+          "period": 1,
+          "light": 1,
+          "started": 47,
+          "completed": 47,
+          "shadow": 1,
+          "onsetInLastHour": 43,
+          "underSecond": 47,
+          "medianSeconds": 0.5299999999988358,
+          "longestSeconds": 0.6900000000023283,
+          "totalSeconds": 24.860000000065156,
+          "peakAfterConfirmation": 3.846402311924105,
+          "free5": 0,
+          "supportedReflights": 47,
+          "medianUntilReturn": 51.05999999999767,
+          "firstStart": 7200.03,
+          "lastStart": 43197.17
+        },
+        {
+          "period": 2,
+          "light": 0,
+          "started": 80,
+          "completed": 80,
+          "shadow": 0,
+          "onsetInLastHour": 0,
+          "underSecond": 0,
+          "medianSeconds": 15.54500000000553,
+          "longestSeconds": 17.0,
+          "totalSeconds": 1217.9000000001179,
+          "peakAfterConfirmation": 37.51033390493008,
+          "free5": 0,
+          "supportedReflights": 80,
+          "medianUntilReturn": 5.30000000000291,
+          "firstStart": 56275.62,
+          "lastStart": 81703.49
+        },
+        {
+          "period": 3,
+          "light": 1,
+          "started": 95,
+          "completed": 95,
+          "shadow": 0,
+          "onsetInLastHour": 26,
+          "underSecond": 30,
+          "medianSeconds": 14.529999999998836,
+          "longestSeconds": 21.580000000001746,
+          "totalSeconds": 955.8800000001938,
+          "peakAfterConfirmation": 27.03856593457248,
+          "free5": 59,
+          "supportedReflights": 95,
+          "medianUntilReturn": 7.419999999998254,
+          "firstStart": 120666.5,
+          "lastStart": 129558.99
+        },
+        {
+          "period": 4,
+          "light": 0,
+          "started": 339,
+          "completed": 338,
+          "shadow": 0,
+          "onsetInLastHour": 0,
+          "underSecond": 1,
+          "medianSeconds": 15.47500000000582,
+          "longestSeconds": 39.960000000020955,
+          "totalSeconds": 5215.460000001418,
+          "peakAfterConfirmation": 37.588376282587305,
+          "free5": 0,
+          "supportedReflights": 338,
+          "medianUntilReturn": 4.814999999987776,
+          "firstStart": 137492.66,
+          "lastStart": 144922.8
+        }
+      ],
+      "grade": {
+        "index": 0,
+        "success": false,
+        "errors": [
+          "energy",
+          "short"
+        ],
+        "interventions": [
+          {
+            "at": 0.16666666666666666,
+            "kind": "dust",
+            "motion": true,
+            "food": true,
+            "water": false,
+            "contrast": 0,
+            "latency": 2355.77
+          },
+          {
+            "at": 2,
+            "kind": "shadow",
+            "motion": true,
+            "food": true,
+            "water": false,
+            "contrast": 0.9472664973561307,
+            "latency": 15080.580000000002
+          },
+          {
+            "at": 9,
+            "kind": "move",
+            "motion": true,
+            "food": true,
+            "water": false,
+            "contrast": 0,
+            "latency": 6621.270000000004
+          },
+          {
+            "at": 14,
+            "kind": "remove",
+            "motion": true,
+            "food": true,
+            "water": true,
+            "contrast": 0,
+            "latency": 7587.360000000001
+          },
+          {
+            "at": 26,
+            "kind": "move",
+            "motion": true,
+            "food": true,
+            "water": false,
+            "contrast": 0,
+            "latency": 7470.520000000004
+          },
+          {
+            "at": 30.033333333333335,
+            "kind": "dust",
+            "motion": true,
+            "food": false,
+            "water": false,
+            "contrast": 0,
+            "latency": null
+          },
+          {
+            "at": 33,
+            "kind": "shadow",
+            "motion": true,
+            "food": true,
+            "water": false,
+            "contrast": 0.3709090872488031,
+            "latency": 3491.8699999999953
+          },
+          {
+            "at": 39,
+            "kind": "move",
+            "motion": true,
+            "food": false,
+            "water": true,
+            "contrast": 0,
+            "latency": 578.4800000000105
+          }
+        ]
+      },
+      "hours": 40.257352777777776,
+      "food": 7,
+      "water": 4,
+      "error": 1.1320935300318524e-09,
+      "restores": [],
+      "cpu": 1744.200734,
+      "seconds": 6668.499727359001,
+      "peak": 109240,
+      "alive": false,
+      "criteria": {
+        "survived": false,
+        "lower": false,
+        "joint": true,
+        "repeat": true
+      }
+    }
+  ]
+}

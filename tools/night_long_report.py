@@ -1,6 +1,7 @@
 """Event-wise audit of the three additional crossings using the frozen arm."""
 from pathlib import Path
 from collections import Counter
+from statistics import median
 import hashlib, sys, json, math
 from validation_report import verify_hashes
 
@@ -16,6 +17,82 @@ code = hashlib.sha256((root / "night/extended.mjs").read_bytes()).hexdigest()
 
 def lit(seconds):
     return int((seconds - 0.001) % 86400 < 43200)
+
+
+def trajectories(spec, events):
+    """An event can meet the onset definition and remain a very short hop."""
+    shadow = [q["at"] for q in spec["cfg"]["events"] if q["type"] == "shadow"]
+    rows = []
+    for number in range(4):
+        lo = 43200 * number
+        section = [
+            (j, x) for j, x in enumerate(events) if lo < x["start"] <= lo + 43200
+        ]
+        finished = [(j, x) for j, x in section if x["episode"]["touch"] is not None]
+        periods = [x["episode"]["touch"] - x["start"] for j, x in finished]
+        heights = [x["episode"]["peak"] for j, x in finished]
+        left = []
+        for i, x in finished:
+            if i + 1 < len(events):
+                gap = events[i + 1]["start"] - x["episode"]["touch"]
+                assert gap >= 0
+                if events[i + 1]["episode"]["precedingSupport"] >= 0.08:
+                    left.append(gap)
+        rows.append(
+            dict(
+                period=number + 1,
+                light=lit(lo + 1),
+                started=len(section),
+                completed=len(finished),
+                shadow=sum(
+                    any(0 <= x["start"] - t <= 1 for t in shadow) for j, x in section
+                ),
+                onsetInLastHour=sum(x["start"] > lo + 39600 for j, x in section),
+                underSecond=sum(v < 1 - 1e-7 for v in periods),
+                medianSeconds=median(periods) if periods else None,
+                longestSeconds=max(periods, default=None),
+                totalSeconds=sum(periods),
+                peakAfterConfirmation=max(heights, default=None),
+                free5=sum(
+                    x["span"] >= 5000 and x["episode"]["clear"] >= 5
+                    for j, x in finished
+                ),
+                supportedReflights=len(left),
+                medianUntilReturn=median(left) if left else None,
+                firstStart=section[0][1]["start"] if section else None,
+                lastStart=section[-1][1]["start"] if section else None,
+            )
+        )
+    assert sum(x["started"] for x in rows) == len(events)
+    return rows
+
+
+def movement_table(records):
+    def fmt(x):
+        return "—" if x is None else f"{x:.2f}"
+
+    text = [
+        "",
+        "## 短离地与净空长飞行",
+        "",
+        "依离地时刻每 12 小时单列。持续时间从首次离地算到再次触地，只对已落地事件统计。最高 z 是达到起飞确认条件后测得的高度增量。净空 5 秒同时要求连续观察和 100 ms 独立采样。复飞等待只统计有下一次且实际承重 ≥80 ms 的记录，末尾未再起飞不能当零等待。光照交界发生的事件在这里按起飞时段归类，接地判据仍按真实接地时刻。",
+        "",
+        "| 起点 | 时段 | 起飞 | 落地 | 不足 1 秒 | 空中中位 s | 空中最长 s | 最高 z mm | 净空 5 秒 | 承重后复飞 | 等待中位 s | 阴影后 1 秒内 | 时段最后 1 小时 |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for v in records:
+        for t in v["periods"]:
+            if v["hours"] <= 12 * (t["period"] - 1):
+                continue
+            label = f"第 {(t['period']+1)//2} 天{'明'if t['light']else '暗'}"
+            text.append(
+                f"| {v['id']} | {label} | {t['started']} | {t['completed']} | {t['underSecond']} | {fmt(t['medianSeconds'])} | {fmt(t['longestSeconds'])} | {fmt(t['peakAfterConfirmation'])} | {t['free5']} | {t['supportedReflights']} | {fmt(t['medianUntilReturn'])} | {t['shadow']} | {t['onsetInLastHour']} |"
+            )
+    text += [
+        "",
+        "“阴影后 1 秒内”仅按外部刺激时间核对，不据此判断起因。各段离地时长、等到下一次复飞的时间和最后一小时聚集情况属于为检查短跳增补的描述读数，未改变事前验收规则。",
+    ]
+    return text
 
 
 def inspect(spec, d):
@@ -124,6 +201,7 @@ def inspect(spec, d):
         id=spec["id"],
         night=night,
         day=day,
+        periods=trajectories(spec, events),
         grade=d["grade"][0],
         hours=d["ms"] / 3600000,
         food=t["meals"],
@@ -192,14 +270,14 @@ def main():
         "[参数和预留初态](../../../../night/freeze.json) · [试验登记](../../../../night/VALIDATION.md) · [同版短时结果](../README.md) · [原始生存批次](../../../cohort/README.md)",
         "",
         f"共 {len(rows)}/3 场结束。三个布局使用第 12 号初态。每场最多 48 个仿真小时。"
-        + ("补测的联合判据均已满足。" if ok else "尚未确认达到全部补测判据。")
+        + ("补测的联合判据均已满足。" if ok else "跨昼夜补测未通过全部判据。" if complete else "已有个体未通过生活判据，整批无法满足全部存活要求。其余场次仍独立判读。" if not status["survived"] else "尚未确认达到全部补测判据。")
         + "每个场地只有一个额外初态，不能把这些个体算入原来的十个初态。",
         "",
         "| 记录 | 仿真 h | 取食轮 | 饮水轮 | 存活 | 原生活判据 | 最大收支误差 | 实际秒 | CPU 秒 | 内存峰值 MiB |",
         "|---|---:|---:|---:|---|---|---:|---:|---:|---:|",
     ]
     for d in rows:
-        verdict = "通过" if d["grade"]["success"] else "、".join(d["grade"]["errors"])
+        verdict = "通过" if d["grade"]["success"] else "、".join({"energy":"能量耗尽","short":"未满 48 小时","water":"失水"}.get(k,k) for k in d["grade"]["errors"])
         out.append(
             f"| [{d['id']}]({d['id']}.json) | {d['hours']:.2f} | {d['food']} | {d['water']} | {'是'if d['alive']else '否'} | {verdict} | {d['error']:.2g} | {d['seconds']:.0f} | {d['cpu']:.0f} | {d['peak']/1024:.1f} |"
         )
@@ -217,6 +295,7 @@ def main():
             out.append(
                 f"| {d['id']} | {label} | {x['hours']:.2f} | {x['starts']} | {rate} | {x['peakHour']} | {x['landed']} | {x['short']} | {x['legs']} | {x['resolved']} | {x['recent']} | {x['same']} | {x['clear']} | {x['top']:.2f} | {x['maxImpact']:.1f} |"
             )
+    out += movement_table(rows)
     out += [
         "",
         "起飞和落地按各自实际时刻的照度计数。以首次离地和接地时间之差判断短跳。两项兼有表示触地前已经伸足且速度低于同段最大下降速度的九成。末段复核另查着陆前 600 ms，每 100 ms 独立取样。同期复飞要求减速、伸足和接地后至少 80 ms 承重，下一次离地仍在同一个 12 小时光照时段。净空循环再要求 5 秒以上独立净空采样并通过末段复核。",
