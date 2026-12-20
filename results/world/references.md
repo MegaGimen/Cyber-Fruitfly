@@ -2,7 +2,7 @@
 
 [实验记录](../../essay.md) · [运行方式](../../observe/WORLD.md) · [全部结果](README.md) · [书目数据](references.json)
 
-按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 252 条，包括 243 份期刊条目、5 份预印本、1 份经评议的预印本、1 份学位论文、2 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
+按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 254 条，包括 245 份期刊条目、5 份预印本、1 份经评议的预印本、1 份学位论文、2 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
 
 题录在 2026 年 12 月按原链接核对，使用了 [PubMed](https://pubmed.ncbi.nlm.nih.gov/)、[Crossref](https://www.crossref.org/)、[DataCite](https://datacite.org/)及学位论文首页。同一论文的网上首发年和卷期年份可能不同。预印本按所引用的版本标注。网站、代码仓库和另列的补充文件可从正文直接打开。此表限于本项目实际引用的资料。
 
@@ -10,7 +10,7 @@
 
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
-| 1 | FlyWire FAFB v783 | [Neuronal wiring diagram of an adult brain](https://doi.org/10.1038/s41586-024-07558-y) | Dorkenwald S · 2024 · Nature |
+| 1、9.51 | FlyWire FAFB v783 | [Neuronal wiring diagram of an adult brain](https://doi.org/10.1038/s41586-024-07558-y) | Dorkenwald S · 2024 · Nature |
 | 1 | 注释 | [Whole-brain annotation and multi-connectome cell typing of Drosophila](https://doi.org/10.1038/s41586-024-07686-5) | Schlegel P · 2024 · Nature |
 | 1 | DoOR 2.0 | [DoOR 2.0 - Comprehensive Mapping of Drosophila melanogaster Odorant Responses](https://doi.org/10.1038/srep21841) | Münch D · 2016 · Sci Rep |
 | 1、9.32 | Berg 等的完整雄性中枢连接组研究 | [Sexual dimorphism in the complete Drosophila male central nervous system connectome](https://doi.org/10.1016/j.cell.2026.08.015) | Berg S · 2026 · Cell |
@@ -162,7 +162,7 @@
 | 8.1、9.44 | Dhawan 等 | [A neural connectivity atlas for fly flight control](https://doi.org/10.1016/j.cub.2025.12.024) | Dhawan S · 2026 · Current Biology |
 | 8.1 | Ludlow 等同行评议预印本 | [A multi-muscular, redundant strategy for free-flight roll stability](https://doi.org/10.7554/elife.112125.1) | Ludlow BK · 2026 · eLife · 经评议的预印本 |
 | 8.1 | 俯仰实验 | [Pitch perfect: how fruit flies control their body pitch angle](https://doi.org/10.1242/jeb.122622) | Whitehead SC · 2015 · Journal of Experimental Biology |
-| 8.1 | 运动神经元干预 | [Neuromuscular embodiment of feedback control elements in Drosophila flight](https://doi.org/10.1126/sciadv.abo7461) | Whitehead SC · 2022 · Sci. Adv |
+| 8.1、9.51 | 运动神经元干预 | [Neuromuscular embodiment of feedback control elements in Drosophila flight](https://doi.org/10.1126/sciadv.abo7461) | Whitehead SC · 2022 · Sci. Adv |
 | 8.1 | Teoh 等 | [An indirect wing steering muscle stabilizes flight by regulating wing pitch angle in Drosophila](https://doi.org/10.1371/journal.pbio.3003565) | Teoh HK · 2026 · PLOS Biology |
 
 ## 8.3　校准与边界
@@ -498,7 +498,7 @@
 
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
-| 9.40、9.45、9.47 | 自由飞行实验 | [Flight in the dark: different responses to darkness in flying insects](https://doi.org/10.1242/jeb.251675) | Maya R · 2026 · Journal of Experimental Biology |
+| 9.40、9.45、9.47、9.51 | 自由飞行实验 | [Flight in the dark: different responses to darkness in flying insects](https://doi.org/10.1242/jeb.251675) | Maya R · 2026 · Journal of Experimental Biology |
 | 9.40 | 亮度信息实验 | [Luminance Information Is Required for the Accurate Estimation of Contrast in Rapidly Changing Visual Contexts](https://doi.org/10.1016/j.cub.2019.12.038) | Ketkar MD · 2020 · Current Biology |
 
 ## 9.41　没有成像与完全切断视动细胞的区别
@@ -532,3 +532,15 @@
 | 9.50 | Kolomenskiy 等的图 11 | [Aerodynamic Ground Effect in Fruitfly Sized Insect Takeoff](https://doi.org/10.1371/journal.pone.0152072) | Kolomenskiy D · 2016 · PLOS ONE |
 | 9.50 | 果蝇悬停流体研究 | [Ground Effect in Fruit Fly Hovering: A Three-Dimensional Computational Study](https://doi.org/10.1299/jbse.8.344) | MAEDA M · 2013 · Journal of Biomechanical Science and Engineering |
 | 9.50 | 库蚊近表面气流研究 | [Aerodynamic imaging by mosquitoes inspires a surface detector for autonomous flying vehicles](https://doi.org/10.1126/science.aaz9634) | Nakata T · 2020 · Science |
+
+## 9.51　关灯后制动，单眼能否传到转向肌
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.51 | 丽蝇的单眼记录 | [Integration of Lobula Plate Output Signals by DNOVS1, an Identified Premotor Descending Neuron](https://doi.org/10.1523/jneurosci.4393-06.2007) | Haag J · 2007 · The Journal of Neuroscience |
+
+## 9.52　递质标签、传出符号和有效权重
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.52 | 电镜递质预测研究 | [Neurotransmitter classification from electron microscopy images at synaptic sites in Drosophila melanogaster](https://doi.org/10.1016/j.cell.2024.03.016) | Eckstein N · 2024 · Cell |

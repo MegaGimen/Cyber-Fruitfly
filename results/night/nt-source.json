@@ -1,0 +1,322 @@
+{
+  "sha": "95c9289220663abeb3409f3ad9e5a7f8a53f8093f5139d15502cd08da8879621",
+  "inputs": [
+    "body",
+    "consensus_nt",
+    "predicted_nt"
+  ],
+  "n": 165122,
+  "covered": 164620,
+  "unlabeled": 3602,
+  "tableDifference": 0,
+  "signDifference": 0,
+  "names": {
+    "unknown": 3602,
+    "acetylcholine": 103718,
+    "gaba": 22055,
+    "glutamate": 29296,
+    "dopamine": 392,
+    "serotonin": 48,
+    "octopamine": 101,
+    "histamine": 5910
+  },
+  "examples": [
+    {
+      "id": 10002,
+      "name": "OCG01d",
+      "nt": "acetylcholine",
+      "label": "acetylcholine",
+      "sign": 1.0,
+      "automatic": "acetylcholine"
+    },
+    {
+      "id": 10076,
+      "name": "OCG01b",
+      "nt": "acetylcholine",
+      "label": "acetylcholine",
+      "sign": 1.0,
+      "automatic": "acetylcholine"
+    },
+    {
+      "id": 10081,
+      "name": "OCG01b",
+      "nt": "acetylcholine",
+      "label": "acetylcholine",
+      "sign": 1.0,
+      "automatic": "acetylcholine"
+    },
+    {
+      "id": 10235,
+      "name": "OCG01d",
+      "nt": "acetylcholine",
+      "label": "acetylcholine",
+      "sign": 1.0,
+      "automatic": "acetylcholine"
+    },
+    {
+      "id": 10379,
+      "name": "DNa10",
+      "nt": "acetylcholine",
+      "label": "acetylcholine",
+      "sign": 1.0,
+      "automatic": "acetylcholine"
+    },
+    {
+      "id": 10381,
+      "name": "OCG01e",
+      "nt": "acetylcholine",
+      "label": "acetylcholine",
+      "sign": 1.0,
+      "automatic": "acetylcholine"
+    },
+    {
+      "id": 10425,
+      "name": "DNp10",
+      "nt": "acetylcholine",
+      "label": "acetylcholine",
+      "sign": 1.0,
+      "automatic": "acetylcholine"
+    },
+    {
+      "id": 10433,
+      "name": "DNp10",
+      "nt": "acetylcholine",
+      "label": "acetylcholine",
+      "sign": 1.0,
+      "automatic": "acetylcholine"
+    },
+    {
+      "id": 10478,
+      "name": "OCG01e",
+      "nt": "acetylcholine",
+      "label": "acetylcholine",
+      "sign": 1.0,
+      "automatic": "acetylcholine"
+    },
+    {
+      "id": 10763,
+      "name": "MDN",
+      "nt": "acetylcholine",
+      "label": "acetylcholine",
+      "sign": 1.0,
+      "automatic": "acetylcholine"
+    },
+    {
+      "id": 10846,
+      "name": "DNge107",
+      "nt": "gaba",
+      "label": "gaba",
+      "sign": -1.0,
+      "automatic": "gaba"
+    },
+    {
+      "id": 10952,
+      "name": "DNge107",
+      "nt": "gaba",
+      "label": "gaba",
+      "sign": -1.0,
+      "automatic": "gaba"
+    },
+    {
+      "id": 11288,
+      "name": "MDN",
+      "nt": "acetylcholine",
+      "label": "acetylcholine",
+      "sign": 1.0,
+      "automatic": "acetylcholine"
+    },
+    {
+      "id": 11332,
+      "name": "MDN",
+      "nt": "acetylcholine",
+      "label": "acetylcholine",
+      "sign": 1.0,
+      "automatic": "acetylcholine"
+    },
+    {
+      "id": 11513,
+      "name": "DNp07",
+      "nt": "acetylcholine",
+      "label": "acetylcholine",
+      "sign": 1.0,
+      "automatic": "acetylcholine"
+    },
+    {
+      "id": 11704,
+      "name": "DNp07",
+      "nt": "acetylcholine",
+      "label": "acetylcholine",
+      "sign": 1.0,
+      "automatic": "acetylcholine"
+    },
+    {
+      "id": 12127,
+      "name": "OCG01c",
+      "nt": "glutamate",
+      "label": "glutamate",
+      "sign": -1.0,
+      "automatic": "glutamate"
+    },
+    {
+      "id": 12348,
+      "name": "MDN",
+      "nt": "acetylcholine",
+      "label": "acetylcholine",
+      "sign": 1.0,
+      "automatic": "acetylcholine"
+    },
+    {
+      "id": 14501,
+      "name": "DNp28",
+      "nt": "acetylcholine",
+      "label": "acetylcholine",
+      "sign": 1.0,
+      "automatic": "acetylcholine"
+    },
+    {
+      "id": 512190,
+      "name": "OCG01a",
+      "nt": "glutamate",
+      "label": "glutamate",
+      "sign": -1.0,
+      "automatic": "glutamate"
+    },
+    {
+      "id": 514165,
+      "name": "OCG01a",
+      "nt": "glutamate",
+      "label": "glutamate",
+      "sign": -1.0,
+      "automatic": "glutamate"
+    },
+    {
+      "id": 519265,
+      "name": "OCG01f",
+      "nt": "glutamate",
+      "label": "glutamate",
+      "sign": -1.0,
+      "automatic": "glutamate"
+    },
+    {
+      "id": 519266,
+      "name": "OCG01f",
+      "nt": "glutamate",
+      "label": "glutamate",
+      "sign": -1.0,
+      "automatic": "glutamate"
+    },
+    {
+      "id": 519267,
+      "name": "OCG01c",
+      "nt": "glutamate",
+      "label": "glutamate",
+      "sign": -1.0,
+      "automatic": "glutamate"
+    },
+    {
+      "id": 519268,
+      "name": "DNp28",
+      "nt": "acetylcholine",
+      "label": "acetylcholine",
+      "sign": 1.0,
+      "automatic": "acetylcholine"
+    },
+    {
+      "id": 523329,
+      "name": "DNa10",
+      "nt": "acetylcholine",
+      "label": "acetylcholine",
+      "sign": 1.0,
+      "automatic": "acetylcholine"
+    },
+    {
+      "id": 800213,
+      "name": "IN12B003",
+      "nt": "gaba",
+      "label": "gaba",
+      "sign": -1.0,
+      "automatic": "gaba"
+    },
+    {
+      "id": 800618,
+      "name": "IN12B003",
+      "nt": "gaba",
+      "label": "gaba",
+      "sign": -1.0,
+      "automatic": "gaba"
+    },
+    {
+      "id": 800827,
+      "name": "IN12B003",
+      "nt": "gaba",
+      "label": "gaba",
+      "sign": -1.0,
+      "automatic": "gaba"
+    },
+    {
+      "id": 801085,
+      "name": "IN12B003",
+      "nt": "gaba",
+      "label": "gaba",
+      "sign": -1.0,
+      "automatic": "gaba"
+    },
+    {
+      "id": 801214,
+      "name": "LBL40",
+      "nt": "acetylcholine",
+      "label": "acetylcholine",
+      "sign": 1.0,
+      "automatic": "acetylcholine"
+    },
+    {
+      "id": 801246,
+      "name": "LBL40",
+      "nt": "acetylcholine",
+      "label": "acetylcholine",
+      "sign": 1.0,
+      "automatic": "acetylcholine"
+    },
+    {
+      "id": 902501,
+      "name": "IN12B003",
+      "nt": "gaba",
+      "label": "gaba",
+      "sign": -1.0,
+      "automatic": "gaba"
+    },
+    {
+      "id": 941319,
+      "name": "IN12B003",
+      "nt": "gaba",
+      "label": "gaba",
+      "sign": -1.0,
+      "automatic": "gaba"
+    }
+  ],
+  "circuits": [
+    {
+      "source": "motion/retreat.json",
+      "total": 904,
+      "unknown": 158,
+      "different": 0
+    },
+    {
+      "source": "ocelli/projection.json",
+      "total": 1459,
+      "unknown": 15,
+      "different": 0
+    },
+    {
+      "source": "night/power.json",
+      "total": 1601,
+      "unknown": 15,
+      "different": 0
+    }
+  ],
+  "automatic": {
+    "both": 149177,
+    "labelDisagree": 4820,
+    "signDisagree": 241
+  }
+}
