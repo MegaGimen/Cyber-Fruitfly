@@ -18,5 +18,23 @@
       "2-01-noWater": 115200000
     },
     "note": "Resume from last complete hourly state after termination. Saved CPU seconds exclude work done since the previous checkpoint."
+  },
+  {
+    "observedUTC": "2026-12-20T08:00:00Z",
+    "resumedUTC": "2026-12-20T08:00:19Z",
+    "exit": 143,
+    "cases": {
+      "3-01-noWater": 57600000
+    },
+    "note": "Process terminated after saving 16 hours. CPU seconds exclude unsaved work."
+  },
+  {
+    "observedUTC": "2026-12-20T08:01:03Z",
+    "resumedUTC": "2026-12-20T08:01:23Z",
+    "exit": 143,
+    "cases": {
+      "2-01-noWater": 158400000
+    },
+    "note": "Resume at hour 44. Effective CPU seconds omit the partial hour after the last checkpoint."
   }
 ]
