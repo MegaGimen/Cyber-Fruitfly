@@ -97,9 +97,11 @@ def models():
 def runhash(fields):
     h = sha256(code().encode())
     for k in ["PLAN.md", "solver.cc", "field.mjs", "trials.mjs"]:
-        h.update(k.encode()).update((src / k).read_bytes())
+        h.update(k.encode())
+        h.update((src / k).read_bytes())
     for k in ["high", "wide", "empty"]:
-        h.update(k.encode()).update(fields[k].encode())
+        h.update(k.encode())
+        h.update(fields[k].encode())
     return h.hexdigest()
 
 

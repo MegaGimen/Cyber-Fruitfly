@@ -27,3 +27,14 @@ python3 tools/short_bouts.py --check
 ```
 
 实验台上每颗脑从同种子的第 4 秒状态开始，后续翼神经、钙活动及翼幅不受动作表控制。翼幅单位和记录视角不同，只比较方向和相对效应。短跳检查默认将第一个额外场地从零算到第 11.5 小时，随后复算五分钟并在先前观察的四次离地处分别复制状态。试验期施加的限位、断路和光学刺激只作为因果对照。原自由运行不接收其结果。所有静态数据检查和重算比较都排除硬件计时与内存计数。
+
+## PLP213 对照
+
+[预先登记](PLP.md)与[全部结果](../results/night/plp.md)。复算分别运行以下命令。原始实验室数据和模拟中的关节幅度单位不同，两者只比较方向和相对效应。
+
+```bash
+node sustained/bench.mjs --check
+node sustained/gate-trials.mjs --check
+node sustained/gate-trials.mjs --tether --resume
+python3 tools/plp_report.py --check
+```
