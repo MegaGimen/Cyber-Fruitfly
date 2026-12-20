@@ -494,5 +494,67 @@
     },
     "maxHour": 14,
     "maxCount": 392
+  },
+  {
+    "id": "2-06-normal",
+    "light": {
+      "seconds": 86400,
+      "sustained": 6,
+      "air": 69.89,
+      "landings": 6,
+      "legs": 6,
+      "slowing": 5,
+      "resolved": 5,
+      "repeat": 5,
+      "ceiling": 0,
+      "roofSeconds": 0.0,
+      "wallSeconds": 290.6399999998807
+    },
+    "dark": {
+      "seconds": 86400,
+      "sustained": 63,
+      "air": 37.769999999999996,
+      "landings": 63,
+      "legs": 0,
+      "slowing": 5,
+      "resolved": 0,
+      "repeat": 63,
+      "ceiling": 162,
+      "roofSeconds": 2.289999999999995,
+      "wallSeconds": 12.579999999988559
+    },
+    "maxHour": 39,
+    "maxCount": 45
+  },
+  {
+    "id": "3-06-normal",
+    "light": {
+      "seconds": 86400,
+      "sustained": 48,
+      "air": 679.9100000000001,
+      "landings": 48,
+      "legs": 48,
+      "slowing": 46,
+      "resolved": 46,
+      "repeat": 47,
+      "ceiling": 0,
+      "roofSeconds": 0.0,
+      "wallSeconds": 344.0299999998321
+    },
+    "dark": {
+      "seconds": 86400,
+      "sustained": 426,
+      "air": 198.97999999999993,
+      "landings": 426,
+      "legs": 0,
+      "slowing": 18,
+      "resolved": 0,
+      "repeat": 426,
+      "ceiling": 657,
+      "roofSeconds": 10.729999999999816,
+      "wallSeconds": 72.559999999934
+    },
+    "maxHour": 38,
+    "maxCount": 260
   }
 ]
