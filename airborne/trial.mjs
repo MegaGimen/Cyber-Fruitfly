@@ -10,6 +10,8 @@ import { sensors, sense } from '../habitat/sense.mjs'
 import { install } from '../wake/field.mjs'
 import { seal } from '../wake/validate.mjs'
 import lock from '../wake/registration.json' with { type: 'json' }
+import { bearing } from './bearing.mjs'
+const angular = process.argv.includes('--bearing')
 const { abs, sign, hypot } = Math
 const seeds = [314159, 271828, 141421, 173205, 223607, 244949, 264575, 282843, 316228, 331662, 346410, 360555]
 const env = ambient({ temperature: 25, windX: 0, windY: 0, gust: 0 })
@@ -19,15 +21,28 @@ const make = (seed) =>
     lock.parameters,
   )
 const h = createHash('sha256')
-for (const f of ['PLAN.md', 'trial.mjs', '../wake/registration.json'])
-  h.update(await readFile(new URL(f, import.meta.url)))
+const inputs = ['PLAN.md', 'trial.mjs', '../wake/registration.json']
+if (angular)
+  inputs.push(
+    'BEARING.md',
+    'bearing.mjs',
+    '../steering/transfer.mjs',
+    '../steering/field.mjs',
+    '../steering/inputs.json',
+  )
+for (const f of inputs) h.update(await readFile(new URL(f, import.meta.url)))
 const tag = h.digest('hex')
-const path = new URL('../results/life/airborne.json', import.meta.url)
+const path = new URL(
+  angular ? '../results/life/bearing.json' : '../results/life/airborne.json',
+  import.meta.url,
+)
 const columns =
   'ms forward side z vx vy speed yaw stroke near front hit rim roof supported flight wingWall wingRoof'.split(
     ' ',
   )
-const arms = ['intact', 'occluded', 'deafferent', 'absent', 'maskedAbsent']
+const arms = angular
+  ? ['intact', 'occluded', 'noDN', 'central', 'static', 'deafferent']
+  : ['intact', 'occluded', 'deafferent', 'absent', 'maskedAbsent']
 const header = { tag, seeds, columns, arms }
 assert.deepEqual(await seal(), lock)
 function frame(w) {
@@ -79,6 +94,8 @@ function branch(w, f, side, arm) {
   if (!['absent', 'maskedAbsent'].includes(arm)) w.boxes = [wall(f, side)]
   if (['occluded', 'maskedAbsent'].includes(arm)) mask(w)
   if (arm === 'deafferent') w.cut.bristle = w.dark.bristle = true
+  const record = angular ? bearing(w, arm) : null
+  let signals
   const impact = m.impact.bind(m)
   let inner = 0,
     outer = 0
@@ -123,9 +140,10 @@ function branch(w, f, side, arm) {
     w.env = weather(env, w.t)
     w.stepUntil(until)
     assert.ok(a.alive && w.maxError < 1e-5)
+    if (record) signals = record()
     log()
   }
-  return { arm, rows, touch: event.touch, flightStart: event.start }
+  return { arm, rows, signals, touch: event.touch, flightStart: event.start }
 }
 function one(seed) {
   const at = performance.now(),
@@ -150,7 +168,7 @@ function one(seed) {
           arm,
         ),
       )
-      assert.deepEqual(trials[3].rows, trials[4].rows)
+      if (!angular) assert.deepEqual(trials[3].rows, trials[4].rows)
       conditions.push({ side, trials })
     }
   }
