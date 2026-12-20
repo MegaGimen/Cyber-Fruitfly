@@ -179,10 +179,11 @@ def report():
 """
 
 
-text = report()
-path = base / "flight.md"
-if "--check" in sys.argv:
-    assert text == path.read_text()
-else:
-    path.write_text(text)
-print("Validated 120 flight runs and the raw trajectories of accepted cycles.")
+if __name__ == "__main__":
+    text = report()
+    path = base / "flight.md"
+    if "--check" in sys.argv:
+        assert text == path.read_text()
+    else:
+        path.write_text(text)
+    print("Validated 120 flight runs and the raw trajectories of accepted cycles.")

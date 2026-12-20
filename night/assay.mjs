@@ -15,7 +15,7 @@ export const columns =
   't x y z vz speed support stroke wingForce flex extension padLoad landDN flow off oa evidence flight startle energy wake pressure rim alive'.split(
     ' ',
   )
-export function trial(q, instrument = attach) {
+export function trial(q, instrument = attach, observe = null) {
   const { seed, gust, temperature = 25, cut = {}, energy = 0.49, water = 0.94, params = {}, seconds } = q
   const env = ambient({ windX: gust ? -6 : 0, gust: gust ? 12 : 0, temperature })
   const cfg = integrate({ seed, env, cut, food: [], flies: [{ x: -12, y: 0, energy, water }] })
@@ -61,6 +61,7 @@ export function trial(q, instrument = attach) {
     }
     const barrier = q.edge && w.ms < q.edge * 1000 ? q.edge * 1000 : end
     const dt = 0.001 * w.stepUntil(barrier)
+    observe?.(w, dt)
     const occupied = a.physical.support
     if (edge && t.flex > 0.025 && !edge.firstAfter) edge.firstAfter = r(w.t - edge.t)
     hold = m.strike ? hold + dt : 0
@@ -121,6 +122,7 @@ export function trial(q, instrument = attach) {
   const contactModel = a.mechanical ? { ...a.mechanical, answer: undefined } : undefined
   return {
     contactModel,
+    excursion: t.maxGain != null ? { peak: t.maxGain, integral: t.integratedGain } : undefined,
     peak: r(altitude),
     started: t.air.total,
     repeat: t.repeat,

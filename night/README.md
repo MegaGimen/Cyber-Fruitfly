@@ -48,3 +48,19 @@ python3 tools/dusk_report.py --wind --dynamic --load
 `prior` 随原模型，不新增光感。其余组逐步比较亮度、无图案而有基线的视动输入、翅扫过材料时的反力及能量、气流和压力响应。翅面接触表的初始版本会高估接触，保留为 `--endpoint` 反例。法向量指向墙面，动量响应指向远离接触面的一侧。受力取决于朝向、身体姿态、振幅和实际翼频。碰壁不会直接向神经传递房间坐标，也没有强制离墙。
 
 各神经增益、压力投射、触角动作轴、力学折算和联动时间常数都是模型假设。不同个体和姿态的相位信息不完整，不能把接触表当成活体实测曲线。所有组都需要报告飞行次数和着陆质量。没有起飞不能视为从空中安全降落。
+
+## 在同一模型上复测
+
+[翼负荷与触角反馈](../results/night/sensory.md)从普通场景和异常状态分别计算。无图案时，亮度输入和触角相对气流仍在变化。触角传入经原始接触投射后的信号，可以改变飞行维持通路的兴奋性。该连接位置、增益及两个时间尺度都是模型假设。对照中可以断开这项调制，直接观察着陆。实际运动由神经、肌肉、翅力、环境和支撑共同决定。
+
+`model/` 和 `coupled.mjs` 为数值程序与浏览器共用的模型。其余同名脚本用来准备试验。使用下面的命令复算开发组及原初态的回归。运行 `adverse.mjs` 前需按上文先做本机重建。独立试验方案与命令见[复测方法](VALIDATION.md)，对应[冻结清单](freeze.json)。重复执行不应覆盖已经登记的清单。
+
+```bash
+node --max-old-space-size=96 night/sweep.mjs
+node --max-old-space-size=96 night/opponent.mjs
+node --max-old-space-size=96 night/adverse.mjs
+python3 tools/sensory_report.py --adverse
+node --max-old-space-size=96 night/checkpoint-test.mjs
+node --max-old-space-size=96 night/register.mjs --check
+python3 tools/validation_report.py --regression --check
+```

@@ -41,7 +41,7 @@ class LightSensor {
     return this.tm9
   }
 }
-class SensorThorax extends ThoraxTransfer {
+export class SensorThorax extends ThoraxTransfer {
   feedback(a, s, cut) {
     super.feedback(a, s, cut)
     s.dim = this.brightness.sample(cut)
@@ -57,7 +57,7 @@ class LowLightInitiation extends Initiation {
     this.threshold = saved
   }
 }
-class LowLightFlight extends Flight {
+export class LowLightFlight extends Flight {
   afferents(s, legs, cut) {
     super.afferents(s, legs, cut)
     // Candidate net current to the four landing DNs during flight,
