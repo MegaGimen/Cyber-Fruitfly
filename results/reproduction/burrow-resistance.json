@@ -1,0 +1,65 @@
+{
+  "viable": [
+    3,
+    4,
+    6
+  ],
+  "gain": 3,
+  "goal": 6.7,
+  "rows": [
+    {
+      "f": 0.5,
+      "resistance": 3.35,
+      "seconds": 5.12,
+      "cycles": 2.984282
+    },
+    {
+      "f": 0.6,
+      "resistance": 4.02,
+      "seconds": 5.34,
+      "cycles": 3.144257
+    },
+    {
+      "f": 0.7,
+      "resistance": 4.69,
+      "seconds": 5.8,
+      "cycles": 3.475016
+    },
+    {
+      "f": 0.8,
+      "resistance": 5.36,
+      "seconds": 6.68,
+      "cycles": 4.039701
+    },
+    {
+      "f": 0.9,
+      "resistance": 6.03,
+      "seconds": 7.01,
+      "cycles": 4.281627
+    },
+    {
+      "f": 1,
+      "resistance": 6.7,
+      "seconds": 8.06,
+      "cycles": 4.968153
+    },
+    {
+      "f": 1.1,
+      "resistance": 7.37,
+      "seconds": 8.31,
+      "cycles": 5.150355
+    },
+    {
+      "f": 1.2,
+      "resistance": 8.04,
+      "seconds": 8.69,
+      "cycles": 5.428077
+    }
+  ],
+  "best": {
+    "f": 0.8,
+    "resistance": 5.36,
+    "seconds": 6.68,
+    "cycles": 4.039701
+  }
+}

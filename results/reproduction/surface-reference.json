@@ -1,0 +1,770 @@
+{
+  "article": "10.1038/s41593-023-01332-5",
+  "repository": "https://github.com/axellaboratory/Cury_and_Axel_2023/tree/85c239b6912b128a4dcf88f68b9f84e0d3691621",
+  "files": {
+    "CS_firmness.xlsx": "2426b806166261ca9ea380c331f130dad3061d075482bdd03ef20ecd3d09bd94",
+    "silenced_firmness.xlsx": "3009795205018bf94c8f5eddb706b7056f5111ec19d5e9badb72f5d34bd1cd20",
+    "CS_annotations.mat": "c20744ca82174267b8ddb912d14d9e476cc5782f1751fbf4600adfd5e748e1f6",
+    "PU_stim.mat": "60af6cb1828b226b18664e1b0931fa4300df9545944b13af254067a6c263d813",
+    "CMU_2photon.mat": "b502abf32f5771a449aed953a766d60170977e0971a4e63c86a90689aef4382c"
+  },
+  "behavior": {
+    "fps": 20,
+    "flies": 18,
+    "events": 176,
+    "missingTerminalBout": 1,
+    "leftCensoredEpisodes": 1,
+    "bendToEgg": {
+      "n": 175,
+      "minimum": 3.2,
+      "q25": 8.575,
+      "median": 11.65,
+      "q75": 20.725,
+      "maximum": 60.0,
+      "mean": 17.5177143
+    },
+    "lastBendToFinalBurrowing": {
+      "n": 175,
+      "minimum": 0.1,
+      "q25": 0.85,
+      "median": 1.25,
+      "q75": 2.125,
+      "maximum": 16.9,
+      "mean": 2.008
+    },
+    "completeBurrowing": {
+      "n": 175,
+      "minimum": 2.85,
+      "q25": 5.65,
+      "median": 6.7,
+      "q75": 8.025,
+      "maximum": 27.3,
+      "mean": 7.096
+    },
+    "earlierBurrowing": {
+      "n": 93,
+      "minimum": 0.2,
+      "q25": 0.85,
+      "median": 1.45,
+      "q75": 2.15,
+      "maximum": 11.95,
+      "mean": 1.7639785
+    },
+    "toNextAttempt": {
+      "n": 93,
+      "minimum": 0.05,
+      "q25": 1.0,
+      "median": 2.6,
+      "q75": 8.4,
+      "maximum": 48.95,
+      "mean": 7.038172
+    },
+    "followedByMotionOrProboscis": 50,
+    "followedByBend": 57,
+    "toFirstMotionWithinGap": {
+      "n": 45,
+      "minimum": 0.25,
+      "q25": 0.65,
+      "median": 1.05,
+      "q75": 3.3,
+      "maximum": 16.55,
+      "mean": 2.11
+    },
+    "detachment": {
+      "n": 175,
+      "minimum": 0.6,
+      "q25": 2.9,
+      "median": 3.3,
+      "q75": 3.75,
+      "maximum": 6.0,
+      "mean": 3.2654286
+    }
+  },
+  "cmu": {
+    "fps": 10,
+    "recordings": 5,
+    "lastMarkedEventBeforeExitSeconds": [
+      [
+        2.2,
+        2.5
+      ],
+      [
+        0.4
+      ],
+      [
+        0.2,
+        1.3
+      ],
+      [
+        0.8,
+        0.2
+      ],
+      [
+        1.3
+      ]
+    ],
+    "perFlyMedian": {
+      "n": 5,
+      "minimum": 0.4,
+      "q25": 0.5,
+      "median": 0.75,
+      "q75": 1.3,
+      "maximum": 2.35,
+      "mean": 1.06
+    }
+  },
+  "PU": [
+    {
+      "protocolCode": 0.0,
+      "stopDelay": {
+        "n": 47,
+        "minimum": 0.1,
+        "q25": 0.2,
+        "median": 0.35,
+        "q75": 0.45,
+        "maximum": 1.0,
+        "mean": 0.3744681
+      }
+    },
+    {
+      "protocolCode": 0.1,
+      "stopDelay": {
+        "n": 83,
+        "minimum": 0.1,
+        "q25": 0.2,
+        "median": 0.25,
+        "q75": 0.35,
+        "maximum": 0.75,
+        "mean": 0.2807229
+      }
+    },
+    {
+      "protocolCode": 0.2,
+      "stopDelay": {
+        "n": 54,
+        "minimum": 0.95,
+        "q25": 4.0,
+        "median": 5.425000000000001,
+        "q75": 7.2375,
+        "maximum": 10.05,
+        "mean": 5.4833333
+      }
+    },
+    {
+      "protocolCode": 2.5,
+      "stopDelay": {
+        "n": 60,
+        "minimum": 0.35,
+        "q25": 2.75,
+        "median": 2.95,
+        "q75": 3.2125000000000004,
+        "maximum": 4.25,
+        "mean": 2.8508333
+      }
+    },
+    {
+      "protocolCode": 5.0,
+      "stopDelay": {
+        "n": 80,
+        "minimum": 0.3,
+        "q25": 3.075,
+        "median": 5.2,
+        "q75": 5.6,
+        "maximum": 6.6,
+        "mean": 4.22
+      }
+    },
+    {
+      "protocolCode": 20.0,
+      "stopDelay": {
+        "n": 75,
+        "minimum": 0.25,
+        "q25": 3.175,
+        "median": 4.95,
+        "q75": 7.3,
+        "maximum": 20.45,
+        "mean": 5.4793333
+      }
+    }
+  ],
+  "byAgarose": {
+    "CS": [
+      {
+        "percent": 0.75,
+        "flies": 48,
+        "none": 1,
+        "inside": 1019,
+        "partial": 4,
+        "onTop": 1,
+        "meanPerNonemptyFly": 0.99721,
+        "pooled": 0.99707
+      },
+      {
+        "percent": 1.0,
+        "flies": 54,
+        "none": 3,
+        "inside": 900,
+        "partial": 44,
+        "onTop": 13,
+        "meanPerNonemptyFly": 0.95524,
+        "pooled": 0.96343
+      },
+      {
+        "percent": 1.25,
+        "flies": 48,
+        "none": 1,
+        "inside": 868,
+        "partial": 107,
+        "onTop": 7,
+        "meanPerNonemptyFly": 0.93213,
+        "pooled": 0.93839
+      },
+      {
+        "percent": 1.5,
+        "flies": 48,
+        "none": 2,
+        "inside": 572,
+        "partial": 403,
+        "onTop": 18,
+        "meanPerNonemptyFly": 0.77225,
+        "pooled": 0.77895
+      },
+      {
+        "percent": 1.75,
+        "flies": 48,
+        "none": 2,
+        "inside": 231,
+        "partial": 651,
+        "onTop": 57,
+        "meanPerNonemptyFly": 0.57129,
+        "pooled": 0.59265
+      },
+      {
+        "percent": 2.0,
+        "flies": 32,
+        "none": 4,
+        "inside": 31,
+        "partial": 263,
+        "onTop": 73,
+        "meanPerNonemptyFly": 0.42093,
+        "pooled": 0.44278
+      },
+      {
+        "percent": 2.25,
+        "flies": 32,
+        "none": 5,
+        "inside": 1,
+        "partial": 132,
+        "onTop": 254,
+        "meanPerNonemptyFly": 0.16167,
+        "pooled": 0.17313
+      },
+      {
+        "percent": 2.5,
+        "flies": 32,
+        "none": 1,
+        "inside": 0,
+        "partial": 9,
+        "onTop": 152,
+        "meanPerNonemptyFly": 0.02514,
+        "pooled": 0.02795
+      },
+      {
+        "percent": 3.0,
+        "flies": 32,
+        "none": 5,
+        "inside": 0,
+        "partial": 3,
+        "onTop": 170,
+        "meanPerNonemptyFly": 0.02269,
+        "pooled": 0.00867
+      }
+    ],
+    "experimental": [
+      {
+        "genotype": "ATB1-GFP",
+        "percent": 0.25,
+        "flies": 13,
+        "none": 2,
+        "inside": 260,
+        "partial": 1,
+        "onTop": 3,
+        "meanPerNonemptyFly": 0.89779,
+        "pooled": 0.98674
+      },
+      {
+        "genotype": "ATB1-GFP",
+        "percent": 0.5,
+        "flies": 29,
+        "none": 2,
+        "inside": 865,
+        "partial": 0,
+        "onTop": 2,
+        "meanPerNonemptyFly": 0.99822,
+        "pooled": 0.99769
+      },
+      {
+        "genotype": "ATB1-GFP",
+        "percent": 0.75,
+        "flies": 28,
+        "none": 6,
+        "inside": 605,
+        "partial": 4,
+        "onTop": 6,
+        "meanPerNonemptyFly": 0.97651,
+        "pooled": 0.98699
+      },
+      {
+        "genotype": "ATB1-GFP",
+        "percent": 1.0,
+        "flies": 30,
+        "none": 5,
+        "inside": 677,
+        "partial": 51,
+        "onTop": 4,
+        "meanPerNonemptyFly": 0.95258,
+        "pooled": 0.9597
+      },
+      {
+        "genotype": "ATB1-GFP",
+        "percent": 1.25,
+        "flies": 42,
+        "none": 11,
+        "inside": 437,
+        "partial": 109,
+        "onTop": 40,
+        "meanPerNonemptyFly": 0.73563,
+        "pooled": 0.83874
+      },
+      {
+        "genotype": "ATB1-GFP",
+        "percent": 1.5,
+        "flies": 28,
+        "none": 6,
+        "inside": 33,
+        "partial": 43,
+        "onTop": 123,
+        "meanPerNonemptyFly": 0.15219,
+        "pooled": 0.27387
+      },
+      {
+        "genotype": "ATB1-Kir",
+        "percent": 0.25,
+        "flies": 20,
+        "none": 1,
+        "inside": 496,
+        "partial": 0,
+        "onTop": 58,
+        "meanPerNonemptyFly": 0.89146,
+        "pooled": 0.89531
+      },
+      {
+        "genotype": "ATB1-Kir",
+        "percent": 0.5,
+        "flies": 10,
+        "none": 0,
+        "inside": 324,
+        "partial": 0,
+        "onTop": 23,
+        "meanPerNonemptyFly": 0.91154,
+        "pooled": 0.93372
+      },
+      {
+        "genotype": "ATB1-Kir",
+        "percent": 0.75,
+        "flies": 26,
+        "none": 4,
+        "inside": 355,
+        "partial": 54,
+        "onTop": 380,
+        "meanPerNonemptyFly": 0.46244,
+        "pooled": 0.48416
+      },
+      {
+        "genotype": "ATB1-Kir",
+        "percent": 1.0,
+        "flies": 27,
+        "none": 3,
+        "inside": 59,
+        "partial": 15,
+        "onTop": 594,
+        "meanPerNonemptyFly": 0.07256,
+        "pooled": 0.09955
+      },
+      {
+        "genotype": "ATB1-Kir",
+        "percent": 1.25,
+        "flies": 27,
+        "none": 1,
+        "inside": 0,
+        "partial": 0,
+        "onTop": 758,
+        "meanPerNonemptyFly": 0.0,
+        "pooled": 0.0
+      },
+      {
+        "genotype": "ATB1-Kir",
+        "percent": 1.5,
+        "flies": 10,
+        "none": 6,
+        "inside": 0,
+        "partial": 0,
+        "onTop": 50,
+        "meanPerNonemptyFly": 0.0,
+        "pooled": 0.0
+      },
+      {
+        "genotype": "ATB1-Kir",
+        "percent": 1.75,
+        "flies": 24,
+        "none": 4,
+        "inside": 0,
+        "partial": 0,
+        "onTop": 363,
+        "meanPerNonemptyFly": 0.0,
+        "pooled": 0.0
+      },
+      {
+        "genotype": "PU1-GFP",
+        "percent": 0.25,
+        "flies": 18,
+        "none": 0,
+        "inside": 343,
+        "partial": 0,
+        "onTop": 24,
+        "meanPerNonemptyFly": 0.92307,
+        "pooled": 0.9346
+      },
+      {
+        "genotype": "PU1-GFP",
+        "percent": 0.5,
+        "flies": 21,
+        "none": 0,
+        "inside": 501,
+        "partial": 2,
+        "onTop": 6,
+        "meanPerNonemptyFly": 0.97868,
+        "pooled": 0.98625
+      },
+      {
+        "genotype": "PU1-GFP",
+        "percent": 0.75,
+        "flies": 33,
+        "none": 0,
+        "inside": 1008,
+        "partial": 10,
+        "onTop": 31,
+        "meanPerNonemptyFly": 0.94971,
+        "pooled": 0.96568
+      },
+      {
+        "genotype": "PU1-GFP",
+        "percent": 1.0,
+        "flies": 33,
+        "none": 1,
+        "inside": 624,
+        "partial": 89,
+        "onTop": 30,
+        "meanPerNonemptyFly": 0.88991,
+        "pooled": 0.89973
+      },
+      {
+        "genotype": "PU1-GFP",
+        "percent": 1.25,
+        "flies": 29,
+        "none": 1,
+        "inside": 560,
+        "partial": 132,
+        "onTop": 43,
+        "meanPerNonemptyFly": 0.82376,
+        "pooled": 0.8517
+      },
+      {
+        "genotype": "PU1-GFP",
+        "percent": 1.5,
+        "flies": 20,
+        "none": 0,
+        "inside": 324,
+        "partial": 205,
+        "onTop": 85,
+        "meanPerNonemptyFly": 0.68688,
+        "pooled": 0.69463
+      },
+      {
+        "genotype": "PU1-Kir",
+        "percent": 0.25,
+        "flies": 35,
+        "none": 10,
+        "inside": 335,
+        "partial": 2,
+        "onTop": 60,
+        "meanPerNonemptyFly": 0.81754,
+        "pooled": 0.84635
+      },
+      {
+        "genotype": "PU1-Kir",
+        "percent": 0.5,
+        "flies": 31,
+        "none": 5,
+        "inside": 460,
+        "partial": 4,
+        "onTop": 88,
+        "meanPerNonemptyFly": 0.77024,
+        "pooled": 0.83696
+      },
+      {
+        "genotype": "PU1-Kir",
+        "percent": 0.75,
+        "flies": 28,
+        "none": 5,
+        "inside": 197,
+        "partial": 25,
+        "onTop": 76,
+        "meanPerNonemptyFly": 0.50865,
+        "pooled": 0.70302
+      },
+      {
+        "genotype": "PU1-Kir",
+        "percent": 1.0,
+        "flies": 29,
+        "none": 8,
+        "inside": 91,
+        "partial": 35,
+        "onTop": 132,
+        "meanPerNonemptyFly": 0.24683,
+        "pooled": 0.42054
+      },
+      {
+        "genotype": "PU1-Kir",
+        "percent": 1.25,
+        "flies": 33,
+        "none": 5,
+        "inside": 171,
+        "partial": 103,
+        "onTop": 182,
+        "meanPerNonemptyFly": 0.38989,
+        "pooled": 0.48794
+      },
+      {
+        "genotype": "PU1-Kir",
+        "percent": 1.5,
+        "flies": 23,
+        "none": 8,
+        "inside": 78,
+        "partial": 61,
+        "onTop": 134,
+        "meanPerNonemptyFly": 0.30491,
+        "pooled": 0.39744
+      },
+      {
+        "genotype": "PU2-GFP",
+        "percent": 0.25,
+        "flies": 11,
+        "none": 0,
+        "inside": 282,
+        "partial": 0,
+        "onTop": 8,
+        "meanPerNonemptyFly": 0.96179,
+        "pooled": 0.97241
+      },
+      {
+        "genotype": "PU2-GFP",
+        "percent": 0.5,
+        "flies": 16,
+        "none": 0,
+        "inside": 470,
+        "partial": 0,
+        "onTop": 40,
+        "meanPerNonemptyFly": 0.91499,
+        "pooled": 0.92157
+      },
+      {
+        "genotype": "PU2-GFP",
+        "percent": 0.75,
+        "flies": 20,
+        "none": 1,
+        "inside": 378,
+        "partial": 8,
+        "onTop": 31,
+        "meanPerNonemptyFly": 0.89505,
+        "pooled": 0.91607
+      },
+      {
+        "genotype": "PU2-GFP",
+        "percent": 1.0,
+        "flies": 42,
+        "none": 3,
+        "inside": 901,
+        "partial": 42,
+        "onTop": 63,
+        "meanPerNonemptyFly": 0.84185,
+        "pooled": 0.9165
+      },
+      {
+        "genotype": "PU2-GFP",
+        "percent": 1.25,
+        "flies": 16,
+        "none": 1,
+        "inside": 221,
+        "partial": 68,
+        "onTop": 52,
+        "meanPerNonemptyFly": 0.66847,
+        "pooled": 0.7478
+      },
+      {
+        "genotype": "PU2-GFP",
+        "percent": 1.5,
+        "flies": 12,
+        "none": 0,
+        "inside": 84,
+        "partial": 61,
+        "onTop": 82,
+        "meanPerNonemptyFly": 0.37458,
+        "pooled": 0.50441
+      },
+      {
+        "genotype": "PU2-Kir",
+        "percent": 0.25,
+        "flies": 12,
+        "none": 0,
+        "inside": 200,
+        "partial": 0,
+        "onTop": 14,
+        "meanPerNonemptyFly": 0.95188,
+        "pooled": 0.93458
+      },
+      {
+        "genotype": "PU2-Kir",
+        "percent": 0.5,
+        "flies": 12,
+        "none": 1,
+        "inside": 307,
+        "partial": 4,
+        "onTop": 13,
+        "meanPerNonemptyFly": 0.93968,
+        "pooled": 0.9537
+      },
+      {
+        "genotype": "PU2-Kir",
+        "percent": 0.75,
+        "flies": 5,
+        "none": 2,
+        "inside": 20,
+        "partial": 1,
+        "onTop": 17,
+        "meanPerNonemptyFly": 0.71974,
+        "pooled": 0.53947
+      },
+      {
+        "genotype": "PU2-Kir",
+        "percent": 1.0,
+        "flies": 31,
+        "none": 16,
+        "inside": 72,
+        "partial": 6,
+        "onTop": 26,
+        "meanPerNonemptyFly": 0.29576,
+        "pooled": 0.72115
+      },
+      {
+        "genotype": "PU2-Kir",
+        "percent": 1.25,
+        "flies": 18,
+        "none": 6,
+        "inside": 86,
+        "partial": 39,
+        "onTop": 89,
+        "meanPerNonemptyFly": 0.35701,
+        "pooled": 0.49299
+      },
+      {
+        "genotype": "PU2-Kir",
+        "percent": 1.5,
+        "flies": 8,
+        "none": 1,
+        "inside": 0,
+        "partial": 5,
+        "onTop": 95,
+        "meanPerNonemptyFly": 0.02031,
+        "pooled": 0.025
+      },
+      {
+        "genotype": "empty-Kir",
+        "percent": 0.25,
+        "flies": 31,
+        "none": 2,
+        "inside": 709,
+        "partial": 0,
+        "onTop": 38,
+        "meanPerNonemptyFly": 0.94311,
+        "pooled": 0.94913
+      },
+      {
+        "genotype": "empty-Kir",
+        "percent": 0.5,
+        "flies": 13,
+        "none": 0,
+        "inside": 390,
+        "partial": 0,
+        "onTop": 2,
+        "meanPerNonemptyFly": 0.99632,
+        "pooled": 0.9949
+      },
+      {
+        "genotype": "empty-Kir",
+        "percent": 0.75,
+        "flies": 35,
+        "none": 1,
+        "inside": 975,
+        "partial": 11,
+        "onTop": 14,
+        "meanPerNonemptyFly": 0.97853,
+        "pooled": 0.9805
+      },
+      {
+        "genotype": "empty-Kir",
+        "percent": 1.0,
+        "flies": 19,
+        "none": 1,
+        "inside": 593,
+        "partial": 11,
+        "onTop": 39,
+        "meanPerNonemptyFly": 0.92374,
+        "pooled": 0.93079
+      },
+      {
+        "genotype": "empty-Kir",
+        "percent": 1.25,
+        "flies": 33,
+        "none": 8,
+        "inside": 123,
+        "partial": 105,
+        "onTop": 283,
+        "meanPerNonemptyFly": 0.3115,
+        "pooled": 0.34344
+      },
+      {
+        "genotype": "empty-Kir",
+        "percent": 1.5,
+        "flies": 27,
+        "none": 12,
+        "inside": 0,
+        "partial": 1,
+        "onTop": 112,
+        "meanPerNonemptyFly": 0.00185,
+        "pooled": 0.00442
+      },
+      {
+        "genotype": "empty-Kir",
+        "percent": 1.75,
+        "flies": 26,
+        "none": 12,
+        "inside": 0,
+        "partial": 1,
+        "onTop": 63,
+        "meanPerNonemptyFly": 0.00357,
+        "pooled": 0.00781
+      }
+    ]
+  }
+}

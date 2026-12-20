@@ -54,3 +54,20 @@ python3 reproduction/extract_grip.py --check
 ```
 
 前一文件放在 `connectome-fly-closedloop/neuron-properties.feather`，后一文件在 `vnc-connectome/downloads/traced-connections.csv`。MANC、BANC、FAFB、MaleCNS 的 ID 空间彼此独立。MANC 的跨标本对照仅使用明确一对一的对应，缺失和多对一情况写入 `abdominal.json`。文件内的配对同源编号是不同标本上的候选，不是额外的突触。
+
+## 软面和错位
+
+[46 场单雌试验](../results/reproduction/sites.md)保留了体内有卵但末端未触底、触底后没有落卵等情况。[额外的上行支路和节律](burrow/PROTOCOL.md)为独立版本。参数依据和未达到活体的部分见[论文笔记](../essay.md#938-产卵器压到硬地以后怎样收回)。
+
+```bash
+OPENBLAS_NUM_THREADS=1 python3 reproduction/burrow/reference.py --check
+OPENBLAS_NUM_THREADS=1 python3 reproduction/burrow/extract.py --check
+for setting in --early --scan --resistance ""; do
+  node --max-old-space-size=96 reproduction/burrow/calibrate.mjs $setting --check
+done
+node --max-old-space-size=96 reproduction/burrow/sites.mjs
+node --max-old-space-size=96 reproduction/burrow/sites.mjs --held
+python3 tools/sites_report.py --repeat --held
+```
+
+原始标注由参考脚本按提交号下载到仓库上级的 `Cury_and_Axel_2023/data`，依赖 NumPy 和 SciPy，可用 `CYBER_BURROW` 指定已有文件夹。只提交统计和文件校验值。后两组试验每场完成后保存，恢复时加 `--resume` 并沿用组别。

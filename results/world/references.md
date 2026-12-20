@@ -2,7 +2,7 @@
 
 [实验记录](../../essay.md) · [运行方式](../../observe/WORLD.md) · [全部结果](README.md) · [书目数据](references.json)
 
-按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 242 条，包括 233 份期刊条目、5 份预印本、1 份经评议的预印本、1 份学位论文、2 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
+按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 243 条，包括 234 份期刊条目、5 份预印本、1 份经评议的预印本、1 份学位论文、2 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
 
 题录在 2026 年 12 月按原链接核对，使用了 [PubMed](https://pubmed.ncbi.nlm.nih.gov/)、[Crossref](https://www.crossref.org/)、[DataCite](https://datacite.org/)及学位论文首页。同一论文的网上首发年和卷期年份可能不同。预印本按所引用的版本标注。网站、代码仓库和另列的补充文件可从正文直接打开。此表限于本项目实际引用的资料。
 
@@ -480,10 +480,16 @@
 | 9.35 | 卵泡 Dilp8 研究 | [Dilp8 relaxin signaling from ovarian follicle cells to Lgr3-positive neurons promotes spontaneous ovulation and oocyte quality in Drosophila](https://doi.org/10.1242/dev.204955) | Volonté Y · 2026 · Development |
 | 9.35 | 相对底物价值和积累 | [A rise-to-threshold process for a relative-value decision](https://doi.org/10.1038/s41586-023-06271-6) | Vijayan V · 2023 · Nature |
 | 9.35 | 机械感受研究 | [Parallel Mechanosensory Pathways Direct Oviposition Decision-Making in Drosophila](https://doi.org/10.1016/j.cub.2020.05.076) | Zhang L · 2020 · Curr Biol |
-| 9.35 | 运动阶段和 CMU 记录 | [Flexible neural control of transition points within the egg-laying behavioral sequence in Drosophila](https://doi.org/10.1038/s41593-023-01332-5) | Cury KM · 2023 · Nat Neurosci |
+| 9.35、9.38 | 运动阶段和 CMU 记录 | [Flexible neural control of transition points within the egg-laying behavioral sequence in Drosophila](https://doi.org/10.1038/s41593-023-01332-5) | Cury KM · 2023 · Nat Neurosci |
 
 ## 9.37　移动目标会让它停步还是后退
 
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
 | 9.37 | 视觉诱发的退行 | [Moonwalker Descending Neurons Mediate Visually Evoked Retreat in Drosophila](https://doi.org/10.1016/j.cub.2017.02.008) | Sen R · 2017 · Curr Biol |
+
+## 9.38　产卵器压到硬地以后怎样收回
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.38 | 跗节刚毛和钟形感器的 Painless 研究 | [The TRP-channel painless mediates substrate stiffness sensing in the legs during Drosophila oviposition](https://doi.org/10.1371/journal.pgen.1011980) | Ray V · 2025 · PLOS Genetics |
