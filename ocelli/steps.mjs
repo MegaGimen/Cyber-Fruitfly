@@ -36,12 +36,12 @@ export function attach(w, p = {}) {
   }
   return w
 }
-export function solve(d) {
+export function solve(d, attachLight = attach) {
   const res = []
   let a
   const record = (w, p) => {
     opponent(w, p)
-    if (!d.prior) attach(w, d.options)
+    if (!d.prior) attachLight(w, d.options)
     a = w.flies[0]
     const t = a.thorax
     const next = t.observe.bind(t)
@@ -52,7 +52,7 @@ export function solve(d) {
       const avg = (k) => (n.steerMN[2 * k] + n.steerMN[2 * k + 1]) / 2
       const z = [
         w.ms,
-        a.ocelli?.transient ?? 0,
+        a.ocelli?.transient ?? a.compound?.transient ?? 0,
         avg(0),
         avg(1),
         avg(2),

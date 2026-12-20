@@ -1,0 +1,420 @@
+{
+  "original": [
+    {
+      "active": true,
+      "initiallyExtended": false,
+      "delay": 50,
+      "forward": 14.927,
+      "haltMS": null,
+      "pitchIncrease": 0.16569939435159634,
+      "frequencyIncrease": -1.0211129030218369,
+      "low": 15.173807010993421,
+      "maxYawDegrees": 19.514885206376324,
+      "seed": 40000
+    },
+    {
+      "active": true,
+      "initiallyExtended": false,
+      "delay": 50,
+      "forward": 19.798,
+      "haltMS": null,
+      "pitchIncrease": 0.44369851654867226,
+      "frequencyIncrease": -0.814254810204218,
+      "low": 19.666669512885132,
+      "maxYawDegrees": 9.963621465765984,
+      "seed": 40173
+    },
+    {
+      "active": true,
+      "initiallyExtended": false,
+      "delay": 50,
+      "forward": 13.179,
+      "haltMS": null,
+      "pitchIncrease": 0.2205314553455369,
+      "frequencyIncrease": -0.6629380333622814,
+      "low": 13.457194157416899,
+      "maxYawDegrees": 14.586646027338064,
+      "seed": 40346
+    }
+  ],
+  "intact": [
+    {
+      "active": true,
+      "initiallyExtended": false,
+      "delay": 50,
+      "forward": 14.927,
+      "haltMS": null,
+      "pitchIncrease": -0.19772773509936276,
+      "frequencyIncrease": 4.850286831648498,
+      "low": 15.308918199475263,
+      "maxYawDegrees": 27.262936174150934,
+      "seed": 40000
+    },
+    {
+      "active": true,
+      "initiallyExtended": false,
+      "delay": 50,
+      "forward": 19.798,
+      "haltMS": null,
+      "pitchIncrease": -0.15670395696805486,
+      "frequencyIncrease": 5.676205810433088,
+      "low": 20.10052015335401,
+      "maxYawDegrees": 17.5833871832108,
+      "seed": 40173
+    },
+    {
+      "active": true,
+      "initiallyExtended": false,
+      "delay": 50,
+      "forward": 13.179,
+      "haltMS": null,
+      "pitchIncrease": -0.15320891441776216,
+      "frequencyIncrease": 5.4902831998501656,
+      "low": 13.576504894405625,
+      "maxYawDegrees": 8.523434751925153,
+      "seed": 40346
+    }
+  ],
+  "on": [
+    {
+      "active": true,
+      "initiallyExtended": false,
+      "delay": 50,
+      "forward": 14.927,
+      "haltMS": null,
+      "pitchIncrease": 1.7509017261377668,
+      "frequencyIncrease": -1.1699554713065718,
+      "low": 1.595522229632619,
+      "maxYawDegrees": 16.075706041103558,
+      "seed": 40000
+    },
+    {
+      "active": true,
+      "initiallyExtended": false,
+      "delay": 50,
+      "forward": 19.798,
+      "haltMS": null,
+      "pitchIncrease": 1.966219265547621,
+      "frequencyIncrease": -0.9760087835420705,
+      "low": 5.685924410012913,
+      "maxYawDegrees": 7.91077098159175,
+      "seed": 40173
+    },
+    {
+      "active": true,
+      "initiallyExtended": false,
+      "delay": 50,
+      "forward": 13.179,
+      "haltMS": null,
+      "pitchIncrease": 1.6951529326716177,
+      "frequencyIncrease": -0.813286615470743,
+      "low": 0.9650641204729429,
+      "maxYawDegrees": 16.00861268329374,
+      "seed": 40346
+    }
+  ],
+  "off": [
+    {
+      "active": true,
+      "initiallyExtended": false,
+      "delay": 50,
+      "forward": 14.927,
+      "haltMS": null,
+      "pitchIncrease": -0.2203595680069977,
+      "frequencyIncrease": 5.177453716386382,
+      "low": 15.341149390948065,
+      "maxYawDegrees": 26.66860705326173,
+      "seed": 40000
+    },
+    {
+      "active": true,
+      "initiallyExtended": false,
+      "delay": 50,
+      "forward": 19.798,
+      "haltMS": null,
+      "pitchIncrease": -0.17904931097812496,
+      "frequencyIncrease": 6.035301338039556,
+      "low": 20.13140939330899,
+      "maxYawDegrees": 18.592652339333753,
+      "seed": 40173
+    },
+    {
+      "active": true,
+      "initiallyExtended": false,
+      "delay": 50,
+      "forward": 13.179,
+      "haltMS": null,
+      "pitchIncrease": -0.1731478456882858,
+      "frequencyIncrease": 5.826578582795916,
+      "low": 13.604883077028148,
+      "maxYawDegrees": 7.17812984895798,
+      "seed": 40346
+    }
+  ],
+  "blank": [
+    {
+      "active": true,
+      "initiallyExtended": false,
+      "delay": 50,
+      "forward": 14.927,
+      "haltMS": null,
+      "pitchIncrease": 0.16569939435159634,
+      "frequencyIncrease": -1.0211129030218369,
+      "low": 15.173807010993421,
+      "maxYawDegrees": 19.514885206376324,
+      "seed": 40000
+    },
+    {
+      "active": true,
+      "initiallyExtended": false,
+      "delay": 50,
+      "forward": 19.798,
+      "haltMS": null,
+      "pitchIncrease": 0.44369851654867226,
+      "frequencyIncrease": -0.814254810204218,
+      "low": 19.666669512885132,
+      "maxYawDegrees": 9.963621465765984,
+      "seed": 40173
+    },
+    {
+      "active": true,
+      "initiallyExtended": false,
+      "delay": 50,
+      "forward": 13.179,
+      "haltMS": null,
+      "pitchIncrease": 0.2205314553455369,
+      "frequencyIncrease": -0.6629380333622814,
+      "low": 13.457194157416899,
+      "maxYawDegrees": 14.586646027338064,
+      "seed": 40346
+    }
+  ],
+  "rectified": [
+    {
+      "active": true,
+      "initiallyExtended": false,
+      "delay": 50,
+      "forward": 14.927,
+      "haltMS": null,
+      "pitchIncrease": -0.20832745430926802,
+      "frequencyIncrease": 5.369056446315734,
+      "low": 15.316275601510238,
+      "maxYawDegrees": 14.047492742119957,
+      "seed": 40000
+    },
+    {
+      "active": true,
+      "initiallyExtended": false,
+      "delay": 50,
+      "forward": 19.798,
+      "haltMS": null,
+      "pitchIncrease": -0.16655883104429098,
+      "frequencyIncrease": 6.244957647400096,
+      "low": 20.104591768880564,
+      "maxYawDegrees": 7.687718511947338,
+      "seed": 40173
+    },
+    {
+      "active": true,
+      "initiallyExtended": false,
+      "delay": 50,
+      "forward": 13.179,
+      "haltMS": null,
+      "pitchIncrease": -0.1662723521467261,
+      "frequencyIncrease": 6.02112146126208,
+      "low": 13.588084064410314,
+      "maxYawDegrees": 14.566477912949457,
+      "seed": 40346
+    }
+  ],
+  "direct": [
+    {
+      "active": true,
+      "initiallyExtended": false,
+      "delay": 50,
+      "forward": 14.927,
+      "haltMS": null,
+      "pitchIncrease": 0.5448255673891172,
+      "frequencyIncrease": 1.6784683391052546,
+      "low": 10.211722234705178,
+      "maxYawDegrees": 16.40126066029689,
+      "seed": 40000
+    },
+    {
+      "active": true,
+      "initiallyExtended": false,
+      "delay": 50,
+      "forward": 19.798,
+      "haltMS": null,
+      "pitchIncrease": 0.8402426065581451,
+      "frequencyIncrease": 2.219667318153773,
+      "low": 13.419817363515204,
+      "maxYawDegrees": 8.9607734369485,
+      "seed": 40173
+    },
+    {
+      "active": true,
+      "initiallyExtended": false,
+      "delay": 50,
+      "forward": 13.179,
+      "haltMS": null,
+      "pitchIncrease": 0.6040694034055593,
+      "frequencyIncrease": 2.276283639792509,
+      "low": 8.524452232160415,
+      "maxYawDegrees": 15.997955668304307,
+      "seed": 40346
+    }
+  ],
+  "relay": [
+    {
+      "active": true,
+      "initiallyExtended": false,
+      "delay": 50,
+      "forward": 14.927,
+      "haltMS": null,
+      "pitchIncrease": -0.22654751219440175,
+      "frequencyIncrease": 4.084931000687697,
+      "low": 15.402988037642483,
+      "maxYawDegrees": 40.9631591966421,
+      "seed": 40000
+    },
+    {
+      "active": true,
+      "initiallyExtended": false,
+      "delay": 50,
+      "forward": 19.798,
+      "haltMS": null,
+      "pitchIncrease": -0.18878959349533495,
+      "frequencyIncrease": 4.83824097191885,
+      "low": 20.208465531578366,
+      "maxYawDegrees": 28.35992116870841,
+      "seed": 40173
+    },
+    {
+      "active": true,
+      "initiallyExtended": false,
+      "delay": 50,
+      "forward": 13.179,
+      "haltMS": null,
+      "pitchIncrease": -0.182085987292314,
+      "frequencyIncrease": 4.700664955243927,
+      "low": 13.665359198347186,
+      "maxYawDegrees": 7.566194163600087,
+      "seed": 40346
+    }
+  ],
+  "fast": [
+    {
+      "active": true,
+      "initiallyExtended": false,
+      "delay": 50,
+      "forward": 14.927,
+      "haltMS": null,
+      "pitchIncrease": -0.24104334441119094,
+      "frequencyIncrease": 4.365538623352538,
+      "low": 15.375216510841351,
+      "maxYawDegrees": 27.741699707762248,
+      "seed": 40000
+    },
+    {
+      "active": true,
+      "initiallyExtended": false,
+      "delay": 50,
+      "forward": 19.798,
+      "haltMS": null,
+      "pitchIncrease": -0.19927472114621392,
+      "frequencyIncrease": 5.08200301279329,
+      "low": 20.165551991525184,
+      "maxYawDegrees": 17.104738241158522,
+      "seed": 40173
+    },
+    {
+      "active": true,
+      "initiallyExtended": false,
+      "delay": 50,
+      "forward": 13.179,
+      "haltMS": null,
+      "pitchIncrease": -0.19113872045536792,
+      "frequencyIncrease": 5.074364349129379,
+      "low": 13.63498406680841,
+      "maxYawDegrees": 9.811673058497297,
+      "seed": 40346
+    }
+  ],
+  "slow": [
+    {
+      "active": true,
+      "initiallyExtended": false,
+      "delay": 50,
+      "forward": 14.927,
+      "haltMS": null,
+      "pitchIncrease": -0.1608865488725039,
+      "frequencyIncrease": 4.9380223207236895,
+      "low": 15.251221800076415,
+      "maxYawDegrees": 25.94604997782225,
+      "seed": 40000
+    },
+    {
+      "active": true,
+      "initiallyExtended": false,
+      "delay": 50,
+      "forward": 19.798,
+      "haltMS": null,
+      "pitchIncrease": -0.1205503200953519,
+      "frequencyIncrease": 5.803874183702162,
+      "low": 20.04372775326388,
+      "maxYawDegrees": 16.976051920372115,
+      "seed": 40173
+    },
+    {
+      "active": true,
+      "initiallyExtended": false,
+      "delay": 50,
+      "forward": 13.179,
+      "haltMS": null,
+      "pitchIncrease": -0.12089409477243004,
+      "frequencyIncrease": 5.65320942610954,
+      "low": 13.525554771406126,
+      "maxYawDegrees": 9.659037101874445,
+      "seed": 40346
+    }
+  ],
+  "disconnected": [
+    {
+      "active": true,
+      "initiallyExtended": false,
+      "delay": 50,
+      "forward": 14.927,
+      "haltMS": null,
+      "pitchIncrease": 0.16569939435159634,
+      "frequencyIncrease": -1.0211129030218369,
+      "low": 15.173807010993421,
+      "maxYawDegrees": 19.514885206376324,
+      "seed": 40000
+    },
+    {
+      "active": true,
+      "initiallyExtended": false,
+      "delay": 50,
+      "forward": 19.798,
+      "haltMS": null,
+      "pitchIncrease": 0.44369851654867226,
+      "frequencyIncrease": -0.814254810204218,
+      "low": 19.666669512885132,
+      "maxYawDegrees": 9.963621465765984,
+      "seed": 40173
+    },
+    {
+      "active": true,
+      "initiallyExtended": false,
+      "delay": 50,
+      "forward": 13.179,
+      "haltMS": null,
+      "pitchIncrease": 0.2205314553455369,
+      "frequencyIncrease": -0.6629380333622814,
+      "low": 13.457194157416899,
+      "maxYawDegrees": 14.586646027338064,
+      "seed": 40346
+    }
+  ]
+}

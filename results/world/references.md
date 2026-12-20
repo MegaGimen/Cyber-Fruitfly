@@ -2,7 +2,7 @@
 
 [实验记录](../../essay.md) · [运行方式](../../observe/WORLD.md) · [全部结果](README.md) · [书目数据](references.json)
 
-按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 254 条，包括 245 份期刊条目、5 份预印本、1 份经评议的预印本、1 份学位论文、2 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
+按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 255 条，包括 246 份期刊条目、5 份预印本、1 份经评议的预印本、1 份学位论文、2 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
 
 题录在 2026 年 12 月按原链接核对，使用了 [PubMed](https://pubmed.ncbi.nlm.nih.gov/)、[Crossref](https://www.crossref.org/)、[DataCite](https://datacite.org/)及学位论文首页。同一论文的网上首发年和卷期年份可能不同。预印本按所引用的版本标注。网站、代码仓库和另列的补充文件可从正文直接打开。此表限于本项目实际引用的资料。
 
@@ -162,7 +162,7 @@
 | 8.1、9.44 | Dhawan 等 | [A neural connectivity atlas for fly flight control](https://doi.org/10.1016/j.cub.2025.12.024) | Dhawan S · 2026 · Current Biology |
 | 8.1 | Ludlow 等同行评议预印本 | [A multi-muscular, redundant strategy for free-flight roll stability](https://doi.org/10.7554/elife.112125.1) | Ludlow BK · 2026 · eLife · 经评议的预印本 |
 | 8.1 | 俯仰实验 | [Pitch perfect: how fruit flies control their body pitch angle](https://doi.org/10.1242/jeb.122622) | Whitehead SC · 2015 · Journal of Experimental Biology |
-| 8.1、9.51 | 运动神经元干预 | [Neuromuscular embodiment of feedback control elements in Drosophila flight](https://doi.org/10.1126/sciadv.abo7461) | Whitehead SC · 2022 · Sci. Adv |
+| 8.1、9.51、9.56 | 运动神经元干预 | [Neuromuscular embodiment of feedback control elements in Drosophila flight](https://doi.org/10.1126/sciadv.abo7461) | Whitehead SC · 2022 · Sci. Adv |
 | 8.1 | Teoh 等 | [An indirect wing steering muscle stabilizes flight by regulating wing pitch angle in Drosophila](https://doi.org/10.1371/journal.pbio.3003565) | Teoh HK · 2026 · PLOS Biology |
 
 ## 8.3　校准与边界
@@ -498,7 +498,7 @@
 
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
-| 9.40、9.45、9.47、9.51 | 自由飞行实验 | [Flight in the dark: different responses to darkness in flying insects](https://doi.org/10.1242/jeb.251675) | Maya R · 2026 · Journal of Experimental Biology |
+| 9.40、9.45、9.47、9.51、9.56 | 自由飞行实验 | [Flight in the dark: different responses to darkness in flying insects](https://doi.org/10.1242/jeb.251675) | Maya R · 2026 · Journal of Experimental Biology |
 | 9.40 | 亮度信息实验 | [Luminance Information Is Required for the Accurate Estimation of Contrast in Rapidly Changing Visual Contexts](https://doi.org/10.1016/j.cub.2019.12.038) | Ketkar MD · 2020 · Current Biology |
 
 ## 9.41　没有成像与完全切断视动细胞的区别
@@ -544,3 +544,9 @@
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
 | 9.52 | 电镜递质预测研究 | [Neurotransmitter classification from electron microscopy images at synaptic sites in Drosophila melanogaster](https://doi.org/10.1016/j.cell.2024.03.016) | Eckstein N · 2024 · Cell |
+
+## 9.56　复眼的明暗反应能解释关灯后的急停吗
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.56 | Behnia 等 | [Processing properties of ON and OFF pathways for Drosophila motion detection](https://doi.org/10.1038/nature13427) | Behnia R · 2014 · Nature |
