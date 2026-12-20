@@ -2,7 +2,7 @@
 
 [实验记录](../../essay.md) · [运行方式](../../observe/WORLD.md) · [全部结果](README.md) · [书目数据](references.json)
 
-按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 249 条，包括 240 份期刊条目、5 份预印本、1 份经评议的预印本、1 份学位论文、2 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
+按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 252 条，包括 243 份期刊条目、5 份预印本、1 份经评议的预印本、1 份学位论文、2 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
 
 题录在 2026 年 12 月按原链接核对，使用了 [PubMed](https://pubmed.ncbi.nlm.nih.gov/)、[Crossref](https://www.crossref.org/)、[DataCite](https://datacite.org/)及学位论文首页。同一论文的网上首发年和卷期年份可能不同。预印本按所引用的版本标注。网站、代码仓库和另列的补充文件可从正文直接打开。此表限于本项目实际引用的资料。
 
@@ -524,3 +524,11 @@
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
 | 9.49 | Lee 等，图 4 | [Cell body position of Drosophila Moonwalker Descending Neurons regulates locomotor circuit function](https://doi.org/10.1073/pnas.2618114123) | Lee K · 2026 · Proceedings of the National Academy of Sciences |
+
+## 9.50　近地气动力与神经反馈要分开核查
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.50 | Kolomenskiy 等的图 11 | [Aerodynamic Ground Effect in Fruitfly Sized Insect Takeoff](https://doi.org/10.1371/journal.pone.0152072) | Kolomenskiy D · 2016 · PLOS ONE |
+| 9.50 | 果蝇悬停流体研究 | [Ground Effect in Fruit Fly Hovering: A Three-Dimensional Computational Study](https://doi.org/10.1299/jbse.8.344) | MAEDA M · 2013 · Journal of Biomechanical Science and Engineering |
+| 9.50 | 库蚊近表面气流研究 | [Aerodynamic imaging by mosquitoes inspires a surface detector for autonomous flying vehicles](https://doi.org/10.1126/science.aaz9634) | Nakata T · 2020 · Science |
