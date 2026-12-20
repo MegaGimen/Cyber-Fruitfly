@@ -498,7 +498,7 @@
 
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
-| 9.40、9.45、9.47、9.51、9.56 | 自由飞行实验 | [Flight in the dark: different responses to darkness in flying insects](https://doi.org/10.1242/jeb.251675) | Maya R · 2026 · Journal of Experimental Biology |
+| 9.40、9.45、9.47、9.51、9.56、9.61 | 自由飞行实验 | [Flight in the dark: different responses to darkness in flying insects](https://doi.org/10.1242/jeb.251675) | Maya R · 2026 · Journal of Experimental Biology |
 | 9.40 | 亮度信息实验 | [Luminance Information Is Required for the Accurate Estimation of Contrast in Rapidly Changing Visual Contexts](https://doi.org/10.1016/j.cub.2019.12.038) | Ketkar MD · 2020 · Current Biology |
 
 ## 9.41　没有成像与完全切断视动细胞的区别
