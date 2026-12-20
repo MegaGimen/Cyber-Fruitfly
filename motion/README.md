@@ -32,3 +32,14 @@ done
 ```
 
 每次完成一场才替换一份结果。中断后以同一版本、原参数和 `--resume` 继续。脚本会核对试验配置。复算时建议在独立工作树中执行，避免覆盖原始记录。
+
+[开发初态和全部光学对照](../results/life/motion-development.md)单列。附加的遮挡、去掉刚毛和无墙组沿用同一批未调参的初态。[单侧刺激](COMPARISONS.md)核对刺激后的转动方向，双侧刺激检查直退。避障和神经钳制的实验结论分开。
+
+```bash
+node motion/laterality.mjs --check
+node --expose-gc --max-old-space-size=94 --max-semi-space-size=4 motion/comparisons.mjs
+node --expose-gc --max-old-space-size=94 --max-semi-space-size=4 motion/comparisons.mjs --clamps
+python3 tools/motion_report.py --complete --clamps
+```
+
+后一个命令要求主试验与新对照都有完整记录。核对已经发布的各组可用 `npm run test:motion`，缺失组不会算通过。
