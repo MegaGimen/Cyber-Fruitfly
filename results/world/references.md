@@ -2,7 +2,7 @@
 
 [实验记录](../../essay.md) · [运行方式](../../observe/WORLD.md) · [全部结果](README.md) · [书目数据](references.json)
 
-按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 243 条，包括 234 份期刊条目、5 份预印本、1 份经评议的预印本、1 份学位论文、2 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
+按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 245 条，包括 236 份期刊条目、5 份预印本、1 份经评议的预印本、1 份学位论文、2 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
 
 题录在 2026 年 12 月按原链接核对，使用了 [PubMed](https://pubmed.ncbi.nlm.nih.gov/)、[Crossref](https://www.crossref.org/)、[DataCite](https://datacite.org/)及学位论文首页。同一论文的网上首发年和卷期年份可能不同。预印本按所引用的版本标注。网站、代码仓库和另列的补充文件可从正文直接打开。此表限于本项目实际引用的资料。
 
@@ -64,7 +64,7 @@
 | 3.4 | 平衡棒反射 | [Haltere-mediated equilibrium reflexes of the fruit fly, Drosophila melanogaster](https://doi.org/10.1098/rstb.1999.0442) | Dickinson MH · 1999 · Philos Trans R Soc Lond B Biol Sci |
 | 3.4 | 运动拮抗回路 | [Multilevel visual motion opponency in Drosophila](https://doi.org/10.1038/s41593-023-01443-z) | Ammer G · 2023 · Nature Neuroscience |
 | 3.4、9.4、9.8、9.23 | 高度调节研究 | [A neural circuit mediating altitude control in Drosophila](https://doi.org/10.1016/j.cub.2026.10.049) | Erickson AL · 2026 · Current Biology |
-| 3.4、9.2、9.23 | 着陆下行细胞 | [State-dependent decoupling of sensory and motor circuits underlies behavioral flexibility in Drosophila](https://doi.org/10.1038/s41593-019-0413-4) | Ache JM · 2019 · Nature Neuroscience |
+| 3.4、9.2、9.23、9.40 | 着陆下行细胞 | [State-dependent decoupling of sensory and motor circuits underlies behavioral flexibility in Drosophila](https://doi.org/10.1038/s41593-019-0413-4) | Ache JM · 2019 · Nature Neuroscience |
 | 3.4、9.2、9.23 | 足部接触研究 | [Sticking the landing: leg mechanosensory feedback coordinates the transition from flight to landing](https://doi.org/10.64898/2026.09.14.751322) | Kuo TW · 2026 · bioRxiv · 预印本 |
 
 ## 4.1　触角、饥饿与方向
@@ -269,7 +269,7 @@
 |---|---|---|---|
 | 9.7 | Soibam 等的开放场试验 | [Open-field arena boundary is a primary object of exploration for Drosophila](https://doi.org/10.1002/brb3.36) | Soibam B · 2012 · Brain and Behavior |
 | 9.7 | Dau 等的研究 | [Evidence for Dynamic Network Regulation of Drosophila Photoreceptor Function from Mutants Lacking the Neurotransmitter Histamine](https://doi.org/10.3389/fncir.2016.00019) | Dau A · 2016 · Frontiers in Neural Circuits |
-| 9.7 | Ketkar 等图 2 | [First-order visual interneurons distribute distinct contrast and luminance information across ON and OFF pathways to achieve stable behavior](https://doi.org/10.7554/eLife.74937) | Ketkar MD · 2022 · eLife |
+| 9.7、9.40 | Ketkar 等图 2 | [First-order visual interneurons distribute distinct contrast and luminance information across ON and OFF pathways to achieve stable behavior](https://doi.org/10.7554/eLife.74937) | Ketkar MD · 2022 · eLife |
 
 ## 9.10　水与糖怎样分别影响口器
 
@@ -493,3 +493,10 @@
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
 | 9.38 | 跗节刚毛和钟形感器的 Painless 研究 | [The TRP-channel painless mediates substrate stiffness sensing in the legs during Drosophila oviposition](https://doi.org/10.1371/journal.pgen.1011980) | Ray V · 2025 · PLOS Genetics |
+
+## 9.40　持续黑暗、起飞与着陆伸足
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.40 | 自由飞行实验 | [Flight in the dark: different responses to darkness in flying insects](https://doi.org/10.1242/jeb.251675) | Maya R · 2026 · Journal of Experimental Biology |
+| 9.40 | 亮度信息实验 | [Luminance Information Is Required for the Accurate Estimation of Contrast in Rapidly Changing Visual Contexts](https://doi.org/10.1016/j.cub.2019.12.038) | Ketkar MD · 2020 · Current Biology |
