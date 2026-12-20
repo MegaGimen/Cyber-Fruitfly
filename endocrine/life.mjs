@@ -57,7 +57,7 @@ export class World{
   for(const f of this.food){
    if(f.pure||f.dry)continue
    const atmosphere=this.rig?.volatiles
-   if(f.amount<=0&&!atmosphere)continue
+   if((f.amount<=0||f.emit===false)&&!atmosphere)continue
    const dx=f.x-noseX,dy=f.y-noseY
    const conc=side=>traceOdor(dx+side*si*.47,dy-side*co*.47,a.z,this.wind,this.windY,this.t)
    const contact=a.physical?.arista

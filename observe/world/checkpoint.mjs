@@ -157,3 +157,19 @@ export function restore(bytes, factory) {
     throw e
   }
 }
+
+// A portable state tree for the multirate model. Use only checkpoints
+// created by this experiment, the same runtime and the same factory.
+export function saveTree(o, tag) {
+  const data = serialize({ tag, node: process.versions.node, state: pack(o, {}) })
+  return Buffer.concat([Buffer.from(digest(data)), gzipSync(data, { level: 2 })])
+}
+export function restoreTree(bytes, factory, tag) {
+  const data = gunzipSync(bytes.subarray(64))
+  if (digest(data) !== bytes.subarray(0, 64).toString()) throw Error('损坏的检查点')
+  const x = deserialize(data)
+  if (x.node !== process.versions.node || x.tag !== tag) throw Error('检查点版本或场景不匹配')
+  const ctors = new Map([['WaterTaste', WaterTaste.prototype]])
+  pack(factory(), {}, ctors)
+  return unpack(x.state, {}, ctors)
+}

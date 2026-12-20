@@ -69,6 +69,14 @@ class Source {
     this.buffer = new Float32Array(size + 1)
     this.source = new Uint8Array(size)
     this.patch = f
+    this.place(room)
+  }
+  place(room) {
+    const f = this.patch
+    this.x = f.x
+    this.y = f.y
+    this.r = f.r
+    this.source.fill(0)
     for (let i = 0; i < layer; i++) {
       const x = ((i % nx) + 0.5) * dx - W,
         y = (floor(i / nx) + 0.5) * dx - H
@@ -77,9 +85,12 @@ class Source {
   }
   update(room, env, seconds = 0) {
     const { source, patch } = this
+    // Translate the emitting surface only. The previous plume disperses
+    // in the room; moving an object cannot teleport the vapor field.
+    if (patch.x !== this.x || patch.y !== this.y || patch.r !== this.r) this.place(room)
     const { active, neighbors: n } = room
     const { d, left, right, back, front, sum } = coefficients(env)
-    const k = patch.amount > 0 ? release : 0
+    const k = patch.amount > 0 && patch.emit !== false ? release : 0
     const top = vapour(temperatureAt(env, patch.x, patch.y))
     const wind = abs(env.windX) + abs(env.windY)
     // The room exists before the fly enters. Relax the steady concentration
