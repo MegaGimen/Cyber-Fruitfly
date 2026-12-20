@@ -261,17 +261,39 @@ def development():
 
 
 def moving_only():
-    raw=valid("validation")
-    title={'intact':"完整",'prior':'原版','occluded':'遮挡墙面','deafferent':'关闭刚毛','LC16':'关闭 LC16','LPLC1':'关闭 LPLC1'}
-    stats={arm:aggregate([x for x in raw if x['arm']==arm]) for arm in title}
-    rows=['# 36 场活动墙实验','',
-     '[实验前规则](../../motion/PROTOCOL.md) · [原始数值](motion-validation.json) · [开发与校准](motion-development.md) · [相位的补充对照](../../motion/PHASES.md)','',
-     '每种处理是三个起点的左右镜像，六场各 6.4 秒。所有触碰计入碰撞，无论是果蝇撞上去还是墙扫到身体。清出是在墙的远边以外 1.5 mm，身体直立且该步无碰撞，之前可能已接触。最右一列同时要求未碰撞、未越顶、经过侧边、清出后已经吞咽。','',*header]
-    for arm in title:rows.append(lines(title[arm],stats[arm]))
-    a=stats['intact'];b=stats['prior'];c=stats['occluded']
-    rows+=['',f"完整组相对原版的累计接触时间少 {b['seconds']-a['seconds']:.2f} 秒。但仍有 {a['touch']}/6 发生触碰，原版为 {b['touch']}/6。只有 {a['clean']}/6 场全程无接触且吞咽，原版与遮挡均能通过这一场。遮挡组共 {c['clean']}/6 场全程无接触且吞咽。运动接触时长的改善无法证明个体主动识别并避开了移动屏障。",'',
-    '原有左、右试验中，气味所在侧和运动方向同时镜像。在一些相位，跟着气味走的一只可能正好等到墙移开。把方向和相位拆开的额外对照将单列。','',*table(raw)]
-    write('moving.md','\n'.join(rows)+'\n')
+    raw = valid("validation")
+    title = {
+        "intact": "完整",
+        "prior": "原版",
+        "occluded": "遮挡墙面",
+        "deafferent": "关闭刚毛",
+        "LC16": "关闭 LC16",
+        "LPLC1": "关闭 LPLC1",
+    }
+    stats = {arm: aggregate([x for x in raw if x["arm"] == arm]) for arm in title}
+    rows = [
+        "# 36 场活动墙实验",
+        "",
+        "[实验前规则](../../motion/PROTOCOL.md) · [原始数值](motion-validation.json) · [开发与校准](motion-development.md) · [相位的补充对照](../../motion/PHASES.md)",
+        "",
+        "每种处理是三个起点的左右镜像，六场各 6.4 秒。所有触碰计入碰撞，无论是果蝇撞上去还是墙扫到身体。清出是在墙的远边以外 1.5 mm，身体直立且该步无碰撞，之前可能已接触。最右一列同时要求未碰撞、未越顶、经过侧边、清出后已经吞咽。",
+        "",
+        *header,
+    ]
+    for arm in title:
+        rows.append(lines(title[arm], stats[arm]))
+    a = stats["intact"]
+    b = stats["prior"]
+    c = stats["occluded"]
+    rows += [
+        "",
+        f"完整组相对原版的累计接触时间少 {b['seconds']-a['seconds']:.2f} 秒。但仍有 {a['touch']}/6 发生触碰，原版为 {b['touch']}/6。只有 {a['clean']}/6 场全程无接触且吞咽，原版与遮挡均能通过这一场。遮挡组共 {c['clean']}/6 场全程无接触且吞咽。运动接触时长的改善无法证明个体主动识别并避开了移动屏障。",
+        "",
+        "原有左、右试验中，气味所在侧和运动方向同时镜像。在一些相位，跟着气味走的一只可能正好等到墙移开。把方向和相位拆开的额外对照将单列。",
+        "",
+        *table(raw),
+    ]
+    write("moving.md", "\n".join(rows) + "\n")
 
 
 def validation():
@@ -473,7 +495,8 @@ def asymmetry():
 
 if __name__ == "__main__":
     development()
-    if '--moving' in sys.argv or (p/'moving.md').exists():moving_only()
+    if "--moving" in sys.argv or (p / "moving.md").exists():
+        moving_only()
     if "--partial" in sys.argv:
         print("Partial trials checked", len(valid("validation", True)))
     if "--complete" in sys.argv or (p / "motion-evaluation.json").exists():

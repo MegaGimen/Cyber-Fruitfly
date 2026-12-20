@@ -1,0 +1,93 @@
+{
+  "direct": {
+    "started": 9,
+    "landed": 8,
+    "slowing": 2,
+    "leg": 8,
+    "resolved": 2,
+    "repeat": 6,
+    "number": 3,
+    "flying": 3,
+    "peakSpeed": 124.54310146484534,
+    "maxClear": 9.71,
+    "top": 0
+  },
+  "moderate": {
+    "started": 9,
+    "landed": 7,
+    "slowing": 4,
+    "leg": 7,
+    "resolved": 4,
+    "repeat": 6,
+    "number": 3,
+    "flying": 3,
+    "peakSpeed": 72.60579772369978,
+    "maxClear": 9.64,
+    "top": 0
+  },
+  "matched": {
+    "started": 11,
+    "landed": 10,
+    "slowing": 4,
+    "leg": 10,
+    "resolved": 4,
+    "repeat": 8,
+    "number": 3,
+    "flying": 3,
+    "peakSpeed": 94.35339872868606,
+    "maxClear": 4.75,
+    "top": 0
+  },
+  "reversed": {
+    "started": 9,
+    "landed": 8,
+    "slowing": 1,
+    "leg": 8,
+    "resolved": 1,
+    "repeat": 6,
+    "number": 3,
+    "flying": 3,
+    "peakSpeed": 89.46709563605089,
+    "maxClear": 6.24,
+    "top": 0
+  },
+  "lateral": {
+    "started": 9,
+    "landed": 8,
+    "slowing": 2,
+    "leg": 8,
+    "resolved": 2,
+    "repeat": 6,
+    "number": 3,
+    "flying": 3,
+    "peakSpeed": 107.05995037082656,
+    "maxClear": 9.69,
+    "top": 0
+  },
+  "sensory": {
+    "started": 14,
+    "landed": 14,
+    "slowing": 6,
+    "leg": 14,
+    "resolved": 6,
+    "repeat": 11,
+    "number": 3,
+    "flying": 3,
+    "peakSpeed": 96.52359493017764,
+    "maxClear": 9.64,
+    "top": 0
+  },
+  "dusk": {
+    "started": 10,
+    "landed": 9,
+    "slowing": 2,
+    "leg": 9,
+    "resolved": 2,
+    "repeat": 7,
+    "number": 3,
+    "flying": 3,
+    "peakSpeed": 95.97570092327098,
+    "maxClear": 9.81,
+    "top": 0
+  }
+}

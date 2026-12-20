@@ -2,7 +2,7 @@
 
 [实验记录](../../essay.md) · [运行方式](../../observe/WORLD.md) · [全部结果](README.md) · [书目数据](references.json)
 
-按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 245 条，包括 236 份期刊条目、5 份预印本、1 份经评议的预印本、1 份学位论文、2 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
+按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 247 条，包括 238 份期刊条目、5 份预印本、1 份经评议的预印本、1 份学位论文、2 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
 
 题录在 2026 年 12 月按原链接核对，使用了 [PubMed](https://pubmed.ncbi.nlm.nih.gov/)、[Crossref](https://www.crossref.org/)、[DataCite](https://datacite.org/)及学位论文首页。同一论文的网上首发年和卷期年份可能不同。预印本按所引用的版本标注。网站、代码仓库和另列的补充文件可从正文直接打开。此表限于本项目实际引用的资料。
 
@@ -45,7 +45,7 @@
 | 3.2 | 连接梯度研究 | [Synaptic gradients transform object location to action](https://doi.org/10.1038/s41586-022-05562-8) | Dombrovski M · 2023 · Nature |
 | 3.2 | AN08B098 的轴突调节 | [The Drosophila connectome reveals axo-axonic synapses on descending neurons](https://doi.org/10.1016/j.isci.2026.115624) | Ceballos C · 2026 · iScience |
 | 3.2、9.1 | 神经索投射分析 | [Organization of circuits linking descending input to motor output in the Drosophila Male Adult Nerve Cord connectome](https://doi.org/10.7554/eLife.96084) | Cheong HSJ · 2026 · eLife |
-| 3.2、9.23 | DNg02 研究 | [A population of descending neurons that regulates the flight motor of Drosophila](https://doi.org/10.1016/j.cub.2022.01.008) | Namiki S · 2022 · Current Biology |
+| 3.2、9.23、9.44 | DNg02 研究 | [A population of descending neurons that regulates the flight motor of Drosophila](https://doi.org/10.1016/j.cub.2022.01.008) | Namiki S · 2022 · Current Biology |
 | 3.2 | 飞行状态研究 | [Organization of an ascending circuit that conveys flight motor state in Drosophila](https://doi.org/10.1016/j.cub.2024.01.071) | Cheong HSJ · 2024 · Current Biology |
 
 ## 3.3　每秒几次放电，怎样产生每秒两百多次翼拍？
@@ -63,7 +63,7 @@
 | 3.4、9.2 | DNp03 侧向避让 | [Drosophila DNp03 descending neurons serve as a hub within a flight saccade network](https://doi.org/10.1016/j.cub.2025.11.035) | Croke H · 2026 · Current Biology |
 | 3.4 | 平衡棒反射 | [Haltere-mediated equilibrium reflexes of the fruit fly, Drosophila melanogaster](https://doi.org/10.1098/rstb.1999.0442) | Dickinson MH · 1999 · Philos Trans R Soc Lond B Biol Sci |
 | 3.4 | 运动拮抗回路 | [Multilevel visual motion opponency in Drosophila](https://doi.org/10.1038/s41593-023-01443-z) | Ammer G · 2023 · Nature Neuroscience |
-| 3.4、9.4、9.8、9.23 | 高度调节研究 | [A neural circuit mediating altitude control in Drosophila](https://doi.org/10.1016/j.cub.2026.10.049) | Erickson AL · 2026 · Current Biology |
+| 3.4、9.4、9.8、9.23、9.41 | 高度调节研究 | [A neural circuit mediating altitude control in Drosophila](https://doi.org/10.1016/j.cub.2026.10.049) | Erickson AL · 2026 · Current Biology |
 | 3.4、9.2、9.23、9.40 | 着陆下行细胞 | [State-dependent decoupling of sensory and motor circuits underlies behavioral flexibility in Drosophila](https://doi.org/10.1038/s41593-019-0413-4) | Ache JM · 2019 · Nature Neuroscience |
 | 3.4、9.2、9.23 | 足部接触研究 | [Sticking the landing: leg mechanosensory feedback coordinates the transition from flight to landing](https://doi.org/10.64898/2026.09.14.751322) | Kuo TW · 2026 · bioRxiv · 预印本 |
 
@@ -152,14 +152,14 @@
 
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
-| 8、9.25 | Vaxenburg 等的全身物理模型 | [Whole-body physics simulation of fruit fly locomotion](https://doi.org/10.1038/s41586-025-09029-4) | Vaxenburg R · 2025 · Nature |
+| 8、9.25、9.42 | Vaxenburg 等的全身物理模型 | [Whole-body physics simulation of fruit fly locomotion](https://doi.org/10.1038/s41586-025-09029-4) | Vaxenburg R · 2025 · Nature |
 
 ## 8.1　为什么去掉姿态辅助会翻倒
 
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
 | 8.1 | 实蝇横滚实验 | [Controlling roll perturbations in fruit flies](https://doi.org/10.1098/rsif.2015.0075) | Beatus T · 2015 · J. R. Soc. Interface |
-| 8.1 | Dhawan 等 | [A neural connectivity atlas for fly flight control](https://doi.org/10.1016/j.cub.2025.12.024) | Dhawan S · 2026 · Current Biology |
+| 8.1、9.44 | Dhawan 等 | [A neural connectivity atlas for fly flight control](https://doi.org/10.1016/j.cub.2025.12.024) | Dhawan S · 2026 · Current Biology |
 | 8.1 | Ludlow 等同行评议预印本 | [A multi-muscular, redundant strategy for free-flight roll stability](https://doi.org/10.7554/elife.112125.1) | Ludlow BK · 2026 · eLife · 经评议的预印本 |
 | 8.1 | 俯仰实验 | [Pitch perfect: how fruit flies control their body pitch angle](https://doi.org/10.1242/jeb.122622) | Whitehead SC · 2015 · Journal of Experimental Biology |
 | 8.1 | 运动神经元干预 | [Neuromuscular embodiment of feedback control elements in Drosophila flight](https://doi.org/10.1126/sciadv.abo7461) | Whitehead SC · 2022 · Sci. Adv |
@@ -220,9 +220,9 @@
 | 9.4 | Szlachcic 等的补充数据 | [Thermal and Oxygen Flight Sensitivity in Ageing Drosophila melanogaster Flies: Links to Rapamycin-Induced Cell Size Changes](https://doi.org/10.3390/biology10090861) | Szlachcic E · 2021 · Biology |
 | 9.4 | 成虫代谢研究 | [Influence of temperature and activity on the metabolic rate of adult Drosophila melanogaster](https://doi.org/10.1016/s0300-9629(97)00030-3) | Berrigan D · 1997 · Comp Biochem Physiol A Physiol |
 | 9.4 | Dillon 与 Frazier | [Drosophila melanogaster locomotion in cold thin air](https://doi.org/10.1242/jeb.01999) | Dillon ME · 2006 · Journal of Experimental Biology |
-| 9.4、9.23 | 翼感觉细胞解剖 | [Peripheral anatomy and central connectivity of proprioceptive sensory neurons in the Drosophila wing](https://doi.org/10.7554/elife.107867.3) | Lesser E · 2026 · eLife |
+| 9.4、9.23、9.44 | 翼感觉细胞解剖 | [Peripheral anatomy and central connectivity of proprioceptive sensory neurons in the Drosophila wing](https://doi.org/10.7554/elife.107867.3) | Lesser E · 2026 · eLife |
 | 9.4 | 负荷与翼拍实验 | [Ambient temperature affects free-flight performance in the fruit fly Drosophila melanogaster](https://doi.org/10.1007/s003600050207) | Lehmann FO · 1999 · J Comp Physiol B |
-| 9.4 | 触角与视觉联合调速 | [Flying Drosophila stabilize their vision-based velocity controller by sensing wind with their antennae](https://doi.org/10.1073/pnas.1323529111) | Fuller SB · 2014 · PNAS |
+| 9.4、9.43 | 触角与视觉联合调速 | [Flying Drosophila stabilize their vision-based velocity controller by sensing wind with their antennae](https://doi.org/10.1073/pnas.1323529111) | Fuller SB · 2014 · PNAS |
 | 9.4 | 主动触角定位 | [Active antennal movements in Drosophila can tune wind encoding](https://doi.org/10.1016/j.cub.2023.01.020) | Suver MP · 2023 · Current Biology |
 | 9.4 | 飞行时的机械感觉 | [Multisensory integration for active mechanosensation in Drosophila flight](https://doi.org/10.1016/j.cub.2025.11.029) | Mills KM · 2026 · Current Biology |
 | 9.4、9.15、9.29 | 水分实验 | [Cuticular hydrocarbons promote desiccation resistance by preventing transpiration in Drosophila melanogaster](https://doi.org/10.1242/jeb.247752) | Nayal K · 2024 · Journal of Experimental Biology |
@@ -500,3 +500,15 @@
 |---|---|---|---|
 | 9.40 | 自由飞行实验 | [Flight in the dark: different responses to darkness in flying insects](https://doi.org/10.1242/jeb.251675) | Maya R · 2026 · Journal of Experimental Biology |
 | 9.40 | 亮度信息实验 | [Luminance Information Is Required for the Accurate Estimation of Contrast in Rapidly Changing Visual Contexts](https://doi.org/10.1016/j.cub.2019.12.038) | Ketkar MD · 2020 · Current Biology |
+
+## 9.41　没有成像与完全切断视动细胞的区别
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.41 | 飞行诱发的视觉增益研究 | [Active flight increases the gain of visual motion processing in Drosophila](https://doi.org/10.1038/nn.2492) | Maimon G · 2010 · Nature Neuroscience |
+
+## 9.43　触角气流能否补偿失去的视动
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.43 | 风与近场声音感受 | [Distinct sensory representations of wind and near-field sound in the Drosophila brain](https://doi.org/10.1038/nature07843) | Yorozu S · 2009 · Nature |
