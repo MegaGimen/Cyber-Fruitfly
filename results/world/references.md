@@ -64,7 +64,7 @@
 | 3.4 | 平衡棒反射 | [Haltere-mediated equilibrium reflexes of the fruit fly, Drosophila melanogaster](https://doi.org/10.1098/rstb.1999.0442) | Dickinson MH · 1999 · Philos Trans R Soc Lond B Biol Sci |
 | 3.4 | 运动拮抗回路 | [Multilevel visual motion opponency in Drosophila](https://doi.org/10.1038/s41593-023-01443-z) | Ammer G · 2023 · Nature Neuroscience |
 | 3.4、9.4、9.8、9.23、9.41 | 高度调节研究 | [A neural circuit mediating altitude control in Drosophila](https://doi.org/10.1016/j.cub.2026.10.049) | Erickson AL · 2026 · Current Biology |
-| 3.4、9.2、9.23、9.40 | 着陆下行细胞 | [State-dependent decoupling of sensory and motor circuits underlies behavioral flexibility in Drosophila](https://doi.org/10.1038/s41593-019-0413-4) | Ache JM · 2019 · Nature Neuroscience |
+| 3.4、9.2、9.23、9.40、9.53 | 着陆下行细胞 | [State-dependent decoupling of sensory and motor circuits underlies behavioral flexibility in Drosophila](https://doi.org/10.1038/s41593-019-0413-4) | Ache JM · 2019 · Nature Neuroscience |
 | 3.4、9.2、9.23 | 足部接触研究 | [Sticking the landing: leg mechanosensory feedback coordinates the transition from flight to landing](https://doi.org/10.64898/2026.09.14.751322) | Kuo TW · 2026 · bioRxiv · 预印本 |
 
 ## 4.1　触角、饥饿与方向
