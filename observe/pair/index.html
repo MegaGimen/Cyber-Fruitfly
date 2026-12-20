@@ -1,0 +1,45 @@
+<!doctype html><html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>求偶与产卵 · Cyber-Fruitfly</title>
+<link rel="icon" href="data:,">
+<style>/*CSS*/</style>
+</head>
+<body>
+<div class="stage"><canvas id="view" aria-label="成虫位置、朝向和附肢运动，拖动旋转，滚轮放大"></canvas></div>
+<header>
+<a href="./" class="glass back" title="返回观察室">‹ <span>观察室</span></a>
+<h1>求偶与产卵</h1>
+<select class="glass" id="scene" aria-label="实验初态"></select>
+<button id="help" class="glass" aria-label="模型与实验说明">说明</button>
+</header>
+<main>
+<section class="glass signals" id="physiology"><div class="head"><h2>身体与激素</h2><small>相对量</small></div>
+<div id="tissue"></div></section>
+<section class="glass signals" id="activity"><div class="head"><h2>神经活动</h2><small>局部回路</small></div>
+<div id="currents"></div></section>
+</main>
+<div id="aim"><div class="glass" id="frameLabel">正在准备模型…</div>
+<div class="glass" id="focus"><button id="track" aria-label="切换跟随视角">跟随双蝇</button><button id="zoomin" title="放大" aria-label="放大">＋</button><button id="zoomout" title="缩小" aria-label="缩小">−</button><button id="resetCam" aria-label="恢复视角" title="恢复视角">⟳</button></div></div>
+<div id="board" class="glass">
+<div class="head" id="headcount"></div>
+<div class="controls"><button id="start" disabled>启动</button>
+<button id="prev" aria-label="前一帧" title="前一帧">‹</button><button id="next" aria-label="后一帧" title="后一帧">›</button>
+<input id="seek" type="range" min="0" max="0" step="1" value="0" aria-label="回看最近 12 秒">
+<button id="end">最新</button><output id="clock">0.00 s</output>
+<select id="speed" aria-label="运行速度"><option value=".1">0.1×</option><option value=".25">0.25×</option><option value="1" selected>1×</option><option value="0">尽快</option></select>
+<button id="restart">重置</button></div>
+<div id="condition"><label>对照 <select id="block"></select></label>
+<label>种子 <input id="seed" aria-label="种子" inputmode="numeric" type="number" min="0" max="4294967295"></label>
+<button id="new">换种子</button><button id="export">导出本帧</button></div>
+</div>
+<dialog id="info"><div class="head"><h2>这个场景能说明什么</h2><button id="close">关闭</button></div>
+<p>启动后两只果蝇各自接收感官输入，每 10 毫秒更新神经活动与动作。初态决定位置和身体储备，没有时间表指挥求偶或下卵。更换种子、初态或对照会从头开始。对照中的神经名称表示关闭该路。蓝色为雌蝇体内信号，棕色为雄蝇体内信号。维持闭合兴奋与旧接合模型另作标注。</p>
+<p>自由相遇使用一对已有生殖能力的成虫，没有预装精子给雌蝇。「已接收性肽」给雌蝇初始精液信号，没有预放精子。在「选址」里，先将雌蝇的器官在恒定营养下独立推进到子宫已有一枚卵，之后才放入两块软面。左侧橙色含 500 mM 蔗糖，右侧绿色不含蔗糖。两者在此只提供底物刺激。</p>
+<p>神经数据取自 MaleCNS、MANC 和 BANC 的局部投射。收缩和接触根据力学近似计算。3D 外观使用简化步态、翅和腹部姿势显示，不是生殖器官的真实显微形态。两体力学用球形体表和附加接触点，接合时身体网格可能交叠。没有模拟雄蝇骑跨时的垂直抬高，不能由网格判断是否转移。鸣唱为计算的翅部振动包络，没有播放音频。所有活动读数都与当前查看的帧同步。</p>
+<p>拖动旋转，滚轮或双指缩放，空格启停。信号面板可以滚动或按小标题折叠。用左右键回看 10 毫秒一帧的历史，最多保留最近 12 秒。回看不会改变原来的生命轨迹。尽快模式只改变计算速度。交配与排卵仍按生理时钟推进，等待可能需要数十分钟。这里不提供食水，没有亲代抚育。</p>
+<p><a href="https://github.com/MegaGimen/Cyber-Fruitfly/tree/main/reproduction/" target="_blank" rel="noopener">模型和论文证据 ↗</a> · <a href="https://github.com/MegaGimen/Cyber-Fruitfly/tree/main/results/reproduction/" target="_blank" rel="noopener">原始记录 ↗</a> · <a href="./life.html">查看生存记录</a></p>
+<details><summary>外观与许可</summary><pre>LICENSE_TEXT</pre></details>
+</dialog>
+<script>window.assets=/*DATA*/</script><script>/*APP*/</script>
+</body></html>

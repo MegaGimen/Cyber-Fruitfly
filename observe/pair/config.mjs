@@ -1,0 +1,26 @@
+export const cases = {
+  encounter: { name: '自由相遇', seed: 84971 },
+  altered: { name: '已接收性肽', seed: 84971 },
+  different: { name: '另一种初姿', seed: 4119 },
+  laying: { name: '选址 · 已储精', seed: 53417 },
+  virgin: { name: '选址 · 未交配', seed: 53417 },
+}
+export const blocks = {
+  intact: '完整输入',
+  track: '视觉追踪',
+  P1: 'P1 求偶驱动',
+  song: '鸣唱通路',
+  hearing: '听觉',
+  vpoDN: '开板输出',
+  aSP22: 'aSP22 下行',
+  genitalPiezo: 'Piezo 压力',
+  vCrz: '腹部 Crz',
+  CDN: 'CDN 终止信号',
+  Gad1: '局部抑制',
+  tonicGlu: '维持闭合兴奋',
+  original: '旧接合模型',
+  SPR: '性肽受体',
+  oviDN: 'oviDN 下行',
+  premotorBridge: '子宫前运动投射',
+  CMU: 'CMU 收缩',
+}
