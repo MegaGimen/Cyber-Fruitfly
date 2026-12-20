@@ -24,6 +24,8 @@
 
 [打开 75 分钟时间轴](https://megagimen.github.io/Cyber-Fruitfly/cycle.html)或[直接跳到卵排出前后](https://megagimen.github.io/Cyber-Fruitfly/cycle.html?run=continuous-motor-heldA-intact&s=3675.07)。用左右键看前后两条保存记录，也可切换到提前分开和转移中断的对照。[同一对成虫的连续记录](results/reproduction/held-pair.md)从两只身体分开开始，雌蝇已有成熟卵，子宫和储精器官为空。第 61 分 15.07 秒，第一枚受精卵实际落到软面。这里没有模拟孵化。时间轴只画已保存的真实坐标和读数。[实时场景](https://megagimen.github.io/Cyber-Fruitfly/pair.html?scene=heldA)从头进行 3D 计算。
 
+[六场对照](results/reproduction/continuous.md)还可以查看[加入掘入反馈](https://megagimen.github.io/Cyber-Fruitfly/cycle.html?run=continuous-probe-heldA-intact&s=3689.53)后晚 14.46 秒排出卵的记录。另一个起点的[原版本](https://megagimen.github.io/Cyber-Fruitfly/cycle.html?run=continuous-develop-intact&s=4499)在结束时仍未松开，[加入局部抑制后](https://megagimen.github.io/Cyber-Fruitfly/cycle.html?run=continuous-motor-develop-intact&s=3678.98)完成转移、分离和落卵。
+
 ## 能自己飞、落地再起飞吗？
 
 [连续飞行和着陆](results/habitat/flight.md) · [爬墙与负荷反馈](results/life/incline.md) · [从墙面离地](results/life/peel.md) · [长时模型的误差](results/habitat/agreement.md)

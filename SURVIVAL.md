@@ -2,7 +2,7 @@
 
 **已观察到自主行为，尚未证明能独立生存。**
 
-21 项必需能力中，18 项在限定范围基本完成，3 项进行中，0 项未验证。G1 在长时模式通过，G2 整合生存尚未通过。繁殖另列 3 项，均在限定范围内基本完成。已核对[同一对从相遇到落下受精卵的记录](results/reproduction/held-pair.md)。
+21 项必需能力中，18 项在限定范围基本完成，3 项进行中，0 项未验证。G1 在长时模式通过，G2 整合生存尚未通过。繁殖另列 3 项，均在限定范围内基本完成。已核对[两组初态的连续记录及中断对照](results/reproduction/continuous.md)。
 
 截至 2026-12-20，**C2 换源与再次摄食**已见于实吞与消化记录。[24.25 小时预试](results/habitat/development/develop-119531-normal-0d53399e.json)中同一只成虫取食 4 轮、独立饮水 2 轮。结论限于各自的实验范围。普通水果双选的缺水组仍有 0/6 饮水的反例，不能外推到任意食源。[昼夜、清洁、应激与跨进程检查点](results/life/README.md)已单独复测。[首批跨昼夜试验](results/habitat/)已分别记录失败和存活。[逐场试验](results/cohort/)会随每批复核更新。前三种布局各完成四只正常供给个体，均活满 48 小时且通过原定个体判据。暗期起降的严重偏差使 B3 重新开放。G2 仍按三种布局各十只的原定分母核查。
 
@@ -90,7 +90,7 @@
 
 - [x] R1 **求偶与接受（短时双体）**。[32 场自由运动和断路](results/reproduction/courtship.md)。完整组 8/8 在同一场有接近、鸣唱、听觉传入、开启、前足抓握与接合。性肽预置的两组拒绝相关伸出增加且未接合，关闭 SPR 后恢复。接合时长不足以独立证明转移。
 - [x] R2 **交配与射精（指定初态、带反向载荷的对照）**。[自然配对 75 分钟](results/reproduction/held-pair.md)中，接合持续 1,302.57 秒，实际转入 4,000 个模型精子，之后无外力分离。[240 秒中断](results/reproduction/interruptions.md)零转移，500 秒中断前转入 966 个，之后零新增。断路与复原见[器官对照](results/reproduction/README.md)。[旧模型](results/reproduction/continuous-develop-intact.json)同样发生过转移，但直到结束仍然没有松开。
-- [x] R3 **产卵（已有成熟卵、软面、一次连续成功）**。同一只雌蝇开局没有储精和子宫卵，经过接合、储精、分离和排卵，在第 2,884.83 秒使用一个储存的模型精子，在第 3,675.07 秒将卵排到外界。[查看落卵前后](https://megagimen.github.io/Cyber-Fruitfly/cycle.html?run=continuous-motor-heldA-intact&s=3675.07)。[最初 46 场单雌对照](results/reproduction/sites.md)包括未交配产卵和关闭子宫运动输出。[上行反馈同初态复测](results/reproduction/sites-repeat.md)未交配组退化到 0/8，[新初态的 60 秒试验](results/reproduction/sites-held.md)中已有储精组 8/8、未交配 4/8、关闭 CMU 后 0/8。不能据此断定真实生育率、换位重试或种群延续。带触压反馈的独立双体复算另列，原主观察室仍保留 `fertile` 代理。
+- [x] R3 **产卵（已有成熟卵、软面、两个起点）**。同一只雌蝇开局没有储精和子宫卵，经过接合、储精、分离和排卵，在第 2,884.83 秒使用一个储存的模型精子，在第 3,675.07 秒将卵排到外界。[查看落卵前后](https://megagimen.github.io/Cyber-Fruitfly/cycle.html?run=continuous-motor-heldA-intact&s=3675.07)。[最初 46 场单雌对照](results/reproduction/sites.md)包括未交配产卵和关闭子宫运动输出。[上行反馈同初态复测](results/reproduction/sites-repeat.md)未交配组退化到 0/8，[新初态的 60 秒试验](results/reproduction/sites-held.md)中已有储精组 8/8、未交配 4/8、关闭 CMU 后 0/8。不能据此断定真实生育率、换位重试或种群延续。[增加掘入反馈的同一初态](https://megagimen.github.io/Cyber-Fruitfly/cycle.html?run=continuous-probe-heldA-intact&s=3689.53)与[另一个开发初态](results/reproduction/continuous.md)分别在 3,689.53 和 3,678.98 秒落下一枚受精卵。原主观察室仍保留 `fertile` 代理。
 
 ## 更新记录
 
@@ -139,3 +139,4 @@
 | 2026-12-20 | [逐关节绕行观察](observe/screens/README.md) | 95387 正侧，原相位 0.91 秒首次撞墙，6.4 秒内未吞咽。仅将运动相位加 π，完整组无碰撞，2.59 秒清出、3.44 秒吞咽。原回路和遮挡组有碰撞 | 工程复算的四条轨迹均与实验读数匹配。这是已有种子的单例，不计作新种子的独立避障验证。镜像还有未吞咽的情况 |
 | 2026-12-20 | [复眼降照度](results/night/facets.md) | B3 另测 18 种亮度输入与 33 场 4.6 秒空中试验。三个初态第 4 秒关灯，完整组 3/3 伸足，前进速度过零 0/3 | 真实极性的前级通道未能解释关灯后的急停，不改用反相或选取断路组 |
 | 2026-12-20 | [两轮触角断路](results/night/floor1/) | 59ce86b 与 21e2881。两批各六个初态，两种风况各 150 秒。关闭触角气流传入后，伸足且减速分别为 9/68 与 15/74 | 完整组分别为 46/64 与 64/70。两批初态不同。只关闭新增维持调制另计 |
+| 2026-12-20 | [六场连续双体记录](results/reproduction/continuous.md) | R2、R3。四场 4,500 秒，两个 700 秒中断。早期开发组仍卡住。相同初态局部抑制版自然分离并落卵，留出组加入掘入反馈后仍有一枚受精卵排出，晚 14.46 秒 | 两个起点，其中只有一个独立留出，不能估计生育率 |

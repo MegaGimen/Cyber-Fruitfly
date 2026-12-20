@@ -342,10 +342,36 @@ def preliminary(runs, data):
     save_doc("interruptions.md", lines)
 
 
+def common_prefix(left, right):
+    """Compare only identically named observables. Never interpolate elapsed time."""
+    assert left["cfg"] == right["cfg"] and left["duration"] == right["duration"]
+    assert len(set(left["columns"])) == len(left["columns"])
+    common = [k for k in left["columns"] if k in right["columns"]]
+    indices = [(k, left["columns"].index(k), right["columns"].index(k)) for k in common]
+    previous = None
+    for i, (a, b) in enumerate(zip(left["history"], right["history"])):
+        changed = {k: [a[u], b[v]] for k, u, v in indices if a[u] != b[v]}
+        if changed:
+            return dict(
+                commonColumns=common,
+                identicalSamples=i,
+                until=previous,
+                firstDifferent=[a[0], b[0]],
+                changed=changed,
+            )
+        previous = a[0]
+    raise ValueError("Expected at least one difference in the observed trajectories")
+
+
 def paired_report(runs, d):
     items = d["trials"]
     normal = "continuous-motor-heldA-intact"
     status = lambda ok: "满足" if ok else "未满足"
+    u, v = d["matched"]["release"], d["matched"]["tip"]
+    delta = d["depositionChangeSeconds"]
+    dev = items["continuous-motor-develop-intact"]["first"]
+    early = items[normal]["first"]["deposition"]
+    late = items["continuous-probe-heldA-intact"]["first"]["deposition"]
     lines = [
         "# 从首次相遇到卵离开身体",
         "",
@@ -354,6 +380,12 @@ def paired_report(runs, d):
         f"固定输入和无束缚双体的组合要求，R2 {status(d['r2'])}。原雌蝇和增加掘入反馈后的同一对完整链条，R3 双体部分{status(d['r3Paired'])}。单雌选址、未交配与断路实验另列。这些结果只涉及有限初态。孵化与种群延续未模拟。",
         "",
         "每场独立从成熟成虫释放。雌蝇起初有三枚成熟卵，子宫为空，没有精子或性肽。相同一片软面从开始就存在。压力由接触提供。求偶、接合、松开、卵成熟和落卵没有外部动作表。机械中断组按登记时刻施加外力。两只的三维位置自由积分，生殖器的几何与肌肉是简化模型。",
+        "",
+        "## 同一初态的差别",
+        "",
+        f"开发初态 84971。早期线性模型与局部抑制模型有 {len(u['commonColumns'])} 个共同字段，最先改变的保存样本在 {u['firstDifferent'][0]:.2f} 秒。早期版本转移后直到 4,500 秒仍未松开，没有卵离开身体。局部抑制版在 {dev['separated']:,.2f} 秒松开，在 [{dev['deposition']:,.2f} 秒](https://megagimen.github.io/Cyber-Fruitfly/cycle.html?run=continuous-motor-develop-intact&s={dev['deposition']:.2f})落下一枚受精卵。对照中的感觉与运动回路都有变化，不把全部效果归因于一个突触。",
+        "",
+        f"留出初态 52249。局部抑制版和增加掘入反馈版共有 {len(v['commonColumns'])} 个相同名称的字段，从开始到 {v['until']:,.2f} 秒，{v['identicalSamples']:,} 条保存记录完全一致。第 {v['firstDifferent'][0]:,.2f} 秒首次可见 {'、'.join(v['changed'])} 读数不同。排卵、受精和末端首次接触时刻相同。卵离开身体分别在 [{early:,.2f} 秒](https://megagimen.github.io/Cyber-Fruitfly/cycle.html?run=continuous-motor-heldA-intact&s={early:.2f})与 [{late:,.2f} 秒](https://megagimen.github.io/Cyber-Fruitfly/cycle.html?run=continuous-probe-heldA-intact&s={late:.2f})，相差 {delta:.2f} 秒。只比较有记录的字段。同一起点的两次运行不能当两个独立留出样本。",
         "",
         "## 行为时刻",
         "",
@@ -461,7 +493,27 @@ def run():
     )
     r2 = audited[normal]["natural"] and all(c["success"] for c in cuts) and zero
     r3 = audited[normal]["chain"] and audited["continuous-probe-heldA-intact"]["chain"]
+    trial = runs["continuous-probe-heldA-intact"]
+    matched = dict(
+        release=common_prefix(
+            runs["continuous-develop-intact"], runs["continuous-motor-develop-intact"]
+        ),
+        tip=common_prefix(runs[normal], trial),
+    )
+    for event in (
+        "sperm",
+        "stored",
+        "separated",
+        "ovulation",
+        "fertilization",
+        "contact",
+    ):
+        assert trial["first"][event] == runs[normal]["first"][event]
+    assert set(matched["tip"]["changed"]) == {"ppk"}
+    delay = round(trial["first"]["deposition"] - runs[normal]["first"]["deposition"], 2)
     data = {
+        "matched": matched,
+        "depositionChangeSeconds": delay,
         "trials": audited,
         "interventions": cuts,
         "separateClamps": zero,
