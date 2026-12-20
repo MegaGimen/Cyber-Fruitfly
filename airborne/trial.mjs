@@ -11,9 +11,13 @@ import { install } from '../wake/field.mjs'
 import { seal } from '../wake/validate.mjs'
 import lock from '../wake/registration.json' with { type: 'json' }
 import { bearing } from './bearing.mjs'
-const angular = process.argv.includes('--bearing')
+import { monitor } from './loads.mjs'
+const held = process.argv.includes('--independent')
+const angular = held || process.argv.includes('--bearing')
 const { abs, sign, hypot } = Math
-const seeds = [314159, 271828, 141421, 173205, 223607, 244949, 264575, 282843, 316228, 331662, 346410, 360555]
+const seeds = held
+  ? [410011, 420013, 430019, 440023, 450029, 460031, 470037, 480041, 490043, 500047, 510053, 520059]
+  : [314159, 271828, 141421, 173205, 223607, 244949, 264575, 282843, 316228, 331662, 346410, 360555]
 const env = ambient({ temperature: 25, windX: 0, windY: 0, gust: 0 })
 const make = (seed) =>
   install(
@@ -30,10 +34,15 @@ if (angular)
     '../steering/field.mjs',
     '../steering/inputs.json',
   )
+if (held) inputs.push('HELD.md', 'loads.mjs')
 for (const f of inputs) h.update(await readFile(new URL(f, import.meta.url)))
 const tag = h.digest('hex')
 const path = new URL(
-  angular ? '../results/life/bearing.json' : '../results/life/airborne.json',
+  held
+    ? '../results/life/air-load.json'
+    : angular
+      ? '../results/life/bearing.json'
+      : '../results/life/airborne.json',
   import.meta.url,
 )
 const columns =
@@ -43,6 +52,7 @@ const columns =
 const arms = angular
   ? ['intact', 'occluded', 'noDN', 'central', 'static', 'deafferent']
   : ['intact', 'occluded', 'deafferent', 'absent', 'maskedAbsent']
+if (held) arms.push('prior', 'absent', 'maskedAbsent')
 const header = { tag, seeds, columns, arms }
 assert.deepEqual(await seal(), lock)
 function frame(w) {
@@ -94,7 +104,8 @@ function branch(w, f, side, arm) {
   if (!['absent', 'maskedAbsent'].includes(arm)) w.boxes = [wall(f, side)]
   if (['occluded', 'maskedAbsent'].includes(arm)) mask(w)
   if (arm === 'deafferent') w.cut.bristle = w.dark.bristle = true
-  const record = angular ? bearing(w, arm) : null
+  const loads = held ? monitor(w) : undefined
+  const record = angular && arm !== 'prior' ? bearing(w, arm) : null
   let signals
   const impact = m.impact.bind(m)
   let inner = 0,
@@ -143,7 +154,7 @@ function branch(w, f, side, arm) {
     if (record) signals = record()
     log()
   }
-  return { arm, rows, signals, touch: event.touch, flightStart: event.start }
+  return { arm, rows, signals, loads, touch: event.touch, flightStart: event.start }
 }
 function one(seed) {
   const at = performance.now(),
@@ -168,6 +179,7 @@ function one(seed) {
           arm,
         ),
       )
+      if (held) for (const k of ['rows', 'signals', 'loads']) assert.deepEqual(trials[7][k], trials[8][k])
       if (!angular) assert.deepEqual(trials[3].rows, trials[4].rows)
       conditions.push({ side, trials })
     }
