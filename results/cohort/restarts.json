@@ -92,5 +92,16 @@
       "2-02-normal": 122400000
     },
     "note": "Resume from last complete hourly state after termination. Saved CPU seconds exclude work done since the previous checkpoint."
+  },
+  {
+    "observedUTC": "2026-12-20T12:24:08Z",
+    "resumedUTC": "2026-12-20T12:24:30Z",
+    "exit": 143,
+    "cases": {
+      "2-03-normal": 86400000,
+      "3-11-shared": 7200000,
+      "1-03-normal": 90000000
+    },
+    "note": "Resume from last complete hourly state after termination. Saved CPU seconds exclude work done since the previous checkpoint."
   }
 ]

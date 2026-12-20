@@ -64,3 +64,5 @@ node --max-old-space-size=96 night/checkpoint-test.mjs
 node --max-old-space-size=96 night/register.mjs --check
 python3 tools/validation_report.py --regression --check
 ```
+
+[首轮独立复核](../results/night/round1/)仍保留 46/64 的失败结果。看同一个体所有起飞和接触记录可以判断中途未落地、真正复飞与同段着陆。新增的地面气动力估算会在单独版本中检验。旧的三个额外跨昼夜初态只在完成短时验证后启用，不能拿它们填补 G2 的原始分母。
