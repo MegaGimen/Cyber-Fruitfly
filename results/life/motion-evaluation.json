@@ -1,0 +1,234 @@
+{
+  "registeredMoving": true,
+  "registeredFixed": {
+    "high": true,
+    "wide": true
+  },
+  "all": true,
+  "pairs": {
+    "fewer": 4,
+    "more": 1,
+    "tied": 1,
+    "onlyIntact": 0,
+    "blindHit": 0,
+    "priorHit": 0
+  },
+  "groups": {
+    "moving": {
+      "intact": {
+        "n": 6,
+        "touch": 5,
+        "seconds": 2.02,
+        "side": 3,
+        "clear": 6,
+        "around": 6,
+        "over": 0,
+        "reach": 4,
+        "mouth": 4,
+        "swallow": 4,
+        "clean": 1
+      },
+      "prior": {
+        "n": 6,
+        "touch": 4,
+        "seconds": 3.01,
+        "side": 2,
+        "clear": 5,
+        "around": 6,
+        "over": 0,
+        "reach": 5,
+        "mouth": 5,
+        "swallow": 5,
+        "clean": 2
+      },
+      "occluded": {
+        "n": 6,
+        "touch": 2,
+        "seconds": 0.1,
+        "side": 6,
+        "clear": 6,
+        "around": 6,
+        "over": 0,
+        "reach": 6,
+        "mouth": 6,
+        "swallow": 6,
+        "clean": 4
+      },
+      "deafferent": {
+        "n": 6,
+        "touch": 5,
+        "seconds": 2.32,
+        "side": 3,
+        "clear": 6,
+        "around": 6,
+        "over": 0,
+        "reach": 5,
+        "mouth": 5,
+        "swallow": 5,
+        "clean": 1
+      },
+      "LC16": {
+        "n": 6,
+        "touch": 4,
+        "seconds": 2.24,
+        "side": 2,
+        "clear": 4,
+        "around": 4,
+        "over": 0,
+        "reach": 4,
+        "mouth": 4,
+        "swallow": 3,
+        "clean": 2
+      },
+      "LPLC1": {
+        "n": 6,
+        "touch": 5,
+        "seconds": 2.46,
+        "side": 3,
+        "clear": 5,
+        "around": 6,
+        "over": 0,
+        "reach": 5,
+        "mouth": 5,
+        "swallow": 5,
+        "clean": 1
+      }
+    },
+    "high": {
+      "intact": {
+        "n": 6,
+        "touch": 0,
+        "seconds": 0,
+        "side": 6,
+        "clear": 6,
+        "around": 6,
+        "over": 0,
+        "reach": 6,
+        "mouth": 6,
+        "swallow": 6,
+        "clean": 6
+      },
+      "prior": {
+        "n": 6,
+        "touch": 0,
+        "seconds": 0,
+        "side": 6,
+        "clear": 6,
+        "around": 6,
+        "over": 0,
+        "reach": 6,
+        "mouth": 6,
+        "swallow": 6,
+        "clean": 6
+      },
+      "occluded": {
+        "n": 6,
+        "touch": 6,
+        "seconds": 20.61,
+        "side": 6,
+        "clear": 1,
+        "around": 3,
+        "over": 0,
+        "reach": 0,
+        "mouth": 0,
+        "swallow": 0,
+        "clean": 0
+      },
+      "deafferent": {
+        "n": 6,
+        "touch": 0,
+        "seconds": 0,
+        "side": 6,
+        "clear": 6,
+        "around": 6,
+        "over": 0,
+        "reach": 6,
+        "mouth": 6,
+        "swallow": 6,
+        "clean": 6
+      }
+    },
+    "wide": {
+      "intact": {
+        "n": 6,
+        "touch": 3,
+        "seconds": 0.58,
+        "side": 6,
+        "clear": 6,
+        "around": 6,
+        "over": 0,
+        "reach": 6,
+        "mouth": 6,
+        "swallow": 6,
+        "clean": 3
+      },
+      "prior": {
+        "n": 6,
+        "touch": 3,
+        "seconds": 0.13,
+        "side": 6,
+        "clear": 6,
+        "around": 6,
+        "over": 0,
+        "reach": 6,
+        "mouth": 6,
+        "swallow": 6,
+        "clean": 3
+      },
+      "occluded": {
+        "n": 6,
+        "touch": 6,
+        "seconds": 21.25,
+        "side": 6,
+        "clear": 2,
+        "around": 3,
+        "over": 0,
+        "reach": 0,
+        "mouth": 0,
+        "swallow": 0,
+        "clean": 0
+      },
+      "deafferent": {
+        "n": 6,
+        "touch": 3,
+        "seconds": 0.58,
+        "side": 6,
+        "clear": 6,
+        "around": 6,
+        "over": 0,
+        "reach": 6,
+        "mouth": 6,
+        "swallow": 6,
+        "clean": 3
+      }
+    },
+    "empty": {
+      "absent": {
+        "n": 6,
+        "touch": 0,
+        "seconds": 0,
+        "side": 0,
+        "clear": 6,
+        "around": 0,
+        "over": 0,
+        "reach": 6,
+        "mouth": 6,
+        "swallow": 6,
+        "clean": 0
+      }
+    }
+  },
+  "olderStarts": {
+    "n": 6,
+    "touch": 6,
+    "seconds": 3.03,
+    "side": 2,
+    "clear": 2,
+    "around": 4,
+    "over": 0,
+    "reach": 2,
+    "mouth": 2,
+    "swallow": 2,
+    "clean": 0
+  }
+}
