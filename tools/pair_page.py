@@ -3,7 +3,8 @@ from pathlib import Path
 import json, subprocess, os, sys, gzip, base64
 
 repo = Path(__file__).resolve().parents[1]
-src = repo / "observe/pair"
+name = "adult" if "--adult" in sys.argv else "pair"
+src = repo / "observe" / name
 base = (repo / "docs/index.html").read_text()
 marker = "<script>window.assets="
 assets = json.loads(base.split(marker, 1)[1].split("</script>", 1)[0])
@@ -42,14 +43,15 @@ license = "\n".join(
 page = (
     (src / "index.html")
     .read_text()
+    .replace("/*BASE*/", (repo / "observe/pair/style.css").read_text())
     .replace("/*CSS*/", (src / "style.css").read_text())
     .replace("/*DATA*/", json.dumps(view, separators=(",", ":")))
     .replace("/*APP*/", code("main.mjs").decode())
     .replace("LICENSE_TEXT", license)
 )
-out = repo / "docs/pair.html"
+out = repo / "docs" / (name + ".html")
 if "--check" in sys.argv:
     assert page == out.read_text()
 else:
     out.write_text(page)
-print("Reproductive preparation bundle", len(page.encode()), "bytes")
+print(name, "bundle", len(page.encode()), "bytes")

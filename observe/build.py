@@ -275,3 +275,4 @@ playback("long", {"power": recording("hall-long", True, "hall-long.bin")})
 # Compact five-minute sample histories, fetched on demand.
 subprocess.run([sys.executable, R / "tools/life_page.py"], check=True)
 subprocess.run([sys.executable, R / "tools/pair_page.py"], check=True)
+subprocess.run([sys.executable, R / "tools/pair_page.py", "--adult"], check=True)

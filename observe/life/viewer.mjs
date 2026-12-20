@@ -348,6 +348,10 @@ function select(n) {
   url.searchParams.set('run', trial.id)
   url.searchParams.set('fly', body)
   url.searchParams.set('s', s.sec)
+  const historic = trial.id.startsWith('develop-')
+  $('live').href = historic ? 'adult.html' : 'adult.html?run=' + trial.id + '&fly=' + body
+  $('live').textContent = historic ? '3D 实验' : '3D 重跑'
+  $('live').title = historic ? '选择登记实验' : '从相同初态重新运行'
   clearTimeout(select.timer)
   select.timer = setTimeout(() => history.replaceState(null, '', url), 120)
 }

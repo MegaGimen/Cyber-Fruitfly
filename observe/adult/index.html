@@ -1,0 +1,63 @@
+<!doctype html><html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>自主生活 · Cyber-Fruitfly</title>
+<link rel="icon" href="data:,">
+<style>/*BASE*/
+/*CSS*/</style>
+</head>
+<body>
+<div class="stage"><canvas id="view" aria-label="长时小室。拖动旋转，滚轮放大"></canvas></div>
+<header>
+<a href="./" class="glass back" aria-label="返回观察室">‹ <span>观察室</span></a>
+<h1>自主生活</h1>
+<select class="glass" id="scene" aria-label="复现实验初态" disabled><option>准备中</option></select>
+<button id="help" class="glass">说明</button>
+</header>
+<main>
+<section class="glass signals" id="physiology">
+<div class="head"><h2>身体与激素</h2><small>相对量</small></div>
+<div id="tissue"></div>
+<details open><summary>水与能量收支</summary>
+<div id="costs"></div></details>
+<details open><summary>小室剩余量 · nL</summary>
+<div id="stocks"></div></details>
+</section>
+<section class="glass signals" id="activity">
+<div class="head"><h2>神经活动</h2><small>局部回路</small></div>
+<div id="currents"></div>
+<details open><summary>运动与休息</summary>
+<div id="motion"></div></details>
+</section>
+</main>
+<div id="aim"><div class="glass" id="frameLabel">正在准备 3D 小室…</div>
+<div id="focus" class="glass"><button id="track" title="切换全室与个体视角">跟随</button>
+<button id="zoomin" aria-label="放大">＋</button><button id="zoomout" aria-label="缩小">−</button>
+<button id="homeCam" aria-label="重置视角">⟳</button></div></div>
+<div id="board" class="glass">
+<div id="headcount" class="head">
+<span>取食<b id="meal">—</b></span><span>饮水<b id="drink">—</b></span><span>本步抽入<b id="draw">—</b></span><span>吞咽<b id="swallow">—</b></span>
+</div>
+<div class="controls">
+<button id="start" disabled>启动</button><button id="prev" aria-label="前一帧" disabled>‹</button>
+<button id="next" aria-label="后一帧" disabled>›</button>
+<input id="seek" type="range" min="0" max="0" value="0" step="1" disabled aria-label="最近 1,200 步的历史">
+<button id="end" disabled>最新</button>
+<output id="clock">00:00:00.00</output>
+<select id="speed" aria-label="目标仿真速度"><option value=".25">¼×</option><option value="1" selected>1×</option><option value="8">8×</option><option value="0">尽快</option></select>
+<button id="restart" disabled>重置</button>
+</div>
+<div id="condition">
+<select id="animal" aria-label="观察个体" hidden><option value="0">个体 A</option><option value="1">个体 B</option></select>
+<span id="sun">—</span><span id="weather">—</span><span id="frame">—</span>
+<a href="life.html" id="record">生存记录 ↗</a><button id="export" disabled>导出本帧</button>
+</div></div>
+<dialog id="info"><div class="head"><h2>在自己的设备上重跑</h2><button id="close">关闭</button></div>
+<p>选择小室和初态，按启动。厘米尺度的小室里有两个障碍、两处糖液和一处独立水源。开局之后只改变光照、气温、湿度、风、落尘、阴影和资源。褐色的两处糖液中，第二处还可提供蛋白。蓝色为纯水。轮廓变淡代表该处已经耗尽。</p>
+<p>左边是身体、激素和库存，右边是局部神经与运动读数。口器接触允许抽取，抽入的液体可留在口腔，真正吞下才计入累计量。饮水只计纯水。每轮至少 1 nL，同类摄入要间隔 60 秒。面板可滚动或折叠。</p>
+<p>这里从零运行跨昼夜试验的原求解器，使用局部神经投射、逐毫秒胸部动力学和平均步态。腿部动画是步态相位示意，没有逐关节求解、身体滚转或全脑脉冲。夜间保留观察用照明。浏览器和硬件可能引入数值差异，正式证据以<a href="life.html">登记记录</a>为准。模拟终止于满 48 小时或没有存活个体。</p>
+<p>左右键逐个积分步回看，最细 10 毫秒，静息时单步可能为 500 毫秒。空格启停。加速只影响计算频率。尽快模式会占用较多单核 CPU。当前页面只保留最近 1,200 步及当前帧，切到别的标签页会暂停计算。重新载入、更换场次或重置会重新开始。</p>
+<p id="identity"></p>
+<p><a href="https://github.com/MegaGimen/Cyber-Fruitfly/blob/main/habitat/PROTOCOL.md" target="_blank" rel="noopener">试验条件和判据 ↗</a></p>
+<details><summary>外观与许可</summary><pre>LICENSE_TEXT</pre></details></dialog>
+<script>window.assets=/*DATA*/</script><script>/*APP*/</script></body></html>
