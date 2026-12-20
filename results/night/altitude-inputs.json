@@ -1,0 +1,5614 @@
+{
+  "dataset": "10.22002/j5ncb-76c22",
+  "official": {
+    "MANC": {
+      "sha256": "0ef99c05262912e697d85ae4462eae047aa1cf63d3f779e61c5e93f77953a01c",
+      "rows": 897,
+      "total": 9223,
+      "name": "connectomics/MANC/DNa10_cell_outputs_VNC.csv",
+      "examples": [
+        {
+          "": "0",
+          "bodyId_pre": "10506",
+          "bodyId_post": "14390",
+          "type_pre": "DNa10",
+          "type_post": "i2 MN",
+          "post_side": "left",
+          "pre_side": "left",
+          "weight": "217",
+          "side": "ipsi"
+        },
+        {
+          "": "1",
+          "bodyId_pre": "10531",
+          "bodyId_post": "10145",
+          "type_pre": "DNa10",
+          "type_post": "i2 MN",
+          "post_side": "right",
+          "pre_side": "right",
+          "weight": "211",
+          "side": "ipsi"
+        },
+        {
+          "": "2",
+          "bodyId_pre": "10506",
+          "bodyId_post": "10145",
+          "type_pre": "DNa10",
+          "type_post": "i2 MN",
+          "post_side": "right",
+          "pre_side": "left",
+          "weight": "188",
+          "side": "contra"
+        },
+        {
+          "": "4",
+          "bodyId_pre": "10531",
+          "bodyId_post": "14390",
+          "type_pre": "DNa10",
+          "type_post": "i2 MN",
+          "post_side": "left",
+          "pre_side": "right",
+          "weight": "179",
+          "side": "contra"
+        },
+        {
+          "": "12",
+          "bodyId_pre": "10531",
+          "bodyId_post": "10055",
+          "type_pre": "DNa10",
+          "type_post": "b3 MN",
+          "post_side": "left",
+          "pre_side": "right",
+          "weight": "63",
+          "side": "contra"
+        },
+        {
+          "": "15",
+          "bodyId_pre": "10506",
+          "bodyId_post": "10067",
+          "type_pre": "DNa10",
+          "type_post": "b3 MN",
+          "post_side": "right",
+          "pre_side": "left",
+          "weight": "52",
+          "side": "contra"
+        },
+        {
+          "": "16",
+          "bodyId_pre": "10506",
+          "bodyId_post": "10055",
+          "type_pre": "DNa10",
+          "type_post": "b3 MN",
+          "post_side": "left",
+          "pre_side": "left",
+          "weight": "51",
+          "side": "ipsi"
+        },
+        {
+          "": "19",
+          "bodyId_pre": "10531",
+          "bodyId_post": "10067",
+          "type_pre": "DNa10",
+          "type_post": "b3 MN",
+          "post_side": "right",
+          "pre_side": "right",
+          "weight": "49",
+          "side": "ipsi"
+        },
+        {
+          "": "20",
+          "bodyId_pre": "10506",
+          "bodyId_post": "10225",
+          "type_pre": "DNa10",
+          "type_post": "i1 MN",
+          "post_side": "right",
+          "pre_side": "left",
+          "weight": "47",
+          "side": "contra"
+        },
+        {
+          "": "22",
+          "bodyId_pre": "10506",
+          "bodyId_post": "10115",
+          "type_pre": "DNa10",
+          "type_post": "i1 MN",
+          "post_side": "left",
+          "pre_side": "left",
+          "weight": "44",
+          "side": "ipsi"
+        },
+        {
+          "": "52",
+          "bodyId_pre": "10531",
+          "bodyId_post": "10115",
+          "type_pre": "DNa10",
+          "type_post": "i1 MN",
+          "post_side": "left",
+          "pre_side": "right",
+          "weight": "30",
+          "side": "contra"
+        },
+        {
+          "": "55",
+          "bodyId_pre": "10531",
+          "bodyId_post": "10225",
+          "type_pre": "DNa10",
+          "type_post": "i1 MN",
+          "post_side": "right",
+          "pre_side": "right",
+          "weight": "29",
+          "side": "ipsi"
+        },
+        {
+          "": "752",
+          "bodyId_pre": "10531",
+          "bodyId_post": "10204",
+          "type_pre": "DNa10",
+          "type_post": "ps1 MN",
+          "post_side": "right",
+          "pre_side": "right",
+          "weight": "2",
+          "side": "ipsi"
+        }
+      ],
+      "types": {
+        "IN12A059": 1108,
+        "i2 MN": 795,
+        "IN13A013": 719,
+        "IN11B022": 421,
+        "IN03B043": 305,
+        "b3 MN": 215,
+        "IN06B016": 199,
+        "IN12A063": 162,
+        "IN03B086": 157,
+        "i1 MN": 150,
+        "IN11B016": 150,
+        "IN06A081": 145,
+        "IN06A019": 137,
+        "IN07B047": 125,
+        "IN12A057": 122,
+        "IN11B023": 121,
+        "AN03B050": 113,
+        "IN08B087": 111,
+        "IN03B090": 108,
+        "IN05B041": 104,
+        "IN06A045": 101,
+        "IN06A103": 98,
+        "IN12A054": 95,
+        "Ti extensor MN": 80
+      }
+    },
+    "FAFB": {
+      "sha256": "6944f2e264610b37f9b84df0901ebebcaa952877cbe975bdef09345563111a3d",
+      "rows": 1576,
+      "total": 18043,
+      "name": "connectomics/FAFB/DNa10_upstream_annotations_df_with_NT_v783.csv",
+      "examples": [
+        {
+          "__stored_index__": "0",
+          "pre": "720575940627417320",
+          "post": "720575940627946261",
+          "weight": "278",
+          "pre_cell_type": "PLP213",
+          "pre_side": "right",
+          "pre_super_class": "central",
+          "pre_NT": "gaba"
+        },
+        {
+          "__stored_index__": "1",
+          "pre": "720575940631446855",
+          "post": "720575940623468691",
+          "weight": "260",
+          "pre_cell_type": "PLP213",
+          "pre_side": "left",
+          "pre_super_class": "central",
+          "pre_NT": "gaba"
+        },
+        {
+          "__stored_index__": "2",
+          "pre": "720575940627417320",
+          "post": "720575940623468691",
+          "weight": "160",
+          "pre_cell_type": "PLP213",
+          "pre_side": "right",
+          "pre_super_class": "central",
+          "pre_NT": "gaba"
+        },
+        {
+          "__stored_index__": "11",
+          "pre": "720575940631446855",
+          "post": "720575940627946261",
+          "weight": "109",
+          "pre_cell_type": "PLP213",
+          "pre_side": "left",
+          "pre_super_class": "central",
+          "pre_NT": "gaba"
+        },
+        {
+          "__stored_index__": "31",
+          "pre": "720575940631620951",
+          "post": "720575940623468691",
+          "weight": "68",
+          "pre_cell_type": "LPT27",
+          "pre_side": "left",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "38",
+          "pre": "720575940618835995",
+          "post": "720575940627946261",
+          "weight": "61",
+          "pre_cell_type": "LPT27",
+          "pre_side": "right",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "55",
+          "pre": "720575940633806637",
+          "post": "720575940627946261",
+          "weight": "49",
+          "pre_cell_type": "LPT49",
+          "pre_side": "right",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "85",
+          "pre": "720575940633806637",
+          "post": "720575940623468691",
+          "weight": "39",
+          "pre_cell_type": "LPT49",
+          "pre_side": "right",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "98",
+          "pre": "720575940630043471",
+          "post": "720575940623468691",
+          "weight": "35",
+          "pre_cell_type": "LPT49",
+          "pre_side": "left",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "134",
+          "pre": "720575940633176749",
+          "post": "720575940623468691",
+          "weight": "29",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "left",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "145",
+          "pre": "720575940630043471",
+          "post": "720575940627946261",
+          "weight": "27",
+          "pre_cell_type": "LPT49",
+          "pre_side": "left",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "160",
+          "pre": "720575940625556668",
+          "post": "720575940627946261",
+          "weight": "25",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "right",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "181",
+          "pre": "720575940631620951",
+          "post": "720575940627946261",
+          "weight": "23",
+          "pre_cell_type": "LPT27",
+          "pre_side": "left",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "248",
+          "pre": "720575940621759169",
+          "post": "720575940623468691",
+          "weight": "18",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "left",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "249",
+          "pre": "720575940627149514",
+          "post": "720575940623468691",
+          "weight": "18",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "left",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "251",
+          "pre": "720575940618835995",
+          "post": "720575940623468691",
+          "weight": "18",
+          "pre_cell_type": "LPT27",
+          "pre_side": "right",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "261",
+          "pre": "720575940615905373",
+          "post": "720575940627946261",
+          "weight": "17",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "right",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "275",
+          "pre": "720575940629320010",
+          "post": "720575940623468691",
+          "weight": "16",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "left",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "310",
+          "pre": "720575940623124467",
+          "post": "720575940623468691",
+          "weight": "15",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "right",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "319",
+          "pre": "720575940625556668",
+          "post": "720575940623468691",
+          "weight": "14",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "right",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "321",
+          "pre": "720575940638338281",
+          "post": "720575940623468691",
+          "weight": "14",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "left",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "332",
+          "pre": "720575940619309632",
+          "post": "720575940623468691",
+          "weight": "14",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "left",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "342",
+          "pre": "720575940618334649",
+          "post": "720575940627946261",
+          "weight": "13",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "right",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "404",
+          "pre": "720575940613608685",
+          "post": "720575940623468691",
+          "weight": "11",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "right",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "450",
+          "pre": "720575940613608685",
+          "post": "720575940627946261",
+          "weight": "10",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "right",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "458",
+          "pre": "720575940629008439",
+          "post": "720575940627946261",
+          "weight": "10",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "right",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "461",
+          "pre": "720575940633176749",
+          "post": "720575940627946261",
+          "weight": "10",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "left",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "489",
+          "pre": "720575940614058719",
+          "post": "720575940627946261",
+          "weight": "10",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "right",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "499",
+          "pre": "720575940614058719",
+          "post": "720575940623468691",
+          "weight": "9",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "right",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "580",
+          "pre": "720575940623945194",
+          "post": "720575940623468691",
+          "weight": "8",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "left",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "603",
+          "pre": "720575940620139736",
+          "post": "720575940627946261",
+          "weight": "8",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "right",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "620",
+          "pre": "720575940618625671",
+          "post": "720575940627946261",
+          "weight": "7",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "right",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "621",
+          "pre": "720575940615905373",
+          "post": "720575940623468691",
+          "weight": "7",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "right",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "622",
+          "pre": "720575940629320010",
+          "post": "720575940627946261",
+          "weight": "7",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "left",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "644",
+          "pre": "720575940623124467",
+          "post": "720575940627946261",
+          "weight": "7",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "right",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "651",
+          "pre": "720575940618818629",
+          "post": "720575940623468691",
+          "weight": "7",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "left",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "657",
+          "pre": "720575940604609056",
+          "post": "720575940627946261",
+          "weight": "7",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "right",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "662",
+          "pre": "720575940626408454",
+          "post": "720575940623468691",
+          "weight": "7",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "left",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "671",
+          "pre": "720575940620375796",
+          "post": "720575940623468691",
+          "weight": "7",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "left",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "709",
+          "pre": "720575940628523113",
+          "post": "720575940623468691",
+          "weight": "6",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "left",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "719",
+          "pre": "720575940611425498",
+          "post": "720575940623468691",
+          "weight": "6",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "right",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "732",
+          "pre": "720575940634223514",
+          "post": "720575940623468691",
+          "weight": "6",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "left",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "793",
+          "pre": "720575940632548665",
+          "post": "720575940623468691",
+          "weight": "5",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "right",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "797",
+          "pre": "720575940632548665",
+          "post": "720575940627946261",
+          "weight": "5",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "right",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "801",
+          "pre": "720575940634179320",
+          "post": "720575940627946261",
+          "weight": "5",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "right",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "829",
+          "pre": "720575940610734449",
+          "post": "720575940627946261",
+          "weight": "5",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "right",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "836",
+          "pre": "720575940634179320",
+          "post": "720575940623468691",
+          "weight": "5",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "right",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "838",
+          "pre": "720575940628255621",
+          "post": "720575940627946261",
+          "weight": "5",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "right",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "848",
+          "pre": "720575940646414132",
+          "post": "720575940623468691",
+          "weight": "5",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "left",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "891",
+          "pre": "720575940618334649",
+          "post": "720575940623468691",
+          "weight": "5",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "right",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "931",
+          "pre": "720575940627149514",
+          "post": "720575940627946261",
+          "weight": "4",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "left",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "970",
+          "pre": "720575940618625671",
+          "post": "720575940623468691",
+          "weight": "4",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "right",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "972",
+          "pre": "720575940604609056",
+          "post": "720575940623468691",
+          "weight": "4",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "right",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "987",
+          "pre": "720575940610734449",
+          "post": "720575940623468691",
+          "weight": "4",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "right",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "990",
+          "pre": "720575940636523866",
+          "post": "720575940627946261",
+          "weight": "4",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "right",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "999",
+          "pre": "720575940629008439",
+          "post": "720575940623468691",
+          "weight": "4",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "right",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "1023",
+          "pre": "720575940623961747",
+          "post": "720575940627946261",
+          "weight": "4",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "left",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "1026",
+          "pre": "720575940636418740",
+          "post": "720575940627946261",
+          "weight": "4",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "left",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "1036",
+          "pre": "720575940623961747",
+          "post": "720575940623468691",
+          "weight": "4",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "left",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "1038",
+          "pre": "720575940646414132",
+          "post": "720575940627946261",
+          "weight": "4",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "left",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "1061",
+          "pre": "720575940614209576",
+          "post": "720575940623468691",
+          "weight": "3",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "left",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "1070",
+          "pre": "720575940626408454",
+          "post": "720575940627946261",
+          "weight": "3",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "left",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "1085",
+          "pre": "720575940628255621",
+          "post": "720575940623468691",
+          "weight": "3",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "right",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "1102",
+          "pre": "720575940613491826",
+          "post": "720575940623468691",
+          "weight": "3",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "left",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "1129",
+          "pre": "720575940623806157",
+          "post": "720575940627946261",
+          "weight": "3",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "right",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "1151",
+          "pre": "720575940638338281",
+          "post": "720575940627946261",
+          "weight": "3",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "left",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "1164",
+          "pre": "720575940621759169",
+          "post": "720575940627946261",
+          "weight": "3",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "left",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "1196",
+          "pre": "720575940636418740",
+          "post": "720575940623468691",
+          "weight": "3",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "left",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "1199",
+          "pre": "720575940623003653",
+          "post": "720575940627946261",
+          "weight": "3",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "left",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "1219",
+          "pre": "720575940609675785",
+          "post": "720575940627946261",
+          "weight": "3",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "right",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "1225",
+          "pre": "720575940641227136",
+          "post": "720575940627946261",
+          "weight": "3",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "right",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "1226",
+          "pre": "720575940641227136",
+          "post": "720575940623468691",
+          "weight": "3",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "right",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "1265",
+          "pre": "720575940627033672",
+          "post": "720575940627946261",
+          "weight": "2",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "right",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "1312",
+          "pre": "720575940623945194",
+          "post": "720575940627946261",
+          "weight": "2",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "left",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "1314",
+          "pre": "720575940622560094",
+          "post": "720575940623468691",
+          "weight": "2",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "left",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "1341",
+          "pre": "720575940624864585",
+          "post": "720575940623468691",
+          "weight": "2",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "left",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "1367",
+          "pre": "720575940635113151",
+          "post": "720575940623468691",
+          "weight": "2",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "left",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "1374",
+          "pre": "720575940653172726",
+          "post": "720575940623468691",
+          "weight": "2",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "left",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "1465",
+          "pre": "720575940608845124",
+          "post": "720575940627946261",
+          "weight": "2",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "right",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "1514",
+          "pre": "720575940619309632",
+          "post": "720575940627946261",
+          "weight": "2",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "left",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "1518",
+          "pre": "720575940620375796",
+          "post": "720575940627946261",
+          "weight": "2",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "left",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        },
+        {
+          "__stored_index__": "1559",
+          "pre": "720575940618818629",
+          "post": "720575940627946261",
+          "weight": "2",
+          "pre_cell_type": "LPLC4",
+          "pre_side": "left",
+          "pre_super_class": "visual_projection",
+          "pre_NT": "acetylcholine"
+        }
+      ],
+      "types": {
+        "LLPC3": 1270,
+        "PLP213": 807,
+        "LC10d": 519,
+        "PLP241": 515,
+        "LPLC4": 479,
+        "LC10c": 465,
+        "SMP018": 461,
+        "AOTU007": 431,
+        "AOTU063a": 419,
+        "PS140": 353,
+        "IB117": 349,
+        "IB018": 336,
+        "AOTU063b": 311,
+        "SMP375": 288,
+        "PS200": 279,
+        "PLP248": 274,
+        "AOTU014": 262,
+        "PLP214": 251,
+        "CB0309": 250,
+        "PS107": 231,
+        "PS248": 215,
+        "CB2149": 202,
+        "CB1094": 198,
+        "CB0131": 190
+      }
+    }
+  },
+  "local": {
+    "inputs": {
+      "total": 11009,
+      "sources": 1061,
+      "classes": [
+        [
+          "LPLC4",
+          1989
+        ],
+        [
+          "LC36",
+          1082
+        ],
+        [
+          "PS002",
+          727
+        ],
+        [
+          "LC22",
+          449
+        ],
+        [
+          "LoVP47",
+          246
+        ],
+        [
+          "IB009",
+          243
+        ],
+        [
+          "LoVC25",
+          233
+        ],
+        [
+          "PLP111",
+          212
+        ],
+        [
+          "PLP021",
+          188
+        ],
+        [
+          "PS003",
+          185
+        ],
+        [
+          "",
+          182
+        ],
+        [
+          "SIP020_a",
+          176
+        ],
+        [
+          "LoVC7",
+          175
+        ],
+        [
+          "LoVP30",
+          175
+        ],
+        [
+          "PLP229",
+          168
+        ],
+        [
+          "PLP172",
+          156
+        ],
+        [
+          "LAL141",
+          124
+        ],
+        [
+          "PS182",
+          119
+        ],
+        [
+          "LoVC4",
+          113
+        ],
+        [
+          "CL083",
+          109
+        ],
+        [
+          "LT81",
+          106
+        ],
+        [
+          "CB1269",
+          103
+        ],
+        [
+          "VES108",
+          96
+        ],
+        [
+          "PS200",
+          92
+        ],
+        [
+          "IB018",
+          89
+        ],
+        [
+          "IB093",
+          88
+        ],
+        [
+          "GNG544",
+          87
+        ],
+        [
+          "SIP020_c",
+          85
+        ],
+        [
+          "LoVC12",
+          84
+        ],
+        [
+          "CL048",
+          77
+        ],
+        [
+          "LoVP50",
+          75
+        ],
+        [
+          "GNG657",
+          74
+        ],
+        [
+          "CB3015",
+          67
+        ],
+        [
+          "SIP020_b",
+          65
+        ],
+        [
+          "PLP213",
+          63
+        ],
+        [
+          "SIP021_b",
+          63
+        ],
+        [
+          "PS248",
+          61
+        ],
+        [
+          "GNG662",
+          58
+        ],
+        [
+          "LoVP90a",
+          58
+        ],
+        [
+          "CB1227",
+          53
+        ],
+        [
+          "AOTU039",
+          48
+        ],
+        [
+          "PS088",
+          47
+        ],
+        [
+          "PS180",
+          47
+        ],
+        [
+          "IB109",
+          46
+        ],
+        [
+          "PS058",
+          46
+        ],
+        [
+          "CB2975",
+          45
+        ],
+        [
+          "LoVP90b",
+          43
+        ],
+        [
+          "CL161_b",
+          39
+        ],
+        [
+          "LoVP92",
+          38
+        ],
+        [
+          "LoVP18",
+          37
+        ],
+        [
+          "PS007",
+          36
+        ],
+        [
+          "PLP248",
+          34
+        ],
+        [
+          "PS146",
+          31
+        ],
+        [
+          "SMP069",
+          29
+        ],
+        [
+          "AN07B101_c",
+          28
+        ],
+        [
+          "PLP241",
+          28
+        ],
+        [
+          "SIP020b",
+          28
+        ],
+        [
+          "AN07B024",
+          26
+        ],
+        [
+          "CB1356",
+          26
+        ],
+        [
+          "CL088_a",
+          26
+        ],
+        [
+          "LHPV2i1",
+          25
+        ],
+        [
+          "LC29",
+          24
+        ],
+        [
+          "IB054",
+          23
+        ],
+        [
+          "LPT49",
+          23
+        ],
+        [
+          "AN07B101_a",
+          22
+        ],
+        [
+          "LC39a",
+          21
+        ],
+        [
+          "AOTU063_b",
+          20
+        ],
+        [
+          "LoVP22",
+          19
+        ],
+        [
+          "PLP150",
+          19
+        ],
+        [
+          "CB2319",
+          18
+        ],
+        [
+          "PLP113",
+          18
+        ],
+        [
+          "PLP214",
+          18
+        ],
+        [
+          "PS252",
+          18
+        ],
+        [
+          "LT63",
+          17
+        ],
+        [
+          "LoVC5",
+          17
+        ],
+        [
+          "GNG311",
+          16
+        ],
+        [
+          "LPT52",
+          16
+        ],
+        [
+          "PLP260",
+          16
+        ],
+        [
+          "SMP066",
+          16
+        ],
+        [
+          "AOTU038",
+          15
+        ],
+        [
+          "CB2246",
+          15
+        ],
+        [
+          "IB117",
+          15
+        ],
+        [
+          "AOTU063_a",
+          14
+        ],
+        [
+          "AN18B025",
+          13
+        ],
+        [
+          "CB1607",
+          13
+        ],
+        [
+          "CL046",
+          13
+        ],
+        [
+          "DNa10",
+          13
+        ],
+        [
+          "LC46b",
+          13
+        ],
+        [
+          "LoVC15",
+          13
+        ],
+        [
+          "LoVP25",
+          13
+        ],
+        [
+          "LoVP27",
+          13
+        ],
+        [
+          "PS116",
+          13
+        ],
+        [
+          "PVLP144",
+          13
+        ],
+        [
+          "WED069",
+          13
+        ],
+        [
+          "AN07B097",
+          12
+        ],
+        [
+          "AOTU040",
+          12
+        ],
+        [
+          "IB038",
+          12
+        ],
+        [
+          "LoVP24",
+          12
+        ],
+        [
+          "LoVP26",
+          12
+        ],
+        [
+          "5-HTPMPV03",
+          11
+        ],
+        [
+          "AOTU007_a",
+          11
+        ],
+        [
+          "LC23",
+          11
+        ],
+        [
+          "LLPC2",
+          11
+        ],
+        [
+          "OA-VUMa6",
+          11
+        ],
+        [
+          "PLP052",
+          11
+        ],
+        [
+          "CB0734",
+          10
+        ],
+        [
+          "CB1458",
+          10
+        ],
+        [
+          "CB4071",
+          10
+        ],
+        [
+          "DNp07",
+          10
+        ],
+        [
+          "LoVC2",
+          10
+        ],
+        [
+          "LoVP20",
+          10
+        ],
+        [
+          "LoVP23",
+          10
+        ],
+        [
+          "PLP034",
+          10
+        ],
+        [
+          "PLP092",
+          10
+        ],
+        [
+          "PS140",
+          10
+        ],
+        [
+          "PS230",
+          10
+        ],
+        [
+          "SMP501",
+          10
+        ],
+        [
+          "WED210",
+          10
+        ],
+        [
+          "AN07B101_b",
+          9
+        ],
+        [
+          "CL066",
+          9
+        ],
+        [
+          "CL235",
+          9
+        ],
+        [
+          "CL263",
+          9
+        ],
+        [
+          "LoVP32",
+          9
+        ],
+        [
+          "PLP228",
+          9
+        ],
+        [
+          "PS005_e",
+          9
+        ],
+        [
+          "PVLP148",
+          9
+        ],
+        [
+          "ANXXX030",
+          8
+        ],
+        [
+          "AOTU007_b",
+          8
+        ],
+        [
+          "CB4070",
+          8
+        ],
+        [
+          "CL158",
+          8
+        ],
+        [
+          "DNb09",
+          8
+        ],
+        [
+          "DNp27",
+          8
+        ],
+        [
+          "LAL147_b",
+          8
+        ],
+        [
+          "LoVC22",
+          8
+        ],
+        [
+          "LoVCLo3",
+          8
+        ],
+        [
+          "PLP109",
+          8
+        ],
+        [
+          "PLP142",
+          8
+        ],
+        [
+          "PS107",
+          8
+        ],
+        [
+          "SMP077",
+          8
+        ],
+        [
+          "AN09B024",
+          7
+        ],
+        [
+          "LT69",
+          7
+        ],
+        [
+          "PS008_b",
+          7
+        ],
+        [
+          "PS142",
+          7
+        ],
+        [
+          "PS317",
+          7
+        ],
+        [
+          "SMP581",
+          7
+        ],
+        [
+          "AN02A017",
+          6
+        ],
+        [
+          "CB0633",
+          6
+        ],
+        [
+          "CL308",
+          6
+        ],
+        [
+          "GNG106",
+          6
+        ],
+        [
+          "IB045",
+          6
+        ],
+        [
+          "LHPV2i2_a",
+          6
+        ],
+        [
+          "LoVC11",
+          6
+        ],
+        [
+          "LoVC6",
+          6
+        ],
+        [
+          "LoVP93",
+          6
+        ],
+        [
+          "PLP108",
+          6
+        ],
+        [
+          "PLP209",
+          6
+        ],
+        [
+          "SMP050",
+          6
+        ],
+        [
+          "CB0530",
+          5
+        ],
+        [
+          "CB2896",
+          5
+        ],
+        [
+          "CB3143",
+          5
+        ],
+        [
+          "CL143",
+          5
+        ],
+        [
+          "DNae009",
+          5
+        ],
+        [
+          "IB033",
+          5
+        ],
+        [
+          "LT40",
+          5
+        ],
+        [
+          "LoVP_unclear",
+          5
+        ],
+        [
+          "OA-VUMa3",
+          5
+        ],
+        [
+          "OA-VUMa4",
+          5
+        ],
+        [
+          "OLVC1",
+          5
+        ],
+        [
+          "PLP015",
+          5
+        ],
+        [
+          "PLP067",
+          5
+        ],
+        [
+          "PS020",
+          5
+        ],
+        [
+          "PS062",
+          5
+        ],
+        [
+          "PS188",
+          5
+        ],
+        [
+          "PS359",
+          5
+        ],
+        [
+          "VES200m",
+          5
+        ],
+        [
+          "WED042",
+          5
+        ],
+        [
+          "AOTU050",
+          4
+        ],
+        [
+          "ATL042",
+          4
+        ],
+        [
+          "CB1896",
+          4
+        ],
+        [
+          "CB3866",
+          4
+        ],
+        [
+          "CB4102",
+          4
+        ],
+        [
+          "CL180",
+          4
+        ],
+        [
+          "CL287",
+          4
+        ],
+        [
+          "CL316",
+          4
+        ],
+        [
+          "DNpe016",
+          4
+        ],
+        [
+          "IB051",
+          4
+        ],
+        [
+          "IB097",
+          4
+        ],
+        [
+          "IB110",
+          4
+        ],
+        [
+          "IB120",
+          4
+        ],
+        [
+          "LC13",
+          4
+        ],
+        [
+          "LoVC18",
+          4
+        ],
+        [
+          "LoVP103",
+          4
+        ],
+        [
+          "LoVP19",
+          4
+        ],
+        [
+          "PLP139",
+          4
+        ],
+        [
+          "PLP259",
+          4
+        ],
+        [
+          "PS001",
+          4
+        ],
+        [
+          "PS065",
+          4
+        ],
+        [
+          "PS148",
+          4
+        ],
+        [
+          "PS153",
+          4
+        ],
+        [
+          "AN06B009",
+          3
+        ],
+        [
+          "AN10B005",
+          3
+        ],
+        [
+          "AOTU014",
+          3
+        ],
+        [
+          "AOTU048",
+          3
+        ],
+        [
+          "ATL031",
+          3
+        ],
+        [
+          "AVLP525",
+          3
+        ],
+        [
+          "CB1464",
+          3
+        ],
+        [
+          "CB1834",
+          3
+        ],
+        [
+          "CB1844",
+          3
+        ],
+        [
+          "CB2033",
+          3
+        ],
+        [
+          "CB2408",
+          3
+        ],
+        [
+          "CB2694",
+          3
+        ],
+        [
+          "CL014",
+          3
+        ],
+        [
+          "CL040",
+          3
+        ],
+        [
+          "CL102",
+          3
+        ],
+        [
+          "CL167",
+          3
+        ],
+        [
+          "DNge127",
+          3
+        ],
+        [
+          "IB010",
+          3
+        ],
+        [
+          "IB020",
+          3
+        ],
+        [
+          "LAL090",
+          3
+        ],
+        [
+          "LC35a",
+          3
+        ],
+        [
+          "LPC2",
+          3
+        ],
+        [
+          "LPT100",
+          3
+        ],
+        [
+          "PLP008",
+          3
+        ],
+        [
+          "PLP093",
+          3
+        ],
+        [
+          "PLP099",
+          3
+        ],
+        [
+          "PLP190",
+          3
+        ],
+        [
+          "PS005_b",
+          3
+        ],
+        [
+          "PS108",
+          3
+        ],
+        [
+          "PS117_b",
+          3
+        ],
+        [
+          "PS240",
+          3
+        ],
+        [
+          "PS309",
+          3
+        ],
+        [
+          "PS356",
+          3
+        ],
+        [
+          "PVLP133",
+          3
+        ],
+        [
+          "PVLP134",
+          3
+        ],
+        [
+          "SMP018",
+          3
+        ],
+        [
+          "SMP397",
+          3
+        ],
+        [
+          "AMMC010",
+          2
+        ],
+        [
+          "AN07B078_a",
+          2
+        ],
+        [
+          "AN09B017e",
+          2
+        ],
+        [
+          "AOTU007",
+          2
+        ],
+        [
+          "AOTU065",
+          2
+        ],
+        [
+          "ATL006",
+          2
+        ],
+        [
+          "ATL009",
+          2
+        ],
+        [
+          "AVLP464",
+          2
+        ],
+        [
+          "CB0431",
+          2
+        ],
+        [
+          "CB1260",
+          2
+        ],
+        [
+          "CB1876",
+          2
+        ],
+        [
+          "CB2884",
+          2
+        ],
+        [
+          "CL049",
+          2
+        ],
+        [
+          "CL128_a",
+          2
+        ],
+        [
+          "CL128a",
+          2
+        ],
+        [
+          "CL187",
+          2
+        ],
+        [
+          "DNg79",
+          2
+        ],
+        [
+          "DNg92_b",
+          2
+        ],
+        [
+          "DNpe002",
+          2
+        ],
+        [
+          "GNG659",
+          2
+        ],
+        [
+          "IB008",
+          2
+        ],
+        [
+          "IB053",
+          2
+        ],
+        [
+          "LAL093",
+          2
+        ],
+        [
+          "LAL200",
+          2
+        ],
+        [
+          "LHPV3b1_b",
+          2
+        ],
+        [
+          "LT43",
+          2
+        ],
+        [
+          "OA-VUMa1",
+          2
+        ],
+        [
+          "PLP013",
+          2
+        ],
+        [
+          "PLP073",
+          2
+        ],
+        [
+          "PLP100",
+          2
+        ],
+        [
+          "PLP106",
+          2
+        ],
+        [
+          "PLP192",
+          2
+        ],
+        [
+          "PLP199",
+          2
+        ],
+        [
+          "PLP208",
+          2
+        ],
+        [
+          "PLP243",
+          2
+        ],
+        [
+          "PLP262",
+          2
+        ],
+        [
+          "PPM1201",
+          2
+        ],
+        [
+          "PPM1204",
+          2
+        ],
+        [
+          "PS008_a1",
+          2
+        ],
+        [
+          "PS008_a2",
+          2
+        ],
+        [
+          "PS011",
+          2
+        ],
+        [
+          "PS051",
+          2
+        ],
+        [
+          "PS080",
+          2
+        ],
+        [
+          "PS150",
+          2
+        ],
+        [
+          "PS157",
+          2
+        ],
+        [
+          "PS159",
+          2
+        ],
+        [
+          "PS233",
+          2
+        ],
+        [
+          "PS238",
+          2
+        ],
+        [
+          "PS241",
+          2
+        ],
+        [
+          "PS263",
+          2
+        ],
+        [
+          "PS270",
+          2
+        ],
+        [
+          "PS312",
+          2
+        ],
+        [
+          "PVLP130",
+          2
+        ],
+        [
+          "PVLP149",
+          2
+        ],
+        [
+          "PVLP214m",
+          2
+        ],
+        [
+          "SAD115",
+          2
+        ],
+        [
+          "SIP122m",
+          2
+        ],
+        [
+          "SMP016_b",
+          2
+        ],
+        [
+          "SMP547",
+          2
+        ],
+        [
+          "VES041",
+          2
+        ],
+        [
+          "AN06B034",
+          1
+        ],
+        [
+          "AN06B040",
+          1
+        ],
+        [
+          "AN09B023",
+          1
+        ],
+        [
+          "AN19B017",
+          1
+        ],
+        [
+          "AOTU008",
+          1
+        ],
+        [
+          "AOTU033",
+          1
+        ],
+        [
+          "AOTU049",
+          1
+        ],
+        [
+          "AOTU051",
+          1
+        ],
+        [
+          "AOTU052",
+          1
+        ],
+        [
+          "AOTU053",
+          1
+        ],
+        [
+          "ATL040",
+          1
+        ],
+        [
+          "AVLP016",
+          1
+        ],
+        [
+          "AVLP021",
+          1
+        ],
+        [
+          "AVLP442",
+          1
+        ],
+        [
+          "AVLP462",
+          1
+        ],
+        [
+          "AVLP728m",
+          1
+        ],
+        [
+          "CB0682",
+          1
+        ],
+        [
+          "CB1131",
+          1
+        ],
+        [
+          "CB1353",
+          1
+        ],
+        [
+          "CB1418",
+          1
+        ],
+        [
+          "CB1510",
+          1
+        ],
+        [
+          "CB1649",
+          1
+        ],
+        [
+          "CB1833",
+          1
+        ],
+        [
+          "CB1960",
+          1
+        ],
+        [
+          "CB2074",
+          1
+        ],
+        [
+          "CB2366",
+          1
+        ],
+        [
+          "CB2494",
+          1
+        ],
+        [
+          "CB3089",
+          1
+        ],
+        [
+          "CB3220",
+          1
+        ],
+        [
+          "CB3323",
+          1
+        ],
+        [
+          "CB3343",
+          1
+        ],
+        [
+          "CB4037",
+          1
+        ],
+        [
+          "CL011",
+          1
+        ],
+        [
+          "CL012",
+          1
+        ],
+        [
+          "CL042",
+          1
+        ],
+        [
+          "CL067",
+          1
+        ],
+        [
+          "CL072",
+          1
+        ],
+        [
+          "CL096",
+          1
+        ],
+        [
+          "CL111",
+          1
+        ],
+        [
+          "CL112",
+          1
+        ],
+        [
+          "CL128_b",
+          1
+        ],
+        [
+          "CL128_e",
+          1
+        ],
+        [
+          "CL166",
+          1
+        ],
+        [
+          "CL355",
+          1
+        ],
+        [
+          "CL366",
+          1
+        ],
+        [
+          "DNa09",
+          1
+        ],
+        [
+          "DNb05",
+          1
+        ],
+        [
+          "DNb07",
+          1
+        ],
+        [
+          "DNbe007",
+          1
+        ],
+        [
+          "DNg02_a",
+          1
+        ],
+        [
+          "DNge054",
+          1
+        ],
+        [
+          "DNge138",
+          1
+        ],
+        [
+          "DNp03",
+          1
+        ],
+        [
+          "DNp102",
+          1
+        ],
+        [
+          "DNp26",
+          1
+        ],
+        [
+          "DNp31",
+          1
+        ],
+        [
+          "DNp47",
+          1
+        ],
+        [
+          "DNpe032",
+          1
+        ],
+        [
+          "GNG103",
+          1
+        ],
+        [
+          "GNG286",
+          1
+        ],
+        [
+          "GNG583",
+          1
+        ],
+        [
+          "IB024",
+          1
+        ],
+        [
+          "IB025",
+          1
+        ],
+        [
+          "IB087",
+          1
+        ],
+        [
+          "IB092",
+          1
+        ],
+        [
+          "IB114",
+          1
+        ],
+        [
+          "LAL008",
+          1
+        ],
+        [
+          "LAL010",
+          1
+        ],
+        [
+          "LAL102",
+          1
+        ],
+        [
+          "LAL139",
+          1
+        ],
+        [
+          "LAL166",
+          1
+        ],
+        [
+          "LAL303m",
+          1
+        ],
+        [
+          "LC11",
+          1
+        ],
+        [
+          "LC21",
+          1
+        ],
+        [
+          "LC28",
+          1
+        ],
+        [
+          "LC9",
+          1
+        ],
+        [
+          "LPC_unclear",
+          1
+        ],
+        [
+          "LPLC_unclear",
+          1
+        ],
+        [
+          "LPT110",
+          1
+        ],
+        [
+          "LPT111",
+          1
+        ],
+        [
+          "LT36",
+          1
+        ],
+        [
+          "LT42",
+          1
+        ],
+        [
+          "LT51",
+          1
+        ],
+        [
+          "LT52",
+          1
+        ],
+        [
+          "LT59",
+          1
+        ],
+        [
+          "LT64",
+          1
+        ],
+        [
+          "LT85",
+          1
+        ],
+        [
+          "LT87",
+          1
+        ],
+        [
+          "LoVC19",
+          1
+        ],
+        [
+          "LoVC20",
+          1
+        ],
+        [
+          "LoVC3",
+          1
+        ],
+        [
+          "LoVCLo2",
+          1
+        ],
+        [
+          "LoVP35",
+          1
+        ],
+        [
+          "LoVP85",
+          1
+        ],
+        [
+          "LoVP86",
+          1
+        ],
+        [
+          "LoVP99",
+          1
+        ],
+        [
+          "MeVP23",
+          1
+        ],
+        [
+          "MeVP48",
+          1
+        ],
+        [
+          "MeVP7",
+          1
+        ],
+        [
+          "MeVP8",
+          1
+        ],
+        [
+          "OA-VUMa8",
+          1
+        ],
+        [
+          "OCG02b",
+          1
+        ],
+        [
+          "PLP019",
+          1
+        ],
+        [
+          "PLP020",
+          1
+        ],
+        [
+          "PLP025",
+          1
+        ],
+        [
+          "PLP037",
+          1
+        ],
+        [
+          "PLP054",
+          1
+        ],
+        [
+          "PLP059",
+          1
+        ],
+        [
+          "PLP060",
+          1
+        ],
+        [
+          "PLP076",
+          1
+        ],
+        [
+          "PLP081",
+          1
+        ],
+        [
+          "PLP096",
+          1
+        ],
+        [
+          "PLP103",
+          1
+        ],
+        [
+          "PLP128",
+          1
+        ],
+        [
+          "PLP141",
+          1
+        ],
+        [
+          "PLP149",
+          1
+        ],
+        [
+          "PLP188",
+          1
+        ],
+        [
+          "PLP191",
+          1
+        ],
+        [
+          "PLP222",
+          1
+        ],
+        [
+          "PS004",
+          1
+        ],
+        [
+          "PS005_a",
+          1
+        ],
+        [
+          "PS005_c",
+          1
+        ],
+        [
+          "PS010",
+          1
+        ],
+        [
+          "PS026",
+          1
+        ],
+        [
+          "PS041",
+          1
+        ],
+        [
+          "PS059",
+          1
+        ],
+        [
+          "PS060",
+          1
+        ],
+        [
+          "PS096",
+          1
+        ],
+        [
+          "PS106",
+          1
+        ],
+        [
+          "PS110",
+          1
+        ],
+        [
+          "PS111",
+          1
+        ],
+        [
+          "PS139",
+          1
+        ],
+        [
+          "PS158",
+          1
+        ],
+        [
+          "PS177",
+          1
+        ],
+        [
+          "PS199",
+          1
+        ],
+        [
+          "PS203",
+          1
+        ],
+        [
+          "PS231",
+          1
+        ],
+        [
+          "PS253",
+          1
+        ],
+        [
+          "PS272",
+          1
+        ],
+        [
+          "PS307",
+          1
+        ],
+        [
+          "PS318",
+          1
+        ],
+        [
+          "PS347_a",
+          1
+        ],
+        [
+          "PVLP015",
+          1
+        ],
+        [
+          "PVLP093",
+          1
+        ],
+        [
+          "PVLP094",
+          1
+        ],
+        [
+          "SAD044",
+          1
+        ],
+        [
+          "SIP021_a",
+          1
+        ],
+        [
+          "SMP398_b",
+          1
+        ],
+        [
+          "VES064",
+          1
+        ],
+        [
+          "VES065",
+          1
+        ],
+        [
+          "VES102",
+          1
+        ],
+        [
+          "VES103",
+          1
+        ],
+        [
+          "WED076",
+          1
+        ],
+        [
+          "WED128",
+          1
+        ]
+      ]
+    },
+    "down": {
+      "total": 30193,
+      "sources": 2062,
+      "classes": [
+        [
+          "LLPC3",
+          2216
+        ],
+        [
+          "LC10d",
+          1515
+        ],
+        [
+          "PLP213",
+          1043
+        ],
+        [
+          "LC10a",
+          801
+        ],
+        [
+          "LC10c-2",
+          709
+        ],
+        [
+          "LPLC4",
+          693
+        ],
+        [
+          "LC10c-1",
+          622
+        ],
+        [
+          "",
+          591
+        ],
+        [
+          "AOTU050",
+          573
+        ],
+        [
+          "PS200",
+          546
+        ],
+        [
+          "SMP018",
+          508
+        ],
+        [
+          "PS140",
+          502
+        ],
+        [
+          "IB117",
+          481
+        ],
+        [
+          "AMMC002",
+          472
+        ],
+        [
+          "AOTU063_a",
+          465
+        ],
+        [
+          "AOTU063_b",
+          426
+        ],
+        [
+          "PLP241",
+          414
+        ],
+        [
+          "PS355",
+          409
+        ],
+        [
+          "PLP214",
+          357
+        ],
+        [
+          "PS248",
+          355
+        ],
+        [
+          "PS107",
+          351
+        ],
+        [
+          "SApp10",
+          338
+        ],
+        [
+          "PS241",
+          331
+        ],
+        [
+          "CB1094",
+          324
+        ],
+        [
+          "AOTU041",
+          310
+        ],
+        [
+          "AOTU007_b",
+          309
+        ],
+        [
+          "PLP122_b",
+          301
+        ],
+        [
+          "AOTU051",
+          299
+        ],
+        [
+          "AOTU007_a",
+          280
+        ],
+        [
+          "IN06A045",
+          279
+        ],
+        [
+          "IB018",
+          278
+        ],
+        [
+          "PLP248",
+          272
+        ],
+        [
+          "PS230",
+          272
+        ],
+        [
+          "PS116",
+          266
+        ],
+        [
+          "LoVP18",
+          251
+        ],
+        [
+          "LPT49",
+          237
+        ],
+        [
+          "SMP016_b",
+          235
+        ],
+        [
+          "AMMC010",
+          221
+        ],
+        [
+          "LPT27",
+          218
+        ],
+        [
+          "PS188",
+          214
+        ],
+        [
+          "CB2408",
+          197
+        ],
+        [
+          "LC22",
+          183
+        ],
+        [
+          "DNp07",
+          182
+        ],
+        [
+          "AOTU053",
+          180
+        ],
+        [
+          "AOTU014",
+          175
+        ],
+        [
+          "PS089",
+          171
+        ],
+        [
+          "LoVP26",
+          170
+        ],
+        [
+          "AOTU032",
+          167
+        ],
+        [
+          "PS356",
+          166
+        ],
+        [
+          "AOTU042",
+          164
+        ],
+        [
+          "AOTU048",
+          160
+        ],
+        [
+          "AMMC017",
+          158
+        ],
+        [
+          "PS252",
+          158
+        ],
+        [
+          "AMMC006",
+          157
+        ],
+        [
+          "IB020",
+          155
+        ],
+        [
+          "LC23",
+          151
+        ],
+        [
+          "LoVP20",
+          150
+        ],
+        [
+          "PS111",
+          150
+        ],
+        [
+          "SMP375",
+          144
+        ],
+        [
+          "LAL023",
+          130
+        ],
+        [
+          "AOTU034",
+          129
+        ],
+        [
+          "IB033",
+          127
+        ],
+        [
+          "SMP017",
+          126
+        ],
+        [
+          "LoVP25",
+          125
+        ],
+        [
+          "CB4201",
+          123
+        ],
+        [
+          "vMS13",
+          122
+        ],
+        [
+          "PLP073",
+          113
+        ],
+        [
+          "JO-ED2_a",
+          112
+        ],
+        [
+          "IB051",
+          107
+        ],
+        [
+          "PS088",
+          107
+        ],
+        [
+          "LT52",
+          106
+        ],
+        [
+          "LAL030_b",
+          105
+        ],
+        [
+          "PLP209",
+          103
+        ],
+        [
+          "AOTU052",
+          100
+        ],
+        [
+          "SLP122_b",
+          99
+        ],
+        [
+          "PS108",
+          98
+        ],
+        [
+          "AVLP590",
+          97
+        ],
+        [
+          "CRE040",
+          96
+        ],
+        [
+          "AOTU049",
+          95
+        ],
+        [
+          "GNG619",
+          95
+        ],
+        [
+          "LPT26",
+          94
+        ],
+        [
+          "LPT50",
+          91
+        ],
+        [
+          "GNG385",
+          89
+        ],
+        [
+          "CB3961",
+          88
+        ],
+        [
+          "PS240",
+          88
+        ],
+        [
+          "AMMC016",
+          87
+        ],
+        [
+          "CB3866",
+          83
+        ],
+        [
+          "PS114",
+          80
+        ],
+        [
+          "GNG618",
+          76
+        ],
+        [
+          "PS112",
+          76
+        ],
+        [
+          "CB1607",
+          73
+        ],
+        [
+          "LPT52",
+          68
+        ],
+        [
+          "CB1541",
+          66
+        ],
+        [
+          "WED203",
+          64
+        ],
+        [
+          "PLP009",
+          58
+        ],
+        [
+          "SApp19",
+          52
+        ],
+        [
+          "AOTU007",
+          51
+        ],
+        [
+          "ATL011",
+          51
+        ],
+        [
+          "ATL016",
+          49
+        ],
+        [
+          "PLP036",
+          49
+        ],
+        [
+          "AMMC014",
+          48
+        ],
+        [
+          "AOTU054",
+          48
+        ],
+        [
+          "DNg02_a",
+          48
+        ],
+        [
+          "AN19B017",
+          47
+        ],
+        [
+          "CL158",
+          47
+        ],
+        [
+          "CL169",
+          47
+        ],
+        [
+          "PS065",
+          47
+        ],
+        [
+          "WED076",
+          46
+        ],
+        [
+          "CB2896",
+          45
+        ],
+        [
+          "SMP020",
+          45
+        ],
+        [
+          "CL147",
+          43
+        ],
+        [
+          "CB1030",
+          42
+        ],
+        [
+          "LPT100",
+          42
+        ],
+        [
+          "PLP142",
+          42
+        ],
+        [
+          "SAD047",
+          41
+        ],
+        [
+          "LoVP22",
+          40
+        ],
+        [
+          "OCG02b",
+          40
+        ],
+        [
+          "PS090",
+          40
+        ],
+        [
+          "AN27X009",
+          38
+        ],
+        [
+          "AN19B049",
+          37
+        ],
+        [
+          "CL182",
+          36
+        ],
+        [
+          "GNG529",
+          36
+        ],
+        [
+          "WED007",
+          36
+        ],
+        [
+          "LoVP24",
+          35
+        ],
+        [
+          "PS106",
+          35
+        ],
+        [
+          "AOTU059",
+          34
+        ],
+        [
+          "CL131",
+          34
+        ],
+        [
+          "DNa10",
+          34
+        ],
+        [
+          "SApp11,SApp18",
+          34
+        ],
+        [
+          "CL053",
+          33
+        ],
+        [
+          "PLP260",
+          33
+        ],
+        [
+          "CB4072",
+          32
+        ],
+        [
+          "PLP029",
+          32
+        ],
+        [
+          "AMMC036",
+          31
+        ],
+        [
+          "MeVP8",
+          31
+        ],
+        [
+          "LoVP23",
+          29
+        ],
+        [
+          "LAL030d",
+          28
+        ],
+        [
+          "DNge015",
+          27
+        ],
+        [
+          "GNG308",
+          27
+        ],
+        [
+          "GNG504",
+          25
+        ],
+        [
+          "CB2246",
+          24
+        ],
+        [
+          "PLP250",
+          24
+        ],
+        [
+          "PS030",
+          24
+        ],
+        [
+          "AOTU026",
+          23
+        ],
+        [
+          "PLP038",
+          23
+        ],
+        [
+          "CL031",
+          22
+        ],
+        [
+          "GNG430_b",
+          22
+        ],
+        [
+          "AN07B041",
+          21
+        ],
+        [
+          "SAD008",
+          21
+        ],
+        [
+          "SAD076",
+          21
+        ],
+        [
+          "SMP358",
+          21
+        ],
+        [
+          "GNG544",
+          20
+        ],
+        [
+          "LLPC2",
+          20
+        ],
+        [
+          "PLP093",
+          20
+        ],
+        [
+          "PS306",
+          20
+        ],
+        [
+          "AMMC020",
+          19
+        ],
+        [
+          "CB1260",
+          19
+        ],
+        [
+          "DNp51,DNpe019",
+          19
+        ],
+        [
+          "PS115",
+          19
+        ],
+        [
+          "PS234",
+          19
+        ],
+        [
+          "AMMC022",
+          18
+        ],
+        [
+          "AN07B050",
+          18
+        ],
+        [
+          "PS278",
+          18
+        ],
+        [
+          "DNg07",
+          17
+        ],
+        [
+          "IN00A057",
+          17
+        ],
+        [
+          "IN06B049",
+          17
+        ],
+        [
+          "PVLP108",
+          17
+        ],
+        [
+          "SApp21",
+          17
+        ],
+        [
+          "WED107",
+          17
+        ],
+        [
+          "AMMC021",
+          16
+        ],
+        [
+          "CB2033",
+          16
+        ],
+        [
+          "CB3734",
+          16
+        ],
+        [
+          "PS231",
+          16
+        ],
+        [
+          "AOTU043",
+          15
+        ],
+        [
+          "ATL040",
+          15
+        ],
+        [
+          "SMP016_a",
+          15
+        ],
+        [
+          "SMP369",
+          15
+        ],
+        [
+          "CB2074",
+          14
+        ],
+        [
+          "CL189",
+          14
+        ],
+        [
+          "DNb07",
+          14
+        ],
+        [
+          "JO-EV3",
+          14
+        ],
+        [
+          "AMMC037",
+          13
+        ],
+        [
+          "DNg08",
+          13
+        ],
+        [
+          "GNG430_a",
+          13
+        ],
+        [
+          "GNG565",
+          13
+        ],
+        [
+          "IB114",
+          13
+        ],
+        [
+          "IN00A056",
+          13
+        ],
+        [
+          "IN11B011",
+          13
+        ],
+        [
+          "INXXX146",
+          13
+        ],
+        [
+          "PLP054",
+          13
+        ],
+        [
+          "PLP101",
+          13
+        ],
+        [
+          "SAD111",
+          13
+        ],
+        [
+          "AOTU008",
+          12
+        ],
+        [
+          "CB1896",
+          12
+        ],
+        [
+          "CL216",
+          12
+        ],
+        [
+          "GNG376",
+          12
+        ],
+        [
+          "PS029",
+          12
+        ],
+        [
+          "SApp20",
+          12
+        ],
+        [
+          "WED010",
+          12
+        ],
+        [
+          "ATL012",
+          11
+        ],
+        [
+          "CB4104",
+          11
+        ],
+        [
+          "GNG536",
+          11
+        ],
+        [
+          "PLP013",
+          11
+        ],
+        [
+          "PLP100",
+          11
+        ],
+        [
+          "SMP397",
+          11
+        ],
+        [
+          "ANXXX165",
+          10
+        ],
+        [
+          "CB1636",
+          10
+        ],
+        [
+          "DNde002",
+          10
+        ],
+        [
+          "DNge126",
+          10
+        ],
+        [
+          "GNG302",
+          10
+        ],
+        [
+          "GNG659",
+          10
+        ],
+        [
+          "LC35a",
+          10
+        ],
+        [
+          "LT76",
+          10
+        ],
+        [
+          "M_lv2PN9t49_a",
+          10
+        ],
+        [
+          "OA-VUMa6",
+          10
+        ],
+        [
+          "PLP106",
+          10
+        ],
+        [
+          "PS350",
+          10
+        ],
+        [
+          "SMP445",
+          10
+        ],
+        [
+          "VES202m",
+          10
+        ],
+        [
+          "AMMC013",
+          9
+        ],
+        [
+          "CL184",
+          9
+        ],
+        [
+          "DNp31",
+          9
+        ],
+        [
+          "IB120",
+          9
+        ],
+        [
+          "LLPC4",
+          9
+        ],
+        [
+          "PLP099",
+          9
+        ],
+        [
+          "PS057",
+          9
+        ],
+        [
+          "CB1233",
+          8
+        ],
+        [
+          "CB1585",
+          8
+        ],
+        [
+          "DNge089",
+          8
+        ],
+        [
+          "IB024",
+          8
+        ],
+        [
+          "IN02A026",
+          8
+        ],
+        [
+          "IN05B039",
+          8
+        ],
+        [
+          "IN06B016",
+          8
+        ],
+        [
+          "IN07B031",
+          8
+        ],
+        [
+          "IN12A057_a",
+          8
+        ],
+        [
+          "LoVC25",
+          8
+        ],
+        [
+          "LoVC6",
+          8
+        ],
+        [
+          "LoVP31",
+          8
+        ],
+        [
+          "LoVP50",
+          8
+        ],
+        [
+          "PLP150",
+          8
+        ],
+        [
+          "PS021",
+          8
+        ],
+        [
+          "PS059",
+          8
+        ],
+        [
+          "PS159",
+          8
+        ],
+        [
+          "WED008",
+          8
+        ],
+        [
+          "WED127",
+          8
+        ],
+        [
+          "WED146_c",
+          8
+        ],
+        [
+          "aIPg_m4",
+          8
+        ],
+        [
+          "aSP22",
+          8
+        ],
+        [
+          "5-HTPMPV03",
+          7
+        ],
+        [
+          "AOTU027",
+          7
+        ],
+        [
+          "CB0640",
+          7
+        ],
+        [
+          "CB2855",
+          7
+        ],
+        [
+          "CB3523",
+          7
+        ],
+        [
+          "CL235",
+          7
+        ],
+        [
+          "DNae009",
+          7
+        ],
+        [
+          "DNg04",
+          7
+        ],
+        [
+          "GNG546",
+          7
+        ],
+        [
+          "IB054",
+          7
+        ],
+        [
+          "IN06A024",
+          7
+        ],
+        [
+          "IN12A059_b",
+          7
+        ],
+        [
+          "IN12A059_e",
+          7
+        ],
+        [
+          "LAL052",
+          7
+        ],
+        [
+          "LoVC22",
+          7
+        ],
+        [
+          "PLP081",
+          7
+        ],
+        [
+          "PLP259",
+          7
+        ],
+        [
+          "PS110",
+          7
+        ],
+        [
+          "PS309",
+          7
+        ],
+        [
+          "vCal1",
+          7
+        ],
+        [
+          "AOTU015",
+          6
+        ],
+        [
+          "AOTU047",
+          6
+        ],
+        [
+          "CL140",
+          6
+        ],
+        [
+          "CL172",
+          6
+        ],
+        [
+          "CL175",
+          6
+        ],
+        [
+          "DNpe016",
+          6
+        ],
+        [
+          "GNG427",
+          6
+        ],
+        [
+          "GNG435",
+          6
+        ],
+        [
+          "IB002",
+          6
+        ],
+        [
+          "IB008",
+          6
+        ],
+        [
+          "IB045",
+          6
+        ],
+        [
+          "IN12A044",
+          6
+        ],
+        [
+          "LoVP85",
+          6
+        ],
+        [
+          "PAL03",
+          6
+        ],
+        [
+          "PLP172",
+          6
+        ],
+        [
+          "PS076",
+          6
+        ],
+        [
+          "PS080",
+          6
+        ],
+        [
+          "PS343",
+          6
+        ],
+        [
+          "SMP441",
+          6
+        ],
+        [
+          "WED146_a",
+          6
+        ],
+        [
+          "AOTU038",
+          5
+        ],
+        [
+          "CB0221",
+          5
+        ],
+        [
+          "CB0356",
+          5
+        ],
+        [
+          "CB0530",
+          5
+        ],
+        [
+          "CB1282",
+          5
+        ],
+        [
+          "CB1299",
+          5
+        ],
+        [
+          "CB2366",
+          5
+        ],
+        [
+          "CB2913",
+          5
+        ],
+        [
+          "CB2944",
+          5
+        ],
+        [
+          "CB3744",
+          5
+        ],
+        [
+          "CRE017",
+          5
+        ],
+        [
+          "DNa09",
+          5
+        ],
+        [
+          "DNge054",
+          5
+        ],
+        [
+          "DNp27",
+          5
+        ],
+        [
+          "DNp54",
+          5
+        ],
+        [
+          "GNG440",
+          5
+        ],
+        [
+          "IB004_a",
+          5
+        ],
+        [
+          "IN11B014",
+          5
+        ],
+        [
+          "IN12A059_a",
+          5
+        ],
+        [
+          "IN12A059_c",
+          5
+        ],
+        [
+          "LAL064",
+          5
+        ],
+        [
+          "LC10e",
+          5
+        ],
+        [
+          "LC46b",
+          5
+        ],
+        [
+          "OA-VUMa4",
+          5
+        ],
+        [
+          "OLVC1",
+          5
+        ],
+        [
+          "PLP245",
+          5
+        ],
+        [
+          "PS096",
+          5
+        ],
+        [
+          "PS307",
+          5
+        ],
+        [
+          "SMP394",
+          5
+        ],
+        [
+          "AN07B052",
+          4
+        ],
+        [
+          "AN27X019",
+          4
+        ],
+        [
+          "AOTU001",
+          4
+        ],
+        [
+          "AOTU002_c",
+          4
+        ],
+        [
+          "AOTU012",
+          4
+        ],
+        [
+          "AOTU045",
+          4
+        ],
+        [
+          "CB0734",
+          4
+        ],
+        [
+          "CB1222",
+          4
+        ],
+        [
+          "CB2737",
+          4
+        ],
+        [
+          "CB3127",
+          4
+        ],
+        [
+          "CB4094",
+          4
+        ],
+        [
+          "CB4105",
+          4
+        ],
+        [
+          "DNbe001",
+          4
+        ],
+        [
+          "DNg106",
+          4
+        ],
+        [
+          "DNg92_a",
+          4
+        ],
+        [
+          "DNpe013",
+          4
+        ],
+        [
+          "GNG413",
+          4
+        ],
+        [
+          "GNG541",
+          4
+        ],
+        [
+          "IB021",
+          4
+        ],
+        [
+          "IB044",
+          4
+        ],
+        [
+          "IB053",
+          4
+        ],
+        [
+          "IN11B025",
+          4
+        ],
+        [
+          "JO-ED2_b",
+          4
+        ],
+        [
+          "LoVCLo1",
+          4
+        ],
+        [
+          "MeVP58",
+          4
+        ],
+        [
+          "PLP034",
+          4
+        ],
+        [
+          "PLP222",
+          4
+        ],
+        [
+          "PS013",
+          4
+        ],
+        [
+          "PS020",
+          4
+        ],
+        [
+          "PS158",
+          4
+        ],
+        [
+          "SAD006",
+          4
+        ],
+        [
+          "SIP033",
+          4
+        ],
+        [
+          "SMP057",
+          4
+        ],
+        [
+          "SMP143",
+          4
+        ],
+        [
+          "SMP593",
+          4
+        ],
+        [
+          "WED125",
+          4
+        ],
+        [
+          "WED146_b",
+          4
+        ],
+        [
+          "WED165",
+          4
+        ],
+        [
+          "mALB5",
+          4
+        ],
+        [
+          "vCal2",
+          4
+        ],
+        [
+          "AN03A002",
+          3
+        ],
+        [
+          "AN06B007",
+          3
+        ],
+        [
+          "AN06B009",
+          3
+        ],
+        [
+          "AOTU028",
+          3
+        ],
+        [
+          "AOTU033",
+          3
+        ],
+        [
+          "CB0431",
+          3
+        ],
+        [
+          "CB1960",
+          3
+        ],
+        [
+          "CB2081_b",
+          3
+        ],
+        [
+          "CB2300",
+          3
+        ],
+        [
+          "CB3984",
+          3
+        ],
+        [
+          "CB4102",
+          3
+        ],
+        [
+          "DNa05",
+          3
+        ],
+        [
+          "DNa07",
+          3
+        ],
+        [
+          "DNb05",
+          3
+        ],
+        [
+          "DNg05_a",
+          3
+        ],
+        [
+          "DNg56",
+          3
+        ],
+        [
+          "DNg79",
+          3
+        ],
+        [
+          "DNge030",
+          3
+        ],
+        [
+          "DNge043",
+          3
+        ],
+        [
+          "DNp11",
+          3
+        ],
+        [
+          "DNp18",
+          3
+        ],
+        [
+          "DNpe010",
+          3
+        ],
+        [
+          "DNpe037",
+          3
+        ],
+        [
+          "EA06B010",
+          3
+        ],
+        [
+          "GNG267",
+          3
+        ],
+        [
+          "GNG614",
+          3
+        ],
+        [
+          "GNG646",
+          3
+        ],
+        [
+          "GNG658",
+          3
+        ],
+        [
+          "IN06B013",
+          3
+        ],
+        [
+          "IN08A016",
+          3
+        ],
+        [
+          "IN12A054",
+          3
+        ],
+        [
+          "LAL025",
+          3
+        ],
+        [
+          "LAL027",
+          3
+        ],
+        [
+          "LAL030_a",
+          3
+        ],
+        [
+          "LAL147_b",
+          3
+        ],
+        [
+          "LC35b",
+          3
+        ],
+        [
+          "LC36",
+          3
+        ],
+        [
+          "LPT59",
+          3
+        ],
+        [
+          "PLP247",
+          3
+        ],
+        [
+          "PS003",
+          3
+        ],
+        [
+          "PS037",
+          3
+        ],
+        [
+          "PS148",
+          3
+        ],
+        [
+          "PS345",
+          3
+        ],
+        [
+          "SAD009",
+          3
+        ],
+        [
+          "SIP132m",
+          3
+        ],
+        [
+          "SMP370",
+          3
+        ],
+        [
+          "WED009",
+          3
+        ],
+        [
+          "WED084",
+          3
+        ],
+        [
+          "WED106",
+          3
+        ],
+        [
+          "WED124",
+          3
+        ],
+        [
+          "AMMC015",
+          2
+        ],
+        [
+          "AMMC023",
+          2
+        ],
+        [
+          "AN03B050",
+          2
+        ],
+        [
+          "AN07B024",
+          2
+        ],
+        [
+          "AN07B078_b",
+          2
+        ],
+        [
+          "AN07B085",
+          2
+        ],
+        [
+          "AN18B025",
+          2
+        ],
+        [
+          "AN23B002",
+          2
+        ],
+        [
+          "AOTU005",
+          2
+        ],
+        [
+          "AOTU009",
+          2
+        ],
+        [
+          "AVLP749m",
+          2
+        ],
+        [
+          "CB0280",
+          2
+        ],
+        [
+          "CB0629",
+          2
+        ],
+        [
+          "CB1477",
+          2
+        ],
+        [
+          "CB1493",
+          2
+        ],
+        [
+          "CB1975",
+          2
+        ],
+        [
+          "CB2182",
+          2
+        ],
+        [
+          "CB4038",
+          2
+        ],
+        [
+          "CL005",
+          2
+        ],
+        [
+          "CL049",
+          2
+        ],
+        [
+          "CL155",
+          2
+        ],
+        [
+          "CL187",
+          2
+        ],
+        [
+          "DNg110",
+          2
+        ],
+        [
+          "DNg96",
+          2
+        ],
+        [
+          "DNge115",
+          2
+        ],
+        [
+          "DNge152",
+          2
+        ],
+        [
+          "GNG315",
+          2
+        ],
+        [
+          "GNG613",
+          2
+        ],
+        [
+          "GNG617",
+          2
+        ],
+        [
+          "GNG635",
+          2
+        ],
+        [
+          "GNG662",
+          2
+        ],
+        [
+          "IB097",
+          2
+        ],
+        [
+          "IN00A054",
+          2
+        ],
+        [
+          "IN06B035",
+          2
+        ],
+        [
+          "IN06B040",
+          2
+        ],
+        [
+          "IN06B077",
+          2
+        ],
+        [
+          "IN12A012",
+          2
+        ],
+        [
+          "IN12A059_d",
+          2
+        ],
+        [
+          "IN12A059_f",
+          2
+        ],
+        [
+          "IN12A059_g",
+          2
+        ],
+        [
+          "IN12A063_b",
+          2
+        ],
+        [
+          "IN17A108",
+          2
+        ],
+        [
+          "IN19B092",
+          2
+        ],
+        [
+          "LAL060_b",
+          2
+        ],
+        [
+          "LLPC1",
+          2
+        ],
+        [
+          "LPT116",
+          2
+        ],
+        [
+          "LT64",
+          2
+        ],
+        [
+          "LoVC18",
+          2
+        ],
+        [
+          "LoVC7",
+          2
+        ],
+        [
+          "LoVP77",
+          2
+        ],
+        [
+          "LoVP83",
+          2
+        ],
+        [
+          "MeVC2",
+          2
+        ],
+        [
+          "OA-AL2i4",
+          2
+        ],
+        [
+          "PLP023",
+          2
+        ],
+        [
+          "PLP035",
+          2
+        ],
+        [
+          "PLP037",
+          2
+        ],
+        [
+          "PLP064_a",
+          2
+        ],
+        [
+          "PLP102",
+          2
+        ],
+        [
+          "PLP225",
+          2
+        ],
+        [
+          "PLP228",
+          2
+        ],
+        [
+          "PLP229",
+          2
+        ],
+        [
+          "PS011",
+          2
+        ],
+        [
+          "PS022",
+          2
+        ],
+        [
+          "PS027",
+          2
+        ],
+        [
+          "PS092",
+          2
+        ],
+        [
+          "PS138",
+          2
+        ],
+        [
+          "PS221",
+          2
+        ],
+        [
+          "PS233",
+          2
+        ],
+        [
+          "PS279",
+          2
+        ],
+        [
+          "PS333",
+          2
+        ],
+        [
+          "PVLP005",
+          2
+        ],
+        [
+          "PVLP100",
+          2
+        ],
+        [
+          "SAD005",
+          2
+        ],
+        [
+          "SAD044",
+          2
+        ],
+        [
+          "SApp14",
+          2
+        ],
+        [
+          "SMP069",
+          2
+        ],
+        [
+          "SMP595",
+          2
+        ],
+        [
+          "WED020_b",
+          2
+        ],
+        [
+          "WED075",
+          2
+        ],
+        [
+          "aMe_TBD1",
+          2
+        ],
+        [
+          "AMMC003",
+          1
+        ],
+        [
+          "AMMC004",
+          1
+        ],
+        [
+          "AN04A001",
+          1
+        ],
+        [
+          "AN05B104",
+          1
+        ],
+        [
+          "AN07B004",
+          1
+        ],
+        [
+          "AN07B025",
+          1
+        ],
+        [
+          "AN07B046_b",
+          1
+        ],
+        [
+          "AN12A003",
+          1
+        ],
+        [
+          "AN19B024",
+          1
+        ],
+        [
+          "AN19B059",
+          1
+        ],
+        [
+          "AN27X011",
+          1
+        ],
+        [
+          "AOTU002_b",
+          1
+        ],
+        [
+          "AOTU019",
+          1
+        ],
+        [
+          "AOTU025",
+          1
+        ],
+        [
+          "ATL042",
+          1
+        ],
+        [
+          "AVLP717m",
+          1
+        ],
+        [
+          "CB0086",
+          1
+        ],
+        [
+          "CB0142",
+          1
+        ],
+        [
+          "CB0206",
+          1
+        ],
+        [
+          "CB0374",
+          1
+        ],
+        [
+          "CB0607",
+          1
+        ],
+        [
+          "CB1023",
+          1
+        ],
+        [
+          "CB1786_a",
+          1
+        ],
+        [
+          "CB2694",
+          1
+        ],
+        [
+          "CB2792",
+          1
+        ],
+        [
+          "CB3132",
+          1
+        ],
+        [
+          "CB3209",
+          1
+        ],
+        [
+          "CB3316",
+          1
+        ],
+        [
+          "CB3320",
+          1
+        ],
+        [
+          "CB3376",
+          1
+        ],
+        [
+          "CB3682",
+          1
+        ],
+        [
+          "CB3743",
+          1
+        ],
+        [
+          "CB4037",
+          1
+        ],
+        [
+          "CB4103",
+          1
+        ],
+        [
+          "CB4143",
+          1
+        ],
+        [
+          "CB4200",
+          1
+        ],
+        [
+          "CL007",
+          1
+        ],
+        [
+          "CL128a",
+          1
+        ],
+        [
+          "CL162",
+          1
+        ],
+        [
+          "CL170",
+          1
+        ],
+        [
+          "CL318",
+          1
+        ],
+        [
+          "CL339",
+          1
+        ],
+        [
+          "CL368",
+          1
+        ],
+        [
+          "CvN7",
+          1
+        ],
+        [
+          "DNa16",
+          1
+        ],
+        [
+          "DNb04",
+          1
+        ],
+        [
+          "DNbe004",
+          1
+        ],
+        [
+          "DNbe007",
+          1
+        ],
+        [
+          "DNg03",
+          1
+        ],
+        [
+          "DNg06",
+          1
+        ],
+        [
+          "DNge016",
+          1
+        ],
+        [
+          "DNge138",
+          1
+        ],
+        [
+          "DNge140",
+          1
+        ],
+        [
+          "DNp01",
+          1
+        ],
+        [
+          "DNp03",
+          1
+        ],
+        [
+          "DNp19",
+          1
+        ],
+        [
+          "DNp20",
+          1
+        ],
+        [
+          "DNp22",
+          1
+        ],
+        [
+          "DNp38",
+          1
+        ],
+        [
+          "DNp63",
+          1
+        ],
+        [
+          "DNpe001",
+          1
+        ],
+        [
+          "FB4M",
+          1
+        ],
+        [
+          "GNG003",
+          1
+        ],
+        [
+          "GNG009",
+          1
+        ],
+        [
+          "GNG100",
+          1
+        ],
+        [
+          "GNG106",
+          1
+        ],
+        [
+          "GNG126",
+          1
+        ],
+        [
+          "GNG286",
+          1
+        ],
+        [
+          "GNG358",
+          1
+        ],
+        [
+          "GNG454",
+          1
+        ],
+        [
+          "GNG547",
+          1
+        ],
+        [
+          "GNG580",
+          1
+        ],
+        [
+          "GNG601",
+          1
+        ],
+        [
+          "IB009",
+          1
+        ],
+        [
+          "IB026",
+          1
+        ],
+        [
+          "IB038",
+          1
+        ],
+        [
+          "IN00A047",
+          1
+        ],
+        [
+          "IN01A026",
+          1
+        ],
+        [
+          "IN02A008",
+          1
+        ],
+        [
+          "IN02A024",
+          1
+        ],
+        [
+          "IN02A028",
+          1
+        ],
+        [
+          "IN02A047",
+          1
+        ],
+        [
+          "IN03B081",
+          1
+        ],
+        [
+          "IN03B092",
+          1
+        ],
+        [
+          "IN06A002",
+          1
+        ],
+        [
+          "IN06A046",
+          1
+        ],
+        [
+          "IN06A082",
+          1
+        ],
+        [
+          "IN06A116",
+          1
+        ],
+        [
+          "IN06B008",
+          1
+        ],
+        [
+          "IN06B028",
+          1
+        ],
+        [
+          "IN06B042",
+          1
+        ],
+        [
+          "IN06B047",
+          1
+        ],
+        [
+          "IN06B059",
+          1
+        ],
+        [
+          "IN07B034",
+          1
+        ],
+        [
+          "IN07B081",
+          1
+        ],
+        [
+          "IN08B003",
+          1
+        ],
+        [
+          "IN08B051_d",
+          1
+        ],
+        [
+          "IN08B087",
+          1
+        ],
+        [
+          "IN11B013",
+          1
+        ],
+        [
+          "IN11B018",
+          1
+        ],
+        [
+          "IN11B022_b",
+          1
+        ],
+        [
+          "IN11B023",
+          1
+        ],
+        [
+          "IN12A015",
+          1
+        ],
+        [
+          "IN12A057_b",
+          1
+        ],
+        [
+          "IN12A060_a",
+          1
+        ],
+        [
+          "IN12A063_c",
+          1
+        ],
+        [
+          "IN17A030",
+          1
+        ],
+        [
+          "IN18B020",
+          1
+        ],
+        [
+          "IN18B039",
+          1
+        ],
+        [
+          "IN19A142",
+          1
+        ],
+        [
+          "IN19B081",
+          1
+        ],
+        [
+          "IN19B091",
+          1
+        ],
+        [
+          "IN20A.22A036",
+          1
+        ],
+        [
+          "INXXX063",
+          1
+        ],
+        [
+          "INXXX355",
+          1
+        ],
+        [
+          "IbSpsP",
+          1
+        ],
+        [
+          "LAL012",
+          1
+        ],
+        [
+          "LAL026_a",
+          1
+        ],
+        [
+          "LAL140",
+          1
+        ],
+        [
+          "LAL141",
+          1
+        ],
+        [
+          "LAL156_a",
+          1
+        ],
+        [
+          "LAL197",
+          1
+        ],
+        [
+          "LC29",
+          1
+        ],
+        [
+          "LC33",
+          1
+        ],
+        [
+          "LPT111",
+          1
+        ],
+        [
+          "LPT115",
+          1
+        ],
+        [
+          "LPT30",
+          1
+        ],
+        [
+          "LT81",
+          1
+        ],
+        [
+          "LoVC15",
+          1
+        ],
+        [
+          "LoVC2",
+          1
+        ],
+        [
+          "LoVCLo3",
+          1
+        ],
+        [
+          "LoVP27",
+          1
+        ],
+        [
+          "LoVP37",
+          1
+        ],
+        [
+          "LoVP67",
+          1
+        ],
+        [
+          "LoVP78",
+          1
+        ],
+        [
+          "MNhm42",
+          1
+        ],
+        [
+          "M_l2PNl20",
+          1
+        ],
+        [
+          "MeTu4c",
+          1
+        ],
+        [
+          "MeVPMe5",
+          1
+        ],
+        [
+          "PLP022",
+          1
+        ],
+        [
+          "PLP025",
+          1
+        ],
+        [
+          "PLP060",
+          1
+        ],
+        [
+          "PLP092",
+          1
+        ],
+        [
+          "PLP109",
+          1
+        ],
+        [
+          "PLP139",
+          1
+        ],
+        [
+          "PLP164",
+          1
+        ],
+        [
+          "PLP170",
+          1
+        ],
+        [
+          "PLP196",
+          1
+        ],
+        [
+          "PLP256",
+          1
+        ],
+        [
+          "PS002",
+          1
+        ],
+        [
+          "PS005_a",
+          1
+        ],
+        [
+          "PS005_b",
+          1
+        ],
+        [
+          "PS008_b",
+          1
+        ],
+        [
+          "PS018_a",
+          1
+        ],
+        [
+          "PS018_b",
+          1
+        ],
+        [
+          "PS034",
+          1
+        ],
+        [
+          "PS042",
+          1
+        ],
+        [
+          "PS050",
+          1
+        ],
+        [
+          "PS058",
+          1
+        ],
+        [
+          "PS093",
+          1
+        ],
+        [
+          "PS095",
+          1
+        ],
+        [
+          "PS117_b",
+          1
+        ],
+        [
+          "PS137",
+          1
+        ],
+        [
+          "PS141",
+          1
+        ],
+        [
+          "PS142",
+          1
+        ],
+        [
+          "PS150",
+          1
+        ],
+        [
+          "PS182",
+          1
+        ],
+        [
+          "PS187",
+          1
+        ],
+        [
+          "PS199",
+          1
+        ],
+        [
+          "PS224",
+          1
+        ],
+        [
+          "PS249",
+          1
+        ],
+        [
+          "PS258",
+          1
+        ],
+        [
+          "PS308",
+          1
+        ],
+        [
+          "PS310",
+          1
+        ],
+        [
+          "PS338",
+          1
+        ],
+        [
+          "PS344",
+          1
+        ],
+        [
+          "PS347_a",
+          1
+        ],
+        [
+          "PVLP149",
+          1
+        ],
+        [
+          "SAD013",
+          1
+        ],
+        [
+          "SAD079",
+          1
+        ],
+        [
+          "SAD094",
+          1
+        ],
+        [
+          "SApp04",
+          1
+        ],
+        [
+          "SIP020_a",
+          1
+        ],
+        [
+          "SIP020_c",
+          1
+        ],
+        [
+          "SIP021_b",
+          1
+        ],
+        [
+          "SIP022",
+          1
+        ],
+        [
+          "SMP054",
+          1
+        ],
+        [
+          "SMP064",
+          1
+        ],
+        [
+          "SMP164",
+          1
+        ],
+        [
+          "SMP248_c",
+          1
+        ],
+        [
+          "SMP385",
+          1
+        ],
+        [
+          "SMP546",
+          1
+        ],
+        [
+          "SMP581",
+          1
+        ],
+        [
+          "SMP588",
+          1
+        ],
+        [
+          "TN1a_b",
+          1
+        ],
+        [
+          "TuTuA_1",
+          1
+        ],
+        [
+          "WED016",
+          1
+        ],
+        [
+          "WED098",
+          1
+        ],
+        [
+          "WED129",
+          1
+        ],
+        [
+          "WED143_c",
+          1
+        ],
+        [
+          "WEDPN2B_a",
+          1
+        ],
+        [
+          "aIPg2",
+          1
+        ],
+        [
+          "b3 MN",
+          1
+        ],
+        [
+          "i2 MN",
+          1
+        ]
+      ]
+    }
+  }
+}

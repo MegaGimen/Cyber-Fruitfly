@@ -1,0 +1,1463 @@
+{
+  "dataset": "10.22002/j5ncb-76c22",
+  "files": {
+    "ablation": {
+      "sha256": "67de6ab68044dd108e4f973cc32495b37e6f8983ea85f244d10bda1e868d22ed",
+      "rows": 1119221,
+      "recordings": 29,
+      "ignored": {
+        "upRT": 193747
+      }
+    }
+  },
+  "analysis": [
+    {
+      "method": "baseline",
+      "arms": {
+        "S000": {
+          "n": 15,
+          "total": 64,
+          "kept": 55,
+          "value": 104.980254562,
+          "flies": [
+            {
+              "fly": "11",
+              "count": 4,
+              "value": 109.91372073
+            },
+            {
+              "fly": "13",
+              "count": 4,
+              "value": 85.938711722
+            },
+            {
+              "fly": "15",
+              "count": 1,
+              "value": 97.443661079
+            },
+            {
+              "fly": "17",
+              "count": 4,
+              "value": 90.879435956
+            },
+            {
+              "fly": "2",
+              "count": 4,
+              "value": 89.302972269
+            },
+            {
+              "fly": "21",
+              "count": 4,
+              "value": 120.853161496
+            },
+            {
+              "fly": "23",
+              "count": 4,
+              "value": 141.155387593
+            },
+            {
+              "fly": "24",
+              "count": 4,
+              "value": 64.010911864
+            },
+            {
+              "fly": "26",
+              "count": 4,
+              "value": 90.288193829
+            },
+            {
+              "fly": "28",
+              "count": 4,
+              "value": 124.31382878
+            },
+            {
+              "fly": "30",
+              "count": 4,
+              "value": 86.389517906
+            },
+            {
+              "fly": "32",
+              "count": 4,
+              "value": 142.838872092
+            },
+            {
+              "fly": "4",
+              "count": 4,
+              "value": 111.755669738
+            },
+            {
+              "fly": "6",
+              "count": 4,
+              "value": 132.268922081
+            },
+            {
+              "fly": "9",
+              "count": 2,
+              "value": 87.3508513
+            }
+          ]
+        },
+        "S442": {
+          "n": 13,
+          "total": 52,
+          "kept": 42,
+          "value": 123.685691183,
+          "flies": [
+            {
+              "fly": "11",
+              "count": 3,
+              "value": 135.155728416
+            },
+            {
+              "fly": "13",
+              "count": 2,
+              "value": 96.709425303
+            },
+            {
+              "fly": "15",
+              "count": 4,
+              "value": 142.644529442
+            },
+            {
+              "fly": "17",
+              "count": 4,
+              "value": 133.596627044
+            },
+            {
+              "fly": "19",
+              "count": 4,
+              "value": 130.165843115
+            },
+            {
+              "fly": "2",
+              "count": 2,
+              "value": 109.958158212
+            },
+            {
+              "fly": "21",
+              "count": 4,
+              "value": 117.828576827
+            },
+            {
+              "fly": "23",
+              "count": 2,
+              "value": 152.950320654
+            },
+            {
+              "fly": "24",
+              "count": 1,
+              "value": 116.467021392
+            },
+            {
+              "fly": "26",
+              "count": 4,
+              "value": 108.93823865
+            },
+            {
+              "fly": "4",
+              "count": 4,
+              "value": 137.66348895
+            },
+            {
+              "fly": "6",
+              "count": 4,
+              "value": 140.122387841
+            },
+            {
+              "fly": "8",
+              "count": 4,
+              "value": 85.713639538
+            }
+          ]
+        }
+      },
+      "relative": 0.178180523
+    },
+    {
+      "method": "response",
+      "arms": {
+        "S000": {
+          "n": 15,
+          "total": 64,
+          "kept": 55,
+          "value": -28.636128969,
+          "flies": [
+            {
+              "fly": "11",
+              "count": 4,
+              "value": -12.51462765
+            },
+            {
+              "fly": "13",
+              "count": 4,
+              "value": -36.466360002
+            },
+            {
+              "fly": "15",
+              "count": 1,
+              "value": -28.63712915
+            },
+            {
+              "fly": "17",
+              "count": 4,
+              "value": -16.122755238
+            },
+            {
+              "fly": "2",
+              "count": 4,
+              "value": -8.814860191
+            },
+            {
+              "fly": "21",
+              "count": 4,
+              "value": -21.312822277
+            },
+            {
+              "fly": "23",
+              "count": 4,
+              "value": -8.45594921
+            },
+            {
+              "fly": "24",
+              "count": 4,
+              "value": -27.878902898
+            },
+            {
+              "fly": "26",
+              "count": 4,
+              "value": -45.101788505
+            },
+            {
+              "fly": "28",
+              "count": 4,
+              "value": -48.792943979
+            },
+            {
+              "fly": "30",
+              "count": 4,
+              "value": -25.456645898
+            },
+            {
+              "fly": "32",
+              "count": 4,
+              "value": -31.288902468
+            },
+            {
+              "fly": "4",
+              "count": 4,
+              "value": -42.510476476
+            },
+            {
+              "fly": "6",
+              "count": 4,
+              "value": -47.724117262
+            },
+            {
+              "fly": "9",
+              "count": 2,
+              "value": -28.463653326
+            }
+          ]
+        },
+        "S442": {
+          "n": 13,
+          "total": 52,
+          "kept": 42,
+          "value": -13.688495232,
+          "flies": [
+            {
+              "fly": "11",
+              "count": 3,
+              "value": -25.450319257
+            },
+            {
+              "fly": "13",
+              "count": 2,
+              "value": -10.366719668
+            },
+            {
+              "fly": "15",
+              "count": 4,
+              "value": -18.546658547
+            },
+            {
+              "fly": "17",
+              "count": 4,
+              "value": -11.087982732
+            },
+            {
+              "fly": "19",
+              "count": 4,
+              "value": -10.689532402
+            },
+            {
+              "fly": "2",
+              "count": 2,
+              "value": -5.463135842
+            },
+            {
+              "fly": "21",
+              "count": 4,
+              "value": -15.498946739
+            },
+            {
+              "fly": "23",
+              "count": 2,
+              "value": -5.974396234
+            },
+            {
+              "fly": "24",
+              "count": 1,
+              "value": -18.237608586
+            },
+            {
+              "fly": "26",
+              "count": 4,
+              "value": -20.15887865
+            },
+            {
+              "fly": "4",
+              "count": 4,
+              "value": -11.274793788
+            },
+            {
+              "fly": "6",
+              "count": 4,
+              "value": -17.445520896
+            },
+            {
+              "fly": "8",
+              "count": 4,
+              "value": -7.755944671
+            }
+          ]
+        }
+      },
+      "relative": -0.521985138
+    }
+  ],
+  "events": [
+    {
+      "group": "S000",
+      "fly": "2",
+      "trial": "001",
+      "arm": "vaRT",
+      "start": 45.86,
+      "end": 48.95,
+      "baseline": 101.957770871,
+      "response": -16.099808518
+    },
+    {
+      "group": "S000",
+      "fly": "2",
+      "trial": "001",
+      "arm": "vaRT",
+      "start": 156.70000000000002,
+      "end": 159.79,
+      "baseline": 100.572913375,
+      "response": -18.632811432
+    },
+    {
+      "group": "S000",
+      "fly": "2",
+      "trial": "001",
+      "arm": "vaRT",
+      "start": 251.72,
+      "end": 254.81,
+      "baseline": 82.260592434,
+      "response": -3.310446971
+    },
+    {
+      "group": "S000",
+      "fly": "2",
+      "trial": "001",
+      "arm": "vaRT",
+      "start": 267.55,
+      "end": 270.64,
+      "baseline": 72.420612397,
+      "response": 2.783626156
+    },
+    {
+      "group": "S442",
+      "fly": "2",
+      "trial": "001",
+      "arm": "vaRT",
+      "start": 125.05,
+      "end": 128.14000000000001
+    },
+    {
+      "group": "S442",
+      "fly": "2",
+      "trial": "001",
+      "arm": "vaRT",
+      "start": 156.72,
+      "end": 159.81,
+      "baseline": 120.48497259,
+      "response": -13.319938852
+    },
+    {
+      "group": "S442",
+      "fly": "2",
+      "trial": "001",
+      "arm": "vaRT",
+      "start": 188.38,
+      "end": 191.47
+    },
+    {
+      "group": "S442",
+      "fly": "2",
+      "trial": "001",
+      "arm": "vaRT",
+      "start": 283.39,
+      "end": 286.48,
+      "baseline": 99.431343833,
+      "response": 2.393667169
+    },
+    {
+      "group": "S442",
+      "fly": "4",
+      "trial": "001",
+      "arm": "vaRT",
+      "start": 77.14,
+      "end": 80.23,
+      "baseline": 136.812364756,
+      "response": -12.907518239
+    },
+    {
+      "group": "S442",
+      "fly": "4",
+      "trial": "001",
+      "arm": "vaRT",
+      "start": 124.65,
+      "end": 127.74000000000001,
+      "baseline": 136.980905671,
+      "response": -9.704883043
+    },
+    {
+      "group": "S442",
+      "fly": "4",
+      "trial": "001",
+      "arm": "vaRT",
+      "start": 156.32,
+      "end": 159.41,
+      "baseline": 139.429715855,
+      "response": -6.531944541
+    },
+    {
+      "group": "S442",
+      "fly": "4",
+      "trial": "001",
+      "arm": "vaRT",
+      "start": 251.32,
+      "end": 254.41,
+      "baseline": 137.430969517,
+      "response": -15.95482933
+    },
+    {
+      "group": "S000",
+      "fly": "4",
+      "trial": "001",
+      "arm": "vaRT",
+      "start": 45.550000000000004,
+      "end": 48.64,
+      "baseline": 133.858880846,
+      "response": -39.836929294
+    },
+    {
+      "group": "S000",
+      "fly": "4",
+      "trial": "001",
+      "arm": "vaRT",
+      "start": 77.22,
+      "end": 80.3,
+      "baseline": 106.12206971,
+      "response": -35.322428415
+    },
+    {
+      "group": "S000",
+      "fly": "4",
+      "trial": "001",
+      "arm": "vaRT",
+      "start": 93.05,
+      "end": 96.14,
+      "baseline": 97.167323503,
+      "response": -47.534530927
+    },
+    {
+      "group": "S000",
+      "fly": "4",
+      "trial": "001",
+      "arm": "vaRT",
+      "start": 283.07,
+      "end": 286.15000000000003,
+      "baseline": 109.874404891,
+      "response": -47.348017267
+    },
+    {
+      "group": "S000",
+      "fly": "6",
+      "trial": "002",
+      "arm": "vaRT",
+      "start": 30.0,
+      "end": 33.09,
+      "baseline": 135.083065153,
+      "response": -44.217459943
+    },
+    {
+      "group": "S000",
+      "fly": "6",
+      "trial": "002",
+      "arm": "vaRT",
+      "start": 125.01,
+      "end": 128.1,
+      "baseline": 135.752011523,
+      "response": -54.086615972
+    },
+    {
+      "group": "S000",
+      "fly": "6",
+      "trial": "002",
+      "arm": "vaRT",
+      "start": 188.35,
+      "end": 191.44,
+      "baseline": 138.728277595,
+      "response": -53.622289878
+    },
+    {
+      "group": "S000",
+      "fly": "6",
+      "trial": "002",
+      "arm": "vaRT",
+      "start": 251.68,
+      "end": 254.78,
+      "baseline": 119.512334053,
+      "response": -38.970103253
+    },
+    {
+      "group": "S442",
+      "fly": "6",
+      "trial": "002",
+      "arm": "vaRT",
+      "start": 14.0,
+      "end": 17.09,
+      "baseline": 143.516461244,
+      "response": -13.710526045
+    },
+    {
+      "group": "S442",
+      "fly": "6",
+      "trial": "002",
+      "arm": "vaRT",
+      "start": 93.18,
+      "end": 96.27,
+      "baseline": 136.43410237,
+      "response": -22.34753365
+    },
+    {
+      "group": "S442",
+      "fly": "6",
+      "trial": "002",
+      "arm": "vaRT",
+      "start": 109.01,
+      "end": 112.10000000000001,
+      "baseline": 131.270024009,
+      "response": -7.115047457
+    },
+    {
+      "group": "S442",
+      "fly": "6",
+      "trial": "002",
+      "arm": "vaRT",
+      "start": 314.87,
+      "end": 317.96,
+      "baseline": 149.26896374,
+      "response": -26.608976433
+    },
+    {
+      "group": "S442",
+      "fly": "8",
+      "trial": "002",
+      "arm": "vaRT",
+      "start": 61.43,
+      "end": 64.51,
+      "baseline": 93.852508687,
+      "response": -11.860855922
+    },
+    {
+      "group": "S442",
+      "fly": "8",
+      "trial": "002",
+      "arm": "vaRT",
+      "start": 124.77,
+      "end": 127.86,
+      "baseline": 83.916999614,
+      "response": -2.164626774
+    },
+    {
+      "group": "S442",
+      "fly": "8",
+      "trial": "002",
+      "arm": "vaRT",
+      "start": 140.6,
+      "end": 143.69,
+      "baseline": 86.866710557,
+      "response": -14.593818744
+    },
+    {
+      "group": "S442",
+      "fly": "8",
+      "trial": "002",
+      "arm": "vaRT",
+      "start": 156.44,
+      "end": 159.52,
+      "baseline": 78.218339296,
+      "response": -2.404477242
+    },
+    {
+      "group": "S000",
+      "fly": "9",
+      "trial": "001",
+      "arm": "vaRT",
+      "start": 14.120000000000001,
+      "end": 17.2,
+      "baseline": 89.11145936,
+      "response": -40.127239259
+    },
+    {
+      "group": "S000",
+      "fly": "9",
+      "trial": "001",
+      "arm": "vaRT",
+      "start": 29.95,
+      "end": 33.04,
+      "baseline": 85.59024324,
+      "response": -16.800067394
+    },
+    {
+      "group": "S000",
+      "fly": "9",
+      "trial": "001",
+      "arm": "vaRT",
+      "start": 267.47,
+      "end": 270.56
+    },
+    {
+      "group": "S000",
+      "fly": "9",
+      "trial": "001",
+      "arm": "vaRT",
+      "start": 283.3,
+      "end": 286.39
+    },
+    {
+      "group": "S000",
+      "fly": "11",
+      "trial": "002",
+      "arm": "vaRT",
+      "start": 61.690000000000005,
+      "end": 64.79,
+      "baseline": 127.801765273,
+      "response": -17.435104259
+    },
+    {
+      "group": "S000",
+      "fly": "11",
+      "trial": "002",
+      "arm": "vaRT",
+      "start": 125.03,
+      "end": 128.13,
+      "baseline": 107.945266796,
+      "response": -13.129058035
+    },
+    {
+      "group": "S000",
+      "fly": "11",
+      "trial": "002",
+      "arm": "vaRT",
+      "start": 204.21,
+      "end": 207.3,
+      "baseline": 94.119619513,
+      "response": -2.557693488
+    },
+    {
+      "group": "S000",
+      "fly": "11",
+      "trial": "002",
+      "arm": "vaRT",
+      "start": 251.72,
+      "end": 254.82,
+      "baseline": 109.788231338,
+      "response": -16.93665482
+    },
+    {
+      "group": "S442",
+      "fly": "11",
+      "trial": "001",
+      "arm": "vaRT",
+      "start": 45.89,
+      "end": 48.980000000000004,
+      "baseline": 147.419486369,
+      "response": -21.489830639
+    },
+    {
+      "group": "S442",
+      "fly": "11",
+      "trial": "001",
+      "arm": "vaRT",
+      "start": 140.9,
+      "end": 143.99,
+      "baseline": 122.696366347,
+      "response": -25.252630714
+    },
+    {
+      "group": "S442",
+      "fly": "11",
+      "trial": "001",
+      "arm": "vaRT",
+      "start": 283.40000000000003,
+      "end": 286.5,
+      "baseline": 135.351332532,
+      "response": -29.608496419
+    },
+    {
+      "group": "S442",
+      "fly": "11",
+      "trial": "001",
+      "arm": "vaRT",
+      "start": 315.08,
+      "end": 318.17
+    },
+    {
+      "group": "S442",
+      "fly": "13",
+      "trial": "002",
+      "arm": "vaRT",
+      "start": 61.71,
+      "end": 64.81
+    },
+    {
+      "group": "S442",
+      "fly": "13",
+      "trial": "002",
+      "arm": "vaRT",
+      "start": 156.72,
+      "end": 159.81,
+      "baseline": 96.882627904,
+      "response": -11.189246123
+    },
+    {
+      "group": "S442",
+      "fly": "13",
+      "trial": "002",
+      "arm": "vaRT",
+      "start": 220.06,
+      "end": 223.15,
+      "baseline": 96.536222701,
+      "response": -9.544193213
+    },
+    {
+      "group": "S442",
+      "fly": "13",
+      "trial": "002",
+      "arm": "vaRT",
+      "start": 235.9,
+      "end": 238.99
+    },
+    {
+      "group": "S000",
+      "fly": "13",
+      "trial": "001",
+      "arm": "vaRT",
+      "start": 61.65,
+      "end": 64.74,
+      "baseline": 96.501526456,
+      "response": -46.662915122
+    },
+    {
+      "group": "S000",
+      "fly": "13",
+      "trial": "001",
+      "arm": "vaRT",
+      "start": 140.82,
+      "end": 143.91,
+      "baseline": 67.72511833,
+      "response": -49.027410583
+    },
+    {
+      "group": "S000",
+      "fly": "13",
+      "trial": "001",
+      "arm": "vaRT",
+      "start": 188.32,
+      "end": 191.41,
+      "baseline": 61.472401447,
+      "response": 16.338460896
+    },
+    {
+      "group": "S000",
+      "fly": "13",
+      "trial": "001",
+      "arm": "vaRT",
+      "start": 204.16,
+      "end": 207.24,
+      "baseline": 118.055800653,
+      "response": -66.513575199
+    },
+    {
+      "group": "S000",
+      "fly": "15",
+      "trial": "002",
+      "arm": "vaRT",
+      "start": 172.32,
+      "end": 175.41,
+      "baseline": 97.443661079,
+      "response": -28.63712915
+    },
+    {
+      "group": "S000",
+      "fly": "15",
+      "trial": "002",
+      "arm": "vaRT",
+      "start": 219.82,
+      "end": 222.91
+    },
+    {
+      "group": "S000",
+      "fly": "15",
+      "trial": "002",
+      "arm": "vaRT",
+      "start": 235.66,
+      "end": 238.74
+    },
+    {
+      "group": "S000",
+      "fly": "15",
+      "trial": "002",
+      "arm": "vaRT",
+      "start": 267.32,
+      "end": 270.41
+    },
+    {
+      "group": "S442",
+      "fly": "15",
+      "trial": "001",
+      "arm": "vaRT",
+      "start": 14.15,
+      "end": 17.240000000000002,
+      "baseline": 150.904270188,
+      "response": -24.69997783
+    },
+    {
+      "group": "S442",
+      "fly": "15",
+      "trial": "001",
+      "arm": "vaRT",
+      "start": 140.81,
+      "end": 143.9,
+      "baseline": 136.892507565,
+      "response": -18.71569774
+    },
+    {
+      "group": "S442",
+      "fly": "15",
+      "trial": "001",
+      "arm": "vaRT",
+      "start": 235.82,
+      "end": 238.91,
+      "baseline": 147.897968735,
+      "response": -14.64684357
+    },
+    {
+      "group": "S442",
+      "fly": "15",
+      "trial": "001",
+      "arm": "vaRT",
+      "start": 315.0,
+      "end": 318.09000000000003,
+      "baseline": 134.88337128,
+      "response": -16.124115047
+    },
+    {
+      "group": "S442",
+      "fly": "17",
+      "trial": "002",
+      "arm": "vaRT",
+      "start": 30.060000000000002,
+      "end": 33.15,
+      "baseline": 145.026359531,
+      "response": -13.406683143
+    },
+    {
+      "group": "S442",
+      "fly": "17",
+      "trial": "002",
+      "arm": "vaRT",
+      "start": 125.06,
+      "end": 128.16,
+      "baseline": 132.976201226,
+      "response": -13.596714562
+    },
+    {
+      "group": "S442",
+      "fly": "17",
+      "trial": "002",
+      "arm": "vaRT",
+      "start": 156.73,
+      "end": 159.83,
+      "baseline": 125.38810722,
+      "response": -7.047279962
+    },
+    {
+      "group": "S442",
+      "fly": "17",
+      "trial": "002",
+      "arm": "vaRT",
+      "start": 204.23000000000002,
+      "end": 207.33,
+      "baseline": 130.9958402,
+      "response": -10.301253261
+    },
+    {
+      "group": "S000",
+      "fly": "17",
+      "trial": "001",
+      "arm": "vaRT",
+      "start": 13.86,
+      "end": 16.96,
+      "baseline": 95.686205021,
+      "response": -5.76219608
+    },
+    {
+      "group": "S000",
+      "fly": "17",
+      "trial": "001",
+      "arm": "vaRT",
+      "start": 61.370000000000005,
+      "end": 64.46000000000001,
+      "baseline": 105.901859335,
+      "response": -24.229915428
+    },
+    {
+      "group": "S000",
+      "fly": "17",
+      "trial": "001",
+      "arm": "vaRT",
+      "start": 108.87,
+      "end": 111.97,
+      "baseline": 89.061388176,
+      "response": -13.711080068
+    },
+    {
+      "group": "S000",
+      "fly": "17",
+      "trial": "001",
+      "arm": "vaRT",
+      "start": 140.54,
+      "end": 143.64000000000001,
+      "baseline": 72.868291292,
+      "response": -20.787829375
+    },
+    {
+      "group": "S000",
+      "fly": "19",
+      "trial": "002",
+      "arm": "vaRT",
+      "start": 45.89,
+      "end": 48.99
+    },
+    {
+      "group": "S000",
+      "fly": "19",
+      "trial": "002",
+      "arm": "vaRT",
+      "start": 125.08,
+      "end": 128.16
+    },
+    {
+      "group": "S000",
+      "fly": "19",
+      "trial": "002",
+      "arm": "vaRT",
+      "start": 235.92000000000002,
+      "end": 239.0
+    },
+    {
+      "group": "S000",
+      "fly": "19",
+      "trial": "002",
+      "arm": "vaRT",
+      "start": 299.26,
+      "end": 302.35
+    },
+    {
+      "group": "S442",
+      "fly": "19",
+      "trial": "001",
+      "arm": "vaRT",
+      "start": 61.690000000000005,
+      "end": 64.79,
+      "baseline": 134.411467809,
+      "response": -19.31239392
+    },
+    {
+      "group": "S442",
+      "fly": "19",
+      "trial": "001",
+      "arm": "vaRT",
+      "start": 251.71,
+      "end": 254.8,
+      "baseline": 130.329484966,
+      "response": -12.865993504
+    },
+    {
+      "group": "S442",
+      "fly": "19",
+      "trial": "001",
+      "arm": "vaRT",
+      "start": 267.54,
+      "end": 270.63,
+      "baseline": 131.498965651,
+      "response": -11.928333518
+    },
+    {
+      "group": "S442",
+      "fly": "19",
+      "trial": "001",
+      "arm": "vaRT",
+      "start": 315.04,
+      "end": 318.13,
+      "baseline": 124.423454033,
+      "response": 1.348591333
+    },
+    {
+      "group": "S442",
+      "fly": "21",
+      "trial": "002",
+      "arm": "vaRT",
+      "start": 77.52,
+      "end": 80.61,
+      "baseline": 113.484564048,
+      "response": -7.151033676
+    },
+    {
+      "group": "S442",
+      "fly": "21",
+      "trial": "002",
+      "arm": "vaRT",
+      "start": 267.53000000000003,
+      "end": 270.62,
+      "baseline": 122.245821121,
+      "response": -19.94355259
+    },
+    {
+      "group": "S442",
+      "fly": "21",
+      "trial": "002",
+      "arm": "vaRT",
+      "start": 283.37,
+      "end": 286.46,
+      "baseline": 117.331974227,
+      "response": -13.043210903
+    },
+    {
+      "group": "S442",
+      "fly": "21",
+      "trial": "002",
+      "arm": "vaRT",
+      "start": 315.04,
+      "end": 318.13,
+      "baseline": 118.251947911,
+      "response": -21.857989788
+    },
+    {
+      "group": "S442",
+      "fly": "23",
+      "trial": "003",
+      "arm": "vaRT",
+      "start": 30.03,
+      "end": 33.12,
+      "baseline": 147.328087775,
+      "response": -7.921727049
+    },
+    {
+      "group": "S442",
+      "fly": "23",
+      "trial": "003",
+      "arm": "vaRT",
+      "start": 93.38,
+      "end": 96.46000000000001
+    },
+    {
+      "group": "S442",
+      "fly": "23",
+      "trial": "003",
+      "arm": "vaRT",
+      "start": 140.88,
+      "end": 143.97,
+      "baseline": 158.572553532,
+      "response": -4.027065419
+    },
+    {
+      "group": "S442",
+      "fly": "23",
+      "trial": "003",
+      "arm": "vaRT",
+      "start": 283.40000000000003,
+      "end": 286.48
+    },
+    {
+      "group": "S000",
+      "fly": "21",
+      "trial": "001",
+      "arm": "vaRT",
+      "start": 77.55,
+      "end": 80.64,
+      "baseline": 131.845078936,
+      "response": -23.030056874
+    },
+    {
+      "group": "S000",
+      "fly": "21",
+      "trial": "001",
+      "arm": "vaRT",
+      "start": 109.21000000000001,
+      "end": 112.31,
+      "baseline": 121.652850006,
+      "response": -15.718626688
+    },
+    {
+      "group": "S000",
+      "fly": "21",
+      "trial": "001",
+      "arm": "vaRT",
+      "start": 188.39000000000001,
+      "end": 191.48000000000002,
+      "baseline": 115.044365254,
+      "response": -23.782795024
+    },
+    {
+      "group": "S000",
+      "fly": "21",
+      "trial": "001",
+      "arm": "vaRT",
+      "start": 204.22,
+      "end": 207.32,
+      "baseline": 114.870351786,
+      "response": -22.719810523
+    },
+    {
+      "group": "S000",
+      "fly": "23",
+      "trial": "002",
+      "arm": "vaRT",
+      "start": 61.410000000000004,
+      "end": 64.5,
+      "baseline": 142.831537507,
+      "response": -4.643805056
+    },
+    {
+      "group": "S000",
+      "fly": "23",
+      "trial": "002",
+      "arm": "vaRT",
+      "start": 93.07000000000001,
+      "end": 96.17,
+      "baseline": 147.489909789,
+      "response": -9.223557536
+    },
+    {
+      "group": "S000",
+      "fly": "23",
+      "trial": "002",
+      "arm": "vaRT",
+      "start": 188.08,
+      "end": 191.17000000000002,
+      "baseline": 141.360181558,
+      "response": -11.689548891
+    },
+    {
+      "group": "S000",
+      "fly": "23",
+      "trial": "002",
+      "arm": "vaRT",
+      "start": 314.76,
+      "end": 317.85,
+      "baseline": 132.93992152,
+      "response": -8.266885358
+    },
+    {
+      "group": "S442",
+      "fly": "24",
+      "trial": "001",
+      "arm": "vaRT",
+      "start": 45.97,
+      "end": 49.07
+    },
+    {
+      "group": "S442",
+      "fly": "24",
+      "trial": "001",
+      "arm": "vaRT",
+      "start": 204.33,
+      "end": 207.43,
+      "baseline": 116.467021392,
+      "response": -18.237608586
+    },
+    {
+      "group": "S442",
+      "fly": "24",
+      "trial": "001",
+      "arm": "vaRT",
+      "start": 283.51,
+      "end": 286.6
+    },
+    {
+      "group": "S442",
+      "fly": "24",
+      "trial": "001",
+      "arm": "vaRT",
+      "start": 299.35,
+      "end": 302.44
+    },
+    {
+      "group": "S442",
+      "fly": "26",
+      "trial": "002",
+      "arm": "vaRT",
+      "start": 45.89,
+      "end": 48.97,
+      "baseline": 116.4981975,
+      "response": -24.454524994
+    },
+    {
+      "group": "S442",
+      "fly": "26",
+      "trial": "002",
+      "arm": "vaRT",
+      "start": 61.72,
+      "end": 64.81,
+      "baseline": 113.501554528,
+      "response": -18.04462204
+    },
+    {
+      "group": "S442",
+      "fly": "26",
+      "trial": "002",
+      "arm": "vaRT",
+      "start": 109.22,
+      "end": 112.31,
+      "baseline": 102.269427314,
+      "response": -25.923172175
+    },
+    {
+      "group": "S442",
+      "fly": "26",
+      "trial": "002",
+      "arm": "vaRT",
+      "start": 235.89000000000001,
+      "end": 238.98000000000002,
+      "baseline": 103.483775257,
+      "response": -12.213195392
+    },
+    {
+      "group": "S000",
+      "fly": "24",
+      "trial": "001",
+      "arm": "vaRT",
+      "start": 61.64,
+      "end": 64.73,
+      "baseline": 70.117349257,
+      "response": -33.685755231
+    },
+    {
+      "group": "S000",
+      "fly": "24",
+      "trial": "001",
+      "arm": "vaRT",
+      "start": 93.31,
+      "end": 96.4,
+      "baseline": 105.055659186,
+      "response": -44.446922168
+    },
+    {
+      "group": "S000",
+      "fly": "24",
+      "trial": "001",
+      "arm": "vaRT",
+      "start": 124.98,
+      "end": 128.07,
+      "baseline": 39.34767601,
+      "response": -6.156194932
+    },
+    {
+      "group": "S000",
+      "fly": "24",
+      "trial": "001",
+      "arm": "vaRT",
+      "start": 172.49,
+      "end": 175.58,
+      "baseline": 41.522963001,
+      "response": -27.22673926
+    },
+    {
+      "group": "S000",
+      "fly": "26",
+      "trial": "002",
+      "arm": "vaRT",
+      "start": 45.84,
+      "end": 48.93,
+      "baseline": 91.098292116,
+      "response": -42.346076208
+    },
+    {
+      "group": "S000",
+      "fly": "26",
+      "trial": "002",
+      "arm": "vaRT",
+      "start": 61.67,
+      "end": 64.77,
+      "baseline": 94.697509509,
+      "response": -53.611002654
+    },
+    {
+      "group": "S000",
+      "fly": "26",
+      "trial": "002",
+      "arm": "vaRT",
+      "start": 109.18,
+      "end": 112.27,
+      "baseline": 89.606566058,
+      "response": -51.198498184
+    },
+    {
+      "group": "S000",
+      "fly": "26",
+      "trial": "002",
+      "arm": "vaRT",
+      "start": 283.36,
+      "end": 286.45,
+      "baseline": 85.750407632,
+      "response": -33.251576974
+    },
+    {
+      "group": "S000",
+      "fly": "28",
+      "trial": "003",
+      "arm": "vaRT",
+      "start": 14.06,
+      "end": 17.150000000000002,
+      "baseline": 132.07836552,
+      "response": -74.995767427
+    },
+    {
+      "group": "S000",
+      "fly": "28",
+      "trial": "003",
+      "arm": "vaRT",
+      "start": 77.39,
+      "end": 80.49,
+      "baseline": 132.182738634,
+      "response": -44.165011888
+    },
+    {
+      "group": "S000",
+      "fly": "28",
+      "trial": "003",
+      "arm": "vaRT",
+      "start": 124.9,
+      "end": 127.99000000000001,
+      "baseline": 115.046306372,
+      "response": -51.231640699
+    },
+    {
+      "group": "S000",
+      "fly": "28",
+      "trial": "003",
+      "arm": "vaRT",
+      "start": 219.92000000000002,
+      "end": 223.01,
+      "baseline": 117.947904595,
+      "response": -24.779355904
+    },
+    {
+      "group": "S000",
+      "fly": "30",
+      "trial": "004",
+      "arm": "vaRT",
+      "start": 61.45,
+      "end": 64.54,
+      "baseline": 96.257385463,
+      "response": -23.54957491
+    },
+    {
+      "group": "S000",
+      "fly": "30",
+      "trial": "004",
+      "arm": "vaRT",
+      "start": 93.12,
+      "end": 96.21000000000001,
+      "baseline": 70.319512484,
+      "response": -21.823524215
+    },
+    {
+      "group": "S000",
+      "fly": "30",
+      "trial": "004",
+      "arm": "vaRT",
+      "start": 172.31,
+      "end": 175.39000000000001,
+      "baseline": 85.412181295,
+      "response": -24.435549709
+    },
+    {
+      "group": "S000",
+      "fly": "30",
+      "trial": "004",
+      "arm": "vaRT",
+      "start": 188.14000000000001,
+      "end": 191.23000000000002,
+      "baseline": 93.568992381,
+      "response": -32.017934758
+    },
+    {
+      "group": "S000",
+      "fly": "32",
+      "trial": "005",
+      "arm": "vaRT",
+      "start": 14.02,
+      "end": 17.1,
+      "baseline": 151.056937481,
+      "response": -27.99491356
+    },
+    {
+      "group": "S000",
+      "fly": "32",
+      "trial": "005",
+      "arm": "vaRT",
+      "start": 140.69,
+      "end": 143.78,
+      "baseline": 141.242610091,
+      "response": -33.773024392
+    },
+    {
+      "group": "S000",
+      "fly": "32",
+      "trial": "005",
+      "arm": "vaRT",
+      "start": 204.03,
+      "end": 207.12,
+      "baseline": 138.203964887,
+      "response": -35.464002
+    },
+    {
+      "group": "S000",
+      "fly": "32",
+      "trial": "005",
+      "arm": "vaRT",
+      "start": 283.2,
+      "end": 286.28000000000003,
+      "baseline": 140.851975909,
+      "response": -27.923669919
+    }
+  ]
+}
