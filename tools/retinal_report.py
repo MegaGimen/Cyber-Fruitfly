@@ -171,6 +171,7 @@ def simulate():
         for arm, tag in desc.items():
             runs = [rows[s, w, y, arm]["clips"][0] for s, w in pairs]
             q = aggregate(runs)
+            q["visits"] = sum(x["visits"] for x in runs)
             cases = []
             for s, w in pairs:
                 a, b = rows[s, w, y, arm], rows[s, w, y, "silent"]

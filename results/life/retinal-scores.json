@@ -1,0 +1,919 @@
+{
+  "stats": {
+    "high": {
+      "prior": {
+        "count": 6,
+        "hit": 1,
+        "contact": 70,
+        "rim": 0,
+        "wing": 0.01,
+        "shift": 1,
+        "fly": 0,
+        "clear": 3,
+        "sip": 2,
+        "clean": 1,
+        "visits": 1,
+        "cases": [
+          {
+            "seed": 148391,
+            "side": 1,
+            "before": 550,
+            "distance": 4.102961904346664,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 148391,
+            "side": -1,
+            "before": 550,
+            "distance": 4.218855418051205,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 64067,
+            "side": 1,
+            "before": 500,
+            "distance": 4.453091156611326,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 64067,
+            "side": -1,
+            "before": 450,
+            "distance": 3.6303126909660275,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 172933,
+            "side": 1,
+            "before": 550,
+            "distance": 4.154059375703963,
+            "positive": true,
+            "reverse": false
+          },
+          {
+            "seed": 172933,
+            "side": -1,
+            "before": 550,
+            "distance": 3.361854199757776,
+            "positive": false,
+            "reverse": false
+          }
+        ],
+        "crossed": 3,
+        "lip": 2
+      },
+      "silent": {
+        "count": 6,
+        "hit": 6,
+        "contact": 1210,
+        "rim": 0,
+        "wing": 0.8600000000000002,
+        "shift": 0,
+        "fly": 0,
+        "clear": 2,
+        "sip": 1,
+        "clean": 0,
+        "visits": 20,
+        "cases": [
+          {
+            "seed": 148391,
+            "side": 1,
+            "before": null,
+            "distance": 0.0,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 148391,
+            "side": -1,
+            "before": null,
+            "distance": 0.0,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 64067,
+            "side": 1,
+            "before": null,
+            "distance": 0.0,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 64067,
+            "side": -1,
+            "before": null,
+            "distance": 0.0,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 172933,
+            "side": 1,
+            "before": null,
+            "distance": 0.0,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 172933,
+            "side": -1,
+            "before": null,
+            "distance": 0.0,
+            "positive": false,
+            "reverse": false
+          }
+        ],
+        "crossed": 2,
+        "lip": 1
+      },
+      "intact": {
+        "count": 6,
+        "hit": 1,
+        "contact": 60,
+        "rim": 60,
+        "wing": 0,
+        "shift": 0,
+        "fly": 0,
+        "clear": 0,
+        "sip": 0,
+        "clean": 0,
+        "visits": 1,
+        "cases": [
+          {
+            "seed": 148391,
+            "side": 1,
+            "before": 600,
+            "distance": 3.3237856933141767,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 148391,
+            "side": -1,
+            "before": 500,
+            "distance": 7.867045185934552,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 64067,
+            "side": 1,
+            "before": 550,
+            "distance": 3.2168293374397408,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 64067,
+            "side": -1,
+            "before": 450,
+            "distance": 0.6005628387837528,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 172933,
+            "side": 1,
+            "before": 600,
+            "distance": 3.4339565411031336,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 172933,
+            "side": -1,
+            "before": 700,
+            "distance": 4.136892008341528,
+            "positive": false,
+            "reverse": false
+          }
+        ],
+        "crossed": 0,
+        "lip": 0
+      },
+      "fast": {
+        "count": 6,
+        "hit": 2,
+        "contact": 120,
+        "rim": 0,
+        "wing": 0,
+        "shift": 0,
+        "fly": 0,
+        "clear": 3,
+        "sip": 3,
+        "clean": 2,
+        "visits": 2,
+        "cases": [
+          {
+            "seed": 148391,
+            "side": 1,
+            "before": 550,
+            "distance": 2.757784041287679,
+            "positive": true,
+            "reverse": false
+          },
+          {
+            "seed": 148391,
+            "side": -1,
+            "before": 650,
+            "distance": 2.510218706242546,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 64067,
+            "side": 1,
+            "before": 550,
+            "distance": 2.1344323145534503,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 64067,
+            "side": -1,
+            "before": 800,
+            "distance": 0.25985222095837446,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 172933,
+            "side": 1,
+            "before": 600,
+            "distance": 2.7200042910980855,
+            "positive": true,
+            "reverse": false
+          },
+          {
+            "seed": 172933,
+            "side": -1,
+            "before": 600,
+            "distance": 1.6243298214577604,
+            "positive": false,
+            "reverse": false
+          }
+        ],
+        "crossed": 3,
+        "lip": 3
+      },
+      "fixed": {
+        "count": 6,
+        "hit": 1,
+        "contact": 60,
+        "rim": 190,
+        "wing": 0.05,
+        "shift": 0,
+        "fly": 0,
+        "clear": 3,
+        "sip": 3,
+        "clean": 3,
+        "visits": 1,
+        "cases": [
+          {
+            "seed": 148391,
+            "side": 1,
+            "before": 550,
+            "distance": 3.3546947025957516,
+            "positive": true,
+            "reverse": false
+          },
+          {
+            "seed": 148391,
+            "side": -1,
+            "before": 600,
+            "distance": 8.72535327995205,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 64067,
+            "side": 1,
+            "before": 550,
+            "distance": 2.832662852727094,
+            "positive": true,
+            "reverse": false
+          },
+          {
+            "seed": 64067,
+            "side": -1,
+            "before": 550,
+            "distance": 0.9427459208657438,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 172933,
+            "side": 1,
+            "before": 550,
+            "distance": 3.4997606203181957,
+            "positive": true,
+            "reverse": false
+          },
+          {
+            "seed": 172933,
+            "side": -1,
+            "before": 550,
+            "distance": 8.023070846274573,
+            "positive": false,
+            "reverse": false
+          }
+        ],
+        "crossed": 3,
+        "lip": 3
+      },
+      "slow": {
+        "count": 6,
+        "hit": 1,
+        "contact": 70,
+        "rim": 120,
+        "wing": 0,
+        "shift": 0,
+        "fly": 0,
+        "clear": 0,
+        "sip": 0,
+        "clean": 0,
+        "visits": 1,
+        "cases": [
+          {
+            "seed": 148391,
+            "side": 1,
+            "before": 550,
+            "distance": 3.4237092852158164,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 148391,
+            "side": -1,
+            "before": 600,
+            "distance": 7.925892415524324,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 64067,
+            "side": 1,
+            "before": 550,
+            "distance": 3.3863601293762304,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 64067,
+            "side": -1,
+            "before": 750,
+            "distance": 0.4717120123772555,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 172933,
+            "side": 1,
+            "before": 550,
+            "distance": 3.3920126627158984,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 172933,
+            "side": -1,
+            "before": 600,
+            "distance": 7.108492548517232,
+            "positive": false,
+            "reverse": false
+          }
+        ],
+        "crossed": 0,
+        "lip": 0
+      },
+      "rawSlow": {
+        "count": 6,
+        "hit": 0,
+        "contact": 0,
+        "rim": 240,
+        "wing": 0,
+        "shift": 0,
+        "fly": 0,
+        "clear": 0,
+        "sip": 0,
+        "clean": 0,
+        "visits": 0,
+        "cases": [
+          {
+            "seed": 148391,
+            "side": 1,
+            "before": 550,
+            "distance": 3.7243447468521222,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 148391,
+            "side": -1,
+            "before": 550,
+            "distance": 8.838873508451911,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 64067,
+            "side": 1,
+            "before": 550,
+            "distance": 3.4211156259362236,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 64067,
+            "side": -1,
+            "before": 550,
+            "distance": 1.586697361972345,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 172933,
+            "side": 1,
+            "before": 550,
+            "distance": 3.652995476725916,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 172933,
+            "side": -1,
+            "before": 550,
+            "distance": 8.162649247572077,
+            "positive": false,
+            "reverse": false
+          }
+        ],
+        "crossed": 0,
+        "lip": 0
+      }
+    },
+    "wide": {
+      "prior": {
+        "count": 6,
+        "hit": 1,
+        "contact": 60,
+        "rim": 0,
+        "wing": 0.07,
+        "shift": 0,
+        "fly": 0,
+        "clear": 1,
+        "sip": 1,
+        "clean": 1,
+        "visits": 1,
+        "cases": [
+          {
+            "seed": 148391,
+            "side": 1,
+            "before": 550,
+            "distance": 4.422794497685485,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 148391,
+            "side": -1,
+            "before": 550,
+            "distance": 6.750539865279591,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 64067,
+            "side": 1,
+            "before": 500,
+            "distance": 5.083011499402003,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 64067,
+            "side": -1,
+            "before": 450,
+            "distance": 3.4759019204554655,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 172933,
+            "side": 1,
+            "before": 550,
+            "distance": 4.5231241823732855,
+            "positive": true,
+            "reverse": false
+          },
+          {
+            "seed": 172933,
+            "side": -1,
+            "before": 550,
+            "distance": 6.097765991437274,
+            "positive": false,
+            "reverse": false
+          }
+        ],
+        "crossed": 1,
+        "lip": 1
+      },
+      "silent": {
+        "count": 6,
+        "hit": 6,
+        "contact": 1310,
+        "rim": 0,
+        "wing": 1.2000000000000004,
+        "shift": 0,
+        "fly": 0,
+        "clear": 0,
+        "sip": 0,
+        "clean": 0,
+        "visits": 23,
+        "cases": [
+          {
+            "seed": 148391,
+            "side": 1,
+            "before": null,
+            "distance": 0.0,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 148391,
+            "side": -1,
+            "before": null,
+            "distance": 0.0,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 64067,
+            "side": 1,
+            "before": null,
+            "distance": 0.0,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 64067,
+            "side": -1,
+            "before": null,
+            "distance": 0.0,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 172933,
+            "side": 1,
+            "before": null,
+            "distance": 0.0,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 172933,
+            "side": -1,
+            "before": null,
+            "distance": 0.0,
+            "positive": false,
+            "reverse": false
+          }
+        ],
+        "crossed": 0,
+        "lip": 0
+      },
+      "intact": {
+        "count": 6,
+        "hit": 1,
+        "contact": 60,
+        "rim": 60,
+        "wing": 0,
+        "shift": 0,
+        "fly": 0,
+        "clear": 0,
+        "sip": 0,
+        "clean": 0,
+        "visits": 1,
+        "cases": [
+          {
+            "seed": 148391,
+            "side": 1,
+            "before": 600,
+            "distance": 3.2527129742473435,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 148391,
+            "side": -1,
+            "before": 300,
+            "distance": 4.1008121961857755,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 64067,
+            "side": 1,
+            "before": 550,
+            "distance": 3.0111360549488624,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 64067,
+            "side": -1,
+            "before": 300,
+            "distance": 1.9756967053599093,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 172933,
+            "side": 1,
+            "before": 600,
+            "distance": 3.168585342356585,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 172933,
+            "side": -1,
+            "before": 300,
+            "distance": 3.2929088780423306,
+            "positive": false,
+            "reverse": false
+          }
+        ],
+        "crossed": 0,
+        "lip": 0
+      },
+      "fast": {
+        "count": 6,
+        "hit": 5,
+        "contact": 1040,
+        "rim": 0,
+        "wing": 0.6000000000000001,
+        "shift": 0,
+        "fly": 0,
+        "clear": 0,
+        "sip": 0,
+        "clean": 0,
+        "visits": 18,
+        "cases": [
+          {
+            "seed": 148391,
+            "side": 1,
+            "before": 600,
+            "distance": 2.448688149043279,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 148391,
+            "side": -1,
+            "before": 550,
+            "distance": 1.6030883188199585,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 64067,
+            "side": 1,
+            "before": 550,
+            "distance": 1.8946184893941052,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 64067,
+            "side": -1,
+            "before": 650,
+            "distance": 0.6063493096557462,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 172933,
+            "side": 1,
+            "before": 600,
+            "distance": 2.5582423139218067,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 172933,
+            "side": -1,
+            "before": 550,
+            "distance": 1.5297838402222064,
+            "positive": false,
+            "reverse": false
+          }
+        ],
+        "crossed": 0,
+        "lip": 0
+      },
+      "fixed": {
+        "count": 6,
+        "hit": 3,
+        "contact": 300,
+        "rim": 240,
+        "wing": 0.2900000000000001,
+        "shift": 0,
+        "fly": 0,
+        "clear": 0,
+        "sip": 0,
+        "clean": 0,
+        "visits": 5,
+        "cases": [
+          {
+            "seed": 148391,
+            "side": 1,
+            "before": 550,
+            "distance": 3.186251235555822,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 148391,
+            "side": -1,
+            "before": 550,
+            "distance": 8.958435217709898,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 64067,
+            "side": 1,
+            "before": 500,
+            "distance": 2.8598416507439706,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 64067,
+            "side": -1,
+            "before": 500,
+            "distance": 2.444205303172587,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 172933,
+            "side": 1,
+            "before": 550,
+            "distance": 3.1774770614602397,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 172933,
+            "side": -1,
+            "before": 550,
+            "distance": 8.222458786128271,
+            "positive": false,
+            "reverse": false
+          }
+        ],
+        "crossed": 0,
+        "lip": 0
+      },
+      "slow": {
+        "count": 6,
+        "hit": 1,
+        "contact": 70,
+        "rim": 0,
+        "wing": 0,
+        "shift": 0,
+        "fly": 0,
+        "clear": 0,
+        "sip": 0,
+        "clean": 0,
+        "visits": 1,
+        "cases": [
+          {
+            "seed": 148391,
+            "side": 1,
+            "before": 550,
+            "distance": 3.391177844764264,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 148391,
+            "side": -1,
+            "before": 600,
+            "distance": 4.942110549078399,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 64067,
+            "side": 1,
+            "before": 550,
+            "distance": 3.318981038733726,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 64067,
+            "side": -1,
+            "before": 600,
+            "distance": 0.9693487320985152,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 172933,
+            "side": 1,
+            "before": 550,
+            "distance": 3.5505564617379344,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 172933,
+            "side": -1,
+            "before": 600,
+            "distance": 4.577476692786103,
+            "positive": false,
+            "reverse": false
+          }
+        ],
+        "crossed": 0,
+        "lip": 0
+      },
+      "rawSlow": {
+        "count": 6,
+        "hit": 0,
+        "contact": 0,
+        "rim": 240,
+        "wing": 0.04,
+        "shift": 0,
+        "fly": 0,
+        "clear": 0,
+        "sip": 0,
+        "clean": 0,
+        "visits": 0,
+        "cases": [
+          {
+            "seed": 148391,
+            "side": 1,
+            "before": 550,
+            "distance": 3.7569663636478037,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 148391,
+            "side": -1,
+            "before": 550,
+            "distance": 8.93701545508656,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 64067,
+            "side": 1,
+            "before": 550,
+            "distance": 3.6979314847698297,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 64067,
+            "side": -1,
+            "before": 450,
+            "distance": 2.7539373491123578,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 172933,
+            "side": 1,
+            "before": 550,
+            "distance": 3.728934331110699,
+            "positive": false,
+            "reverse": false
+          },
+          {
+            "seed": 172933,
+            "side": -1,
+            "before": 550,
+            "distance": 8.257427702133215,
+            "positive": false,
+            "reverse": false
+          }
+        ],
+        "crossed": 0,
+        "lip": 0
+      }
+    }
+  },
+  "selected": null
+}

@@ -23,7 +23,7 @@
 | 2 | 单侧下行神经元实验 | [Fine-grained descending control of steering in walking Drosophila](https://doi.org/10.1016/j.cell.2024.08.033) | Yang HH · 2024 · Cell |
 | 2、9.5 | TwoLumps 研究 | [TwoLumps Ascending Neurons Mediate Touch-Evoked Reversal of Walking Direction in Drosophila](https://doi.org/10.1016/j.cub.2019.11.004) | Sen R · 2019 · Current Biology |
 | 2、9.5、9.48 | 后退运动回路 | [Distributed control of motor circuits for backward walking in Drosophila](https://doi.org/10.1038/s41467-020-19936-x) | Feng K · 2020 · Nature Communications |
-| 2、9.7 | 触角输入研究 | [Control of walking direction by descending and dopaminergic neurons in Drosophila](https://doi.org/10.1016/j.cub.2026.06.045) | Liessem S · 2026 · Current Biology |
+| 2、9.7、9.74 | 触角输入研究 | [Control of walking direction by descending and dopaminergic neurons in Drosophila](https://doi.org/10.1016/j.cub.2026.06.045) | Liessem S · 2026 · Current Biology |
 | 2、9.5、9.12 | Sapkal 等 | [Neural circuit mechanisms underlying context-specific halting in Drosophila](https://doi.org/10.1038/s41586-024-07854-7) | Sapkal N · 2024 · Nature |
 | 2、9.5 | 清洁相关感觉通路 | [Inhibitory circuits control leg movements during Drosophila grooming](https://doi.org/10.7554/elife.106446) | Syed DS · 2026 · eLife |
 
