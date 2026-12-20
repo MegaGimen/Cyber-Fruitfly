@@ -270,14 +270,29 @@ def main():
         "[参数和预留初态](../../../../night/freeze.json) · [试验登记](../../../../night/VALIDATION.md) · [同版短时结果](../README.md) · [原始生存批次](../../../cohort/README.md)",
         "",
         f"共 {len(rows)}/3 场结束。三个布局使用第 12 号初态。每场最多 48 个仿真小时。"
-        + ("补测的联合判据均已满足。" if ok else "跨昼夜补测未通过全部判据。" if complete else "已有个体未通过生活判据，整批无法满足全部存活要求。其余场次仍独立判读。" if not status["survived"] else "尚未确认达到全部补测判据。")
+        + (
+            "补测的联合判据均已满足。"
+            if ok
+            else "跨昼夜补测未通过全部判据。"
+            if complete
+            else "已有个体未通过生活判据，整批无法满足全部存活要求。其余场次仍独立判读。"
+            if not status["survived"]
+            else "尚未确认达到全部补测判据。"
+        )
         + "每个场地只有一个额外初态，不能把这些个体算入原来的十个初态。",
         "",
         "| 记录 | 仿真 h | 取食轮 | 饮水轮 | 存活 | 原生活判据 | 最大收支误差 | 实际秒 | CPU 秒 | 内存峰值 MiB |",
         "|---|---:|---:|---:|---|---|---:|---:|---:|---:|",
     ]
     for d in rows:
-        verdict = "通过" if d["grade"]["success"] else "、".join({"energy":"能量耗尽","short":"未满 48 小时","water":"失水"}.get(k,k) for k in d["grade"]["errors"])
+        verdict = (
+            "通过"
+            if d["grade"]["success"]
+            else "、".join(
+                {"energy": "能量耗尽", "short": "未满 48 小时", "water": "失水"}.get(k, k)
+                for k in d["grade"]["errors"]
+            )
+        )
         out.append(
             f"| [{d['id']}]({d['id']}.json) | {d['hours']:.2f} | {d['food']} | {d['water']} | {'是'if d['alive']else '否'} | {verdict} | {d['error']:.2g} | {d['seconds']:.0f} | {d['cpu']:.0f} | {d['peak']/1024:.1f} |"
         )
