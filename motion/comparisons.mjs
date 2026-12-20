@@ -8,9 +8,11 @@ import { mean } from '../motor/connect.mjs'
 import { readFile, writeFile, rename } from 'node:fs/promises'
 import assert from 'node:assert/strict'
 const args = process.argv.slice(2),
-  ground = args.includes('--ground'),
+  linked = args.includes('--linked'),
+  ground = linked || args.includes('--ground'),
   clamps = ground || args.includes('--clamps')
 const { atan2, sin, cos, abs, min, max, hypot } = Math
+const patch = linked ? (await import('./mdn.mjs')).linkLegs : null
 const rt = await loadRuntime(false)
 const options = { edges: true, rapid: true, tripod: true, scale: 1, highpass: 0.75 }
 const conditions = []
@@ -28,13 +30,22 @@ else
         for (const arm of ['occluded', 'deafferent']) conditions.push({ seed, side, form, arm })
     }
 const file = new URL(
-  '../results/life/motion-' + (ground ? 'ground' : clamps ? 'unilateral' : 'controls') + '.json',
+  '../results/life/motion-' +
+    (linked ? 'linked' : ground ? 'ground' : clamps ? 'unilateral' : 'controls') +
+    '.json',
   import.meta.url,
 )
 const round = (x) => +x.toFixed(6)
 const columns = 'k x y z yaw support rim rollUp touch bristle mdnL mdnR retreat swallowed'.split(' ')
 const steps = clamps ? 250 : 640
-const plan = { columns, options, conditions, steps, ...(ground ? { cut: { flight: true } } : {}) }
+const plan = {
+  columns,
+  options,
+  conditions,
+  steps,
+  ...(ground ? { cut: { flight: true } } : {}),
+  ...(linked ? { transfer: { gap: 1, rateScale: 35 } } : {}),
+}
 let rows = []
 if (args.includes('--resume')) {
   const { rows: previous, ...last } = JSON.parse(await readFile(file))
@@ -70,6 +81,7 @@ function trial(q) {
   if (clamps) {
     image = new Approach(options)
     b.legs = Object.assign(new VisualLegs(), b.legs, { image })
+    if (linked) patch(b, plan.transfer)
   } else {
     attach(w, options)
     image = b.legs.image
