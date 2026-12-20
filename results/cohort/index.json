@@ -3,11 +3,11 @@
   "revision": "0d53399e038a52c02ac0921f5c2f7e83ea2a89f254663c5ce45c93dbd9a7aa81",
   "tag": "cyber-adult-survival-V1",
   "stats": {
-    "hours": 302.3536583333333,
-    "seconds": 27847.864109782,
-    "cpuSeconds": 15981.674895,
+    "hours": 350.3536583333333,
+    "seconds": 31441.139670738,
+    "cpuSeconds": 17680.399423,
     "peakKiB": 199500,
-    "steps": 42944670,
+    "steps": 47385319,
     "maxError": 1.1768861440941691e-9
   },
   "complete": false,
@@ -16,10 +16,10 @@
     {
       "layout": 1,
       "total": 10,
-      "records": 1,
-      "alive": 1,
-      "pass": 1,
-      "remaining": 9
+      "records": 2,
+      "alive": 2,
+      "pass": 2,
+      "remaining": 8
     },
     {
       "layout": 2,
@@ -207,6 +207,20 @@
       "started": "2026-12-20T09:41:09.692Z",
       "finished": "2026-12-20T10:40:30.580Z",
       "wall": 3560.888
+    },
+    {
+      "id": "1-02-normal",
+      "sha256": "4f51d0f7b5c123b86bcff4d9d00acaf330892e2039140913f4530612fc7a0c45",
+      "status": "finished",
+      "hours": 48,
+      "steps": 4440649,
+      "peakKiB": 155604,
+      "seconds": 3593.275560956,
+      "cpuSeconds": 1698.724528,
+      "maxError": 8.333245204994455e-10,
+      "started": "2026-12-20T09:47:52.568Z",
+      "finished": "2026-12-20T10:48:01.057Z",
+      "wall": 3608.489
     }
   ],
   "animals": [
@@ -1189,6 +1203,114 @@
           "water": true,
           "contrast": 0,
           "latency": 25481.03
+        }
+      ]
+    },
+    {
+      "id": "1-02-normal",
+      "index": 0,
+      "control": "normal",
+      "layout": 1,
+      "seed": 3746465838,
+      "success": true,
+      "errors": [],
+      "terminal": null,
+      "elapsed": 48,
+      "meals": 9,
+      "drinks": 3,
+      "foodNL": 1333.0248130701698,
+      "waterNL": 374.3829884450913,
+      "flights": 786,
+      "air": 730.32,
+      "repeat": 785,
+      "landings": 786,
+      "longest": 18.5400000000001,
+      "slowed": 61,
+      "walls": 521.4099999996708,
+      "roof": 21.130000000000503,
+      "sleep": 13.68875,
+      "wake": 12939.720000000001,
+      "quiet": 2699.29,
+      "maxHold": 1.1500000000000008,
+      "stuck": 0.16,
+      "minWater": 0.6774408375532793,
+      "energy": 0.6418773014121477,
+      "water": 0.9280351936838686,
+      "spent": 1.7901541714890783,
+      "stroke": 0.12906915243144432,
+      "entry": 7200.07,
+      "events": [
+        {
+          "at": 0.16666666666666666,
+          "kind": "dust",
+          "motion": true,
+          "food": false,
+          "water": false,
+          "contrast": 0,
+          "latency": null
+        },
+        {
+          "at": 2,
+          "kind": "shadow",
+          "motion": true,
+          "food": true,
+          "water": false,
+          "contrast": 0.7502038373963633,
+          "latency": 8414.39
+        },
+        {
+          "at": 9,
+          "kind": "move",
+          "motion": true,
+          "food": true,
+          "water": false,
+          "contrast": 0,
+          "latency": 1783.300000000003
+        },
+        {
+          "at": 14,
+          "kind": "remove",
+          "motion": true,
+          "food": true,
+          "water": true,
+          "contrast": 0,
+          "latency": 1313.5900000000038
+        },
+        {
+          "at": 26,
+          "kind": "move",
+          "motion": true,
+          "food": true,
+          "water": false,
+          "contrast": 0,
+          "latency": 3674
+        },
+        {
+          "at": 30.033333333333335,
+          "kind": "dust",
+          "motion": true,
+          "food": false,
+          "water": false,
+          "contrast": 0,
+          "latency": null
+        },
+        {
+          "at": 33,
+          "kind": "shadow",
+          "motion": true,
+          "food": true,
+          "water": false,
+          "contrast": 0.9339374254052825,
+          "latency": 300.3899999999994
+        },
+        {
+          "at": 39,
+          "kind": "move",
+          "motion": true,
+          "food": true,
+          "water": true,
+          "contrast": 0,
+          "latency": 21727.140000000014
         }
       ]
     }
