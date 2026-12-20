@@ -2,7 +2,7 @@
 
 [实验记录](../../essay.md) · [运行方式](../../observe/WORLD.md) · [全部结果](README.md) · [书目数据](references.json)
 
-按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 269 条，包括 258 份期刊条目、6 份预印本、1 份经评议的预印本、1 份学位论文、3 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
+按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 270 条，包括 259 份期刊条目、6 份预印本、1 份经评议的预印本、1 份学位论文、3 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
 
 题录在 2026 年 12 月按原链接核对，使用了 [PubMed](https://pubmed.ncbi.nlm.nih.gov/)、[Crossref](https://www.crossref.org/)、[DataCite](https://datacite.org/)及学位论文首页。同一论文的网上首发年和卷期年份可能不同。预印本按所引用的版本标注。网站、代码仓库和另列的补充文件可从正文直接打开。此表限于本项目实际引用的资料。
 
@@ -594,3 +594,10 @@
 |---|---|---|---|
 | 9.85 | 双侧视动通路研究 | [Bilateral interactions of optic-flow sensitive neurons coordinate course control in flies](https://doi.org/10.1038/s41467-024-53173-w) | Pokusaeva VO · 2024 · Nature Communications |
 | 9.85 | 旋转与平移分离研究 | [A competitive disinhibitory network for robust optic flow processing in Drosophila](https://doi.org/10.1038/s41593-025-01948-9) | Erginkaya M · 2025 · Nature Neuroscience |
+
+## 9.90　为什么短时触觉改善未延长存活
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.90 | 果蝇飞行时的糖酵解研究 | [Flux control and excess capacity in the enzymes of glycolysis and their relationship to flight metabolism in
+                    Drosophila melanogaster](https://doi.org/10.1073/pnas.0607095104) | Eanes WF · 2006 · Proceedings of the National Academy of Sciences |
