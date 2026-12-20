@@ -2,7 +2,7 @@
 
 [实验记录](../../essay.md) · [运行方式](../../observe/WORLD.md) · [全部结果](README.md) · [书目数据](references.json)
 
-按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 255 条，包括 246 份期刊条目、5 份预印本、1 份经评议的预印本、1 份学位论文、2 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
+按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 258 条，包括 248 份期刊条目、6 份预印本、1 份经评议的预印本、1 份学位论文、2 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
 
 题录在 2026 年 12 月按原链接核对，使用了 [PubMed](https://pubmed.ncbi.nlm.nih.gov/)、[Crossref](https://www.crossref.org/)、[DataCite](https://datacite.org/)及学位论文首页。同一论文的网上首发年和卷期年份可能不同。预印本按所引用的版本标注。网站、代码仓库和另列的补充文件可从正文直接打开。此表限于本项目实际引用的资料。
 
@@ -72,7 +72,7 @@
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
 | 4.1、9.19 | 双侧嗅觉实验 | [Asymmetric neurotransmitter release enables rapid odour lateralization in Drosophila](https://doi.org/10.1038/nature11747) | Gaudry Q · 2012 · Nature |
-| 4.1、9.29 | 下行神经元记录 | [Neural circuit mechanisms for steering control in walking Drosophila](https://doi.org/10.7554/elife.102230) | Rayshubskiy A · 2025 · eLife |
+| 4.1、9.29、9.58 | 下行神经元记录 | [Neural circuit mechanisms for steering control in walking Drosophila](https://doi.org/10.7554/elife.102230) | Rayshubskiy A · 2025 · eLife |
 
 ## 4.2　加入风以后
 
@@ -550,3 +550,11 @@
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
 | 9.56 | Behnia 等 | [Processing properties of ON and OFF pathways for Drosophila motion detection](https://doi.org/10.1038/nature13427) | Behnia R · 2014 · Nature |
+
+## 9.58　把墙面明暗传给下行转向神经元
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.58 | Li 等的图 25 补充图 2 | [The connectome of the adult Drosophila mushroom body provides insights into function](https://doi.org/10.7554/elife.62576) | Li F · 2020 · eLife |
+| 9.58 | Isaacson 等的预印本 | [Small-field visual projection neurons detect translational optic flow and support walking control](https://doi.org/10.1101/2023.06.21.546024) | Isaacson MD · 2023 · bioRxiv · 预印本 |
+| 9.58 | 受体不同可改变符号 | [Network statistics of the whole-brain connectome of Drosophila](https://doi.org/10.1038/s41586-024-07968-y) | Lin A · 2024 · Nature |

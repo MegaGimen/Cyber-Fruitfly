@@ -47,7 +47,7 @@ for (const seed of [148391, 64067, 172933])
       for (const arm of ['intact', 'occluded', 'deafferent']) cases.push({ seed, side, form, arm })
     for (const arm of ['absent', 'maskedAbsent']) cases.push({ seed, side, form: 'empty', arm })
   }
-export function release(q, version) {
+export function release(q, version, instrument = null) {
   const { form, arm, side, seed } = q
   const box = screen(form, side)
   const env = ambient({ temperature: 25, windX: -8, windY: -side * 2.7 })
@@ -62,6 +62,7 @@ export function release(q, version) {
   const w = new Habitat(cfg)
   if (version === 'floor') install(w, lock.parameters)
   if (arm === 'occluded' || arm === 'maskedAbsent') mask(w)
+  const observe = instrument?.(w)
   const a = w.flies[0],
     m = a.mech,
     t = a.thorax
@@ -142,6 +143,7 @@ export function release(q, version) {
         ]
         assert.ok(p.length === columns.length && p.every(Number.isFinite))
         points.push(p.map(r))
+        observe?.(w)
         next += 50
       }
     }
