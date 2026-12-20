@@ -2,7 +2,7 @@
 
 [实验记录](../../essay.md) · [运行方式](../../observe/WORLD.md) · [全部结果](README.md) · [书目数据](references.json)
 
-按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 247 条，包括 238 份期刊条目、5 份预印本、1 份经评议的预印本、1 份学位论文、2 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
+按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 249 条，包括 240 份期刊条目、5 份预印本、1 份经评议的预印本、1 份学位论文、2 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
 
 题录在 2026 年 12 月按原链接核对，使用了 [PubMed](https://pubmed.ncbi.nlm.nih.gov/)、[Crossref](https://www.crossref.org/)、[DataCite](https://datacite.org/)及学位论文首页。同一论文的网上首发年和卷期年份可能不同。预印本按所引用的版本标注。网站、代码仓库和另列的补充文件可从正文直接打开。此表限于本项目实际引用的资料。
 
@@ -22,7 +22,7 @@
 | 2 | Pugliese 等，2026 | [Connectome simulations identify a central pattern generator for fly walking](https://doi.org/10.1038/s41586-026-11195-y) | Pugliese SM · 2026 · Nature |
 | 2 | 单侧下行神经元实验 | [Fine-grained descending control of steering in walking Drosophila](https://doi.org/10.1016/j.cell.2024.08.033) | Yang HH · 2024 · Cell |
 | 2、9.5 | TwoLumps 研究 | [TwoLumps Ascending Neurons Mediate Touch-Evoked Reversal of Walking Direction in Drosophila](https://doi.org/10.1016/j.cub.2019.11.004) | Sen R · 2019 · Current Biology |
-| 2、9.5 | 后退运动回路 | [Distributed control of motor circuits for backward walking in Drosophila](https://doi.org/10.1038/s41467-020-19936-x) | Feng K · 2020 · Nature Communications |
+| 2、9.5、9.48 | 后退运动回路 | [Distributed control of motor circuits for backward walking in Drosophila](https://doi.org/10.1038/s41467-020-19936-x) | Feng K · 2020 · Nature Communications |
 | 2、9.7 | 触角输入研究 | [Control of walking direction by descending and dopaminergic neurons in Drosophila](https://doi.org/10.1016/j.cub.2026.06.045) | Liessem S · 2026 · Current Biology |
 | 2、9.5、9.12 | Sapkal 等 | [Neural circuit mechanisms underlying context-specific halting in Drosophila](https://doi.org/10.1038/s41586-024-07854-7) | Sapkal N · 2024 · Nature |
 | 2、9.5 | 清洁相关感觉通路 | [Inhibitory circuits control leg movements during Drosophila grooming](https://doi.org/10.7554/elife.106446) | Syed DS · 2026 · eLife |
@@ -486,7 +486,7 @@
 
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
-| 9.37 | 视觉诱发的退行 | [Moonwalker Descending Neurons Mediate Visually Evoked Retreat in Drosophila](https://doi.org/10.1016/j.cub.2017.02.008) | Sen R · 2017 · Curr Biol |
+| 9.37、9.48 | 视觉诱发的退行 | [Moonwalker Descending Neurons Mediate Visually Evoked Retreat in Drosophila](https://doi.org/10.1016/j.cub.2017.02.008) | Sen R · 2017 · Curr Biol |
 
 ## 9.38　产卵器压到硬地以后怎样收回
 
@@ -512,3 +512,15 @@
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
 | 9.43 | 风与近场声音感受 | [Distinct sensory representations of wind and near-field sound in the Drosophila brain](https://doi.org/10.1038/nature07843) | Yorozu S · 2009 · Nature |
+
+## 9.48　看到障碍后能否向相反方向转身
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.48 | Wu 等，图 13 | [Visual projection neurons in the Drosophila lobula link feature detection to distinct behavioral programs](https://doi.org/10.7554/elife.21022) | Wu M · 2016 · eLife |
+
+## 9.49　四个后退下行细胞和两组后胸中继
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.49 | Lee 等，图 4 | [Cell body position of Drosophila Moonwalker Descending Neurons regulates locomotor circuit function](https://doi.org/10.1073/pnas.2618114123) | Lee K · 2026 · Proceedings of the National Academy of Sciences |

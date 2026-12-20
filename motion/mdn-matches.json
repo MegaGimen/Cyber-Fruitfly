@@ -1,0 +1,427 @@
+{
+  "source": {
+    "annotations.feather": "2177e246113e4cfbf1e7772ec37c6da1955ff22e8063d0b1f833101f99a9a3b2",
+    "neuron-properties.feather": "0c4476528906bb0a20e05e1f01e83fc2e5a582761536171ede5463669ca0b891",
+    "traced-connections.csv": "4553191e8fd0a198e3588e188b649b7cb39b0550e35d6a11d63b0cd7d8145fda"
+  },
+  "mcns": [
+    {
+      "bodyId": 10763,
+      "somaSide": "R",
+      "type": "MDN",
+      "mancBodyid": 13438.0,
+      "rootSide": null,
+      "somaNeuromere": null
+    },
+    {
+      "bodyId": 11288,
+      "somaSide": "L",
+      "type": "MDN",
+      "mancBodyid": 14419.0,
+      "rootSide": null,
+      "somaNeuromere": null
+    },
+    {
+      "bodyId": 11332,
+      "somaSide": "R",
+      "type": "MDN",
+      "mancBodyid": 14523.0,
+      "rootSide": null,
+      "somaNeuromere": null
+    },
+    {
+      "bodyId": 12348,
+      "somaSide": "L",
+      "type": "MDN",
+      "mancBodyid": 13809.0,
+      "rootSide": null,
+      "somaNeuromere": null
+    },
+    {
+      "bodyId": 800213,
+      "somaSide": "R",
+      "type": "IN12B003",
+      "mancBodyid": 10475.0,
+      "rootSide": null,
+      "somaNeuromere": "T3"
+    },
+    {
+      "bodyId": 801085,
+      "somaSide": "L",
+      "type": "IN12B003",
+      "mancBodyid": 10508.0,
+      "rootSide": null,
+      "somaNeuromere": "T3"
+    },
+    {
+      "bodyId": 801214,
+      "somaSide": "R",
+      "type": "LBL40",
+      "mancBodyid": 10994.0,
+      "rootSide": null,
+      "somaNeuromere": "T3"
+    },
+    {
+      "bodyId": 801246,
+      "somaSide": "L",
+      "type": "LBL40",
+      "mancBodyid": 11493.0,
+      "rootSide": null,
+      "somaNeuromere": "T3"
+    }
+  ],
+  "manc": [
+    {
+      "bodyId": 10475,
+      "instance": "IN12B008_T3_R",
+      "type": "IN12B008",
+      "somaNeuromere": "T3",
+      "rootSide": null,
+      "somaSide": "RHS"
+    },
+    {
+      "bodyId": 10508,
+      "instance": "IN12B008_T3_L",
+      "type": "IN12B008",
+      "somaNeuromere": "T3",
+      "rootSide": null,
+      "somaSide": "LHS"
+    },
+    {
+      "bodyId": 10994,
+      "instance": "IN07B009_T3_R",
+      "type": "IN07B009",
+      "somaNeuromere": "T3",
+      "rootSide": null,
+      "somaSide": "RHS"
+    },
+    {
+      "bodyId": 11493,
+      "instance": "IN07B009_T3_L",
+      "type": "IN07B009",
+      "somaNeuromere": "T3",
+      "rootSide": null,
+      "somaSide": "LHS"
+    },
+    {
+      "bodyId": 13438,
+      "instance": "TBD",
+      "type": "MDN",
+      "somaNeuromere": null,
+      "rootSide": "LHS",
+      "somaSide": null
+    },
+    {
+      "bodyId": 13809,
+      "instance": "TBD",
+      "type": "MDN",
+      "somaNeuromere": null,
+      "rootSide": "RHS",
+      "somaSide": null
+    },
+    {
+      "bodyId": 14419,
+      "instance": "TBD",
+      "type": "MDN",
+      "somaNeuromere": null,
+      "rootSide": "RHS",
+      "somaSide": null
+    },
+    {
+      "bodyId": 14523,
+      "instance": "TBD",
+      "type": "MDN",
+      "somaNeuromere": null,
+      "rootSide": "LHS",
+      "somaSide": null
+    }
+  ],
+  "pairs": [
+    {
+      "source": 10763,
+      "target": 800213,
+      "contacts": 92,
+      "sourceMANC": 13438,
+      "targetMANC": 10475,
+      "mancContacts": 99
+    },
+    {
+      "source": 10763,
+      "target": 801085,
+      "contacts": 0,
+      "sourceMANC": 13438,
+      "targetMANC": 10508,
+      "mancContacts": 0
+    },
+    {
+      "source": 10763,
+      "target": 801214,
+      "contacts": 0,
+      "sourceMANC": 13438,
+      "targetMANC": 10994,
+      "mancContacts": 0
+    },
+    {
+      "source": 10763,
+      "target": 801246,
+      "contacts": 129,
+      "sourceMANC": 13438,
+      "targetMANC": 11493,
+      "mancContacts": 118
+    },
+    {
+      "source": 11288,
+      "target": 800213,
+      "contacts": 0,
+      "sourceMANC": 14419,
+      "targetMANC": 10475,
+      "mancContacts": 0
+    },
+    {
+      "source": 11288,
+      "target": 801085,
+      "contacts": 98,
+      "sourceMANC": 14419,
+      "targetMANC": 10508,
+      "mancContacts": 77
+    },
+    {
+      "source": 11288,
+      "target": 801214,
+      "contacts": 121,
+      "sourceMANC": 14419,
+      "targetMANC": 10994,
+      "mancContacts": 138
+    },
+    {
+      "source": 11288,
+      "target": 801246,
+      "contacts": 0,
+      "sourceMANC": 14419,
+      "targetMANC": 11493,
+      "mancContacts": 0
+    },
+    {
+      "source": 11332,
+      "target": 800213,
+      "contacts": 148,
+      "sourceMANC": 14523,
+      "targetMANC": 10475,
+      "mancContacts": 90
+    },
+    {
+      "source": 11332,
+      "target": 801085,
+      "contacts": 0,
+      "sourceMANC": 14523,
+      "targetMANC": 10508,
+      "mancContacts": 0
+    },
+    {
+      "source": 11332,
+      "target": 801214,
+      "contacts": 0,
+      "sourceMANC": 14523,
+      "targetMANC": 10994,
+      "mancContacts": 0
+    },
+    {
+      "source": 11332,
+      "target": 801246,
+      "contacts": 117,
+      "sourceMANC": 14523,
+      "targetMANC": 11493,
+      "mancContacts": 109
+    },
+    {
+      "source": 12348,
+      "target": 800213,
+      "contacts": 0,
+      "sourceMANC": 13809,
+      "targetMANC": 10475,
+      "mancContacts": 0
+    },
+    {
+      "source": 12348,
+      "target": 801085,
+      "contacts": 112,
+      "sourceMANC": 13809,
+      "targetMANC": 10508,
+      "mancContacts": 94
+    },
+    {
+      "source": 12348,
+      "target": 801214,
+      "contacts": 96,
+      "sourceMANC": 13809,
+      "targetMANC": 10994,
+      "mancContacts": 123
+    },
+    {
+      "source": 12348,
+      "target": 801246,
+      "contacts": 0,
+      "sourceMANC": 13809,
+      "targetMANC": 11493,
+      "mancContacts": 0
+    }
+  ],
+  "allMANC": [
+    {
+      "threshold": 1,
+      "total": 966,
+      "receiving": [
+        481,
+        426,
+        25,
+        34
+      ],
+      "fraction": 0.035196687370600416
+    },
+    {
+      "threshold": 2,
+      "total": 616,
+      "receiving": [
+        296,
+        284,
+        12,
+        24
+      ],
+      "fraction": 0.03896103896103896
+    },
+    {
+      "threshold": 3,
+      "total": 450,
+      "receiving": [
+        210,
+        211,
+        10,
+        19
+      ],
+      "fraction": 0.042222222222222223
+    },
+    {
+      "threshold": 4,
+      "total": 353,
+      "receiving": [
+        153,
+        176,
+        7,
+        17
+      ],
+      "fraction": 0.04815864022662889
+    },
+    {
+      "threshold": 5,
+      "total": 301,
+      "receiving": [
+        125,
+        154,
+        7,
+        15
+      ],
+      "fraction": 0.04983388704318937
+    },
+    {
+      "threshold": 10,
+      "total": 174,
+      "receiving": [
+        63,
+        97,
+        5,
+        9
+      ],
+      "fraction": 0.05172413793103448
+    },
+    {
+      "threshold": 20,
+      "total": 81,
+      "receiving": [
+        26,
+        49,
+        2,
+        4
+      ],
+      "fraction": 0.04938271604938271
+    }
+  ],
+  "allMaleCNS": [
+    {
+      "threshold": 1,
+      "total": 1042,
+      "receiving": [
+        520,
+        426,
+        54,
+        42
+      ],
+      "fraction": 0.04030710172744722
+    },
+    {
+      "threshold": 2,
+      "total": 635,
+      "receiving": [
+        277,
+        299,
+        21,
+        38
+      ],
+      "fraction": 0.05984251968503937
+    },
+    {
+      "threshold": 3,
+      "total": 477,
+      "receiving": [
+        181,
+        253,
+        10,
+        33
+      ],
+      "fraction": 0.06918238993710692
+    },
+    {
+      "threshold": 4,
+      "total": 401,
+      "receiving": [
+        159,
+        203,
+        10,
+        29
+      ],
+      "fraction": 0.07231920199501247
+    },
+    {
+      "threshold": 5,
+      "total": 337,
+      "receiving": [
+        139,
+        164,
+        11,
+        23
+      ],
+      "fraction": 0.06824925816023739
+    },
+    {
+      "threshold": 10,
+      "total": 180,
+      "receiving": [
+        55,
+        104,
+        12,
+        9
+      ],
+      "fraction": 0.05
+    },
+    {
+      "threshold": 20,
+      "total": 102,
+      "receiving": [
+        21,
+        72,
+        4,
+        5
+      ],
+      "fraction": 0.049019607843137254
+    }
+  ]
+}

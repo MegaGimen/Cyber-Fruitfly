@@ -8,13 +8,14 @@ import { mean } from '../motor/connect.mjs'
 import { readFile, writeFile, rename } from 'node:fs/promises'
 import assert from 'node:assert/strict'
 const args = process.argv.slice(2),
-  clamps = args.includes('--clamps')
+  ground = args.includes('--ground'),
+  clamps = ground || args.includes('--clamps')
 const { atan2, sin, cos, abs, min, max, hypot } = Math
 const rt = await loadRuntime(false)
 const options = { edges: true, rapid: true, tripod: true, scale: 1, highpass: 0.75 }
 const conditions = []
 if (clamps)
-  for (const seed of [13691, 46337]) {
+  for (const seed of ground ? [13691, 46337, 29371, 72617] : [13691, 46337]) {
     conditions.push({ seed, side: 0, form: 'empty', arm: 'baseline' })
     for (const arm of ['LC16', 'MDN'])
       for (const side of [1, -1, 0]) conditions.push({ seed, side, form: 'empty', arm })
@@ -27,13 +28,13 @@ else
         for (const arm of ['occluded', 'deafferent']) conditions.push({ seed, side, form, arm })
     }
 const file = new URL(
-  '../results/life/motion-' + (clamps ? 'unilateral' : 'controls') + '.json',
+  '../results/life/motion-' + (ground ? 'ground' : clamps ? 'unilateral' : 'controls') + '.json',
   import.meta.url,
 )
 const round = (x) => +x.toFixed(6)
 const columns = 'k x y z yaw support rim rollUp touch bristle mdnL mdnR retreat swallowed'.split(' ')
 const steps = clamps ? 250 : 640
-const plan = { columns, options, conditions, steps }
+const plan = { columns, options, conditions, steps, ...(ground ? { cut: { flight: true } } : {}) }
 let rows = []
 if (args.includes('--resume')) {
   const { rows: previous, ...last } = JSON.parse(await readFile(file))
@@ -55,6 +56,7 @@ function trial(q) {
     customize(w) {
       if (clamps) {
         prepareScreen(w, 'low', 1, 'absent')
+        if (ground) w.cut.flight = true
         for (const f of w.food) f.amount = 0
       } else prepareScreen(w, form, side, arm)
     },

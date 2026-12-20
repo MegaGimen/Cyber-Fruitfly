@@ -45,3 +45,19 @@ python3 tools/motion_report.py --complete --clamps
 后一个命令要求主试验与新对照都有完整记录。核对已经发布的各组可用 `npm run test:motion`，缺失组不会算通过。
 
 [新相位的 36 场结果](../results/life/moving.md)单列。相位控制用 `node --expose-gc --max-old-space-size=94 motion/phase.mjs` 和追加 `--new` 的另一组运行，条件在[配对规则](PHASES.md)中。
+
+## 侧别与承重
+
+[单侧输入未限制飞行的结果](../results/life/laterality.md)中，刺激开始后的 0.7 秒可能大部分时间都没有站在地面。补充[抑制飞行的步行核查](GROUND.md)将姿态和足端承重同转向一起记录。没有用这些干预为自由个体选择路线。
+
+[全部一级中继](../results/life/retreat-motor.md)和[按编号跨数据集比较](../results/life/mdn.md)使用原始 MaleCNS 和 [MANC v1.0](../reproduction/README.md) 文件。只读输入，按批次解码并限制同时载入的列。第一个程序提取所有不超过一步中继的通路，第二个程序只对照有明确标注的后胸 LBL40 和 IN12B003。原运动实验没有使用新增的静态候选。
+
+```bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python3 motion/retreat_map.py --check
+python3 motion/compare_mdn.py --check
+node --max-old-space-size=86 motion/retreat-bench.mjs --check
+node --max-old-space-size=86 motion/mdn-bench.mjs --check
+python3 tools/retreat_report.py --check
+python3 tools/mdn_report.py --check
+```
