@@ -176,7 +176,7 @@
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
 | 9.1 | Card 与 Dickinson 的自由飞行实验 | [Performance trade-offs in the flight initiation ofDrosophila](https://doi.org/10.1242/jeb.012682) | Card G · 2008 · Journal of Experimental Biology |
-| 9.1 | 气味风洞研究 | [Gene Regulation and Species-Specific Evolution of Free Flight Odor Tracking in Drosophila](https://doi.org/10.1093/molbev/msx241) | Houot B · 2017 · Molecular Biology and Evolution |
+| 9.1、9.83 | 气味风洞研究 | [Gene Regulation and Species-Specific Evolution of Free Flight Odor Tracking in Drosophila](https://doi.org/10.1093/molbev/msx241) | Houot B · 2017 · Molecular Biology and Evolution |
 | 9.1、9.71 | 章鱼胺和酪胺操纵 | [Flight initiation and maintenance deficits in flies with genetically altered biogenic amine levels](https://doi.org/10.1523/JNEUROSCI.2704-07.2007) | Brembs B · 2007 · J Neurosci |
 | 9.1、9.6 | 持续飞行实验 | [Extended Flight Bouts Require Disinhibition from GABAergic Mushroom Body Neurons](https://doi.org/10.1016/j.cub.2018.11.070) | Manjila SB · 2019 · Current Biology |
 | 9.1 | 对应论文的学位论文版本 | [Neural Control and Biomechanics of Flight Initiation in Drosophila melanogaster](https://thesis.library.caltech.edu/2225/1/GCard_Thesis-revised.pdf) | Card GM · 2009 · Caltech PhD thesis · 学位论文 |
@@ -361,7 +361,7 @@
 
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
-| 9.19 | 行走风洞论文表 1 | [Elementary sensory-motor transformations underlying olfactory navigation in walking fruit-flies](https://doi.org/10.7554/elife.37815) | Álvarez-Salvado E · 2018 · Elife |
+| 9.19、9.83 | 行走风洞论文表 1 | [Elementary sensory-motor transformations underlying olfactory navigation in walking fruit-flies](https://doi.org/10.7554/elife.37815) | Álvarez-Salvado E · 2018 · Elife |
 
 ## 9.20　长时身体、口器和溶液的量纲
 
