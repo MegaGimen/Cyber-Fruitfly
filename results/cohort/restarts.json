@@ -1,0 +1,9 @@
+[
+  {
+    "observedUTC":"2026-12-20T06:40:10Z",
+    "resumedUTC":"2026-12-20T06:40:29Z",
+    "exit":143,
+    "cases":{"1-01-sweetOnly":10800000,"1-01-noWater":61200000},
+    "note":"Both workers ended during an hourly interval. Continued with the last saved state. The time for the discarded partial interval is not part of cumulative CPU seconds."
+  }
+]
