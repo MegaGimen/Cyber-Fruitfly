@@ -6,6 +6,12 @@
 
 [实时运行自主生活小室](https://megagimen.github.io/Cyber-Fruitfly/adult.html) · [逐时查看体水、能量、激素和神经活动](https://megagimen.github.io/Cyber-Fruitfly/life.html) · [两昼夜试验的全部记录](results/cohort/README.md) · [站稳与脱困](results/life/recovery.md) · [障碍后觅食](results/life/obstacles.md) · [耗尽后换源](results/habitat/refeed.md) · [求偶与产卵实验](https://megagimen.github.io/Cyber-Fruitfly/pair.html) · [生殖回路和断路记录](results/reproduction/README.md)
 
+## 移动的墙挡住果汁时
+
+[从原相位启动](https://megagimen.github.io/Cyber-Fruitfly/obstacle.html?seed=95387&phase=0) · [只把墙错开半个周期](https://megagimen.github.io/Cyber-Fruitfly/obstacle.html?seed=95387&phase=2) · [同一相位遮挡墙面](https://megagimen.github.io/Cyber-Fruitfly/obstacle.html?seed=95387&phase=2&arm=occluded)
+
+三种条件使用同一个初态。按启动后实时演算。点击下方的事件可跳到首碰、离开墙后、触唇或第一次真正咽入。按住 Shift 用方向键可以看每 0.5 ms 的关节姿态。原相位有碰撞，错开半周期的例子 3.44 秒才首次吞咽，原有回路在这个相位更早吞咽但碰过墙。这里保留[成对的成功与失败](observe/screens/README.md)，只演示相位和视觉输入能怎样改变结果。
+
 ## 观察一只成虫如何维持生活
 
 在[自主生活小室](https://megagimen.github.io/Cyber-Fruitfly/adult.html)选一个场地，按启动。浏览器在本地运行[同一份长时求解器](habitat/world.mjs)，可切换 42 个预先登记的初态，查看体水、激素、神经活动、库存和真实摄入。默认是正常供给，选双蝇可分别查看两个个体。点击「跟随」放大，左右键每次移动一个积分步。速度和视角不作用于神经。无需 CUDA。早期关节观察室仍单列，两者的[运动偏差](results/habitat/agreement.md)和[正式验收范围](SURVIVAL.md)均有记录。

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>绕行试验 · Cyber-Fruitfly</title>
+<link rel="icon" href="data:,">
+<style>/*CSS*/</style>
+</head>
+<body>
+<header>
+ <a href="./" title="观察室" aria-label="返回观察室">‹</a><h1>绕行试验</h1>
+ <select id="form" aria-label="屏障"></select>
+ <select id="arm" aria-label="神经与感官条件"></select>
+ <button id="settings">条件</button>
+</header>
+<div id="stage"><canvas id="view" aria-label="果蝇、屏障和果汁。拖动旋转，滚轮放大"></canvas></div>
+<aside id="physiology">
+ <h2>身体与激素</h2>
+ <div id="chemistry"></div>
+ <h3>运动</h3><div id="motion"></div>
+</aside>
+<aside id="neural">
+ <h2>神经活动</h2>
+ <div id="neurons"></div>
+ <h3>口器</h3><div id="mouth"></div>
+</aside>
+<div id="camera">
+ <button id="focus">跟随</button><button id="plus" aria-label="放大">＋</button><button id="minus" aria-label="缩小">−</button><button id="home" aria-label="恢复全景">⟳</button>
+</div>
+<section id="controls">
+ <div class="readout">
+   <button class="event" id="first" disabled>首碰 <b>—</b></button>
+   <button class="event" id="clear" disabled>清出 <b>—</b></button>
+   <button class="event" id="lips" disabled>触唇 <b>—</b></button>
+   <button class="event" id="sip" disabled>吞咽 <b>—</b></button>
+   <strong id="total">0.00 nL</strong>
+ </div>
+ <div class="transport">
+   <button id="play" disabled>启动</button>
+   <button id="prev" aria-label="后退一步" disabled>‹</button>
+   <button id="next" aria-label="前进一步" disabled>›</button>
+   <input type="range" min="0" max="0" step="1" value="0" id="seek" aria-label="已算出的时段" disabled>
+   <output id="time">0.0000 s</output>
+   <select id="speed" aria-label="播放速度"><option value=".1">0.1×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="5">5×</option></select>
+   <button id="reset" disabled>重置</button>
+ </div>
+ <div class="bottom">
+   <span id="message" role="status">准备关节模型…</span>
+   <label><input id="fine" type="checkbox"> 0.5 ms</label>
+   <button id="export" disabled>导出本帧</button>
+   <button id="more">说明</button>
+ </div>
+</section>
+<dialog id="configure">
+ <h2>外界条件</h2>
+ <p>切换条件会从相同初态重新释放。果蝇的动作由实时计算产生。</p>
+ <form id="pick" method="dialog">
+ <label>初态及频率<select id="seed"></select></label>
+ <label>相位增量<select id="phase"><option value="0">原始</option><option value="1">＋¼ 周期</option><option value="2">＋½ 周期</option><option value="3">＋¾ 周期</option></select></label>
+ <label>镜像<select id="side"><option value="1">果汁在上侧</option><option value="-1">果汁在下侧</option></select></label>
+ <p>镜像同时翻转食源、侧风和墙运动的方向。只改相位则只移动屏障的起始时相。</p>
+ <footer><button value="close">取消</button><button value="apply" class="accent">重置试验</button></footer>
+ </form>
+</dialog>
+<dialog id="guide">
+ <h2>看它怎样到达果汁</h2>
+ <p id="identity"></p>
+ <p>橙色是果汁，蓝色是物理屏障。启动后最多计算 6.4 秒。事件亮起后可跳到相应时刻。清出表示身体在墙远边外 1.5 mm、已脱离碰撞且恢复正立。碰撞包含墙扫到果蝇。触唇与实际咽入分开记录。图形为帮助观察而半透明。</p>
+ <p>“遮挡墙面视觉”保留实体墙、气味和刚毛输入。“原有回路”保留一般视觉，去除本次新增的视觉减速和退行支路。没有接入的读数显示为横线。有触碰后仍能吃到果汁，不能当作主动避开了碰撞。</p>
+ <p>本页计算选定的神经群与投射，未加载整个连接组。神经与激素读数间隔 10 ms，物理求解每步 0.5 ms。左右键逐步，按住 Shift 细看关节，空格启停。局部神经读数取前一完整采样，毫秒级关节位置由模拟器产生。只保存当前试验，切到后台暂停。浏览器速度因设备而异，瞬时读数可能与命令行有浮点差异。</p>
+ <p><a href="https://github.com/MegaGimen/Cyber-Fruitfly/blob/main/motion/PHASES.md" target="_blank" rel="noopener">对照条件</a> · <a href="https://github.com/MegaGimen/Cyber-Fruitfly/blob/main/results/life/moving.md" target="_blank" rel="noopener">初期 36 场记录</a> · <a href="adult.html">长时小室</a></p>
+ <details><summary>许可与来源</summary><pre>LICENSE_TEXT</pre></details>
+ <footer><button id="close" class="accent">关闭</button></footer>
+</dialog>
+<script>window.assets=/*DATA*/</script><script>/*APP*/</script>
+</body></html>

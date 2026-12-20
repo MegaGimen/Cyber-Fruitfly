@@ -7,7 +7,7 @@ const { PI, sin, cos, min, max, exp, hypot } = Math
 const pal = [0xda9554, 0xb9653c, 0x4f9cc0]
 const inks = ['#b8783b', '#af5838', '#357fa6']
 const clamp = (x, a, b) => min(b, max(a, x))
-export function viewer(canvas, mesh, lod, assets) {
+export function viewer(canvas, mesh, lod, assets, compact = false) {
   let gl = null
   try {
     gl = canvas.getContext('webgl2', { alpha: false, powerPreference: 'low-power', antialias: true })
@@ -53,7 +53,7 @@ export function viewer(canvas, mesh, lod, assets) {
     fill.position.set(-3, 3, 1.5)
     scene.add(sky, sun, fill)
     const factory = anatomy(assets.body, mesh, lod)
-    for (let i = 0; i < 2; i++) {
+    for (let i = 0; i < (compact ? 1 : 2); i++) {
       models.push(factory(scene, 'M'))
       const m = add(
         new T.RingGeometry(0.92, 1, 56),
@@ -106,17 +106,20 @@ export function viewer(canvas, mesh, lod, assets) {
     ticket = 0
     if (!frame || !spec) return
     const p = frame.flies[selected]?.pose ?? frame.flies[0].pose
-    const mobile = width <= 660
+    const mobile = width <= (compact ? 760 : 660)
     const side = mobile ? 10 : document.getElementById('physiology').getBoundingClientRect().right + 12
     const innerW = max(150, width - 2 * side),
-      innerH = max(135, height - (mobile ? 74 : 205))
-    const use = follow ? min(innerW / 9.8, innerH / 7.4) : min(innerW / 113, innerH / 82)
+      innerH = max(120, height - (compact ? 28 : mobile ? 74 : 205))
+    const spanX = compact ? max(32, 2 * Math.abs(p.x + 2) + 8) : 113
+    const spanY = compact ? max(30, 2 * Math.abs(p.y) + 9) : 82
+    const use = follow ? min(innerW / 9.8, innerH / 7.4) : min(innerW / spanX, innerH / spanY)
     const k = use * zoom
-    const x = follow ? p.x : 0,
+    const x = follow ? p.x : compact ? -2 : 0,
       y = follow ? p.y : 0,
-      z = follow ? p.z + 1.13 : 3
+      z = follow ? p.z + 1.13 : compact ? 1.32 : 3
     // Leave the bottom controls clear in both landscape and portrait layouts.
-    const offset = mobile ? -28 : width < 900 ? -5 : 42
+    const offset = compact ? 0 : mobile ? -28 : width < 900 ? -5 : 42
+    const obstacles = frame.boxes ?? spec.boxes
     const light = clamp(frame.light, 0, 1)
     if (!gl) {
       ctx.setTransform(1, 0, 0, 1, 0, 0)
@@ -129,7 +132,7 @@ export function viewer(canvas, mesh, lod, assets) {
       ctx.strokeStyle = '#71918b'
       ctx.lineWidth = 1.3 / k
       ctx.strokeRect(-52, -32, 104, 64)
-      for (const b of spec.boxes) {
+      for (const b of obstacles) {
         ctx.fillStyle = '#58858a'
         ctx.fillRect(b.left, b.bottom, b.right - b.left, b.top - b.bottom)
       }
@@ -193,19 +196,20 @@ export function viewer(canvas, mesh, lod, assets) {
     })
     for (let j = 0; j < walls.length; j++) {
       const w = walls[j],
-        b = spec.boxes[j]
+        b = obstacles[j]
       w.visible = !!b
       if (!b) continue
       w.position.set((b.left + b.right) * 0.5, (b.bottom + b.top) * 0.5, b.height * 0.5)
       w.scale.set(b.right - b.left, b.top - b.bottom, b.height)
-      w.material.opacity = follow ? 0.24 : 0.88
+      w.material.opacity = follow ? 0.24 : compact ? 0.55 : 0.88
+      if (compact) w.material.depthWrite = false
     }
     for (const q of models) q.hide()
     markers.forEach((q) => (q.visible = false))
     frame.flies.forEach(({ pose: a }, i) => {
       models[i].pose(a, frame.ms / 1000, k * 2.6, rate < 1.1 || k < 33)
       const q = markers[i]
-      q.visible = !follow || k < 18
+      q.visible = compact ? k < 10 : !follow || k < 18
       q.position.set(a.x, a.y, 1.25 + a.z)
       q.quaternion.copy(cam.quaternion)
       q.material.opacity = i === selected ? 0.93 : 0.57
@@ -283,7 +287,7 @@ export function viewer(canvas, mesh, lod, assets) {
       selected = 0
       az = 0
       zoom = 1
-      el = follow ? 0.61 : 1.15
+      el = follow ? 0.61 : compact ? 1.52 : 1.15
     },
     draw(f, i) {
       frame = f
@@ -294,7 +298,7 @@ export function viewer(canvas, mesh, lod, assets) {
       follow = on
       zoom = 1
       az = 0
-      el = on ? 0.56 : 1.15
+      el = on ? 0.56 : compact ? 1.52 : 1.15
       redraw()
     },
   }
