@@ -25,15 +25,24 @@ def export(f, text):
         f.write_text(text)
 
 
-def make_record(path, expected=None):
+def make_record(path, expected=None, supplement=None):
     data = path.read_bytes()
     if expected:
         assert sha256(data).hexdigest() == expected
     d = json.loads(data)
     assert d["status"] == "finished"
+    if supplement:
+        assert d["version"] == "floor1" and d["id"] == supplement["id"]
+        d["cfg"] = supplement["cfg"]
+        d["state"] = d["final"]
+        d["trace"] = d["book"]["trace"]
+        d["meta"] = {k: d[k] for k in ("seconds", "peakKiB")}
+        d["id"] = "life-floor-" + str(d["cfg"]["layout"])
     cfg = d["cfg"]
     ident = d["id"]
     group = "development" if ident.startswith("develop-") else cfg["control"]
+    if supplement:
+        group = "pressure"
     animals = []
     for j, a in enumerate(d["state"]["flies"]):
         samples = []
@@ -114,6 +123,18 @@ def build():
                 )
             )
         )
+    extra = base / "results/night/floor1/days"
+    audit = extra / "summary.json"
+    additional = 0
+    if audit.exists():
+        completed = {r["id"] for r in json.loads(audit.read_bytes())["rows"]}
+        for spec in json.loads((base / "night/freeze.json").read_bytes())["crossing"]:
+            if spec["id"] in completed:
+                records.append(
+                    make_record(extra / (spec["id"] + ".json"), supplement=spec)
+                )
+                additional += 1
+    assert len(records) == len(cache["runs"]) + 3 + additional
     # The first completed normal release is shown even when it failed.
     default = next(
         (r["id"] for r in records if r["group"] == "normal"),
@@ -142,7 +163,9 @@ def build():
         len(records),
         "life histories:",
         len(cache["runs"]),
-        "registered trials plus three development records",
+        "registered trials plus three development records and",
+        additional,
+        "supplementary runs",
     )
 
 
