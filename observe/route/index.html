@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>绕墙取食 · Cyber-Fruitfly</title>
+    <link rel="icon" href="data:," />
+    <style>
+      /*CSS*/
+    </style>
+  </head>
+  <body>
+    <header><a href="./">CYBER-FRUITFLY</a><span>绕墙取食</span><a href="life.html">生存记录 ↗</a></header>
+    <main>
+      <section class="controls">
+        <label
+          >起点
+          <select id="seed"></select
+        ></label>
+        <label
+          >果实侧
+          <select id="side">
+            <option value="1">+Y</option>
+            <option value="-1">−Y</option>
+          </select></label
+        >
+        <label
+          >神经条件
+          <select id="arm"></select
+        ></label>
+        <span id="trial"></span>
+      </section>
+      <section class="view">
+        <canvas id="scene" tabindex="0" aria-label="拖动旋转，滚轮缩放，左右方向键逐帧查看"></canvas>
+        <div class="top"><b>轨迹回放</b><span id="state"></span></div>
+        <div class="camera">
+          <button id="plan">俯视</button><button id="reset">复位</button
+          ><button id="closer" aria-label="放大">＋</button><button id="far" aria-label="缩小">−</button>
+        </div>
+        <div class="instruments">
+          <div>
+            <small>接触与摄入</small>
+            <div>触唇 <b id="lip"></b></div>
+            <div>实吞 <b id="food"></b></div>
+            <div>高度 <b id="height"></b></div>
+          </div>
+          <div>
+            <small>神经活动</small>
+            <div>OA <b id="oa"></b></div>
+            <div>DNp15 左 <b id="left"></b></div>
+            <div>DNp15 右 <b id="right"></b></div>
+          </div>
+        </div>
+        <div class="legend"><i></i>飞行段<i></i>其余轨迹<i></i>果实<i></i>高墙</div>
+      </section>
+      <section class="player">
+        <div class="rail">
+          <input type="range" id="seek" min="0" max="1" step="1" value="0" aria-label="采样帧" />
+        </div>
+        <div class="transport">
+          <button id="back" aria-label="上一帧">←</button><button id="play">播放</button
+          ><button id="next" aria-label="下一帧">→</button>
+          <output id="time"></output>
+          <select id="speed" aria-label="播放倍速">
+            <option value=".5">0.5×</option>
+            <option value="1">1×</option>
+            <option selected value="4">4×</option>
+            <option value="10">10×</option>
+          </select>
+          <span id="status" role="status"></span>
+        </div>
+        <div id="markers"></div>
+      </section>
+      <p id="summary"></p>
+      <footer>
+        拖动旋转，滚轮缩放。← → 单步，空格播放。按记录的时间戳显示，每约 100 ms
+        一帧，额外记录关键事件。位置和偏航来自仿真，虫体符号放大显示，不含逐翼姿态。神经读数为模型活动量。<a
+          id="raw"
+          >原始读数</a
+        >
+        · <a href="https://github.com/MegaGimen/Cyber-Fruitfly/blob/main/optomotor/FIELD.md">实验方案</a>
+      </footer>
+    </main>
+    <script>
+      const catalog=/*DATA*/;
+    </script>
+    <script>
+      /*SCRIPT*/
+    </script>
+  </body>
+</html>

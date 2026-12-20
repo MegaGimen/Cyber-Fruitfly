@@ -73,6 +73,7 @@ more = [
 ]
 fmt = lambda t: "—" if t is None else f"{t/1000:.2f}"
 winners = set()
+after = []
 for j, r in enumerate(d["records"]):
     assert {k: r[k] for k in plan[j]} == plan[j]
     s, q, k = r["seed"], r["side"], r["arm"]
@@ -150,6 +151,17 @@ for j, r in enumerate(d["records"]):
             and stop < e["land"] <= r["sip"]
         ):
             wins.append(e)
+    if wins and field:
+        last = wins[-1]
+        extra = sum(last["land"] < v["start"] * 1000 < r["sip"] for v in r["events"])
+        land = by[last["land"]]
+        dist = math.hypot(land[1] - 6, land[2] - q * 3.2)
+        before = by[r["sip"]]
+        delay = (r["sip"] - last["land"]) / 1000
+        url = f"https://megagimen.github.io/Cyber-Fruitfly/flight-food.html?seed={s}&side={q}&arm={k}&s={last['pass']/1000:.2f}"
+        after.append(
+            f"| [{s}，{q}，{names[k]}]({url}) | {dist:.2f} | {delay:.2f} | {extra} | {(before[8]-by[last['pass']][8])/1000:.2f} | {before[9]-by[last['pass']][9]:.2f} |"
+        )
     if wins and s in new and k == main:
         winners.add(s)
     g = "early" if s in old else k
@@ -207,6 +219,17 @@ if field:
         lines.append(
             f"| {label} | {mean(x['flightMS'] for x in z)/1000:.2f} | {mean(x['totalTurn'] for x in z)/math.tau:.2f} | {mean(x['up'] for x in z):.2f} | {sum(x['far'] is not None for x in z)} |"
         )
+if field and after:
+    lines += [
+        "",
+        "## 清出后如何到达食物",
+        "",
+        "这是核对成功样本后增加的描述，不用于改变事前判据。按摄食前最后一次合格清出计算，离果心为该段落地时身体中心的水平距离，果面半径 4.9 mm。外壁和翅接触从清出到初次实吞统计。即使完成事件链也可能在落地后走动或再次飞行。",
+        "",
+        "| 回放 | 离果心 mm | 落地至初吞 s | 额外离地 | 外壁 s | 等效翅接触量 |",
+        "|---|---:|---:|---:|---:|---:|",
+        *after,
+    ]
 text = "\n".join(lines) + "\n"
 if "--check" in sys.argv:
     assert (out / (slug + ".md")).read_text() == text
