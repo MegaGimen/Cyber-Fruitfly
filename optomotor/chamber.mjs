@@ -152,6 +152,7 @@ if (process.argv.includes('--resume')) {
 }
 for (const q of plan.slice(records.length)) {
   const r = run(q)
+  if (q.arm === 'noCord') assert.ok(r.rows.some((x) => x[18] + x[19] > 0))
   records.push(r)
   await writeFile(path.pathname + '.part', JSON.stringify({ tag, columns, plan, records }) + '\n')
   await rename(path.pathname + '.part', path)

@@ -115,7 +115,7 @@ export function attach(w, blocks = {}) {
   connect(f, slip)
   let prev = w.ms
   f.afferents = (s, l, cut) => {
-    slip.image(s.stripe, (w.ms - prev) * 0.001, { ...blocks, blind: cut.blind || !w.light })
+    slip.image(s.stripe, (w.ms - prev) * 0.001, { ...blocks, blind: cut.blind || w.light === 0 })
     prev = w.ms
     read(s, l, cut)
   }
