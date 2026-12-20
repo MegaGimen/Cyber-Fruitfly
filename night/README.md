@@ -66,3 +66,5 @@ python3 tools/validation_report.py --regression --check
 ```
 
 [首轮独立复核](../results/night/round1/)仍保留 46/64 的失败结果。看同一个体所有起飞和接触记录可以判断中途未落地、真正复飞与同段着陆。新增的地面气动力估算会在单独版本中检验。旧的三个额外跨昼夜初态只在完成短时验证后启用，不能拿它们填补 G2 的原始分母。
+
+[三个额外存档的复算](../results/night/round1/matched.md)保留了两个高频短跳时段和一个静息时段。原版重算至下一条采样，逐字段核对。省去重新计算最初几十小时的做法只限自己生成的本机存档，不能下载不明来源的 Node 状态树。检查公开记录用 `python3 tools/night_matched.py --check`。

@@ -8,7 +8,10 @@ import { daytime } from '../physiology/sleep.mjs'
 import { saveTree, restoreTree } from '../observe/world/checkpoint.mjs'
 import { signature } from './validation.mjs'
 import { opponent } from './model/opponent.mjs'
-import locked from './freeze.json' with { type: 'json' }
+import first from './freeze.json' with { type: 'json' }
+import floor from '../wake/registration.json' with { type: 'json' }
+import { seal } from '../wake/validate.mjs'
+import { install as installPressure } from '../wake/field.mjs'
 import { readFile, writeFile, mkdir, rename, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -20,10 +23,14 @@ const hour = H * 1000,
   end = 48 * hour
 const sha = (x) => createHash('sha256').update(x).digest('hex')
 const code = sha(await readFile(new URL('./extended.mjs', import.meta.url)))
-assert.deepEqual(locked.hashes, await signature())
+const floorTest = process.argv.includes('--floor')
+const locked = floorTest ? { ...floor, params: floor.parameters, crossing: first.crossing } : first
+if (floorTest) assert.deepEqual(floor, await seal())
+else assert.deepEqual(locked.hashes, await signature())
+const assemble = floorTest ? installPressure : opponent
 const idOf = (spec) => sha(JSON.stringify([locked.tag, locked.hashes, locked.params, code, spec]))
 function build(spec) {
-  const w = opponent(new Habitat(structuredClone(spec.cfg)), locked.params)
+  const w = assemble(new Habitat(structuredClone(spec.cfg)), locked.params)
   return {
     w,
     book: {
@@ -215,6 +222,7 @@ async function run(spec) {
     terminal: new Date().toISOString(),
     grade: grade(final),
     final,
+    surface: a.mech.floorField ? { ...a.mech.floorField } : undefined,
     book: b,
   }
   await atomic(out, JSON.stringify(result) + '\n')
@@ -236,7 +244,7 @@ async function verify() {
     console.log('Resumed', spec.id, ex.w.steps)
   }
 }
-const args = process.argv.slice(2)
+const args = process.argv.slice(2).filter((v) => v !== '--floor')
 if (args.includes('--check')) await verify()
 else {
   assert.ok(args.length > 0)

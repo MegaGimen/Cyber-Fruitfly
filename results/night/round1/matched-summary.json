@@ -1,0 +1,140 @@
+{
+  "1-03-normal": {
+    "historical": {
+      "sustained": 53,
+      "landings": 53,
+      "legs": 0,
+      "slowing": 5,
+      "resolved": 0,
+      "short": 35,
+      "peak": 261.6577323666688,
+      "awakeMS": 300000,
+      "contactMS": 23570
+    },
+    "intact": {
+      "sustained": 12,
+      "landings": 12,
+      "legs": 12,
+      "slowing": 11,
+      "resolved": 11,
+      "short": 0,
+      "peak": 18.696108074468647,
+      "awakeMS": 300000,
+      "contactMS": 4990
+    },
+    "noCoupling": {
+      "sustained": 9,
+      "landings": 9,
+      "legs": 9,
+      "slowing": 0,
+      "resolved": 0,
+      "short": 0,
+      "peak": 202.6897527633708,
+      "awakeMS": 177880,
+      "contactMS": 3890
+    },
+    "light": {
+      "sustained": 14,
+      "landings": 13,
+      "legs": 13,
+      "slowing": 13,
+      "resolved": 13,
+      "short": 0,
+      "peak": 6.671787918957678,
+      "awakeMS": 300000,
+      "contactMS": 510
+    }
+  },
+  "2-01-normal": {
+    "historical": {
+      "sustained": 49,
+      "landings": 49,
+      "legs": 0,
+      "slowing": 2,
+      "resolved": 0,
+      "short": 33,
+      "peak": 263.02997457673837,
+      "awakeMS": 300000,
+      "contactMS": 23130
+    },
+    "intact": {
+      "sustained": 4,
+      "landings": 4,
+      "legs": 4,
+      "slowing": 4,
+      "resolved": 4,
+      "short": 0,
+      "peak": 13.92368767600513,
+      "awakeMS": 245000,
+      "contactMS": 2080
+    },
+    "noCoupling": {
+      "sustained": 15,
+      "landings": 14,
+      "legs": 14,
+      "slowing": 0,
+      "resolved": 0,
+      "short": 0,
+      "peak": 212.62063243462453,
+      "awakeMS": 300000,
+      "contactMS": 4870
+    },
+    "light": {
+      "sustained": 2,
+      "landings": 2,
+      "legs": 2,
+      "slowing": 2,
+      "resolved": 2,
+      "short": 0,
+      "peak": 5.08355231497144,
+      "awakeMS": 232000,
+      "contactMS": 70
+    }
+  },
+  "3-02-normal": {
+    "historical": {
+      "sustained": 0,
+      "landings": 0,
+      "legs": 0,
+      "slowing": 0,
+      "resolved": 0,
+      "short": 0,
+      "peak": null,
+      "awakeMS": 0,
+      "contactMS": 0
+    },
+    "intact": {
+      "sustained": 0,
+      "landings": 0,
+      "legs": 0,
+      "slowing": 0,
+      "resolved": 0,
+      "short": 0,
+      "peak": null,
+      "awakeMS": 0,
+      "contactMS": 0
+    },
+    "noCoupling": {
+      "sustained": 0,
+      "landings": 0,
+      "legs": 0,
+      "slowing": 0,
+      "resolved": 0,
+      "short": 0,
+      "peak": null,
+      "awakeMS": 0,
+      "contactMS": 0
+    },
+    "light": {
+      "sustained": 0,
+      "landings": 0,
+      "legs": 0,
+      "slowing": 0,
+      "resolved": 0,
+      "short": 0,
+      "peak": null,
+      "awakeMS": 0,
+      "contactMS": 0
+    }
+  }
+}

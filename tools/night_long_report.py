@@ -7,6 +7,9 @@ from validation_report import verify_hashes
 root = Path(__file__).resolve().parents[1]
 read = lambda f: json.loads(f.read_bytes())
 lock = read(root / "night/freeze.json")
+if "--floor" in sys.argv:
+    second = read(root / "wake/registration.json")
+    lock = dict(second, crossing=lock["crossing"])
 folder = root / "results/night" / lock["tag"] / "days"
 code = hashlib.sha256((root / "night/extended.mjs").read_bytes()).hexdigest()
 
@@ -18,6 +21,10 @@ def lit(seconds):
 def inspect(spec, d):
     assert d["version"] == lock["tag"] and d["id"] == spec["id"] and d["code"] == code
     assert d["peakKiB"] > 0 and d["cpu"] > 0 and d["seconds"] > 0
+    if "--floor" in sys.argv:
+        h = d["surface"]
+        assert abs(h["workNJ"] - h["returnedNJ"] + h["lostNJ"]) < 1e-4
+        assert h["maxExtra"] >= 0 and 0 <= h["wake"] <= 1
     report = d["book"]
     final = d["final"]
     assert final["ms"] == d["ms"] == sum(report["stats"])
@@ -223,7 +230,16 @@ def main():
         )
         + "\n",
     )
-    write("README.md", "\n".join(out) + "\n")
+    text = "\n".join(out) + "\n"
+    if "--floor" in sys.argv:
+        text = text.replace(
+            "[参数和预留初态](../../../../night/freeze.json)",
+            "[预留初态](../../../../night/freeze.json) · [本轮参数](../../../../wake/registration.json)",
+        ).replace(
+            "tools/night_long_report.py --complete",
+            "tools/night_long_report.py --floor --complete",
+        )
+    write("README.md", text)
     print("Extended", len(rows), "complete", complete, "met", ok, status)
 
 
