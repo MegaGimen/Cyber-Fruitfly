@@ -72,7 +72,7 @@
 | 编号 | 状态 | 达到基本完成还要证明什么 |
 |---|---|---|
 | G1 长时运行 | ☑ **基本完成（长时模式，24.25 小时）** · [活动续算](results/habitat/restart-active.json)跨进程 42,585 步一致，另有[开销与失水死亡](results/habitat/)、[关节短窗](results/life/checkpoint.json) | 连续运行跨昼夜，记录仿真时间、真实耗时、内存、异常值、能量和水分误差。断点恢复保留神经、身体、记忆、激素与随机状态，并与连续运行比对。 |
-| G2 无人干预生存 | ☐ 进行中 · [冻结参数](results/cohort/frozen.json)和[逐场结果](results/cohort/README.md) | 执行下方同一套整合实验并公开完整结果。所有关键行为必须在同一配置中共存，不能为每项切换到最有利的控制器。 |
+| G2 无人干预生存 | ☐ 进行中 · [冻结参数](results/cohort/frozen.json)和[逐场结果](results/cohort/README.md)、[交互时间轴](https://megagimen.github.io/Cyber-Fruitfly/life.html) | 执行下方同一套整合实验并公开完整结果。所有关键行为必须在同一配置中共存，不能为每项切换到最有利的控制器。 |
 
 ## 跨昼夜整合试验
 

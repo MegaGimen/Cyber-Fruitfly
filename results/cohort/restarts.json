@@ -1,9 +1,22 @@
 [
   {
-    "observedUTC":"2026-12-20T06:40:10Z",
-    "resumedUTC":"2026-12-20T06:40:29Z",
-    "exit":143,
-    "cases":{"1-01-sweetOnly":10800000,"1-01-noWater":61200000},
-    "note":"Both workers ended during an hourly interval. Continued with the last saved state. The time for the discarded partial interval is not part of cumulative CPU seconds."
+    "observedUTC": "2026-12-20T06:40:10Z",
+    "resumedUTC": "2026-12-20T06:40:29Z",
+    "exit": 143,
+    "cases": {
+      "1-01-sweetOnly": 10800000,
+      "1-01-noWater": 61200000
+    },
+    "note": "Both workers ended during an hourly interval. Continued with the last saved state. The time for the discarded partial interval is not part of cumulative CPU seconds."
+  },
+  {
+    "observedUTC": "2026-12-20T07:40:15Z",
+    "resumedUTC": "2026-12-20T07:40:33Z",
+    "exit": 143,
+    "cases": {
+      "3-01-noWater": 10800000,
+      "2-01-noWater": 115200000
+    },
+    "note": "Resume from last complete hourly state after termination. Saved CPU seconds exclude work done since the previous checkpoint."
   }
 ]

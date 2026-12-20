@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <meta name="theme-color" content="#f4f6f1">
+ <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23076151'/%3E%3Cpath fill='white' d='M16 5a4 4 0 1 0 0 8a4 4 0 0 0 0-8M16 12Q6 9 5 21T16 12Q26 9 27 21T16 12M14 13L16 27L18 13Z'/%3E%3C/svg%3E">
+ <title>生存记录 · Cyber-Fruitfly</title>
+ <style>*{box-sizing:border-box} [hidden]{display:none!important}
+:root{
+ --ink:#193936;--muted:#506d66;--line:#d4e1d9;--page:#eff3ee;--accent:#076151;--food:#af661b;--water:#2877aa;
+ color:var(--ink);background:var(--page);font-family:Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif; font-size:14px;font-variant-numeric:tabular-nums
+}
+body{margin:0;min-height:100vh;background:radial-gradient(100% 580px at 20% 0,#e1ede3,transparent)}
+header,main{width:min(1160px,94vw);margin:auto}
+header,.toolbar,.controls,.heading,.legend,.scrub,.readings,.meters,.footnote,.links,.brand,.legend span,summary,.event{display:flex;align-items:center}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+header{height:68px;border-bottom:1px solid #c4d4c9;gap:17px}
+.brand{font-size:17px;font-weight:700;color:var(--ink);gap:9px}.brand svg{background:#14624f;color:#fcfdf9;padding:2px;border-radius:9px}
+.pageName{padding-left:18px;border-left:1px solid #adc5b7;line-height:1.15;font-size:16px;letter-spacing:.03em;font-weight:500}
+.muted,.hint,.fineprint,.heading span,.footnote,.controls>label,.legend,.readings,.meters span{color:var(--muted)}
+.home{margin-left:auto;font-size:13px}
+main{padding-bottom:38px}
+.toolbar,.heading,.footnote,.readings{justify-content:space-between}
+.toolbar{gap:10px;min-height:72px;position:relative}
+.controls,.legend,.scrub,.readings,.links{gap:12px}
+button,select,input{font:inherit;color:inherit;cursor:pointer;min-width:0}
+select{border:1px solid #ccdbd0;background:#fcfdfb;border-radius:9px;padding:7px 8px;font-weight:500}
+select:hover,button:hover:not(:disabled){border-color:#91b0a4;background:#f4faf5}
+button{border:1px solid var(--line);border-radius:9px;background:#fff}
+button:disabled{cursor:default;opacity:.38}
+:focus-visible{outline:3px solid #419e91;outline-offset:3px}
+summary{font-size:13px;cursor:pointer;gap:7px}
+summary::-webkit-details-marker{display:none}.chev{font-size:18px;line-height:.6;margin-top:-4px}
+details[open] .chev{transform:rotate(180deg);margin-top:4px}
+.popover{position:absolute;right:0;top:86%;background:white;border-radius:14px;padding:18px;width:min(345px,100%);z-index:5;border:1px solid var(--line);box-shadow:0 15px 46px #19393625;font-size:13px}
+.popover p{line-height:1.7;color:var(--muted)}
+.group{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
+.group span{font-size:12px;white-space:nowrap}
+.blocks{display:flex;gap:4px}.blocks i{width:11px;height:15px;border-radius:3px;background:#e2e8e4}
+.blocks i.yes{background:#127562}.blocks i.no{background:#c56f50}
+.grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(340px,1fr);gap:14px;align-items:stretch}
+.grid.small{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:rgba(255,255,253,.93);border:1px solid #d6e2d9;border-radius:18px;min-width:0;padding:20px 22px;box-shadow:0 2px 3px #244f3f04}
+.heading{gap:8px;min-height:26px}
+h1,h2{font-weight:670;letter-spacing:.02em;font-size:16px;line-height:1.25;margin:0}
+.heading span{font-size:12px}.heading .pill{padding:4px 9px;background:#e6efe9;border-radius:7px;color:#16624f;font-weight:600}
+.heading .pill.lost{background:#f9ede5;color:#994724}.heading .pill.neutral{color:#4e6964;background:#f0f2ed}
+.legend{flex-wrap:wrap;gap:8px 17px;margin-top:13px;font-size:12px;line-height:1.35}
+.legend span{gap:6px;white-space:nowrap}
+.legend i{width:9px;height:9px;background:var(--mark);border-radius:50%;flex:none}
+.legend b{font-size:14px;font-weight:620;color:var(--ink)}
+.legend.big{gap:10px 28px;margin:12px 0 11px;font-size:13px}.legend.big b{font-size:23px;letter-spacing:-.03em}
+.legend.big span{gap:8px}.plot{width:100%;height:160px;touch-action:pan-y;position:relative;cursor:crosshair}
+.plot svg,#enclosure svg{width:100%;height:100%;display:block;overflow:visible}
+.plot text,#enclosure text{font-family:inherit}.plot text{font-size:11px;fill:#55736c}.plot .cursor{stroke:#2e514c;stroke-width:1.3;stroke-dasharray:3 2}
+.band{margin-top:2px}.band .plot{height:28px;touch-action:pan-y}
+.scrub{margin-top:7px}
+.scrub button{font-size:23px;width:32px;height:32px;display:grid;place-content:center;line-height:1;padding-bottom:4px;flex:none}
+.scrub input{flex:1;margin-inline:0;accent-color:var(--accent);width:100%;height:29px}
+.scrub output{font-family:ui-monospace,SFMono-Regular,monospace;font-size:14px;min-width:77px;text-align:right;font-weight:600}
+.legend.compact{font-size:11px;margin-top:10px;gap:6px 14px}.compact span i{border-radius:2px}.sunkey{--mark:#f8eccc}.nightkey{--mark:#d6e6ec}.mealkey{--mark:var(--food)}.drinkkey{--mark:var(--water)}
+.legend .hint{margin-left:auto}.hint,.fineprint,.footnote{font-size:12px;line-height:1.6}
+.arena{display:flex;flex-direction:column}
+#enclosure{flex:1;display:grid;place-content:center;min-height:190px;border-radius:12px;overflow:hidden;margin:13px 0 10px;position:relative;background:#e8efec}
+#enclosure svg{position:absolute;inset:0}
+.readings{font-size:12px;white-space:nowrap;gap:6px}.readings b{color:var(--ink);font-weight:570}
+p.hint{font-size:11px;margin:8px 0 0}
+.meters{margin:14px 0;padding:17px 10px;text-align:center}
+.meters>div{flex:1;border-left:1px solid var(--line);display:grid;gap:4px}
+.meters>div:first-child{border:0}
+.meters span{font-size:12px}.meters strong{font-size:20px;font-weight:570;letter-spacing:-.02em}
+.meters small{font-size:12px;margin-left:3px;letter-spacing:0;font-weight:400}
+.small .plot{height:93px;margin-top:13px}
+.small .card{padding-bottom:15px}
+.activity{margin:14px 0 12px}
+.activity select{font-size:12px;padding:5px 7px}
+.activity p.hint{font-size:12px;line-height:1.5}
+#entries{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:5px 8px;max-height:230px;overflow-y:auto;scrollbar-color:#bacfc1 transparent}
+.event{padding:10px 11px;gap:12px;text-align:left;border-radius:9px;background:#f9faf7;border-color:transparent;font-size:13px}
+.event .what{font-weight:580;color:var(--key,#264f46)}.event .when{color:#486860;font-family:ui-monospace,monospace;font-size:12px}
+.event .meta{margin-left:auto;font-size:12px;text-align:right;color:var(--muted)}
+.event[aria-current=true]{background:#e7f4eb;border-color:#8dad9c}
+.footnote{flex-wrap:wrap;gap:7px 20px;margin:18px 3px 5px}.footnote strong{color:var(--ink);margin-right:8px}.fineprint{margin:5px 3px}
+#message{max-width:680px;line-height:1.85}
+@media(max-width:950px){
+ .grid{grid-template-columns:minmax(0,1.55fr) minmax(305px,1fr)}.card{padding:17px}.legend{gap:6px 11px}.legend.compact{gap:6px 9px}
+ .readings{font-size:11px}.legend.big b{font-size:21px}.scrub{gap:8px}
+ .compact span.hint{display:none}
+}
+@media(max-width:780px){
+ .grid,.grid.small{grid-template-columns:1fr;gap:10px}.meters{margin:10px 0}
+ .toolbar{flex-wrap:wrap;min-height:auto;margin:13px 0}.controls{flex:1;gap:7px}.controls>label{display:none}
+ .controls #run{flex:1;max-width:315px}.toolbar details{margin-left:auto}.popover{top:110%}
+ #enclosure{aspect-ratio:1.72;min-height:0;max-height:330px;flex:auto}
+ .readings{font-size:12px}#entries{grid-template-columns:1fr}.heading{min-height:24px}
+ .meters strong{font-size:16px}.meters span{font-size:11px}
+}
+@media(max-width:540px){
+ header,main{width:calc(100% - 24px)}header{height:54px;gap:10px}.home{font-size:12px}
+ .brand{font-size:15px;gap:6px}.brand svg{width:26px;height:26px}.pageName{font-size:14px;padding-left:11px}
+ .toolbar,.controls,summary{font-size:12px}.toolbar{gap:7px}.controls{min-width:205px}.controls #run{min-width:150px}
+ summary{font-size:11px}.card{padding:14px;border-radius:14px}.small .card{padding-bottom:10px}
+ .heading span{font-size:11px}.legend.big{margin:10px 0 7px;gap:8px 19px}.legend.big b{font-size:20px}.legend i{width:7px;height:7px}
+ .plot{height:135px}.legend.big span{gap:6px}.scrub output{font-size:13px;min-width:65px}.small .legend{font-size:11px}
+ .small .legend b{font-size:13px}.event{gap:9px;padding:10px 8px}.meters{padding:12px 3px}
+ .meters small{font-size:10px;margin-left:1px}.meters span{font-size:10px}.meters strong{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+
+.resultnote{font-size:13px;line-height:1.6;padding:.68em 1em;background:#f8eede;border:1px solid #ebd7bd;margin:0 0 14px;border-radius:11px;color:#73491d}
+@media(max-width:390px){.heading .pill{font-size:10px}}
+</style>
+</head>
+<body>
+ <header>
+  <a class="brand" href="./" aria-label="返回数字果蝇观察室"><svg width="29" height="29" viewBox="0 0 32 32" aria-hidden="true"><g transform="rotate(28 16 16)" fill="currentColor"><ellipse cx="16" cy="8" rx="5" ry="4"/><ellipse cx="16" cy="17" rx="3" ry="8"/><path d="M12 12Q6 11 4 21C2 31 11 26 12 12M20 12Q26 11 28 21C30 31 21 26 20 12" opacity=".6"/><path d="M13 8L8 3m11 5 5-5M16 13l-8-3m8 3 8-3" stroke="currentColor" fill="none" stroke-linecap="round" stroke-width="1.5"/></g></svg>数字果蝇</a>
+  <div class="pageName">生存记录</div>
+  <a class="muted home" href="./">返回观察室</a>
+ </header>
+ <main>
+  <div class="toolbar">
+   <div class="controls">
+    <label for="run">实验</label><select id="run"></select>
+    <select id="animal" aria-label="观察个体" hidden><option value="0">个体 A</option><option value="1">个体 B</option></select>
+   </div>
+   <details id="overview">
+    <summary><span id="cohort"></span><span aria-hidden="true" class="chev">⌄</span></summary>
+    <div class="popover"><h2>正式试验</h2><div id="matrix"></div><p>每个场地的正常组各 10 只。至少 8 只通过全部条件才达标。剥夺、共处和开发记录另计。</p><a href="https://github.com/MegaGimen/Cyber-Fruitfly/tree/main/results/cohort" target="_blank" rel="noopener">查看逐场判定 ↗</a></div>
+   </details>
+  </div>
+  <p role="alert" id="message">正在载入样本…</p>
+  <div id="workspace" hidden>
+   <p class="resultnote" id="detail" hidden></p>
+   <div class="grid">
+    <section class="card reserves">
+     <div class="heading"><h1>体内储备</h1><span class="pill" id="endpoint"></span></div>
+     <div id="values" class="legend big"></div>
+     <div id="mainplot" class="plot" aria-label="能量与水分随时间变化"></div>
+     <div class="band"><div id="eventmarks" class="plot"></div></div>
+     <div class="scrub"><button id="minus" aria-label="上一个样本">‹</button><input id="time" type="range" min="0" step="1" value="0" aria-label="选择仿真时刻"><button id="plus" aria-label="下一个样本">›</button><output for="time" id="clock"></output></div>
+     <div class="legend compact"><span class="sunkey"><i></i>亮期</span><span class="nightkey"><i></i>暗期</span><span class="mealkey"><i></i>取食</span><span class="drinkkey"><i></i>饮水</span><span class="hint">← → 逐样本</span></div>
+    </section>
+    <section class="card arena">
+     <div class="heading"><h2>场地俯视</h2><span id="light"></span></div>
+     <div id="enclosure"></div>
+     <div class="readings"><span>气温 <b id="temp"></b></span><span>相对湿度 <b id="rh"></b></span><span>高度 <b id="z"></b></span></div>
+     <p class="hint">小点是前 30 分钟的采样位置，间隔中没有轨迹数据。</p>
+    </section>
+   </div>
+   <section class="meters card" aria-label="截至当前样本的累计读数">
+    <div><span>已吞食液</span><strong id="food"></strong></div><div><span>已吞纯水</span><strong id="water"></strong></div>
+    <div><span>已起飞</span><strong id="flights"></strong></div><div><span>休息累计</span><strong id="rest"></strong></div>
+    <div><span>路程</span><strong id="distance"></strong></div>
+   </section>
+   <div class="grid small">
+    <section class="card"><div class="heading"><h2>激素信号</h2><span>归一化</span></div><div class="legend" id="hormones"></div><div id="hormoneplot" class="plot" aria-label="激素历史"></div></section>
+    <section class="card"><div class="heading"><h2>神经活动</h2><span>模型读数</span></div><div class="legend" id="neural"></div><div id="nerveplot" class="plot" aria-label="神经历史"></div></section>
+   </div>
+   <section class="card activity"><div class="heading"><h2>摄入和环境变化</h2><label for="eventtype"><select id="eventtype"><option value="all">全部记录</option><option value="feed">摄入</option><option value="stimulus">外界刺激</option></select></label></div>
+    <p class="hint">选择记录跳至随后第一个可用样本。标记和列表使用摄入发生的实际时间。</p><div id="entries"></div>
+   </section>
+   <div class="footnote"><div><strong id="scope"></strong><span id="resource"></span></div><div class="links"><a id="source" rel="noopener" target="_blank">原始数据 ↗</a><a href="https://github.com/MegaGimen/Cyber-Fruitfly/blob/main/habitat/PROTOCOL.md" rel="noopener" target="_blank">实验方法 ↗</a></div></div>
+   <p class="fineprint">来自独立长时模型的实测记录。每 5 分钟采样一次，另保留终点。图中连线仅供读数。食液也能补充体水，独立饮水只统计无糖水源。图中调质和神经信号为相对量，未测定真实浓度或全脑脉冲。每轮至少 1 nL，两轮同类摄入需相隔至少 60 秒。</p>
+  </div>
+ </main>
+ <script type="module">const manifest={"records":[{"id":"1-01-noFood","group":"noFood","layout":1,"count":1,"source":"results/cohort/1-01-noFood.json","hash":"4cd59d7f5492","seed":3823080969},{"id":"1-01-noWater","group":"noWater","layout":1,"count":1,"source":"results/cohort/1-01-noWater.json","hash":"61db699358ef","seed":3823080969},{"id":"1-01-sweetOnly","group":"sweetOnly","layout":1,"count":1,"source":"results/cohort/1-01-sweetOnly.json","hash":"239ecc06794d","seed":3823080969},{"id":"2-01-noFood","group":"noFood","layout":2,"count":1,"source":"results/cohort/2-01-noFood.json","hash":"9625c5623e1c","seed":3266373331},{"id":"2-01-sweetOnly","group":"sweetOnly","layout":2,"count":1,"source":"results/cohort/2-01-sweetOnly.json","hash":"eb96d614f54d","seed":3266373331},{"id":"develop-119531-normal-0d53399e","group":"development","layout":0,"count":1,"source":"results/habitat/development/develop-119531-normal-0d53399e.json","hash":"d5ed78f160cd","seed":119531},{"id":"develop-119531-normal-a8a2a243","group":"development","layout":0,"count":1,"source":"results/habitat/development/develop-119531-normal-a8a2a243.json","hash":"584fd9640212","seed":119531},{"id":"develop-119531-normal-918e5252","group":"development","layout":0,"count":1,"source":"results/habitat/development/develop-119531-normal-918e5252.json","hash":"a20fa43f3e48","seed":119531}],"default":"develop-119531-normal-0d53399e","groups":[{"layout":1,"total":10,"records":0,"alive":0,"pass":0,"remaining":10},{"layout":2,"total":10,"records":0,"alive":0,"pass":0,"remaining":10},{"layout":3,"total":10,"records":0,"alive":0,"pass":0,"remaining":10}],"complete":false,"passed":false,"count":5,"total":42,"revision":"7168eac"};
+ // The exported page reads measured samples only. Never run the live
+// controls, advance a world or interpolate a position in this page.
+const $ = (q) => document.getElementById(q)
+const { min, max, round, abs } = Math
+const colors = {
+  e: '#08705b',
+  w: '#2877aa',
+  ak: '#a04c27',
+  i: '#316aa0',
+  itp: '#8967a4',
+  hunger: '#a26619',
+  mn: '#a24d7b',
+  NPFR: '#0b807e',
+  food: '#b5681c',
+  water: '#277bab',
+}
+const names = {
+  e: '能量',
+  w: '体水',
+  ak: 'AKH',
+  i: '胰岛素样',
+  itp: 'ITP',
+  hunger: '饥饿',
+  mn: '口器驱动',
+  NPFR: '求水增益',
+}
+const labels = {
+  normal: '正常供给',
+  noFood: '无食物',
+  noWater: '无独立水源',
+  sweetOnly: '甜液无热量',
+  shared: '两只共处',
+  development: '开发预试',
+}
+const death = { water: '失水死亡', energy: '能量耗尽', heat: '热损伤' }
+const runs = manifest.records
+const byID = new Map(runs.map((x) => [x.id, x]))
+const url = new URL(location.href)
+const chosen = byID.get(url.searchParams.get('run')) ?? byID.get(manifest.default)
+const order = ['normal', 'noFood', 'noWater', 'sweetOnly', 'shared', 'development']
+const trialName = (r) => {
+  if (r.group === 'development')
+    return { '0d53399e': '局部湿度', a8a2a243: '分段唤醒', '918e5252': '早期整合' }[r.id.split('-').at(-1)]
+  return '场地 ' + r.layout + (r.group === 'normal' ? ' · 第 ' + Number(r.id.split('-')[1]) + ' 只' : '')
+}
+const text = (id, value) => ($(id).textContent = value)
+const numeric = (id, number, unit) => ($(id).innerHTML = number + '<small>' + unit + '</small>')
+const pct = (v) => (100 * v).toFixed(1) + '%'
+const pad = (n) => String(n).padStart(2, '0')
+function clock(sec) {
+  sec = round(sec)
+  return [Math.floor(sec / 3600), Math.floor(sec / 60) % 60, sec % 60].map(pad).join(':')
+}
+function firstAt(time) {
+  let lo = 0,
+    hi = data.length - 1
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1
+    if (data[mid].sec < time) lo = mid + 1
+    else hi = mid
+  }
+  return lo
+}
+for (const group of order) {
+  const children = runs.filter((r) => r.group === group)
+  if (!children.length) continue
+  const section = document.createElement('optgroup')
+  section.label = labels[group]
+  for (const r of children) section.append(new Option(labels[group] + ' · ' + trialName(r), r.id))
+  $('run').append(section)
+}
+$('run').value = chosen.id
+text('cohort', manifest.count + ' / ' + manifest.total + ' 场已完成')
+for (const g of manifest.groups) {
+  const d = document.createElement('div')
+  d.className = 'group'
+  d.innerHTML =
+    '<span>场地 ' +
+    g.layout +
+    '</span><div class="blocks">' +
+    Array.from(
+      { length: g.total },
+      (_, i) => '<i class="' + (i < g.pass ? 'yes' : i < g.records ? 'no' : '') + '"></i>',
+    ).join('') +
+    '</div><span>' +
+    g.pass +
+    ' 通过 · ' +
+    (10 - g.records) +
+    ' 待验</span>'
+  $('matrix').append(d)
+}
+const drawSpec = [
+  ['mainplot', 'values', ['e', 'w']],
+  ['hormoneplot', 'hormones', ['ak', 'i', 'itp']],
+  ['nerveplot', 'neural', ['hunger', 'mn', 'NPFR']],
+]
+let trial = null,
+  body = 0,
+  raw = null,
+  current = null,
+  data = [],
+  at = 0,
+  end = 0,
+  drawings = [],
+  loadNumber = 0,
+  abort = null
+const element = (tag, attributes, inner = '') =>
+  '<' +
+  tag +
+  ' ' +
+  Object.entries(attributes)
+    .map(([k, v]) => k + '="' + v + '"')
+    .join(' ') +
+  '>' +
+  inner +
+  '</' +
+  tag +
+  '>'
+const svg = (width, height, inner) =>
+  element('svg', { viewBox: '0 0 ' + width + ' ' + height, role: 'img' }, inner)
+const line = (x1, y1, x2, y2, stroke, width = 1, extra = {}) =>
+  element('line', { x1, x2, y1, y2, stroke, 'stroke-width': width, ...extra })
+const circle = (cx, cy, r, fill, extra = {}) => element('circle', { cx, cy, r, fill, ...extra })
+const rect = (x, y, width, height, fill, extra = {}) =>
+  element('rect', { x, y, width, height, fill, ...extra })
+const label = (x, y, value, attrs = {}) => element('text', { x, y, 'text-anchor': 'middle', ...attrs }, value)
+function draw(id, lines = [], events = false) {
+  const node = $(id),
+    width = node.clientWidth,
+    height = node.clientHeight
+  if (!width || !height) return
+  const x0 = 34,
+    y0 = 6,
+    x1 = width - 12,
+    y1 = height - 20
+  const X = (t) => x0 + ((x1 - x0) * t) / end,
+    Y = (v) => y1 - (y1 - y0) * min(1, max(0, v))
+  let str = ''
+  if (events) {
+    for (const [k, name] of ['food', 'water'].entries()) {
+      const y = 7 + 12 * k
+      str += label(x0 - 10, y + 3, k ? '水' : '食', { 'text-anchor': 'end' }) + line(x0, y, x1, y, '#dbe7df')
+      for (const e of current.entries.filter((m) => m.kind === name)) {
+        const start = X(e.at),
+          stop = X(e.end)
+        const title = element('title', {}, clock(e.at) + ' · ' + e.nl.toFixed(2) + ' nL')
+        str += element(
+          'rect',
+          {
+            x: start - 1.5,
+            y: y - 4,
+            width: max(3, stop - start + 2),
+            height: 8,
+            rx: 1.4,
+            fill: colors[name],
+            opacity: e.nl >= 1 ? 0.95 : 0.35,
+          },
+          title,
+        )
+      }
+    }
+  } else {
+    // The stripes are derived from the measured light field. The
+    // following sample marks the start of the next segment.
+    let start = 0
+    for (let i = 1; i < data.length; i++)
+      if (data[i].light !== data[start].light || i === data.length - 1) {
+        str += rect(
+          X(data[start].sec),
+          y0,
+          X(data[i].sec) - X(data[start].sec),
+          y1 - y0,
+          data[start].light ? '#fbf6e8' : '#e7f0f4',
+        )
+        start = i
+      }
+    for (const n of [0, 0.5, 1]) {
+      str += line(x0, Y(n), x1, Y(n), '#d5ded7', 0.8)
+      str += label(x0 - 6, Y(n) + 4, lines.includes('e') ? n * 100 + '%' : String(n), {
+        'text-anchor': 'end',
+      })
+    }
+    const intervals = [0.5, 1, 2, 3, 4, 6, 8, 12, 24]
+    const step = (intervals.find((i) => end / (i * 3600) <= (x1 - x0) / 52) ?? 24) * 3600
+    for (let t = 0; t <= end; t += step) {
+      const x = X(t)
+      if (t > 0 && X(end) - x < 32 && end !== t) continue
+      str += label(x, height - 4, t / 3600 + 'h') + line(x, y1, x, y1 + 3, '#98afa6')
+    }
+    for (const event of raw.events) {
+      if (event.at >= end || !['move', 'remove', 'shadow'].includes(event.type)) continue
+      str += line(X(event.at), y0, X(event.at), y1, '#adc0b9', 1, { 'stroke-dasharray': '2 4' })
+    }
+    for (const key of lines) {
+      const path = data
+        .map((f, j) => (j ? 'L' : 'M') + X(f.sec).toFixed(2) + ' ' + Y(f[key]).toFixed(2))
+        .join('')
+      str += element('path', {
+        d: path,
+        stroke: colors[key],
+        'stroke-width': id === 'mainplot' ? 2.25 : 1.65,
+        'stroke-linejoin': 'round',
+        'stroke-linecap': 'round',
+        fill: 'none',
+      })
+    }
+  }
+  str += line(0, events ? 1 : y0, 0, events ? 24 : y1, '#1d4a48', 1, { class: 'cursor' })
+  for (const k of lines)
+    str += circle(0, 0, 3.4, colors[k], { 'data-k': k, stroke: '#fff', 'stroke-width': 1.5 })
+  node.innerHTML = svg(width, height, str)
+  drawings.push({
+    X,
+    Y,
+    cursor: node.querySelector('.cursor'),
+    dots: Array.from(node.querySelectorAll('circle')),
+  })
+  const move = (e) => {
+    const px = e.clientX - node.getBoundingClientRect().left
+    const t = max(0, min(end, ((px - x0) * end) / (x1 - x0)))
+    const q = firstAt(t)
+    select(q && abs(data[q - 1].sec - t) < abs(data[q].sec - t) ? q - 1 : q)
+  }
+  node.onpointerdown = (e) => {
+    if (e.button !== 0) return
+    node.setPointerCapture(e.pointerId)
+    move(e)
+  }
+  node.onpointermove = (e) => {
+    if (node.hasPointerCapture(e.pointerId)) move(e)
+  }
+}
+function redraw() {
+  if (!data.length || $('workspace').hidden) return
+  drawings = []
+  for (const [node, legend, keys] of drawSpec) {
+    $(legend).innerHTML = keys
+      .map(
+        (k) =>
+          '<span style="--mark:' + colors[k] + '"><i></i>' + names[k] + '<b id="v_' + k + '"></b></span>',
+      )
+      .join('')
+    draw(node, keys)
+  }
+  draw('eventmarks', [], true)
+  select(at)
+}
+function position(now) {
+  const X = (x) => 260 + x * 5,
+    Y = (y) => 160 - y * 5
+  const night = !now.light
+  const ink = night ? '#e0f1ec' : '#123c35'
+  const ground = night ? '#16333c' : '#ebf1eb'
+  let h = rect(0, 0, 520, 320, ground)
+  for (let i = -50; i <= 50; i += 10)
+    for (let j = -30; j <= 30; j += 10) h += circle(X(i), Y(j), 1.2, ink, { opacity: 0.16 })
+  for (const b of raw.boxes) {
+    const y = Y(b.top),
+      x = X(b.left)
+    h += rect(x, y, (b.right - b.left) * 5, (b.top - b.bottom) * 5, night ? '#90a9ab' : '#91a89c', { rx: 1 })
+  }
+  const amounts = raw.stock[at]
+  raw.sources.forEach((f, i) => {
+    if (f.initial <= 0) return
+    let x = f.x,
+      y = f.y
+    for (const o of raw.events)
+      if (o.type === 'move' && o.index === i && o.at < now.sec) {
+        x = o.x
+        y = o.y
+      }
+    const available = amounts[i] > 1e-7
+    const paint = f.pure ? '#4498c5' : '#d99445'
+    h += circle(X(x), Y(y), f.r * 5, paint, {
+      'fill-opacity': available ? 0.27 : 0.02,
+      stroke: paint,
+      'stroke-width': 1.8,
+      'stroke-dasharray': available ? 'none' : '5 4',
+    })
+    h += label(X(x), Y(y) + 6, available ? (f.pure ? '水' : f.protein ? '糖+' : '糖') : '空', {
+      fill: ink,
+      'font-size': 17,
+      'font-weight': 650,
+    })
+  })
+  for (let j = max(0, at - 6); j < at; j++)
+    h += circle(X(data[j].x), Y(data[j].y), 3.9, ink, { opacity: 0.15 + 0.07 * (6 - at + j) })
+  raw.animals.forEach((a, j) => {
+    if (j === body) return
+    const f = a.samples[at],
+      x = X(f[raw.columns.indexOf('x')]),
+      y = Y(f[raw.columns.indexOf('y')])
+    h +=
+      circle(x, y, 6, ink, { opacity: 0.4 }) +
+      label(x > 477 ? x - 15 : x + 15, y + 5, j ? 'B' : 'A', { fill: ink, 'font-size': 15 })
+  })
+  const x = X(now.x),
+    y = Y(now.y)
+  h += circle(x, y, 12, 'none', { stroke: ink, 'stroke-width': 2, opacity: 0.55 })
+  if (now.alive) h += circle(x, y, 6, ink, { stroke: ground, 'stroke-width': 1.5 })
+  else h += line(x - 6, y - 6, x + 6, y + 6, ink, 3) + line(x + 6, y - 6, x - 6, y + 6, ink, 3)
+  h +=
+    line(15, 299, 65, 299, ink, 1.7) +
+    line(15, 295, 15, 303, ink, 1.7) +
+    line(65, 295, 65, 303, ink, 1.7) +
+    label(96, 303, '10 mm', { fill: ink, 'font-size': 14 })
+  const enclosure = $('enclosure')
+  enclosure.style.background = ground
+  enclosure.innerHTML = svg(520, 320, h)
+  enclosure.setAttribute('aria-label', '位置 x ' + now.x.toFixed(1) + '，y ' + now.y.toFixed(1) + ' 毫米')
+}
+function select(n) {
+  if (!data.length) return
+  at = max(0, min(data.length - 1, n))
+  const s = data[at]
+  $('time').value = at
+  $('time').setAttribute('aria-valuetext', clock(s.sec))
+  $('minus').disabled = at === 0
+  $('plus').disabled = at === data.length - 1
+  text('clock', clock(s.sec))
+  for (const [k, v] of Object.entries(names))
+    text('v_' + k, s[k] == null ? '—' : k === 'e' || k === 'w' ? pct(s[k]) : s[k].toFixed(2))
+  for (const { X, Y, cursor, dots } of drawings) {
+    const x = X(s.sec)
+    cursor.setAttribute('transform', 'translate(' + x + ' 0)')
+    for (const p of dots) {
+      p.setAttribute('cx', x)
+      p.setAttribute('cy', Y(s[p.dataset.k]))
+    }
+  }
+  numeric('food', s.consumed.toFixed(1), 'nL')
+  numeric('water', s.drank.toFixed(1), 'nL')
+  numeric('flights', s.flights, '次')
+  numeric('rest', (s.slept / 3600).toFixed(2), 'h')
+  numeric('distance', (s.dist / 1000).toFixed(1), 'm')
+  text(
+    'light',
+    (s.light ? '亮期' : '暗期') +
+      ' · ' +
+      (s.alive ? (s.awake > 0.8 ? '清醒' : s.awake < 0.2 ? '低唤醒' : '过渡') : '死亡'),
+  )
+  text('temp', s.T.toFixed(1) + '°C')
+  text('rh', pct(s.RH / 100))
+  text('z', s.z.toFixed(1) + ' mm')
+  position(s)
+  for (const e of $('entries').querySelectorAll('button'))
+    e.setAttribute('aria-current', String(Number(e.dataset.tick) === at))
+  url.searchParams.set('run', trial.id)
+  url.searchParams.set('fly', body)
+  url.searchParams.set('s', s.sec)
+  clearTimeout(select.timer)
+  select.timer = setTimeout(() => history.replaceState(null, '', url), 120)
+}
+function eventList() {
+  const parent = $('entries')
+  parent.replaceChildren()
+  const filter = $('eventtype').value
+  const terms = { move: '移位', shadow: '阴影', remove: '移除', dust: '落尘' }
+  const events = []
+  if (filter !== 'stimulus') events.push(...current.entries)
+  if (filter !== 'feed')
+    events.push(
+      ...raw.events.filter(
+        (e) =>
+          e.at < end &&
+          e.at < (current.at ?? Infinity) &&
+          (e.index == null || raw.sources[e.index].initial > 0),
+      ),
+    )
+  events.sort((a, b) => a.at - b.at)
+  for (const e of events) {
+    const food = e.kind === 'food'
+    const what = e.kind ? (food ? '取食' : '饮水') : terms[e.type]
+    const name = e.index != null ? ['第一处食液', '第二处食液', '水源'][e.index] : ''
+    const detail = e.kind
+      ? e.nl.toFixed(2) + ' nL · ' + (e.end - e.at).toFixed(1) + ' s' + (e.nl < 1 ? ' · 微量' : '')
+      : name
+    const b = document.createElement('button')
+    b.className = 'event'
+    b.style.setProperty('--key', colors[e.kind] ?? '#426459')
+    b.dataset.tick = firstAt(e.at)
+    b.innerHTML =
+      '<span class="when">' +
+      clock(e.at) +
+      '</span><span class="what">' +
+      what +
+      '</span><span class="meta">' +
+      detail +
+      '</span>'
+    b.addEventListener('click', () => {
+      select(Number(b.dataset.tick))
+      $('mainplot').scrollIntoView({ block: 'nearest' })
+    })
+    parent.append(b)
+  }
+  if (!events.length) text('entries', '此项没有事件。')
+}
+function render(index, seconds) {
+  body = max(0, min(raw.animals.length - 1, Number.isInteger(index) ? index : 0))
+  current = raw.animals[body]
+  data = current.samples.map((a) => Object.fromEntries(raw.columns.map((k, j) => [k, a[j]])))
+  end = data.at(-1).sec
+  $('time').max = data.length - 1
+  $('animal').hidden = raw.animals.length < 2
+  $('animal').value = String(body)
+  const terminal = current.death
+  const badge = $('endpoint')
+  badge.className =
+    'pill' + (terminal ? ' lost' : trial.group !== 'normal' || !current.passed ? ' neutral' : '')
+  const outcome = terminal
+    ? (death[terminal] ?? '终止')
+    : trial.group === 'normal'
+      ? current.passed
+        ? '通过'
+        : '条件未全达成'
+      : '到时存活'
+  const reasons = {
+    food: '取食不足两轮',
+    waterSessions: '独立饮水不足两轮',
+    sleepWake: '缺少完整的睡眠与唤醒记录',
+    jam: '持续触墙或受阻',
+    replenishment: '第二天资源改变后未能补给',
+    challenge: '未观察到对阴影的完整反应',
+    unpaid: '代谢支出缺失',
+    conservation: '物质收支异常',
+  }
+  const denied = current.errors.map((k) => reasons[k]).filter(Boolean)
+  $('detail').hidden = trial.group !== 'normal' || !denied.length
+  text('detail', '整合判据未满足 · ' + denied.join('、'))
+  text('endpoint', '终点 · ' + outcome + ' · ' + ((current.at ?? end) / 3600).toFixed(2) + ' h')
+  $('source').href = 'https://github.com/MegaGimen/Cyber-Fruitfly/blob/main/' + trial.source
+  text('scope', trial.group === 'development' ? '开发预试 · 不计入正式成绩' : '冻结版本 ' + manifest.revision)
+  text(
+    'resource',
+    '种子 ' +
+      raw.seed +
+      ' · ' +
+      raw.steps.toLocaleString('en-US') +
+      ' 步 · 有效耗时 ' +
+      (raw.seconds / 60).toFixed(1) +
+      ' 分钟 · 峰值 ' +
+      Math.round(raw.peak / 1024) +
+      ' MiB',
+  )
+  $('message').hidden = true
+  $('workspace').hidden = false
+  at = firstAt(seconds ?? end)
+  eventList()
+  redraw()
+}
+async function openRun(r, j = 0, seconds = null) {
+  clearTimeout(select.timer)
+  const token = ++loadNumber
+  abort?.abort()
+  abort = new AbortController()
+  trial = r
+  $('workspace').hidden = true
+  $('message').hidden = false
+  text('message', '正在载入样本…')
+  try {
+    const result = await fetch('./life/' + r.id + '.json?v=' + r.hash, { signal: abort.signal })
+    if (!result.ok) throw new Error(String(result.status))
+    const d = await result.json()
+    if (token !== loadNumber) return
+    if (d.id !== r.id || !d.animals.length) throw new Error('试验编号不一致')
+    raw = d
+    render(j, seconds)
+  } catch (e) {
+    if (token === loadNumber) {
+      console.error(e)
+      text('message', '此记录暂时无法载入。请选择另一场或刷新页面。')
+    }
+  }
+}
+$('time').addEventListener('input', (e) => select(Number(e.target.value)))
+$('minus').addEventListener('click', () => select(at - 1))
+$('plus').addEventListener('click', () => select(at + 1))
+$('eventtype').addEventListener('change', () => {
+  eventList()
+  select(at)
+})
+$('run').addEventListener('change', (e) => openRun(byID.get(e.target.value)))
+$('animal').addEventListener('change', (e) => render(Number(e.target.value), data[at].sec))
+window.addEventListener('keydown', (e) => {
+  if (
+    !e.key.startsWith('Arrow') ||
+    e.altKey ||
+    e.ctrlKey ||
+    e.metaKey ||
+    e.target.tagName === 'SELECT' ||
+    $('workspace').hidden
+  )
+    return
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+    e.preventDefault()
+    select(at + (e.key === 'ArrowRight' ? 1 : -1))
+  }
+})
+document.addEventListener('click', (e) => {
+  if (!$('overview').contains(e.target)) $('overview').open = false
+})
+let frame
+window.addEventListener('resize', () => {
+  cancelAnimationFrame(frame)
+  frame = requestAnimationFrame(redraw)
+})
+const offset = url.searchParams.get('s')
+openRun(
+  chosen,
+  Number(url.searchParams.get('fly')),
+  offset != null && Number.isFinite(Number(offset)) ? Number(offset) : null,
+)
+</script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <meta name="theme-color" content="#f4f6f1">
+ <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23076151'/%3E%3Cpath fill='white' d='M16 5a4 4 0 1 0 0 8a4 4 0 0 0 0-8M16 12Q6 9 5 21T16 12Q26 9 27 21T16 12M14 13L16 27L18 13Z'/%3E%3C/svg%3E">
+ <title>生存记录 · Cyber-Fruitfly</title>
+ <style>/*STYLE*/</style>
+</head>
+<body>
+ <header>
+  <a class="brand" href="./" aria-label="返回数字果蝇观察室"><svg width="29" height="29" viewBox="0 0 32 32" aria-hidden="true"><g transform="rotate(28 16 16)" fill="currentColor"><ellipse cx="16" cy="8" rx="5" ry="4"/><ellipse cx="16" cy="17" rx="3" ry="8"/><path d="M12 12Q6 11 4 21C2 31 11 26 12 12M20 12Q26 11 28 21C30 31 21 26 20 12" opacity=".6"/><path d="M13 8L8 3m11 5 5-5M16 13l-8-3m8 3 8-3" stroke="currentColor" fill="none" stroke-linecap="round" stroke-width="1.5"/></g></svg>数字果蝇</a>
+  <div class="pageName">生存记录</div>
+  <a class="muted home" href="./">返回观察室</a>
+ </header>
+ <main>
+  <div class="toolbar">
+   <div class="controls">
+    <label for="run">实验</label><select id="run"></select>
+    <select id="animal" aria-label="观察个体" hidden><option value="0">个体 A</option><option value="1">个体 B</option></select>
+   </div>
+   <details id="overview">
+    <summary><span id="cohort"></span><span aria-hidden="true" class="chev">⌄</span></summary>
+    <div class="popover"><h2>正式试验</h2><div id="matrix"></div><p>每个场地的正常组各 10 只。至少 8 只通过全部条件才达标。剥夺、共处和开发记录另计。</p><a href="https://github.com/MegaGimen/Cyber-Fruitfly/tree/main/results/cohort" target="_blank" rel="noopener">查看逐场判定 ↗</a></div>
+   </details>
+  </div>
+  <p role="alert" id="message">正在载入样本…</p>
+  <div id="workspace" hidden>
+   <p class="resultnote" id="detail" hidden></p>
+   <div class="grid">
+    <section class="card reserves">
+     <div class="heading"><h1>体内储备</h1><span class="pill" id="endpoint"></span></div>
+     <div id="values" class="legend big"></div>
+     <div id="mainplot" class="plot" aria-label="能量与水分随时间变化"></div>
+     <div class="band"><div id="eventmarks" class="plot"></div></div>
+     <div class="scrub"><button id="minus" aria-label="上一个样本">‹</button><input id="time" type="range" min="0" step="1" value="0" aria-label="选择仿真时刻"><button id="plus" aria-label="下一个样本">›</button><output for="time" id="clock"></output></div>
+     <div class="legend compact"><span class="sunkey"><i></i>亮期</span><span class="nightkey"><i></i>暗期</span><span class="mealkey"><i></i>取食</span><span class="drinkkey"><i></i>饮水</span><span class="hint">← → 逐样本</span></div>
+    </section>
+    <section class="card arena">
+     <div class="heading"><h2>场地俯视</h2><span id="light"></span></div>
+     <div id="enclosure"></div>
+     <div class="readings"><span>气温 <b id="temp"></b></span><span>相对湿度 <b id="rh"></b></span><span>高度 <b id="z"></b></span></div>
+     <p class="hint">小点是前 30 分钟的采样位置，间隔中没有轨迹数据。</p>
+    </section>
+   </div>
+   <section class="meters card" aria-label="截至当前样本的累计读数">
+    <div><span>已吞食液</span><strong id="food"></strong></div><div><span>已吞纯水</span><strong id="water"></strong></div>
+    <div><span>已起飞</span><strong id="flights"></strong></div><div><span>休息累计</span><strong id="rest"></strong></div>
+    <div><span>路程</span><strong id="distance"></strong></div>
+   </section>
+   <div class="grid small">
+    <section class="card"><div class="heading"><h2>激素信号</h2><span>归一化</span></div><div class="legend" id="hormones"></div><div id="hormoneplot" class="plot" aria-label="激素历史"></div></section>
+    <section class="card"><div class="heading"><h2>神经活动</h2><span>模型读数</span></div><div class="legend" id="neural"></div><div id="nerveplot" class="plot" aria-label="神经历史"></div></section>
+   </div>
+   <section class="card activity"><div class="heading"><h2>摄入和环境变化</h2><label for="eventtype"><select id="eventtype"><option value="all">全部记录</option><option value="feed">摄入</option><option value="stimulus">外界刺激</option></select></label></div>
+    <p class="hint">选择记录跳至随后第一个可用样本。标记和列表使用摄入发生的实际时间。</p><div id="entries"></div>
+   </section>
+   <div class="footnote"><div><strong id="scope"></strong><span id="resource"></span></div><div class="links"><a id="source" rel="noopener" target="_blank">原始数据 ↗</a><a href="https://github.com/MegaGimen/Cyber-Fruitfly/blob/main/habitat/PROTOCOL.md" rel="noopener" target="_blank">实验方法 ↗</a></div></div>
+   <p class="fineprint">来自独立长时模型的实测记录。每 5 分钟采样一次，另保留终点。图中连线仅供读数。食液也能补充体水，独立饮水只统计无糖水源。图中调质和神经信号为相对量，未测定真实浓度或全脑脉冲。每轮至少 1 nL，两轮同类摄入需相隔至少 60 秒。</p>
+  </div>
+ </main>
+ <script type="module">const manifest=/*MANIFEST*/;
+ /*APP*/</script>
+</body>
+</html>
