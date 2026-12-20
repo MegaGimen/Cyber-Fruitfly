@@ -2,7 +2,7 @@
 
 [实验记录](../../essay.md) · [运行方式](../../observe/WORLD.md) · [全部结果](README.md) · [书目数据](references.json)
 
-按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 211 条，包括 204 份期刊条目、4 份预印本、1 份经评议的预印本、1 份学位论文、1 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
+按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 241 条，包括 232 份期刊条目、5 份预印本、1 份经评议的预印本、1 份学位论文、2 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
 
 题录在 2026 年 12 月按原链接核对，使用了 [PubMed](https://pubmed.ncbi.nlm.nih.gov/)、[Crossref](https://www.crossref.org/)、[DataCite](https://datacite.org/)及学位论文首页。同一论文的网上首发年和卷期年份可能不同。预印本按所引用的版本标注。网站、代码仓库和另列的补充文件可从正文直接打开。此表限于本项目实际引用的资料。
 
@@ -13,7 +13,7 @@
 | 1 | FlyWire FAFB v783 | [Neuronal wiring diagram of an adult brain](https://doi.org/10.1038/s41586-024-07558-y) | Dorkenwald S · 2024 · Nature |
 | 1 | 注释 | [Whole-brain annotation and multi-connectome cell typing of Drosophila](https://doi.org/10.1038/s41586-024-07686-5) | Schlegel P · 2024 · Nature |
 | 1 | DoOR 2.0 | [DoOR 2.0 - Comprehensive Mapping of Drosophila melanogaster Odorant Responses](https://doi.org/10.1038/srep21841) | Münch D · 2016 · Sci Rep |
-| 1 | Berg 等的完整雄性中枢连接组研究 | [Sexual dimorphism in the complete Drosophila male central nervous system connectome](https://doi.org/10.1016/j.cell.2026.08.015) | Berg S · 2026 · Cell |
+| 1、9.32 | Berg 等的完整雄性中枢连接组研究 | [Sexual dimorphism in the complete Drosophila male central nervous system connectome](https://doi.org/10.1016/j.cell.2026.08.015) | Berg S · 2026 · Cell |
 
 ## 2　六足怎样产生步行、转弯和后退
 
@@ -128,13 +128,13 @@
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
 | 6 | 交配动机和多巴胺 | [Dopaminergic Circuitry Underlying Mating Drive](https://doi.org/10.1016/j.neuron.2016.05.020) | Zhang SX · 2016 · Neuron |
-| 6 | 持续动机 | [Recurrent Circuitry Sustains Drosophila Courtship Drive While Priming Itself for Satiety](https://doi.org/10.1016/j.cub.2019.08.015) | Zhang SX · 2019 · Current Biology |
+| 6、9.34 | 持续动机 | [Recurrent Circuitry Sustains Drosophila Courtship Drive While Priming Itself for Satiety](https://doi.org/10.1016/j.cub.2019.08.015) | Zhang SX · 2019 · Current Biology |
 | 6 | 接触化学感受器 | [Contact chemoreceptors mediate male-male repulsion and male-female attraction during Drosophila courtship](https://doi.org/10.1016/j.cell.2012.03.045) | Thistle R · 2012 · Cell |
 | 6 | 鸣唱通路 | [Neuronal control of Drosophila courtship song](https://doi.org/10.1016/j.neuron.2011.01.011) | von Philipsborn AC · 2011 · Neuron |
-| 6 | Wang 等 | [Neural circuit mechanisms of sexual receptivity in Drosophila females](https://doi.org/10.1038/s41586-020-2972-7) | Wang K · 2020 · Nature |
-| 6 | 腹部 Crz 研究 | [A neuropeptide circuit that coordinates sperm transfer and copulation duration in Drosophila](https://doi.org/10.1073/pnas.1218246109) | Tayler TD · 2012 · PNAS |
+| 6、9.33 | Wang 等 | [Neural circuit mechanisms of sexual receptivity in Drosophila females](https://doi.org/10.1038/s41586-020-2972-7) | Wang K · 2020 · Nature |
+| 6、9.34 | 腹部 Crz 研究 | [A neuropeptide circuit that coordinates sperm transfer and copulation duration in Drosophila](https://doi.org/10.1073/pnas.1218246109) | Tayler TD · 2012 · PNAS |
 | 6 | 持续时间的神经调节 | [Opposing dopaminergic and GABAergic neurons control the duration and persistence of copulation in Drosophila](https://doi.org/10.1016/j.cell.2013.09.055) | Crickmore MA · 2013 · Cell |
-| 6 | 交配与产卵回路 | [Neural circuitry linking mating and egg laying in Drosophila females](https://doi.org/10.1038/s41586-020-2055-9) | Wang F · 2020 · Nature |
+| 6、9.35 | 交配与产卵回路 | [Neural circuitry linking mating and egg laying in Drosophila females](https://doi.org/10.1038/s41586-020-2055-9) | Wang F · 2020 · Nature |
 | 6 | oviIN 研究 | [The Oviposition Inhibitory Neuron is a Potential Hub of Multi-Circuit Integration in the Drosophila Brain](https://doi.org/10.1523/eneuro.0123-25.2025) | Weber-Langstaff RA · 2025 · eNeuro |
 | 6 | 幼虫进食研究 | [Localization of Motor Neurons and Central Pattern Generators for Motor Patterns Underlying Feeding Behavior in Drosophila Larvae](https://doi.org/10.1371/journal.pone.0135011) | Hückesfeld S · 2015 · PLOS ONE |
 
@@ -197,7 +197,7 @@
 
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
-| 9.3 | 分布式运动控制研究 | [Distributed control circuits across a brain-and-cord connectome](https://doi.org/10.1038/s41586-026-10735-w) | Bates AS · 2026 · Nature |
+| 9.3、9.32 | 分布式运动控制研究 | [Distributed control circuits across a brain-and-cord connectome](https://doi.org/10.1038/s41586-026-10735-w) | Bates AS · 2026 · Nature |
 | 9.3、9.10 | 全脑积分发放模型 | [A Drosophila computational brain model reveals sensorimotor processing](https://doi.org/10.1038/s41586-024-07763-9) | Shiu PK · 2024 · Nature |
 | 9.3 | 果蝇嗅觉增益控制 | [Lateral presynaptic inhibition mediates gain control in an olfactory circuit](https://doi.org/10.1038/nature06864) | Olsen SR · 2008 · Nature |
 | 9.3 | 适应研究 | [Slow presynaptic mechanisms that mediate adaptation in the olfactory pathway of Drosophila](https://doi.org/10.7554/eLife.43735) | Martelli C · 2019 · eLife |
@@ -238,7 +238,7 @@
 | 9.5 | 嵌套鸣唱网络 | [Activity of nested neural circuits drives different courtship songs in Drosophila](https://doi.org/10.1038/s41593-024-01738-9) | Shiozaki HM · 2024 · Nature Neuroscience |
 | 9.5 | 运动与求偶动作 | [Sequencing of distinct wing behaviors during Drosophila courtship](https://doi.org/10.1016/j.cub.2026.01.042) | Li X · 2026 · Current Biology |
 | 9.5 | 声强实验 | [Sensorimotor Transformations Underlying Variability in Song Intensity during Drosophila Courtship](https://doi.org/10.1016/j.neuron.2015.12.035) | Coen P · 2016 · Neuron |
-| 9.5 | 身体朝向实验 | [Visual recognition of the anteroposterior female body axis drives spatial elements of male courtship in Drosophila](https://doi.org/10.1093/g3journal/jkag037) | McKinney RM · 2026 · G3: Genes, Genomes, Genetics |
+| 9.5、9.33 | 身体朝向实验 | [Visual recognition of the anteroposterior female body axis drives spatial elements of male courtship in Drosophila](https://doi.org/10.1093/g3journal/jkag037) | McKinney RM · 2026 · G3: Genes, Genomes, Genetics |
 | 9.5 | Hampel 等 | [Distinct subpopulations of mechanosensory chordotonal organ neurons elicit grooming of the fruit fly antennae](https://doi.org/10.7554/elife.59976) | Hampel S · 2020 · eLife |
 | 9.5 | 头部机械感受连接组 | [A comprehensive mechanosensory connectome reveals a somatotopically organized neural circuit architecture controlling stimulus-aimed grooming of the Drosophila head](https://doi.org/10.7554/elife.108044) | Calle-Schuler SA · 2026 · eLife |
 | 9.5 | 下行驱动筛选 | [Optogenetic dissection of descending behavioral control in Drosophila](https://doi.org/10.7554/eLife.34275) | Cande J · 2018 · eLife |
@@ -431,3 +431,53 @@
 |---|---|---|---|
 | 9.30 | 自由摄食研究 | [Prandiology of Drosophila and the CAFE assay](https://doi.org/10.1073/pnas.0702726104) | Ja WW · 2007 · Proc Natl Acad Sci U S A |
 | 9.30 | 手动供液试验 | [A quantitative feeding assay in adult Drosophila reveals rapid modulation of food ingestion by its nutritional value](https://doi.org/10.1186/s13041-015-0179-x) | Qi W · 2015 · Mol Brain |
+
+## 9.32　繁殖实验用了哪几个标本
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.32、9.34 | Gautham 等的扩展数据 8、12 | [Dopamine biases decisions by limiting temporal integration](https://doi.org/10.1038/s41586-024-07749-7) | Gautham AK · 2024 · Nature |
+| 9.32 | 原始资料 | [Publication version: Distributed control circuits across a brain-and-cord connectome](https://doi.org/10.7910/DVN/7WTH1N) | Bates AS · 2026 · Harvard Dataverse · 数据集 |
+| 9.32 | 上下行比较研究 | [Comparative connectomics of Drosophila descending and ascending neurons](https://doi.org/10.1038/s41586-025-08925-z) | Stürner T · 2025 · Nature |
+| 9.32 | 性别差异预印本 | [Uncovering Sex Differences in the Drosophila Ventral Nerve Cord Through Connectome Alignment](https://doi.org/10.64898/2026.06.14.732053) | Matsliah A · 2026 · bioRxiv · 预印本 |
+
+## 9.33　接近、触碰和双方是否接受
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.33 | 动作阈值研究 | [Threshold-Based Ordering of Sequential Actions during Drosophila Courtship](https://doi.org/10.1016/j.cub.2018.12.019) | McKellar CE · 2019 · Curr Biol |
+| 9.33 | 性梳的抓握作用 | [Microscale Laser Surgery Demonstrates the Grasping Function of the Male Sex Combs in Drosophila melanogaster and Drosophila bipectinata](https://doi.org/10.1111/eth.12316) | Hurtado‐Gonzales JL · 2014 · Ethology |
+| 9.33 | 求偶受性梳结构影响 | [The yellow gene influences Drosophila male mating success through sex comb melanization](https://doi.org/10.7554/elife.49388) | Massey JH · 2019 · Elife |
+| 9.33 | 危险与求偶的竞争 | [Mating proximity blinds threat perception](https://doi.org/10.1038/s41586-024-07890-3) | Cazalé-Debat L · 2024 · Nature |
+| 9.33 | Abd-B 停步研究 | [Abdominal-B neurons control Drosophila virgin female receptivity](https://doi.org/10.1016/j.cub.2014.06.011) | Bussell JJ · 2014 · Curr Biol |
+| 9.33 | 声音和逃逸研究 | [Male courtship song drives escape responses that are suppressed for successful mating](https://doi.org/10.1038/s41598-021-88691-w) | Arez E · 2021 · Sci Rep |
+| 9.33 | DNp13 研究 | [Circuit and Behavioral Mechanisms of Sexual Rejection by Drosophila Females](https://doi.org/10.1016/j.cub.2020.07.083) | Wang F · 2020 · Curr Biol |
+| 9.33 | 另一项产卵器研究 | [Ovipositor Extrusion Promotes the Transition from Courtship to Copulation and Signals Female Acceptance in Drosophila melanogaster](https://doi.org/10.1016/j.cub.2020.06.071) | Mezzera C · 2020 · Curr Biol |
+
+## 9.34　腹部网络如何控制输精和解除
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.34 | 配对协调研究 | [Neural circuitry coordinating male copulation](https://doi.org/10.7554/elife.20713) | Pavlou HJ · 2016 · Elife |
+| 9.34 | Piezo 实验 | [Piezo-mediated mechanosensation contributes to stabilizing copulation posture and reproductive success in Drosophila males](https://doi.org/10.1016/j.isci.2023.106617) | Yamanouchi HM · 2023 · iScience |
+| 9.34 | 雄性机械感觉研究 | [Mechanosensory feedback circuits for copulation control in Drosophila males](https://doi.org/10.1016/j.cub.2026.08.052) | Wang M · 2026 · Curr Biol |
+| 9.34 | CaMKII 的分钟级变化 | [CaMKII Measures the Passage of Time to Coordinate Behavior and Motivational State](https://doi.org/10.1016/j.neuron.2019.10.018) | Thornquist SC · 2020 · Neuron |
+| 9.34 | cAMP 与群体反馈 | [Biochemical evidence accumulates across neurons to drive a network-level eruption](https://doi.org/10.1016/j.molcel.2020.12.029) | Thornquist SC · 2021 · Molecular Cell |
+
+## 9.35　体内卵、储精和实际落卵
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.35 | 生殖道形态研究 | [Seminal proteins but not sperm induce morphological changes in the Drosophila melanogaster female reproductive tract during sperm storage](https://doi.org/10.1016/j.jinsphys.2006.12.003) | Adams EM · 2007 · J Insect Physiol |
+| 9.35 | 储精释放研究 | [Sex peptide is required for the efficient release of stored sperm in mated Drosophila females](https://doi.org/10.1534/genetics.110.119735) | Avila FW · 2010 · Genetics |
+| 9.35 | 精子结合性肽的研究 | [Female factors modulate Sex Peptide's association with sperm in Drosophila melanogaster](https://doi.org/10.1186/s12915-022-01465-2) | Misra S · 2022 · BMC Biol |
+| 9.35 | 活体卵室研究 | [Bellymount-pulsed tracking: a novel approach for real-time in vivo imaging of Drosophila abdominal tissues](https://doi.org/10.1093/g3journal/jkae271) | Balachandra S · 2025 · G3 (Bethesda) |
+| 9.35 | 胚胎能量测量 | [Energy budget of Drosophila embryogenesis](https://doi.org/10.1016/j.cub.2019.05.025) | Song Y · 2019 · Curr Biol |
+| 9.35 | 年龄和交配研究 | [Distinct biological epochs in the reproductive life of female Drosophila melanogaster](https://doi.org/10.1016/j.mad.2007.06.004) | Rogina B · 2007 · Mech Ageing Dev |
+| 9.35 | 另一品系的排卵研究表 2 | [Ovulation in Drosophila is controlled by secretory cells of the female reproductive tract](https://doi.org/10.7554/elife.00415) | Sun J · 2013 · Elife |
+| 9.35 | ovulin 对章鱼胺的影响 | [Drosophila seminal protein ovulin mediates ovulation through female octopamine neuronal signaling](https://doi.org/10.1073/pnas.1220018110) | Rubinstein CD · 2013 · Proc Natl Acad Sci U S A |
+| 9.35 | 雌性受体研究 | [Female membrane proteins regulate postmating ovulation in Drosophila melanogaster by ovulin-dependent and -independent pathways](https://doi.org/10.1073/pnas.2508783122) | Yang M · 2025 · Proc Natl Acad Sci U S A |
+| 9.35 | 卵泡 Dilp8 研究 | [Dilp8 relaxin signaling from ovarian follicle cells to Lgr3-positive neurons promotes spontaneous ovulation and oocyte quality in Drosophila](https://doi.org/10.1242/dev.204955) | Volonté Y · 2026 · Development |
+| 9.35 | 相对底物价值和积累 | [A rise-to-threshold process for a relative-value decision](https://doi.org/10.1038/s41586-023-06271-6) | Vijayan V · 2023 · Nature |
+| 9.35 | 机械感受研究 | [Parallel Mechanosensory Pathways Direct Oviposition Decision-Making in Drosophila](https://doi.org/10.1016/j.cub.2020.05.076) | Zhang L · 2020 · Curr Biol |
+| 9.35 | 运动阶段和 CMU 记录 | [Flexible neural control of transition points within the egg-laying behavioral sequence in Drosophila](https://doi.org/10.1038/s41593-023-01332-5) | Cury KM · 2023 · Nat Neurosci |

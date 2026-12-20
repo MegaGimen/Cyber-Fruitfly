@@ -4,6 +4,8 @@
 
 [启动观察室](https://megagimen.github.io/Cyber-Fruitfly/) · [自选飞行冲击](https://megagimen.github.io/Cyber-Fruitfly/physics.html?trial=lab) · [身体物理回放](https://megagimen.github.io/Cyber-Fruitfly/physics.html) · [激素干预](https://megagimen.github.io/Cyber-Fruitfly/hormones.html) · [条件化实验](https://megagimen.github.io/Cyber-Fruitfly/learning.html)
 
+[两昼夜试验的全部记录](results/cohort/README.md) · [站稳与脱困](results/life/recovery.md) · [障碍后觅食](results/life/obstacles.md) · [耗尽后换源](results/habitat/refeed.md) · [雌雄生殖回路](results/reproduction/README.md)
+
 ## 能自己飞、落地再起飞吗？
 
 [连续飞行和着陆](results/habitat/flight.md) · [爬墙与负荷反馈](results/life/incline.md) · [从墙面离地](results/life/peel.md) · [长时模型的误差](results/habitat/agreement.md)

@@ -1,0 +1,47 @@
+# 受试成虫和生殖道
+
+[实验约定](PROTOCOL.md) · [回路与论文](../essay.md#932-繁殖实验用了哪几个标本) · [控制输入与结果](../results/reproduction/) · [单体生存清单](../SURVIVAL.md)
+
+这套试验把样本来源分开，连接在运行时参与计算。雄蝇感官、求偶和步行来自 MaleCNS，专门的腹部网络来自 MANC。雌蝇从生殖道传入到子宫运动输出使用同一份 BANC v888 子图。旧模型的 FAFB v783 分支留作参照。精子、性肽和卵在器官中独立记账。腹部计算仍属于投射加生理模型，不能推断真实个体的生育率或寿命。
+
+## 运行
+
+下列程序在仓库根目录运行，使用 Node 24 和一个 CPU 进程。一般只需已提交的接触表。代码在 Linux 上使用，无 CUDA 依赖。完整身体采用腿部与翼肌动力学，口器、后端伸展和抓握用简化几何。这里的个体没有运行全图脉冲模型。
+
+```bash
+node --max-old-space-size=100 reproduction/bench.mjs --check
+node --max-old-space-size=100 reproduction/continuous.mjs develop intact --smoke
+node --max-old-space-size=100 reproduction/behavior.mjs
+node --max-old-space-size=100 reproduction/behavior.mjs --sites
+node --max-old-space-size=100 reproduction/continuous.mjs develop intact 4500
+```
+
+前两条核对钳制结果及短时状态树。后两类长测将结果写入 `results/reproduction`。短窗组使用 `--resume` 从最近完成的个体续跑。完整试验每 120 仿真秒保存本机状态树，文件夹由 `CYBER_REPRO_CHECKPOINTS` 或系统临时目录决定。再次运行同一命令时自动核对版本、参数、Node 版本及数据完整性，只解码自己生成的检查点。已经完成的个体保留原件，重新独立复现宜使用另一个干净的工作树。
+
+- `bench.mjs` 研究固定输入下的机制。没有把这些钳制值传入自由个体。
+- `behavior.mjs` 的求偶组全程自由运动。选址组的初始卵由恒定营养的独立器官实验产生。它只检验该给定生理状态下的后续运动和落卵。
+- `continuous.mjs` 给出同一对成虫的接触历史、激素、神经群和物质守恒。用 `separate` 与 `mid` 替换 `intact` 可在预定时刻施加机械分离。时间并不发送给神经回路。
+- `mating.mjs --dev --aggregate` 用于检查早期标量腹部模型。原始记录另包含当时输出的累计未满足流量。已修改累加器，不再为耗尽的器官积攒待释放量。
+
+## 重新提取
+
+公开仓库保留小型投射和来源信息。BANC 原表约 418 MiB。生成时按块处理，使用稳定的 888 版字符串 ID，禁止将 18 位编号转成 JavaScript 浮点数。投射数组按目标下标、来源下标、化学突触接触数依次排列。传递方向、递质标记和有效响应符号均可在程序中单独核对。
+
+```bash
+export OPENBLAS_NUM_THREADS=1
+python3 reproduction/banc_data.py
+python3 reproduction/extract_banc.py --check
+```
+
+数据来自[BANC 发布资料](https://doi.org/10.7910/DVN/7WTH1N)和[作者公开目录](https://storage.googleapis.com/lee-lab_brain-and-nerve-cord-fly-connectome/README.txt)。下载到仓库外同级的 `banc/888`，也可设置 `CYBER_BANC`。原始对象校验失败时停止，不会以修订过的同名文件替换。用 `--cached` 可以重用本机已筛出的边表，完整复查时省略。
+
+重新提取雄蝇部分前先按[主说明](../README.md)生成 MaleCNS 的原始 CSR 图。另将[MANC 神经元属性](https://storage.googleapis.com/flyem-manc-exports/v1.0/manc-v1.0-neuron-properties.feather)和[MANC 连接](https://storage.googleapis.com/flyem-manc-exports/v1.0/manc-traced-adjacencies-v1.0/traced-connections.csv)放到仓库内或上级对应路径。程序将验证两个文件的 SHA-256。
+
+```bash
+python3 tools/data.py
+python3 native_fly/build.py
+python3 reproduction/extract_male.py
+python3 reproduction/extract_abdominal.py --check
+```
+
+前一文件放在 `connectome-fly-closedloop/neuron-properties.feather`，后一文件在 `vnc-connectome/downloads/traced-connections.csv`。MANC、BANC、FAFB、MaleCNS 的 ID 空间彼此独立。MANC 的跨标本对照仅使用明确一对一的对应，缺失和多对一情况写入 `abdominal.json`。文件内的配对同源编号是不同标本上的候选，不是额外的突触。
