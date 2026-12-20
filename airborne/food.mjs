@@ -131,7 +131,7 @@ function run(q) {
         track = null
       } else if (!track.pass) {
         if (contact || a.z < 4) track.from = null
-        else if (a.x < box.left - radius) track.from = w.ms
+        else if (a.x < box.left - radius) track.from ??= w.ms
         else if (a.x > box.right + 1.5 && track.from !== null) track.pass = w.ms
       }
     }
