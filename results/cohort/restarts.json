@@ -82,5 +82,15 @@
       "3-02-normal": 68400000
     },
     "note": "One worker terminated. Continue from its recorded state under the identical version. Partial intervals before rollback do not count toward CPU seconds."
+  },
+  {
+    "observedUTC": "2026-12-20T11:25:27Z",
+    "resumedUTC": "2026-12-20T11:26:16Z",
+    "exit": 143,
+    "cases": {
+      "3-02-normal": 100800000,
+      "2-02-normal": 122400000
+    },
+    "note": "Resume from last complete hourly state after termination. Saved CPU seconds exclude work done since the previous checkpoint."
   }
 ]

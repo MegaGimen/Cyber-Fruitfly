@@ -83,6 +83,8 @@ lines += [
     "",
     "[2026 年飞行研究](https://doi.org/10.1242/jeb.251675)在持续极暗条件下观测到的飞行事件比明处少，飞行中腿部伸开。视野突然变暗也会诱发减速和伸足。试验通过进入相机区域记录飞行，样本与这里的小室规格不同。详见[复查计划](../../night/PROTOCOL.md)。",
     "",
+    "查看[503 次离地的逐次重算](incident.md)、[七种恢复条件](incident.json)以及[独立明暗对照](preliminary.md)。",
+    "",
     "复查使用 `python3 tools/night_audit.py --check`。本页按完整的正常个体记录自动更新。[原 G2 计分](../cohort/README.md)使用预先登记的判据。",
 ]
 write(out / "README.md", "\n".join(lines) + "\n")

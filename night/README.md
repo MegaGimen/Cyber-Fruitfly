@@ -8,6 +8,8 @@
 
 运行 `node --max-old-space-size=96 night/reconstruct.mjs`。它以第一场正常个体的原始初态重新模拟 16 小时。每五分钟与原始采样作完整比较，仅把这些样本当成检查依据。每小时在临时目录保存原生 Node 状态树，进程中断可执行相同命令继续。第 15 至 16 小时保留每次完整的起落及首轮飞行确认后约 30 秒的逐步状态。只能使用自己生成的本机状态树。
 
+再运行 `node --max-old-space-size=96 night/incident.mjs`，从上一步保存的同一第 15 小时 20 分状态开始，逐组算至 15 小时 25 分。未改动组与原 48 小时的样本和完整重建的逐次落地记录分别比较。查看[结果](../results/night/incident.md)。复核用 `python3 tools/incident_report.py --check`。
+
 ## 原始输入和观测量
 
 - `extract.py` 从 MaleCNS 取出 L3 到 Tm9 的完整有向接触。均匀光照下相同幅度可先投影单位信号。明暗两端为相对量，没有把场景编号或光照时段作为神经输入。
@@ -39,7 +41,8 @@ node --max-old-space-size=96 night/blank.mjs
 node --max-old-space-size=96 night/impact.mjs
 node --max-old-space-size=96 night/wind.mjs
 node --max-old-space-size=96 night/transient.mjs
-python3 tools/dusk_report.py --wind --dynamic
+node --max-old-space-size=96 night/power.mjs
+python3 tools/dusk_report.py --wind --dynamic --load
 ```
 
 `prior` 随原模型，不新增光感。其余组逐步比较亮度、无图案而有基线的视动输入、翅扫过材料时的反力及能量、气流和压力响应。翅面接触表的初始版本会高估接触，保留为 `--endpoint` 反例。法向量指向墙面，动量响应指向远离接触面的一侧。受力取决于朝向、身体姿态、振幅和实际翼频。碰壁不会直接向神经传递房间坐标，也没有强制离墙。
