@@ -96,3 +96,8 @@ console.log(
   +(align / 24).toFixed(3),
   'and active synaptic restore checked.',
 )
+const active = await read('habitat/restart-active')
+assert.equal(active.state.ms, 87300000)
+assert.deepEqual(active.continuous.replay, active.resumed.replay)
+assert.ok(active.resumed.fullStateMatched && active.state.maxError < 1e-5)
+assert.ok(active.continuous.replay.movingSeconds > 300 && active.continuous.replay.memoryChanges > 0)
