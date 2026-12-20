@@ -8,11 +8,23 @@ from validation_report import verify_hashes
 root = Path(__file__).resolve().parents[1]
 read = lambda f: json.loads(f.read_bytes())
 lock = read(root / "night/freeze.json")
-if "--floor" in sys.argv:
+if "--floor" in sys.argv or "--room" in sys.argv:
     second = read(root / "wake/registration.json")
     lock = dict(second, crossing=lock["crossing"])
+room = "--room" in sys.argv
+if room:
+    from room_trial import version
+
+    lock["tag"] = "room100"
+    for spec in lock["crossing"]:
+        assert "limits" not in spec["cfg"]
+        spec["cfg"]["limits"] = dict(x=152, y=132, z=138)
 folder = root / "results/night" / lock["tag"] / "days"
-code = hashlib.sha256((root / "night/extended.mjs").read_bytes()).hexdigest()
+code = (
+    version()
+    if room
+    else hashlib.sha256((root / "night/extended.mjs").read_bytes()).hexdigest()
+)
 
 
 def lit(seconds):
@@ -98,7 +110,7 @@ def movement_table(records):
 def inspect(spec, d):
     assert d["version"] == lock["tag"] and d["id"] == spec["id"] and d["code"] == code
     assert d["peakKiB"] > 0 and d["cpu"] > 0 and d["seconds"] > 0
-    if "--floor" in sys.argv:
+    if "--floor" in sys.argv or "--room" in sys.argv:
         h = d["surface"]
         assert abs(h["workNJ"] - h["returnedNJ"] + h["lostNJ"]) < 1e-4
         assert h["maxExtra"] >= 0 and 0 <= h["wake"] <= 1
@@ -256,6 +268,8 @@ def main():
             grade=dict(success=all(x["grade"]["success"] for x in rows)),
         )
     )
+    if room:
+        status["darkCycles"] = sum(r["night"]["clear"] > 0 for r in rows) >= 2
     complete = len(rows) == 3
     ok = (
         complete
@@ -325,7 +339,7 @@ def main():
         + "\n",
     )
     text = "\n".join(out) + "\n"
-    if "--floor" in sys.argv:
+    if "--floor" in sys.argv or "--room" in sys.argv:
         text = text.replace(
             "[参数和预留初态](../../../../night/freeze.json)",
             "[预留初态](../../../../night/freeze.json) · [本轮参数](../../../../wake/registration.json)",
@@ -333,6 +347,16 @@ def main():
             "tools/night_long_report.py --complete",
             "tools/night_long_report.py --floor --complete",
         )
+    if room:
+        text = (
+            text.replace("# 跨昼夜补测", "# 较大房间中的跨昼夜补测")
+            .replace(
+                "[同版短时结果](../README.md)",
+                "[扩大空间的登记方案](../../../../dimming/ROOM.md) · [原箱同起点](../../floor1/days/)",
+            )
+            .replace("night_long_report.py --floor", "night_long_report.py --room")
+        )
+        text += "\n本次 x、y 半宽和 z 高度为 152、132、138 mm。只改变房间外边界。原有跨昼夜条件之外，至少两个个体的暗期还须观察到持续净空、末段减速及承重后复飞的完整循环。\n"
     write("README.md", text)
     print("Extended", len(rows), "complete", complete, "met", ok, status)
 

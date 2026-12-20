@@ -83,7 +83,7 @@ def table():
             "",
             "### 独立复测",
             "",
-            "[加入局部蒸发和方向波动后](posture-long-new.json)另取六个初态。个人首过秒数如下，未通过的个体保留横线。",
+            "[加入局部蒸发和方向波动后](posture-long-new.json)另取六个初态。各只首次通过时刻如下，未通过的个体保留横线。",
             "",
             "| 种子 | 通过 s | 首次起飞 s | 倒置 s | 接触 s | 接触帧平移 mm |",
             "|---:|---:|---:|---:|---:|---:|",
@@ -95,6 +95,16 @@ def table():
         lines += [
             "",
             f"新组 9 秒时 {sum(bool(r['exit'] and r['exit']<=900)for r in novel)}/6，30 秒时 {sum(r['exit']is not None for r in novel)}/6。",
+        ]
+        failure = novel[0]
+        assert failure["exit"] is None
+        points = failure["profile"]
+        beyond = next(v for v in points if v[1] > 9.86)
+        upright = next(v for v in points if v[1] > 9.86 and v[4] > 0.75 and v[5])
+        assert beyond[4] < 0 and beyond[0] < upright[0]
+        lines += [
+            "",
+            f"未通过的 8839 在 {sec(beyond[0])} 秒已位于远面之外，但身体倒置，横向位置 {beyond[2]:.2f} mm 也在开口范围外。{sec(upright[0])} 秒在外部首次采样到直立承重，末位置 ({points[-1][1]:.2f}, {points[-1][2]:.2f}) mm。它离开了凹槽，但没有在规定的出口区域内正立通过，保留失败。此处以 50 ms 采样解释，原判据每 10 ms 计算。",
         ]
     lines += [
         "",
