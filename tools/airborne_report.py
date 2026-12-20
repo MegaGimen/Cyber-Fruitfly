@@ -5,9 +5,21 @@ import json, hashlib, math, sys
 base = Path(__file__).resolve().parents[1]
 out = base / "results/life"
 h = hashlib.sha256()
-for k in ["airborne/PLAN.md", "airborne/trial.mjs", "wake/registration.json"]:
+angular = "--bearing" in sys.argv
+slug = "bearing" if angular else "airborne"
+files = ["airborne/PLAN.md", "airborne/trial.mjs", "wake/registration.json"]
+if angular:
+    files += [
+        "airborne/BEARING.md",
+        "airborne/bearing.mjs",
+        "steering/transfer.mjs",
+        "steering/field.mjs",
+        "steering/inputs.json",
+    ]
+for k in files:
     h.update((base / k).read_bytes())
-d = json.loads((out / "airborne.json").read_bytes())
+ref = json.loads((out / "airborne.json").read_bytes())
+d = json.loads((out / (slug + ".json")).read_bytes())
 assert h.hexdigest() == d["tag"]
 seeds = [
     314159,
@@ -24,10 +36,16 @@ seeds = [
     360555,
 ]
 arms = ["intact", "occluded", "deafferent", "absent", "maskedAbsent"]
+if angular:
+    arms = ["intact", "occluded", "noDN", "central", "static", "deafferent"]
 assert d["seeds"] == seeds and d["arms"] == arms
 cols = "ms forward side z vx vy speed yaw stroke near front hit rim roof supported flight wingWall wingRoof".split()
 assert d["columns"] == cols
 names = ["完整", "遮挡", "关闭刚毛", "无墙", "无墙遮挡"]
+
+
+if angular:
+    names = ["方位", "遮挡", "切断 DNp03", "无方位", "保留静态公式", "切断刚毛"]
 
 
 def first(rows, test):
@@ -109,7 +127,24 @@ for r in d["records"]:
             and t["flightStart"] == trials[0]["flightStart"]
             for t in trials
         )
-        assert trials[-1]["rows"] == trials[-2]["rows"]
+        if not angular:
+            assert trials[-1]["rows"] == trials[-2]["rows"]
+        else:
+            baseline = ref["records"][seeds.index(seed)]
+            assert baseline["frame"] == f
+            expected = baseline["conditions"][0 if side == 1 else 1]["trials"][0]
+            assert trials[0]["rows"][0] == expected["rows"][0]
+            for t in trials:
+                for row, v in zip(t["rows"][1:], t["signals"], strict=True):
+                    assert (
+                        len(v) == 8
+                        and all(map(math.isfinite, v))
+                        and v[0] == f["at"] + row[0]
+                    )
+                    if t["arm"] == "noDN":
+                        assert v[4:6] == [0, 0]
+                    if t["arm"] == "central":
+                        assert v[1] == 0 and v[2] == v[3]
         z = [score(f, side, q) for q in trials]
         data.append(
             dict(
@@ -144,7 +179,7 @@ lines = [
     "",
     "所有昆虫自主离地，只有满足空间要求的时刻才复制状态。每个起点两侧各放一次屏障，各自从同一状态复算五种处理，观察两秒。无食物、无外加风，未用目标追踪。",
     "",
-    f"12 个起点中 {12-len(miss)} 个给出合格空中状态。未达到的种子为 "
+    f"12 个起点中 {12-len(miss)} 个给出合格空中状态。未达到的种子为"
     + ("、".join(map(str, miss)) or "无")
     + f"。共 {len(data)} 个配对。累计 CPU {sum(x['cpu'] for x in d['records']):.2f} 秒，峰值 {max(x['peakKiB'] for x in d['records'])/1024:.1f} MiB。",
     "",
@@ -176,10 +211,31 @@ lines += [
     + ("达到" if passed else "未达到")
     + "多只主动避让的事前条件。要计入正向，完整组须连续绕过，遮挡组在原次飞行中实际撞击，且双方较早接触或结束飞行之前已出现超过 0.25 mm 的水平差异。若两侧都只是掉头，不能算绕行。",
 ]
+if angular:
+    lines[0] = "# 空中膨胀方位与 DNp03"
+    lines[
+        2
+    ] = "[补充方案](../../airborne/BEARING.md) · [两侧神经活动](bearing.json) · [评分](bearing-scores.json) · [原始试验](airborne.md)"
+    lines[4] = lines[4].replace("五种", "六种")
+    lines += [
+        "",
+        "方位组撤去静态转向公式，保留原飞行回路。神经读数依次是时间、方位、左右视觉膨胀、左右 DNp03、左右 DNa04。以下比较两个方向和断路，不把神经响应本身算成成功。",
+        "",
+        "| 处理 | 单次最大左右 DNp03 差的均值 | 单次最大左右 DNa04 差的均值 |",
+        "|---|---:|---:|",
+    ]
+    for j, name in enumerate(names):
+        vals = [
+            g["trials"][j]["signals"] for r in d["records"] for g in r["conditions"]
+        ]
+        gap = lambda k: sum(max(abs(v[k] - v[k + 1]) for v in a) for a in vals) / len(
+            vals
+        )
+        lines.append(f"| {name} | {gap(4):.5f} | {gap(6):.5f} |")
 for file, body in [
-    ("airborne.md", "\n".join(lines) + "\n"),
+    (slug + ".md", "\n".join(lines) + "\n"),
     (
-        "airborne-scores.json",
+        slug + "-scores.json",
         json.dumps(dict(missing=miss, pairs=data, passed=passed), indent=2) + "\n",
     ),
 ]:
