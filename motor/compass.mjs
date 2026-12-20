@@ -50,8 +50,8 @@ export class Compass {
     const P = matrices
     // The visual stripe on the panorama projects onto overlapping columns.
     // Two quadrature components are sufficient for a sinusoidal panorama.
-    const x = cut.blind || cut.compassVision ? 0 : (stripe?.[0] ?? 0)
-    const y = cut.blind || cut.compassVision ? 0 : (stripe?.[1] ?? 0)
+    const x = s.pathBearing?.[0] ?? (cut.blind || cut.compassVision ? 0 : (stripe?.[0] ?? 0))
+    const y = s.pathBearing?.[1] ?? (cut.blind || cut.compassVision ? 0 : (stripe?.[1] ?? 0))
     const omega = tanh((s.rotation || 0) * 0.2)
     const excite = buf.epg.fill(0)
     P['epg>epg'](epg, excite, 0.56)
@@ -136,3 +136,7 @@ export class Compass {
     return this.error
   }
 }
+
+// Reuse the very same MaleCNS projections for a separate candidate source
+// of FC2 input. Keeping the split explicit permits separate interventions.
+export const projectCompass = (edge,from,to,gain=1) => matrices[edge](from,to,gain)

@@ -1,5 +1,6 @@
 import { dm5 } from '../motor/dm5.mjs'
 import { WaterTaste } from '../motor/water.mjs'
+import {pursuitMix} from '../motor/odor-history.mjs'
 import {Compass} from '../motor/compass.mjs'
 import {Proboscis} from '../motor/proboscis.mjs'
 import {Feeding} from './feeding.mjs'
@@ -243,7 +244,8 @@ export class Brain{
   const wind=this.compass.step(s,this.pn,cut)
   const persistence=this.compass.confidence
   const steering=(1+.32*this.compass.turnGain)*wind*(.12+.88*this.hunger)
-  const orientation=live(cut,'DNa02')*(recall+this.food*tanh((m?2120:560)*this.olf)*(1-.62*persistence)+steering+this.goal*this.visual-this.dm5Turn)
+  const odorGuide=m?.flight?.history?pursuitMix(this,wind,cut,true):this.food*tanh((m?2120:560)*this.olf)*(1-.62*persistence)+steering
+  const orientation=live(cut,'DNa02')*(recall+odorGuide+this.goal*this.visual-this.dm5Turn)
   const explore=this.wander*1.34*exp(-5*(this.food+this.goal))
   const direction=m
    ? (orientation*m.steerGain+(cut.DNa02?0:m.turn+1.45*m.sugarTurn)+m.explore)*(1-abs(avoid))+1.55*avoid

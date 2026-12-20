@@ -6,6 +6,7 @@ import { Grooming } from '../../motor/grooming.mjs'
 import { Recovery } from '../../motor/recovery.mjs'
 import { Grasp } from '../../motor/grasp.mjs'
 import { FeedbackGrip } from '../../motor/traction.mjs'
+import { OdorHistory } from '../../motor/odor-history.mjs'
 import { Initiation } from '../../motor/initiation.mjs'
 import { FlightModulation, extractCircuit } from '../../motor/maintenance.mjs'
 import { OralFeedback } from '../../motor/oral.mjs'
@@ -165,6 +166,7 @@ export class Embodiment {
       }
       a.brain.environment = new EnvironmentCircuit()
       a.brain.environment.flight = Object.assign(new Initiation(), cfg.launch)
+      if (cfg.history) a.brain.environment.flight.history = new OdorHistory()
       if (a.cord && w.cut.slowPAM) {
         a.brain.environment.flight.maintenance = new FlightModulation(
           a.cord.core,

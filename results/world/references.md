@@ -2,7 +2,7 @@
 
 [实验记录](../../essay.md) · [运行方式](../../observe/WORLD.md) · [全部结果](README.md) · [书目数据](references.json)
 
-按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 176 条，包括 170 份期刊条目、3 份预印本、1 份经评议的预印本、1 份学位论文、1 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
+按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 188 条，包括 182 份期刊条目、3 份预印本、1 份经评议的预印本、1 份学位论文、1 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
 
 题录在 2026 年 12 月按原链接核对，使用了 [PubMed](https://pubmed.ncbi.nlm.nih.gov/)、[Crossref](https://www.crossref.org/)、[DataCite](https://datacite.org/)及学位论文首页。同一论文的网上首发年和卷期年份可能不同。预印本按所引用的版本标注。网站、代码仓库和另列的补充文件可从正文直接打开。此表限于本项目实际引用的资料。
 
@@ -71,7 +71,7 @@
 
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
-| 4.1 | 双侧嗅觉实验 | [Asymmetric neurotransmitter release enables rapid odour lateralization in Drosophila](https://doi.org/10.1038/nature11747) | Gaudry Q · 2012 · Nature |
+| 4.1、9.19 | 双侧嗅觉实验 | [Asymmetric neurotransmitter release enables rapid odour lateralization in Drosophila](https://doi.org/10.1038/nature11747) | Gaudry Q · 2012 · Nature |
 | 4.1 | 下行神经元记录 | [Neural circuit mechanisms for steering control in walking Drosophila](https://doi.org/10.7554/elife.102230) | Rayshubskiy A · 2025 · eLife |
 
 ## 4.2　加入风以后
@@ -80,10 +80,10 @@
 |---|---|---|---|
 | 4.2 | 风向编码 | [Encoding and control of orientation to airflow by a set of Drosophila fan-shaped body neurons](https://doi.org/10.7554/elife.61510) | Currier TA · 2020 · eLife |
 | 4.2 | 气味与风向汇合 | [A neural circuit for wind-guided olfactory navigation](https://doi.org/10.1038/s41467-022-32247-7) | Matheson AMM · 2022 · Nature Communications |
-| 4.2 | 气味边界追踪 | [A vector-based strategy for olfactory navigation in Drosophila](https://doi.org/10.1038/s41586-026-10827-7) | Siliciano AF · 2026 · Nature |
+| 4.2、9.19 | 气味边界追踪 | [A vector-based strategy for olfactory navigation in Drosophila](https://doi.org/10.1038/s41586-026-10827-7) | Siliciano AF · 2026 · Nature |
 | 4.2 | 飞行中的视觉再传入 | [Odor tracking in flying Drosophila requires visual reafference and compass neurons](https://doi.org/10.1073/pnas.2609141123) | Paul Currea J · 2026 · PNAS |
-| 4.2 | PFL3 的左右误差比较 | [Transforming a head direction signal into a goal-oriented steering command](https://doi.org/10.1038/s41586-024-07039-2) | Westeinde EA · 2024 · Nature |
-| 4.2 | FC2 的目标表示 | [Converting an allocentric goal into an egocentric steering signal](https://doi.org/10.1038/s41586-023-07006-3) | Mussells Pires P · 2024 · Nature |
+| 4.2、9.18 | PFL3 的左右误差比较 | [Transforming a head direction signal into a goal-oriented steering command](https://doi.org/10.1038/s41586-024-07039-2) | Westeinde EA · 2024 · Nature |
+| 4.2、9.18 | FC2 的目标表示 | [Converting an allocentric goal into an egocentric steering signal](https://doi.org/10.1038/s41586-023-07006-3) | Mussells Pires P · 2024 · Nature |
 
 ## 4.3　墙体、碰撞与触觉
 
@@ -96,7 +96,7 @@
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
 | 5.1 | 进食启动研究 | [Taste quality and hunger interactions in a feeding sensorimotor circuit](https://doi.org/10.7554/eLife.79887) | Shiu PK · 2022 · eLife |
-| 5.1、9.5、9.10 | 口器运动研究 | [Controlling motor neurons of every muscle for fly proboscis reaching](https://doi.org/10.7554/elife.54978) | McKellar CE · 2020 · eLife |
+| 5.1、9.5、9.10、9.20 | 口器运动研究 | [Controlling motor neurons of every muscle for fly proboscis reaching](https://doi.org/10.7554/elife.54978) | McKellar CE · 2020 · eLife |
 | 5.1、9.10 | 咽泵实验 | [Motor neurons controlling fluid ingestion in Drosophila](https://doi.org/10.1073/pnas.1120305109) | Manzo A · 2012 · PNAS |
 | 5.1、9.10 | 机械感受研究 | [Pharyngeal mechanosensory neurons control food swallow in Drosophila melanogaster](https://doi.org/10.7554/eLife.88614) | Qin J · 2024 · eLife |
 | 5.1 | Cui 等的补充表 4 | [A gut–brain sensory-motor circuit regulates sugar ingestion in Drosophila](https://doi.org/10.1038/s41586-026-11315-8) | Cui X · 2026 · Nature |
@@ -226,7 +226,7 @@
 | 9.4 | 主动触角定位 | [Active antennal movements in Drosophila can tune wind encoding](https://doi.org/10.1016/j.cub.2023.01.020) | Suver MP · 2023 · Current Biology |
 | 9.4 | 飞行时的机械感觉 | [Multisensory integration for active mechanosensation in Drosophila flight](https://doi.org/10.1016/j.cub.2025.11.029) | Mills KM · 2026 · Current Biology |
 | 9.4、9.15 | 水分实验 | [Cuticular hydrocarbons promote desiccation resistance by preventing transpiration in Drosophila melanogaster](https://doi.org/10.1242/jeb.247752) | Nayal K · 2024 · Journal of Experimental Biology |
-| 9.4 | 气味导航实验 | [Neural dynamics for working memory and evidence integration during olfactory navigation in Drosophila](https://doi.org/10.1038/s41467-026-75945-2) | Kathman ND · 2026 · Nature Communications |
+| 9.4、9.19 | 气味导航实验 | [Neural dynamics for working memory and evidence integration during olfactory navigation in Drosophila](https://doi.org/10.1038/s41467-026-75945-2) | Kathman ND · 2026 · Nature Communications |
 
 ## 9.5　取食、同伴接触、清洁和翻身
 
@@ -336,3 +336,35 @@
 | 9.16 | 胸部清洁研究和表 S3 | [Mechanosensory and command contributions to the Drosophila grooming sequence](https://doi.org/10.1016/j.cub.2024.04.003) | Yoshikawa S · 2024 · Curr Biol |
 | 9.16 | 粗刚毛长约 250–300 μm | [How to make a curved Drosophila bristle using straight actin bundles](https://doi.org/10.1073/pnas.0509437102) | Tilney LG · 2005 · Proc Natl Acad Sci U S A |
 | 9.16 | 昆虫触角维护实验 | [Insects groom their antennae to enhance olfactory acuity](https://doi.org/10.1073/pnas.1212466110) | Böröczky K · 2013 · Proc Natl Acad Sci U S A |
+
+## 9.17　同一只成虫能学会和更新什么
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.17 | 糖奖赏的再评价研究 | [Re-evaluation of learned information in Drosophila](https://doi.org/10.1038/nature21716) | Felsenberg J · 2017 · Nature |
+| 9.17 | 反转学习的多巴胺研究 | [Dopaminergic mechanism underlying reward-encoding of punishment omission during reversal learning in Drosophila](https://doi.org/10.1038/s41467-021-21388-w) | McCurdy LY · 2021 · Nat Commun |
+| 9.17 | 强化预测模型 | [A Mechanistic Model for Reward Prediction and Extinction Learning in the Fruit Fly](https://doi.org/10.1523/eneuro.0549-20.2021) | Springer M · 2021 · eNeuro |
+| 9.17 | 短期可塑性恢复实验 | [Rac1 Impairs Forgetting-Induced Cellular Plasticity in Mushroom Body Output Neurons](https://doi.org/10.3389/fncel.2020.00258) | Cervantes-Sandoval I · 2020 · Front Cell Neurosci |
+
+## 9.18　怎样找到刚才的液滴
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.18 | 无外部线索时的局部搜索 | [Idiothetic Path Integration in the Fruit Fly Drosophila melanogaster](https://doi.org/10.1016/j.cub.2017.06.026) | Kim IS · 2017 · Curr Biol |
+| 9.18 | 不同食物感受器的触发效应 | [Diverse Food-Sensing Neurons Trigger Idiothetic Local Search in Drosophila](https://doi.org/10.1016/j.cub.2019.03.004) | Corfas RA · 2019 · Curr Biol |
+| 9.18 | 虚拟食源的积分起点 | [Drosophila re-zero their path integrator at the center of a fictive food patch](https://doi.org/10.1016/j.cub.2021.08.006) | Behbahani AH · 2021 · Curr Biol |
+| 9.18 | 被动搬移试验 | [Displacement experiments provide evidence for path integration in Drosophila](https://doi.org/10.1242/jeb.245289) | Titova AV · 2023 · J Exp Biol |
+| 9.18 | 行走时的运动变换 | [Transforming representations of movement from body- to world-centric space](https://doi.org/10.1038/s41586-021-04191-x) | Lu J · 2022 · Nature |
+| 9.18 | 运动方向向量的形成 | [Building an allocentric travelling direction signal via vector computation](https://doi.org/10.1038/s41586-021-04067-0) | Lyu C · 2022 · Nature |
+
+## 9.19　短时气味历史和感官对照
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.19 | 行走风洞论文表 1 | [Elementary sensory-motor transformations underlying olfactory navigation in walking fruit-flies](https://doi.org/10.7554/elife.37815) | Álvarez-Salvado E · 2018 · Elife |
+
+## 9.20　长时身体、口器和溶液的量纲
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.20 | 饥饿对味觉末梢的调制 | [Visualizing neuromodulation in vivo: TANGO-mapping of dopamine signaling reveals appetite control of sugar sensing](https://doi.org/10.1016/j.cell.2011.12.022) | Inagaki HK · 2012 · Cell |

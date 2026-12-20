@@ -11,7 +11,8 @@ for (const dir of ['habitat', 'ecology', 'motor', 'endocrine', 'learning', 'obse
       key.update(dir + '/' + f).update(readFileSync(new URL(dir + '/' + f, base)))
   }
 }
-for (const f of ['literature','flight-pools','contrast-reference']) key.update(readFileSync(new URL('results/world/'+f+'.json',base)))
+for (const f of ['literature', 'flight-pools', 'contrast-reference'])
+  key.update(readFileSync(new URL('results/world/' + f + '.json', base)))
 export const revision = key.digest('hex')
 const signature = (cfg) => JSON.stringify(['adult-1', revision, cfg])
 export const freeze = (w) => saveTree(w, signature(w.cfg))

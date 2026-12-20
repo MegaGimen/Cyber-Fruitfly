@@ -4,6 +4,12 @@
 
 [启动观察室](https://megagimen.github.io/Cyber-Fruitfly/) · [自选飞行冲击](https://megagimen.github.io/Cyber-Fruitfly/physics.html?trial=lab) · [身体物理回放](https://megagimen.github.io/Cyber-Fruitfly/physics.html) · [激素干预](https://megagimen.github.io/Cyber-Fruitfly/hormones.html) · [条件化实验](https://megagimen.github.io/Cyber-Fruitfly/learning.html)
 
+## 能记住刚才的食源吗？
+
+[连续摄入、奖赏反转和消退](results/habitat/memory.md) · [跨昼夜的初试与失败](results/habitat/) · [感官对照](results/life/sensory.json)
+
+短程试验中，移去无味液滴后 9/12 离开并返回。切断 PFNd 后只有 1/12。局部搜索和跨昼夜使用低成本身体，观察室的关节模式另测。当前没有完成整合生存验收。
+
 ## 昼夜与清洁
 
 [夜间唤醒](https://megagimen.github.io/Cyber-Fruitfly/?scene=night&mode=body&seed=97111&energy=85) · [清晨对照](https://megagimen.github.io/Cyber-Fruitfly/?scene=morning&mode=body&seed=97111&energy=85) · [分区清洁](https://megagimen.github.io/Cyber-Fruitfly/?scene=groom&mode=body&seed=17743) · [身体维护与检查点](results/life/README.md)

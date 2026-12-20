@@ -13,10 +13,13 @@ import { advance, culture, summary, environment, H } from './daily.mjs'
 function replay(w, until) {
   const hash = createHash('sha256')
   const before = w.steps
+  let moving = 0,
+    movingSeconds = 0,
+    memoryChanges = 0
   const q = new Float64Array(36)
   const buf = Buffer.from(q.buffer)
   while (w.ms < until && w.flies.some((a) => a.alive)) {
-    w.stepUntil(environment(w, until))
+    const step = w.stepUntil(environment(w, until))
     for (const a of w.flies) {
       const b = a.brain,
         h = a.h,
@@ -63,10 +66,22 @@ function replay(w, until) {
       ])
       if (!q.every(Number.isFinite))
         throw Error('nonfinite stream @ ' + w.ms + ' field ' + q.findIndex((x) => !Number.isFinite(x)))
+      if (a.speed > 0.5) {
+        moving++
+        movingSeconds += step * 0.001
+      }
+      memoryChanges = Math.max(memoryChanges, a.memory?.changed ?? 0)
       hash.update(buf)
     }
   }
-  return { steps: w.steps - before, elapsedMs: w.ms, digest: hash.digest('hex') }
+  return {
+    steps: w.steps - before,
+    elapsedMs: w.ms,
+    digest: hash.digest('hex'),
+    moving,
+    movingSeconds,
+    memoryChanges,
+  }
 }
 const read = async (p) => JSON.parse(await readFile(p))
 const script = fileURLToPath(import.meta.url),
@@ -84,7 +99,13 @@ if (process.argv[2] === '--child') {
   console.log(JSON.stringify({ replay: stream, usage: usage() }))
 } else {
   const quick = process.argv.includes('--quick')
-  const cfg = culture(34139)
+  const full = process.argv.includes('--active') || quick
+  const cfg = culture(full ? 82431 : 34139)
+  if (full) {
+    cfg.memory = cfg.history = cfg.spatial = true
+    cfg.events.push({ at: 24 * H, type: 'vibration', duration: 4 })
+    cfg.events.sort((a, b) => a.at - b.at)
+  }
   if (quick) {
     cfg.food[0].x = -10
     cfg.food[0].y = 0
@@ -123,13 +144,14 @@ if (process.argv[2] === '--child') {
     assert.deepEqual(check, twin.replay)
     // V8 can encode the same number with different wire tags. Compare
     // prototypes, buffers, typed arrays and IEEE values after decoding.
-    const full = resume(await readFile(terminal), cfg)
-    assert.deepEqual(w, full)
+    const restored = resume(await readFile(terminal), cfg)
+    assert.deepEqual(w, restored)
     twin.fullStateMatched = true
+    if (full && !quick) assert.ok(check.moving > 0)
     assert.ok(check.steps > 50 && w.ms === until)
     if (!quick)
       await writeFile(
-        new URL('../results/habitat/restart.json', import.meta.url),
+        new URL('../results/habitat/' + (full ? 'restart-active' : 'restart') + '.json', import.meta.url),
         JSON.stringify({
           cfg,
           revision,
