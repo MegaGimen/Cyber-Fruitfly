@@ -217,7 +217,7 @@ def main():
         "",
         "风 0 为静风，风 1 为微风带阵风。每行使用同一参数独立释放。不能按一次着陆的快慢挑选每只个体的版本。",
         "",
-        "复核用 `python3 tools/wake_report.py --check`。",
+        "复核用 `python3 tools/wake_report.py --all --check`。",
     ]
     put("floor.md", "\n".join(lines) + "\n")
     print("Verified", len(allrows), "independent executions, groups", jobs)
