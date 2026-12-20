@@ -1,0 +1,1748 @@
+{
+  "initial": {
+    "6.4": {
+      "high": {
+        "arms": {
+          "intact": {
+            "count": 6,
+            "hit": 1,
+            "contact": 60,
+            "rim": 60,
+            "wing": 0,
+            "shift": 0,
+            "fly": 0,
+            "clear": 0,
+            "sip": 0,
+            "clean": 0
+          },
+          "old": {
+            "count": 6,
+            "hit": 1,
+            "contact": 60,
+            "rim": 140,
+            "wing": 0.11999999999999998,
+            "shift": 0,
+            "fly": 0,
+            "clear": 0,
+            "sip": 0,
+            "clean": 0
+          },
+          "plus": {
+            "count": 6,
+            "hit": 1,
+            "contact": 60,
+            "rim": 120,
+            "wing": 0.04,
+            "shift": 0,
+            "fly": 0,
+            "clear": 0,
+            "sip": 0,
+            "clean": 0
+          },
+          "minus": {
+            "count": 6,
+            "hit": 1,
+            "contact": 60,
+            "rim": 60,
+            "wing": 0,
+            "shift": 0,
+            "fly": 0,
+            "clear": 0,
+            "sip": 0,
+            "clean": 0
+          },
+          "darkAdapt": {
+            "count": 6,
+            "hit": 1,
+            "contact": 60,
+            "rim": 60,
+            "wing": 0,
+            "shift": 0,
+            "fly": 0,
+            "clear": 0,
+            "sip": 0,
+            "clean": 0
+          },
+          "occluded": {
+            "count": 6,
+            "hit": 6,
+            "contact": 2310,
+            "rim": 0,
+            "wing": 0,
+            "shift": 0,
+            "fly": 0,
+            "clear": 0,
+            "sip": 0,
+            "clean": 0
+          },
+          "silent": {
+            "count": 6,
+            "hit": 6,
+            "contact": 1210,
+            "rim": 0,
+            "wing": 0.8600000000000002,
+            "shift": 0,
+            "fly": 0,
+            "clear": 2,
+            "sip": 1,
+            "clean": 0
+          }
+        },
+        "controls": {
+          "old": {
+            "advantage": 0,
+            "reverse": 0,
+            "pairs": [
+              {
+                "seed": 148391,
+                "side": 1,
+                "first": 550,
+                "difference": 8.501430337998949,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 148391,
+                "side": -1,
+                "first": 600,
+                "difference": 11.980212827762285,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 64067,
+                "side": 1,
+                "first": 850,
+                "difference": 24.83332042899097,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 64067,
+                "side": -1,
+                "first": 500,
+                "difference": 0.5984877627529235,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 172933,
+                "side": 1,
+                "first": 700,
+                "difference": 11.408468299897235,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 172933,
+                "side": -1,
+                "first": 600,
+                "difference": 3.8293602148992543,
+                "advantage": false,
+                "reverse": false
+              }
+            ]
+          },
+          "plus": {
+            "advantage": 0,
+            "reverse": 0,
+            "pairs": [
+              {
+                "seed": 148391,
+                "side": 1,
+                "first": 1900,
+                "difference": 3.0981169727129383,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 148391,
+                "side": -1,
+                "first": 950,
+                "difference": 11.552745241414529,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 64067,
+                "side": 1,
+                "first": 1450,
+                "difference": 16.679089066103646,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 64067,
+                "side": -1,
+                "first": null,
+                "difference": 0.2364797118168911,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 172933,
+                "side": 1,
+                "first": 1350,
+                "difference": 8.96707985647173,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 172933,
+                "side": -1,
+                "first": 650,
+                "difference": 6.12428479973074,
+                "advantage": false,
+                "reverse": false
+              }
+            ]
+          },
+          "minus": {
+            "advantage": 0,
+            "reverse": 0,
+            "pairs": [
+              {
+                "seed": 148391,
+                "side": 1,
+                "first": 2000,
+                "difference": 1.221310719629531,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 148391,
+                "side": -1,
+                "first": 650,
+                "difference": 8.631351107865154,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 64067,
+                "side": 1,
+                "first": 1350,
+                "difference": 4.58791497411294,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 64067,
+                "side": -1,
+                "first": 650,
+                "difference": 0.2966548991572531,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 172933,
+                "side": 1,
+                "first": 1350,
+                "difference": 9.353932143197962,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 172933,
+                "side": -1,
+                "first": 1050,
+                "difference": 0.77191645994952,
+                "advantage": false,
+                "reverse": false
+              }
+            ]
+          },
+          "darkAdapt": {
+            "advantage": 0,
+            "reverse": 0,
+            "pairs": [
+              {
+                "seed": 148391,
+                "side": 1,
+                "first": null,
+                "difference": 0.11963722505140437,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 148391,
+                "side": -1,
+                "first": 5350,
+                "difference": 0.36635191555252317,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 64067,
+                "side": 1,
+                "first": 1550,
+                "difference": 0.44584754701243,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 64067,
+                "side": -1,
+                "first": null,
+                "difference": 0.015878118307910364,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 172933,
+                "side": 1,
+                "first": 1500,
+                "difference": 3.7762859153190282,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 172933,
+                "side": -1,
+                "first": null,
+                "difference": 0.02714019992557156,
+                "advantage": false,
+                "reverse": false
+              }
+            ]
+          },
+          "occluded": {
+            "advantage": 0,
+            "reverse": 0,
+            "pairs": [
+              {
+                "seed": 148391,
+                "side": 1,
+                "first": 500,
+                "difference": 3.2463046418192176,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 148391,
+                "side": -1,
+                "first": 550,
+                "difference": 6.002807980469348,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 64067,
+                "side": 1,
+                "first": 500,
+                "difference": 3.419332557579183,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 64067,
+                "side": -1,
+                "first": 400,
+                "difference": 0.4280529980837651,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 172933,
+                "side": 1,
+                "first": 500,
+                "difference": 3.353092569508036,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 172933,
+                "side": -1,
+                "first": 550,
+                "difference": 3.858957954970649,
+                "advantage": false,
+                "reverse": false
+              }
+            ]
+          },
+          "silent": {
+            "advantage": 0,
+            "reverse": 0,
+            "pairs": [
+              {
+                "seed": 148391,
+                "side": 1,
+                "first": 600,
+                "difference": 3.3237856933141767,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 148391,
+                "side": -1,
+                "first": 500,
+                "difference": 7.867045185934552,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 64067,
+                "side": 1,
+                "first": 550,
+                "difference": 3.2168293374397408,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 64067,
+                "side": -1,
+                "first": 450,
+                "difference": 0.6005628387837528,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 172933,
+                "side": 1,
+                "first": 600,
+                "difference": 3.4339565411031336,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 172933,
+                "side": -1,
+                "first": 700,
+                "difference": 4.136892008341528,
+                "advantage": false,
+                "reverse": false
+              }
+            ]
+          }
+        },
+        "tests": {
+          "clean": false,
+          "early": false,
+          "contact": true,
+          "paired": false,
+          "signal": false
+        },
+        "reached": false
+      },
+      "wide": {
+        "arms": {
+          "intact": {
+            "count": 6,
+            "hit": 1,
+            "contact": 60,
+            "rim": 60,
+            "wing": 0,
+            "shift": 0,
+            "fly": 0,
+            "clear": 0,
+            "sip": 0,
+            "clean": 0
+          },
+          "old": {
+            "count": 6,
+            "hit": 1,
+            "contact": 60,
+            "rim": 260,
+            "wing": 0,
+            "shift": 0,
+            "fly": 0,
+            "clear": 0,
+            "sip": 0,
+            "clean": 0
+          },
+          "plus": {
+            "count": 6,
+            "hit": 1,
+            "contact": 60,
+            "rim": 70,
+            "wing": 0,
+            "shift": 0,
+            "fly": 0,
+            "clear": 0,
+            "sip": 0,
+            "clean": 0
+          },
+          "minus": {
+            "count": 6,
+            "hit": 1,
+            "contact": 60,
+            "rim": 0,
+            "wing": 0,
+            "shift": 0,
+            "fly": 0,
+            "clear": 0,
+            "sip": 0,
+            "clean": 0
+          },
+          "darkAdapt": {
+            "count": 6,
+            "hit": 1,
+            "contact": 60,
+            "rim": 60,
+            "wing": 0,
+            "shift": 0,
+            "fly": 0,
+            "clear": 0,
+            "sip": 0,
+            "clean": 0
+          },
+          "occluded": {
+            "count": 6,
+            "hit": 6,
+            "contact": 2920,
+            "rim": 0,
+            "wing": 0,
+            "shift": 0,
+            "fly": 0,
+            "clear": 0,
+            "sip": 0,
+            "clean": 0
+          },
+          "silent": {
+            "count": 6,
+            "hit": 6,
+            "contact": 1310,
+            "rim": 0,
+            "wing": 1.2000000000000004,
+            "shift": 0,
+            "fly": 0,
+            "clear": 0,
+            "sip": 0,
+            "clean": 0
+          }
+        },
+        "controls": {
+          "old": {
+            "advantage": 0,
+            "reverse": 0,
+            "pairs": [
+              {
+                "seed": 148391,
+                "side": 1,
+                "first": 1050,
+                "difference": 6.400983426675624,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 148391,
+                "side": -1,
+                "first": 350,
+                "difference": 7.6167132668103665,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 64067,
+                "side": 1,
+                "first": 950,
+                "difference": 3.963498172626628,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 64067,
+                "side": -1,
+                "first": 350,
+                "difference": 1.8724641209539903,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 172933,
+                "side": 1,
+                "first": 1700,
+                "difference": 4.81084221990287,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 172933,
+                "side": -1,
+                "first": 350,
+                "difference": 5.620538097856824,
+                "advantage": false,
+                "reverse": false
+              }
+            ]
+          },
+          "plus": {
+            "advantage": 0,
+            "reverse": 0,
+            "pairs": [
+              {
+                "seed": 148391,
+                "side": 1,
+                "first": 1550,
+                "difference": 4.5555467480925955,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 148391,
+                "side": -1,
+                "first": 600,
+                "difference": 6.538753059829065,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 64067,
+                "side": 1,
+                "first": 1750,
+                "difference": 2.284954355024623,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 64067,
+                "side": -1,
+                "first": 500,
+                "difference": 0.4765319472291443,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 172933,
+                "side": 1,
+                "first": 1600,
+                "difference": 3.080492652999031,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 172933,
+                "side": -1,
+                "first": 650,
+                "difference": 1.001858334914174,
+                "advantage": false,
+                "reverse": false
+              }
+            ]
+          },
+          "minus": {
+            "advantage": 0,
+            "reverse": 0,
+            "pairs": [
+              {
+                "seed": 148391,
+                "side": 1,
+                "first": 700,
+                "difference": 3.3294714439175244,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 148391,
+                "side": -1,
+                "first": 400,
+                "difference": 4.273775331402673,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 64067,
+                "side": 1,
+                "first": 1000,
+                "difference": 2.300919707378986,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 64067,
+                "side": -1,
+                "first": 400,
+                "difference": 1.351067869922899,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 172933,
+                "side": 1,
+                "first": 750,
+                "difference": 2.611269359377925,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 172933,
+                "side": -1,
+                "first": 400,
+                "difference": 4.252578430538129,
+                "advantage": false,
+                "reverse": false
+              }
+            ]
+          },
+          "darkAdapt": {
+            "advantage": 0,
+            "reverse": 0,
+            "pairs": [
+              {
+                "seed": 148391,
+                "side": 1,
+                "first": null,
+                "difference": 0.06467649066906536,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 148391,
+                "side": -1,
+                "first": 3700,
+                "difference": 0.44274046603060824,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 64067,
+                "side": 1,
+                "first": 5950,
+                "difference": 0.8260501789510136,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 64067,
+                "side": -1,
+                "first": 750,
+                "difference": 0.32277211197065925,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 172933,
+                "side": 1,
+                "first": 4200,
+                "difference": 0.35765410083067684,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 172933,
+                "side": -1,
+                "first": null,
+                "difference": 0.12601503180176607,
+                "advantage": false,
+                "reverse": false
+              }
+            ]
+          },
+          "occluded": {
+            "advantage": 0,
+            "reverse": 0,
+            "pairs": [
+              {
+                "seed": 148391,
+                "side": 1,
+                "first": 500,
+                "difference": 3.1443730882872347,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 148391,
+                "side": -1,
+                "first": 300,
+                "difference": 3.0144854169022777,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 64067,
+                "side": 1,
+                "first": 500,
+                "difference": 3.2453358495417692,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 64067,
+                "side": -1,
+                "first": 300,
+                "difference": 1.6665030092392008,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 172933,
+                "side": 1,
+                "first": 500,
+                "difference": 3.1347701281033356,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 172933,
+                "side": -1,
+                "first": 300,
+                "difference": 2.8995343893134375,
+                "advantage": false,
+                "reverse": false
+              }
+            ]
+          },
+          "silent": {
+            "advantage": 0,
+            "reverse": 0,
+            "pairs": [
+              {
+                "seed": 148391,
+                "side": 1,
+                "first": 600,
+                "difference": 3.2527129742473435,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 148391,
+                "side": -1,
+                "first": 300,
+                "difference": 4.1008121961857755,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 64067,
+                "side": 1,
+                "first": 550,
+                "difference": 3.0111360549488624,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 64067,
+                "side": -1,
+                "first": 300,
+                "difference": 1.9756967053599093,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 172933,
+                "side": 1,
+                "first": 600,
+                "difference": 3.168585342356585,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 172933,
+                "side": -1,
+                "first": 300,
+                "difference": 3.2929088780423306,
+                "advantage": false,
+                "reverse": false
+              }
+            ]
+          }
+        },
+        "tests": {
+          "clean": false,
+          "early": false,
+          "contact": true,
+          "paired": false,
+          "signal": false
+        },
+        "reached": false
+      },
+      "empty": {
+        "absent": {
+          "count": 6,
+          "hit": 0,
+          "contact": 0,
+          "rim": 0,
+          "wing": 0,
+          "shift": 1,
+          "fly": 0,
+          "clear": 6,
+          "sip": 6,
+          "clean": 6
+        },
+        "maskedAbsent": {
+          "count": 6,
+          "hit": 0,
+          "contact": 0,
+          "rim": 0,
+          "wing": 0,
+          "shift": 1,
+          "fly": 0,
+          "clear": 6,
+          "sip": 6,
+          "clean": 6
+        }
+      }
+    },
+    "30": {
+      "high": {
+        "arms": {
+          "intact": {
+            "count": 6,
+            "hit": 1,
+            "contact": 60,
+            "rim": 10460,
+            "wing": 25.969999999999715,
+            "shift": 0,
+            "fly": 0,
+            "clear": 0,
+            "sip": 0,
+            "clean": 0
+          },
+          "old": {
+            "count": 6,
+            "hit": 1,
+            "contact": 60,
+            "rim": 9720,
+            "wing": 27.29999999999967,
+            "shift": 1,
+            "fly": 0,
+            "clear": 0,
+            "sip": 0,
+            "clean": 0
+          },
+          "plus": {
+            "count": 6,
+            "hit": 1,
+            "contact": 60,
+            "rim": 9900,
+            "wing": 25.349999999999724,
+            "shift": 1,
+            "fly": 0,
+            "clear": 0,
+            "sip": 0,
+            "clean": 0
+          },
+          "minus": {
+            "count": 6,
+            "hit": 1,
+            "contact": 60,
+            "rim": 7950,
+            "wing": 18.41999999999983,
+            "shift": 1,
+            "fly": 0,
+            "clear": 0,
+            "sip": 0,
+            "clean": 0
+          },
+          "darkAdapt": {
+            "count": 6,
+            "hit": 1,
+            "contact": 60,
+            "rim": 9800,
+            "wing": 24.889999999999738,
+            "shift": 0,
+            "fly": 0,
+            "clear": 0,
+            "sip": 0,
+            "clean": 0
+          },
+          "occluded": {
+            "count": 6,
+            "hit": 6,
+            "contact": 4300,
+            "rim": 1430,
+            "wing": 3.809999999999978,
+            "shift": 0,
+            "fly": 0,
+            "clear": 2,
+            "sip": 1,
+            "clean": 0
+          },
+          "silent": {
+            "count": 6,
+            "hit": 6,
+            "contact": 2710,
+            "rim": 1870,
+            "wing": 6.969999999999982,
+            "shift": 0,
+            "fly": 0,
+            "clear": 3,
+            "sip": 3,
+            "clean": 0
+          }
+        },
+        "controls": {
+          "old": {
+            "advantage": 0,
+            "reverse": 0,
+            "pairs": [
+              {
+                "seed": 148391,
+                "side": 1,
+                "first": 550,
+                "difference": 9.683692732635937,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 148391,
+                "side": -1,
+                "first": 600,
+                "difference": 17.80040566100672,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 64067,
+                "side": 1,
+                "first": 850,
+                "difference": 50.2214691731243,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 64067,
+                "side": -1,
+                "first": 500,
+                "difference": 0.5984877627529235,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 172933,
+                "side": 1,
+                "first": 700,
+                "difference": 11.949876879863865,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 172933,
+                "side": -1,
+                "first": 600,
+                "difference": 4.922179699180844,
+                "advantage": false,
+                "reverse": false
+              }
+            ]
+          },
+          "plus": {
+            "advantage": 0,
+            "reverse": 0,
+            "pairs": [
+              {
+                "seed": 148391,
+                "side": 1,
+                "first": 1900,
+                "difference": 30.14686666067998,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 148391,
+                "side": -1,
+                "first": 950,
+                "difference": 20.89198003523496,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 64067,
+                "side": 1,
+                "first": 1450,
+                "difference": 16.679089066103646,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 64067,
+                "side": -1,
+                "first": null,
+                "difference": 0.2364797118168911,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 172933,
+                "side": 1,
+                "first": 1350,
+                "difference": 15.968500435394455,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 172933,
+                "side": -1,
+                "first": 650,
+                "difference": 6.12428479973074,
+                "advantage": false,
+                "reverse": false
+              }
+            ]
+          },
+          "minus": {
+            "advantage": 0,
+            "reverse": 0,
+            "pairs": [
+              {
+                "seed": 148391,
+                "side": 1,
+                "first": 2000,
+                "difference": 20.348829087671113,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 148391,
+                "side": -1,
+                "first": 650,
+                "difference": 9.546318224828093,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 64067,
+                "side": 1,
+                "first": 1350,
+                "difference": 23.255955344145164,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 64067,
+                "side": -1,
+                "first": 650,
+                "difference": 0.2966548991572531,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 172933,
+                "side": 1,
+                "first": 1350,
+                "difference": 49.517156353310995,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 172933,
+                "side": -1,
+                "first": 1050,
+                "difference": 2.4194610418553935,
+                "advantage": false,
+                "reverse": false
+              }
+            ]
+          },
+          "darkAdapt": {
+            "advantage": 0,
+            "reverse": 0,
+            "pairs": [
+              {
+                "seed": 148391,
+                "side": 1,
+                "first": 7200,
+                "difference": 8.16052162543529,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 148391,
+                "side": -1,
+                "first": 5350,
+                "difference": 1.5250590932567212,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 64067,
+                "side": 1,
+                "first": 1550,
+                "difference": 8.42935081618911,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 64067,
+                "side": -1,
+                "first": null,
+                "difference": 0.015878118307910364,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 172933,
+                "side": 1,
+                "first": 1500,
+                "difference": 34.06151985584379,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 172933,
+                "side": -1,
+                "first": 7350,
+                "difference": 2.6194575775768953,
+                "advantage": false,
+                "reverse": false
+              }
+            ]
+          },
+          "occluded": {
+            "advantage": 0,
+            "reverse": 0,
+            "pairs": [
+              {
+                "seed": 148391,
+                "side": 1,
+                "first": 500,
+                "difference": 3.2463046418192176,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 148391,
+                "side": -1,
+                "first": 550,
+                "difference": 6.002807980469348,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 64067,
+                "side": 1,
+                "first": 500,
+                "difference": 3.419332557579183,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 64067,
+                "side": -1,
+                "first": 400,
+                "difference": 0.4280529980837651,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 172933,
+                "side": 1,
+                "first": 500,
+                "difference": 3.353092569508036,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 172933,
+                "side": -1,
+                "first": 550,
+                "difference": 3.858957954970649,
+                "advantage": false,
+                "reverse": false
+              }
+            ]
+          },
+          "silent": {
+            "advantage": 0,
+            "reverse": 0,
+            "pairs": [
+              {
+                "seed": 148391,
+                "side": 1,
+                "first": 600,
+                "difference": 3.3237856933141767,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 148391,
+                "side": -1,
+                "first": 500,
+                "difference": 7.867045185934552,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 64067,
+                "side": 1,
+                "first": 550,
+                "difference": 3.2168293374397408,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 64067,
+                "side": -1,
+                "first": 450,
+                "difference": 0.6005628387837528,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 172933,
+                "side": 1,
+                "first": 600,
+                "difference": 3.4339565411031336,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 172933,
+                "side": -1,
+                "first": 700,
+                "difference": 4.136892008341528,
+                "advantage": false,
+                "reverse": false
+              }
+            ]
+          }
+        },
+        "tests": {
+          "clean": false,
+          "early": false,
+          "contact": true,
+          "paired": false,
+          "signal": false
+        },
+        "reached": false
+      },
+      "wide": {
+        "arms": {
+          "intact": {
+            "count": 6,
+            "hit": 1,
+            "contact": 60,
+            "rim": 11220,
+            "wing": 29.759999999999636,
+            "shift": 0,
+            "fly": 0,
+            "clear": 0,
+            "sip": 0,
+            "clean": 0
+          },
+          "old": {
+            "count": 6,
+            "hit": 1,
+            "contact": 60,
+            "rim": 11560,
+            "wing": 35.64999999999951,
+            "shift": 0,
+            "fly": 0,
+            "clear": 0,
+            "sip": 0,
+            "clean": 0
+          },
+          "plus": {
+            "count": 6,
+            "hit": 1,
+            "contact": 60,
+            "rim": 11250,
+            "wing": 32.079999999999586,
+            "shift": 0,
+            "fly": 0,
+            "clear": 0,
+            "sip": 0,
+            "clean": 0
+          },
+          "minus": {
+            "count": 6,
+            "hit": 1,
+            "contact": 60,
+            "rim": 10880,
+            "wing": 29.949999999999626,
+            "shift": 0,
+            "fly": 0,
+            "clear": 0,
+            "sip": 0,
+            "clean": 0
+          },
+          "darkAdapt": {
+            "count": 6,
+            "hit": 1,
+            "contact": 60,
+            "rim": 11530,
+            "wing": 29.429999999999644,
+            "shift": 0,
+            "fly": 0,
+            "clear": 0,
+            "sip": 0,
+            "clean": 0
+          },
+          "occluded": {
+            "count": 6,
+            "hit": 6,
+            "contact": 5590,
+            "rim": 1850,
+            "wing": 4.3299999999999645,
+            "shift": 0,
+            "fly": 0,
+            "clear": 0,
+            "sip": 0,
+            "clean": 0
+          },
+          "silent": {
+            "count": 6,
+            "hit": 6,
+            "contact": 5470,
+            "rim": 1110,
+            "wing": 8.61999999999998,
+            "shift": 0,
+            "fly": 0,
+            "clear": 0,
+            "sip": 0,
+            "clean": 0
+          }
+        },
+        "controls": {
+          "old": {
+            "advantage": 0,
+            "reverse": 0,
+            "pairs": [
+              {
+                "seed": 148391,
+                "side": 1,
+                "first": 1050,
+                "difference": 8.228867291117533,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 148391,
+                "side": -1,
+                "first": 350,
+                "difference": 7.6167132668103665,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 64067,
+                "side": 1,
+                "first": 950,
+                "difference": 6.675252601387082,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 64067,
+                "side": -1,
+                "first": 350,
+                "difference": 1.8724641209539903,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 172933,
+                "side": 1,
+                "first": 1700,
+                "difference": 5.7818693301800765,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 172933,
+                "side": -1,
+                "first": 350,
+                "difference": 5.620538097856824,
+                "advantage": false,
+                "reverse": false
+              }
+            ]
+          },
+          "plus": {
+            "advantage": 0,
+            "reverse": 0,
+            "pairs": [
+              {
+                "seed": 148391,
+                "side": 1,
+                "first": 1550,
+                "difference": 9.951951714141956,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 148391,
+                "side": -1,
+                "first": 600,
+                "difference": 6.979882325109286,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 64067,
+                "side": 1,
+                "first": 1750,
+                "difference": 7.118481344378168,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 64067,
+                "side": -1,
+                "first": 500,
+                "difference": 0.4765319472291443,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 172933,
+                "side": 1,
+                "first": 1600,
+                "difference": 3.5680091908093505,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 172933,
+                "side": -1,
+                "first": 650,
+                "difference": 1.1402778522276913,
+                "advantage": false,
+                "reverse": false
+              }
+            ]
+          },
+          "minus": {
+            "advantage": 0,
+            "reverse": 0,
+            "pairs": [
+              {
+                "seed": 148391,
+                "side": 1,
+                "first": 700,
+                "difference": 12.143916878349629,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 148391,
+                "side": -1,
+                "first": 400,
+                "difference": 9.098232134564219,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 64067,
+                "side": 1,
+                "first": 1000,
+                "difference": 3.9801773599668895,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 64067,
+                "side": -1,
+                "first": 400,
+                "difference": 1.351067869922899,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 172933,
+                "side": 1,
+                "first": 750,
+                "difference": 8.524052079552307,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 172933,
+                "side": -1,
+                "first": 400,
+                "difference": 7.5776229918903315,
+                "advantage": false,
+                "reverse": false
+              }
+            ]
+          },
+          "darkAdapt": {
+            "advantage": 0,
+            "reverse": 0,
+            "pairs": [
+              {
+                "seed": 148391,
+                "side": 1,
+                "first": 7500,
+                "difference": 3.434319886106275,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 148391,
+                "side": -1,
+                "first": 3700,
+                "difference": 2.4713116695603157,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 64067,
+                "side": 1,
+                "first": 5950,
+                "difference": 4.873665494960646,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 64067,
+                "side": -1,
+                "first": 750,
+                "difference": 0.32277211197065925,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 172933,
+                "side": 1,
+                "first": 4200,
+                "difference": 3.5886647161886,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 172933,
+                "side": -1,
+                "first": 6950,
+                "difference": 3.3369738375631606,
+                "advantage": false,
+                "reverse": false
+              }
+            ]
+          },
+          "occluded": {
+            "advantage": 0,
+            "reverse": 0,
+            "pairs": [
+              {
+                "seed": 148391,
+                "side": 1,
+                "first": 500,
+                "difference": 3.1443730882872347,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 148391,
+                "side": -1,
+                "first": 300,
+                "difference": 3.0144854169022777,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 64067,
+                "side": 1,
+                "first": 500,
+                "difference": 3.2453358495417692,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 64067,
+                "side": -1,
+                "first": 300,
+                "difference": 1.6665030092392008,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 172933,
+                "side": 1,
+                "first": 500,
+                "difference": 3.1347701281033356,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 172933,
+                "side": -1,
+                "first": 300,
+                "difference": 2.8995343893134375,
+                "advantage": false,
+                "reverse": false
+              }
+            ]
+          },
+          "silent": {
+            "advantage": 0,
+            "reverse": 0,
+            "pairs": [
+              {
+                "seed": 148391,
+                "side": 1,
+                "first": 600,
+                "difference": 3.2527129742473435,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 148391,
+                "side": -1,
+                "first": 300,
+                "difference": 4.1008121961857755,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 64067,
+                "side": 1,
+                "first": 550,
+                "difference": 3.0111360549488624,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 64067,
+                "side": -1,
+                "first": 300,
+                "difference": 1.9756967053599093,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 172933,
+                "side": 1,
+                "first": 600,
+                "difference": 3.168585342356585,
+                "advantage": false,
+                "reverse": false
+              },
+              {
+                "seed": 172933,
+                "side": -1,
+                "first": 300,
+                "difference": 3.2929088780423306,
+                "advantage": false,
+                "reverse": false
+              }
+            ]
+          }
+        },
+        "tests": {
+          "clean": false,
+          "early": false,
+          "contact": true,
+          "paired": false,
+          "signal": false
+        },
+        "reached": false
+      },
+      "empty": {
+        "absent": {
+          "count": 6,
+          "hit": 0,
+          "contact": 0,
+          "rim": 0,
+          "wing": 0,
+          "shift": 1,
+          "fly": 0,
+          "clear": 6,
+          "sip": 6,
+          "clean": 6
+        },
+        "maskedAbsent": {
+          "count": 6,
+          "hit": 0,
+          "contact": 0,
+          "rim": 0,
+          "wing": 0,
+          "shift": 1,
+          "fly": 0,
+          "clear": 6,
+          "sip": 6,
+          "clean": 6
+        }
+      }
+    }
+  }
+}
