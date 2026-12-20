@@ -2,7 +2,7 @@
 
 [实验记录](../../essay.md) · [运行方式](../../observe/WORLD.md) · [全部结果](README.md) · [书目数据](references.json)
 
-按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 267 条，包括 256 份期刊条目、6 份预印本、1 份经评议的预印本、1 份学位论文、3 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
+按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 269 条，包括 258 份期刊条目、6 份预印本、1 份经评议的预印本、1 份学位论文、3 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
 
 题录在 2026 年 12 月按原链接核对，使用了 [PubMed](https://pubmed.ncbi.nlm.nih.gov/)、[Crossref](https://www.crossref.org/)、[DataCite](https://datacite.org/)及学位论文首页。同一论文的网上首发年和卷期年份可能不同。预印本按所引用的版本标注。网站、代码仓库和另列的补充文件可从正文直接打开。此表限于本项目实际引用的资料。
 
@@ -81,7 +81,7 @@
 | 4.2 | 风向编码 | [Encoding and control of orientation to airflow by a set of Drosophila fan-shaped body neurons](https://doi.org/10.7554/elife.61510) | Currier TA · 2020 · eLife |
 | 4.2、9.63 | 气味与风向汇合 | [A neural circuit for wind-guided olfactory navigation](https://doi.org/10.1038/s41467-022-32247-7) | Matheson AMM · 2022 · Nature Communications |
 | 4.2、9.19 | 气味边界追踪 | [A vector-based strategy for olfactory navigation in Drosophila](https://doi.org/10.1038/s41586-026-10827-7) | Siliciano AF · 2026 · Nature |
-| 4.2 | 飞行中的视觉再传入 | [Odor tracking in flying Drosophila requires visual reafference and compass neurons](https://doi.org/10.1073/pnas.2609141123) | Paul Currea J · 2026 · PNAS |
+| 4.2、9.85 | 飞行中的视觉再传入 | [Odor tracking in flying Drosophila requires visual reafference and compass neurons](https://doi.org/10.1073/pnas.2609141123) | Paul Currea J · 2026 · PNAS |
 | 4.2、9.18 | PFL3 的左右误差比较 | [Transforming a head direction signal into a goal-oriented steering command](https://doi.org/10.1038/s41586-024-07039-2) | Westeinde EA · 2024 · Nature |
 | 4.2、9.18 | FC2 的目标表示 | [Converting an allocentric goal into an egocentric steering signal](https://doi.org/10.1038/s41586-023-07006-3) | Mussells Pires P · 2024 · Nature |
 
@@ -587,3 +587,10 @@
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
 | 9.66 | CaltechDATA 数据集 | [A neural circuit mediating altitude control in Drosophila](https://doi.org/10.22002/j5ncb-76c22) | Erickson, Anne · 2026 · CaltechDATA · 数据集 |
+
+## 9.85　旋转视野能否通过真实投射影响翅肌
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.85 | 双侧视动通路研究 | [Bilateral interactions of optic-flow sensitive neurons coordinate course control in flies](https://doi.org/10.1038/s41467-024-53173-w) | Pokusaeva VO · 2024 · Nature Communications |
+| 9.85 | 旋转与平移分离研究 | [A competitive disinhibitory network for robust optic flow processing in Drosophila](https://doi.org/10.1038/s41593-025-01948-9) | Erginkaya M · 2025 · Nature Neuroscience |
