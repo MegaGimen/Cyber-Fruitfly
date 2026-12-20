@@ -3,12 +3,12 @@
   "revision": "0d53399e038a52c02ac0921f5c2f7e83ea2a89f254663c5ce45c93dbd9a7aa81",
   "tag": "cyber-adult-survival-V1",
   "stats": {
-    "hours": 35.059783333333336,
-    "seconds": 4044.4298627040002,
-    "cpuSeconds": 2743.743174,
-    "peakKiB": 144932,
-    "steps": 8126674,
-    "maxError": 5.165929906070232e-10
+    "hours": 48.43162777777778,
+    "seconds": 6497.098797000001,
+    "cpuSeconds": 4360.487653,
+    "peakKiB": 154752,
+    "steps": 12205526,
+    "maxError": 5.91285242990125e-10
   },
   "complete": false,
   "passed": false,
@@ -81,6 +81,34 @@
       "started": "2026-12-20T06:30:45.932Z",
       "finished": "2026-12-20T06:52:59.460Z",
       "wall": 1333.528
+    },
+    {
+      "id": "2-01-noFood",
+      "sha256": "0aba1a78d90f1b549f6913cd77ccf974396d00f725c0a162894dfd6f0b122398",
+      "status": "finished",
+      "hours": 6.536991666666666,
+      "steps": 1954720,
+      "peakKiB": 135484,
+      "seconds": 1108.480227281,
+      "cpuSeconds": 751.345897,
+      "maxError": 5.91285242990125e-10,
+      "started": "2026-12-20T06:49:32.217Z",
+      "finished": "2026-12-20T07:08:00.694Z",
+      "wall": 1108.477
+    },
+    {
+      "id": "2-01-sweetOnly",
+      "sha256": "1c0dc901295727542de53290fb75d3cc5f929617f98ded457955cf8b03927364",
+      "status": "finished",
+      "hours": 6.834852777777778,
+      "steps": 2124132,
+      "peakKiB": 154752,
+      "seconds": 1344.188707015,
+      "cpuSeconds": 865.398582,
+      "maxError": 3.23325366480276e-10,
+      "started": "2026-12-20T07:08:00.703Z",
+      "finished": "2026-12-20T07:30:24.938Z",
+      "wall": 1344.235
     }
   ],
   "animals": [
@@ -277,6 +305,126 @@
           "food": false,
           "water": false,
           "contrast": 0.6802660229073498,
+          "latency": null
+        }
+      ]
+    },
+    {
+      "id": "2-01-noFood",
+      "index": 0,
+      "control": "noFood",
+      "layout": 2,
+      "seed": 3266373331,
+      "success": false,
+      "errors": [
+        "energy",
+        "short",
+        "food",
+        "sleepWake",
+        "replenishment"
+      ],
+      "terminal": "energy",
+      "elapsed": 6.536991666666667,
+      "meals": 0,
+      "drinks": 6,
+      "foodNL": 0,
+      "waterNL": 165.29786736596395,
+      "flights": 2100,
+      "air": 6754.71,
+      "repeat": 2099,
+      "landings": 2099,
+      "longest": 14.679999999999731,
+      "slowed": 2061,
+      "walls": 57.75999999999708,
+      "roof": 0,
+      "sleep": 0,
+      "wake": null,
+      "quiet": 0,
+      "maxHold": 0.2700000000000001,
+      "stuck": 0,
+      "minWater": 0.670523147056014,
+      "energy": 0,
+      "water": 0.6705228681533982,
+      "spent": 0.596026765529599,
+      "stroke": 0.3910155493929175,
+      "entry": 42.14,
+      "events": [
+        {
+          "at": 0.16666666666666666,
+          "kind": "dust",
+          "motion": true,
+          "food": false,
+          "water": false,
+          "contrast": 0,
+          "latency": null
+        },
+        {
+          "at": 2,
+          "kind": "shadow",
+          "motion": true,
+          "food": false,
+          "water": true,
+          "contrast": 1,
+          "latency": 9626.650000000001
+        }
+      ]
+    },
+    {
+      "id": "2-01-sweetOnly",
+      "index": 0,
+      "control": "sweetOnly",
+      "layout": 2,
+      "seed": 3266373331,
+      "success": false,
+      "errors": [
+        "energy",
+        "short",
+        "waterSessions",
+        "sleepWake",
+        "replenishment"
+      ],
+      "terminal": "energy",
+      "elapsed": 6.834852777777778,
+      "meals": 2,
+      "drinks": 1,
+      "foodNL": 2580.000000000112,
+      "waterNL": 106.01537717453421,
+      "flights": 1846,
+      "air": 6536.74,
+      "repeat": 1845,
+      "landings": 1845,
+      "longest": 15.809999999999707,
+      "slowed": 1804,
+      "walls": 49.979999999998626,
+      "roof": 0,
+      "sleep": 0,
+      "wake": null,
+      "quiet": 0,
+      "maxHold": 0.2700000000000001,
+      "stuck": 0.02,
+      "minWater": 0.718174836891552,
+      "energy": 0,
+      "water": 0.7327678513085817,
+      "spent": 0.5960267655295644,
+      "stroke": 0.38133172975453133,
+      "entry": 2637.4700000000003,
+      "events": [
+        {
+          "at": 0.16666666666666666,
+          "kind": "dust",
+          "motion": true,
+          "food": true,
+          "water": false,
+          "contrast": 0,
+          "latency": 5.460000000000036
+        },
+        {
+          "at": 2,
+          "kind": "shadow",
+          "motion": true,
+          "food": false,
+          "water": false,
+          "contrast": 0.9064812246040027,
           "latency": null
         }
       ]
