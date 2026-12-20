@@ -1,0 +1,40 @@
+{
+  "checks": {
+    "unit": {
+      "active": true,
+      "fewer": true,
+      "landing": true,
+      "food": false,
+      "energy": true
+    },
+    "quarter": {
+      "active": false,
+      "fewer": true,
+      "landing": false,
+      "food": false,
+      "energy": true
+    },
+    "half": {
+      "active": false,
+      "fewer": true,
+      "landing": false,
+      "food": false,
+      "energy": true
+    },
+    "three": {
+      "active": false,
+      "fewer": true,
+      "landing": false,
+      "food": false,
+      "energy": true
+    },
+    "full": {
+      "active": false,
+      "fewer": true,
+      "landing": false,
+      "food": false,
+      "energy": true
+    }
+  },
+  "winner": null
+}
