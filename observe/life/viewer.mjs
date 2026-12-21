@@ -34,15 +34,16 @@ const labels = {
   pressure: '近地力补测',
   room: '扩大房间',
   antenna: '触角接触补测',
+  half: '起飞处 AKHR 加项减半',
 }
 const death = { water: '失水死亡', energy: '能量耗尽', heat: '热损伤' }
 const runs = manifest.records
 const byID = new Map(runs.map((x) => [x.id, x]))
 const url = new URL(location.href)
 const chosen = byID.get(url.searchParams.get('run')) ?? byID.get(manifest.default)
-const order = ['normal', 'noFood', 'noWater', 'sweetOnly', 'shared', 'pressure', 'room', 'antenna', 'development']
+const order = ['normal', 'noFood', 'noWater', 'sweetOnly', 'shared', 'pressure', 'room', 'antenna', 'half', 'development']
 const trialName = (r) => {
-  if (['pressure','room','antenna'].includes(r.group)) return '场地 ' + r.layout + ' · 第 12 只'
+  if (['pressure','room','antenna','half'].includes(r.group)) return '场地 ' + r.layout + ' · 第 12 只'
   if (r.group === 'development')
     return { '0d53399e': '局部湿度', a8a2a243: '分段唤醒', '918e5252': '早期整合' }[r.id.split('-').at(-1)]
   return '场地 ' + r.layout + (r.group === 'normal' ? ' · 第 ' + Number(r.id.split('-')[1]) + ' 只' : '')
@@ -349,7 +350,7 @@ function select(n) {
   url.searchParams.set('run', trial.id)
   url.searchParams.set('fly', body)
   url.searchParams.set('s', s.sec)
-  const historic = trial.id.startsWith('develop-') || ['room','antenna'].includes(trial.group)
+  const historic = trial.id.startsWith('develop-') || ['room','antenna','half'].includes(trial.group)
   $('live').href = historic ? 'adult.html' : 'adult.html?run=' + trial.id + '&fly=' + body
   $('live').textContent = historic ? '3D 实验' : '3D 重跑'
   $('live').title = historic ? '选择登记实验' : '从相同初态重新运行'
@@ -414,7 +415,7 @@ function render(index, seconds) {
     'pill' + (terminal ? ' lost' : trial.group !== 'normal' || !current.passed ? ' neutral' : '')
   const outcome = terminal
     ? (death[terminal] ?? '终止')
-    : ['normal','pressure','room','antenna'].includes(trial.group)
+    : ['normal','pressure','room','antenna','half'].includes(trial.group)
       ? current.passed
         ? '通过'
         : '条件未全达成'
@@ -431,11 +432,11 @@ function render(index, seconds) {
     conservation: '物质收支异常',
   }
   const denied = current.errors.map((k) => reasons[k]).filter(Boolean)
-  $('detail').hidden = !['normal','pressure','room','antenna'].includes(trial.group) || !denied.length
+  $('detail').hidden = !['normal','pressure','room','antenna','half'].includes(trial.group) || !denied.length
   text('detail', '整合判据未满足 · ' + denied.join('、'))
   text('endpoint', '终点 · ' + outcome + ' · ' + ((current.at ?? end) / 3600).toFixed(2) + ' h')
   $('source').href = 'https://github.com/MegaGimen/Cyber-Fruitfly/blob/main/' + trial.source
-  text('scope', ['pressure','room','antenna'].includes(trial.group) ? labels[trial.group]+' · 不计入原 42 场' : trial.group === 'development' ? '开发预试 · 不计入正式成绩' : '冻结版本 ' + manifest.revision)
+  text('scope', ['pressure','room','antenna','half'].includes(trial.group) ? labels[trial.group]+' · 不计入原 42 场' : trial.group === 'development' ? '开发预试 · 不计入正式成绩' : '冻结版本 ' + manifest.revision)
   text(
     'resource',
     '种子 ' +

@@ -37,7 +37,10 @@ def make_record(path, expected=None, supplement=None, series="floor"):
         assert d["status"] == "finished"
     if supplement:
         if series != "antenna":
-            assert d["version"] == {"floor": "floor1", "room": "room100"}[series]
+            assert (
+                d["version"]
+                == {"floor": "floor1", "room": "room100", "half": "akh-half"}[series]
+            )
             assert d["id"] == supplement["id"]
             d["state"] = d["final"]
             d["trace"] = d["book"]["trace"]
@@ -141,6 +144,7 @@ def build():
     for series, subdir in [
         ("floor", "floor1/days"),
         ("room", "room100/days"),
+        ("half", "akh-half/days"),
         ("antenna", "antenna"),
     ]:
         extra = base / "results/night" / subdir
