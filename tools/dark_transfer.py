@@ -5,15 +5,18 @@ from statistics import median
 import hashlib, sys, json
 
 base = Path(__file__).resolve().parents[1]
-folder = base / "results/night/transfer"
+warm = "--warm" in sys.argv
+folder = base / "results/night" / ("warm" if warm else "transfer")
 reg = read(base / "wake/registration.json")
 verify_hashes(reg["hashes"])
 h = hashlib.sha256()
-for p in ["TRANSFER.md", "transfer.mjs", "strong.mjs", "../wake/registration.json"]:
+inputs = ["WARM.md", "warm.mjs"] if warm else ["TRANSFER.md", "transfer.mjs"]
+for p in inputs + ["strong.mjs", "../wake/registration.json"]:
     h.update((base / "dimming" / p).read_bytes())
+prefix = "thermal" if warm else "strong"
 seeds = [
     int.from_bytes(
-        hashlib.sha256(f"cyber-fruitfly/strong-1/{i}".encode()).digest()[:4], "big"
+        hashlib.sha256(f"cyber-fruitfly/{prefix}-1/{i}".encode()).digest()[:4], "big"
     )
     for i in range(1, 7)
 ]
@@ -32,9 +35,21 @@ lines = [
     "| 场地 | 处理 | 离地 | 接地 | 伸足减速 | 末段复核 | 两项后复飞 | 触顶 s | 触壁 s | 未完成 | 降速超 100 mm/s | 最高末速中位数 | 最高末速 | 有循环 |",
     "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
 ]
-for k, limits in [("large", (152, 132, 138)), ("small", (52, 32, 38))]:
+locations = [("large", (152, 132, 138)), ("small", (52, 32, 38))]
+arms = [("base", "原始暗处"), ("both", "新传入暗处"), ("day", "新传入明处")]
+if warm:
+    lines[0] = "# 升温和气流反馈对着陆的影响"
+    lines[
+        2
+    ] = "[登记条件](../../../dimming/WARM.md) · [各起点](scores.json) · [原有极值](../descent.md)"
+    lines[4] = lines[4].replace("房间仅改变外壁与顶面的距离。", "较大房间，暗处，仅改变气温和所列感受器传入。")
+    lines[6] = lines[6].replace("场地", "气温 °C")
+    locations = [(v, (152, 132, 138)) for v in [28.3, 25]]
+    arms = [("base", "原始"), ("noRoot", "仅撤翼根因子"), ("both", "撤两项")]
+for k, limits in locations:
     g = stats[k] = {}
-    for arm, label in [("base", "原始暗处"), ("both", "新传入暗处"), ("day", "新传入明处")]:
+    location = k if warm else ("扩大" if k == "large" else "原箱")
+    for arm, label in arms:
         file = f"{k}-{arm}.json"
         if partial and not (folder / file).exists():
             continue
@@ -49,7 +64,7 @@ for k, limits in [("large", (152, 132, 138)), ("small", (52, 32, 38))]:
             dict(
                 seed=s,
                 gust=w,
-                temperature=25,
+                temperature=k if warm else 25,
                 energy=0.49,
                 water=0.94,
                 params=reg["parameters"],
@@ -82,9 +97,47 @@ for k, limits in [("large", (152, 132, 138)), ("small", (52, 32, 38))]:
         )
         g[arm] = dict(**a, byTrial=rows)
         lines.append(
-            f"| {'扩大'if k=='large'else '原箱'} | [{label}]({file}) | {a['started']} | {a['landed']} | {a['resolved']} | {a['verified']} | {a['repeatResolved']} | {a['roof']:.2f} | {a['contact']:.2f} | {a['unfinished']} | {a['fast']} | {a['medianMax']:.2f} | {a['maxImpact']:.2f} | {a['passed']}/12 |"
+            f"| {location} | [{label}]({file}) | {a['started']} | {a['landed']} | {a['resolved']} | {a['verified']} | {a['repeatResolved']} | {a['roof']:.2f} | {a['contact']:.2f} | {a['unfinished']} | {a['fast']} | {a['medianMax']:.2f} | {a['maxImpact']:.2f} | {a['passed']}/12 |"
         )
 if partial:
+    sys.exit()
+if warm:
+    cold = stats[25]["base"]
+    old = stats[28.3]["base"]
+    new = stats[28.3]["noRoot"]
+    n = len({q["seed"] for q in old["byTrial"] if q["fast"] > 0})
+    reproduce = (
+        n >= 2
+        and cold["landed"] > 0
+        and old["fast"] * cold["landed"] > cold["fast"] * old["landed"]
+    )
+    tests = dict(
+        reproduce=reproduce,
+        land=new["landed"] >= 5,
+        joint=5 * new["resolved"] >= 4 * new["landed"],
+        lower=new["maxImpact"] < old["maxImpact"],
+        fast=new["fast"] * old["landed"] < old["fast"] * new["landed"],
+        unfinished=new["unfinished"] <= old["unfinished"],
+    )
+    stats["tests"] = tests
+    lines += [
+        "",
+        f"原始传入在温暖条件下有 {n} 个种子出现超过 100 mm/s 的落地，"
+        + ("达到" if reproduce else "未达到")
+        + "重现条件。高降速只是观察指标，并非损伤分界。",
+        "",
+        ("满足" if all(tests.values()) else "未满足") + "温暖条件下改善的全部判据。",
+    ]
+    for k, t in [
+        ("land", "至少五次落地"),
+        ("joint", "伸足兼减速至少八成"),
+        ("lower", "最大末速降低"),
+        ("fast", "高降速比例下降"),
+        ("unfinished", "未完成飞行未增加"),
+    ]:
+        lines.append(f"- {t} · " + ("通过" if tests[k] else "未通过"))
+    write(folder / "scores.json", json.dumps(stats, indent=2) + "\n")
+    write(folder / "README.md", "\n".join(lines) + "\n")
     sys.exit()
 for k, g in stats.items():
     a, b, c = g["base"], g["both"], g["day"]
