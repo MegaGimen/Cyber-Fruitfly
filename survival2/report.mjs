@@ -250,12 +250,12 @@ const lines = [
       form(a.sleep),
       a.light.starts,
       a.dark.starts,
-      a.dark.safe + '/' + a.dark.touch,
+      a.dark.touch ? a.dark.safe + '/' + a.dark.touch : '—',
       ['normal', 'shared'].includes(a.control)
         ? a.success
           ? '通过'
           : a.errors.join('、')
-        : (a.terminal ?? '存活'),
+        : ({ energy: '能量耗尽', water: '失水', heat: '热损伤' }[a.terminal] ?? a.terminal ?? '存活'),
     ]),
   ),
   ...runs
