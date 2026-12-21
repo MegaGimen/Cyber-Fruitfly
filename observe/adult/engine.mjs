@@ -1,7 +1,7 @@
 // Browser access to one registered life, with bounded read-only history.
 // Never pass animation time or a renderer deadline to the numerical solver.
 import registry from '../../results/cohort/frozen.json' with { type: 'json' }
-import { rooms, spanning, living } from './pressure.mjs'
+import { rooms, spanning, living, paired } from './pressure.mjs'
 import { flights, chamber, illuminate } from './lighting.mjs'
 import { Habitat } from '../../habitat/world.mjs'
 import { environment, summary, H } from '../../habitat/daily.mjs'
@@ -185,7 +185,7 @@ function capture(w, previous, done, short = false) {
 export class AdultRecord {
   constructor(id) {
     this.trial = flights.find((r) => r.id === id) ?? rooms.find((r) => r.id === id)
-    const supplementary = spanning.find((r) => r.id === id)
+    const supplementary = spanning.find((r) => r.id === id) ?? paired.find((r) => r.id === id)
     const item = this.trial ?? supplementary ?? registry.cases.find((r) => r.id === id)
     if (!item) throw RangeError('没有登记该场景')
     this.id = id

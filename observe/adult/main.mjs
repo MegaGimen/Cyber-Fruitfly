@@ -237,13 +237,15 @@ function updateLink() {
   link.searchParams.set('fly', body)
   if (location.protocol !== 'file:') history.replaceState({}, '', link)
   t('record', spec.trial || spec.control === 'pressureLife' ? '试验记录 ↗' : '生存记录 ↗')
-  $('record').href = spec.family
-    ? 'https://github.com/MegaGimen/Cyber-Fruitfly/tree/main/results/night/floor1'
-    : spec.control === 'pressureLife'
-      ? 'https://github.com/MegaGimen/Cyber-Fruitfly/blob/main/night/VALIDATION.md'
-      : spec.trial
-        ? 'https://github.com/MegaGimen/Cyber-Fruitfly/blob/main/results/night/sensory.md'
-        : 'life.html?run=' + spec.id + '&fly=' + body
+  $('record').href = spec.batch
+    ? 'life.html?run=' + spec.id + '&fly=' + body
+    : spec.family
+      ? 'https://github.com/MegaGimen/Cyber-Fruitfly/tree/main/results/night/floor1'
+      : spec.control === 'pressureLife'
+        ? 'https://github.com/MegaGimen/Cyber-Fruitfly/blob/main/night/VALIDATION.md'
+        : spec.trial
+          ? 'https://github.com/MegaGimen/Cyber-Fruitfly/blob/main/results/night/sensory.md'
+          : 'life.html?run=' + spec.id + '&fly=' + body
   t(
     'identity',
     '场次 ' + spec.id + ' · 种子 ' + spec.seed + ' · 模型 ' + (spec.variant ?? revision.slice(0, 12)),
@@ -296,7 +298,7 @@ async function init() {
   client.onerror = (e) => fail(e.message)
   client.onmessage = ({ data: m }) => {
     if (m.configurations) {
-      all = [...m.configurations, ...m.flights, ...m.rooms, ...m.spanning]
+      all = [...m.configurations, ...m.flights, ...m.rooms, ...m.spanning, ...m.paired]
       revision = m.fate
       $('scene').replaceChildren()
       for (const [control, label] of Object.entries(conditions)) {
@@ -313,6 +315,8 @@ async function init() {
       for (const p of m.flights) group.append(new Option(p.label, p.id))
       $('scene').prepend(group)
       for (const [label, items] of [
+        ['第二批 · 生存与飞行', m.paired.filter((p) => p.batch === 'second')],
+        ['起飞处 AKHR 加项减半', m.paired.filter((p) => p.batch === 'probe')],
         ['近地力 · 两昼夜', m.spanning],
         ['近地力 · 飞行复测', m.rooms.filter((v) => v.order === 0)],
       ]) {

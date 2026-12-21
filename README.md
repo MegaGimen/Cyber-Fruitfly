@@ -22,6 +22,8 @@
 
 **第二轮飞行复测**可从[持续暗处](https://megagimen.github.io/Cyber-Fruitfly/adult.html?run=floor-dark)开始。左侧选择初态和风况，再试[撤下近地力](https://megagimen.github.io/Cyber-Fruitfly/adult.html?run=floor-noGround)、[断开振翅维持调制](https://megagimen.github.io/Cyber-Fruitfly/adult.html?run=floor-noCoupling)或[第 4 秒关灯](https://megagimen.github.io/Cyber-Fruitfly/adult.html?run=floor-transition)。还可打开[带食水和屏障的两昼夜初态](https://megagimen.github.io/Cyber-Fruitfly/adult.html?run=life-floor-1)。这些是从头运行的独立场景，原有 42 场仍使用原来的控制器。详见[复测说明](observe/adult/)和[全部 132 场短窗记录](results/night/floor1/)。
 
+**第二批实时重跑**可以从[第三场地 10 号](https://megagimen.github.io/Cyber-Fruitfly/adult.html?run=v2-3-10-normal)、[同场地 01 号](https://megagimen.github.io/Cyber-Fruitfly/adult.html?run=v2-3-01-normal)和[双体第 2 只](https://megagimen.github.io/Cyber-Fruitfly/adult.html?run=v2-2-11-shared&fly=1)进入。浏览器只接收场景参数，点击启动后从头计算。已结束的[长时记录](https://megagimen.github.io/Cyber-Fruitfly/life.html?run=v2-3-10-normal&s=169200)可直接跳到指定时刻。第二批 30 只正常单体中 29 只存活，22 只通过生活判据。第一场地只有 3 只通过，仍未通过联合验收。
+
 ## 能绕过墙去吃食物吗？
 
 [从清出墙后那一帧开始看](https://megagimen.github.io/Cyber-Fruitfly/flight-food.html?seed=921193&side=1&arm=noContrast&s=7.43)。可拖动旋转、滚轮缩放，用左右键看相邻采样，或点击下方的起落和吞咽时间。页面按需加载一场数据，虫体只表示位置和朝向。第 7.43 秒它已经从墙侧飞过，第 13.21 秒落地时仍距果心 29.94 mm。它又飞了一次，到第 42.17 秒才第一次吞咽。

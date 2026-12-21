@@ -19,13 +19,19 @@ globalThis.setInterval = () => {
 }
 globalThis.clearInterval = () => {}
 runInThisContext(gunzipSync(Buffer.from(container.worker, 'base64')).toString())
-const { spanning, configurations, flights, rooms } = last
+const { spanning, configurations, flights, rooms, paired } = last
 const ids = new Set([...spanning, ...configurations, ...flights, ...rooms].map((v) => v.id))
 assert.equal(configurations.length, 42)
 assert.equal(spanning.length, 3)
 assert.equal(rooms.length, 132)
 assert.equal(flights.length, 5)
 assert.equal(ids.size, 182)
+assert.equal(paired.length, 45)
+for (const item of paired) {
+  assert.ok(!ids.has(item.id))
+  ids.add(item.id)
+}
+assert.equal(ids.size, 227)
 const full = process.argv.includes('--full')
 const every = process.argv.includes('--all')
 const send = (params) => {
@@ -151,6 +157,39 @@ for (const [i, item] of spanning.entries()) {
     assert.equal(a.flight.ground.support, m.mech.floorField.bodyForce)
   }
 }
+const frozen2 = await json('results/survival2/frozen.json')
+const { halfDirect } = await import('../dimming/half.mjs')
+const { install } = await import('../wake/field.mjs')
+const { environment } = await import('../habitat/daily.mjs')
+const { Habitat } = await import('../habitat/world.mjs')
+const options = await json('wake/registration.json')
+for (const item of paired) {
+  const fresh = item.batch === 'second'
+  const { cfg } = (fresh ? frozen2.cases : crossing).find((q) => q.id === item.record)
+  assert.equal(item.id, fresh ? 'v2-' + item.record : 'life-half-' + cfg.layout)
+  assert.equal(item.seed, cfg.seed)
+  assert.deepEqual(item.boxes, cfg.boxes)
+  assert.deepEqual(item.events, cfg.events)
+  const z = reset(item)
+  assert.equal(z.flies.length, cfg.flies.length)
+  const w = halfDirect(install(new Habitat(structuredClone(cfg)), options.parameters))
+  const n = full ? 450 : item.id === 'v2-3-01-normal' || item.id === 'v2-2-11-shared' ? 95 : 3
+  for (let i = 1; i <= n; i++) {
+    w.stepUntil(environment(w, 3600000))
+    const frame = send({ step: 1 })
+    assert.equal(frame.ms, w.ms)
+    for (const [j, v] of frame.flies.entries()) {
+      const a = w.flies[j]
+      assert.equal(v.pose.x, a.x)
+      assert.equal(v.pose.y, a.y)
+      assert.equal(v.pose.z, a.z)
+      assert.equal(v.flight.ground.support, a.mech.floorField.bodyForce)
+      assert.equal(v.food, a.stats.foodNL)
+      assert.equal(v.water, a.stats.waterNL)
+    }
+  }
+}
+console.log('Checked all', paired.length, 'half-gain releases including shared and negative controls')
 console.log(
   'Checked',
   count,

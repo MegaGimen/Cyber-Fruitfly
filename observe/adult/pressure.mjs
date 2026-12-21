@@ -66,7 +66,51 @@ export const spanning = first.crossing.map(({ id, cfg }) => ({
   hours: 48,
 }))
 export function living(item) {
-  const { cfg } = first.crossing.find((z) => z.id === item.record)
-  return install(new Habitat(structuredClone(cfg)), lock.parameters)
+  const cfg = (item.batch === 'second' ? registered.cases : first.crossing).find(
+    (z) => z.id === item.record,
+  ).cfg
+  const w = install(new Habitat(structuredClone(cfg)), lock.parameters)
+  return item.batch ? halfDirect(w) : w
 }
 export const coupled = (w, params) => install(w, params)
+
+// Only release parameters, never completed records or a desired outcome.
+import registered from '../../results/survival2/frozen.json' with { type: 'json' }
+import { halfDirect } from '../../dimming/half.mjs'
+const treatment = {
+  normal: '正常',
+  noFood: '无食',
+  noWater: '无独立水',
+  sweetOnly: '无热量甜液',
+  shared: '双体',
+}
+export const paired = [
+  ...first.crossing.map(({ id, cfg }) => ({
+    id: 'life-half-' + cfg.layout,
+    record: id,
+    control: 'pressureLife',
+    batch: 'probe',
+    variant: '起飞处 AKHR 单独贡献减半',
+    label: '场地 ' + cfg.layout + ' · 初态 12',
+    layout: cfg.layout,
+    seed: cfg.seed,
+    flies: cfg.flies.length,
+    boxes: cfg.boxes,
+    events: cfg.events,
+    hours: 48,
+  })),
+  ...registered.cases.map(({ id, cfg, hours }) => ({
+    id: 'v2-' + id,
+    record: id,
+    control: 'pressureLife',
+    batch: 'second',
+    variant: '第二批 ' + registered.revision.slice(0, 10),
+    label: '第二批 ' + cfg.layout + ' · ' + treatment[cfg.control] + ' ' + id.split('-')[1],
+    layout: cfg.layout,
+    seed: cfg.seed,
+    flies: cfg.flies.length,
+    boxes: cfg.boxes,
+    events: cfg.events,
+    hours,
+  })),
+]
