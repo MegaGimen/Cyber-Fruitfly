@@ -162,7 +162,7 @@ def score(q, x, *, bounds=(52, 32, 38)):
     found = cycles(x, False, bounds=bounds)
     bins = [
         sum(i * 25 < e["start"] <= (i + 1) * 25 for e in ev)
-        for i in range(q["seconds"] // 25)
+        for i in range((q["seconds"] + 24) // 25)
     ]
     assert sum(bins) == len(ev)
     return {

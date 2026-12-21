@@ -1,0 +1,542 @@
+{
+  "base": [
+    {
+      "seed": 3062969285,
+      "gust": 0,
+      "first": 8,
+      "land": 7,
+      "later": {
+        "start": 133.57,
+        "touch": 156.92000000000002,
+        "hit": 8.474447522449054,
+        "safe": true,
+        "repeat": true
+      },
+      "fast": 6,
+      "added": 3,
+      "open": 1
+    },
+    {
+      "seed": 3062969285,
+      "gust": 1,
+      "first": 5,
+      "land": 4,
+      "later": {
+        "start": 124.7,
+        "touch": 154.89000000000001,
+        "hit": 7.0107385411168,
+        "safe": true,
+        "repeat": true
+      },
+      "fast": 1,
+      "added": 2,
+      "open": 1
+    },
+    {
+      "seed": 2978046675,
+      "gust": 0,
+      "first": 8,
+      "land": 7,
+      "later": {
+        "start": 131.5,
+        "touch": 154.98,
+        "hit": 8.909071828179954,
+        "safe": true,
+        "repeat": true
+      },
+      "fast": 6,
+      "added": 2,
+      "open": 0
+    },
+    {
+      "seed": 2978046675,
+      "gust": 1,
+      "first": 5,
+      "land": 5,
+      "later": null,
+      "fast": 1,
+      "added": 2,
+      "open": 1
+    },
+    {
+      "seed": 1515869953,
+      "gust": 0,
+      "first": 7,
+      "land": 7,
+      "later": null,
+      "fast": 4,
+      "added": 3,
+      "open": 1
+    },
+    {
+      "seed": 1515869953,
+      "gust": 1,
+      "first": 5,
+      "land": 5,
+      "later": null,
+      "fast": 1,
+      "added": 2,
+      "open": 1
+    },
+    {
+      "seed": 1277745112,
+      "gust": 0,
+      "first": 8,
+      "land": 7,
+      "later": {
+        "start": 134.23,
+        "touch": 156.91,
+        "hit": 13.070748737482603,
+        "safe": true,
+        "repeat": true
+      },
+      "fast": 7,
+      "added": 3,
+      "open": 1
+    },
+    {
+      "seed": 1277745112,
+      "gust": 1,
+      "first": 5,
+      "land": 5,
+      "later": null,
+      "fast": 1,
+      "added": 2,
+      "open": 1
+    },
+    {
+      "seed": 2855640074,
+      "gust": 0,
+      "first": 9,
+      "land": 8,
+      "later": {
+        "start": 138.99,
+        "touch": 161.61,
+        "hit": 12.804255473116248,
+        "safe": true,
+        "repeat": true
+      },
+      "fast": 8,
+      "added": 2,
+      "open": 1
+    },
+    {
+      "seed": 2855640074,
+      "gust": 1,
+      "first": 6,
+      "land": 5,
+      "later": {
+        "start": 137.36,
+        "touch": 168.38,
+        "hit": 5.646824458539444,
+        "safe": true,
+        "repeat": true
+      },
+      "fast": 2,
+      "added": 2,
+      "open": 1
+    },
+    {
+      "seed": 2429368010,
+      "gust": 0,
+      "first": 7,
+      "land": 6,
+      "later": {
+        "start": 149.61,
+        "touch": 173.44,
+        "hit": 12.4735346984662,
+        "safe": true,
+        "repeat": true
+      },
+      "fast": 2,
+      "added": 2,
+      "open": 1
+    },
+    {
+      "seed": 2429368010,
+      "gust": 1,
+      "first": 5,
+      "land": 5,
+      "later": null,
+      "fast": 1,
+      "added": 2,
+      "open": 1
+    }
+  ],
+  "noRoot": [
+    {
+      "seed": 3062969285,
+      "gust": 0,
+      "first": 8,
+      "land": 7,
+      "later": {
+        "start": 140.61,
+        "touch": 155.47,
+        "hit": 60.723181914358655,
+        "safe": true,
+        "repeat": true
+      },
+      "fast": 0,
+      "added": 3,
+      "open": 1
+    },
+    {
+      "seed": 3062969285,
+      "gust": 1,
+      "first": 5,
+      "land": 4,
+      "later": {
+        "start": 126.9,
+        "touch": 159.44,
+        "hit": 10.938795207263343,
+        "safe": true,
+        "repeat": true
+      },
+      "fast": 0,
+      "added": 2,
+      "open": 1
+    },
+    {
+      "seed": 2978046675,
+      "gust": 0,
+      "first": 7,
+      "land": 6,
+      "later": {
+        "start": 149.11,
+        "touch": 171.43,
+        "hit": 12.879962725926298,
+        "safe": true,
+        "repeat": true
+      },
+      "fast": 0,
+      "added": 2,
+      "open": 1
+    },
+    {
+      "seed": 2978046675,
+      "gust": 1,
+      "first": 5,
+      "land": 4,
+      "later": {
+        "start": 127.17,
+        "touch": 160.04,
+        "hit": 8.128191180439016,
+        "safe": true,
+        "repeat": true
+      },
+      "fast": 0,
+      "added": 2,
+      "open": 1
+    },
+    {
+      "seed": 1515869953,
+      "gust": 0,
+      "first": 6,
+      "land": 5,
+      "later": {
+        "start": 129.1,
+        "touch": 150.97,
+        "hit": 18.35304397715462,
+        "safe": true,
+        "repeat": true
+      },
+      "fast": 0,
+      "added": 3,
+      "open": 1
+    },
+    {
+      "seed": 1515869953,
+      "gust": 1,
+      "first": 5,
+      "land": 4,
+      "later": {
+        "start": 124.71,
+        "touch": 156.86,
+        "hit": 7.516492896084499,
+        "safe": true,
+        "repeat": true
+      },
+      "fast": 0,
+      "added": 2,
+      "open": 1
+    },
+    {
+      "seed": 1277745112,
+      "gust": 0,
+      "first": 7,
+      "land": 6,
+      "later": {
+        "start": 130.59,
+        "touch": 152.82,
+        "hit": 17.090369809110836,
+        "safe": true,
+        "repeat": true
+      },
+      "fast": 0,
+      "added": 3,
+      "open": 1
+    },
+    {
+      "seed": 1277745112,
+      "gust": 1,
+      "first": 5,
+      "land": 4,
+      "later": {
+        "start": 121.32,
+        "touch": 152.15,
+        "hit": 11.417099283524285,
+        "safe": true,
+        "repeat": true
+      },
+      "fast": 0,
+      "added": 2,
+      "open": 1
+    },
+    {
+      "seed": 2855640074,
+      "gust": 0,
+      "first": 7,
+      "land": 6,
+      "later": {
+        "start": 137.64,
+        "touch": 161.16,
+        "hit": 13.070375379016731,
+        "safe": true,
+        "repeat": true
+      },
+      "fast": 0,
+      "added": 2,
+      "open": 1
+    },
+    {
+      "seed": 2855640074,
+      "gust": 1,
+      "first": 6,
+      "land": 5,
+      "later": {
+        "start": 140.81,
+        "touch": 172.11,
+        "hit": 5.518245676229353,
+        "safe": true,
+        "repeat": true
+      },
+      "fast": 1,
+      "added": 1,
+      "open": 0
+    },
+    {
+      "seed": 2429368010,
+      "gust": 0,
+      "first": 6,
+      "land": 6,
+      "later": null,
+      "fast": 0,
+      "added": 3,
+      "open": 1
+    },
+    {
+      "seed": 2429368010,
+      "gust": 1,
+      "first": 6,
+      "land": 5,
+      "later": {
+        "start": 124.83,
+        "touch": 152.91,
+        "hit": 4.145781682175691,
+        "safe": true,
+        "repeat": true
+      },
+      "fast": 0,
+      "added": 2,
+      "open": 1
+    }
+  ],
+  "both": [
+    {
+      "seed": 3062969285,
+      "gust": 0,
+      "first": 7,
+      "land": 6,
+      "later": {
+        "start": 146.92,
+        "touch": 169.8,
+        "hit": 9.66128685828622,
+        "safe": true,
+        "repeat": true
+      },
+      "fast": 0,
+      "added": 2,
+      "open": 1
+    },
+    {
+      "seed": 3062969285,
+      "gust": 1,
+      "first": 5,
+      "land": 4,
+      "later": {
+        "start": 123.45,
+        "touch": 154.42000000000002,
+        "hit": 7.921957505894761,
+        "safe": true,
+        "repeat": true
+      },
+      "fast": 0,
+      "added": 2,
+      "open": 1
+    },
+    {
+      "seed": 2978046675,
+      "gust": 0,
+      "first": 6,
+      "land": 6,
+      "later": null,
+      "fast": 0,
+      "added": 3,
+      "open": 1
+    },
+    {
+      "seed": 2978046675,
+      "gust": 1,
+      "first": 5,
+      "land": 4,
+      "later": {
+        "start": 127.04,
+        "touch": 159.62,
+        "hit": 6.112841234589254,
+        "safe": true,
+        "repeat": true
+      },
+      "fast": 0,
+      "added": 2,
+      "open": 1
+    },
+    {
+      "seed": 1515869953,
+      "gust": 0,
+      "first": 7,
+      "land": 6,
+      "later": {
+        "start": 143.74,
+        "touch": 167.02,
+        "hit": 12.167731285675838,
+        "safe": true,
+        "repeat": true
+      },
+      "fast": 0,
+      "added": 2,
+      "open": 1
+    },
+    {
+      "seed": 1515869953,
+      "gust": 1,
+      "first": 5,
+      "land": 4,
+      "later": {
+        "start": 125.5,
+        "touch": 157.09,
+        "hit": 8.149436983760259,
+        "safe": true,
+        "repeat": true
+      },
+      "fast": 0,
+      "added": 2,
+      "open": 1
+    },
+    {
+      "seed": 1277745112,
+      "gust": 0,
+      "first": 8,
+      "land": 7,
+      "later": {
+        "start": 149.02,
+        "touch": 170.92000000000002,
+        "hit": 8.288551877833182,
+        "safe": true,
+        "repeat": true
+      },
+      "fast": 0,
+      "added": 2,
+      "open": 1
+    },
+    {
+      "seed": 1277745112,
+      "gust": 1,
+      "first": 6,
+      "land": 5,
+      "later": {
+        "start": 141.04,
+        "touch": 172.64000000000001,
+        "hit": 5.721715435868315,
+        "safe": true,
+        "repeat": true
+      },
+      "fast": 0,
+      "added": 1,
+      "open": 0
+    },
+    {
+      "seed": 2855640074,
+      "gust": 0,
+      "first": 7,
+      "land": 6,
+      "later": {
+        "start": 137.45,
+        "touch": 161,
+        "hit": 15.3766214887112,
+        "safe": true,
+        "repeat": true
+      },
+      "fast": 0,
+      "added": 2,
+      "open": 1
+    },
+    {
+      "seed": 2855640074,
+      "gust": 1,
+      "first": 6,
+      "land": 5,
+      "later": {
+        "start": 141,
+        "touch": 172.27,
+        "hit": 6.331096182385015,
+        "safe": true,
+        "repeat": true
+      },
+      "fast": 0,
+      "added": 1,
+      "open": 0
+    },
+    {
+      "seed": 2429368010,
+      "gust": 0,
+      "first": 7,
+      "land": 6,
+      "later": {
+        "start": 147.77,
+        "touch": 172.84,
+        "hit": 12.398816508460277,
+        "safe": true,
+        "repeat": true
+      },
+      "fast": 0,
+      "added": 2,
+      "open": 1
+    },
+    {
+      "seed": 2429368010,
+      "gust": 1,
+      "first": 6,
+      "land": 5,
+      "later": {
+        "start": 135.99,
+        "touch": 167.51,
+        "hit": 6.422362827429122,
+        "safe": true,
+        "repeat": true
+      },
+      "fast": 0,
+      "added": 2,
+      "open": 1
+    }
+  ]
+}
