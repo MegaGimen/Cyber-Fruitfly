@@ -111,6 +111,7 @@ p.hint{font-size:11px;margin:8px 0 0}
 
 .resultnote{font-size:13px;line-height:1.6;padding:.68em 1em;background:#f8eede;border:1px solid #ebd7bd;margin:0 0 14px;border-radius:11px;color:#73491d}
 @media(max-width:390px){.heading .pill{font-size:10px}}
+.popover{max-height:70dvh;overflow:auto}.popover h3{font-size:13px;margin:12px 0 7px}
 </style>
 </head>
 <body>
@@ -127,7 +128,7 @@ p.hint{font-size:11px;margin:8px 0 0}
    </div>
    <details id="overview">
     <summary><span id="cohort"></span><span aria-hidden="true" class="chev">⌄</span></summary>
-    <div class="popover"><h2>正式试验</h2><div id="matrix"></div><p>每个场地的正常组各 10 只。至少 8 只通过全部条件才达标。剥夺、共处和开发记录另计。</p><a href="https://github.com/MegaGimen/Cyber-Fruitfly/tree/main/results/cohort" target="_blank" rel="noopener">查看逐场判定 ↗</a></div>
+    <div class="popover"><h2>正式试验</h2><div id="matrix"></div><p>每批每个场地的正常组各 10 只。方格仅统计生活判据，至少 8 只通过才达标。剥夺、共处和开发记录另计。第二批还要独立核对飞行条件。</p><a href="https://github.com/MegaGimen/Cyber-Fruitfly/tree/main/results/cohort" target="_blank" rel="noopener">第一批逐场判定 ↗</a> · <a href="https://github.com/MegaGimen/Cyber-Fruitfly/tree/main/results/survival2" target="_blank" rel="noopener">第二批逐场判定 ↗</a></div>
    </details>
   </div>
   <p role="alert" id="message">正在载入样本…</p>
@@ -165,7 +166,7 @@ p.hint{font-size:11px;margin:8px 0 0}
    <p class="fineprint">来自独立长时模型的实测记录。每 5 分钟采样一次，另保留终点。图中连线仅供读数。食液也能补充体水，独立饮水只统计无糖水源。图中调质和神经信号为相对量，未测定真实浓度或全脑脉冲。每轮至少 1 nL，两轮同类摄入需相隔至少 60 秒。</p>
   </div>
  </main>
- <script type="module">const manifest={"records":[{"id":"1-01-noFood","group":"noFood","layout":1,"count":1,"source":"results/cohort/1-01-noFood.json","hash":"4cd59d7f5492","seed":3823080969},{"id":"1-01-noWater","group":"noWater","layout":1,"count":1,"source":"results/cohort/1-01-noWater.json","hash":"61db699358ef","seed":3823080969},{"id":"1-01-sweetOnly","group":"sweetOnly","layout":1,"count":1,"source":"results/cohort/1-01-sweetOnly.json","hash":"239ecc06794d","seed":3823080969},{"id":"2-01-noFood","group":"noFood","layout":2,"count":1,"source":"results/cohort/2-01-noFood.json","hash":"9625c5623e1c","seed":3266373331},{"id":"2-01-noWater","group":"noWater","layout":2,"count":1,"source":"results/cohort/2-01-noWater.json","hash":"b3e4010bcc98","seed":3266373331},{"id":"2-01-sweetOnly","group":"sweetOnly","layout":2,"count":1,"source":"results/cohort/2-01-sweetOnly.json","hash":"eb96d614f54d","seed":3266373331},{"id":"3-01-noFood","group":"noFood","layout":3,"count":1,"source":"results/cohort/3-01-noFood.json","hash":"53dc4377b69d","seed":1980513595},{"id":"3-01-noWater","group":"noWater","layout":3,"count":1,"source":"results/cohort/3-01-noWater.json","hash":"867ae908b61c","seed":1980513595},{"id":"3-01-sweetOnly","group":"sweetOnly","layout":3,"count":1,"source":"results/cohort/3-01-sweetOnly.json","hash":"90774449eccf","seed":1980513595},{"id":"1-01-normal","group":"normal","layout":1,"count":1,"source":"results/cohort/1-01-normal.json","hash":"3a8f0af905bc","seed":3823080969},{"id":"2-01-normal","group":"normal","layout":2,"count":1,"source":"results/cohort/2-01-normal.json","hash":"0e5dd10dbec7","seed":3266373331},{"id":"3-01-normal","group":"normal","layout":3,"count":1,"source":"results/cohort/3-01-normal.json","hash":"994d32420165","seed":1980513595},{"id":"1-02-normal","group":"normal","layout":1,"count":1,"source":"results/cohort/1-02-normal.json","hash":"39509fbac17c","seed":3746465838},{"id":"2-02-normal","group":"normal","layout":2,"count":1,"source":"results/cohort/2-02-normal.json","hash":"c28567d14597","seed":637764038},{"id":"3-02-normal","group":"normal","layout":3,"count":1,"source":"results/cohort/3-02-normal.json","hash":"10a98716150f","seed":3939606287},{"id":"1-03-normal","group":"normal","layout":1,"count":1,"source":"results/cohort/1-03-normal.json","hash":"e35716ff6c71","seed":2942529707},{"id":"2-03-normal","group":"normal","layout":2,"count":1,"source":"results/cohort/2-03-normal.json","hash":"399faed04491","seed":2942534084},{"id":"3-03-normal","group":"normal","layout":3,"count":1,"source":"results/cohort/3-03-normal.json","hash":"e5dde8d0949f","seed":3678027649},{"id":"1-04-normal","group":"normal","layout":1,"count":1,"source":"results/cohort/1-04-normal.json","hash":"795b33dbf83d","seed":3752418989},{"id":"2-04-normal","group":"normal","layout":2,"count":1,"source":"results/cohort/2-04-normal.json","hash":"3e1cb192fc10","seed":3759412201},{"id":"3-04-normal","group":"normal","layout":3,"count":1,"source":"results/cohort/3-04-normal.json","hash":"91a3094d16e9","seed":1323532562},{"id":"1-05-normal","group":"normal","layout":1,"count":1,"source":"results/cohort/1-05-normal.json","hash":"5234c9a6a136","seed":1943937159},{"id":"2-05-normal","group":"normal","layout":2,"count":1,"source":"results/cohort/2-05-normal.json","hash":"4881498f66c4","seed":933970952},{"id":"3-05-normal","group":"normal","layout":3,"count":1,"source":"results/cohort/3-05-normal.json","hash":"0a1c946fa109","seed":2911205189},{"id":"1-06-normal","group":"normal","layout":1,"count":1,"source":"results/cohort/1-06-normal.json","hash":"6862ff92a124","seed":4126334523},{"id":"2-06-normal","group":"normal","layout":2,"count":1,"source":"results/cohort/2-06-normal.json","hash":"b948d1b2c804","seed":4090484431},{"id":"3-06-normal","group":"normal","layout":3,"count":1,"source":"results/cohort/3-06-normal.json","hash":"c31f49ee20da","seed":503386879},{"id":"1-07-normal","group":"normal","layout":1,"count":1,"source":"results/cohort/1-07-normal.json","hash":"667d15119242","seed":1429082482},{"id":"2-07-normal","group":"normal","layout":2,"count":1,"source":"results/cohort/2-07-normal.json","hash":"fb16cd8146b0","seed":2275317674},{"id":"3-07-normal","group":"normal","layout":3,"count":1,"source":"results/cohort/3-07-normal.json","hash":"8fb285d5df21","seed":456230098},{"id":"1-08-normal","group":"normal","layout":1,"count":1,"source":"results/cohort/1-08-normal.json","hash":"26b6627b383d","seed":690522013},{"id":"2-08-normal","group":"normal","layout":2,"count":1,"source":"results/cohort/2-08-normal.json","hash":"dbbcd3ed89cf","seed":855250682},{"id":"3-08-normal","group":"normal","layout":3,"count":1,"source":"results/cohort/3-08-normal.json","hash":"9f6e6d5d521d","seed":2109421044},{"id":"1-09-normal","group":"normal","layout":1,"count":1,"source":"results/cohort/1-09-normal.json","hash":"6d8295842c54","seed":795199844},{"id":"2-09-normal","group":"normal","layout":2,"count":1,"source":"results/cohort/2-09-normal.json","hash":"5822a2507447","seed":362592898},{"id":"3-09-normal","group":"normal","layout":3,"count":1,"source":"results/cohort/3-09-normal.json","hash":"78a1e303b270","seed":1016544687},{"id":"1-10-normal","group":"normal","layout":1,"count":1,"source":"results/cohort/1-10-normal.json","hash":"7cc26fcbff8d","seed":2184590570},{"id":"2-10-normal","group":"normal","layout":2,"count":1,"source":"results/cohort/2-10-normal.json","hash":"ac54e8c0a0ee","seed":683727257},{"id":"3-10-normal","group":"normal","layout":3,"count":1,"source":"results/cohort/3-10-normal.json","hash":"1723b613cd6c","seed":3403437477},{"id":"3-11-shared","group":"shared","layout":3,"count":2,"source":"results/cohort/3-11-shared.json","hash":"72de4c598115","seed":1305627673},{"id":"develop-119531-normal-0d53399e","group":"development","layout":0,"count":1,"source":"results/habitat/development/develop-119531-normal-0d53399e.json","hash":"d5ed78f160cd","seed":119531},{"id":"develop-119531-normal-a8a2a243","group":"development","layout":0,"count":1,"source":"results/habitat/development/develop-119531-normal-a8a2a243.json","hash":"584fd9640212","seed":119531},{"id":"develop-119531-normal-918e5252","group":"development","layout":0,"count":1,"source":"results/habitat/development/develop-119531-normal-918e5252.json","hash":"a20fa43f3e48","seed":119531},{"id":"life-floor-1","group":"pressure","layout":1,"count":1,"source":"results/night/floor1/days/1-12-normal.json","hash":"1cc087c404d4","seed":3633869909},{"id":"life-floor-2","group":"pressure","layout":2,"count":1,"source":"results/night/floor1/days/2-12-normal.json","hash":"28061654af38","seed":684574264},{"id":"life-floor-3","group":"pressure","layout":3,"count":1,"source":"results/night/floor1/days/3-12-normal.json","hash":"8614011bca8d","seed":2880897234},{"id":"life-room-1","group":"room","layout":1,"count":1,"source":"results/night/room100/days/1-12-normal.json","hash":"ae6abff2750e","seed":3633869909},{"id":"life-room-2","group":"room","layout":2,"count":1,"source":"results/night/room100/days/2-12-normal.json","hash":"49c192fc76a6","seed":684574264},{"id":"life-room-3","group":"room","layout":3,"count":1,"source":"results/night/room100/days/3-12-normal.json","hash":"9f470a39b531","seed":2880897234},{"id":"life-half-2","group":"half","layout":2,"count":1,"source":"results/night/akh-half/days/2-12-normal.json","hash":"49a4013f1750","seed":684574264},{"id":"life-antenna-1","group":"antenna","layout":1,"count":1,"source":"results/night/antenna/1-12-normal.json","hash":"429fe4f369ed","seed":3633869909},{"id":"life-antenna-2","group":"antenna","layout":2,"count":1,"source":"results/night/antenna/2-12-normal.json","hash":"021512e13ef9","seed":684574264},{"id":"life-antenna-3","group":"antenna","layout":3,"count":1,"source":"results/night/antenna/3-12-normal.json","hash":"3d9db03ad9a7","seed":2880897234}],"default":"1-01-normal","groups":[{"layout":1,"total":10,"records":10,"alive":10,"pass":10,"remaining":0},{"layout":2,"total":10,"records":10,"alive":10,"pass":10,"remaining":0},{"layout":3,"total":10,"records":10,"alive":10,"pass":10,"remaining":0}],"complete":false,"passed":false,"count":40,"total":42,"revision":"7168eac"};
+ <script type="module">const manifest={"records":[{"id":"1-01-noFood","group":"noFood","layout":1,"count":1,"source":"results/cohort/1-01-noFood.json","hash":"4cd59d7f5492","seed":3823080969},{"id":"1-01-noWater","group":"noWater","layout":1,"count":1,"source":"results/cohort/1-01-noWater.json","hash":"61db699358ef","seed":3823080969},{"id":"1-01-sweetOnly","group":"sweetOnly","layout":1,"count":1,"source":"results/cohort/1-01-sweetOnly.json","hash":"239ecc06794d","seed":3823080969},{"id":"2-01-noFood","group":"noFood","layout":2,"count":1,"source":"results/cohort/2-01-noFood.json","hash":"9625c5623e1c","seed":3266373331},{"id":"2-01-noWater","group":"noWater","layout":2,"count":1,"source":"results/cohort/2-01-noWater.json","hash":"b3e4010bcc98","seed":3266373331},{"id":"2-01-sweetOnly","group":"sweetOnly","layout":2,"count":1,"source":"results/cohort/2-01-sweetOnly.json","hash":"eb96d614f54d","seed":3266373331},{"id":"3-01-noFood","group":"noFood","layout":3,"count":1,"source":"results/cohort/3-01-noFood.json","hash":"53dc4377b69d","seed":1980513595},{"id":"3-01-noWater","group":"noWater","layout":3,"count":1,"source":"results/cohort/3-01-noWater.json","hash":"867ae908b61c","seed":1980513595},{"id":"3-01-sweetOnly","group":"sweetOnly","layout":3,"count":1,"source":"results/cohort/3-01-sweetOnly.json","hash":"90774449eccf","seed":1980513595},{"id":"1-01-normal","group":"normal","layout":1,"count":1,"source":"results/cohort/1-01-normal.json","hash":"3a8f0af905bc","seed":3823080969},{"id":"2-01-normal","group":"normal","layout":2,"count":1,"source":"results/cohort/2-01-normal.json","hash":"0e5dd10dbec7","seed":3266373331},{"id":"3-01-normal","group":"normal","layout":3,"count":1,"source":"results/cohort/3-01-normal.json","hash":"994d32420165","seed":1980513595},{"id":"1-02-normal","group":"normal","layout":1,"count":1,"source":"results/cohort/1-02-normal.json","hash":"39509fbac17c","seed":3746465838},{"id":"2-02-normal","group":"normal","layout":2,"count":1,"source":"results/cohort/2-02-normal.json","hash":"c28567d14597","seed":637764038},{"id":"3-02-normal","group":"normal","layout":3,"count":1,"source":"results/cohort/3-02-normal.json","hash":"10a98716150f","seed":3939606287},{"id":"1-03-normal","group":"normal","layout":1,"count":1,"source":"results/cohort/1-03-normal.json","hash":"e35716ff6c71","seed":2942529707},{"id":"2-03-normal","group":"normal","layout":2,"count":1,"source":"results/cohort/2-03-normal.json","hash":"399faed04491","seed":2942534084},{"id":"3-03-normal","group":"normal","layout":3,"count":1,"source":"results/cohort/3-03-normal.json","hash":"e5dde8d0949f","seed":3678027649},{"id":"1-04-normal","group":"normal","layout":1,"count":1,"source":"results/cohort/1-04-normal.json","hash":"795b33dbf83d","seed":3752418989},{"id":"2-04-normal","group":"normal","layout":2,"count":1,"source":"results/cohort/2-04-normal.json","hash":"3e1cb192fc10","seed":3759412201},{"id":"3-04-normal","group":"normal","layout":3,"count":1,"source":"results/cohort/3-04-normal.json","hash":"91a3094d16e9","seed":1323532562},{"id":"1-05-normal","group":"normal","layout":1,"count":1,"source":"results/cohort/1-05-normal.json","hash":"5234c9a6a136","seed":1943937159},{"id":"2-05-normal","group":"normal","layout":2,"count":1,"source":"results/cohort/2-05-normal.json","hash":"4881498f66c4","seed":933970952},{"id":"3-05-normal","group":"normal","layout":3,"count":1,"source":"results/cohort/3-05-normal.json","hash":"0a1c946fa109","seed":2911205189},{"id":"1-06-normal","group":"normal","layout":1,"count":1,"source":"results/cohort/1-06-normal.json","hash":"6862ff92a124","seed":4126334523},{"id":"2-06-normal","group":"normal","layout":2,"count":1,"source":"results/cohort/2-06-normal.json","hash":"b948d1b2c804","seed":4090484431},{"id":"3-06-normal","group":"normal","layout":3,"count":1,"source":"results/cohort/3-06-normal.json","hash":"c31f49ee20da","seed":503386879},{"id":"1-07-normal","group":"normal","layout":1,"count":1,"source":"results/cohort/1-07-normal.json","hash":"667d15119242","seed":1429082482},{"id":"2-07-normal","group":"normal","layout":2,"count":1,"source":"results/cohort/2-07-normal.json","hash":"fb16cd8146b0","seed":2275317674},{"id":"3-07-normal","group":"normal","layout":3,"count":1,"source":"results/cohort/3-07-normal.json","hash":"8fb285d5df21","seed":456230098},{"id":"1-08-normal","group":"normal","layout":1,"count":1,"source":"results/cohort/1-08-normal.json","hash":"26b6627b383d","seed":690522013},{"id":"2-08-normal","group":"normal","layout":2,"count":1,"source":"results/cohort/2-08-normal.json","hash":"dbbcd3ed89cf","seed":855250682},{"id":"3-08-normal","group":"normal","layout":3,"count":1,"source":"results/cohort/3-08-normal.json","hash":"9f6e6d5d521d","seed":2109421044},{"id":"1-09-normal","group":"normal","layout":1,"count":1,"source":"results/cohort/1-09-normal.json","hash":"6d8295842c54","seed":795199844},{"id":"2-09-normal","group":"normal","layout":2,"count":1,"source":"results/cohort/2-09-normal.json","hash":"5822a2507447","seed":362592898},{"id":"3-09-normal","group":"normal","layout":3,"count":1,"source":"results/cohort/3-09-normal.json","hash":"78a1e303b270","seed":1016544687},{"id":"1-10-normal","group":"normal","layout":1,"count":1,"source":"results/cohort/1-10-normal.json","hash":"7cc26fcbff8d","seed":2184590570},{"id":"2-10-normal","group":"normal","layout":2,"count":1,"source":"results/cohort/2-10-normal.json","hash":"ac54e8c0a0ee","seed":683727257},{"id":"3-10-normal","group":"normal","layout":3,"count":1,"source":"results/cohort/3-10-normal.json","hash":"1723b613cd6c","seed":3403437477},{"id":"3-11-shared","group":"shared","layout":3,"count":2,"source":"results/cohort/3-11-shared.json","hash":"72de4c598115","seed":1305627673},{"id":"develop-119531-normal-0d53399e","group":"development","layout":0,"count":1,"source":"results/habitat/development/develop-119531-normal-0d53399e.json","hash":"d5ed78f160cd","seed":119531},{"id":"develop-119531-normal-a8a2a243","group":"development","layout":0,"count":1,"source":"results/habitat/development/develop-119531-normal-a8a2a243.json","hash":"584fd9640212","seed":119531},{"id":"develop-119531-normal-918e5252","group":"development","layout":0,"count":1,"source":"results/habitat/development/develop-119531-normal-918e5252.json","hash":"a20fa43f3e48","seed":119531},{"id":"life-floor-1","group":"pressure","layout":1,"count":1,"source":"results/night/floor1/days/1-12-normal.json","hash":"1cc087c404d4","seed":3633869909},{"id":"life-floor-2","group":"pressure","layout":2,"count":1,"source":"results/night/floor1/days/2-12-normal.json","hash":"28061654af38","seed":684574264},{"id":"life-floor-3","group":"pressure","layout":3,"count":1,"source":"results/night/floor1/days/3-12-normal.json","hash":"8614011bca8d","seed":2880897234},{"id":"life-room-1","group":"room","layout":1,"count":1,"source":"results/night/room100/days/1-12-normal.json","hash":"ae6abff2750e","seed":3633869909},{"id":"life-room-2","group":"room","layout":2,"count":1,"source":"results/night/room100/days/2-12-normal.json","hash":"49c192fc76a6","seed":684574264},{"id":"life-room-3","group":"room","layout":3,"count":1,"source":"results/night/room100/days/3-12-normal.json","hash":"9f470a39b531","seed":2880897234},{"id":"life-half-1","group":"half","layout":1,"count":1,"source":"results/night/akh-half/days/1-12-normal.json","hash":"a0aa2d1adc62","seed":3633869909},{"id":"life-half-2","group":"half","layout":2,"count":1,"source":"results/night/akh-half/days/2-12-normal.json","hash":"49a4013f1750","seed":684574264},{"id":"life-half-3","group":"half","layout":3,"count":1,"source":"results/night/akh-half/days/3-12-normal.json","hash":"a93d285ad424","seed":2880897234},{"id":"life-antenna-1","group":"antenna","layout":1,"count":1,"source":"results/night/antenna/1-12-normal.json","hash":"429fe4f369ed","seed":3633869909},{"id":"life-antenna-2","group":"antenna","layout":2,"count":1,"source":"results/night/antenna/2-12-normal.json","hash":"021512e13ef9","seed":684574264},{"id":"life-antenna-3","group":"antenna","layout":3,"count":1,"source":"results/night/antenna/3-12-normal.json","hash":"3d9db03ad9a7","seed":2880897234}],"default":"1-01-normal","groups":[{"layout":1,"total":10,"records":10,"alive":10,"pass":10,"remaining":0},{"layout":2,"total":10,"records":10,"alive":10,"pass":10,"remaining":0},{"layout":3,"total":10,"records":10,"alive":10,"pass":10,"remaining":0}],"second":{"count":0,"revision":"199220c1a1","groups":[{"layout":1,"pass_count":0,"records":0},{"layout":2,"pass_count":0,"records":0},{"layout":3,"pass_count":0,"records":0}]},"complete":false,"passed":false,"count":40,"total":42,"revision":"7168eac"};
  // The exported page reads measured samples only. Never run the live
 // controls, advance a world or interpolate a position in this page.
 const $ = (q) => document.getElementById(q)
@@ -209,9 +210,24 @@ const runs = manifest.records
 const byID = new Map(runs.map((x) => [x.id, x]))
 const url = new URL(location.href)
 const chosen = byID.get(url.searchParams.get('run')) ?? byID.get(manifest.default)
-const order = ['normal', 'noFood', 'noWater', 'sweetOnly', 'shared', 'pressure', 'room', 'antenna', 'half', 'development']
+const order = [
+  'normal',
+  'noFood',
+  'noWater',
+  'sweetOnly',
+  'shared',
+  'pressure',
+  'room',
+  'antenna',
+  'half',
+  'development',
+]
+const core = order.slice(0, 5)
+for (const group of core) labels['v2-' + group] = '第二批 · ' + labels[group]
+order.splice(5, 0, ...core.map((k) => 'v2-' + k))
 const trialName = (r) => {
-  if (['pressure','room','antenna','half'].includes(r.group)) return '场地 ' + r.layout + ' · 第 12 只'
+  if (r.group.startsWith('v2-')) return trialName({ ...r, id: r.id.slice(3), group: r.group.slice(3) })
+  if (['pressure', 'room', 'antenna', 'half'].includes(r.group)) return '场地 ' + r.layout + ' · 第 12 只'
   if (r.group === 'development')
     return { '0d53399e': '局部湿度', a8a2a243: '分段唤醒', '918e5252': '早期整合' }[r.id.split('-').at(-1)]
   return '场地 ' + r.layout + (r.group === 'normal' ? ' · 第 ' + Number(r.id.split('-')[1]) + ' 只' : '')
@@ -243,25 +259,35 @@ for (const group of order) {
   $('run').append(section)
 }
 $('run').value = chosen.id
-text('cohort', manifest.count + ' / ' + manifest.total + ' 场已完成')
-for (const g of manifest.groups) {
-  const d = document.createElement('div')
-  d.className = 'group'
-  d.innerHTML =
-    '<span>场地 ' +
-    g.layout +
-    '</span><div class="blocks">' +
-    Array.from(
-      { length: g.total },
-      (_, i) => '<i class="' + (i < g.pass ? 'yes' : i < g.records ? 'no' : '') + '"></i>',
-    ).join('') +
-    '</div><span>' +
-    g.pass +
-    ' 通过 · ' +
-    (10 - g.records) +
-    ' 待验</span>'
-  $('matrix').append(d)
+text('cohort', '第一批 ' + manifest.count + '/42 · 第二批 ' + manifest.second.count + '/42')
+function matrix(title, groups) {
+  const head = document.createElement('h3')
+  head.textContent = title
+  $('matrix').append(head)
+  for (const g of groups) {
+    const d = document.createElement('div')
+    d.className = 'group'
+    d.innerHTML =
+      '<span>场地 ' +
+      g.layout +
+      '</span><div class="blocks">' +
+      Array.from(
+        { length: g.total },
+        (_, i) => '<i class="' + (i < g.pass ? 'yes' : i < g.records ? 'no' : '') + '"></i>',
+      ).join('') +
+      '</div><span>' +
+      g.pass +
+      ' 通过 · ' +
+      (10 - g.records) +
+      ' 待验</span>'
+    $('matrix').append(d)
+  }
 }
+matrix('第一批 · 原始身体', manifest.groups)
+matrix(
+  '第二批 · 新布局和近地力',
+  manifest.second.groups.map((g) => ({ ...g, total: 10, pass: g.pass_count })),
+)
 const drawSpec = [
   ['mainplot', 'values', ['e', 'w']],
   ['hormoneplot', 'hormones', ['ak', 'i', 'itp']],
@@ -419,14 +445,20 @@ function redraw() {
   select(at)
 }
 function position(now) {
-  const limits=raw.limits??{x:52,y:32},u=Math.min(260/limits.x,160/limits.y)
-  const X=x=>260+x*u, Y=y=>160-y*u
+  const limits = raw.limits ?? { x: 52, y: 32 },
+    u = Math.min(260 / limits.x, 160 / limits.y)
+  const X = (x) => 260 + x * u,
+    Y = (y) => 160 - y * u
   const night = !now.light
   const ink = night ? '#e0f1ec' : '#123c35'
   const ground = night ? '#16333c' : '#ebf1eb'
-  let h = rect(X(-limits.x),Y(limits.y),2*u*limits.x,2*u*limits.y,ground, {stroke:ink,'stroke-opacity':.5})
-  for (let i=-Math.floor(limits.x/10)*10;i<=limits.x;i+=10)
-    for (let j=-Math.floor(limits.y/10)*10;j<=limits.y;j+=10) h += circle(X(i), Y(j), 1.2, ink, { opacity: 0.16 })
+  let h = rect(X(-limits.x), Y(limits.y), 2 * u * limits.x, 2 * u * limits.y, ground, {
+    stroke: ink,
+    'stroke-opacity': 0.5,
+  })
+  for (let i = -Math.floor(limits.x / 10) * 10; i <= limits.x; i += 10)
+    for (let j = -Math.floor(limits.y / 10) * 10; j <= limits.y; j += 10)
+      h += circle(X(i), Y(j), 1.2, ink, { opacity: 0.16 })
   for (const b of raw.boxes) {
     const y = Y(b.top),
       x = X(b.left)
@@ -450,11 +482,16 @@ function position(now) {
       'stroke-width': 1.8,
       'stroke-dasharray': available ? 'none' : '5 4',
     })
-    h += label(X(x), Y(y) + (raw.limits ? -10 : 6), available ? (f.pure ? '水' : f.protein ? '糖+' : '糖') : '空', {
-      fill: ink,
-      'font-size': raw.limits ? 13 : 17,
-      'font-weight': 650,
-    })
+    h += label(
+      X(x),
+      Y(y) + (raw.limits ? -10 : 6),
+      available ? (f.pure ? '水' : f.protein ? '糖+' : '糖') : '空',
+      {
+        fill: ink,
+        'font-size': raw.limits ? 13 : 17,
+        'font-weight': 650,
+      },
+    )
   })
   for (let j = max(0, at - 6); j < at; j++)
     h += circle(X(data[j].x), Y(data[j].y), 3.9, ink, { opacity: 0.15 + 0.07 * (6 - at + j) })
@@ -472,8 +509,13 @@ function position(now) {
   h += circle(x, y, 12, 'none', { stroke: ink, 'stroke-width': 2, opacity: 0.55 })
   if (now.alive) h += circle(x, y, 6, ink, { stroke: ground, 'stroke-width': 1.5 })
   else h += line(x - 6, y - 6, x + 6, y + 6, ink, 3) + line(x + 6, y - 6, x - 6, y + 6, ink, 3)
-  const mm=raw.limits?40:10, x2=15+u*mm
-  h += line(15,299,x2,299,ink,1.7)+line(15,295,15,303,ink,1.7)+line(x2,295,x2,303,ink,1.7)+label(x2+31,303,mm+' mm',{fill:ink,'font-size':14})
+  const mm = raw.limits ? 40 : 10,
+    x2 = 15 + u * mm
+  h +=
+    line(15, 299, x2, 299, ink, 1.7) +
+    line(15, 295, 15, 303, ink, 1.7) +
+    line(x2, 295, x2, 303, ink, 1.7) +
+    label(x2 + 31, 303, mm + ' mm', { fill: ink, 'font-size': 14 })
   const enclosure = $('enclosure')
   enclosure.style.background = ground
   enclosure.innerHTML = svg(520, 320, h)
@@ -518,7 +560,10 @@ function select(n) {
   url.searchParams.set('run', trial.id)
   url.searchParams.set('fly', body)
   url.searchParams.set('s', s.sec)
-  const historic = trial.id.startsWith('develop-') || ['room','antenna','half'].includes(trial.group)
+  const historic =
+    trial.id.startsWith('develop-') ||
+    trial.id.startsWith('v2-') ||
+    ['room', 'antenna', 'half'].includes(trial.group)
   $('live').href = historic ? 'adult.html' : 'adult.html?run=' + trial.id + '&fly=' + body
   $('live').textContent = historic ? '3D 实验' : '3D 重跑'
   $('live').title = historic ? '选择登记实验' : '从相同初态重新运行'
@@ -580,12 +625,15 @@ function render(index, seconds) {
   const terminal = current.death
   const badge = $('endpoint')
   badge.className =
-    'pill' + (terminal ? ' lost' : trial.group !== 'normal' || !current.passed ? ' neutral' : '')
+    'pill' +
+    (terminal ? ' lost' : !['normal', 'v2-normal'].includes(trial.group) || !current.passed ? ' neutral' : '')
   const outcome = terminal
     ? (death[terminal] ?? '终止')
-    : ['normal','pressure','room','antenna','half'].includes(trial.group)
+    : ['normal', 'v2-normal', 'v2-shared', 'shared', 'pressure', 'room', 'antenna', 'half'].includes(
+          trial.group,
+        )
       ? current.passed
-        ? '通过'
+        ? '生活判据通过'
         : '条件未全达成'
       : '到时存活'
   const reasons = {
@@ -600,11 +648,23 @@ function render(index, seconds) {
     conservation: '物质收支异常',
   }
   const denied = current.errors.map((k) => reasons[k]).filter(Boolean)
-  $('detail').hidden = !['normal','pressure','room','antenna','half'].includes(trial.group) || !denied.length
+  $('detail').hidden =
+    !['normal', 'v2-normal', 'v2-shared', 'shared', 'pressure', 'room', 'antenna', 'half'].includes(
+      trial.group,
+    ) || !denied.length
   text('detail', '整合判据未满足 · ' + denied.join('、'))
   text('endpoint', '终点 · ' + outcome + ' · ' + ((current.at ?? end) / 3600).toFixed(2) + ' h')
   $('source').href = 'https://github.com/MegaGimen/Cyber-Fruitfly/blob/main/' + trial.source
-  text('scope', ['pressure','room','antenna','half'].includes(trial.group) ? labels[trial.group]+' · 不计入原 42 场' : trial.group === 'development' ? '开发预试 · 不计入正式成绩' : '冻结版本 ' + manifest.revision)
+  text(
+    'scope',
+    trial.id.startsWith('v2-')
+      ? '第二批 · ' + manifest.second.revision
+      : ['pressure', 'room', 'antenna', 'half'].includes(trial.group)
+        ? labels[trial.group] + ' · 不计入原 42 场'
+        : trial.group === 'development'
+          ? '开发预试 · 不计入正式成绩'
+          : '冻结版本 ' + manifest.revision,
+  )
   text(
     'resource',
     '种子 ' +

@@ -41,9 +41,24 @@ const runs = manifest.records
 const byID = new Map(runs.map((x) => [x.id, x]))
 const url = new URL(location.href)
 const chosen = byID.get(url.searchParams.get('run')) ?? byID.get(manifest.default)
-const order = ['normal', 'noFood', 'noWater', 'sweetOnly', 'shared', 'pressure', 'room', 'antenna', 'half', 'development']
+const order = [
+  'normal',
+  'noFood',
+  'noWater',
+  'sweetOnly',
+  'shared',
+  'pressure',
+  'room',
+  'antenna',
+  'half',
+  'development',
+]
+const core = order.slice(0, 5)
+for (const group of core) labels['v2-' + group] = '第二批 · ' + labels[group]
+order.splice(5, 0, ...core.map((k) => 'v2-' + k))
 const trialName = (r) => {
-  if (['pressure','room','antenna','half'].includes(r.group)) return '场地 ' + r.layout + ' · 第 12 只'
+  if (r.group.startsWith('v2-')) return trialName({ ...r, id: r.id.slice(3), group: r.group.slice(3) })
+  if (['pressure', 'room', 'antenna', 'half'].includes(r.group)) return '场地 ' + r.layout + ' · 第 12 只'
   if (r.group === 'development')
     return { '0d53399e': '局部湿度', a8a2a243: '分段唤醒', '918e5252': '早期整合' }[r.id.split('-').at(-1)]
   return '场地 ' + r.layout + (r.group === 'normal' ? ' · 第 ' + Number(r.id.split('-')[1]) + ' 只' : '')
@@ -75,25 +90,35 @@ for (const group of order) {
   $('run').append(section)
 }
 $('run').value = chosen.id
-text('cohort', manifest.count + ' / ' + manifest.total + ' 场已完成')
-for (const g of manifest.groups) {
-  const d = document.createElement('div')
-  d.className = 'group'
-  d.innerHTML =
-    '<span>场地 ' +
-    g.layout +
-    '</span><div class="blocks">' +
-    Array.from(
-      { length: g.total },
-      (_, i) => '<i class="' + (i < g.pass ? 'yes' : i < g.records ? 'no' : '') + '"></i>',
-    ).join('') +
-    '</div><span>' +
-    g.pass +
-    ' 通过 · ' +
-    (10 - g.records) +
-    ' 待验</span>'
-  $('matrix').append(d)
+text('cohort', '第一批 ' + manifest.count + '/42 · 第二批 ' + manifest.second.count + '/42')
+function matrix(title, groups) {
+  const head = document.createElement('h3')
+  head.textContent = title
+  $('matrix').append(head)
+  for (const g of groups) {
+    const d = document.createElement('div')
+    d.className = 'group'
+    d.innerHTML =
+      '<span>场地 ' +
+      g.layout +
+      '</span><div class="blocks">' +
+      Array.from(
+        { length: g.total },
+        (_, i) => '<i class="' + (i < g.pass ? 'yes' : i < g.records ? 'no' : '') + '"></i>',
+      ).join('') +
+      '</div><span>' +
+      g.pass +
+      ' 通过 · ' +
+      (10 - g.records) +
+      ' 待验</span>'
+    $('matrix').append(d)
+  }
 }
+matrix('第一批 · 原始身体', manifest.groups)
+matrix(
+  '第二批 · 新布局和近地力',
+  manifest.second.groups.map((g) => ({ ...g, total: 10, pass: g.pass_count })),
+)
 const drawSpec = [
   ['mainplot', 'values', ['e', 'w']],
   ['hormoneplot', 'hormones', ['ak', 'i', 'itp']],
@@ -251,14 +276,20 @@ function redraw() {
   select(at)
 }
 function position(now) {
-  const limits=raw.limits??{x:52,y:32},u=Math.min(260/limits.x,160/limits.y)
-  const X=x=>260+x*u, Y=y=>160-y*u
+  const limits = raw.limits ?? { x: 52, y: 32 },
+    u = Math.min(260 / limits.x, 160 / limits.y)
+  const X = (x) => 260 + x * u,
+    Y = (y) => 160 - y * u
   const night = !now.light
   const ink = night ? '#e0f1ec' : '#123c35'
   const ground = night ? '#16333c' : '#ebf1eb'
-  let h = rect(X(-limits.x),Y(limits.y),2*u*limits.x,2*u*limits.y,ground, {stroke:ink,'stroke-opacity':.5})
-  for (let i=-Math.floor(limits.x/10)*10;i<=limits.x;i+=10)
-    for (let j=-Math.floor(limits.y/10)*10;j<=limits.y;j+=10) h += circle(X(i), Y(j), 1.2, ink, { opacity: 0.16 })
+  let h = rect(X(-limits.x), Y(limits.y), 2 * u * limits.x, 2 * u * limits.y, ground, {
+    stroke: ink,
+    'stroke-opacity': 0.5,
+  })
+  for (let i = -Math.floor(limits.x / 10) * 10; i <= limits.x; i += 10)
+    for (let j = -Math.floor(limits.y / 10) * 10; j <= limits.y; j += 10)
+      h += circle(X(i), Y(j), 1.2, ink, { opacity: 0.16 })
   for (const b of raw.boxes) {
     const y = Y(b.top),
       x = X(b.left)
@@ -282,11 +313,16 @@ function position(now) {
       'stroke-width': 1.8,
       'stroke-dasharray': available ? 'none' : '5 4',
     })
-    h += label(X(x), Y(y) + (raw.limits ? -10 : 6), available ? (f.pure ? '水' : f.protein ? '糖+' : '糖') : '空', {
-      fill: ink,
-      'font-size': raw.limits ? 13 : 17,
-      'font-weight': 650,
-    })
+    h += label(
+      X(x),
+      Y(y) + (raw.limits ? -10 : 6),
+      available ? (f.pure ? '水' : f.protein ? '糖+' : '糖') : '空',
+      {
+        fill: ink,
+        'font-size': raw.limits ? 13 : 17,
+        'font-weight': 650,
+      },
+    )
   })
   for (let j = max(0, at - 6); j < at; j++)
     h += circle(X(data[j].x), Y(data[j].y), 3.9, ink, { opacity: 0.15 + 0.07 * (6 - at + j) })
@@ -304,8 +340,13 @@ function position(now) {
   h += circle(x, y, 12, 'none', { stroke: ink, 'stroke-width': 2, opacity: 0.55 })
   if (now.alive) h += circle(x, y, 6, ink, { stroke: ground, 'stroke-width': 1.5 })
   else h += line(x - 6, y - 6, x + 6, y + 6, ink, 3) + line(x + 6, y - 6, x - 6, y + 6, ink, 3)
-  const mm=raw.limits?40:10, x2=15+u*mm
-  h += line(15,299,x2,299,ink,1.7)+line(15,295,15,303,ink,1.7)+line(x2,295,x2,303,ink,1.7)+label(x2+31,303,mm+' mm',{fill:ink,'font-size':14})
+  const mm = raw.limits ? 40 : 10,
+    x2 = 15 + u * mm
+  h +=
+    line(15, 299, x2, 299, ink, 1.7) +
+    line(15, 295, 15, 303, ink, 1.7) +
+    line(x2, 295, x2, 303, ink, 1.7) +
+    label(x2 + 31, 303, mm + ' mm', { fill: ink, 'font-size': 14 })
   const enclosure = $('enclosure')
   enclosure.style.background = ground
   enclosure.innerHTML = svg(520, 320, h)
@@ -350,7 +391,10 @@ function select(n) {
   url.searchParams.set('run', trial.id)
   url.searchParams.set('fly', body)
   url.searchParams.set('s', s.sec)
-  const historic = trial.id.startsWith('develop-') || ['room','antenna','half'].includes(trial.group)
+  const historic =
+    trial.id.startsWith('develop-') ||
+    trial.id.startsWith('v2-') ||
+    ['room', 'antenna', 'half'].includes(trial.group)
   $('live').href = historic ? 'adult.html' : 'adult.html?run=' + trial.id + '&fly=' + body
   $('live').textContent = historic ? '3D 实验' : '3D 重跑'
   $('live').title = historic ? '选择登记实验' : '从相同初态重新运行'
@@ -412,12 +456,15 @@ function render(index, seconds) {
   const terminal = current.death
   const badge = $('endpoint')
   badge.className =
-    'pill' + (terminal ? ' lost' : trial.group !== 'normal' || !current.passed ? ' neutral' : '')
+    'pill' +
+    (terminal ? ' lost' : !['normal', 'v2-normal'].includes(trial.group) || !current.passed ? ' neutral' : '')
   const outcome = terminal
     ? (death[terminal] ?? '终止')
-    : ['normal','pressure','room','antenna','half'].includes(trial.group)
+    : ['normal', 'v2-normal', 'v2-shared', 'shared', 'pressure', 'room', 'antenna', 'half'].includes(
+          trial.group,
+        )
       ? current.passed
-        ? '通过'
+        ? '生活判据通过'
         : '条件未全达成'
       : '到时存活'
   const reasons = {
@@ -432,11 +479,23 @@ function render(index, seconds) {
     conservation: '物质收支异常',
   }
   const denied = current.errors.map((k) => reasons[k]).filter(Boolean)
-  $('detail').hidden = !['normal','pressure','room','antenna','half'].includes(trial.group) || !denied.length
+  $('detail').hidden =
+    !['normal', 'v2-normal', 'v2-shared', 'shared', 'pressure', 'room', 'antenna', 'half'].includes(
+      trial.group,
+    ) || !denied.length
   text('detail', '整合判据未满足 · ' + denied.join('、'))
   text('endpoint', '终点 · ' + outcome + ' · ' + ((current.at ?? end) / 3600).toFixed(2) + ' h')
   $('source').href = 'https://github.com/MegaGimen/Cyber-Fruitfly/blob/main/' + trial.source
-  text('scope', ['pressure','room','antenna','half'].includes(trial.group) ? labels[trial.group]+' · 不计入原 42 场' : trial.group === 'development' ? '开发预试 · 不计入正式成绩' : '冻结版本 ' + manifest.revision)
+  text(
+    'scope',
+    trial.id.startsWith('v2-')
+      ? '第二批 · ' + manifest.second.revision
+      : ['pressure', 'room', 'antenna', 'half'].includes(trial.group)
+        ? labels[trial.group] + ' · 不计入原 42 场'
+        : trial.group === 'development'
+          ? '开发预试 · 不计入正式成绩'
+          : '冻结版本 ' + manifest.revision,
+  )
   text(
     'resource',
     '种子 ' +

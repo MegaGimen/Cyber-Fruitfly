@@ -103,3 +103,4 @@ p.hint{font-size:11px;margin:8px 0 0}
 
 .resultnote{font-size:13px;line-height:1.6;padding:.68em 1em;background:#f8eede;border:1px solid #ebd7bd;margin:0 0 14px;border-radius:11px;color:#73491d}
 @media(max-width:390px){.heading .pill{font-size:10px}}
+.popover{max-height:70dvh;overflow:auto}.popover h3{font-size:13px;margin:12px 0 7px}

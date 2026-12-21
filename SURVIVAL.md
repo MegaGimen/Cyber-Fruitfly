@@ -6,6 +6,8 @@
 
 截至 2026-12-21，**C2 换源与再次摄食**已见于实吞与消化记录。[24.25 小时预试](results/habitat/development/develop-119531-normal-0d53399e.json)中同一只成虫取食 4 轮、独立饮水 2 轮。结论限于各自的实验范围。普通水果双选的缺水组仍有 0/6 饮水的反例，不能外推到任意食源。[昼夜、清洁、应激与跨进程检查点](results/life/README.md)已单独复测。[首批跨昼夜试验](results/habitat/)已分别记录失败和存活。[逐场试验](results/cohort/)会随每批复核更新。已复核 40/42 场。正常单体已完成 30/30，只计已结束的场次，30 只活满 48 小时，30 只也达到补给和恢复等个体判据。各场地计入原定分母的通过数为 10/10、10/10、10/10。暗期起降的严重偏差使 B3 重新开放。G2 仍按三种布局各十只的原定分母核查。
 
+[第二批联合检验](results/survival2/)采用三个新布局和 42 场新初态，采用完成原箱补测的同一控制器，同时核对生活与飞行。两批成绩分开。
+
 目标是在资源可达、气候适宜但会变化的模拟环境中，单只成虫无需外部指令，靠持续感知、神经活动和身体反馈维持生命。只有 A 至 G 的必需项全部达到“基本完成”，才可以说它**在已验证的环境和时长内能自主生存**。野外生存、完整复现生物脑和种群延续需要另外的证据。
 
 ## 怎么勾选
@@ -31,7 +33,7 @@
 |---|---|---|
 | B1 步行与附着 | ☑ **基本完成（分表面测试）** · [关节上爬 4/4](results/life/incline.md)、[大箱离墙 8/8，小箱 1/8](results/life/peel.md)。[凹槽 9 秒通过 3/6，30 秒 6/6，新增独立组 30 秒 5/6](results/life/recovery.md)。未证明地板连续过渡到竖直面 | 能转向、倒退、攀爬、附着并重新离开表面。遇到死角或失足后能恢复，身体位置与朝向始终由力学积分产生。 |
 | B2 降落后复飞 | ☑ **基本完成（限定场景）** · [默认小室](results/world/contrast.md)的独立验证 12/12 场在三个 25 秒窗口都有起飞，146 次复飞有[地面支撑记录](results/world/contrast.csv) | 回归时保留两种风况、所有未复飞的末尾和[飞行判据](observe/world/flights.mjs)。更换控制器或身体后须复测。最终以 G2 同一配置复测通过为准。 |
-| B3 持续飞行与安全着陆 | ☐ **进行中（重开）** · [明期 75 秒小室 12/12 通过](results/habitat/flight.md)。正式 30 只的[暗期 27,461 次触地中零次既伸足又减速](results/night/)。[503 次离地的逐次复核](results/night/incident.md)、[气流反馈](results/night/sensory.md)、[首轮暗处 46/64](results/night/round1/)、[第二轮 132 场复核，暗处 64/70](results/night/floor1/) · [逐步重跑](https://megagimen.github.io/Cyber-Fruitfly/adult.html?run=floor-dark)、[第 4 秒关灯](https://megagimen.github.io/Cyber-Fruitfly/adult.html?run=light-dusk)、[跨昼夜第 1 只在 40.26 小时能量耗尽](results/night/floor1/days/) · [末期时间轴](https://megagimen.github.io/Cyber-Fruitfly/life.html?run=life-floor-1&s=140400) · [第 2 只完成 48 小时](https://megagimen.github.io/Cyber-Fruitfly/life.html?run=life-floor-2&s=57600) · [第 3 只 48 小时](https://megagimen.github.io/Cyber-Fruitfly/life.html?run=life-floor-3&s=57600) · [大房间轨迹](https://megagimen.github.io/Cyber-Fruitfly/life.html?run=life-room-1&s=132510) · [改变物理边界](results/night/space.md) · [短跳和高度](results/night/short-bouts.md)、[实蝇原始数据](results/night/measured.md)、[诊断方案](night/PROTOCOL.md)和[关节记录](results/world/extended-chamber.md) | 保持同一长期配置复测长飞行、主动减速、伸足、接地和再次起飞。记录触顶、撞壁和实际支撑。长时模型缺滚转自由度，倒置须另查关节结果。 |
+| B3 持续飞行与安全着陆 | ☐ **进行中（重开）** · [明期 75 秒小室 12/12 通过](results/habitat/flight.md)。正式 30 只的[暗期 27,461 次触地中零次既伸足又减速](results/night/)。[503 次离地的逐次复核](results/night/incident.md)、[气流反馈](results/night/sensory.md)、[首轮暗处 46/64](results/night/round1/)、[第二轮 132 场复核，暗处 64/70](results/night/floor1/) · [逐步重跑](https://megagimen.github.io/Cyber-Fruitfly/adult.html?run=floor-dark)、[第 4 秒关灯](https://megagimen.github.io/Cyber-Fruitfly/adult.html?run=light-dusk)、[跨昼夜第 1 只在 40.26 小时能量耗尽](results/night/floor1/days/) · [末期时间轴](https://megagimen.github.io/Cyber-Fruitfly/life.html?run=life-floor-1&s=140400) · [第 2 只完成 48 小时](https://megagimen.github.io/Cyber-Fruitfly/life.html?run=life-floor-2&s=57600) · [第 3 只 48 小时](https://megagimen.github.io/Cyber-Fruitfly/life.html?run=life-floor-3&s=57600) · [启动增益补测 3/3 达到联合条件](results/night/akh-half/days/) · [大房间轨迹](https://megagimen.github.io/Cyber-Fruitfly/life.html?run=life-room-1&s=132510) · [改变物理边界](results/night/space.md) · [短跳和高度](results/night/short-bouts.md)、[实蝇原始数据](results/night/measured.md)、[诊断方案](night/PROTOCOL.md)和[关节记录](results/world/extended-chamber.md) | 保持同一长期配置复测长飞行、主动减速、伸足、接地和再次起飞。记录触顶、撞壁和实际支撑。长时模型缺滚转自由度，倒置须另查关节结果。 |
 | B4 主动避障与逃逸 | ☑ **基本完成（关节模型，限定地面条件）** · [48 场移动墙留出试验](results/life/phases.md)中有两例先发生轨迹分离，完整组无碰绕行后实吞，遮挡组真实碰撞。反向一例。仅一例同时优于原版。完整组无碰绕行后吞咽 2/16，原版 7/16。 [96 场关节对照](results/life/obstacles.md)，固定高墙与宽墙各 6/6 绕行并吞咽，遮挡时均 0/6。移动屏障均发生碰撞，5/6 最终吞咽。[36 场新移动试验及静态对照](results/life/motion.md)中完整组 1/6 无碰绕过并吞咽，遮挡 4/6。[限制飞行后退行方向仍失配](results/life/ground.md) · [96 场长时身体](results/life/room-screens.md) · [撤下原转向公式](results/life/steering.md) · [密集视野的 192 场复测](results/life/aperture-body.md) · [局部风场留出 60 场](results/life/held-air.md) · [改变横移相位](results/life/counter.md) · [飞行取食对照](results/life/optic-field.md) · [空中遇墙与 DNp03](results/life/bearing.md) · [正例](https://megagimen.github.io/Cyber-Fruitfly/obstacle.html?seed=136147&phase=2&side=1&arm=intact) · [同场遮挡](https://megagimen.github.io/Cyber-Fruitfly/obstacle.html?seed=136147&phase=2&side=1&arm=occluded) · [反例](https://megagimen.github.io/Cyber-Fruitfly/obstacle.html?seed=89179&phase=0&side=1&arm=intact) | 用不同高度、侧方通路、不可飞越的墙及移动障碍，比较完整、遮挡视觉、关闭触觉和无障碍四组。量化碰撞、绕行、危险后恢复和到达食源的结果，区分主动避障与偶然飞得高。此项仅确认存在地面主动避碰，尚未证明多数移动墙可绕过、稳定空中取食或同一长期配置可复现。 |
 | B5 失衡与长期卡住 | ☑ **基本完成（回正和持续受压核查）** · [初始翻转和失黏各 6/6 站稳后起飞，自然碰撞后回正、失水静止核对](results/life/recovery.md)。[靠墙时仍可能长期不复飞](results/world/edge.md) | 从自然碰撞和多种初姿恢复。分别统计接触、沿壁移动、翻倒、重新站稳和复飞。核查长时间静止的原因，排除数值卡死或持续抵墙。 |
 
@@ -72,7 +74,7 @@
 | 编号 | 状态 | 达到基本完成还要证明什么 |
 |---|---|---|
 | G1 长时运行 | ☑ **基本完成（长时模式，24.25 小时）** · [活动续算](results/habitat/restart-active.json)跨进程 42,585 步一致，另有[开销与失水死亡](results/habitat/)、[关节短窗](results/life/checkpoint.json) | 连续运行跨昼夜，记录仿真时间、真实耗时、内存、异常值、能量和水分误差。断点恢复保留神经、身体、记忆、激素与随机状态，并与连续运行比对。 |
-| G2 无人干预生存 | ☐ 进行中 · [冻结参数](results/cohort/frozen.json)和[逐场结果](results/cohort/README.md)、[交互时间轴](https://megagimen.github.io/Cyber-Fruitfly/life.html)、[按原初态重跑](https://megagimen.github.io/Cyber-Fruitfly/adult.html) | 执行下方同一套整合实验并公开完整结果。所有关键行为必须在同一配置中共存，不能为每项切换到最有利的控制器。 |
+| G2 无人干预生存 | ☐ 进行中 · [第二批联合检验](results/survival2/) · [冻结参数](results/cohort/frozen.json)和[逐场结果](results/cohort/README.md)、[交互时间轴](https://megagimen.github.io/Cyber-Fruitfly/life.html)、[按原初态重跑](https://megagimen.github.io/Cyber-Fruitfly/adult.html) | 执行下方同一套整合实验并公开完整结果。所有关键行为必须在同一配置中共存，不能为每项切换到最有利的控制器。 |
 
 ## 跨昼夜整合试验
 
@@ -204,3 +206,4 @@
 | 2026-12-21 | [全部温暖条件延长 60 秒](results/night/warm/tail.md) | 原来 29 次未结束飞行全部落地，新增接地未见超过 100 mm/s。第一窗口内确认离地的最终重着陆分别为 40/78、1/73、0/75 | 保留 150 秒原判据未通过。不能由三个处理中新的飞行截断倒推已结束飞行的表现 |
 | 2026-12-21 | [生存试验前 40/42 场](results/cohort/) | 7168eac。30 只正常单体中 30 只存活，30 只满足个体判据。1646.35 仿真小时，含九个对照。| 三个场地各 10/10 满足个体判据。在同一控制器中，暗期 27461 次触地未见伸足兼减速，明期 689/730。仍需分别复核最后两场双体，不能用另一个模型的着陆代替。 |
 | 2026-12-21 | [触角接触三对全部完成](results/night/antenna/) | 与原箱相同，2/3 通过生活判据。第三只 10 轮取食、4 轮独立饮水，暗期 108 次离地少于明期 137 次 | 只有这一只满足离地方向。第一只未活满两天，第二只暗处零起飞。不支持用短时触壁改善推断存活 |
+| 2026-12-21 | [原箱增益补测](results/night/akh-half/days/) · [第二批登记](survival2/PLAN.md) | 3/3 生活判据通过，明期离地 376、暗期 346，暗期 337/346 伸足兼减速，332 次随后复飞。首次满足跨昼夜联合补测标准 | 第三只方向仍反转。三个初态都用于诊断，另以 7f45f1d 版本登记独立联合检验 |

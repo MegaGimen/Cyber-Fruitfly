@@ -30,7 +30,12 @@ def make_record(path, expected=None, supplement=None, series="floor"):
     if expected:
         assert sha256(data).hexdigest() == expected
     d = json.loads(data)
-    if series == "antenna":
+    if series == "v2":
+        assert d["status"] == "finished"
+        d["state"] = d["final"]
+        d["meta"] = {k: d[k] for k in ("seconds", "peakKiB")}
+        d["id"] = "v2-" + d["id"]
+    elif series == "antenna":
         assert d["grade"] and d["terminal"] and d["id"] == supplement["id"]
         d["state"] = d["final"]
     else:
@@ -52,6 +57,8 @@ def make_record(path, expected=None, supplement=None, series="floor"):
     group = "development" if ident.startswith("develop-") else cfg["control"]
     if supplement:
         group = "pressure" if series == "floor" else series
+    if series == "v2":
+        group = "v2-" + group
     animals = []
     for j, a in enumerate(d["state"]["flies"]):
         samples = []
@@ -164,6 +171,14 @@ def build():
                 )
                 additional += 1
     assert len(records) == len(cache["runs"]) + 3 + additional
+    v2 = base / "results/survival2"
+    more = json.loads((v2 / "index.json").read_bytes())
+    for v in more["runs"]:
+        if v["status"] == "finished":
+            records.append(
+                make_record(v2 / (v["id"] + ".json"), v["sha256"], series="v2")
+            )
+    assert len({r["id"] for r in records}) == len(records)
     # The first completed normal release is shown even when it failed.
     default = next(
         (r["id"] for r in records if r["group"] == "normal"),
@@ -173,6 +188,14 @@ def build():
         records=records,
         default=default,
         groups=cache["groups"],
+        second=dict(
+            count=len(more["runs"]),
+            revision=more["revision"][:10],
+            groups=[
+                dict(layout=a["layout"], pass_count=a["pass"], records=a["records"])
+                for a in more["groups"]
+            ],
+        ),
         complete=cache["complete"],
         passed=cache["passed"],
         count=len(cache["runs"]),
@@ -192,7 +215,9 @@ def build():
         len(records),
         "life histories:",
         len(cache["runs"]),
-        "registered trials plus three development records and",
+        "first series,",
+        len(more["runs"]),
+        "second series, three development records and",
         additional,
         "supplementary runs",
     )
