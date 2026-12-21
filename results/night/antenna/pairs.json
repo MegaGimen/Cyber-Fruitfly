@@ -152,5 +152,79 @@
       "peakMiB": 112.515625,
       "error": 1.0027179087046534e-09
     }
+  ],
+  "3-12-normal": [
+    {
+      "hours": 48.0,
+      "alive": true,
+      "energy": 0.7176990586478418,
+      "meals": 10,
+      "drinks": 3,
+      "nightFood": 242.40797079517125,
+      "nightWater": 94.46940980315352,
+      "collisions": 2965,
+      "passed": true,
+      "errors": [],
+      "periods": [
+        {
+          "hours": 24.0,
+          "starts": 88,
+          "rate": 3.6666666666666665,
+          "landed": 88,
+          "joint": 84,
+          "again": 84,
+          "clear": 13
+        },
+        {
+          "hours": 24.0,
+          "starts": 76,
+          "rate": 3.1666666666666665,
+          "landed": 76,
+          "joint": 73,
+          "again": 72,
+          "clear": 0
+        }
+      ],
+      "cpu": 2011.051348,
+      "seconds": 7243.2581650560005,
+      "peakMiB": 129.49609375,
+      "error": 1.130729287979193e-09
+    },
+    {
+      "hours": 48.0,
+      "alive": true,
+      "energy": 0.7188022062277136,
+      "meals": 10,
+      "drinks": 4,
+      "nightFood": 288.12173299797007,
+      "nightWater": 50.74406600594392,
+      "collisions": 2731,
+      "passed": true,
+      "errors": [],
+      "periods": [
+        {
+          "hours": 24.0,
+          "starts": 137,
+          "rate": 5.708333333333333,
+          "landed": 136,
+          "joint": 129,
+          "again": 129,
+          "clear": 54
+        },
+        {
+          "hours": 24.0,
+          "starts": 108,
+          "rate": 4.5,
+          "landed": 109,
+          "joint": 104,
+          "again": 103,
+          "clear": 1
+        }
+      ],
+      "cpu": 2080.275423,
+      "seconds": 10755.633226182015,
+      "peakMiB": 112.515625,
+      "error": 9.536051948089153e-10
+    }
   ]
 }
