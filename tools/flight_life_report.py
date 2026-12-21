@@ -12,9 +12,9 @@ def read(name):
     return json.loads((base / (name + ".json")).read_text())
 
 
-def cycles(row, large):
+def cycles(row, large, *, bounds=None):
     """Also check independent 100 ms samples so a brief fall cannot count as cruise."""
-    xlim, ylim, zlim = (180, 180, 360) if large else (52, 32, 38)
+    xlim, ylim, zlim = bounds or ((180, 180, 360) if large else (52, 32, 38))
     segments = []
     for e, new in zip(row["events"], row["events"][1:]):
         if not e["touch"] or not e["firstReach"]:

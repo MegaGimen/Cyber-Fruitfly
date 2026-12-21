@@ -511,7 +511,7 @@
 
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
-| 9.43 | 风与近场声音感受 | [Distinct sensory representations of wind and near-field sound in the Drosophila brain](https://doi.org/10.1038/nature07843) | Yorozu S · 2009 · Nature |
+| 9.43、9.92 | 风与近场声音感受 | [Distinct sensory representations of wind and near-field sound in the Drosophila brain](https://doi.org/10.1038/nature07843) | Yorozu S · 2009 · Nature |
 
 ## 9.48　看到障碍后能否向相反方向转身
 

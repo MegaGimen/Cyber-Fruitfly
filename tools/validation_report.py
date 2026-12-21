@@ -110,16 +110,17 @@ def qualify(e):
     )
 
 
-def score(q, x):
+def score(q, x, *, bounds=(52, 32, 38)):
+    xlim, ylim, zlim = bounds
     h = x["trace"]
     ev = x["events"]
     assert all(len(r) == len(traceLabels) and all(map(isfinite, r)) for r in h)
     assert 0 < h[0][0] <= 0.04 and q["seconds"] - 0.101 < h[-1][0] <= q["seconds"]
     assert all(a[0] < b[0] and a[9] <= b[9] for a, b in zip(h, h[1:]))
     assert all(
-        -52 < r[1] < 52
-        and -32 < r[2] < 32
-        and 0 <= r[3] <= 38
+        -xlim < r[1] < xlim
+        and -ylim < r[2] < ylim
+        and 0 <= r[3] <= zlim
         and not (r[10] and r[13])
         for r in h
     )
@@ -158,7 +159,7 @@ def score(q, x):
         ]
         fast = max((-z[4] for z in approach), default=0)
         near.append(bool(qualify(e) and fast > 0 and e["impact"] < 0.9 * fast))
-    found = cycles(x, False)
+    found = cycles(x, False, bounds=bounds)
     bins = [
         sum(i * 25 < e["start"] <= (i + 1) * 25 for e in ev)
         for i in range(q["seconds"] // 25)
