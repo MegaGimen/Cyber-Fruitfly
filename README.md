@@ -22,6 +22,18 @@
 
 **第二轮飞行复测**可从[持续暗处](https://megagimen.github.io/Cyber-Fruitfly/adult.html?run=floor-dark)开始。左侧选择初态和风况，再试[撤下近地力](https://megagimen.github.io/Cyber-Fruitfly/adult.html?run=floor-noGround)、[断开振翅维持调制](https://megagimen.github.io/Cyber-Fruitfly/adult.html?run=floor-noCoupling)或[第 4 秒关灯](https://megagimen.github.io/Cyber-Fruitfly/adult.html?run=floor-transition)。还可打开[带食水和屏障的两昼夜初态](https://megagimen.github.io/Cyber-Fruitfly/adult.html?run=life-floor-1)。这些是从头运行的独立场景，原有 42 场仍使用原来的控制器。详见[复测说明](observe/adult/)和[全部 132 场短窗记录](results/night/floor1/)。
 
+## 能绕过墙去吃食物吗？
+
+[从清出墙后那一帧开始看](https://megagimen.github.io/Cyber-Fruitfly/flight-food.html?seed=921193&side=1&arm=noContrast&s=7.43)。可拖动旋转、滚轮缩放，用左右键看相邻采样，或点击下方的起落和吞咽时间。页面按需加载一场数据，虫体只表示位置和朝向。第 7.43 秒它已经从墙侧飞过，第 13.21 秒落地时仍距果心 29.94 mm。它又飞了一次，到第 42.17 秒才第一次吞咽。
+
+这例来自[28 场对照](results/life/optic-field.md)中单独解除罗盘压制的一组。该组 6 场有 1 场完成先空中清出、再落地和实吞。额外接入 DNp15 的主条件 6 场里是 0 场。可在同一时刻切换神经条件，比较[连接表](optomotor/contacts.json)和[力学方向测试](results/life/slip.md)。
+
+地面主动避让可比较[有视觉](https://megagimen.github.io/Cyber-Fruitfly/obstacle.html?seed=136147&phase=2&side=1&arm=intact)、[遮住移动墙](https://megagimen.github.io/Cyber-Fruitfly/obstacle.html?seed=136147&phase=2&side=1&arm=occluded)与[另一个会碰撞的初态](https://megagimen.github.io/Cyber-Fruitfly/obstacle.html?seed=89179&phase=0&side=1&arm=intact)。这是关节身体实时计算的场景。[全部 48 场](results/life/phases.md)中只有两组符合提前避碰并实际吞咽的配对条件。
+
+## 房间大小和黑暗怎样影响生存？
+
+同样的第 12 号初态在[原箱](https://megagimen.github.io/Cyber-Fruitfly/life.html?run=life-floor-1&s=140400)、[外壁和顶面外移 100 mm](https://megagimen.github.io/Cyber-Fruitfly/life.html?run=life-room-1&s=140400)和[另加触角接触](https://megagimen.github.io/Cyber-Fruitfly/life.html?run=life-antenna-1&s=140400)时走出了不同轨迹。第一只在原箱与触角组均未活满两天，扩大空间后活满 48 小时。扩大空间也暴露了[夜间高速着地](results/night/descent.md)。单个成功场景不代表满足[自主生存的全部条件](SURVIVAL.md)。
+
 ## 可以看到从相遇到落卵的全过程吗？
 
 [打开 75 分钟时间轴](https://megagimen.github.io/Cyber-Fruitfly/cycle.html)或[直接跳到卵排出前后](https://megagimen.github.io/Cyber-Fruitfly/cycle.html?run=continuous-motor-heldA-intact&s=3675.07)。用左右键看前后两条保存记录，也可切换到提前分开和转移中断的对照。[同一对成虫的连续记录](results/reproduction/held-pair.md)从两只身体分开开始，雌蝇已有成熟卵，子宫和储精器官为空。第 61 分 15.07 秒，第一枚受精卵实际落到软面。这里没有模拟孵化。时间轴只画已保存的真实坐标和读数。[实时场景](https://megagimen.github.io/Cyber-Fruitfly/pair.html?scene=heldA)从头进行 3D 计算。
