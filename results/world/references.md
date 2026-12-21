@@ -2,7 +2,7 @@
 
 [实验记录](../../essay.md) · [运行方式](../../observe/WORLD.md) · [全部结果](README.md) · [书目数据](references.json)
 
-按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 270 条，包括 259 份期刊条目、6 份预印本、1 份经评议的预印本、1 份学位论文、3 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
+按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 272 条，包括 261 份期刊条目、6 份预印本、1 份经评议的预印本、1 份学位论文、3 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
 
 题录在 2026 年 12 月按原链接核对，使用了 [PubMed](https://pubmed.ncbi.nlm.nih.gov/)、[Crossref](https://www.crossref.org/)、[DataCite](https://datacite.org/)及学位论文首页。同一论文的网上首发年和卷期年份可能不同。预印本按所引用的版本标注。网站、代码仓库和另列的补充文件可从正文直接打开。此表限于本项目实际引用的资料。
 
@@ -225,7 +225,7 @@
 | 9.4、9.43、9.47、9.55 | 触角与视觉联合调速 | [Flying Drosophila stabilize their vision-based velocity controller by sensing wind with their antennae](https://doi.org/10.1073/pnas.1323529111) | Fuller SB · 2014 · PNAS |
 | 9.4 | 主动触角定位 | [Active antennal movements in Drosophila can tune wind encoding](https://doi.org/10.1016/j.cub.2023.01.020) | Suver MP · 2023 · Current Biology |
 | 9.4、9.47 | 飞行时的机械感觉 | [Multisensory integration for active mechanosensation in Drosophila flight](https://doi.org/10.1016/j.cub.2025.11.029) | Mills KM · 2026 · Current Biology |
-| 9.4、9.15、9.29 | 水分实验 | [Cuticular hydrocarbons promote desiccation resistance by preventing transpiration in Drosophila melanogaster](https://doi.org/10.1242/jeb.247752) | Nayal K · 2024 · Journal of Experimental Biology |
+| 9.4、9.15、9.29、9.104 | 水分实验 | [Cuticular hydrocarbons promote desiccation resistance by preventing transpiration in Drosophila melanogaster](https://doi.org/10.1242/jeb.247752) | Nayal K · 2024 · Journal of Experimental Biology |
 | 9.4、9.19 | 气味导航实验 | [Neural dynamics for working memory and evidence integration during olfactory navigation in Drosophila](https://doi.org/10.1038/s41467-026-75945-2) | Kathman ND · 2026 · Nature Communications |
 
 ## 9.5　取食、同伴接触、清洁和翻身
@@ -397,7 +397,7 @@
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
 | 9.24 | 离子转运肽 ITP | [The thirsty fly: Ion transport peptide (ITP) is a novel endocrine regulator of water homeostasis in Drosophila](https://doi.org/10.1371/journal.pgen.1007618) | Gáliková M · 2018 · PLoS Genet |
-| 9.24 | 高糖和饮水实验 | [Sugar-Induced Obesity and Insulin Resistance Are Uncoupled from Shortened Survival in Drosophila](https://doi.org/10.1016/j.cmet.2020.02.016) | van Dam E · 2020 · Cell Metab |
+| 9.24、9.104 | 高糖和饮水实验 | [Sugar-Induced Obesity and Insulin Resistance Are Uncoupled from Shortened Survival in Drosophila](https://doi.org/10.1016/j.cmet.2020.02.016) | van Dam E · 2020 · Cell Metab |
 | 9.24 | NPFR 和雄性觅水研究 | [A Single NPFR Neuropeptide F Receptor Neuron That Regulates Thirst Behaviors in Drosophila](https://doi.org/10.1523/eneuro.0259-25.2025) | Orozco Ramirez D · 2025 · eNeuro |
 
 ## 9.26　分区清洁的长时近似
@@ -601,3 +601,10 @@
 |---|---|---|---|
 | 9.90 | 果蝇飞行时的糖酵解研究 | [Flux control and excess capacity in the enzymes of glycolysis and their relationship to flight metabolism in
                     Drosophila melanogaster](https://doi.org/10.1073/pnas.0607095104) | Eanes WF · 2006 · Proceedings of the National Academy of Sciences |
+
+## 9.104　水量账有没有漏掉排泄和高糖引起的饮水
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.104 | 干燥失水综述 | [Eco‐genetics of desiccation resistance in Drosophila](https://doi.org/10.1111/brv.12709) | Wang Y · 2021 · Biological Reviews |
+| 9.104 | 营养选择研究 | [Geometry of compensatory feeding and water consumption in Drosophila melanogaster](https://doi.org/10.1242/jeb.066860) | Fanson BG · 2012 · Journal of Experimental Biology |
