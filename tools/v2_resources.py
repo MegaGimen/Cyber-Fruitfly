@@ -79,6 +79,24 @@ lines += [
     + ("对应记录为 " + "、".join(low) + "。" if low else "")
     + "这些记录保持未通过。",
 ]
+if low:
+    lines += [
+        "",
+        "## 只饮过一轮或未单独饮水的存活者",
+        "",
+        "仅对生活判据只差独立饮水轮数的个体做固定收支核对。以初始体水和每步监测最低值中较小者为基准，直接减去该个体全程单独喝下的水量除以 650 nL。保持原有食物吸收与流失不变，这样比只减去到当时已经吸收的独立水量更保守。若下界仍高于模型的 47% 失水死亡线，说明在给定摄食和流失下没有触及死亡线的必要。低于该线则不能下结论。这里没有重新模拟改变供给后的行为或热交换，也不能据此断定没有口渴。",
+        "",
+        "| 个体 | 独立水 nL | 最低体水 | 全量扣除下界 | 仍高于死亡线 |",
+        "|---|---:|---:|---:|---|",
+    ]
+    for key in low:
+        q = json.loads((root / (key + ".json")).read_bytes())
+        a = q["final"]["flies"][0]
+        lowest = min(q["cfg"]["flies"][0]["water"], a["monitor"]["minWater"])
+        lower = lowest - a["waterNL"] / 650
+        lines.append(
+            f"| {key} | {a['waterNL']:.2f} | {lowest:.1%} | {lower:.1%} | {'是'if lower>.47 else '无法确定'} |"
+        )
 text = "\n".join(lines) + "\n"
 if "--check" in sys.argv:
     assert (root / "resources.md").read_text() == text
