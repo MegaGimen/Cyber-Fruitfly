@@ -3,12 +3,12 @@
   "revision": "0d53399e038a52c02ac0921f5c2f7e83ea2a89f254663c5ce45c93dbd9a7aa81",
   "tag": "cyber-adult-survival-V1",
   "stats": {
-    "hours": 1646.3536583333334,
-    "seconds": 184274.087407755,
-    "cpuSeconds": 70416.47319299998,
+    "hours": 1694.3536583333334,
+    "seconds": 195873.730279979,
+    "cpuSeconds": 75927.812727,
     "peakKiB": 243568,
-    "steps": 172401673,
-    "maxError": 3.9226506487466395e-9
+    "steps": 179739167,
+    "maxError": 4.136381903663278e-9
   },
   "complete": false,
   "passed": false,
@@ -585,6 +585,20 @@
       "started": "2026-12-21T01:55:30.241Z",
       "finished": "2026-12-21T03:08:44.395Z",
       "wall": 4394.154
+    },
+    {
+      "id": "1-11-shared",
+      "sha256": "8beaeaf2cff3e34282b2337d630def4ba6436db4a53962bb5db9de2c62566bbd",
+      "status": "finished",
+      "hours": 48,
+      "steps": 7337494,
+      "peakKiB": 218308,
+      "seconds": 11599.642872224,
+      "cpuSeconds": 5511.339534,
+      "maxError": 4.136381903663278e-9,
+      "started": "2026-12-21T02:12:37.581Z",
+      "finished": "2026-12-21T05:25:57.425Z",
+      "wall": 11599.844
     },
     {
       "id": "3-11-shared",
@@ -4497,6 +4511,222 @@
           "water": true,
           "contrast": 0,
           "latency": 21947.73000000001
+        }
+      ]
+    },
+    {
+      "id": "1-11-shared",
+      "index": 0,
+      "control": "shared",
+      "layout": 1,
+      "seed": 3982982452,
+      "success": true,
+      "errors": [],
+      "terminal": null,
+      "elapsed": 48,
+      "meals": 9,
+      "drinks": 4,
+      "foodNL": 1318.370683576004,
+      "waterNL": 297.42427069373605,
+      "flights": 483,
+      "air": 1029.44,
+      "repeat": 482,
+      "landings": 483,
+      "longest": 36.89000000000123,
+      "slowed": 76,
+      "walls": 427.77999999975594,
+      "roof": 15.269999999999719,
+      "sleep": 12.814102777778615,
+      "wake": 12146.09,
+      "quiet": 4518.85999999987,
+      "maxHold": 1.0200000000000002,
+      "stuck": 0.12,
+      "minWater": 0.6635828201717784,
+      "energy": 0.5634787987656824,
+      "water": 0.8470408683051552,
+      "spent": 1.8433262952536598,
+      "stroke": 0.17713251771126742,
+      "entry": 7200.08,
+      "events": [
+        {
+          "at": 0.16666666666666666,
+          "kind": "dust",
+          "motion": true,
+          "food": false,
+          "water": false,
+          "contrast": 0,
+          "latency": null
+        },
+        {
+          "at": 2,
+          "kind": "shadow",
+          "motion": true,
+          "food": true,
+          "water": false,
+          "contrast": 0.5629781658432532,
+          "latency": 5390.4
+        },
+        {
+          "at": 9,
+          "kind": "move",
+          "motion": true,
+          "food": true,
+          "water": false,
+          "contrast": 0,
+          "latency": 861.5800000000017
+        },
+        {
+          "at": 14,
+          "kind": "remove",
+          "motion": true,
+          "food": true,
+          "water": true,
+          "contrast": 0,
+          "latency": 1407.5
+        },
+        {
+          "at": 26,
+          "kind": "move",
+          "motion": true,
+          "food": true,
+          "water": false,
+          "contrast": 0,
+          "latency": 3093.479999999996
+        },
+        {
+          "at": 30.033333333333335,
+          "kind": "dust",
+          "motion": true,
+          "food": true,
+          "water": false,
+          "contrast": 0,
+          "latency": 6371.050000000003
+        },
+        {
+          "at": 33,
+          "kind": "shadow",
+          "motion": true,
+          "food": true,
+          "water": false,
+          "contrast": 0.3680772653475852,
+          "latency": 11162.540000000008
+        },
+        {
+          "at": 39,
+          "kind": "move",
+          "motion": true,
+          "food": true,
+          "water": true,
+          "contrast": 0,
+          "latency": 5155.260000000009
+        }
+      ]
+    },
+    {
+      "id": "1-11-shared",
+      "index": 1,
+      "control": "shared",
+      "layout": 1,
+      "seed": 3982982452,
+      "success": true,
+      "errors": [],
+      "terminal": null,
+      "elapsed": 48,
+      "meals": 9,
+      "drinks": 4,
+      "foodNL": 1245.249351408543,
+      "waterNL": 339.05131788690153,
+      "flights": 855,
+      "air": 1172.82,
+      "repeat": 854,
+      "landings": 855,
+      "longest": 24.860000000001087,
+      "slowed": 85,
+      "walls": 535.589999999658,
+      "roof": 19.880000000000308,
+      "sleep": 13.50236666667026,
+      "wake": 13586.720000000001,
+      "quiet": 3798.899999998959,
+      "maxHold": 0.8900000000000002,
+      "stuck": 0.37,
+      "minWater": 0.6829457175822613,
+      "energy": 0.5097049550839011,
+      "water": 0.79387362569202,
+      "spent": 1.858564027651428,
+      "stroke": 0.1902128547659536,
+      "entry": 7200.08,
+      "events": [
+        {
+          "at": 0.16666666666666666,
+          "kind": "dust",
+          "motion": true,
+          "food": false,
+          "water": false,
+          "contrast": 0,
+          "latency": null
+        },
+        {
+          "at": 2,
+          "kind": "shadow",
+          "motion": true,
+          "food": true,
+          "water": false,
+          "contrast": 0.710079058201777,
+          "latency": 13329.61
+        },
+        {
+          "at": 9,
+          "kind": "move",
+          "motion": true,
+          "food": true,
+          "water": false,
+          "contrast": 0,
+          "latency": 12223.700000000004
+        },
+        {
+          "at": 14,
+          "kind": "remove",
+          "motion": true,
+          "food": true,
+          "water": true,
+          "contrast": 0,
+          "latency": 21750.009999999995
+        },
+        {
+          "at": 26,
+          "kind": "move",
+          "motion": true,
+          "food": false,
+          "water": false,
+          "contrast": 0,
+          "latency": null
+        },
+        {
+          "at": 30.033333333333335,
+          "kind": "dust",
+          "motion": true,
+          "food": true,
+          "water": false,
+          "contrast": 0,
+          "latency": 3168.790000000008
+        },
+        {
+          "at": 33,
+          "kind": "shadow",
+          "motion": true,
+          "food": true,
+          "water": false,
+          "contrast": 0.9356771679650884,
+          "latency": 7774.600000000006
+        },
+        {
+          "at": 39,
+          "kind": "move",
+          "motion": true,
+          "food": true,
+          "water": true,
+          "contrast": 0,
+          "latency": 6511.010000000009
         }
       ]
     },
