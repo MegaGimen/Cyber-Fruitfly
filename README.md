@@ -14,6 +14,8 @@
 
 ## 观察一只成虫如何维持生活
 
+[两批各 42 场的追踪结果](SURVIVAL.md) · [第二批水源接触逐步核对](results/survival2/water.md) · [失败个体的触觉对照](results/survival2/follow.md) · [原地微量取食](results/survival2/edge.md)
+
 在[自主生活小室](https://megagimen.github.io/Cyber-Fruitfly/adult.html)选一个场地，按启动。浏览器在本地运行[同一份长时求解器](habitat/world.mjs)，可切换 42 个预先登记的初态，查看体水、激素、神经活动、库存和真实摄入。默认是正常供给，选双蝇可分别查看两个个体。点击「跟随」放大，左右键每次移动一个积分步。速度和视角不作用于神经。无需 CUDA。早期关节观察室仍单列，两者的[运动偏差](results/habitat/agreement.md)和[正式验收范围](SURVIVAL.md)均有记录。
 
 想看喝水时，可以从[第三场地的单水源对照](https://megagimen.github.io/Cyber-Fruitfly/adult.html?run=3-01-noFood)启动。Node 24 的记录中，39.45 秒首次触液并抽入口腔，39.55 秒开始吞咽。每步抽入和实际吞咽在屏幕底部分开。它能喝水，后来仍会因缺食死亡。浏览器硬件可能导致轨迹分离。[正式时间轴](https://megagimen.github.io/Cyber-Fruitfly/life.html)按 5 分钟抽样，事件时刻保留原值。

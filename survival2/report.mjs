@@ -185,7 +185,7 @@ const list = (cells) => '| ' + cells.join(' | ') + ' |'
 const lines = [
   '# 第二批两昼夜整合试验',
   '',
-  '[事前条件和复算方法](../../survival2/PLAN.md) · [冻结的参数和初态](frozen.json) · [逐只评分与运行时间](index.json) · [身体收支](resources.md) · [第一批](../cohort/)',
+  '[事前条件和复算方法](../../survival2/PLAN.md) · [冻结的参数和初态](frozen.json) · [逐只评分与运行时间](index.json) · [身体收支](resources.md) · [水源接触](water.md) · [原地微量取食](edge.md) · [死亡复查](failure.md) · [第一批](../cohort/)',
   '',
   '版本 [' +
     commit.slice(0, 7) +

@@ -110,7 +110,7 @@
 | 5.2 | 体内糖感受 | [A novel satiety sensor detects circulating glucose and suppresses food consumption via insulin-producing cells in Drosophila](https://doi.org/10.1038/s41422-020-00449-7) | Qi W · 2021 · Cell Res |
 | 5.2 | 饥饿与 sNPFR1 | [Presynaptic facilitation by neuropeptide signaling mediates odor-driven food search](https://doi.org/10.1016/j.cell.2011.02.008) | Root CM · 2011 · Cell |
 | 5.2、9.1、9.91 | 饥饿相关运动 | [Regulation of starvation-induced hyperactivity by insulin and glucagon signaling in adult Drosophila](https://doi.org/10.7554/eLife.15693) | Yu Y · 2016 · eLife |
-| 5.2、9.10、9.11、9.46 | ISN 与 BiT | [Hunger- and thirst-sensing neurons modulate a neuroendocrine network to coordinate sugar and water ingestion](https://doi.org/10.7554/elife.88143) | González Segarra AJ · 2023 · eLife |
+| 5.2、9.10、9.11、9.46、9.109 | ISN 与 BiT | [Hunger- and thirst-sensing neurons modulate a neuroendocrine network to coordinate sugar and water ingestion](https://doi.org/10.7554/elife.88143) | González Segarra AJ · 2023 · eLife |
 | 5.2 | 膳食氨基酸与 AKH | [Dietary amino acids promote glucagon-like hormone release to generate global calcium waves in adipose tissues in Drosophila](https://doi.org/10.1038/s41467-024-55371-y) | Ahmad M · 2025 · Nature Communications |
 | 5.2 | Cheriyamkunnel 等，图 3M | [A neuronal mechanism controlling the choice between feeding and sexual behaviors in Drosophila](https://doi.org/10.1016/j.cub.2021.07.029) | Cheriyamkunnel SJ · 2021 · Current Biology |
 | 5.2、9.11 | 氨基酸诱发肠源 Dh31 | [A nutrient-specific gut hormone arbitrates between courtship and feeding](https://doi.org/10.1038/s41586-022-04408-7) | Lin HH · 2022 · Nature |
@@ -276,7 +276,7 @@
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
 | 9.10 | Jourjine 等，图 6 | [Coupled Sensing of Hunger and Thirst Signals Balances Sugar and Water Consumption](https://doi.org/10.1016/j.cell.2016.06.046) | Jourjine N · 2016 · Cell |
-| 9.10 | 水味受体实验 | [The molecular basis for water taste in Drosophila](https://doi.org/10.1038/nature09011) | Cameron P · 2010 · Nature |
+| 9.10、9.109 | 水味受体实验 | [The molecular basis for water taste in Drosophila](https://doi.org/10.1038/nature09011) | Cameron P · 2010 · Nature |
 | 9.10 | 成虫味觉连接组 | [The complete gustatory connectome of adult Drosophila reveals how taste guides feeding, foraging, and social behavior](https://doi.org/10.1016/j.cell.2026.08.016) | Tastekin I · 2026 · Cell |
 | 9.10 | 前足水刺激实验 | [Function of desiccate in gustatory sensilla of drosophila melanogaster](https://doi.org/10.1038/srep17195) | Kawano T · 2015 · Sci Rep |
 | 9.10 | 伸吻与运动互抑 | [A pair of interneurons influences the choice between feeding and locomotion in Drosophila](https://doi.org/10.1016/j.neuron.2013.06.018) | Mann K · 2013 · Neuron |
