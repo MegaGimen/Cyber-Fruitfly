@@ -35,6 +35,7 @@ const labels = {
   room: '扩大房间',
   antenna: '触角接触补测',
   half: '起飞处 AKHR 加项减半',
+  follow: '触觉诊断 3-01',
 }
 const death = { water: '失水死亡', energy: '能量耗尽', heat: '热损伤' }
 const runs = manifest.records
@@ -51,14 +52,17 @@ const order = [
   'room',
   'antenna',
   'half',
+  'follow',
   'development',
 ]
 const core = order.slice(0, 5)
 for (const group of core) labels['v2-' + group] = '第二批 · ' + labels[group]
 order.splice(5, 0, ...core.map((k) => 'v2-' + k))
 const trialName = (r) => {
+  if (r.group === 'follow') return r.id === 'follow-0' ? '从零时加入' : '第 41 小时加入'
   if (r.group.startsWith('v2-')) return trialName({ ...r, id: r.id.slice(3), group: r.group.slice(3) })
-  if (['pressure', 'room', 'antenna', 'half'].includes(r.group)) return '场地 ' + r.layout + ' · 第 12 只'
+  if (['pressure', 'room', 'antenna', 'half', 'follow'].includes(r.group))
+    return '场地 ' + r.layout + ' · 第 12 只'
   if (r.group === 'development')
     return { '0d53399e': '局部湿度', a8a2a243: '分段唤醒', '918e5252': '早期整合' }[r.id.split('-').at(-1)]
   return '场地 ' + r.layout + (r.group === 'normal' ? ' · 第 ' + Number(r.id.split('-')[1]) + ' 只' : '')
@@ -394,7 +398,7 @@ function select(n) {
   const historic =
     trial.id.startsWith('develop-') ||
     trial.id.startsWith('v2-') ||
-    ['room', 'antenna', 'half'].includes(trial.group)
+    ['room', 'antenna', 'half', 'follow'].includes(trial.group)
   $('live').href = historic ? 'adult.html' : 'adult.html?run=' + trial.id + '&fly=' + body
   $('live').textContent = historic ? '3D 实验' : '3D 重跑'
   $('live').title = historic ? '选择登记实验' : '从相同初态重新运行'
@@ -460,9 +464,17 @@ function render(index, seconds) {
     (terminal ? ' lost' : !['normal', 'v2-normal'].includes(trial.group) || !current.passed ? ' neutral' : '')
   const outcome = terminal
     ? (death[terminal] ?? '终止')
-    : ['normal', 'v2-normal', 'v2-shared', 'shared', 'pressure', 'room', 'antenna', 'half'].includes(
-          trial.group,
-        )
+    : [
+          'normal',
+          'v2-normal',
+          'v2-shared',
+          'shared',
+          'pressure',
+          'room',
+          'antenna',
+          'half',
+          'follow',
+        ].includes(trial.group)
       ? current.passed
         ? '生活判据通过'
         : '条件未全达成'
@@ -480,7 +492,7 @@ function render(index, seconds) {
   }
   const denied = current.errors.map((k) => reasons[k]).filter(Boolean)
   $('detail').hidden =
-    !['normal', 'v2-normal', 'v2-shared', 'shared', 'pressure', 'room', 'antenna', 'half'].includes(
+    !['normal', 'v2-normal', 'v2-shared', 'shared', 'pressure', 'room', 'antenna', 'half', 'follow'].includes(
       trial.group,
     ) || !denied.length
   text('detail', '整合判据未满足 · ' + denied.join('、'))
@@ -490,8 +502,8 @@ function render(index, seconds) {
     'scope',
     trial.id.startsWith('v2-')
       ? '第二批 · ' + manifest.second.revision
-      : ['pressure', 'room', 'antenna', 'half'].includes(trial.group)
-        ? labels[trial.group] + ' · 不计入原 42 场'
+      : ['pressure', 'room', 'antenna', 'half', 'follow'].includes(trial.group)
+        ? labels[trial.group] + ' · 不计入正式成绩'
         : trial.group === 'development'
           ? '开发预试 · 不计入正式成绩'
           : '冻结版本 ' + manifest.revision,
@@ -502,7 +514,7 @@ function render(index, seconds) {
       raw.seed +
       ' · ' +
       raw.steps.toLocaleString('en-US') +
-      ' 步 · 有效耗时 ' +
+      (trial.id === 'follow-41' ? ' 步 · 分叉后耗时 ' : ' 步 · 有效耗时 ') +
       (raw.seconds / 60).toFixed(1) +
       ' 分钟 · 峰值 ' +
       Math.round(raw.peak / 1024) +

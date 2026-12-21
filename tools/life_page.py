@@ -35,6 +35,13 @@ def make_record(path, expected=None, supplement=None, series="floor"):
         d["state"] = d["final"]
         d["meta"] = {k: d[k] for k in ("seconds", "peakKiB")}
         d["id"] = "v2-" + d["id"]
+    elif series == "follow":
+        ref = json.loads((path.parent / "3-01-normal.json").read_bytes())
+        assert ref["signature"] == d["signature"] and d["from"] in [0, 41]
+        d["cfg"] = ref["cfg"]
+        d["state"] = d["final"]
+        d["meta"] = dict(seconds=d["elapsed"], peakKiB=d["peak"])
+        d["id"] = path.stem
     elif series == "antenna":
         assert d["grade"] and d["terminal"] and d["id"] == supplement["id"]
         d["state"] = d["final"]
@@ -57,6 +64,8 @@ def make_record(path, expected=None, supplement=None, series="floor"):
     group = "development" if ident.startswith("develop-") else cfg["control"]
     if supplement:
         group = "pressure" if series == "floor" else series
+    if series == "follow":
+        group = "follow"
     if series == "v2":
         group = "v2-" + group
     animals = []
@@ -178,6 +187,9 @@ def build():
             records.append(
                 make_record(v2 / (v["id"] + ".json"), v["sha256"], series="v2")
             )
+    for cut in [41, 0]:
+        records.append(make_record(v2 / f"follow-{cut}.json", series="follow"))
+        additional += 1
     assert len({r["id"] for r in records}) == len(records)
     # The first completed normal release is shown even when it failed.
     default = next(
