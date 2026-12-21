@@ -1,4 +1,4 @@
-"""Use the unmodified observer with a single extra-input removal in its factory."""
+"""Use the unmodified observer with a single input contrast in its factory."""
 from pathlib import Path
 import hashlib, subprocess, sys, json
 
@@ -6,29 +6,46 @@ root = Path(__file__).resolve().parents[1]
 original = (root / "night/extended.mjs").read_bytes()
 
 
-def version():
+def version(half=False):
     h = hashlib.sha256(original)
-    for path in [
-        "tools/akh_days.py",
-        "dimming/AKH_DAYS.md",
-        "dimming/extra.mjs",
-        "dimming/EXTRA.md",
-    ]:
+    for path in (
+        ["tools/akh_days.py", "dimming/half.mjs", "dimming/HALF.md"]
+        if half
+        else [
+            "tools/akh_days.py",
+            "dimming/AKH_DAYS.md",
+            "dimming/extra.mjs",
+            "dimming/EXTRA.md",
+        ]
+    ):
         h.update((root / path).read_bytes())
     return h.hexdigest()
 
 
 if __name__ == "__main__":
     args = sys.argv[1:]
+    half = "--half" in args
+    if half:
+        args.remove("--half")
+    name = "half" if half else "extra"
+    method = "halfDirect" if half else "removeDirect"
+    label = "akh-half" if half else "akh-one"
     assert args and all(
         x in ["--check", "1-12-normal", "2-12-normal", "3-12-normal"] for x in args
     )
     if args != ["--check"]:
         subprocess.run(
-            [sys.executable, "tools/extra_report.py", "--check"], cwd=root, check=True
+            [
+                sys.executable,
+                "tools/extra_report.py",
+                *(["--half"] if half else []),
+                "--check",
+            ],
+            cwd=root,
+            check=True,
         )
         assert all(
-            json.loads((root / "results/night/extra/scores.json").read_bytes())[
+            json.loads((root / f"results/night/{name}/scores.json").read_bytes())[
                 "tests"
             ].values()
         )
@@ -41,14 +58,14 @@ if __name__ == "__main__":
 
     replace(
         "const code = sha(await readFile(new URL('./extended.mjs', import.meta.url)))",
-        "import {removeDirect} from '../dimming/extra.mjs'\nconst code = '"
-        + version()
+        f"import {{{method}}} from '../dimming/{name}.mjs'\nconst code = '"
+        + version(half)
         + "'",
     )
     key = "if (floorTest) assert.deepEqual(floor, await seal())"
-    replace(key, "assert.ok(floorTest)\nlocked.tag='akh-one'\n" + key)
+    replace(key, f"assert.ok(floorTest)\nlocked.tag='{label}'\n" + key)
     key = "const w = assemble(new Habitat(structuredClone(spec.cfg)), locked.params)"
-    replace(key, key + "\n  removeDirect(w)")
+    replace(key, key + f"\n  {method}(w)")
     rc = subprocess.run(
         [
             "node",

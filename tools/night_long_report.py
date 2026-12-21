@@ -8,7 +8,12 @@ from validation_report import verify_hashes
 root = Path(__file__).resolve().parents[1]
 read = lambda f: json.loads(f.read_bytes())
 lock = read(root / "night/freeze.json")
-if "--floor" in sys.argv or "--room" in sys.argv:
+if (
+    "--floor" in sys.argv
+    or "--room" in sys.argv
+    or "--half" in sys.argv
+    or "--akh" in sys.argv
+):
     second = read(root / "wake/registration.json")
     lock = dict(second, crossing=lock["crossing"])
 room = "--room" in sys.argv
@@ -25,6 +30,16 @@ code = (
     if room
     else hashlib.sha256((root / "night/extended.mjs").read_bytes()).hexdigest()
 )
+
+
+if "--half" in sys.argv or "--akh" in sys.argv:
+    from akh_days import version as akh_version
+
+    assert not room
+    half = "--half" in sys.argv
+    code = akh_version(half)
+    lock["tag"] = "akh-half" if half else "akh-one"
+    folder = root / "results/night" / lock["tag"] / "days"
 
 
 def lit(seconds):
@@ -110,7 +125,12 @@ def movement_table(records):
 def inspect(spec, d):
     assert d["version"] == lock["tag"] and d["id"] == spec["id"] and d["code"] == code
     assert d["peakKiB"] > 0 and d["cpu"] > 0 and d["seconds"] > 0
-    if "--floor" in sys.argv or "--room" in sys.argv:
+    if (
+        "--floor" in sys.argv
+        or "--room" in sys.argv
+        or "--half" in sys.argv
+        or "--akh" in sys.argv
+    ):
         h = d["surface"]
         assert abs(h["workNJ"] - h["returnedNJ"] + h["lostNJ"]) < 1e-4
         assert h["maxExtra"] >= 0 and 0 <= h["wake"] <= 1
@@ -339,7 +359,12 @@ def main():
         + "\n",
     )
     text = "\n".join(out) + "\n"
-    if "--floor" in sys.argv or "--room" in sys.argv:
+    if (
+        "--floor" in sys.argv
+        or "--room" in sys.argv
+        or "--half" in sys.argv
+        or "--akh" in sys.argv
+    ):
         text = text.replace(
             "[参数和预留初态](../../../../night/freeze.json)",
             "[预留初态](../../../../night/freeze.json) · [本轮参数](../../../../wake/registration.json)",
@@ -357,6 +382,17 @@ def main():
             .replace("night_long_report.py --floor", "night_long_report.py --room")
         )
         text += "\n本次 x、y 半宽和 z 高度为 152、132、138 mm。只改变房间外边界。原有跨昼夜条件之外，至少两个个体的暗期还须观察到持续净空、末段减速及承重后复飞的完整循环。\n"
+    if lock["tag"].startswith("akh-"):
+        method = "HALF" if half else "AKH_DAYS"
+        command = "--half" if half else "--akh"
+        text = (
+            text.replace("# 跨昼夜补测", "# 启动募集的跨昼夜对照")
+            .replace(
+                "[同版短时结果](../README.md)",
+                f"[单项输入登记](../../../../dimming/{method}.md) · [原箱同起点](../../floor1/days/)",
+            )
+            .replace("night_long_report.py --floor", "night_long_report.py " + command)
+        )
     write("README.md", text)
     print("Extended", len(rows), "complete", complete, "met", ok, status)
 
