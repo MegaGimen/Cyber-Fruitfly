@@ -1,6 +1,10 @@
 # Cyber-Fruitfly · 数字果蝇观察室
 
-**[雄性社交全图复验](results/unified/native/README.md)** 已撤下人工扑击模型。多只同场首次加载约 48 MiB 连接数据，须通过 HTTP 提供完整 docs 目录。可以在[双雄观察室](https://megagimen.github.io/Cyber-Fruitfly/?scene=rivals)查看放电。尚未复现自主扑击。其他行为仍含局部功能模型。
+**[三蝇接触复验 A](https://megagimen.github.io/Cyber-Fruitfly/?scene=contactA)** · [B](https://megagimen.github.io/Cyber-Fruitfly/?scene=contactB) · [C](https://megagimen.github.io/Cyber-Fruitfly/?scene=contactC) · [D](https://megagimen.github.io/Cyber-Fruitfly/?scene=contactD) · [细胞编号、触碰和断路](results/unified/identity/README.md)
+
+点击「启动」，用「事件」定位雄蝇 1 的 AN05B023a 首次放电。A 组在 1.97 秒窗口记录到该事件。方向键逐帧检查右前足接触和 PPN1 膜电位。四组场景只保存初始位置、朝向和随机状态。C、D 没有出现下游放电。已接入的是候选接触抑制通路，自主扑击仍未复现。
+
+**[雄性社交全图初次复验](results/unified/native/README.md)** 已撤下人工扑击模型。多只同场首次加载约 48 MiB 连接数据，须通过 HTTP 提供完整 docs 目录。可以在[双雄观察室](https://megagimen.github.io/Cyber-Fruitfly/?scene=rivals)查看放电。尚未复现自主扑击。其他行为仍含局部功能模型。
 
 [果园子代分养](https://megagimen.github.io/Cyber-Fruitfly/?scene=founders) · [双雄](https://megagimen.github.io/Cyber-Fruitfly/?scene=rivals) · [历史暴露对照（暂无慢适应）](https://megagimen.github.io/Cyber-Fruitfly/?scene=familiar) · [两雄一雌](https://megagimen.github.io/Cyber-Fruitfly/?scene=trio) · [旧版生活史与失败记录](results/unified/social/README.md)
 
@@ -8,7 +12,7 @@
 
 [雄蝇羽化 4 小时](https://megagimen.github.io/Cyber-Fruitfly/?scene=youngM) · [雌蝇羽化 36 小时](https://megagimen.github.io/Cyber-Fruitfly/?scene=youngF) · [性成熟对照](results/unified/maturation.md)。按启动后切换到对应个体，左侧查看发育激素，右侧查看相关神经读数。
 
-**[打开统一观察室](https://megagimen.github.io/Cyber-Fruitfly/)**，选一个初态，按「启动」。17 个场景共用同一套身体与神经计算。前三项只改变雄蝇的能量或体水。可查看[操作与模型边界](unified/README.md)、[同场 75 分钟及对照实测](results/unified/README.md)和[发育与寿命依据](essay.md#community)。下面保留各阶段的独立实验和[旧版观察室](https://megagimen.github.io/Cyber-Fruitfly/classic.html)。
+**[打开统一观察室](https://megagimen.github.io/Cyber-Fruitfly/)**，选一个初态，按「启动」。21 个场景共用同一套身体与神经计算。前三项只改变雄蝇的能量或体水。可查看[操作与模型边界](unified/README.md)、[同场 75 分钟及对照实测](results/unified/README.md)和[发育与寿命依据](essay.md#community)。下面保留各阶段的独立实验和[旧版观察室](https://megagimen.github.io/Cyber-Fruitfly/classic.html)。
 
 [自主生存追踪清单](SURVIVAL.md) · [回路与论文依据](essay.md) · [实验记录](results/world/)
 

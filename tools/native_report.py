@@ -25,6 +25,8 @@ for j in range(3):
 assert all(z["error"] < 1e-5 for z in r["rows"])
 s = """# 雄性攻击分支复验
 
+下表描述 abbb3e2 及此前的无 7-T 输入版本。[新版接触试验](../identity/README.md)以 LgAG1 为受器候选，单独记录并验证。
+
 [观察室](https://megagimen.github.io/Cyber-Fruitfly/?scene=rivals) · [论文与模型边界](../../../essay.md#community) · [细胞和接触核查](anatomy.json) · [场景放电与轨迹](rivals.json) · [传入对照](probe.json)
 
 **未复现自主扑击。** 当前版本已撤掉人工的 CAP、MAP 激活公式和前冲力。此前的[同步扑击](../social/synchronous.json)、[调节版扑击](../social/rivals.json)均来自旧模型。历史记录与当时的断路对照仍可在提交 2c4f0d5 复算。

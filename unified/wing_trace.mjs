@@ -55,7 +55,7 @@ function trial({ frames, initial }, cut = [], load = Infinity) {
   }
   return { all, motor, firing, edges: saved.length, rank: [...score].sort((a, b) => b[1] - a[1]) }
 }
-const source = capture()
+const source = capture(undefined, 30, { legacy: true })
 const base = trial(source)
 console.log(
   base.all,
@@ -99,7 +99,7 @@ for (const [seed, dist, yaw] of [
     f.x = ((i ? 1 : -1) * dist) / 2
     f.yaw += yaw
   }
-  const sample = seed === 4119 ? source : capture(cfg)
+  const sample = seed === 4119 ? source : capture(cfg, 30, { legacy: true })
   const results = {}
   const arms = { default: [], base: [], ...cuts, restore: [] }
   for (const [arm, indices] of Object.entries(arms)) {

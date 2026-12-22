@@ -8,7 +8,7 @@ import assert from 'node:assert/strict'
 import { readFile, writeFile } from 'node:fs/promises'
 const dest = new URL('../results/unified/native/transmission.json', import.meta.url)
 const windows = 30
-const { frames, initial, sum } = capture()
+const { frames, initial, sum } = capture(undefined, 30, { legacy: true })
 const targets = [
   'DA1_lPN',
   'DL3_lPN',

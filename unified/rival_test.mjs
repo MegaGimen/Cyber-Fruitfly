@@ -5,9 +5,24 @@ import { groups } from './rivals.mjs'
 import { NerveCord } from '../observe/world/cns.mjs'
 import { readFile, writeFile } from 'node:fs/promises'
 import assert from 'node:assert/strict'
-const file = new URL('../results/unified/native/rivals.json', import.meta.url)
+const file = new URL('../results/unified/identity/rivals.json', import.meta.url)
 const seeds = [4119, 127723, 237733, 357713, 487717, 612311, 728389, 818713, 978031]
-const arms = ['rivals', 'familiar', 'trio', 'Or67d', 'Or65a', 'Tk', 'AIP', 'bristle', 'blind', 'noCoat']
+const arms = [
+  'rivals',
+  'familiar',
+  'trio',
+  'Or67d',
+  'Or65a',
+  'Tk',
+  'AIP',
+  'bristle',
+  'blind',
+  'noCoat',
+  'LgAG1',
+  'AN05B023a',
+  'AN05B102a',
+  'no7T',
+]
 function run(seed, arm) {
   const config = setup(
     ['familiar', 'priorOr65aOff'].includes(arm) ? 'familiar' : arm === 'trio' ? 'trio' : 'rivals',
@@ -18,6 +33,7 @@ function run(seed, arm) {
   for (const [i, f] of config.flies.slice(0, 2).entries()) {
     f.x = ((i ? 1 : -1) * d) / 2 - (arm === 'trio' ? Math.max(0, d / 2 - 2) : 0)
     f.yaw += theta
+    if (arm === 'no7T') f.tricosene = 0
     if (arm === 'noCoat') f.tricosene = f.cva = 0
   }
   for (const f of config.flies)
@@ -28,15 +44,33 @@ function run(seed, arm) {
   const w = new Community({ ...config, seed })
   for (const c of [w.cut, w.dark]) c[arm] = true
 
-  const trace = []
+  const trace = [],
+    touches = w.flies.map(() => [0, 0, 0, 0, 0, 0]),
+    chemical = []
   for (let j = 0; j < 300; j++) {
     w.step()
+    w.flies.forEach((a, i) => {
+      for (let k = 0; k < 6; k++) if (a.stimulus.coating[k]) touches[i][k]++
+      const z = a.rival.counts
+      if (z.LgAG1 || z.AN05B023a || z.AN05B102a) chemical.push([w.ms, i, z.LgAG1, z.AN05B023a, z.AN05B102a])
+      if (!a.stimulus.coating.some(Boolean)) assert.equal(a.stimulus.tricosene, 0)
+    })
     assert.ok(w.maxError < 1e-5)
     if (j % 5 === 4)
       trace.push(w.flies.map((a) => [a.x, a.y, a.z, a.rival.left, a.rival.right].map((x) => +x.toFixed(6))))
   }
   assert.notEqual(w.flies[0].rival.core, w.flies[1].rival.core)
-  return { seed, arm, d, theta, trace, stats: w.flies.map((a) => a.rival.sum), error: w.maxError }
+  return {
+    seed,
+    arm,
+    d,
+    theta,
+    trace,
+    touches,
+    chemical,
+    stats: w.flies.map((a) => a.rival.sum),
+    error: w.maxError,
+  }
 }
 // Offline stimulation controls are intentionally outside the worker.
 function stimulus(target, off, raw = false) {
@@ -82,7 +116,18 @@ for (const [i, [seed, arm]] of plan.entries()) {
   if (check) assert.deepEqual(row, report.rows[i])
   else report.rows.push(row)
   const a = row.stats[0]
-  console.log(seed, arm, a.DA1_lPN, a.Tk, a.AIP, a.DNpe050, a.left + a.right)
+  console.log(
+    seed,
+    arm,
+    a.DA1_lPN,
+    a.LgAG1,
+    a.AN05B023a,
+    a.AN05B102a,
+    a.Tk,
+    a.AIP,
+    a.DNpe050,
+    a.left + a.right,
+  )
 }
 assert.equal(report.rows.length, plan.length)
 for (const { arm, stats, seed, trace } of report.rows) {

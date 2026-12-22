@@ -4,8 +4,10 @@ import { Community } from './world.mjs'
 import { setup } from './scenes.mjs'
 import { NerveCord } from '../observe/world/cns.mjs'
 import assert from 'node:assert/strict'
-export function capture(config = setup('rivals'), windows = 30) {
+export function capture(config = setup('rivals'), windows = 30, { legacy = false } = {}) {
   const room = new Community(config)
+  // Reproduce the published pre-7T control without changing the new room.
+  if (legacy) room.cut.no7T = room.dark.no7T = true
   const frames = []
   const a = room.flies[0]
   let initial

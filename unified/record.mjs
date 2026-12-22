@@ -1,59 +1,29 @@
+import { membrane, signals, feet } from './nerve_readout.mjs'
+import { groups } from './rivals.mjs'
+import { skinPose } from './skin_pose.mjs'
 import { Community } from './world.mjs'
 import { setup } from './scenes.mjs'
 import { develop, stages } from './time.mjs'
 import { daytime } from '../physiology/sleep.mjs'
-import { mean, clip } from '../motor/connect.mjs'
-const { max, min, PI } = Math
+import { mean } from '../motor/connect.mjs'
+const { max, min } = Math
 const size = 1201
 function snapshot(a) {
   const b = a.brain,
     s = a.stimulus,
-    p = a.body,
     r = a.reproductive,
-    u = a.drive,
-    m = a.mech,
     t = r.tract
-  const leg = new Float32Array(32)
-  const step = clip(u.gait ?? 0)
-  for (let i = 0; i < 6; i++) {
-    leg[i] = m.swing + ([1, 2, 5].includes(i) ? PI : 0)
-    leg[i + 6] = step
-    leg[i + 12] = clip(1 - 0.48 * (i & 1 ? -1 : 1) * ((u.left ?? 0) - (u.right ?? 0)), 0.45, 1.4)
-    leg[i + 18] = a.thorax.flex
-    leg[i + 26] = clip(3 * (u.reverse ?? 0))
-  }
   return {
     id: a.id,
     age: a.age,
     alive: a.alive,
     reason: a.vital.cause,
     nativeSpikes: { ...a.rival.sum },
-    pose: {
-      unfold: [a.rival.left, a.rival.right],
-      x: a.x,
-      y: a.y,
-      z: a.z,
-      yaw: a.yaw,
-      turn: a.turn,
-      sex: a.sex,
-      alive: a.alive,
-      leg,
-      wingL: p.left,
-      wingR: p.right,
-      beat: p.beats,
-      pitch: p.pitch,
-      jump: m.tension,
-      hinge: a.proboscis,
-      pump: b.mouth.pump,
-      labL: a.command.labL ?? 0,
-      labR: a.command.labR ?? 0,
-      gulp: b.feeding.swallow,
-      bolus: b.feeding.fill,
-      groom: b.grooming,
-      song: a.muscle.song,
-      displays: r.song ? [max(r.song.left, a.rival.left), max(r.song.right, a.rival.right)] : [0, 0],
-      flexion: t ? r.sensor.angle : r.engagement.curl,
-    },
+    sites: a.alive && s.sites ? s.sites.slice() : [],
+    voltage: a.rival.core
+      ? signals.map(([key, , n]) => groups[key].reduce((v, i) => v + membrane(a.rival.core, i), 0) / n)
+      : null,
+    pose: skinPose(a),
     body: [
       a.e,
       a.thermal.water,
@@ -81,9 +51,7 @@ function snapshot(a) {
       a.memory.mb.pam ?? 0,
       t ? a.maturation.lk : b.dopamine,
       t ? mean(b.banc.pC1) : b.pCd,
-      ...['DA1_lPN', 'DL3_lPN', 'Tk', 'AIP', 'DNpe050', 'DNp60', 'left', 'right'].map(
-        (k) => a.rival.counts[k] ?? 0,
-      ),
+      ...signals.map(([key]) => a.rival.counts[key] ?? 0),
     ],
     food: a.stats.foodNL,
     water: a.stats.waterNL,
@@ -191,7 +159,7 @@ export class Record {
     this.current = ++this.end
     this.frames[this.current % size] = capture(w, w.ms - before)
     const f = this.frame
-    const event = (label) => this.log.unshift({ ms: w.ms, index: this.end, label })
+    const event = (label, subject) => this.log.unshift({ ms: w.ms, index: this.end, label, subject })
     for (const [i, a] of f.flies.entries()) {
       const b = old.flies[i]
       const name = (a.pose.sex === 'M' ? '雄' : '雌') + '蝇 ' + a.id
@@ -200,8 +168,22 @@ export class Record {
         continue
       }
       if (!a.alive && b.alive) event(name + ' 生命结束')
-      for (const key of ['Tk', 'AIP', 'DNpe050', 'DNp60'])
-        if (a.nativeSpikes[key] && !b.nativeSpikes[key]) event(name + ' ' + key + ' 首次放电')
+      for (const site of a.sites)
+        if (!b.sites.some((q) => q.leg === site.leg)) event(name + ' ' + feet[site.leg] + ' 接触 7-T', i)
+      for (const key of [
+        'LgAG1',
+        'AN05B023a',
+        'AN05B102a',
+        'SS59911',
+        'SS86900',
+        'SMP054',
+        'Tk',
+        'AIP',
+        'DNpe050',
+        'DNp60',
+      ])
+        if (a.nativeSpikes[key] && !b.nativeSpikes[key])
+          event(name + ' ' + (signals.find((q) => q[0] === key)?.[1] ?? key) + ' 首次放电', i)
       if (a.air > b.air) event(name + ' 离地')
       if (a.alive && b.flight && !a.flight) event(name + ' 落地')
       if (a.food > 0 && !b.food) event(name + ' 首次吞下食物')

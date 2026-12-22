@@ -586,3 +586,9 @@ body.minimal #mapbox {
 .rivalSignals #phys > div:nth-child(n+9) {
   order: -1;
 }
+
+#channel {width:100%; margin:0 0 10px; font-size:12px; padding:5px; color:var(--ink)}
+#neural [hidden] {display:none}
+#signals.voltage .meter {background:linear-gradient(to right,#f8e6d1 49.5%,#5c5da1 49.5% 50.5%,#eae6ff 50.5%)}
+#signals.voltage .meter i {transform-origin:left}
+@media (max-width:530px){#channel{font-size:10px; padding:2px;}}

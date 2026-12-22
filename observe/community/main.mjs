@@ -1,3 +1,4 @@
+import { signals, feet } from '../../unified/nerve_readout.mjs'
 import { connectome } from '../world/cns.mjs'
 import { viewer } from './view.mjs'
 import { presets } from '../../unified/scenes.mjs'
@@ -40,14 +41,7 @@ const neurons = [
   '奖赏 PAM',
   '多巴胺',
   'pCd',
-  'DA1 lPN',
-  'DL3 lPN',
-  'Tk-FruM',
-  'AIP',
-  'DNpe050',
-  'DNp60',
-  '左翅 MN',
-  '右翅 MN',
+  ...signals.map((v) => v[1]),
 ]
 function meters(id, names) {
   const rows = names.map((name) => {
@@ -56,24 +50,27 @@ function meters(id, names) {
     $(id).append(row)
     return [row.querySelector('b'), row.querySelector('i')]
   })
-  return (values) =>
+  return (values, voltage = null) =>
     rows.forEach(([el, bar], i) => {
-      const x = values?.[i]
+      const potential = voltage && i >= 14
+      const x = potential ? voltage[i - 14] : values?.[i]
       const spikes = id === 'signals' && i >= 14
       const title =
-        x != null && spikes
-          ? x + ' 脉冲'
-          : x == null
-            ? '—'
-            : id === 'phys' && i < 2
-              ? (100 * x).toFixed(1) + '%'
-              : x.toFixed(3)
+        x == null
+          ? '—'
+          : potential
+            ? x.toFixed(2)
+            : spikes
+              ? x + ' 次'
+              : id === 'phys' && i < 2
+                ? (x * 100).toFixed(1) + '%'
+                : x.toFixed(3)
       if (el.textContent !== title) {
         el.textContent = title
-        bar.style.transform =
-          'scaleX(' +
-          Math.max(0, Math.min(1, (x ?? 0) / (spikes ? [13, 11, 5, 10, 2, 2, 9, 9][i - 14] : 1))) +
-          ')'
+        const delta = potential ? Math.max(-1, Math.min(1, (x + 52) / 7)) : 0
+        bar.style.transform = potential
+          ? 'translateX(50%) scaleX(' + delta / 2 + ')'
+          : 'scaleX(' + Math.max(0, Math.min(1, (x ?? 0) / (spikes ? signals[i - 14][2] : 1))) + ')'
       }
     })
 }
@@ -246,11 +243,17 @@ function show() {
     const span = el.querySelector('span')
     if (span.textContent !== labels[i]) span.textContent = labels[i]
   })
-  for (const row of Array.from($('signals').children).slice(14))
-    row.hidden = female || !a || f.flies.length < 2
-  $('phys').lastElementChild.hidden = female || !a
+  const canSee = !!a && !female && f.flies.length > 1
+  $('channel').hidden = !canSee
+  const which = $('channel').value
+  const native =
+    canSee && (which === 'auto' ? document.body.classList.contains('rivalSignals') : which !== 'basic')
+  const showVoltage = native && which === 'voltage'
+  $('signals').classList.toggle('voltage', showVoltage)
+  for (const [i, row] of Array.from($('signals').children).entries()) row.hidden = native ? i < 14 : i >= 14
+  $('phys').lastElementChild.hidden = !a
   body(a?.body)
-  brain(a?.neural)
+  brain(a?.neural, showVoltage ? (a?.voltage ?? signals.map(() => -52)) : null)
   text('ate', a ? fmt(a.food) : '—')
   text('drank', a ? fmt(a.water) : '—')
   text('flights', a ? String(a.air) : '—')
@@ -278,6 +281,7 @@ function show() {
     facts.push('日龄 ' + (a.age / day).toFixed(2))
     if (!a.alive) facts.push(cause[a.reason] ?? '死亡')
     else {
+      if (a.sites.length) facts.push(a.sites.map((x) => feet[x.leg]).join('、') + '接触 7-T')
       if (a.asleep) facts.push('休息')
       if (a.flight) facts.push('飞行')
       if (a.contact > 0) facts.push('接合')
@@ -299,7 +303,11 @@ function fail(e) {
   console.error(e)
 }
 async function init() {
-  for (const [id, name] of presets) $('scene').append(new Option(name, id))
+  const trials = document.createElement('optgroup')
+  trials.label = '接触复验'
+  for (const [id, name] of presets)
+    (id.startsWith('contact') ? trials : $('scene')).append(new Option(name, id))
+  $('scene').append(trials)
   if (presets.some(([id]) => id === link.searchParams.get('scene')))
     $('scene').value = link.searchParams.get('scene')
   const [mesh, lod, src] = await Promise.all([assets.mesh, assets.lod, assets.worker].map(unpack))
@@ -317,6 +325,10 @@ async function init() {
   }
   $('scene').disabled = false
   $('scene').onchange = reset
+  $('channel').onchange = () => {
+    show()
+    $('channel').blur()
+  }
   $('fly').onchange = () => {
     selected = Number($('fly').value)
     show()
@@ -376,6 +388,7 @@ function events() {
     b.textContent = when(item.ms) + '　' + item.label
     b.disabled = item.index < series.first
     b.onclick = () => {
+      if (item.subject != null) selected = item.subject
       msg({ seek: item.index })
       $('log').close()
     }

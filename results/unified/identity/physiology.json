@@ -1,0 +1,65 @@
+{
+  "sheets": {
+    "ExtendedDataFig9b": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11735400.1/41586_2024_8255_MOESM12_ESM.xlsx",
+      "sha256": "2527541bc7fe6d379b3fd8c94b738282d89413762212e38b22c9662eeb476d06"
+    },
+    "ExtendedDataFig7k": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11735400.1/41586_2024_8255_MOESM10_ESM.xlsx",
+      "sha256": "8f55a4affb0c856ab219a813cc4227b662b8a73abffc265faf69b4a7824b63ac"
+    }
+  },
+  "label": "Firing Frequency (ms)",
+  "frequency": {
+    "TuTuA_1_Female": {
+      "events": 1536,
+      "cells": 9,
+      "densityHz": 2.8444444444444446,
+      "amplitudeMedian": 1.49,
+      "interpretationHz": 2.6160934746070215,
+      "reportedMedian": 7.2753735
+    },
+    "TuTuA_1_Male": {
+      "events": 1965,
+      "cells": 4,
+      "densityHz": 8.1875,
+      "amplitudeMedian": 2.3,
+      "interpretationHz": 4.936705339204079,
+      "reportedMedian": 11.43511
+    },
+    "TuTuA_2_Female": {
+      "events": 1198,
+      "cells": 8,
+      "densityHz": 2.495833333333333,
+      "amplitudeMedian": 0.97,
+      "interpretationHz": 5.481851556767465,
+      "reportedMedian": 7.3448412415
+    },
+    "TuTuA_2_Male": {
+      "events": 1185,
+      "cells": 4,
+      "densityHz": 4.9375,
+      "amplitudeMedian": 0.775,
+      "interpretationHz": 4.324540532149392,
+      "reportedMedian": 5.112474442
+    }
+  },
+  "latency": {
+    "Activated aIPg Record TuTuA_1": {
+      "n": 16,
+      "ms": 9.25
+    },
+    "Activated aIPg Record TuTuA_2": {
+      "n": 16,
+      "ms": 16.1
+    },
+    "Activated pC1e Record TuTuA_2": {
+      "n": 6,
+      "ms": 16.0
+    },
+    "Activated pC1d/e Record TuTuA_2": {
+      "n": 7,
+      "ms": 20
+    }
+  }
+}

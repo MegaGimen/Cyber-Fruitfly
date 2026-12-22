@@ -59,6 +59,7 @@ export function viewer(canvas, assets, mesh, lod) {
   function request() {
     if (!req) req = requestAnimationFrame(paint)
   }
+  const touchMarks = []
   function paint() {
     req = 0
     if (!frame || !width || !height) return
@@ -154,6 +155,14 @@ export function viewer(canvas, assets, mesh, lod) {
           oval(1, sign * 0.24, 0.32, 0.24, 0, '#a03925')
         }
         c.restore()
+      }
+      for (const p of frame.flies[index]?.sites ?? []) {
+        c.beginPath()
+        c.arc(p.x, p.y, 4 / k, 0, 2 * PI)
+        c.fillStyle = '#ffa114'
+        c.fill()
+        c.strokeStyle = '#492d00'
+        c.stroke()
       }
       c.restore()
       return
@@ -254,6 +263,27 @@ export function viewer(canvas, assets, mesh, lod) {
       ring.scale.setScalar(max(1.73, 8 / k))
       ring.material.opacity = j === index ? 0.78 : 0.38
     })
+    for (const m of touchMarks) m.visible = false
+    for (const [i, p] of (frame.flies[index]?.sites ?? []).entries()) {
+      if (!touchMarks[i]) {
+        const m = new T.Mesh(
+          new T.SphereGeometry(1, 12, 8),
+          new T.MeshBasicMaterial({
+            color: 0xffa114,
+            depthTest: false,
+            depthWrite: false,
+            transparent: true,
+          }),
+        )
+        m.renderOrder = 12
+        scene.add(m)
+        touchMarks[i] = m
+      }
+      const m = touchMarks[i]
+      m.visible = true
+      m.position.set(p.x, p.y, p.z)
+      m.scale.setScalar(max(0.03, 4 / k))
+    }
     renderer.render(scene, cam)
     prev = prev * 0.86 + (performance.now() - began) * 0.14
   }

@@ -1,11 +1,21 @@
+import { signals } from './nerve_readout.mjs'
 // No behavioral decoder. The only output to the body is the activity of
 // the mapped wing motor pools. Readouts are passive, including Tk and AIP.
 import { NerveCord } from '../observe/world/cns.mjs'
-import atlas from './native_ids.json' with { type: 'json' }
+import base from './native_ids.json' with { type: 'json' }
+import feet from './leg_ids.json' with { type: 'json' }
+import identified from './social_ids.json' with { type: 'json' }
 import body from '../fly-brain/public/data/bodymap.json' with { type: 'json' }
 import { clip } from '../motor/connect.mjs'
 const { min, max, exp, abs } = Math
+const atlas = {
+  indices: { ...base.indices, ...identified.indices, ...feet.indices },
+  ids: { ...base.ids, ...identified.ids, ...feet.ids },
+}
 export const groups = atlas.indices
+const pads = ['1L', '1R', '2L', '2R', '3L', '3R'].map((side) => groups['LgAG1_' + side])
+groups.LgAG1 = pads.flat()
+atlas.ids.LgAG1 = ['1L', '1R', '2L', '2R', '3L', '3R'].flatMap((side) => feet.ids['LgAG1_' + side])
 const eye = body.eyes.flatMap((v) =>
   v.idx.map((id, i) => [id, min(179, max(0, Math.floor((v.az[i] + 180) / 2))), v.el[i]]),
 )
@@ -17,9 +27,17 @@ export function installGraph(g) {
     rows.forEach((i, j) => {
       if (g.ids[i] !== atlas.ids[k][j]) throw Error('MaleCNS 细胞序号不符')
     })
-  for (const i of [...groups.ORN_DA1, ...groups.ORN_DL3, ...groups.tactile, ...eye.map((x) => x[0])])
+  for (const i of [
+    ...groups.ORN_DA1,
+    ...groups.ORN_DL3,
+    ...groups.tactile,
+    ...groups.LgAG1,
+    ...eye.map((x) => x[0]),
+  ])
     if (!g.sensory[i] || g.motor[i]) throw Error('感觉输入标注错误')
   for (const i of [...groups.left, ...groups.right]) if (!g.motor[i]) throw Error('翅肌神经元标注错误')
+  for (const [k, , count] of signals)
+    if (groups[k]?.length !== count) throw Error('读数细胞数与连接表不一致 ' + k)
   graph = g
 }
 export function initializeRival(a, initial) {
@@ -27,9 +45,8 @@ export function initializeRival(a, initial) {
   a.coat = { cva: initial.cva ?? source, tricosene: initial.tricosene ?? source }
   a.rival = { core: null, left: 0, right: 0, counts: {}, sum: {}, steps: 0 }
 }
-export function sampleRival(s, coat, d, forward) {
+export function sampleRival(s, coat, d) {
   s.cva += coat.cva * exp(-d / 4)
-  s.tricosene = max(s.tricosene, coat.tricosene * clip((3 - d) / 1.28) * clip(1.5 * forward))
 }
 const measured = [
   'ORN_DA1',
@@ -46,6 +63,10 @@ const measured = [
   'left',
   'right',
   'tactile',
+  'LgAG1',
+  'AN05B023a',
+  'AN05B102a',
+  ...Object.keys(identified.indices),
 ]
 function inject(n, ids, drive) {
   for (const i of ids) n.inject(i, drive)
@@ -65,7 +86,11 @@ export function rivalry(a, s, dt, cut, light, peers) {
   const c = cut.cVA || cut.smell ? 0 : s.cva
   inject(n, groups.ORN_DA1, cut.Or67d ? 0 : (25 * c) / (0.24 + c))
   inject(n, groups.ORN_DL3, cut.Or65a ? 0 : (25 * c) / (0.2 + c))
-  // Mechanical contact is not a substitute for a Gr32a identity.
+  // Candidate 7-T input (Tastekin et al., Fig. 3 and 5). A receptor
+  // current can be delivered only for a physically touched leg, never
+  // directly to the ascending interneuron, P1 or a motor/decision pool.
+  for (let j = 0; j < 6; j++) inject(n, pads[j], cut.LgAG1 || cut.no7T || cut.taste ? 0 : 25 * s.coating[j])
+  // Body contact remains a separate mechanical channel.
   inject(n, groups.tactile, cut.bristle ? 0 : 16 * (a.mech.otherContact ?? 0))
   // Same photoreceptor transduction as observe/world/whole.mjs.
   for (let j = 0; j < eye.length; j++) {

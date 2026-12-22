@@ -104,6 +104,25 @@ for (const [i, snapshot] of eggs.entries())
     '果园子代 · 独立分养' + (i ? ' ' + (i + 1) : ''),
     { flies: [], food: [apple, pear, water], substrates: [soil], ...snapshot },
   ])
+// Previously specified physical releases. No traces or behavioral labels.
+export const contactStarts = [
+  [194671, 3.25, 0.13],
+  [401173, 4.15, -0.25],
+  [558989, 4.65, 0.05],
+  [900217, 5.35, 0.32],
+]
+export function trioRelease(seed, d, yaw) {
+  const flies = rivals.map((a, i) => ({
+    ...a,
+    x: ((i ? 1 : -1) * d) / 2 - Math.max(0, d / 2 - 2),
+    yaw: a.yaw + yaw,
+  }))
+  return { ...shared, seed, flies: [...flies, { ...female, y: 4, yaw: -1.57 }] }
+}
+for (const [i, settings] of contactStarts.entries()) {
+  const key = 'ABCD'[i]
+  presets.push(['contact' + key, '三蝇接触 · ' + key, trioRelease(...settings)])
+}
 export function setup(id) {
   const item = presets.find((v) => v[0] === id)
   if (!item) throw new Error('unknown release')

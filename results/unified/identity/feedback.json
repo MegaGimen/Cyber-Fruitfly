@@ -1,0 +1,1690 @@
+[
+  {
+    "seed": 4119,
+    "name": "rivals",
+    "index": 0,
+    "feedback": {
+      "arm": "feedback",
+      "edges": 50,
+      "counts": {
+        "LgAG1": 15,
+        "AN05B023a": 0,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 867
+      },
+      "minPPN1": -52,
+      "maxAN": -47.307555
+    },
+    "recurrent": {
+      "arm": "recurrent",
+      "edges": 288,
+      "counts": {
+        "LgAG1": 15,
+        "AN05B023a": 0,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 867
+      },
+      "minPPN1": -52,
+      "maxAN": -47.307555
+    },
+    "alone": {
+      "arm": "intact",
+      "edges": 0,
+      "counts": {
+        "LgAG1": 15,
+        "AN05B023a": 0,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 867
+      },
+      "minPPN1": -52,
+      "maxAN": -47.304379
+    },
+    "intact": {
+      "arm": "intact",
+      "edges": 0,
+      "counts": {
+        "LgAG1": 15,
+        "AN05B023a": 0,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 867
+      },
+      "minPPN1": -52,
+      "maxAN": -47.307555
+    }
+  },
+  {
+    "seed": 4119,
+    "name": "rivals",
+    "index": 1,
+    "feedback": {
+      "arm": "feedback",
+      "edges": 50,
+      "counts": {
+        "LgAG1": 15,
+        "AN05B023a": 0,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 1627
+      },
+      "minPPN1": -52,
+      "maxAN": -47.304379
+    },
+    "recurrent": {
+      "arm": "recurrent",
+      "edges": 288,
+      "counts": {
+        "LgAG1": 15,
+        "AN05B023a": 0,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 1627
+      },
+      "minPPN1": -52,
+      "maxAN": -47.304379
+    },
+    "alone": {
+      "arm": "intact",
+      "edges": 0,
+      "counts": {
+        "LgAG1": 15,
+        "AN05B023a": 0,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 1627
+      },
+      "minPPN1": -52,
+      "maxAN": -47.304379
+    },
+    "intact": {
+      "arm": "intact",
+      "edges": 0,
+      "counts": {
+        "LgAG1": 15,
+        "AN05B023a": 0,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 1627
+      },
+      "minPPN1": -52,
+      "maxAN": -47.304379
+    }
+  },
+  {
+    "seed": 237733,
+    "name": "trio",
+    "index": 0,
+    "feedback": {
+      "arm": "feedback",
+      "edges": 50,
+      "counts": {
+        "LgAG1": 5,
+        "AN05B023a": 0,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 247
+      },
+      "minPPN1": -52,
+      "maxAN": -48.448792
+    },
+    "recurrent": {
+      "arm": "recurrent",
+      "edges": 288,
+      "counts": {
+        "LgAG1": 5,
+        "AN05B023a": 0,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 247
+      },
+      "minPPN1": -52,
+      "maxAN": -48.448792
+    },
+    "alone": {
+      "arm": "intact",
+      "edges": 0,
+      "counts": {
+        "LgAG1": 5,
+        "AN05B023a": 0,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 247
+      },
+      "minPPN1": -52,
+      "maxAN": -48.448792
+    },
+    "intact": {
+      "arm": "intact",
+      "edges": 0,
+      "counts": {
+        "LgAG1": 5,
+        "AN05B023a": 0,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 247
+      },
+      "minPPN1": -52,
+      "maxAN": -48.448792
+    }
+  },
+  {
+    "seed": 237733,
+    "name": "trio",
+    "index": 1,
+    "feedback": {
+      "arm": "feedback",
+      "edges": 50,
+      "counts": {
+        "LgAG1": 60,
+        "AN05B023a": 5,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 357,
+        "AN05B023a": 1810
+      },
+      "minPPN1": -53.980304,
+      "maxAN": -45.023584
+    },
+    "recurrent": {
+      "arm": "recurrent",
+      "edges": 288,
+      "counts": {
+        "LgAG1": 21,
+        "AN05B023a": 1,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 357,
+        "AN05B023a": 1810
+      },
+      "minPPN1": -52.760839,
+      "maxAN": -45.41677
+    },
+    "alone": {
+      "arm": "intact",
+      "edges": 0,
+      "counts": {
+        "LgAG1": 28,
+        "AN05B023a": 2,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 357,
+        "AN05B023a": 1810
+      },
+      "minPPN1": -53.4901,
+      "maxAN": -45.175246
+    },
+    "intact": {
+      "arm": "intact",
+      "edges": 0,
+      "counts": {
+        "LgAG1": 28,
+        "AN05B023a": 2,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 357,
+        "AN05B023a": 1810
+      },
+      "minPPN1": -53.490031,
+      "maxAN": -45.174783
+    }
+  },
+  {
+    "seed": 487717,
+    "name": "trio",
+    "index": 0,
+    "feedback": {
+      "arm": "feedback",
+      "edges": 50,
+      "counts": {
+        "LgAG1": 22,
+        "AN05B023a": 0,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 657
+      },
+      "minPPN1": -52,
+      "maxAN": -48.448792
+    },
+    "recurrent": {
+      "arm": "recurrent",
+      "edges": 288,
+      "counts": {
+        "LgAG1": 22,
+        "AN05B023a": 0,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 657
+      },
+      "minPPN1": -52,
+      "maxAN": -48.448792
+    },
+    "alone": {
+      "arm": "intact",
+      "edges": 0,
+      "counts": {
+        "LgAG1": 22,
+        "AN05B023a": 0,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 657
+      },
+      "minPPN1": -52,
+      "maxAN": -48.448792
+    },
+    "intact": {
+      "arm": "intact",
+      "edges": 0,
+      "counts": {
+        "LgAG1": 22,
+        "AN05B023a": 0,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 657
+      },
+      "minPPN1": -52,
+      "maxAN": -48.448792
+    }
+  },
+  {
+    "seed": 487717,
+    "name": "trio",
+    "index": 1,
+    "feedback": {
+      "arm": "feedback",
+      "edges": 50,
+      "counts": {
+        "LgAG1": 118,
+        "AN05B023a": 10,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 757,
+        "AN05B023a": 980
+      },
+      "minPPN1": -54.163651,
+      "maxAN": -45.013542
+    },
+    "recurrent": {
+      "arm": "recurrent",
+      "edges": 288,
+      "counts": {
+        "LgAG1": 34,
+        "AN05B023a": 1,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 757,
+        "AN05B023a": 981
+      },
+      "minPPN1": -52.760316,
+      "maxAN": -45.162773
+    },
+    "alone": {
+      "arm": "intact",
+      "edges": 0,
+      "counts": {
+        "LgAG1": 69,
+        "AN05B023a": 5,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 757,
+        "AN05B023a": 980
+      },
+      "minPPN1": -53.803578,
+      "maxAN": -45.101685
+    },
+    "intact": {
+      "arm": "intact",
+      "edges": 0,
+      "counts": {
+        "LgAG1": 69,
+        "AN05B023a": 5,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 757,
+        "AN05B023a": 980
+      },
+      "minPPN1": -53.803578,
+      "maxAN": -45.101685
+    }
+  },
+  {
+    "seed": 728389,
+    "name": "trio",
+    "index": 0,
+    "feedback": {
+      "arm": "feedback",
+      "edges": 50,
+      "counts": {
+        "LgAG1": 13,
+        "AN05B023a": 0,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 357
+      },
+      "minPPN1": -52,
+      "maxAN": -45.912357
+    },
+    "recurrent": {
+      "arm": "recurrent",
+      "edges": 288,
+      "counts": {
+        "LgAG1": 12,
+        "AN05B023a": 0,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 357
+      },
+      "minPPN1": -52,
+      "maxAN": -46.34008
+    },
+    "alone": {
+      "arm": "intact",
+      "edges": 0,
+      "counts": {
+        "LgAG1": 13,
+        "AN05B023a": 0,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 357
+      },
+      "minPPN1": -52,
+      "maxAN": -45.911883
+    },
+    "intact": {
+      "arm": "intact",
+      "edges": 0,
+      "counts": {
+        "LgAG1": 13,
+        "AN05B023a": 0,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 357
+      },
+      "minPPN1": -52,
+      "maxAN": -45.912357
+    }
+  },
+  {
+    "seed": 728389,
+    "name": "trio",
+    "index": 1,
+    "feedback": {
+      "arm": "feedback",
+      "edges": 50,
+      "counts": {
+        "LgAG1": 82,
+        "AN05B023a": 7,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 897,
+        "AN05B023a": 910
+      },
+      "minPPN1": -54.393017,
+      "maxAN": -45.103157
+    },
+    "recurrent": {
+      "arm": "recurrent",
+      "edges": 288,
+      "counts": {
+        "LgAG1": 38,
+        "AN05B023a": 3,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 897,
+        "AN05B023a": 910
+      },
+      "minPPN1": -53.693691,
+      "maxAN": -45.03776
+    },
+    "alone": {
+      "arm": "intact",
+      "edges": 0,
+      "counts": {
+        "LgAG1": 73,
+        "AN05B023a": 5,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 897,
+        "AN05B023a": 910
+      },
+      "minPPN1": -54.215978,
+      "maxAN": -45.173229
+    },
+    "intact": {
+      "arm": "intact",
+      "edges": 0,
+      "counts": {
+        "LgAG1": 73,
+        "AN05B023a": 5,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 897,
+        "AN05B023a": 910
+      },
+      "minPPN1": -54.215978,
+      "maxAN": -45.173229
+    }
+  },
+  {
+    "seed": 818713,
+    "name": "trio",
+    "index": 0,
+    "feedback": {
+      "arm": "feedback",
+      "edges": 50,
+      "counts": {
+        "LgAG1": 45,
+        "AN05B023a": 4,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 247,
+        "AN05B023a": 1063
+      },
+      "minPPN1": -54.14658,
+      "maxAN": -45.036603
+    },
+    "recurrent": {
+      "arm": "recurrent",
+      "edges": 288,
+      "counts": {
+        "LgAG1": 19,
+        "AN05B023a": 0,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 247
+      },
+      "minPPN1": -52,
+      "maxAN": -45.942735
+    },
+    "alone": {
+      "arm": "intact",
+      "edges": 0,
+      "counts": {
+        "LgAG1": 27,
+        "AN05B023a": 2,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 247,
+        "AN05B023a": 1063
+      },
+      "minPPN1": -53.513356,
+      "maxAN": -45.030214
+    },
+    "intact": {
+      "arm": "intact",
+      "edges": 0,
+      "counts": {
+        "LgAG1": 27,
+        "AN05B023a": 2,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 247,
+        "AN05B023a": 1063
+      },
+      "minPPN1": -53.512611,
+      "maxAN": -45.036603
+    }
+  },
+  {
+    "seed": 818713,
+    "name": "trio",
+    "index": 1,
+    "feedback": {
+      "arm": "feedback",
+      "edges": 50,
+      "counts": {
+        "LgAG1": 5,
+        "AN05B023a": 0,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 1697
+      },
+      "minPPN1": -52,
+      "maxAN": -47.304379
+    },
+    "recurrent": {
+      "arm": "recurrent",
+      "edges": 288,
+      "counts": {
+        "LgAG1": 5,
+        "AN05B023a": 0,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 1697
+      },
+      "minPPN1": -52,
+      "maxAN": -47.304379
+    },
+    "alone": {
+      "arm": "intact",
+      "edges": 0,
+      "counts": {
+        "LgAG1": 5,
+        "AN05B023a": 0,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 1697
+      },
+      "minPPN1": -52,
+      "maxAN": -47.304379
+    },
+    "intact": {
+      "arm": "intact",
+      "edges": 0,
+      "counts": {
+        "LgAG1": 5,
+        "AN05B023a": 0,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 1697
+      },
+      "minPPN1": -52,
+      "maxAN": -47.304379
+    }
+  },
+  {
+    "seed": 194671,
+    "name": "trio",
+    "index": 0,
+    "feedback": {
+      "arm": "feedback",
+      "edges": 50,
+      "counts": {
+        "LgAG1": 131,
+        "AN05B023a": 12,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 137,
+        "AN05B023a": 1964
+      },
+      "minPPN1": -54.092955,
+      "maxAN": -45.04402
+    },
+    "recurrent": {
+      "arm": "recurrent",
+      "edges": 288,
+      "counts": {
+        "LgAG1": 55,
+        "AN05B023a": 0,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 137
+      },
+      "minPPN1": -52,
+      "maxAN": -46.196978
+    },
+    "alone": {
+      "arm": "intact",
+      "edges": 0,
+      "counts": {
+        "LgAG1": 79,
+        "AN05B023a": 6,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 137,
+        "AN05B023a": 1964
+      },
+      "minPPN1": -53.513379,
+      "maxAN": -45.287481
+    },
+    "intact": {
+      "arm": "intact",
+      "edges": 0,
+      "counts": {
+        "LgAG1": 79,
+        "AN05B023a": 6,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 137,
+        "AN05B023a": 1964
+      },
+      "minPPN1": -53.513374,
+      "maxAN": -45.287481
+    }
+  },
+  {
+    "seed": 194671,
+    "name": "trio",
+    "index": 1,
+    "feedback": {
+      "arm": "feedback",
+      "edges": 50,
+      "counts": {
+        "LgAG1": 12,
+        "AN05B023a": 0,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 1987
+      },
+      "minPPN1": -52,
+      "maxAN": -47.606045
+    },
+    "recurrent": {
+      "arm": "recurrent",
+      "edges": 288,
+      "counts": {
+        "LgAG1": 12,
+        "AN05B023a": 0,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 1987
+      },
+      "minPPN1": -52,
+      "maxAN": -47.606045
+    },
+    "alone": {
+      "arm": "intact",
+      "edges": 0,
+      "counts": {
+        "LgAG1": 12,
+        "AN05B023a": 0,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 1987
+      },
+      "minPPN1": -52,
+      "maxAN": -47.605963
+    },
+    "intact": {
+      "arm": "intact",
+      "edges": 0,
+      "counts": {
+        "LgAG1": 12,
+        "AN05B023a": 0,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 1987
+      },
+      "minPPN1": -52,
+      "maxAN": -47.606045
+    }
+  },
+  {
+    "seed": 401173,
+    "name": "trio",
+    "index": 0,
+    "feedback": {
+      "arm": "feedback",
+      "edges": 50,
+      "counts": {
+        "LgAG1": 23,
+        "AN05B023a": 0,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 107
+      },
+      "minPPN1": -52,
+      "maxAN": -47.304379
+    },
+    "recurrent": {
+      "arm": "recurrent",
+      "edges": 288,
+      "counts": {
+        "LgAG1": 23,
+        "AN05B023a": 0,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 107
+      },
+      "minPPN1": -52,
+      "maxAN": -47.304379
+    },
+    "alone": {
+      "arm": "intact",
+      "edges": 0,
+      "counts": {
+        "LgAG1": 23,
+        "AN05B023a": 0,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 107
+      },
+      "minPPN1": -52,
+      "maxAN": -47.304379
+    },
+    "intact": {
+      "arm": "intact",
+      "edges": 0,
+      "counts": {
+        "LgAG1": 23,
+        "AN05B023a": 0,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 107
+      },
+      "minPPN1": -52,
+      "maxAN": -47.304379
+    }
+  },
+  {
+    "seed": 401173,
+    "name": "trio",
+    "index": 1,
+    "feedback": {
+      "arm": "feedback",
+      "edges": 50,
+      "counts": {
+        "LgAG1": 75,
+        "AN05B023a": 5,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 107,
+        "AN05B023a": 1650
+      },
+      "minPPN1": -53.984811,
+      "maxAN": -45.001294
+    },
+    "recurrent": {
+      "arm": "recurrent",
+      "edges": 288,
+      "counts": {
+        "LgAG1": 35,
+        "AN05B023a": 1,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 107,
+        "AN05B023a": 1650
+      },
+      "minPPN1": -52.7588,
+      "maxAN": -45.467215
+    },
+    "alone": {
+      "arm": "intact",
+      "edges": 0,
+      "counts": {
+        "LgAG1": 42,
+        "AN05B023a": 2,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 107,
+        "AN05B023a": 1650
+      },
+      "minPPN1": -53.4901,
+      "maxAN": -45.173305
+    },
+    "intact": {
+      "arm": "intact",
+      "edges": 0,
+      "counts": {
+        "LgAG1": 42,
+        "AN05B023a": 2,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 107,
+        "AN05B023a": 1650
+      },
+      "minPPN1": -53.489402,
+      "maxAN": -45.161641
+    }
+  },
+  {
+    "seed": 558989,
+    "name": "trio",
+    "index": 0,
+    "feedback": {
+      "arm": "feedback",
+      "edges": 50,
+      "counts": {
+        "LgAG1": 25,
+        "AN05B023a": 0,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 847
+      },
+      "minPPN1": -52,
+      "maxAN": -47.012688
+    },
+    "recurrent": {
+      "arm": "recurrent",
+      "edges": 288,
+      "counts": {
+        "LgAG1": 25,
+        "AN05B023a": 0,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 847
+      },
+      "minPPN1": -52,
+      "maxAN": -47.025259
+    },
+    "alone": {
+      "arm": "intact",
+      "edges": 0,
+      "counts": {
+        "LgAG1": 25,
+        "AN05B023a": 0,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 847
+      },
+      "minPPN1": -52,
+      "maxAN": -47.012688
+    },
+    "intact": {
+      "arm": "intact",
+      "edges": 0,
+      "counts": {
+        "LgAG1": 25,
+        "AN05B023a": 0,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 847
+      },
+      "minPPN1": -52,
+      "maxAN": -47.012688
+    }
+  },
+  {
+    "seed": 558989,
+    "name": "trio",
+    "index": 1,
+    "feedback": {
+      "arm": "feedback",
+      "edges": 50,
+      "counts": {
+        "LgAG1": 9,
+        "AN05B023a": 0,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 847
+      },
+      "minPPN1": -52,
+      "maxAN": -48.448792
+    },
+    "recurrent": {
+      "arm": "recurrent",
+      "edges": 288,
+      "counts": {
+        "LgAG1": 9,
+        "AN05B023a": 0,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 847
+      },
+      "minPPN1": -52,
+      "maxAN": -48.448792
+    },
+    "alone": {
+      "arm": "intact",
+      "edges": 0,
+      "counts": {
+        "LgAG1": 9,
+        "AN05B023a": 0,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 847
+      },
+      "minPPN1": -52,
+      "maxAN": -48.448792
+    },
+    "intact": {
+      "arm": "intact",
+      "edges": 0,
+      "counts": {
+        "LgAG1": 9,
+        "AN05B023a": 0,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 847
+      },
+      "minPPN1": -52,
+      "maxAN": -48.448792
+    }
+  },
+  {
+    "seed": 900217,
+    "name": "trio",
+    "index": 0,
+    "feedback": {
+      "arm": "feedback",
+      "edges": 50,
+      "counts": {
+        "LgAG1": 13,
+        "AN05B023a": 0,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 367
+      },
+      "minPPN1": -52,
+      "maxAN": -45.926415
+    },
+    "recurrent": {
+      "arm": "recurrent",
+      "edges": 288,
+      "counts": {
+        "LgAG1": 12,
+        "AN05B023a": 0,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 367
+      },
+      "minPPN1": -52,
+      "maxAN": -46.350014
+    },
+    "alone": {
+      "arm": "intact",
+      "edges": 0,
+      "counts": {
+        "LgAG1": 13,
+        "AN05B023a": 0,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 367
+      },
+      "minPPN1": -52,
+      "maxAN": -45.911883
+    },
+    "intact": {
+      "arm": "intact",
+      "edges": 0,
+      "counts": {
+        "LgAG1": 13,
+        "AN05B023a": 0,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {
+        "LgAG1": 367
+      },
+      "minPPN1": -52,
+      "maxAN": -45.926415
+    }
+  },
+  {
+    "seed": 900217,
+    "name": "trio",
+    "index": 1,
+    "feedback": {
+      "arm": "feedback",
+      "edges": 50,
+      "counts": {
+        "LgAG1": 0,
+        "AN05B023a": 0,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {},
+      "minPPN1": -52,
+      "maxAN": -51.983722
+    },
+    "recurrent": {
+      "arm": "recurrent",
+      "edges": 288,
+      "counts": {
+        "LgAG1": 0,
+        "AN05B023a": 0,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {},
+      "minPPN1": -52,
+      "maxAN": -51.983722
+    },
+    "alone": {
+      "arm": "intact",
+      "edges": 0,
+      "counts": {
+        "LgAG1": 0,
+        "AN05B023a": 0,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {},
+      "minPPN1": -52,
+      "maxAN": -52
+    },
+    "intact": {
+      "arm": "intact",
+      "edges": 0,
+      "counts": {
+        "LgAG1": 0,
+        "AN05B023a": 0,
+        "AN05B102a": 0,
+        "SS59911": 0,
+        "SS86900": 0,
+        "Tk": 0,
+        "AIP": 0,
+        "DNpe050": 0,
+        "DNp60": 0,
+        "left": 0,
+        "right": 0
+      },
+      "first": {},
+      "minPPN1": -52,
+      "maxAN": -51.983722
+    }
+  }
+]

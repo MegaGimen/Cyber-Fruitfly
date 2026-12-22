@@ -23,7 +23,8 @@ for (const forbidden of [
   assert.ok(!js.includes(forbidden), forbidden)
 const read = async (file) => JSON.parse(await get('results/unified/' + file + '.json'))
 const reference = (await read('social/competition')).rows
-const matched = (await read('native/rivals')).rows
+const tarsal = await read('identity/tarsal')
+const matched = (await read('identity/rivals')).rows
 const controls = ['orchard', 'hungry', 'thirst'].map(setup)
 for (const q of controls.slice(1)) {
   for (const key of ['boxes', 'food', 'substrates']) assert.deepEqual(q[key], controls[0][key])
@@ -35,7 +36,18 @@ const keys = new Set(['flies', 'boxes', 'food', 'substrates', 'brood'])
 for (const [id, label, config] of presets) {
   const { seed, initialMs, ...physical } = config
   assert.ok(Object.keys(physical).every((k) => keys.has(k)))
-  if (seed != null || initialMs != null) {
+  if (id.startsWith('contact')) {
+    const [name, original, d, theta] = tarsal.samples[5 + 'ABCD'.indexOf(id.at(-1))]
+    assert.equal(name, 'trio')
+    assert.equal(seed, original)
+    const base = setup(name)
+    base.flies.slice(0, 2).forEach((a, j) => {
+      a.x = ((j ? 1 : -1) * d) / 2 - Math.max(0, d / 2 - 2)
+      a.yaw += theta
+    })
+    assert.deepEqual(physical, base)
+    assert.equal(initialMs, undefined)
+  } else if (seed != null || initialMs != null) {
     const i = Number(id.slice(8) || 1) - 1
     assert.ok(id.startsWith('founders'))
     assert.equal(seed, 340171 + i)
@@ -120,6 +132,10 @@ for (const [id] of presets) {
     : live
       ? 1200
       : ({
+          contactA: 300,
+          contactB: 300,
+          contactC: 300,
+          contactD: 300,
           rivals: 220,
           familiar: 220,
           trio: 200,
@@ -142,9 +158,17 @@ for (const [id] of presets) {
       assert.deepEqual(f, model.frame)
       for (const a of f.flies)
         assert.ok(
-          [...a.body, ...a.neural, a.food, a.water, a.pose.x, a.pose.beat, ...a.pose.displays].every(
-            Number.isFinite,
-          ),
+          [
+            ...a.body,
+            ...a.neural,
+            ...(a.voltage ?? []),
+            ...a.sites.flatMap((v) => [v.x, v.y, v.z]),
+            a.food,
+            a.water,
+            a.pose.x,
+            a.pose.beat,
+            ...a.pose.displays,
+          ].every(Number.isFinite),
           id,
         )
     }
@@ -179,6 +203,27 @@ for (const [id] of presets) {
         assert.ok(a.nativeSpikes.DA1_lPN > 0)
         assert.ok(!('strikes' in a) && !('thrust' in a.pose))
       }
+  }
+  if (id.startsWith('contact')) {
+    const sample = model.frames[300]
+    const rows = tarsal.rows.filter((q) => q.seed === setup(id).seed)
+    assert.equal(rows.length, 2)
+    for (const row of rows) {
+      const spikes = sample.flies[row.index].nativeSpikes
+      for (const [key, num] of Object.entries(row.results[0].counts)) assert.equal(spikes[key], num)
+      const contacts = model.frames
+        .slice(1, 301)
+        .flatMap((t) =>
+          t.flies[row.index].sites.map((s) => [t.ms, ['1L', '1R', '2L', '2R', '3L', '3R'][s.leg], 1]),
+        )
+      assert.deepEqual(contacts, row.contacts)
+      if (contacts.length) {
+        const ix = contacts[0][0] / 10
+        assert.deepEqual(send({ seek: ix }), model.frames[ix])
+        assert.ok(message.log.some((event) => event.subject === row.index && event.label.includes('7-T')))
+        send({ seek: model.current })
+      }
+    }
   }
   const cur = message.end
   send({ seek: Math.max(0, cur - 2) })

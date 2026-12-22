@@ -1,5 +1,7 @@
 # 同一个世界里的果蝇
 
+[三蝇接触现场](https://megagimen.github.io/Cyber-Fruitfly/?scene=contactA) · [新版细胞与接触记录](../results/unified/identity/README.md) · [复算方式](IDENTITY.md)。右侧「神经活动」可以切换常规读数、社交脉冲和帧末群体平均电位。只有雄性接入 MaleCNS 社交分支。雌性仍显示局部模型读数。
+
 [雄蝇羽化 4 小时](https://megagimen.github.io/Cyber-Fruitfly/?scene=youngM) · [雌蝇羽化 36 小时](https://megagimen.github.io/Cyber-Fruitfly/?scene=youngF) · [性成熟对照](../results/unified/maturation.md)。按启动后切换到对应个体，左侧查看发育激素，右侧查看相关神经读数。
 
 [进入观察室](https://megagimen.github.io/Cyber-Fruitfly/)后点「启动」。默认的「果园相遇」有一雄一雌、两处果汁、一处水源和一道墙。先看几秒，再分别切换[饥饿](https://megagimen.github.io/Cyber-Fruitfly/?scene=hungry)和[口渴](https://megagimen.github.io/Cyber-Fruitfly/?scene=thirst)。三组只改变雄蝇的一项初始储备。相同初态使用相同噪声种子 4119，便于复查。切换初态会重置世界。
@@ -48,6 +50,6 @@ python3 tools/pair_page.py --community
 
 [双雄](https://megagimen.github.io/Cyber-Fruitfly/?scene=rivals)和[两雄一雌](https://megagimen.github.io/Cyber-Fruitfly/?scene=trio)按每 10 毫秒的群体脉冲总数显示雄性社交分支。每只雄蝇单独运行全图状态。旧版既往暴露条件保留为阴性对照，未接入长期适应。首次运行多只同场时会从 docs/cns 载入约 48 MiB 压缩数据。图只载入一次。载入失败会提示并停止，不能只复制 index.html。命令行自定义实验须先导入 unified/native_node.mjs。
 
-[本轮复验](../results/unified/native/README.md)与[旧版记录](../results/unified/social/README.md)分开。重建编号和候选中继时执行 `python3 tools/native_rivals.py --check`，需要 MaleCNS 原始注释和已重建的本地图。放电实验使用预置的压缩全图。验证阈下电位时执行 `node unified/path_probe.mjs`。旧版前扑已停用，历史干预请使用提交 2c4f0d5 复算。
+[早期全图复验](../results/unified/native/README.md)与[旧版记录](../results/unified/social/README.md)分开。重建编号和候选中继时执行 `python3 tools/native_rivals.py --check`，需要 MaleCNS 原始注释和已重建的本地图。放电实验使用预置的压缩全图。验证阈下电位时执行 `node unified/path_probe.mjs`。旧版前扑已停用，历史干预请使用提交 2c4f0d5 复算。
 
 室内实际产下的卵会在原世界发育。独立分养只载入卵、时钟和随机流的初态。普通场景用种子 4119，分养试验用 340171 加卵序号。

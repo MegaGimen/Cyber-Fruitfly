@@ -2,7 +2,7 @@
 
 [实验记录](../../essay.md) · [运行方式](../../observe/WORLD.md) · [全部结果](README.md) · [书目数据](references.json)
 
-按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 290 条，包括 278 份期刊条目、6 份预印本、1 份经评议的预印本、1 份学位论文、4 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
+按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 296 条，包括 283 份期刊条目、7 份预印本、1 份经评议的预印本、1 份学位论文、4 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
 
 题录在 2026 年 12 月按原链接核对，使用了 [PubMed](https://pubmed.ncbi.nlm.nih.gov/)、[Crossref](https://www.crossref.org/)、[DataCite](https://datacite.org/)及学位论文首页。同一论文的网上首发年和卷期年份可能不同。预印本按所引用的版本标注。网站、代码仓库和另列的补充文件可从正文直接打开。此表限于本项目实际引用的资料。
 
@@ -34,7 +34,7 @@
 | 3.1 | 视觉连接组 | [Connectome-driven neural inventory of a complete visual system](https://doi.org/10.1038/s41586-025-08746-0) | Nern A · 2025 · Nature |
 | 3.1、9.60 | 眼球几何研究 | [Eye structure shapes neuron function in Drosophila motion vision](https://doi.org/10.1038/s41586-025-09276-5) | Zhao A · 2025 · Nature |
 | 3.1 | 目标追逐研究 | [Specialized parallel pathways for adaptive control of visual object pursuit](https://doi.org/10.1016/j.neuron.2026.01.001) | Collie MF · 2026 · Neuron |
-| 3.1 | 社交状态的视觉调节 | [Social state alters vision using three circuit mechanisms in Drosophila](https://doi.org/10.1038/s41586-024-08255-6) | Schretter CE · 2024 · Nature |
+| 3.1、9.123 | 社交状态的视觉调节 | [Social state alters vision using three circuit mechanisms in Drosophila](https://doi.org/10.1038/s41586-024-08255-6) | Schretter CE · 2024 · Nature |
 
 ## 3.2　逃逸与飞行招募
 
@@ -277,7 +277,7 @@
 |---|---|---|---|
 | 9.10 | Jourjine 等，图 6 | [Coupled Sensing of Hunger and Thirst Signals Balances Sugar and Water Consumption](https://doi.org/10.1016/j.cell.2016.06.046) | Jourjine N · 2016 · Cell |
 | 9.10、9.109 | 水味受体实验 | [The molecular basis for water taste in Drosophila](https://doi.org/10.1038/nature09011) | Cameron P · 2010 · Nature |
-| 9.10 | 成虫味觉连接组 | [The complete gustatory connectome of adult Drosophila reveals how taste guides feeding, foraging, and social behavior](https://doi.org/10.1016/j.cell.2026.08.016) | Tastekin I · 2026 · Cell |
+| 9.10、9.122 | 成虫味觉连接组 | [The complete gustatory connectome of adult Drosophila reveals how taste guides feeding, foraging, and social behavior](https://doi.org/10.1016/j.cell.2026.08.016) | Tastekin I · 2026 · Cell |
 | 9.10 | 前足水刺激实验 | [Function of desiccate in gustatory sensilla of drosophila melanogaster](https://doi.org/10.1038/srep17195) | Kawano T · 2015 · Sci Rep |
 | 9.10 | 伸吻与运动互抑 | [A pair of interneurons influences the choice between feeding and locomotion in Drosophila](https://doi.org/10.1016/j.neuron.2013.06.018) | Mann K · 2013 · Neuron |
 | 9.10 | Pool 等的对照餐 | [Four GABAergic interneurons impose feeding restraint in Drosophila](https://doi.org/10.1016/j.neuron.2014.05.006) | Pool AH · 2014 · Neuron |
@@ -637,10 +637,10 @@
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
 | 9.115 | Wang 与 Anderson | [Identification of an aggression-promoting pheromone and its receptor neurons in Drosophila](https://doi.org/10.1038/nature08678) | Wang L · 2010 · Nature |
-| 9.115 | Wang 等 | [Hierarchical chemosensory regulation of male-male social interactions in Drosophila](https://doi.org/10.1038/nn.2800) | Wang L · 2011 · Nat Neurosci |
+| 9.115、9.122 | Wang 等 | [Hierarchical chemosensory regulation of male-male social interactions in Drosophila](https://doi.org/10.1038/nn.2800) | Wang L · 2011 · Nat Neurosci |
 | 9.115 | Lebreton 等 | [Love makes smell blind: mating suppresses pheromone attraction in Drosophila females via Or65a olfactory neurons](https://doi.org/10.1038/srep07119) | Lebreton S · 2014 · Sci Rep |
 | 9.115 | Liu 等 | [Social regulation of aggression by pheromonal activation of Or65a olfactory neurons in Drosophila](https://doi.org/10.1038/nn.2836) | Liu W · 2011 · Nat Neurosci |
-| 9.115、9.118 | Chiu 等 | [A circuit logic for sexually shared and dimorphic aggressive behaviors in Drosophila](https://doi.org/10.1016/j.cell.2020.11.048) | Chiu H · 2021 · Cell |
+| 9.115、9.118、9.121 | Chiu 等 | [A circuit logic for sexually shared and dimorphic aggressive behaviors in Drosophila](https://doi.org/10.1016/j.cell.2020.11.048) | Chiu H · 2021 · Cell |
 | 9.115 | 扑击测量 | [Quantifying influence of human choice on the automated detection of Drosophila behavior by a supervised machine learning algorithm](https://doi.org/10.1371/journal.pone.0241696) | Leng X · 2020 · PLoS One |
 | 9.115 | Asahina 等 | [Tachykinin-expressing neurons control male-specific aggressive arousal in Drosophila](https://doi.org/10.1016/j.cell.2013.11.045) | Asahina K · 2014 · Cell |
 
@@ -656,8 +656,24 @@
 |---|---|---|---|
 | 9.117 | Sehgal 等 | [Ontogeny of a biological clock in Drosophila melanogaster](https://doi.org/10.1073/pnas.89.4.1423) | Sehgal A · 1992 · Proceedings of the National Academy of Sciences |
 
-## 9.118　雄性攻击的解剖核查与放电复验
+## 9.118　雄性攻击的解剖核查与放电复验（初次全图版本）
 
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
 | 9.118 | Cao 与 Anderson | [Neural coordination of wing and leg movements during a terrestrial threat display](https://doi.org/10.1016/j.cub.2026.09.056) | Cao S · 2026 · Current Biology |
+
+## 9.121　从形态和遗传标记核对身份
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.121 | Rubin 等正式论文 | [Networks of sexually dimorphic neurons that regulate social behaviors in Drosophila](https://doi.org/10.1016/j.cub.2026.08.013) | Rubin GM · 2026 · Curr Biol |
+| 9.121 | 预印本 | [Networks of sexually dimorphic neurons that regulate social behaviors in Drosophila](https://doi.org/10.1101/2025.10.21.683766) | Rubin GM · 2025 · bioRxiv · 预印本 |
+
+## 9.122　足部接触引发的抑制
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.122 | Gr32a 求偶抑制 | [Suppression of male courtship by a Drosophila pheromone receptor](https://doi.org/10.1038/nn.2161) | Miyamoto T · 2008 · Nat Neurosci |
+| 9.122 | Kallman 等 | [Excitation and inhibition onto central courtship neurons biases Drosophila mate choice](https://doi.org/10.7554/elife.11188) | Kallman BR · 2015 · Elife |
+| 9.122 | Andrews 等 | [Octopamine neuromodulation regulates Gr32a-linked aggression and courtship pathways in Drosophila males](https://doi.org/10.1371/journal.pgen.1004356) | Andrews JC · 2014 · PLoS Genet |
+| 9.122 | Ng 等图 7 | [Amplification of Drosophila Olfactory Responses by a DEG/ENaC Channel](https://doi.org/10.1016/j.neuron.2019.08.041) | Ng R · 2019 · Neuron |
