@@ -12,7 +12,7 @@ const unpack = async (s) =>
       .pipeThrough(new DecompressionStream('gzip')),
   ).arrayBuffer()
 const link = new URL(location.href)
-const ids = ['储备能量', '体水', '胰岛素样信号', 'AKH', '酪胺', 'ITP', '睡眠压力']
+const ids = ['储备能量', '体水', '胰岛素样信号', 'AKH', '酪胺', 'ITP', '睡眠压力', 'JHB3']
 const neurons = [
   '饥饿',
   '口渴',
@@ -26,6 +26,8 @@ const neurons = [
   '产卵 ovi',
   '倒退 MDN',
   '奖赏 PAM',
+  '多巴胺',
+  'pCd',
 ]
 function meters(id, names) {
   const rows = names.map((name) => {
@@ -158,6 +160,21 @@ function show() {
   $('prev').disabled = cursor <= first
   $('next').disabled = f.done
   $('live').disabled = cursor === end
+  const female = a?.pose.sex === 'F'
+  const names = [
+    $('phys').lastElementChild,
+    $('signals').lastElementChild.previousElementSibling,
+    $('signals').lastElementChild,
+  ]
+  const labels = !a
+    ? ['发育激素', '调节信号', '求偶回路']
+    : female
+      ? ['20E 合成', 'LK 信号', 'pC1']
+      : ['JHB3', '多巴胺', 'pCd']
+  names.forEach((el, i) => {
+    const span = el.querySelector('span')
+    if (span.textContent !== labels[i]) span.textContent = labels[i]
+  })
   body(a?.body)
   brain(a?.neural)
   text('ate', a ? fmt(a.food) : '—')

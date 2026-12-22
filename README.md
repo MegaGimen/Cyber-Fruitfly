@@ -1,6 +1,8 @@
 # Cyber-Fruitfly · 数字果蝇观察室
 
-**[打开统一观察室](https://megagimen.github.io/Cyber-Fruitfly/)**，选一个初态，按「启动」。11 个场景共用同一套身体与神经计算。前三项只改变雄蝇的能量或体水。可查看[操作与模型边界](unified/README.md)、[同场 75 分钟及对照实测](results/unified/README.md)和[发育与寿命依据](essay.md#community)。下面保留各阶段的独立实验和[旧版观察室](https://megagimen.github.io/Cyber-Fruitfly/classic.html)。
+[雄蝇羽化 4 小时](https://megagimen.github.io/Cyber-Fruitfly/?scene=youngM) · [雌蝇羽化 36 小时](https://megagimen.github.io/Cyber-Fruitfly/?scene=youngF) · [性成熟对照](results/unified/maturation.md)。按启动后切换到对应个体，左侧查看发育激素，右侧查看相关神经读数。
+
+**[打开统一观察室](https://megagimen.github.io/Cyber-Fruitfly/)**，选一个初态，按「启动」。13 个场景共用同一套身体与神经计算。前三项只改变雄蝇的能量或体水。可查看[操作与模型边界](unified/README.md)、[同场 75 分钟及对照实测](results/unified/README.md)和[发育与寿命依据](essay.md#community)。下面保留各阶段的独立实验和[旧版观察室](https://megagimen.github.io/Cyber-Fruitfly/classic.html)。
 
 [自主生存追踪清单](SURVIVAL.md) · [回路与论文依据](essay.md) · [实验记录](results/world/)
 

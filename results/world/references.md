@@ -2,7 +2,7 @@
 
 [实验记录](../../essay.md) · [运行方式](../../observe/WORLD.md) · [全部结果](README.md) · [书目数据](references.json)
 
-按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 277 条，包括 265 份期刊条目、6 份预印本、1 份经评议的预印本、1 份学位论文、4 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
+按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 280 条，包括 268 份期刊条目、6 份预印本、1 份经评议的预印本、1 份学位论文、4 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
 
 题录在 2026 年 12 月按原链接核对，使用了 [PubMed](https://pubmed.ncbi.nlm.nih.gov/)、[Crossref](https://www.crossref.org/)、[DataCite](https://datacite.org/)及学位论文首页。同一论文的网上首发年和卷期年份可能不同。预印本按所引用的版本标注。网站、代码仓库和另列的补充文件可从正文直接打开。此表限于本项目实际引用的资料。
 
@@ -131,7 +131,7 @@
 | 6、9.34 | 持续动机 | [Recurrent Circuitry Sustains Drosophila Courtship Drive While Priming Itself for Satiety](https://doi.org/10.1016/j.cub.2019.08.015) | Zhang SX · 2019 · Current Biology |
 | 6 | 接触化学感受器 | [Contact chemoreceptors mediate male-male repulsion and male-female attraction during Drosophila courtship](https://doi.org/10.1016/j.cell.2012.03.045) | Thistle R · 2012 · Cell |
 | 6 | 鸣唱通路 | [Neuronal control of Drosophila courtship song](https://doi.org/10.1016/j.neuron.2011.01.011) | von Philipsborn AC · 2011 · Neuron |
-| 6、9.33 | Wang 等 | [Neural circuit mechanisms of sexual receptivity in Drosophila females](https://doi.org/10.1038/s41586-020-2972-7) | Wang K · 2020 · Nature |
+| 6、9.33、9.114 | Wang 等 | [Neural circuit mechanisms of sexual receptivity in Drosophila females](https://doi.org/10.1038/s41586-020-2972-7) | Wang K · 2020 · Nature |
 | 6、9.34 | 腹部 Crz 研究 | [A neuropeptide circuit that coordinates sperm transfer and copulation duration in Drosophila](https://doi.org/10.1073/pnas.1218246109) | Tayler TD · 2012 · PNAS |
 | 6 | 持续时间的神经调节 | [Opposing dopaminergic and GABAergic neurons control the duration and persistence of copulation in Drosophila](https://doi.org/10.1016/j.cell.2013.09.055) | Crickmore MA · 2013 · Cell |
 | 6、9.35 | 交配与产卵回路 | [Neural circuitry linking mating and egg laying in Drosophila females](https://doi.org/10.1038/s41586-020-2055-9) | Wang F · 2020 · Nature |
@@ -623,3 +623,11 @@
 |---|---|---|---|
 | 9.113 | Lin 等 | [Comparisons of lifespan and stress resistance between sexes in Drosophila melanogaster](https://doi.org/10.1016/j.heliyon.2023.e18178) | Lin Y · 2023 · Heliyon |
 | 9.113 | 原始数据 V1 | [Comparisons of lifespan and stress resistance between sexes in Drosophila melanogaster](https://doi.org/10.17632/csm8zkywy7.1) | Lin Y-C · 2023 · Mendeley Data, V1 · 数据集 |
+
+## 9.114　性成熟怎样改变求偶和接受
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.114 | Zhang 等，2021 | [Hormonal control of motivational circuitry orchestrates the transition to sexuality in Drosophila](https://doi.org/10.1126/sciadv.abg6926) | Zhang SX · 2021 · Science Advances |
+| 9.114 | Chen 等，2025 | [A hormone-to-neuropeptide pathway inhibits sexual receptivity in immature Drosophila females](https://doi.org/10.1073/pnas.2418481122) | Chen J · 2025 · Proceedings of the National Academy of Sciences |
+| 9.114 | Kim 等，2024 | [Long-term neuropeptide modulation of female sexual drive via the TRP channel in Drosophila melanogaster](https://doi.org/10.1073/pnas.2310841121) | Kim DH · 2024 · Proceedings of the National Academy of Sciences |

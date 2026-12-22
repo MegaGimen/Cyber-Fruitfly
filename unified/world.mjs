@@ -1,3 +1,4 @@
+import { initialize, physiology, modulate } from './maturation.mjs'
 // One 10 ms neural clock, one muscular integration and one resource ledger.
 // Only initial geometry and body states enter this constructor.
 import { Habitat, target } from '../habitat/world.mjs'
@@ -88,7 +89,7 @@ function bind(w, a, initial) {
   }
   a.age = initial.age ?? 345600
   a.lifetime = clockFor(a.sex, a.age, w.draw)
-  a.maturity = a.sex === 'M' ? 172800 : 259200
+  initialize(a)
   a.socialPressure = 0
   a.grasp = 0
   a.stimulus.pixels = []
@@ -159,7 +160,9 @@ function decide(w, a) {
     s = a.stimulus,
     cut = w.light ? w.cut : w.dark
   if (r.tract) r.tract.advance(a, dt, cut)
-  else a.h.satiety = max(clip(1 - a.age / a.maturity), r.engagement.report(a.socialPressure, cut, dt))
+  else a.h.satiety = r.engagement.report(a.socialPressure, cut, dt)
+  physiology(a, dt)
+  modulate(a, dt)
   a.mouthSource = sense(w, a, w.env, dt)
   s.panorama = verticalImage(0, a.panorama, (2 * PI * a.z) / (14 * w.cfg.stripes))
   social(w, a, s)
@@ -186,7 +189,7 @@ function decide(w, a) {
   a.clean.step(b, s, cut, dt)
   if (r.tract) {
     const c = b.banc
-    r.valve.open = c.aperture * clip(a.age / a.maturity)
+    r.valve.open = c.aperture
     r.valve.pulse = c.envelope
     r.valve.extension = c.extrusion
     r.valve.reject.set(c.reject)

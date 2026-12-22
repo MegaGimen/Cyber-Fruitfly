@@ -7,7 +7,7 @@
     "node": ">=24"
   },
   "scripts": {
-    "test:community": "node --max-old-space-size=95 unified/life_test.mjs --check && python3 tools/unified_report.py --check && python3 tools/reference_index.py --check && python3 tools/pair_page.py --community --check && node --max-old-space-size=112 --max-semi-space-size=2 tools/community_check.mjs",
+    "test:community": "node --max-old-space-size=108 unified/maturation_test.mjs --check && node unified/maturation_pairs.mjs --check && python3 tools/maturation_report.py --check && node --max-old-space-size=95 unified/life_test.mjs --check && python3 tools/unified_report.py --check && python3 tools/reference_index.py --check && python3 tools/pair_page.py --community --check && node --max-old-space-size=112 --max-semi-space-size=2 tools/community_check.mjs",
     "prepare:memory": "node tools/map-graph.mjs",
     "test:memory": "node tools/check-map.mjs",
     "build": "python3 observe/build.py && python3 endocrine/bundle.py && python3 learning/bundle.py",

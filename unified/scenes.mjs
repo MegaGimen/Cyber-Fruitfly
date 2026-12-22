@@ -16,6 +16,8 @@ export const presets = [
   ['orchard', '果园相遇', { ...shared, flies: [male, female] }],
   ['hungry', '同一果园 · 饥饿', { ...shared, flies: [{ ...male, energy: 0.3 }, female] }],
   ['thirst', '同一果园 · 口渴', { ...shared, flies: [{ ...male, water: 0.59 }, female] }],
+  ['youngM', '果园 · 雄蝇羽化 4 小时', { ...shared, flies: [{ ...male, age: 4 * 3600 }, female] }],
+  ['youngF', '果园 · 雌蝇羽化 36 小时', { ...shared, flies: [male, { ...female, age: 36 * 3600, ripe: 0 }] }],
   ['court', '近距离相遇', { flies: [male, female], substrates: [soil] }],
   [
     'fruit',
