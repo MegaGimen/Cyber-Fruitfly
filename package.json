@@ -7,6 +7,7 @@
     "node": ">=24"
   },
   "scripts": {
+    "test:antenna": "node --max-old-space-size=114 unified/antenna_assay.mjs --check && node --max-old-space-size=114 unified/arbor_assay.mjs --check && node --max-old-space-size=114 unified/terminal_assay.mjs --check && node --max-old-space-size=114 unified/antenna_room.mjs --point --check && node --max-old-space-size=114 unified/antenna_room.mjs --check && python3 tools/pheromone_report.py --check",
     "test:identity": "node --max-old-space-size=114 unified/driver_assay.mjs --check && node --max-old-space-size=114 unified/candidate_screen.mjs --check && node --max-old-space-size=114 unified/tutu_assay.mjs --check && node --max-old-space-size=132 unified/wing_origin.mjs --check && node --max-old-space-size=126 unified/tarsal_assay.mjs --check && node --max-old-space-size=115 unified/feedback.mjs --check && python3 tools/identity_report.py --check",
     "test:innervation": "node --max-old-space-size=114 unified/path_probe.mjs --check && node --max-old-space-size=115 unified/transmission.mjs --check && node --max-old-space-size=114 unified/wing_trace.mjs --check && python3 tools/native_report.py --check",
     "test:social": "npm run test:innervation && node --max-old-space-size=108 unified/clock_test.mjs && node unified/dispersion.mjs --check && node unified/open_test.mjs --check && node --max-old-space-size=108 unified/rival_test.mjs --check && node --max-old-space-size=100 unified/sight_test.mjs --check && python3 tools/social_report.py --check && python3 tools/transfer_eggs.py --check",

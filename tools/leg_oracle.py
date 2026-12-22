@@ -52,6 +52,11 @@ def evaluate(q, offset):
         j = m.joint(key)
         d.qpos[j.qposadr[0]] = np.clip(v, *j.range)
     mj.mj_forward(m, d)
+    for i, label in enumerate(["left", "right"]):
+        point = 10 * d.geom("antenna_" + label + "_collision").xpos
+        assert np.max(np.abs(point - q["antennae"][i])) < 1e-9
+        if not offset:
+            first.append(point.copy())
     geom = q["geometry"]
     assert [g[0] for g in geom] == glist
     width = 0.0
@@ -75,6 +80,7 @@ p = subprocess.Popen(
 )
 stats = {}
 error = 0
+maxSmell = 0
 for line in p.stdout:
     r = json.loads(line)
     s = stats.setdefault(
@@ -91,7 +97,16 @@ for line in p.stdout:
     )
     s["samples"] += 1
     s["allPairs"] += len(pads) * N
+    first = []
     error = max(error, evaluate(r["a"], 0), evaluate(r["b"], N))
+    for point, dist0 in zip(first, r["distance"]):
+        sphere = d.geom("abdomen_7_collision")
+        real = max(
+            0.0,
+            np.linalg.norm(point - 10 * sphere.xpos)
+            - 10 * m.geom("abdomen_7_collision").size[0],
+        )
+        maxSmell = max(maxSmell, abs(real - dist0))
     dist = np.linalg.norm(sd.geom_xpos[pads, None] - sd.geom_xpos[N:][None, :], axis=2)
     near = dist <= sub.geom_rbound[pads, None] + sub.geom_rbound[N:][None, :] + 0.0005
     matches = {(x, y) for x, y, _ in r["touches"]}
@@ -109,7 +124,8 @@ for line in p.stdout:
             s["maxDiscrepancyMM"] = max(s["maxDiscrepancyMM"], abs(gap))
     assert not matches
 assert p.wait() == 0
-print(stats, error)
+print(stats, error, "smell error in mm", maxSmell)
+assert maxSmell < 1e-9
 assert error < 1e-9
 for s in stats.values():
     assert s["maxDiscrepancyMM"] < 0.002 and s["engine"] > 0
@@ -119,3 +135,13 @@ if "--check" in sys.argv:
     assert report == json.loads(out.read_text())
 else:
     out.write_text(json.dumps(report, indent=2) + "\n")
+
+p = repo / "results/unified/antenna/geometric.json"
+antenna = dict(
+    measurements=2 * sum(row["samples"] for row in stats.values()),
+    maxErrorMM=float(maxSmell),
+)
+if "--check" in sys.argv:
+    assert antenna == json.loads(p.read_text())
+else:
+    p.write_text(json.dumps(antenna, indent=2) + "\n")

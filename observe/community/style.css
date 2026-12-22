@@ -592,3 +592,5 @@ body.minimal #mapbox {
 #signals.voltage .meter {background:linear-gradient(to right,#f8e6d1 49.5%,#5c5da1 49.5% 50.5%,#eae6ff 50.5%)}
 #signals.voltage .meter i {transform-origin:left}
 @media (max-width:530px){#channel{font-size:10px; padding:2px;}}
+
+#history button[aria-current=time] {color:white; background:#116054}

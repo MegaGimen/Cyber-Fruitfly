@@ -4,6 +4,8 @@
 
 点击「启动」，用「事件」定位雄蝇 1 的 AN05B023a 首次放电。A 组在 1.97 秒窗口记录到该事件。方向键逐帧检查右前足接触和 PPN1 膜电位。四组场景只保存初始位置、朝向和随机状态。C、D 没有出现下游放电。已接入的是候选接触抑制通路，自主扑击仍未复现。
 
+[双侧嗅觉复验](results/unified/antenna/README.md)已接入同一观察室。左侧分别显示两根触角的 cVA 估计诱发频率，右侧可查看 il3LN6 在两侧的局部输出。点击「事件」可在已经计算的帧之间来回跳转。该分支未通过双侧气味定位与自主攻击验证。[复算方法](unified/ANTENNA.md)
+
 **[雄性社交全图初次复验](results/unified/native/README.md)** 已撤下人工扑击模型。多只同场首次加载约 48 MiB 连接数据，须通过 HTTP 提供完整 docs 目录。可以在[双雄观察室](https://megagimen.github.io/Cyber-Fruitfly/?scene=rivals)查看放电。尚未复现自主扑击。其他行为仍含局部功能模型。
 
 [果园子代分养](https://megagimen.github.io/Cyber-Fruitfly/?scene=founders) · [双雄](https://megagimen.github.io/Cyber-Fruitfly/?scene=rivals) · [历史暴露对照（暂无慢适应）](https://megagimen.github.io/Cyber-Fruitfly/?scene=familiar) · [两雄一雌](https://megagimen.github.io/Cyber-Fruitfly/?scene=trio) · [旧版生活史与失败记录](results/unified/social/README.md)

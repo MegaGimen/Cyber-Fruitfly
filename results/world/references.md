@@ -2,7 +2,7 @@
 
 [实验记录](../../essay.md) · [运行方式](../../observe/WORLD.md) · [全部结果](README.md) · [书目数据](references.json)
 
-按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 296 条，包括 283 份期刊条目、7 份预印本、1 份经评议的预印本、1 份学位论文、4 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
+按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 307 条，包括 294 份期刊条目、7 份预印本、1 份经评议的预印本、1 份学位论文、4 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
 
 题录在 2026 年 12 月按原链接核对，使用了 [PubMed](https://pubmed.ncbi.nlm.nih.gov/)、[Crossref](https://www.crossref.org/)、[DataCite](https://datacite.org/)及学位论文首页。同一论文的网上首发年和卷期年份可能不同。预印本按所引用的版本标注。网站、代码仓库和另列的补充文件可从正文直接打开。此表限于本项目实际引用的资料。
 
@@ -71,7 +71,7 @@
 
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
-| 4.1、9.19 | 双侧嗅觉实验 | [Asymmetric neurotransmitter release enables rapid odour lateralization in Drosophila](https://doi.org/10.1038/nature11747) | Gaudry Q · 2012 · Nature |
+| 4.1、9.19、9.126 | 双侧嗅觉实验 | [Asymmetric neurotransmitter release enables rapid odour lateralization in Drosophila](https://doi.org/10.1038/nature11747) | Gaudry Q · 2012 · Nature |
 | 4.1、9.29、9.58 | 下行神经元记录 | [Neural circuit mechanisms for steering control in walking Drosophila](https://doi.org/10.7554/elife.102230) | Rayshubskiy A · 2025 · eLife |
 
 ## 4.2　加入风以后
@@ -677,3 +677,29 @@
 | 9.122 | Kallman 等 | [Excitation and inhibition onto central courtship neurons biases Drosophila mate choice](https://doi.org/10.7554/elife.11188) | Kallman BR · 2015 · Elife |
 | 9.122 | Andrews 等 | [Octopamine neuromodulation regulates Gr32a-linked aggression and courtship pathways in Drosophila males](https://doi.org/10.1371/journal.pgen.1004356) | Andrews JC · 2014 · PLoS Genet |
 | 9.122 | Ng 等图 7 | [Amplification of Drosophila Olfactory Responses by a DEG/ENaC Channel](https://doi.org/10.1016/j.neuron.2019.08.041) | Ng R · 2019 · Neuron |
+
+## 9.124　同伴腹端到两根触角
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.124 | Laughlin 等 | [Activation of pheromone-sensitive neurons is mediated by conformational activation of pheromone-binding protein](https://doi.org/10.1016/j.cell.2008.04.046) | Laughlin JD · 2008 · Cell |
+| 9.124、9.125 | Taisz 等 | [Generating parallel representations of position and identity in the olfactory system](https://doi.org/10.1016/j.cell.2023.04.038) | Taisz I · 2023 · Cell |
+| 9.124 | Li 等 | [Requirement for Drosophila SNMP1 for rapid activation and termination of pheromone-induced activity](https://doi.org/10.1371/journal.pgen.1004600) | Li Z · 2014 · PLoS Genet |
+| 9.124 | 早期受器研究 | [Receptors and neurons for fly odors in Drosophila](https://doi.org/10.1016/j.cub.2007.02.043) | van der Goes van Naters W · 2007 · Curr Biol |
+| 9.124 | Pitts 等 | [Odorant Responses and Courtship Behaviors Influenced by at4 Neurons in Drosophila](https://doi.org/10.1371/journal.pone.0162761) | Pitts S · 2016 · PLoS One |
+| 9.124 | Zhang 等 | [Targeted deletion of olfactory receptors in D. melanogaster via CRISPR/Cas9-mediated LexA knock-in](https://doi.org/10.1080/01677063.2024.2426014) | Zhang R · 2024 · J Neurogenet |
+
+## 9.125　一颗神经元内的左右分区
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.125 | Schenk 与 Gaudry | [Nonspiking Interneurons in the Drosophila Antennal Lobe Exhibit Spatially Restricted Activity](https://doi.org/10.1523/eneuro.0109-22.2022) | Schenk JE · 2023 · eNeuro |
+| 9.125 | Agarwal 与 Isacoff | [Specializations of a pheromonal glomerulus in the Drosophila olfactory system](https://doi.org/10.1152/jn.00591.2010) | Agarwal G · 2011 · J Neurophysiol |
+| 9.125 | Gruber 等 | [The unique synaptic circuitry of specialized olfactory glomeruli in Drosophila melanogaster](https://doi.org/10.7554/elife.88824) | Gruber L · 2025 · Elife |
+
+## 9.126　传导、耗竭和电缆对照
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.126 | Nagel 等 | [Synaptic and circuit mechanisms promoting broadband transmission of olfactory stimulus dynamics](https://doi.org/10.1038/nn.3895) | Nagel KI · 2015 · Nat Neurosci |
+| 9.126 | Tobin 等 | [Wiring variations that enable and constrain neural computation in a sensory microcircuit](https://doi.org/10.7554/elife.24838) | Tobin WF · 2017 · Elife |

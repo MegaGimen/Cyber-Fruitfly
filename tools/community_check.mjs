@@ -14,6 +14,9 @@ const assets = JSON.parse(doc.split('<script>window.assets=')[1].split('</script
 const js = gunzipSync(Buffer.from(assets.worker, 'base64')).toString()
 for (const forbidden of [
   'competition.json',
+  'ArchivedAntennae',
+  'archiveOdor',
+  'terminal_assay',
   'results/unified',
   'setTimeout(',
   'fetch(',
@@ -23,6 +26,7 @@ for (const forbidden of [
   assert.ok(!js.includes(forbidden), forbidden)
 const read = async (file) => JSON.parse(await get('results/unified/' + file + '.json'))
 const reference = (await read('social/competition')).rows
+const antenna = (await read('antenna/local_room')).rows
 const tarsal = await read('identity/tarsal')
 const matched = (await read('identity/rivals')).rows
 const controls = ['orchard', 'hungry', 'thirst'].map(setup)
@@ -190,6 +194,29 @@ for (const [id] of presets) {
     const birth = model.frames.find((q) => q?.live)
     if (birth) assert.ok(birth.ms > 18 * 3600 * 1000)
   }
+  if (['rivals', 'familiar', 'trio'].includes(id) || id.startsWith('contact')) {
+    const entry = antenna.find((r) => r.arm === id)
+    assert.ok(entry)
+    const last = Math.min(300, f.ms / 10)
+    for (const [i, fly] of entry.flies.entries()) {
+      let varied = false
+      for (let k = 1; k <= last; k++) {
+        const sample = model.frames[k].flies[i]
+        assert.deepEqual(
+          sample.body.slice(8, 10).map((x) => +(x * 50).toFixed(6)),
+          fly.trace[k - 1],
+        )
+        if (sample.body[8] !== sample.body[9]) varied = true
+      }
+      assert.ok(varied)
+      const spikes = model.frames[last].flies[i].nativeSpikes
+      if (last === 300) {
+        for (const [k, v] of Object.entries(spikes)) assert.equal(v, fly.counts[k], id + ' ' + k)
+      }
+      for (const key of ['il3LN6_L', 'il3LN6_R']) assert.ok(spikes[key] > 0)
+      assert.ok(message.log.some((e) => e.subject === i && e.label.includes('il3LN6')))
+    }
+  }
   if (['rivals', 'familiar', 'trio'].includes(id)) {
     const test = matched.find((q) => q.arm === id)
     const at = Math.min(3000, f.ms)
@@ -208,6 +235,13 @@ for (const [id] of presets) {
     const sample = model.frames[300]
     const rows = tarsal.rows.filter((q) => q.seed === setup(id).seed)
     assert.equal(rows.length, 2)
+    const history = message.log.slice()
+    const first = history.find((v) => v.label.includes('il3LN6'))
+    assert.ok(first)
+    send({ seek: first.index })
+    assert.deepEqual(message.log, history)
+    assert.ok(message.log.some((e) => e.index > first.index))
+    send({ seek: model.current })
     for (const row of rows) {
       const spikes = sample.flies[row.index].nativeSpikes
       for (const [key, num] of Object.entries(row.results[0].counts)) assert.equal(spikes[key], num)

@@ -1,3 +1,4 @@
+import { archiveOdor } from './archive_odor.mjs'
 import { Community } from './world.mjs'
 import { setup } from './scenes.mjs'
 import { graph } from './native_node.mjs'
@@ -41,7 +42,7 @@ function run(seed, arm) {
       assert.ok(
         f.x <= b.left - 0.86 || f.x >= b.right + 0.86 || f.y <= b.bottom - 0.86 || f.y >= b.top + 0.86,
       )
-  const w = new Community({ ...config, seed })
+  const w = archiveOdor(new Community({ ...config, seed }))
   for (const c of [w.cut, w.dark]) c[arm] = true
 
   const trace = [],

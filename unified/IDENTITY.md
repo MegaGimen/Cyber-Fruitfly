@@ -27,7 +27,7 @@ python3 tools/identity_report.py
 python3 tools/pair_page.py --community
 ```
 
-全图使用已追踪子图，读数表只挑选要显示的细胞。历史翅肌输入用 `legacy` 参数关闭后来新增的 7-T 电流，和 abbb3e2 保持同口径。其他条件使用当前输入。没有把旧版的人工 CAP 或 MAP 控制器带回试验。tarsal_assay 和 feedback 独立捕获相同场景，其中一次无干预重放必须逐组匹配现场放电。干预只作用于离线原始图副本。对需要恢复的长任务可设置 CYBER_FEEDBACK_PROGRESS 为可写的临时文件路径，重试用同一份代码、同一份输入加 `--resume`。
+全图使用已追踪子图，读数表只挑选要显示的细胞。历史翅肌输入用 `legacy` 参数关闭后来新增的 7-T 电流，和 abbb3e2 保持同口径。本页电流记录使用 8dac804 的输入。[当前嗅觉输入](ANTENNA.md)另行复验。没有把旧版的人工 CAP 或 MAP 控制器带回试验。tarsal_assay 和 feedback 独立捕获相同场景，其中一次无干预重放必须逐组匹配现场放电。干预只作用于离线原始图副本。对需要恢复的长任务可设置 CYBER_FEEDBACK_PROGRESS 为可写的临时文件路径，重试用同一份代码、同一份输入加 `--resume`。
 
 ## 核对解剖与实验来源
 

@@ -1,11 +1,10 @@
-import body from '../fly-brain/public/data/bodymap.json' with { type: 'json' }
+import { archiveOdor } from './archive_odor.mjs'
 import { graph } from './native_node.mjs'
 import { Community } from './world.mjs'
 import { setup } from './scenes.mjs'
-import { NerveCord } from '../observe/world/cns.mjs'
 import assert from 'node:assert/strict'
 export function capture(config = setup('rivals'), windows = 30, { legacy = false } = {}) {
-  const room = new Community(config)
+  const room = archiveOdor(new Community(config))
   // Reproduce the published pre-7T control without changing the new room.
   if (legacy) room.cut.no7T = room.dark.no7T = true
   const frames = []
@@ -13,8 +12,6 @@ export function capture(config = setup('rivals'), windows = 30, { legacy = false
   let initial
   // Capture pre-step phase offsets and all external current changes without
   // copying the entire CNS for every window.
-  a.rival.core = new NerveCord(graph, 0.275, 2000, 0.15)
-  a.rival.photo = new Float32Array(body.eyes.reduce((s, e) => s + e.idx.length, 0))
   const core = a.rival.core
   const original = core.advance.bind(core)
   const previous = new Float32Array(graph.n)

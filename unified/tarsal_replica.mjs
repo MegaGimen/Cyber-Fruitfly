@@ -1,9 +1,9 @@
+import { archiveOdor } from './archive_odor.mjs'
 // Offline replay of *identical* afferent currents. Removing a projection
 // must not modify receptor currents, posture, or other edges.
 import { graph } from './native_node.mjs'
 import { NerveCord } from '../observe/world/cns.mjs'
 import { groups } from './rivals.mjs'
-import body from '../fly-brain/public/data/bodymap.json' with { type: 'json' }
 import { Community } from './world.mjs'
 import { setup } from './scenes.mjs'
 import assert from 'node:assert/strict'
@@ -36,11 +36,10 @@ function collect([seed, d, theta], name = 'trio') {
     a.x = ((j ? 1 : -1) * d) / 2 - (name === 'trio' ? Math.max(0, d / 2 - 2) : 0)
     a.yaw += theta
   }
-  const w = new Community(scene),
+  const w = archiveOdor(new Community(scene)),
     records = []
   for (const a of w.flies.slice(0, 2)) {
-    const n = (a.rival.core = fresh())
-    a.rival.photo = new Float32Array(body.eyes.reduce((s, q) => s + q.idx.length, 0))
+    const n = a.rival.core
     const run = n.advance.bind(n)
     const observed = { frames: [], contacts: [], initial: null }
     const before = new Float32Array(n.current.length)

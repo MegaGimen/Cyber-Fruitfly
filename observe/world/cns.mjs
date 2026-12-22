@@ -220,9 +220,16 @@ export class NerveCord {
           w *= remaining
         }
         if (!w) continue
-        events += ptr[src + 1] - ptr[src]
-        for (let z = ptr[src], end = ptr[src + 1]; z < end; z++) {
-          const packed = links[z],
+        // A cell with reconstructed local arbors may distribute its
+        // anatomical contacts across multiple release sites. All other
+        // emitters share the original, read-only CSR without copying it.
+        const local = graph.arbors?.[src]
+        const start = local ? 0 : ptr[src]
+        const end = local ? local.length : ptr[src + 1]
+        const row = local ?? links
+        events += end - start
+        for (let z = start; z < end; z++) {
+          const packed = row[z],
             id = packed & Mask
           this.settle(id, now)
           if (!refractory[id] && !silent[id]) {

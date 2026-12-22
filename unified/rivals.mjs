@@ -1,3 +1,6 @@
+import { arbors, withCompartments } from './arbors.mjs'
+import { Antennae, territory } from './antenna.mjs'
+import sensory from './antenna_ids.json' with { type: 'json' }
 import { signals } from './nerve_readout.mjs'
 // No behavioral decoder. The only output to the body is the activity of
 // the mapped wing motor pools. Readouts are passive, including Tk and AIP.
@@ -19,13 +22,15 @@ atlas.ids.LgAG1 = ['1L', '1R', '2L', '2R', '3L', '3R'].flatMap((side) => feet.id
 const eye = body.eyes.flatMap((v) =>
   v.idx.map((id, i) => [id, min(179, max(0, Math.floor((v.az[i] + 180) / 2))), v.el[i]]),
 )
+export const readout = { ...groups, ...territory, ...arbors }
+const expected = { ...atlas.ids, ...sensory.ids }
 let graph
 export function installGraph(g) {
   if (g.n !== 165122 || g.edges !== 25563197 || g.contacts !== 124025046)
     throw Error('MaleCNS 数据版本不一致')
-  for (const [k, rows] of Object.entries(groups))
+  for (const [k, rows] of Object.entries({ ...groups, ...territory }))
     rows.forEach((i, j) => {
-      if (g.ids[i] !== atlas.ids[k][j]) throw Error('MaleCNS 细胞序号不符')
+      if (g.ids[i] !== expected[k][j]) throw Error('MaleCNS 细胞序号不符')
     })
   for (const i of [
     ...groups.ORN_DA1,
@@ -37,16 +42,13 @@ export function installGraph(g) {
     if (!g.sensory[i] || g.motor[i]) throw Error('感觉输入标注错误')
   for (const i of [...groups.left, ...groups.right]) if (!g.motor[i]) throw Error('翅肌神经元标注错误')
   for (const [k, , count] of signals)
-    if (groups[k]?.length !== count) throw Error('读数细胞数与连接表不一致 ' + k)
-  graph = g
+    if (readout[k]?.length !== count) throw Error('读数细胞数与连接表不一致 ' + k)
+  graph = withCompartments(g)
 }
 export function initializeRival(a, initial) {
   const source = Number(a.sex === 'M')
   a.coat = { cva: initial.cva ?? source, tricosene: initial.tricosene ?? source }
-  a.rival = { core: null, left: 0, right: 0, counts: {}, sum: {}, steps: 0 }
-}
-export function sampleRival(s, coat, d) {
-  s.cva += coat.cva * exp(-d / 4)
+  a.rival = { nose: new Antennae(), core: null, left: 0, right: 0, counts: {}, sum: {}, steps: 0 }
 }
 const measured = [
   'ORN_DA1',
@@ -82,10 +84,7 @@ export function rivalry(a, s, dt, cut, light, peers) {
   }
   const n = r.core
   for (const name of measured) for (const i of groups[name]) n.silent[i] = Number(!!cut[name])
-  // Effective receptor currents, not measured concentrations or conductances.
-  const c = cut.cVA || cut.smell ? 0 : s.cva
-  inject(n, groups.ORN_DA1, cut.Or67d ? 0 : (25 * c) / (0.24 + c))
-  inject(n, groups.ORN_DL3, cut.Or65a ? 0 : (25 * c) / (0.2 + c))
+  r.nose.drive(n, dt, cut)
   // Candidate 7-T input (Tastekin et al., Fig. 3 and 5). A receptor
   // current can be delivered only for a physically touched leg, never
   // directly to the ascending interneuron, P1 or a motor/decision pool.
@@ -114,6 +113,13 @@ export function rivalry(a, s, dt, cut, light, peers) {
     r.counts[name] = count
     r.sum[name] = (r.sum[name] ?? 0) + count
   }
+  for (const [key] of signals)
+    if (territory[key] || arbors[key]) {
+      let count = 0
+      for (const i of readout[key]) if (i < n.graph.n) count += n.spikes[i]
+      r.counts[key] = count
+      if (n.graph.arbors) r.sum[key] = (r.sum[key] ?? 0) + count
+    }
   // First-order muscle activation at the existing wing-unfold actuator.
   for (const side of ['left', 'right']) {
     const drive = clip(r.counts[side] / groups[side].length)

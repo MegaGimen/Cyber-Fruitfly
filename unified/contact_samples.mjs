@@ -2,12 +2,14 @@
 import './native_node.mjs'
 import { Community } from './world.mjs'
 import { setup } from './scenes.mjs'
+import { distance } from './antenna.mjs'
 import { place, overlap } from './leg_surface.mjs'
 import { skinPose } from './skin_pose.mjs'
 import assert from 'node:assert/strict'
 const room = new Community(setup('rivals'))
 const [a, b] = room.flies
 const pack = (r) => ({
+  antennae: [r.left.toArray(), r.right.toArray()],
   angles: r.angles,
   root: r.transforms[0].x.toArray(),
   rotation: r.transforms[0].q.toArray(),
@@ -23,7 +25,15 @@ function emit(id, x, y) {
         touches.some((t) => t[2] === j),
         !!a.stimulus.coating[j],
       )
-  console.log(JSON.stringify({ id, a: pack(x), b: pack(y), touches }))
+  console.log(
+    JSON.stringify({
+      id,
+      a: pack(x),
+      b: pack(y),
+      touches,
+      distance: [distance(x.left, y.abdomen), distance(x.right, y.abdomen)],
+    }),
+  )
 }
 for (let i = 0; i < 120; i++) {
   room.step()

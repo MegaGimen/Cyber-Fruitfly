@@ -1,6 +1,7 @@
 // Forward kinematics for chemical contact only. Nothing here drives the body.
 // Same local transforms, joint bounds and stance phases as observe/body.mjs.
 import { Vector3, Quaternion } from './rig_math.mjs'
+import locators from './antenna_pose.json' with { type: 'json' }
 import gait from '../fly-brain/public/body/gait.json' with { type: 'json' }
 import geometry from './contact_geometry.json' with { type: 'json' }
 import { skinPose } from './skin_pose.mjs'
@@ -20,6 +21,9 @@ const spec = geometry.nodes.map((row) => ({
     rot: quat(rot),
   })),
 }))
+const head = spec.findIndex((s) => s.name === 'head')
+const left = vector(locators.left),
+  right = vector(locators.right)
 const rest = Object.fromEntries(spec.flatMap((b) => b.joints.map((j) => [j.key, j.rest])))
 function build() {
   const surfaces = [],
@@ -43,7 +47,16 @@ function build() {
     })
     return { shapes, q: new Quaternion(), x: new Vector3() }
   })
-  return { surfaces, pads, transforms, angles: {}, temp: new Quaternion() }
+  return {
+    left: new Vector3(),
+    right: new Vector3(),
+    abdomen: surfaces.find((s) => s.name === 'abdomen_7_collision'),
+    surfaces,
+    pads,
+    transforms,
+    angles: {},
+    temp: new Quaternion(),
+  }
 }
 function angles(p, t, a, air) {
   for (let l = 0; l < 6; l++) {
@@ -101,6 +114,9 @@ export function place(p, t, rig = build()) {
       if (g.axis) g.axis.set(0, 0, g.size[1]).applyQuaternion(g.rotation)
     }
   }
+  const h = rig.transforms[head]
+  rig.left.copy(left).applyQuaternion(h.q).add(h.x)
+  rig.right.copy(right).applyQuaternion(h.q).add(h.x)
   return rig
 }
 function inside(u, s, rad) {

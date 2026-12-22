@@ -1,5 +1,5 @@
 import { prepareLegs, legContact } from './leg_surface.mjs'
-import { initializeRival, sampleRival, rivalry } from './rivals.mjs'
+import { initializeRival, rivalry } from './rivals.mjs'
 import { radius } from '../habitat/mechanics.mjs'
 import { initialize, physiology, modulate } from './maturation.mjs'
 // One 10 ms neural clock, one muscular integration and one resource ledger.
@@ -108,6 +108,8 @@ function social(w, a, s) {
   s.sound = s.vibration = 0
   a.radius.fill(0)
   s.cva = s.tricosene = 0
+  const nose = a.rival.nose
+  nose.reset()
   s.coating ??= new Float64Array(6)
   s.coating.fill(0)
   s.sites ??= []
@@ -124,7 +126,7 @@ function social(w, a, s) {
       const f = hit(a.x, a.y, dx, dy, box)
       return f > 0 && f < 1 && a.z + 1.3 + f * dz < box.height
     })
-    sampleRival(s, b.coat, d)
+    nose.sample(a.cuticle, b.cuticle, b.coat, d)
     if (!blocked && b.coat.tricosene > 0 && a.cuticle && b.cuticle)
       legContact(a.cuticle, b.cuticle, s.coating, b.coat.tricosene, s.sites)
     s.social += b.plume * exp(-d / 11)
@@ -151,6 +153,7 @@ function social(w, a, s) {
     }
     angular = max(angular, deg)
   }
+  s.cva = nose.level
   s.tricosene = max(...s.coating)
   const r = a.reproductive
   const area = (1 - Math.sqrt(1 - ((radius * sin((angular * PI) / 180)) / 1.32) ** 2)) / 2

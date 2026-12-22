@@ -1,5 +1,5 @@
 import { membrane, signals, feet } from './nerve_readout.mjs'
-import { groups } from './rivals.mjs'
+import { readout as groups } from './rivals.mjs'
 import { skinPose } from './skin_pose.mjs'
 import { Community } from './world.mjs'
 import { setup } from './scenes.mjs'
@@ -33,7 +33,8 @@ function snapshot(a) {
       a.h.itp ?? 0,
       a.sleep.pressure,
       a.maturation.jh ?? a.maturation.e20,
-      a.stimulus.cva ?? 0,
+      (a.rival.nose.left ?? 0) / 50,
+      (a.rival.nose.right ?? 0) / 50,
       a.stimulus.tricosene ?? 0,
     ],
     neural: [
@@ -132,7 +133,7 @@ export class Record {
       first: this.first,
       cursor: this.current,
       frame: this.frame,
-      log: this.log.filter((r) => r.index <= this.current),
+      log: this.log.slice(),
     }
   }
   next() {
@@ -170,6 +171,11 @@ export class Record {
       if (!a.alive && b.alive) event(name + ' 生命结束')
       for (const site of a.sites)
         if (!b.sites.some((q) => q.leg === site.leg)) event(name + ' ' + feet[site.leg] + ' 接触 7-T', i)
+      for (const side of ['L', 'R']) {
+        const key = 'il3LN6_' + side
+        if (a.nativeSpikes[key] && !b.nativeSpikes[key])
+          event(name + ' il3LN6 ' + (side === 'L' ? '左' : '右') + '侧首次局部输出', i)
+      }
       for (const key of [
         'LgAG1',
         'AN05B023a',

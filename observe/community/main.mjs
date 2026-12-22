@@ -23,7 +23,8 @@ const ids = [
   'ITP',
   '睡眠压力',
   'JHB3',
-  '触角 cVA',
+  '左触角 cVA',
+  '右触角 cVA',
   '足部 7-T',
 ]
 const neurons = [
@@ -44,9 +45,13 @@ const neurons = [
   ...signals.map((v) => v[1]),
 ]
 function meters(id, names) {
-  const rows = names.map((name) => {
+  const rows = names.map((name, i) => {
     const row = document.createElement('div')
     row.innerHTML = '<div class="row"><span>' + name + '</span><b>—</b></div><div class="meter"><i></i></div>'
+    if (id === 'phys' && (i === 8 || i === 9))
+      row.title = '按触角到同伴腹端的距离估计单个受器每秒增加的放电数'
+    if (name.startsWith('il3LN6'))
+      row.title = '同一对神经元在该侧 DA1 分区的局部释放事件。电位模式显示局部模型电位。'
     $(id).append(row)
     return [row.querySelector('b'), row.querySelector('i')]
   })
@@ -64,7 +69,9 @@ function meters(id, names) {
               ? x + ' 次'
               : id === 'phys' && i < 2
                 ? (x * 100).toFixed(1) + '%'
-                : x.toFixed(3)
+                : id === 'phys' && (i === 8 || i === 9)
+                  ? (x * 50).toFixed(2) + ' Hz'
+                  : x.toFixed(3)
       if (el.textContent !== title) {
         el.textContent = title
         const delta = potential ? Math.max(-1, Math.min(1, (x + 52) / 7)) : 0
@@ -332,6 +339,7 @@ async function init() {
   $('fly').onchange = () => {
     selected = Number($('fly').value)
     show()
+    $('fly').blur()
   }
   $('reset').onclick = reset
   $('start').onclick = () => {
@@ -386,6 +394,7 @@ function events() {
   for (const item of series.log) {
     const b = document.createElement('button')
     b.textContent = when(item.ms) + '　' + item.label
+    if (item.index === series.cursor) b.setAttribute('aria-current', 'time')
     b.disabled = item.index < series.first
     b.onclick = () => {
       if (item.subject != null) selected = item.subject

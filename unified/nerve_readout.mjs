@@ -2,6 +2,12 @@
 // male connectome. No value from this file is sent back into the simulation.
 export const signals = [
   ['DA1_lPN', 'DA1 lPN', 13],
+  ['DA1_lPN_L', 'lPN 左', 7],
+  ['DA1_lPN_R', 'lPN 右', 6],
+  ['il3LN6_L', 'il3LN6 左局部', 2],
+  ['il3LN6_R', 'il3LN6 右局部', 2],
+  ['M_lvPNm45', 'lvPN m45', 7],
+  ['M_lvPNm43', 'lvPN m43', 4],
   ['DL3_lPN', 'DL3 lPN', 11],
   ['LgAG1', 'LgAG1', 25],
   ['AN05B023a', 'AN05B023a', 2],
