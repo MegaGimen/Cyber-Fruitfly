@@ -397,7 +397,7 @@
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
 | 9.24 | 离子转运肽 ITP | [The thirsty fly: Ion transport peptide (ITP) is a novel endocrine regulator of water homeostasis in Drosophila](https://doi.org/10.1371/journal.pgen.1007618) | Gáliková M · 2018 · PLoS Genet |
-| 9.24、9.104 | 高糖和饮水实验 | [Sugar-Induced Obesity and Insulin Resistance Are Uncoupled from Shortened Survival in Drosophila](https://doi.org/10.1016/j.cmet.2020.02.016) | van Dam E · 2020 · Cell Metab |
+| 9.24、9.104、9.110 | 高糖和饮水实验 | [Sugar-Induced Obesity and Insulin Resistance Are Uncoupled from Shortened Survival in Drosophila](https://doi.org/10.1016/j.cmet.2020.02.016) | van Dam E · 2020 · Cell Metab |
 | 9.24 | NPFR 和雄性觅水研究 | [A Single NPFR Neuropeptide F Receptor Neuron That Regulates Thirst Behaviors in Drosophila](https://doi.org/10.1523/eneuro.0259-25.2025) | Orozco Ramirez D · 2025 · eNeuro |
 
 ## 9.26　分区清洁的长时近似
@@ -607,4 +607,4 @@
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
 | 9.104 | 干燥失水综述 | [Eco‐genetics of desiccation resistance in Drosophila](https://doi.org/10.1111/brv.12709) | Wang Y · 2021 · Biological Reviews |
-| 9.104 | 营养选择研究 | [Geometry of compensatory feeding and water consumption in Drosophila melanogaster](https://doi.org/10.1242/jeb.066860) | Fanson BG · 2012 · Journal of Experimental Biology |
+| 9.104、9.110 | 营养选择研究 | [Geometry of compensatory feeding and water consumption in Drosophila melanogaster](https://doi.org/10.1242/jeb.066860) | Fanson BG · 2012 · Journal of Experimental Biology |

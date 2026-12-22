@@ -1,0 +1,3830 @@
+[
+  {
+    "batch": "cohort",
+    "id": "1-01-noFood",
+    "fly": 1,
+    "layout": 1,
+    "control": "noFood",
+    "alive": false,
+    "drinks": 15,
+    "old": false,
+    "originalErrors": [
+      "energy",
+      "short",
+      "food",
+      "sleepWake",
+      "replenishment"
+    ],
+    "pass": false,
+    "errors": [
+      "energy",
+      "short",
+      "food",
+      "sleepWake",
+      "replenishment",
+      "energyChallenge",
+      "waterRecovery",
+      "energyRecovery",
+      "depleted"
+    ],
+    "minWater": 0.718308313802859,
+    "water": 0.783850699260931,
+    "energy": 0,
+    "demand": {
+      "basal": 0.20614174470871738,
+      "startingEnergy": 0.6117466301494278,
+      "evaporated": 195.2659992484969,
+      "usableWater": 178.4355227943743
+    },
+    "daily": [
+      {
+        "water": 8,
+        "energy": 0,
+        "foodWater": 0,
+        "pure": 228.80101310603538,
+        "firstWater": 300,
+        "firstEnergy": null
+      },
+      {
+        "water": 0,
+        "energy": 0,
+        "foodWater": 0,
+        "pure": 0,
+        "firstWater": null,
+        "firstEnergy": null
+      }
+    ]
+  },
+  {
+    "batch": "cohort",
+    "id": "1-01-noWater",
+    "fly": 1,
+    "layout": 1,
+    "control": "noWater",
+    "alive": false,
+    "drinks": 0,
+    "old": false,
+    "originalErrors": [
+      "water",
+      "short",
+      "waterSessions",
+      "replenishment"
+    ],
+    "pass": false,
+    "errors": [
+      "water",
+      "short",
+      "replenishment",
+      "waterRecovery",
+      "energyRecovery",
+      "waterFloor"
+    ],
+    "minWater": 0.4700001913989328,
+    "water": 0.4699998787756814,
+    "energy": 0.23284238402258697,
+    "demand": {
+      "basal": 0.7432959368161616,
+      "startingEnergy": 0.6117466301494278,
+      "evaporated": 438.40102158981716,
+      "usableWater": 178.4355227943743
+    },
+    "daily": [
+      {
+        "water": 4,
+        "energy": 4,
+        "foodWater": 259.96541999998465,
+        "pure": 0,
+        "firstWater": 6300,
+        "firstEnergy": 6300
+      },
+      {
+        "water": 0,
+        "energy": 0,
+        "foodWater": 0,
+        "pure": 0,
+        "firstWater": null,
+        "firstEnergy": null
+      }
+    ]
+  },
+  {
+    "batch": "cohort",
+    "id": "1-01-sweetOnly",
+    "fly": 1,
+    "layout": 1,
+    "control": "sweetOnly",
+    "alive": false,
+    "drinks": 1,
+    "old": false,
+    "originalErrors": [
+      "energy",
+      "short",
+      "waterSessions",
+      "sleepWake",
+      "replenishment"
+    ],
+    "pass": false,
+    "errors": [
+      "energy",
+      "short",
+      "sleepWake",
+      "replenishment",
+      "energyChallenge",
+      "waterRecovery",
+      "energyRecovery",
+      "depleted"
+    ],
+    "minWater": 0.7263108646889977,
+    "water": 0.7263108152407453,
+    "energy": 0,
+    "demand": {
+      "basal": 0.20887586648599699,
+      "startingEnergy": 0.6117466301494278,
+      "evaporated": 191.58811898168395,
+      "usableWater": 178.4355227943743
+    },
+    "daily": [
+      {
+        "water": 2,
+        "energy": 0,
+        "foodWater": 2032.4569199999578,
+        "pure": 93.39429202298,
+        "firstWater": 300,
+        "firstEnergy": null
+      },
+      {
+        "water": 0,
+        "energy": 0,
+        "foodWater": 0,
+        "pure": 0,
+        "firstWater": null,
+        "firstEnergy": null
+      }
+    ]
+  },
+  {
+    "batch": "cohort",
+    "id": "2-01-noFood",
+    "fly": 1,
+    "layout": 2,
+    "control": "noFood",
+    "alive": false,
+    "drinks": 6,
+    "old": false,
+    "originalErrors": [
+      "energy",
+      "short",
+      "food",
+      "sleepWake",
+      "replenishment"
+    ],
+    "pass": false,
+    "errors": [
+      "energy",
+      "short",
+      "food",
+      "sleepWake",
+      "replenishment",
+      "energyChallenge",
+      "waterRecovery",
+      "energyRecovery",
+      "depleted"
+    ],
+    "minWater": 0.670523147056014,
+    "water": 0.6705228681533982,
+    "energy": 0,
+    "demand": {
+      "basal": 0.2000383043677765,
+      "startingEnergy": 0.5960267655295319,
+      "evaporated": 196.85755751438373,
+      "usableWater": 161.89955444866794
+    },
+    "daily": [
+      {
+        "water": 3,
+        "energy": 0,
+        "foodWater": 0,
+        "pure": 165.29786736596395,
+        "firstWater": 300,
+        "firstEnergy": null
+      },
+      {
+        "water": 0,
+        "energy": 0,
+        "foodWater": 0,
+        "pure": 0,
+        "firstWater": null,
+        "firstEnergy": null
+      }
+    ]
+  },
+  {
+    "batch": "cohort",
+    "id": "2-01-noWater",
+    "fly": 1,
+    "layout": 2,
+    "control": "noWater",
+    "alive": true,
+    "drinks": 0,
+    "old": false,
+    "originalErrors": [
+      "waterSessions"
+    ],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.5474661213010715,
+    "water": 0.6155876439463897,
+    "energy": 0.390275609546436,
+    "demand": {
+      "basal": 1.6516263019746116,
+      "startingEnergy": 0.5960267655295319,
+      "evaporated": 1001.5396874194902,
+      "usableWater": 161.89955444866794
+    },
+    "daily": [
+      {
+        "water": 4,
+        "energy": 4,
+        "foodWater": 389.337276354277,
+        "pure": 0,
+        "firstWater": 7800,
+        "firstEnergy": 7800
+      },
+      {
+        "water": 8,
+        "energy": 8,
+        "foodWater": 544.9348251826498,
+        "pure": 0,
+        "firstWater": 88500,
+        "firstEnergy": 88500
+      }
+    ]
+  },
+  {
+    "batch": "cohort",
+    "id": "2-01-sweetOnly",
+    "fly": 1,
+    "layout": 2,
+    "control": "sweetOnly",
+    "alive": false,
+    "drinks": 1,
+    "old": false,
+    "originalErrors": [
+      "energy",
+      "short",
+      "waterSessions",
+      "sleepWake",
+      "replenishment"
+    ],
+    "pass": false,
+    "errors": [
+      "energy",
+      "short",
+      "sleepWake",
+      "replenishment",
+      "energyChallenge",
+      "waterRecovery",
+      "energyRecovery",
+      "depleted"
+    ],
+    "minWater": 0.718174836891552,
+    "water": 0.7327678513085817,
+    "energy": 0,
+    "demand": {
+      "basal": 0.21026598500944257,
+      "startingEnergy": 0.5960267655295319,
+      "evaporated": 188.44879762149665,
+      "usableWater": 161.89955444866794
+    },
+    "daily": [
+      {
+        "water": 2,
+        "energy": 0,
+        "foodWater": 2032.4569200000883,
+        "pure": 106.01537717453421,
+        "firstWater": 300,
+        "firstEnergy": null
+      },
+      {
+        "water": 0,
+        "energy": 0,
+        "foodWater": 0,
+        "pure": 0,
+        "firstWater": null,
+        "firstEnergy": null
+      }
+    ]
+  },
+  {
+    "batch": "cohort",
+    "id": "3-01-noFood",
+    "fly": 1,
+    "layout": 3,
+    "control": "noFood",
+    "alive": false,
+    "drinks": 12,
+    "old": false,
+    "originalErrors": [
+      "energy",
+      "short",
+      "food",
+      "sleepWake",
+      "replenishment"
+    ],
+    "pass": false,
+    "errors": [
+      "energy",
+      "short",
+      "food",
+      "sleepWake",
+      "replenishment",
+      "energyChallenge",
+      "waterRecovery",
+      "energyRecovery",
+      "depleted"
+    ],
+    "minWater": 0.7214399942170955,
+    "water": 0.7293709540627381,
+    "energy": 0,
+    "demand": {
+      "basal": 0.21519994595665848,
+      "startingEnergy": 0.6035856364015489,
+      "evaporated": 194.57569054447808,
+      "usableWater": 163.75696379097644
+    },
+    "daily": [
+      {
+        "water": 6,
+        "energy": 0,
+        "foodWater": 0,
+        "pure": 199.7005193987766,
+        "firstWater": 300,
+        "firstEnergy": null
+      },
+      {
+        "water": 0,
+        "energy": 0,
+        "foodWater": 0,
+        "pure": 0,
+        "firstWater": null,
+        "firstEnergy": null
+      }
+    ]
+  },
+  {
+    "batch": "cohort",
+    "id": "3-01-noWater",
+    "fly": 1,
+    "layout": 3,
+    "control": "noWater",
+    "alive": true,
+    "drinks": 0,
+    "old": false,
+    "originalErrors": [
+      "waterSessions"
+    ],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.5261622287491313,
+    "water": 0.6648453239057358,
+    "energy": 0.44567724020826277,
+    "demand": {
+      "basal": 1.6418263957338266,
+      "startingEnergy": 0.6035856364015489,
+      "evaporated": 1000.7077987703117,
+      "usableWater": 163.75696379097644
+    },
+    "daily": [
+      {
+        "water": 5,
+        "energy": 5,
+        "foodWater": 384.85949492198944,
+        "pure": 0,
+        "firstWater": 9000,
+        "firstEnergy": 9000
+      },
+      {
+        "water": 5,
+        "energy": 5,
+        "foodWater": 578.7408005964412,
+        "pure": 0,
+        "firstWater": 87000,
+        "firstEnergy": 87000
+      }
+    ]
+  },
+  {
+    "batch": "cohort",
+    "id": "3-01-sweetOnly",
+    "fly": 1,
+    "layout": 3,
+    "control": "sweetOnly",
+    "alive": false,
+    "drinks": 1,
+    "old": false,
+    "originalErrors": [
+      "energy",
+      "short",
+      "food",
+      "waterSessions",
+      "sleepWake",
+      "replenishment"
+    ],
+    "pass": false,
+    "errors": [
+      "energy",
+      "short",
+      "food",
+      "sleepWake",
+      "replenishment",
+      "energyChallenge",
+      "waterRecovery",
+      "energyRecovery",
+      "depleted"
+    ],
+    "minWater": 0.7197568976808131,
+    "water": 0.728556307771615,
+    "energy": 0,
+    "demand": {
+      "basal": 0.21299312866291434,
+      "startingEnergy": 0.6035856364015489,
+      "evaporated": 188.67725847548311,
+      "usableWater": 163.75696379097644
+    },
+    "daily": [
+      {
+        "water": 2,
+        "energy": 0,
+        "foodWater": 2032.4569199999346,
+        "pure": 110.44905262168245,
+        "firstWater": 600,
+        "firstEnergy": null
+      },
+      {
+        "water": 0,
+        "energy": 0,
+        "foodWater": 0,
+        "pure": 0,
+        "firstWater": null,
+        "firstEnergy": null
+      }
+    ]
+  },
+  {
+    "batch": "cohort",
+    "id": "1-01-normal",
+    "fly": 1,
+    "layout": 1,
+    "control": "normal",
+    "alive": true,
+    "drinks": 4,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.6899169264943794,
+    "water": 0.9338563809683307,
+    "energy": 0.6462895717162981,
+    "demand": {
+      "basal": 1.6350605243499567,
+      "startingEnergy": 0.6117466301494278,
+      "evaporated": 1079.8571334289984,
+      "usableWater": 178.4355227943743
+    },
+    "daily": [
+      {
+        "water": 8,
+        "energy": 6,
+        "foodWater": 548.3399797039866,
+        "pure": 211.2932732546014,
+        "firstWater": 300,
+        "firstEnergy": 600
+      },
+      {
+        "water": 6,
+        "energy": 4,
+        "foodWater": 497.2549549850739,
+        "pure": 158.76108978577457,
+        "firstWater": 98700,
+        "firstEnergy": 98700
+      }
+    ]
+  },
+  {
+    "batch": "cohort",
+    "id": "2-01-normal",
+    "fly": 1,
+    "layout": 2,
+    "control": "normal",
+    "alive": true,
+    "drinks": 8,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.718174836891552,
+    "water": 0.9815413091564286,
+    "energy": 0.7154408278796336,
+    "demand": {
+      "basal": 1.62512866497781,
+      "startingEnergy": 0.5960267655295319,
+      "evaporated": 999.3419472330569,
+      "usableWater": 161.89955444866794
+    },
+    "daily": [
+      {
+        "water": 9,
+        "energy": 7,
+        "foodWater": 555.0105184688448,
+        "pure": 151.42313397394412,
+        "firstWater": 300,
+        "firstEnergy": 300
+      },
+      {
+        "water": 7,
+        "energy": 6,
+        "foodWater": 500.7912186094188,
+        "pure": 55.77524581398225,
+        "firstWater": 104100,
+        "firstEnergy": 104100
+      }
+    ]
+  },
+  {
+    "batch": "cohort",
+    "id": "3-01-normal",
+    "fly": 1,
+    "layout": 3,
+    "control": "normal",
+    "alive": true,
+    "drinks": 6,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.7024346302760337,
+    "water": 0.966197065819039,
+    "energy": 0.6515123380720774,
+    "demand": {
+      "basal": 1.6287492173825282,
+      "startingEnergy": 0.6035856364015489,
+      "evaporated": 1032.3197084867184,
+      "usableWater": 163.75696379097644
+    },
+    "daily": [
+      {
+        "water": 9,
+        "energy": 7,
+        "foodWater": 515.3665333385145,
+        "pure": 156.8601971012052,
+        "firstWater": 600,
+        "firstEnergy": 600
+      },
+      {
+        "water": 7,
+        "energy": 4,
+        "foodWater": 516.6063238349187,
+        "pure": 166.1849080907258,
+        "firstWater": 95100,
+        "firstEnergy": 95100
+      }
+    ]
+  },
+  {
+    "batch": "cohort",
+    "id": "1-02-normal",
+    "fly": 1,
+    "layout": 1,
+    "control": "normal",
+    "alive": true,
+    "drinks": 3,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.6774408375532793,
+    "water": 0.9280351936838686,
+    "energy": 0.6418773014121477,
+    "demand": {
+      "basal": 1.6291429910991715,
+      "startingEnergy": 0.5957247672975063,
+      "evaporated": 1095.5311160795316,
+      "usableWater": 147.27422788133848
+    },
+    "daily": [
+      {
+        "water": 6,
+        "energy": 5,
+        "foodWater": 539.5391211226502,
+        "pure": 243.90932146078916,
+        "firstWater": 600,
+        "firstEnergy": 600
+      },
+      {
+        "water": 5,
+        "energy": 4,
+        "foodWater": 510.58316796888977,
+        "pure": 130.47366698430216,
+        "firstWater": 97500,
+        "firstEnergy": 97500
+      }
+    ]
+  },
+  {
+    "batch": "cohort",
+    "id": "2-02-normal",
+    "fly": 1,
+    "layout": 2,
+    "control": "normal",
+    "alive": true,
+    "drinks": 5,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.747433005610119,
+    "water": 0.9290814808778891,
+    "energy": 0.6321587057805644,
+    "demand": {
+      "basal": 1.6301002550961314,
+      "startingEnergy": 0.6052469163876958,
+      "evaporated": 982.5722629589329,
+      "usableWater": 186.6371287591756
+    },
+    "daily": [
+      {
+        "water": 8,
+        "energy": 6,
+        "foodWater": 524.5292519488437,
+        "pure": 97.55816106960208,
+        "firstWater": 2400,
+        "firstEnergy": 2400
+      },
+      {
+        "water": 6,
+        "energy": 5,
+        "foodWater": 482.69687714914744,
+        "pure": 93.37989181115864,
+        "firstWater": 97800,
+        "firstEnergy": 97800
+      }
+    ]
+  },
+  {
+    "batch": "cohort",
+    "id": "3-02-normal",
+    "fly": 1,
+    "layout": 3,
+    "control": "normal",
+    "alive": true,
+    "drinks": 3,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.6810371290263751,
+    "water": 0.8445322638885405,
+    "energy": 0.5355750250159935,
+    "demand": {
+      "basal": 1.6298156345984909,
+      "startingEnergy": 0.5958031742693856,
+      "evaporated": 1030.0488252217597,
+      "usableWater": 147.56611723639077
+    },
+    "daily": [
+      {
+        "water": 7,
+        "energy": 7,
+        "foodWater": 500.12460508631943,
+        "pure": 168.5807362006061,
+        "firstWater": 4200,
+        "firstEnergy": 4200
+      },
+      {
+        "water": 5,
+        "energy": 4,
+        "foodWater": 497.2185522901049,
+        "pure": 122.64797800267092,
+        "firstWater": 87900,
+        "firstEnergy": 87900
+      }
+    ]
+  },
+  {
+    "batch": "cohort",
+    "id": "1-03-normal",
+    "fly": 1,
+    "layout": 1,
+    "control": "normal",
+    "alive": true,
+    "drinks": 5,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.6495408163221383,
+    "water": 0.9581468505457836,
+    "energy": 0.6872481201855521,
+    "demand": {
+      "basal": 1.626368681121033,
+      "startingEnergy": 0.6378911970253103,
+      "evaporated": 1088.9037984771905,
+      "usableWater": 174.94281158642846
+    },
+    "daily": [
+      {
+        "water": 7,
+        "energy": 6,
+        "foodWater": 444.4685291618175,
+        "pure": 244.67662296648933,
+        "firstWater": 300,
+        "firstEnergy": 300
+      },
+      {
+        "water": 9,
+        "energy": 7,
+        "foodWater": 613.3454051294553,
+        "pure": 110.80675407241318,
+        "firstWater": 87300,
+        "firstEnergy": 87300
+      }
+    ]
+  },
+  {
+    "batch": "cohort",
+    "id": "2-03-normal",
+    "fly": 1,
+    "layout": 2,
+    "control": "normal",
+    "alive": true,
+    "drinks": 4,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.7393155828646509,
+    "water": 0.861422098308028,
+    "energy": 0.5628777489987248,
+    "demand": {
+      "basal": 1.627521540790048,
+      "startingEnergy": 0.6993991346494295,
+      "evaporated": 1016.435762919806,
+      "usableWater": 175.2494283162523
+    },
+    "daily": [
+      {
+        "water": 6,
+        "energy": 4,
+        "foodWater": 410.465019999691,
+        "pure": 214.60504804802858,
+        "firstWater": 300,
+        "firstEnergy": 4200
+      },
+      {
+        "water": 6,
+        "energy": 5,
+        "foodWater": 508.4357218551239,
+        "pure": 83.68967746610767,
+        "firstWater": 89100,
+        "firstEnergy": 89100
+      }
+    ]
+  },
+  {
+    "batch": "cohort",
+    "id": "3-03-normal",
+    "fly": 1,
+    "layout": 3,
+    "control": "normal",
+    "alive": true,
+    "drinks": 3,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.719289715749121,
+    "water": 0.9617997542807307,
+    "energy": 0.7121512752517879,
+    "demand": {
+      "basal": 1.630735273397319,
+      "startingEnergy": 0.6995520103047601,
+      "evaporated": 1038.7432466488663,
+      "usableWater": 162.14583418681292
+    },
+    "daily": [
+      {
+        "water": 8,
+        "energy": 7,
+        "foodWater": 502.2666617496989,
+        "pure": 194.4796118063242,
+        "firstWater": 300,
+        "firstEnergy": 4800
+      },
+      {
+        "water": 6,
+        "energy": 5,
+        "foodWater": 523.4303287224752,
+        "pure": 95.50224453296724,
+        "firstWater": 102000,
+        "firstEnergy": 102000
+      }
+    ]
+  },
+  {
+    "batch": "cohort",
+    "id": "1-04-normal",
+    "fly": 1,
+    "layout": 1,
+    "control": "normal",
+    "alive": true,
+    "drinks": 4,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.5753614792765762,
+    "water": 0.9126989667507309,
+    "energy": 0.627219079132545,
+    "demand": {
+      "basal": 1.6289988127016102,
+      "startingEnergy": 0.6506670266296715,
+      "evaporated": 1084.674478445057,
+      "usableWater": 177.13437240850186
+    },
+    "daily": [
+      {
+        "water": 8,
+        "energy": 7,
+        "foodWater": 496.5953938511414,
+        "pure": 268.0126058815004,
+        "firstWater": 300,
+        "firstEnergy": 900
+      },
+      {
+        "water": 7,
+        "energy": 5,
+        "foodWater": 512.7063503581562,
+        "pure": 102.13906237110365,
+        "firstWater": 92400,
+        "firstEnergy": 92400
+      }
+    ]
+  },
+  {
+    "batch": "cohort",
+    "id": "2-04-normal",
+    "fly": 1,
+    "layout": 2,
+    "control": "normal",
+    "alive": true,
+    "drinks": 8,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.6795086647208631,
+    "water": 0.9572098214909373,
+    "energy": 0.6865746488274345,
+    "demand": {
+      "basal": 1.6285219941432498,
+      "startingEnergy": 0.6193746070959605,
+      "evaporated": 1021.0333272771775,
+      "usableWater": 136.24579335690942
+    },
+    "daily": [
+      {
+        "water": 8,
+        "energy": 6,
+        "foodWater": 525.795894569258,
+        "pure": 196.34730345661188,
+        "firstWater": 300,
+        "firstEnergy": 300
+      },
+      {
+        "water": 6,
+        "energy": 5,
+        "foodWater": 509.97665521582786,
+        "pure": 40.243367212942616,
+        "firstWater": 99600,
+        "firstEnergy": 99600
+      }
+    ]
+  },
+  {
+    "batch": "cohort",
+    "id": "3-04-normal",
+    "fly": 1,
+    "layout": 3,
+    "control": "normal",
+    "alive": true,
+    "drinks": 3,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.734616293911558,
+    "water": 0.9980402522151784,
+    "energy": 0.7194624596585486,
+    "demand": {
+      "basal": 1.6299141172153384,
+      "startingEnergy": 0.6904629884334281,
+      "evaporated": 1028.1313844362562,
+      "usableWater": 173.14061379316263
+    },
+    "daily": [
+      {
+        "water": 8,
+        "energy": 6,
+        "foodWater": 522.2957155674685,
+        "pure": 191.43568498071326,
+        "firstWater": 300,
+        "firstEnergy": 3000
+      },
+      {
+        "water": 6,
+        "energy": 5,
+        "foodWater": 530.535952427728,
+        "pure": 112.8757769636305,
+        "firstWater": 105000,
+        "firstEnergy": 105000
+      }
+    ]
+  },
+  {
+    "batch": "cohort",
+    "id": "1-05-normal",
+    "fly": 1,
+    "layout": 1,
+    "control": "normal",
+    "alive": true,
+    "drinks": 4,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.6172487249699635,
+    "water": 0.9908794884158386,
+    "energy": 0.7110840087425494,
+    "demand": {
+      "basal": 1.6302181501640374,
+      "startingEnergy": 0.7112618796154856,
+      "evaporated": 1084.3028740457612,
+      "usableWater": 137.39374018833044
+    },
+    "daily": [
+      {
+        "water": 6,
+        "energy": 4,
+        "foodWater": 392.30432751796224,
+        "pure": 303.3114933187345,
+        "firstWater": 600,
+        "firstEnergy": 7200
+      },
+      {
+        "water": 7,
+        "energy": 6,
+        "foodWater": 658.1688241781443,
+        "pure": 121.62748840979816,
+        "firstWater": 86700,
+        "firstEnergy": 86700
+      }
+    ]
+  },
+  {
+    "batch": "cohort",
+    "id": "2-05-normal",
+    "fly": 1,
+    "layout": 2,
+    "control": "normal",
+    "alive": true,
+    "drinks": 8,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.7065962634518755,
+    "water": 0.997087687718768,
+    "energy": 0.7313086816296949,
+    "demand": {
+      "basal": 1.626710583075544,
+      "startingEnergy": 0.6764446825557389,
+      "evaporated": 1022.5386741091953,
+      "usableWater": 155.3184738452547
+    },
+    "daily": [
+      {
+        "water": 9,
+        "energy": 5,
+        "foodWater": 398.666953678643,
+        "pure": 186.48482922163709,
+        "firstWater": 600,
+        "firstEnergy": 3900
+      },
+      {
+        "water": 8,
+        "energy": 5,
+        "foodWater": 626.0430697756407,
+        "pure": 108.15157775621617,
+        "firstWater": 87300,
+        "firstEnergy": 87300
+      }
+    ]
+  },
+  {
+    "batch": "cohort",
+    "id": "3-05-normal",
+    "fly": 1,
+    "layout": 3,
+    "control": "normal",
+    "alive": true,
+    "drinks": 4,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.6832329496017782,
+    "water": 0.9132236147504241,
+    "energy": 0.63121813372427,
+    "demand": {
+      "basal": 1.6258873731076293,
+      "startingEnergy": 0.704136883157771,
+      "evaporated": 1050.1202375053467,
+      "usableWater": 174.8665843755007
+    },
+    "daily": [
+      {
+        "water": 8,
+        "energy": 5,
+        "foodWater": 498.8709206063848,
+        "pure": 152.3987534404843,
+        "firstWater": 300,
+        "firstEnergy": 6000
+      },
+      {
+        "water": 5,
+        "energy": 4,
+        "foodWater": 475.2693620388213,
+        "pure": 122.83896629825301,
+        "firstWater": 102000,
+        "firstEnergy": 102000
+      }
+    ]
+  },
+  {
+    "batch": "cohort",
+    "id": "1-06-normal",
+    "fly": 1,
+    "layout": 1,
+    "control": "normal",
+    "alive": true,
+    "drinks": 4,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.6722584555457917,
+    "water": 0.9844392156964734,
+    "energy": 0.7091582482333021,
+    "demand": {
+      "basal": 1.6297048167879837,
+      "startingEnergy": 0.6088137387461029,
+      "evaporated": 1085.776947141976,
+      "usableWater": 132.60314778191972
+    },
+    "daily": [
+      {
+        "water": 7,
+        "energy": 6,
+        "foodWater": 557.7046426296619,
+        "pure": 246.40248872046925,
+        "firstWater": 600,
+        "firstEnergy": 600
+      },
+      {
+        "water": 8,
+        "energy": 6,
+        "foodWater": 526.1831724530289,
+        "pure": 108.35504853416279,
+        "firstWater": 102300,
+        "firstEnergy": 102300
+      }
+    ]
+  },
+  {
+    "batch": "cohort",
+    "id": "2-06-normal",
+    "fly": 1,
+    "layout": 2,
+    "control": "normal",
+    "alive": true,
+    "drinks": 9,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.7255617902073718,
+    "water": 0.9665332357746035,
+    "energy": 0.6970576083228259,
+    "demand": {
+      "basal": 1.6283194657679032,
+      "startingEnergy": 0.6520400300715118,
+      "evaporated": 1009.5923118245217,
+      "usableWater": 172.21830766100908
+    },
+    "daily": [
+      {
+        "water": 8,
+        "energy": 5,
+        "foodWater": 516.1599791198,
+        "pure": 165.2966214843231,
+        "firstWater": 2400,
+        "firstEnergy": 2400
+      },
+      {
+        "water": 6,
+        "energy": 4,
+        "foodWater": 495.96707668889576,
+        "pure": 54.71671824833399,
+        "firstWater": 101100,
+        "firstEnergy": 101100
+      }
+    ]
+  },
+  {
+    "batch": "cohort",
+    "id": "3-06-normal",
+    "fly": 1,
+    "layout": 3,
+    "control": "normal",
+    "alive": true,
+    "drinks": 6,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.687742950599099,
+    "water": 0.9700694288491122,
+    "energy": 0.6301699964581791,
+    "demand": {
+      "basal": 1.6313567271756102,
+      "startingEnergy": 0.6596656092186458,
+      "evaporated": 1025.2791288323078,
+      "usableWater": 142.93086331698578
+    },
+    "daily": [
+      {
+        "water": 8,
+        "energy": 6,
+        "foodWater": 521.3131082724844,
+        "pure": 153.39827541068894,
+        "firstWater": 600,
+        "firstEnergy": 1500
+      },
+      {
+        "water": 6,
+        "energy": 4,
+        "foodWater": 490.57676323632387,
+        "pure": 173.44663456348718,
+        "firstWater": 99300,
+        "firstEnergy": 99300
+      }
+    ]
+  },
+  {
+    "batch": "cohort",
+    "id": "1-07-normal",
+    "fly": 1,
+    "layout": 1,
+    "control": "normal",
+    "alive": true,
+    "drinks": 3,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.6791970927228872,
+    "water": 0.9807985745631792,
+    "energy": 0.7164989201749875,
+    "demand": {
+      "basal": 1.632887042768565,
+      "startingEnergy": 0.6463530171196907,
+      "evaporated": 1102.090825872102,
+      "usableWater": 169.30397173785607
+    },
+    "daily": [
+      {
+        "water": 10,
+        "energy": 7,
+        "foodWater": 554.5222568038478,
+        "pure": 234.13533359500374,
+        "firstWater": 300,
+        "firstEnergy": 900
+      },
+      {
+        "water": 5,
+        "energy": 4,
+        "foodWater": 541.7847632241311,
+        "pure": 101.93317035904985,
+        "firstWater": 105000,
+        "firstEnergy": 105000
+      }
+    ]
+  },
+  {
+    "batch": "cohort",
+    "id": "2-07-normal",
+    "fly": 1,
+    "layout": 2,
+    "control": "normal",
+    "alive": true,
+    "drinks": 6,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.7140362850381641,
+    "water": 0.8982453277087369,
+    "energy": 0.6259913638545537,
+    "demand": {
+      "basal": 1.6292259123664548,
+      "startingEnergy": 0.5901714090141468,
+      "evaporated": 1005.310485531991,
+      "usableWater": 169.3090057590744
+    },
+    "daily": [
+      {
+        "water": 9,
+        "energy": 6,
+        "foodWater": 514.4139307379551,
+        "pure": 188.7073095778125,
+        "firstWater": 3900,
+        "firstEnergy": 3900
+      },
+      {
+        "water": 6,
+        "energy": 5,
+        "foodWater": 492.0913215714965,
+        "pure": 58.56114574012045,
+        "firstWater": 95400,
+        "firstEnergy": 95400
+      }
+    ]
+  },
+  {
+    "batch": "cohort",
+    "id": "3-07-normal",
+    "fly": 1,
+    "layout": 3,
+    "control": "normal",
+    "alive": true,
+    "drinks": 6,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.6817604925586666,
+    "water": 0.760380757989605,
+    "energy": 0.4938067622614108,
+    "demand": {
+      "basal": 1.6336227327927098,
+      "startingEnergy": 0.7160272737196647,
+      "evaporated": 1046.6634860262989,
+      "usableWater": 137.71224967052697
+    },
+    "daily": [
+      {
+        "water": 11,
+        "energy": 8,
+        "foodWater": 508.2557782287576,
+        "pure": 191.6948478800691,
+        "firstWater": 300,
+        "firstEnergy": 6300
+      },
+      {
+        "water": 4,
+        "energy": 4,
+        "foodWater": 431.40245378285823,
+        "pure": 0,
+        "firstWater": 105600,
+        "firstEnergy": 105600
+      }
+    ]
+  },
+  {
+    "batch": "cohort",
+    "id": "1-08-normal",
+    "fly": 1,
+    "layout": 1,
+    "control": "normal",
+    "alive": true,
+    "drinks": 3,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.6385993294684046,
+    "water": 0.931529810223536,
+    "energy": 0.6349347673155384,
+    "demand": {
+      "basal": 1.6348834212532695,
+      "startingEnergy": 0.6170762185310014,
+      "evaporated": 1086.509385440706,
+      "usableWater": 132.41975743917286
+    },
+    "daily": [
+      {
+        "water": 6,
+        "energy": 5,
+        "foodWater": 527.3363646718645,
+        "pure": 256.4405447301349,
+        "firstWater": 600,
+        "firstEnergy": 600
+      },
+      {
+        "water": 5,
+        "energy": 4,
+        "foodWater": 507.74635841664735,
+        "pure": 138.39335723151777,
+        "firstWater": 93600,
+        "firstEnergy": 93600
+      }
+    ]
+  },
+  {
+    "batch": "cohort",
+    "id": "2-08-normal",
+    "fly": 1,
+    "layout": 2,
+    "control": "normal",
+    "alive": true,
+    "drinks": 6,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.7324298411576706,
+    "water": 0.8897397199417062,
+    "energy": 0.6079451824421034,
+    "demand": {
+      "basal": 1.628906281856027,
+      "startingEnergy": 0.6619583228393457,
+      "evaporated": 1004.171071011336,
+      "usableWater": 170.83494637440896
+    },
+    "daily": [
+      {
+        "water": 9,
+        "energy": 7,
+        "foodWater": 479.4859031366205,
+        "pure": 201.2623088449323,
+        "firstWater": 300,
+        "firstEnergy": 1200
+      },
+      {
+        "water": 7,
+        "energy": 6,
+        "foodWater": 478.10239538621215,
+        "pure": 72.39724552407097,
+        "firstWater": 95400,
+        "firstEnergy": 95400
+      }
+    ]
+  },
+  {
+    "batch": "cohort",
+    "id": "3-08-normal",
+    "fly": 1,
+    "layout": 3,
+    "control": "normal",
+    "alive": true,
+    "drinks": 3,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.6226286797578219,
+    "water": 0.7979155478541637,
+    "energy": 0.5809296693229414,
+    "demand": {
+      "basal": 1.6262273657908797,
+      "startingEnergy": 0.6990515564661473,
+      "evaporated": 1030.9961814954513,
+      "usableWater": 139.8338523501298
+    },
+    "daily": [
+      {
+        "water": 7,
+        "energy": 5,
+        "foodWater": 515.3195512997737,
+        "pure": 210.1162055008428,
+        "firstWater": 300,
+        "firstEnergy": 6600
+      },
+      {
+        "water": 4,
+        "energy": 4,
+        "foodWater": 433.2487182840138,
+        "pure": 0,
+        "firstWater": 106200,
+        "firstEnergy": 106200
+      }
+    ]
+  },
+  {
+    "batch": "cohort",
+    "id": "1-09-normal",
+    "fly": 1,
+    "layout": 1,
+    "control": "normal",
+    "alive": true,
+    "drinks": 3,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.5468357813365835,
+    "water": 0.9344041437948648,
+    "energy": 0.6493988617990792,
+    "demand": {
+      "basal": 1.632360158014721,
+      "startingEnergy": 0.6957952617970296,
+      "evaporated": 1082.6782391774423,
+      "usableWater": 168.06338387343573
+    },
+    "daily": [
+      {
+        "water": 8,
+        "energy": 6,
+        "foodWater": 518.6820404181777,
+        "pure": 269.8636418848729,
+        "firstWater": 300,
+        "firstEnergy": 4800
+      },
+      {
+        "water": 5,
+        "energy": 4,
+        "foodWater": 479.6262325858531,
+        "pure": 109.18214587445414,
+        "firstWater": 102600,
+        "firstEnergy": 102600
+      }
+    ]
+  },
+  {
+    "batch": "cohort",
+    "id": "2-09-normal",
+    "fly": 1,
+    "layout": 2,
+    "control": "normal",
+    "alive": true,
+    "drinks": 6,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.6793075991634692,
+    "water": 0.9789636205736315,
+    "energy": 0.7164554669026866,
+    "demand": {
+      "basal": 1.6313217362041164,
+      "startingEnergy": 0.6646848270320334,
+      "evaporated": 1014.5793009874362,
+      "usableWater": 138.39729213411923
+    },
+    "daily": [
+      {
+        "water": 8,
+        "energy": 5,
+        "foodWater": 525.0658289569392,
+        "pure": 225.52083635851665,
+        "firstWater": 900,
+        "firstEnergy": 3000
+      },
+      {
+        "water": 8,
+        "energy": 5,
+        "foodWater": 503.64536945624553,
+        "pure": 57.51037816354972,
+        "firstWater": 106200,
+        "firstEnergy": 106200
+      }
+    ]
+  },
+  {
+    "batch": "cohort",
+    "id": "3-09-normal",
+    "fly": 1,
+    "layout": 3,
+    "control": "normal",
+    "alive": true,
+    "drinks": 5,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.6761202523292866,
+    "water": 0.9208504851894035,
+    "energy": 0.6971561545918183,
+    "demand": {
+      "basal": 1.6288332312280824,
+      "startingEnergy": 0.6012484926497563,
+      "evaporated": 1029.2627762788418,
+      "usableWater": 177.85702602751553
+    },
+    "daily": [
+      {
+        "water": 9,
+        "energy": 7,
+        "foodWater": 522.6199403951688,
+        "pure": 122.87098604150314,
+        "firstWater": 300,
+        "firstEnergy": 300
+      },
+      {
+        "water": 6,
+        "energy": 5,
+        "foodWater": 537.1734464999694,
+        "pure": 42.613239739938635,
+        "firstWater": 94800,
+        "firstEnergy": 94800
+      }
+    ]
+  },
+  {
+    "batch": "cohort",
+    "id": "1-10-normal",
+    "fly": 1,
+    "layout": 1,
+    "control": "normal",
+    "alive": true,
+    "drinks": 3,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.5703221540564031,
+    "water": 0.8258879840758536,
+    "energy": 0.27097358496034585,
+    "demand": {
+      "basal": 1.669156206649473,
+      "startingEnergy": 0.7036991735477931,
+      "evaporated": 1006.9272659426849,
+      "usableWater": 132.713378788787
+    },
+    "daily": [
+      {
+        "water": 7,
+        "energy": 5,
+        "foodWater": 367.5882384548737,
+        "pure": 287.4301410371258,
+        "firstWater": 300,
+        "firstEnergy": 6000
+      },
+      {
+        "water": 20,
+        "energy": 20,
+        "foodWater": 448.9705973452559,
+        "pure": 110.65647047906197,
+        "firstWater": 87000,
+        "firstEnergy": 87000
+      }
+    ]
+  },
+  {
+    "batch": "cohort",
+    "id": "2-10-normal",
+    "fly": 1,
+    "layout": 2,
+    "control": "normal",
+    "alive": true,
+    "drinks": 8,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.7210966963527401,
+    "water": 0.9314181087222654,
+    "energy": 0.6374104468898106,
+    "demand": {
+      "basal": 1.6271597869364556,
+      "startingEnergy": 0.6857805379573255,
+      "evaporated": 1007.9665659743065,
+      "usableWater": 165.79501104028898
+    },
+    "daily": [
+      {
+        "water": 7,
+        "energy": 5,
+        "foodWater": 494.1927863153782,
+        "pure": 230.329177777577,
+        "firstWater": 900,
+        "firstEnergy": 2100
+      },
+      {
+        "water": 7,
+        "energy": 4,
+        "foodWater": 467.26642223584827,
+        "pure": 57.450505619698845,
+        "firstWater": 97800,
+        "firstEnergy": 97800
+      }
+    ]
+  },
+  {
+    "batch": "cohort",
+    "id": "3-10-normal",
+    "fly": 1,
+    "layout": 3,
+    "control": "normal",
+    "alive": true,
+    "drinks": 3,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.5918978139303168,
+    "water": 0.9230202101911532,
+    "energy": 0.5416212545842646,
+    "demand": {
+      "basal": 1.6307734702791625,
+      "startingEnergy": 0.5974048677342944,
+      "evaporated": 1037.4237563567049,
+      "usableWater": 132.48574061598632
+    },
+    "daily": [
+      {
+        "water": 8,
+        "energy": 7,
+        "foodWater": 532.7527983702466,
+        "pure": 150.68950464475955,
+        "firstWater": 300,
+        "firstEnergy": 300
+      },
+      {
+        "water": 5,
+        "energy": 5,
+        "foodWater": 460.1998713220159,
+        "pure": 136.7707344573687,
+        "firstWater": 97800,
+        "firstEnergy": 97800
+      }
+    ]
+  },
+  {
+    "batch": "cohort",
+    "id": "1-11-shared",
+    "fly": 1,
+    "layout": 1,
+    "control": "shared",
+    "alive": true,
+    "drinks": 4,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.6635828201717784,
+    "water": 0.8470408683051552,
+    "energy": 0.5634787987656824,
+    "demand": {
+      "basal": 1.633905186456425,
+      "startingEnergy": 0.5906851666304282,
+      "evaporated": 1113.0591273620328,
+      "usableWater": 185.64595046802427
+    },
+    "daily": [
+      {
+        "water": 9,
+        "energy": 7,
+        "foodWater": 559.5214482390888,
+        "pure": 184.13877314818748,
+        "firstWater": 300,
+        "firstEnergy": 300
+      },
+      {
+        "water": 6,
+        "energy": 4,
+        "foodWater": 479.0566986443141,
+        "pure": 113.28549754554857,
+        "firstWater": 96900,
+        "firstEnergy": 96900
+      }
+    ]
+  },
+  {
+    "batch": "cohort",
+    "id": "1-11-shared",
+    "fly": 2,
+    "layout": 1,
+    "control": "shared",
+    "alive": true,
+    "drinks": 4,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.6829457175822613,
+    "water": 0.79387362569202,
+    "energy": 0.5097049550839011,
+    "demand": {
+      "basal": 1.6352395456970021,
+      "startingEnergy": 0.6528772573010064,
+      "evaporated": 1121.0300745740167,
+      "usableWater": 183.636604858446
+    },
+    "daily": [
+      {
+        "water": 7,
+        "energy": 5,
+        "foodWater": 515.9142999379801,
+        "pure": 226.74411888971085,
+        "firstWater": 300,
+        "firstEnergy": 600
+      },
+      {
+        "water": 6,
+        "energy": 4,
+        "foodWater": 465.06076261853343,
+        "pure": 112.30719899719068,
+        "firstWater": 89100,
+        "firstEnergy": 89100
+      }
+    ]
+  },
+  {
+    "batch": "cohort",
+    "id": "2-11-shared",
+    "fly": 1,
+    "layout": 2,
+    "control": "shared",
+    "alive": true,
+    "drinks": 5,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.7024955465800714,
+    "water": 0.9002250885238322,
+    "energy": 0.5880845167516681,
+    "demand": {
+      "basal": 1.6237563779213569,
+      "startingEnergy": 0.644572828724049,
+      "evaporated": 1042.7731854043157,
+      "usableWater": 152.55679117736878
+    },
+    "daily": [
+      {
+        "water": 9,
+        "energy": 7,
+        "foodWater": 509.2999089371816,
+        "pure": 208.40226293554218,
+        "firstWater": 600,
+        "firstEnergy": 900
+      },
+      {
+        "water": 5,
+        "energy": 4,
+        "foodWater": 467.61373557908075,
+        "pure": 107.56236804059154,
+        "firstWater": 96300,
+        "firstEnergy": 96300
+      }
+    ]
+  },
+  {
+    "batch": "cohort",
+    "id": "2-11-shared",
+    "fly": 2,
+    "layout": 2,
+    "control": "shared",
+    "alive": true,
+    "drinks": 5,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.7142628281059632,
+    "water": 0.9381108312723621,
+    "energy": 0.661813643986134,
+    "demand": {
+      "basal": 1.6287488687930995,
+      "startingEnergy": 0.6020704296138137,
+      "evaporated": 1042.3774930784402,
+      "usableWater": 166.99198962165977
+    },
+    "daily": [
+      {
+        "water": 9,
+        "energy": 6,
+        "foodWater": 561.3719473535022,
+        "pure": 153.7625608119092,
+        "firstWater": 3000,
+        "firstEnergy": 3300
+      },
+      {
+        "water": 7,
+        "energy": 6,
+        "foodWater": 484.84960119874046,
+        "pure": 45.73966974361727,
+        "firstWater": 100500,
+        "firstEnergy": 100500
+      }
+    ]
+  },
+  {
+    "batch": "cohort",
+    "id": "3-11-shared",
+    "fly": 1,
+    "layout": 3,
+    "control": "shared",
+    "alive": true,
+    "drinks": 9,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.6722964306703278,
+    "water": 0.9166148973146142,
+    "energy": 0.546656258891841,
+    "demand": {
+      "basal": 1.6301068987181375,
+      "startingEnergy": 0.6408149564266205,
+      "evaporated": 1038.7835520247506,
+      "usableWater": 136.56301448086748
+    },
+    "daily": [
+      {
+        "water": 10,
+        "energy": 8,
+        "foodWater": 535.5800437141812,
+        "pure": 224.96347874864378,
+        "firstWater": 2100,
+        "firstEnergy": 2100
+      },
+      {
+        "water": 5,
+        "energy": 5,
+        "foodWater": 424.2005694555151,
+        "pure": 141.10784384492527,
+        "firstWater": 100500,
+        "firstEnergy": 100500
+      }
+    ]
+  },
+  {
+    "batch": "cohort",
+    "id": "3-11-shared",
+    "fly": 2,
+    "layout": 3,
+    "control": "shared",
+    "alive": true,
+    "drinks": 5,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.6929914217473737,
+    "water": 0.8873274506761525,
+    "energy": 0.4682009856182636,
+    "demand": {
+      "basal": 1.6310916914389997,
+      "startingEnergy": 0.6015947919804603,
+      "evaporated": 1052.9680374845364,
+      "usableWater": 170.78528080380062
+    },
+    "daily": [
+      {
+        "water": 6,
+        "energy": 5,
+        "foodWater": 479.872997109593,
+        "pure": 131.1967470331382,
+        "firstWater": 300,
+        "firstEnergy": 300
+      },
+      {
+        "water": 10,
+        "energy": 8,
+        "foodWater": 477.5581555542591,
+        "pure": 154.23058694379654,
+        "firstWater": 88800,
+        "firstEnergy": 88800
+      }
+    ]
+  },
+  {
+    "batch": "survival2",
+    "id": "1-01-noFood",
+    "fly": 1,
+    "layout": 1,
+    "control": "noFood",
+    "alive": false,
+    "drinks": 24,
+    "old": false,
+    "originalErrors": [
+      "energy",
+      "short",
+      "food",
+      "sleepWake",
+      "replenishment"
+    ],
+    "pass": false,
+    "errors": [
+      "energy",
+      "short",
+      "food",
+      "sleepWake",
+      "replenishment",
+      "energyChallenge",
+      "waterRecovery",
+      "energyRecovery",
+      "depleted"
+    ],
+    "minWater": 0.717382281836404,
+    "water": 0.7283455595288526,
+    "energy": 0,
+    "demand": {
+      "basal": 0.2348532895397922,
+      "startingEnergy": 0.6080815335805527,
+      "evaporated": 203.4124151576496,
+      "usableWater": 160.83054565300705
+    },
+    "daily": [
+      {
+        "water": 9,
+        "energy": 0,
+        "foodWater": 0,
+        "pure": 210.60197007688072,
+        "firstWater": 300,
+        "firstEnergy": null
+      },
+      {
+        "water": 0,
+        "energy": 0,
+        "foodWater": 0,
+        "pure": 0,
+        "firstWater": null,
+        "firstEnergy": null
+      }
+    ]
+  },
+  {
+    "batch": "survival2",
+    "id": "1-01-noWater",
+    "fly": 1,
+    "layout": 1,
+    "control": "noWater",
+    "alive": true,
+    "drinks": 0,
+    "old": false,
+    "originalErrors": [
+      "waterSessions"
+    ],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.6143701924600785,
+    "water": 0.7107550898829509,
+    "energy": 0.4598438952573217,
+    "demand": {
+      "basal": 1.6388111902914038,
+      "startingEnergy": 0.6080815335805527,
+      "evaporated": 928.6128080273666,
+      "usableWater": 160.83054565300705
+    },
+    "daily": [
+      {
+        "water": 7,
+        "energy": 7,
+        "foodWater": 541.7252895561262,
+        "pure": 0,
+        "firstWater": 11700,
+        "firstEnergy": 11700
+      },
+      {
+        "water": 5,
+        "energy": 5,
+        "foodWater": 382.7356471853665,
+        "pure": 0,
+        "firstWater": 99600,
+        "firstEnergy": 99600
+      }
+    ]
+  },
+  {
+    "batch": "survival2",
+    "id": "1-01-sweetOnly",
+    "fly": 1,
+    "layout": 1,
+    "control": "sweetOnly",
+    "alive": false,
+    "drinks": 2,
+    "old": false,
+    "originalErrors": [
+      "energy",
+      "short",
+      "sleepWake",
+      "replenishment"
+    ],
+    "pass": false,
+    "errors": [
+      "energy",
+      "short",
+      "sleepWake",
+      "replenishment",
+      "energyChallenge",
+      "waterRecovery",
+      "energyRecovery",
+      "depleted"
+    ],
+    "minWater": 0.717321398407554,
+    "water": 0.7257668383171758,
+    "energy": 0,
+    "demand": {
+      "basal": 0.22738788096298837,
+      "startingEnergy": 0.6080815335805527,
+      "evaporated": 198.27741746979007,
+      "usableWater": 160.83054565300705
+    },
+    "daily": [
+      {
+        "water": 2,
+        "energy": 0,
+        "foodWater": 2032.4569199999282,
+        "pure": 116.00505884828475,
+        "firstWater": 300,
+        "firstEnergy": null
+      },
+      {
+        "water": 0,
+        "energy": 0,
+        "foodWater": 0,
+        "pure": 0,
+        "firstWater": null,
+        "firstEnergy": null
+      }
+    ]
+  },
+  {
+    "batch": "survival2",
+    "id": "2-01-noFood",
+    "fly": 1,
+    "layout": 2,
+    "control": "noFood",
+    "alive": false,
+    "drinks": 24,
+    "old": false,
+    "originalErrors": [
+      "energy",
+      "short",
+      "food",
+      "sleepWake",
+      "replenishment"
+    ],
+    "pass": false,
+    "errors": [
+      "energy",
+      "short",
+      "food",
+      "sleepWake",
+      "replenishment",
+      "energyChallenge",
+      "waterRecovery",
+      "energyRecovery",
+      "depleted"
+    ],
+    "minWater": 0.6757904448354267,
+    "water": 0.7750914507028573,
+    "energy": 0,
+    "demand": {
+      "basal": 0.2809362106119304,
+      "startingEnergy": 0.7111852179863489,
+      "evaporated": 243.71711459977445,
+      "usableWater": 133.77929579163904
+    },
+    "daily": [
+      {
+        "water": 12,
+        "energy": 0,
+        "foodWater": 0,
+        "pure": 319.5803438428721,
+        "firstWater": 300,
+        "firstEnergy": null
+      },
+      {
+        "water": 0,
+        "energy": 0,
+        "foodWater": 0,
+        "pure": 0,
+        "firstWater": null,
+        "firstEnergy": null
+      }
+    ]
+  },
+  {
+    "batch": "survival2",
+    "id": "2-01-noWater",
+    "fly": 1,
+    "layout": 2,
+    "control": "noWater",
+    "alive": true,
+    "drinks": 0,
+    "old": false,
+    "originalErrors": [
+      "waterSessions"
+    ],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.5255458124614548,
+    "water": 0.6363860931437965,
+    "energy": 0.39369172345136466,
+    "demand": {
+      "basal": 1.6425570181416205,
+      "startingEnergy": 0.7111852179863489,
+      "evaporated": 884.929658767168,
+      "usableWater": 133.77929579163904
+    },
+    "daily": [
+      {
+        "water": 6,
+        "energy": 6,
+        "foodWater": 426.47303299992603,
+        "pure": 0,
+        "firstWater": 25800,
+        "firstEnergy": 25800
+      },
+      {
+        "water": 5,
+        "energy": 5,
+        "foodWater": 432.82829051979934,
+        "pure": 0,
+        "firstWater": 94500,
+        "firstEnergy": 94500
+      }
+    ]
+  },
+  {
+    "batch": "survival2",
+    "id": "2-01-sweetOnly",
+    "fly": 1,
+    "layout": 2,
+    "control": "sweetOnly",
+    "alive": false,
+    "drinks": 1,
+    "old": false,
+    "originalErrors": [
+      "energy",
+      "short",
+      "waterSessions",
+      "replenishment"
+    ],
+    "pass": false,
+    "errors": [
+      "energy",
+      "short",
+      "replenishment",
+      "energyChallenge",
+      "waterRecovery",
+      "energyRecovery",
+      "depleted"
+    ],
+    "minWater": 0.6757928040201002,
+    "water": 0.7618709571401212,
+    "energy": 0,
+    "demand": {
+      "basal": 0.27683217668630666,
+      "startingEnergy": 0.7111852179863489,
+      "evaporated": 212.77968269609102,
+      "usableWater": 133.77929579163904
+    },
+    "daily": [
+      {
+        "water": 2,
+        "energy": 0,
+        "foodWater": 2032.4569199998243,
+        "pure": 162.59472585084166,
+        "firstWater": 300,
+        "firstEnergy": null
+      },
+      {
+        "water": 0,
+        "energy": 0,
+        "foodWater": 0,
+        "pure": 0,
+        "firstWater": null,
+        "firstEnergy": null
+      }
+    ]
+  },
+  {
+    "batch": "survival2",
+    "id": "3-01-noFood",
+    "fly": 1,
+    "layout": 3,
+    "control": "noFood",
+    "alive": false,
+    "drinks": 7,
+    "old": false,
+    "originalErrors": [
+      "energy",
+      "short",
+      "food",
+      "sleepWake",
+      "replenishment"
+    ],
+    "pass": false,
+    "errors": [
+      "energy",
+      "short",
+      "food",
+      "sleepWake",
+      "replenishment",
+      "energyChallenge",
+      "waterRecovery",
+      "energyRecovery",
+      "depleted"
+    ],
+    "minWater": 0.6724287601252776,
+    "water": 0.7185294341612386,
+    "energy": 0,
+    "demand": {
+      "basal": 0.23117053325004075,
+      "startingEnergy": 0.5983053706982173,
+      "evaporated": 211.73230756276934,
+      "usableWater": 157.30258346593473
+    },
+    "daily": [
+      {
+        "water": 4,
+        "energy": 0,
+        "foodWater": 0,
+        "pure": 215.97385630218704,
+        "firstWater": 600,
+        "firstEnergy": null
+      },
+      {
+        "water": 0,
+        "energy": 0,
+        "foodWater": 0,
+        "pure": 0,
+        "firstWater": null,
+        "firstEnergy": null
+      }
+    ]
+  },
+  {
+    "batch": "survival2",
+    "id": "3-01-noWater",
+    "fly": 1,
+    "layout": 3,
+    "control": "noWater",
+    "alive": true,
+    "drinks": 0,
+    "old": false,
+    "originalErrors": [
+      "waterSessions"
+    ],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.5151236985697828,
+    "water": 0.9999276703146878,
+    "energy": 0.7216973070190439,
+    "demand": {
+      "basal": 1.6389360354984102,
+      "startingEnergy": 0.5983053706982173,
+      "evaporated": 1082.3128806249415,
+      "usableWater": 157.30258346593473
+    },
+    "daily": [
+      {
+        "water": 6,
+        "energy": 6,
+        "foodWater": 410.7558879541252,
+        "pure": 0,
+        "firstWater": 10500,
+        "firstEnergy": 10500
+      },
+      {
+        "water": 10,
+        "energy": 10,
+        "foodWater": 899.6940537394048,
+        "pure": 0,
+        "firstWater": 91500,
+        "firstEnergy": 91500
+      }
+    ]
+  },
+  {
+    "batch": "survival2",
+    "id": "3-01-sweetOnly",
+    "fly": 1,
+    "layout": 3,
+    "control": "sweetOnly",
+    "alive": false,
+    "drinks": 1,
+    "old": false,
+    "originalErrors": [
+      "energy",
+      "short",
+      "waterSessions",
+      "sleepWake",
+      "replenishment"
+    ],
+    "pass": false,
+    "errors": [
+      "energy",
+      "short",
+      "sleepWake",
+      "replenishment",
+      "energyChallenge",
+      "waterRecovery",
+      "energyRecovery",
+      "depleted"
+    ],
+    "minWater": 0.7029393790743863,
+    "water": 0.717853975049178,
+    "energy": 0,
+    "demand": {
+      "basal": 0.2382759678476307,
+      "startingEnergy": 0.5983053706982173,
+      "evaporated": 201.53421206053372,
+      "usableWater": 157.30258346593473
+    },
+    "daily": [
+      {
+        "water": 2,
+        "energy": 0,
+        "foodWater": 2032.4569199999657,
+        "pure": 136.74014057826054,
+        "firstWater": 2100,
+        "firstEnergy": null
+      },
+      {
+        "water": 0,
+        "energy": 0,
+        "foodWater": 0,
+        "pure": 0,
+        "firstWater": null,
+        "firstEnergy": null
+      }
+    ]
+  },
+  {
+    "batch": "survival2",
+    "id": "1-01-normal",
+    "fly": 1,
+    "layout": 1,
+    "control": "normal",
+    "alive": true,
+    "drinks": 2,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.7092901611679922,
+    "water": 0.8847656124339622,
+    "energy": 0.6389769550745248,
+    "demand": {
+      "basal": 1.6292743908510583,
+      "startingEnergy": 0.6080815335805527,
+      "evaporated": 998.2601221577387,
+      "usableWater": 160.83054565300705
+    },
+    "daily": [
+      {
+        "water": 7,
+        "energy": 7,
+        "foodWater": 546.3257480155976,
+        "pure": 106.46221102655427,
+        "firstWater": 300,
+        "firstEnergy": 300
+      },
+      {
+        "water": 6,
+        "energy": 5,
+        "foodWater": 477.4520629408843,
+        "pure": 14.085264419504767,
+        "firstWater": 99900,
+        "firstEnergy": 100800
+      }
+    ]
+  },
+  {
+    "batch": "survival2",
+    "id": "2-01-normal",
+    "fly": 1,
+    "layout": 2,
+    "control": "normal",
+    "alive": true,
+    "drinks": 2,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.6757928040201002,
+    "water": 0.9328213936417333,
+    "energy": 0.634487267920684,
+    "demand": {
+      "basal": 1.6310349320875046,
+      "startingEnergy": 0.7111852179863489,
+      "evaporated": 1044.682947447544,
+      "usableWater": 133.77929579163904
+    },
+    "daily": [
+      {
+        "water": 6,
+        "energy": 5,
+        "foodWater": 515.5093511122903,
+        "pure": 162.59472585084166,
+        "firstWater": 300,
+        "firstEnergy": 6300
+      },
+      {
+        "water": 5,
+        "energy": 5,
+        "foodWater": 545.5810455181806,
+        "pure": 49.374378115708225,
+        "firstWater": 106500,
+        "firstEnergy": 106500
+      }
+    ]
+  },
+  {
+    "batch": "survival2",
+    "id": "3-01-normal",
+    "fly": 1,
+    "layout": 3,
+    "control": "normal",
+    "alive": false,
+    "drinks": 3,
+    "old": false,
+    "originalErrors": [
+      "energy",
+      "short"
+    ],
+    "pass": false,
+    "errors": [
+      "energy",
+      "short",
+      "depleted"
+    ],
+    "minWater": 0.6562499407567299,
+    "water": 0.7585617190802454,
+    "energy": 0,
+    "demand": {
+      "basal": 1.4395325283855263,
+      "startingEnergy": 0.5983053706982173,
+      "evaporated": 1052.7063976614631,
+      "usableWater": 157.30258346593473
+    },
+    "daily": [
+      {
+        "water": 7,
+        "energy": 6,
+        "foodWater": 714.4081753178136,
+        "pure": 149.09109258225388,
+        "firstWater": 2100,
+        "firstEnergy": 2100
+      },
+      {
+        "water": 4,
+        "energy": 3,
+        "foodWater": 270.6585306010917,
+        "pure": 116.67417758870911,
+        "firstWater": 103200,
+        "firstEnergy": 103200
+      }
+    ]
+  },
+  {
+    "batch": "survival2",
+    "id": "1-02-normal",
+    "fly": 1,
+    "layout": 1,
+    "control": "normal",
+    "alive": true,
+    "drinks": 1,
+    "old": false,
+    "originalErrors": [
+      "waterSessions"
+    ],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.6940164869983168,
+    "water": 0.8065225518840363,
+    "energy": 0.5406252477238016,
+    "demand": {
+      "basal": 1.6262665635243563,
+      "startingEnergy": 0.6214251510892063,
+      "evaporated": 1002.9450875524387,
+      "usableWater": 145.99007224943495
+    },
+    "daily": [
+      {
+        "water": 8,
+        "energy": 7,
+        "foodWater": 548.2801007875967,
+        "pure": 123.9301701922292,
+        "firstWater": 300,
+        "firstEnergy": 600
+      },
+      {
+        "water": 7,
+        "energy": 7,
+        "foodWater": 431.9237707783426,
+        "pure": 0,
+        "firstWater": 103200,
+        "firstEnergy": 103200
+      }
+    ]
+  },
+  {
+    "batch": "survival2",
+    "id": "2-02-normal",
+    "fly": 1,
+    "layout": 2,
+    "control": "normal",
+    "alive": true,
+    "drinks": 2,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.6860627685681383,
+    "water": 0.8699992239750708,
+    "energy": 0.5773753627912378,
+    "demand": {
+      "basal": 1.626971158780465,
+      "startingEnergy": 0.7151816770294681,
+      "evaporated": 1015.3571112421153,
+      "usableWater": 140.51580363383988
+    },
+    "daily": [
+      {
+        "water": 9,
+        "energy": 8,
+        "foodWater": 446.588676112237,
+        "pure": 167.4707962120892,
+        "firstWater": 300,
+        "firstEnergy": 7800
+      },
+      {
+        "water": 6,
+        "energy": 5,
+        "foodWater": 485.16072995063536,
+        "pure": 80.15064663052522,
+        "firstWater": 95100,
+        "firstEnergy": 95100
+      }
+    ]
+  },
+  {
+    "batch": "survival2",
+    "id": "3-02-normal",
+    "fly": 1,
+    "layout": 3,
+    "control": "normal",
+    "alive": true,
+    "drinks": 4,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.6899367130714718,
+    "water": 0.87522708296277,
+    "energy": 0.5998156423749484,
+    "demand": {
+      "basal": 1.6294506129020538,
+      "startingEnergy": 0.6351786307850852,
+      "evaporated": 1077.0105283440323,
+      "usableWater": 143.17342144611763
+    },
+    "daily": [
+      {
+        "water": 7,
+        "energy": 5,
+        "foodWater": 556.7090174904118,
+        "pure": 221.25179299491143,
+        "firstWater": 300,
+        "firstEnergy": 600
+      },
+      {
+        "water": 5,
+        "energy": 5,
+        "foodWater": 556.143821982633,
+        "pure": 0,
+        "firstWater": 97800,
+        "firstEnergy": 97800
+      }
+    ]
+  },
+  {
+    "batch": "survival2",
+    "id": "1-03-normal",
+    "fly": 1,
+    "layout": 1,
+    "control": "normal",
+    "alive": true,
+    "drinks": 1,
+    "old": false,
+    "originalErrors": [
+      "waterSessions"
+    ],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.6403832268440409,
+    "water": 0.9109997033747691,
+    "energy": 0.6752978048068274,
+    "demand": {
+      "basal": 1.6285457918239177,
+      "startingEnergy": 0.6173534790426493,
+      "evaporated": 1076.7442719952082,
+      "usableWater": 178.1917652630946
+    },
+    "daily": [
+      {
+        "water": 7,
+        "energy": 7,
+        "foodWater": 557.7466019480232,
+        "pure": 91.0016972293432,
+        "firstWater": 600,
+        "firstEnergy": 600
+      },
+      {
+        "water": 5,
+        "energy": 5,
+        "foodWater": 669.0844605765046,
+        "pure": 0,
+        "firstWater": 105300,
+        "firstEnergy": 105300
+      }
+    ]
+  },
+  {
+    "batch": "survival2",
+    "id": "2-03-normal",
+    "fly": 1,
+    "layout": 2,
+    "control": "normal",
+    "alive": true,
+    "drinks": 3,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.6703199048236173,
+    "water": 0.9287307796200706,
+    "energy": 0.5861779026606535,
+    "demand": {
+      "basal": 1.6304187255181446,
+      "startingEnergy": 0.6012036326527596,
+      "evaporated": 1032.7753859025834,
+      "usableWater": 131.4473702266114
+    },
+    "daily": [
+      {
+        "water": 6,
+        "energy": 6,
+        "foodWater": 548.6399975650381,
+        "pure": 124.78639371681753,
+        "firstWater": 600,
+        "firstEnergy": 600
+      },
+      {
+        "water": 7,
+        "energy": 6,
+        "foodWater": 484.28450860106136,
+        "pure": 100.36148559560782,
+        "firstWater": 99600,
+        "firstEnergy": 99600
+      }
+    ]
+  },
+  {
+    "batch": "survival2",
+    "id": "3-03-normal",
+    "fly": 1,
+    "layout": 3,
+    "control": "normal",
+    "alive": true,
+    "drinks": 5,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.7124298554132626,
+    "water": 0.9128991886275821,
+    "energy": 0.5770757139505551,
+    "demand": {
+      "basal": 1.629935996283751,
+      "startingEnergy": 0.6128546000435017,
+      "evaporated": 1099.0429514349878,
+      "usableWater": 163.96203969721685
+    },
+    "daily": [
+      {
+        "water": 6,
+        "energy": 5,
+        "foodWater": 522.0552563178768,
+        "pure": 163.1071017196185,
+        "firstWater": 2400,
+        "firstEnergy": 2400
+      },
+      {
+        "water": 5,
+        "energy": 4,
+        "foodWater": 641.5292204854911,
+        "pure": 10.738833467747355,
+        "firstWater": 95700,
+        "firstEnergy": 95700
+      }
+    ]
+  },
+  {
+    "batch": "survival2",
+    "id": "1-04-normal",
+    "fly": 1,
+    "layout": 1,
+    "control": "normal",
+    "alive": true,
+    "drinks": 1,
+    "old": false,
+    "originalErrors": [
+      "waterSessions"
+    ],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.7069063040007928,
+    "water": 0.9639267623634653,
+    "energy": 0.7262150703154422,
+    "demand": {
+      "basal": 1.6303510014658023,
+      "startingEnergy": 0.6642631022166461,
+      "evaporated": 997.4486137634966,
+      "usableWater": 164.5805063928711
+    },
+    "daily": [
+      {
+        "water": 6,
+        "energy": 5,
+        "foodWater": 385.3525736302632,
+        "pure": 125.18740595783039,
+        "firstWater": 300,
+        "firstEnergy": 1800
+      },
+      {
+        "water": 8,
+        "energy": 8,
+        "foodWater": 672.1955133291857,
+        "pure": 0,
+        "firstWater": 88200,
+        "firstEnergy": 88200
+      }
+    ]
+  },
+  {
+    "batch": "survival2",
+    "id": "2-04-normal",
+    "fly": 1,
+    "layout": 2,
+    "control": "normal",
+    "alive": true,
+    "drinks": 3,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.7032592945560834,
+    "water": 0.9981846174431303,
+    "energy": 0.6641251362959741,
+    "demand": {
+      "basal": 1.632987500808163,
+      "startingEnergy": 0.6487135753664188,
+      "evaporated": 1046.496783370362,
+      "usableWater": 151.71786543726924
+    },
+    "daily": [
+      {
+        "water": 7,
+        "energy": 6,
+        "foodWater": 538.4806531068514,
+        "pure": 129.58039591022816,
+        "firstWater": 300,
+        "firstEnergy": 600
+      },
+      {
+        "water": 8,
+        "energy": 7,
+        "foodWater": 563.0508947950827,
+        "pure": 61.50727870067547,
+        "firstWater": 102300,
+        "firstEnergy": 102300
+      }
+    ]
+  },
+  {
+    "batch": "survival2",
+    "id": "3-04-normal",
+    "fly": 1,
+    "layout": 3,
+    "control": "normal",
+    "alive": true,
+    "drinks": 4,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.6963887566239849,
+    "water": 0.931755446045304,
+    "energy": 0.6667419419427151,
+    "demand": {
+      "basal": 1.6298728647436402,
+      "startingEnergy": 0.6897216882836074,
+      "evaporated": 1054.608819877143,
+      "usableWater": 147.86161884071777
+    },
+    "daily": [
+      {
+        "water": 7,
+        "energy": 5,
+        "foodWater": 525.4501621350204,
+        "pure": 185.36852643667868,
+        "firstWater": 300,
+        "firstEnergy": 3300
+      },
+      {
+        "water": 5,
+        "energy": 4,
+        "foodWater": 532.9345640078841,
+        "pure": 100.08785827940989,
+        "firstWater": 104700,
+        "firstEnergy": 104700
+      }
+    ]
+  },
+  {
+    "batch": "survival2",
+    "id": "1-05-normal",
+    "fly": 1,
+    "layout": 1,
+    "control": "normal",
+    "alive": true,
+    "drinks": 1,
+    "old": false,
+    "originalErrors": [
+      "waterSessions"
+    ],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.7248250167790857,
+    "water": 0.8983333589471573,
+    "energy": 0.6554165027735988,
+    "demand": {
+      "basal": 1.631978094698098,
+      "startingEnergy": 0.6111618172004819,
+      "evaporated": 1001.5083095362344,
+      "usableWater": 173.96065801393706
+    },
+    "daily": [
+      {
+        "water": 6,
+        "energy": 6,
+        "foodWater": 548.3166938600247,
+        "pure": 94.95466808792582,
+        "firstWater": 300,
+        "firstEnergy": 300
+      },
+      {
+        "water": 4,
+        "energy": 4,
+        "foodWater": 495.3981873141522,
+        "pure": 0,
+        "firstWater": 100500,
+        "firstEnergy": 100500
+      }
+    ]
+  },
+  {
+    "batch": "survival2",
+    "id": "2-05-normal",
+    "fly": 1,
+    "layout": 2,
+    "control": "normal",
+    "alive": true,
+    "drinks": 2,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.7562594578413981,
+    "water": 0.9171805250645747,
+    "energy": 0.6024775046253679,
+    "demand": {
+      "basal": 1.6265548163340724,
+      "startingEnergy": 0.688415480137337,
+      "evaporated": 1014.8896066724299,
+      "usableWater": 186.16528102848682
+    },
+    "daily": [
+      {
+        "water": 7,
+        "energy": 6,
+        "foodWater": 529.772168982899,
+        "pure": 116.4568381586644,
+        "firstWater": 300,
+        "firstEnergy": 3900
+      },
+      {
+        "water": 4,
+        "energy": 4,
+        "foodWater": 438.98780225358325,
+        "pure": 89.35752022724097,
+        "firstWater": 106200,
+        "firstEnergy": 106200
+      }
+    ]
+  },
+  {
+    "batch": "survival2",
+    "id": "3-05-normal",
+    "fly": 1,
+    "layout": 3,
+    "control": "normal",
+    "alive": true,
+    "drinks": 4,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.7141430921973972,
+    "water": 0.9516008837224906,
+    "energy": 0.6810865149207769,
+    "demand": {
+      "basal": 1.6308297749167764,
+      "startingEnergy": 0.7084824426518753,
+      "evaporated": 1038.4091621456068,
+      "usableWater": 158.7681796936086
+    },
+    "daily": [
+      {
+        "water": 8,
+        "energy": 6,
+        "foodWater": 524.8187693336548,
+        "pure": 187.55499962569903,
+        "firstWater": 300,
+        "firstEnergy": 4800
+      },
+      {
+        "water": 6,
+        "energy": 5,
+        "foodWater": 525.5496934081998,
+        "pure": 75.24074116357261,
+        "firstWater": 105000,
+        "firstEnergy": 105000
+      }
+    ]
+  },
+  {
+    "batch": "survival2",
+    "id": "1-06-normal",
+    "fly": 1,
+    "layout": 1,
+    "control": "normal",
+    "alive": true,
+    "drinks": 1,
+    "old": false,
+    "originalErrors": [
+      "waterSessions"
+    ],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.7204337206913948,
+    "water": 0.89675400923276,
+    "energy": 0.6587145563669564,
+    "demand": {
+      "basal": 1.6303480220292912,
+      "startingEnergy": 0.6470297988527454,
+      "evaporated": 987.9099964629625,
+      "usableWater": 163.20067210425623
+    },
+    "daily": [
+      {
+        "water": 6,
+        "energy": 5,
+        "foodWater": 530.0698952564144,
+        "pure": 109.29759929475352,
+        "firstWater": 300,
+        "firstEnergy": 600
+      },
+      {
+        "water": 6,
+        "energy": 6,
+        "foodWater": 480.15037272881136,
+        "pure": 0,
+        "firstWater": 101400,
+        "firstEnergy": 101400
+      }
+    ]
+  },
+  {
+    "batch": "survival2",
+    "id": "2-06-normal",
+    "fly": 1,
+    "layout": 2,
+    "control": "normal",
+    "alive": true,
+    "drinks": 4,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.7410602564335693,
+    "water": 0.9004192766913834,
+    "energy": 0.5846848720962136,
+    "demand": {
+      "basal": 1.630677044858848,
+      "startingEnergy": 0.698963348751422,
+      "evaporated": 1063.7052365282284,
+      "usableWater": 176.24376899574418
+    },
+    "daily": [
+      {
+        "water": 8,
+        "energy": 7,
+        "foodWater": 461.3046733284405,
+        "pure": 128.7234250526059,
+        "firstWater": 300,
+        "firstEnergy": 3900
+      },
+      {
+        "water": 6,
+        "energy": 4,
+        "foodWater": 548.260735295129,
+        "pure": 94.35276189672183,
+        "firstWater": 93900,
+        "firstEnergy": 93900
+      }
+    ]
+  },
+  {
+    "batch": "survival2",
+    "id": "3-06-normal",
+    "fly": 1,
+    "layout": 3,
+    "control": "normal",
+    "alive": true,
+    "drinks": 4,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.6968687415583349,
+    "water": 0.9246669904170449,
+    "energy": 0.6149919524670839,
+    "demand": {
+      "basal": 1.633731569942017,
+      "startingEnergy": 0.6366728439414874,
+      "evaporated": 1039.8140750878968,
+      "usableWater": 149.23971831530804
+    },
+    "daily": [
+      {
+        "water": 8,
+        "energy": 5,
+        "foodWater": 508.0193480296147,
+        "pure": 241.7849661075758,
+        "firstWater": 600,
+        "firstEnergy": 900
+      },
+      {
+        "water": 6,
+        "energy": 4,
+        "foodWater": 529.6360998199453,
+        "pure": 114.75355803455065,
+        "firstWater": 94800,
+        "firstEnergy": 94800
+      }
+    ]
+  },
+  {
+    "batch": "survival2",
+    "id": "1-07-normal",
+    "fly": 1,
+    "layout": 1,
+    "control": "normal",
+    "alive": true,
+    "drinks": 1,
+    "old": false,
+    "originalErrors": [
+      "waterSessions"
+    ],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.6737635992999604,
+    "water": 0.9141322304584477,
+    "energy": 0.6845400477329642,
+    "demand": {
+      "basal": 1.6261223047006919,
+      "startingEnergy": 0.6634857233264483,
+      "evaporated": 991.1721759165545,
+      "usableWater": 144.25960010208658
+    },
+    "daily": [
+      {
+        "water": 8,
+        "energy": 7,
+        "foodWater": 522.4238953111932,
+        "pure": 132.12726177703922,
+        "firstWater": 300,
+        "firstEnergy": 900
+      },
+      {
+        "water": 5,
+        "energy": 5,
+        "foodWater": 493.2877328507881,
+        "pure": 0,
+        "firstWater": 103500,
+        "firstEnergy": 103500
+      }
+    ]
+  },
+  {
+    "batch": "survival2",
+    "id": "2-07-normal",
+    "fly": 1,
+    "layout": 2,
+    "control": "normal",
+    "alive": true,
+    "drinks": 4,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.7075014486615132,
+    "water": 0.884082081368162,
+    "energy": 0.590786372445565,
+    "demand": {
+      "basal": 1.6283152021910983,
+      "startingEnergy": 0.5907303974707611,
+      "evaporated": 1035.2247177866227,
+      "usableWater": 154.526442770497
+    },
+    "daily": [
+      {
+        "water": 6,
+        "energy": 6,
+        "foodWater": 520.0505325298135,
+        "pure": 117.17792289653781,
+        "firstWater": 300,
+        "firstEnergy": 300
+      },
+      {
+        "water": 7,
+        "energy": 5,
+        "foodWater": 495.6621637576658,
+        "pure": 92.86900880077283,
+        "firstWater": 94800,
+        "firstEnergy": 95100
+      }
+    ]
+  },
+  {
+    "batch": "survival2",
+    "id": "3-07-normal",
+    "fly": 1,
+    "layout": 3,
+    "control": "normal",
+    "alive": true,
+    "drinks": 4,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.6705896350654753,
+    "water": 0.9207562683942592,
+    "energy": 0.6431196716696576,
+    "demand": {
+      "basal": 1.6316453756675284,
+      "startingEnergy": 0.648894127975218,
+      "evaporated": 1069.6022096768233,
+      "usableWater": 130.79263025824918
+    },
+    "daily": [
+      {
+        "water": 7,
+        "energy": 5,
+        "foodWater": 507.4819101939539,
+        "pure": 245.3669761772022,
+        "firstWater": 300,
+        "firstEnergy": 1200
+      },
+      {
+        "water": 7,
+        "energy": 7,
+        "foodWater": 637.2524222441332,
+        "pure": 0,
+        "firstWater": 93300,
+        "firstEnergy": 93300
+      }
+    ]
+  },
+  {
+    "batch": "survival2",
+    "id": "1-08-normal",
+    "fly": 1,
+    "layout": 1,
+    "control": "normal",
+    "alive": true,
+    "drinks": 2,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.6678552390178908,
+    "water": 0.8593181167515946,
+    "energy": 0.6224445270297992,
+    "demand": {
+      "basal": 1.6283368753125786,
+      "startingEnergy": 0.5964676673221402,
+      "evaporated": 998.2579679717077,
+      "usableWater": 164.2263044336578
+    },
+    "daily": [
+      {
+        "water": 6,
+        "energy": 6,
+        "foodWater": 535.1839591188793,
+        "pure": 100.30754048111645,
+        "firstWater": 300,
+        "firstEnergy": 300
+      },
+      {
+        "water": 5,
+        "energy": 4,
+        "foodWater": 488.463319999874,
+        "pure": 27.09618004385898,
+        "firstWater": 96900,
+        "firstEnergy": 97200
+      }
+    ]
+  },
+  {
+    "batch": "survival2",
+    "id": "2-08-normal",
+    "fly": 1,
+    "layout": 2,
+    "control": "normal",
+    "alive": true,
+    "drinks": 5,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.7299731511815983,
+    "water": 0.8957024652682022,
+    "energy": 0.600618006976215,
+    "demand": {
+      "basal": 1.6308129090203087,
+      "startingEnergy": 0.7104235358908773,
+      "evaporated": 1024.9846059488323,
+      "usableWater": 169.12684671790345
+    },
+    "daily": [
+      {
+        "water": 8,
+        "energy": 7,
+        "foodWater": 465.44249604660416,
+        "pure": 136.31373766799996,
+        "firstWater": 300,
+        "firstEnergy": 6000
+      },
+      {
+        "water": 6,
+        "energy": 5,
+        "foodWater": 496.66751405728803,
+        "pure": 56.44430529452535,
+        "firstWater": 97500,
+        "firstEnergy": 97500
+      }
+    ]
+  },
+  {
+    "batch": "survival2",
+    "id": "3-08-normal",
+    "fly": 1,
+    "layout": 3,
+    "control": "normal",
+    "alive": true,
+    "drinks": 5,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.6818182077306522,
+    "water": 0.8635836686445766,
+    "energy": 0.5353833957778903,
+    "demand": {
+      "basal": 1.6341588377051675,
+      "startingEnergy": 0.628219385468401,
+      "evaporated": 1049.516287861576,
+      "usableWater": 145.06333544745578
+    },
+    "daily": [
+      {
+        "water": 8,
+        "energy": 6,
+        "foodWater": 521.0124024431424,
+        "pure": 203.63319400957423,
+        "firstWater": 2700,
+        "firstEnergy": 2700
+      },
+      {
+        "water": 5,
+        "energy": 5,
+        "foodWater": 548.8574469125889,
+        "pure": 0,
+        "firstWater": 90900,
+        "firstEnergy": 90900
+      }
+    ]
+  },
+  {
+    "batch": "survival2",
+    "id": "1-09-normal",
+    "fly": 1,
+    "layout": 1,
+    "control": "normal",
+    "alive": true,
+    "drinks": 1,
+    "old": false,
+    "originalErrors": [
+      "waterSessions"
+    ],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.6921254126448776,
+    "water": 0.9193395138040158,
+    "energy": 0.6922514599659297,
+    "demand": {
+      "basal": 1.630730787082031,
+      "startingEnergy": 0.6047533550229854,
+      "evaporated": 988.4710536125075,
+      "usableWater": 163.6187288728543
+    },
+    "daily": [
+      {
+        "water": 5,
+        "energy": 5,
+        "foodWater": 562.0363227556472,
+        "pure": 109.36095812243465,
+        "firstWater": 300,
+        "firstEnergy": 300
+      },
+      {
+        "water": 4,
+        "energy": 4,
+        "foodWater": 490.5779790094523,
+        "pure": 0,
+        "firstWater": 105600,
+        "firstEnergy": 105600
+      }
+    ]
+  },
+  {
+    "batch": "survival2",
+    "id": "2-09-normal",
+    "fly": 1,
+    "layout": 2,
+    "control": "normal",
+    "alive": true,
+    "drinks": 2,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.6991863286659321,
+    "water": 0.978382302655646,
+    "energy": 0.7153960583916223,
+    "demand": {
+      "basal": 1.6265147759422627,
+      "startingEnergy": 0.7092080352921039,
+      "evaporated": 1007.2857472985759,
+      "usableWater": 148.9829916098388
+    },
+    "daily": [
+      {
+        "water": 5,
+        "energy": 4,
+        "foodWater": 407.2171611024705,
+        "pure": 139.15936686470312,
+        "firstWater": 300,
+        "firstEnergy": 6600
+      },
+      {
+        "water": 7,
+        "energy": 6,
+        "foodWater": 613.885345538465,
+        "pure": 73.29439131733065,
+        "firstWater": 87900,
+        "firstEnergy": 87900
+      }
+    ]
+  },
+  {
+    "batch": "survival2",
+    "id": "3-09-normal",
+    "fly": 1,
+    "layout": 3,
+    "control": "normal",
+    "alive": true,
+    "drinks": 3,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.6944671517380931,
+    "water": 0.8926419453255933,
+    "energy": 0.6206150779539541,
+    "demand": {
+      "basal": 1.630521312104009,
+      "startingEnergy": 0.6625615892396308,
+      "evaporated": 1062.0672062053561,
+      "usableWater": 146.19739410968032
+    },
+    "daily": [
+      {
+        "water": 8,
+        "energy": 6,
+        "foodWater": 521.8432513831746,
+        "pure": 222.3056488557401,
+        "firstWater": 300,
+        "firstEnergy": 900
+      },
+      {
+        "water": 4,
+        "energy": 4,
+        "foodWater": 552.3442549789027,
+        "pure": 0,
+        "firstWater": 100200,
+        "firstEnergy": 100200
+      }
+    ]
+  },
+  {
+    "batch": "survival2",
+    "id": "1-10-normal",
+    "fly": 1,
+    "layout": 1,
+    "control": "normal",
+    "alive": true,
+    "drinks": 2,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.6752810073924457,
+    "water": 0.7668905543916814,
+    "energy": 0.5433667072998505,
+    "demand": {
+      "basal": 1.6245233463403903,
+      "startingEnergy": 0.7033798492257483,
+      "evaporated": 1011.0231001288557,
+      "usableWater": 133.43782538175589
+    },
+    "daily": [
+      {
+        "water": 5,
+        "energy": 4,
+        "foodWater": 409.87740463454384,
+        "pure": 158.09150022295242,
+        "firstWater": 300,
+        "firstEnergy": 6600
+      },
+      {
+        "water": 5,
+        "energy": 5,
+        "foodWater": 507.338429483211,
+        "pure": 0,
+        "firstWater": 90900,
+        "firstEnergy": 90900
+      }
+    ]
+  },
+  {
+    "batch": "survival2",
+    "id": "2-10-normal",
+    "fly": 1,
+    "layout": 2,
+    "control": "normal",
+    "alive": true,
+    "drinks": 5,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.7349713897684238,
+    "water": 0.9211495156967398,
+    "energy": 0.6367031290513349,
+    "demand": {
+      "basal": 1.6289763858886457,
+      "startingEnergy": 0.6844730083411559,
+      "evaporated": 1018.2239250584021,
+      "usableWater": 173.08474626275714
+    },
+    "daily": [
+      {
+        "water": 6,
+        "energy": 5,
+        "foodWater": 517.7812736060462,
+        "pure": 124.20281424713922,
+        "firstWater": 300,
+        "firstEnergy": 3300
+      },
+      {
+        "water": 8,
+        "energy": 5,
+        "foodWater": 476.1717836530489,
+        "pure": 84.31104783282304,
+        "firstWater": 103800,
+        "firstEnergy": 103800
+      }
+    ]
+  },
+  {
+    "batch": "survival2",
+    "id": "3-10-normal",
+    "fly": 1,
+    "layout": 3,
+    "control": "normal",
+    "alive": true,
+    "drinks": 8,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.6791440353933413,
+    "water": 0.9999943465664763,
+    "energy": 0.3373064625510892,
+    "demand": {
+      "basal": 1.6658196600088317,
+      "startingEnergy": 0.6903438822831958,
+      "evaporated": 1046.644489538926,
+      "usableWater": 185.08128086372744
+    },
+    "daily": [
+      {
+        "water": 7,
+        "energy": 5,
+        "foodWater": 556.3411507228209,
+        "pure": 130.6588000397481,
+        "firstWater": 600,
+        "firstEnergy": 3000
+      },
+      {
+        "water": 14,
+        "energy": 48,
+        "foodWater": 522.5707036711497,
+        "pure": 117.16443161345543,
+        "firstWater": 103800,
+        "firstEnergy": 103800
+      }
+    ]
+  },
+  {
+    "batch": "survival2",
+    "id": "1-11-shared",
+    "fly": 1,
+    "layout": 1,
+    "control": "shared",
+    "alive": true,
+    "drinks": 3,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.7283113463842148,
+    "water": 0.8590372414456654,
+    "energy": 0.4881509101779751,
+    "demand": {
+      "basal": 1.6278225412373861,
+      "startingEnergy": 0.6888630641018971,
+      "evaporated": 1023.6288593805388,
+      "usableWater": 182.06312002532655
+    },
+    "daily": [
+      {
+        "water": 7,
+        "energy": 6,
+        "foodWater": 454.1303105777471,
+        "pure": 210.74655316484686,
+        "firstWater": 300,
+        "firstEnergy": 3000
+      },
+      {
+        "water": 7,
+        "energy": 6,
+        "foodWater": 447.4550192380185,
+        "pure": 79.58730574212152,
+        "firstWater": 88500,
+        "firstEnergy": 88500
+      }
+    ]
+  },
+  {
+    "batch": "survival2",
+    "id": "1-11-shared",
+    "fly": 2,
+    "layout": 1,
+    "control": "shared",
+    "alive": true,
+    "drinks": 2,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.7336764272399977,
+    "water": 0.8867329785085412,
+    "energy": 0.4601075235075394,
+    "demand": {
+      "basal": 1.6303844934377834,
+      "startingEnergy": 0.71560018932214,
+      "evaporated": 1010.7892410097829,
+      "usableWater": 171.43349249020687
+    },
+    "daily": [
+      {
+        "water": 6,
+        "energy": 5,
+        "foodWater": 392.42751199639116,
+        "pure": 147.49126006367655,
+        "firstWater": 300,
+        "firstEnergy": 6000
+      },
+      {
+        "water": 6,
+        "energy": 5,
+        "foodWater": 478.4786581878418,
+        "pure": 116.58051517200559,
+        "firstWater": 87300,
+        "firstEnergy": 87300
+      }
+    ]
+  },
+  {
+    "batch": "survival2",
+    "id": "2-11-shared",
+    "fly": 1,
+    "layout": 2,
+    "control": "shared",
+    "alive": true,
+    "drinks": 11,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.7113229372518456,
+    "water": 0.7693004712135042,
+    "energy": 0.326530779088832,
+    "demand": {
+      "basal": 1.6294172908424418,
+      "startingEnergy": 0.6068469195067883,
+      "evaporated": 1034.8275867706093,
+      "usableWater": 173.8950270384085
+    },
+    "daily": [
+      {
+        "water": 5,
+        "energy": 5,
+        "foodWater": 522.7254553423643,
+        "pure": 93.97490201987802,
+        "firstWater": 300,
+        "firstEnergy": 300
+      },
+      {
+        "water": 12,
+        "energy": 5,
+        "foodWater": 357.1238480723254,
+        "pure": 125.02227274491116,
+        "firstWater": 93600,
+        "firstEnergy": 93600
+      }
+    ]
+  },
+  {
+    "batch": "survival2",
+    "id": "2-11-shared",
+    "fly": 2,
+    "layout": 2,
+    "control": "shared",
+    "alive": true,
+    "drinks": 2,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.7438246723333397,
+    "water": 0.8591750348421177,
+    "energy": 0.555064174789484,
+    "demand": {
+      "basal": 1.6282879784899322,
+      "startingEnergy": 0.6448247401928529,
+      "evaporated": 1016.7470022887929,
+      "usableWater": 183.62443533563055
+    },
+    "daily": [
+      {
+        "water": 7,
+        "energy": 6,
+        "foodWater": 498.543654320879,
+        "pure": 74.377163044475,
+        "firstWater": 300,
+        "firstEnergy": 900
+      },
+      {
+        "water": 5,
+        "energy": 4,
+        "foodWater": 475.93642591174046,
+        "pure": 89.38084992338091,
+        "firstWater": 96000,
+        "firstEnergy": 96000
+      }
+    ]
+  },
+  {
+    "batch": "survival2",
+    "id": "3-11-shared",
+    "fly": 1,
+    "layout": 3,
+    "control": "shared",
+    "alive": true,
+    "drinks": 3,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.6852929100287124,
+    "water": 0.8519066054274911,
+    "energy": 0.42355442482207223,
+    "demand": {
+      "basal": 1.6280672573040453,
+      "startingEnergy": 0.610763900000602,
+      "evaporated": 1082.2211089111865,
+      "usableWater": 140.79809624620253
+    },
+    "daily": [
+      {
+        "water": 7,
+        "energy": 6,
+        "foodWater": 592.120874057467,
+        "pure": 182.29546130015393,
+        "firstWater": 600,
+        "firstEnergy": 600
+      },
+      {
+        "water": 5,
+        "energy": 4,
+        "foodWater": 429.6804097492999,
+        "pure": 116.31350775094302,
+        "firstWater": 96000,
+        "firstEnergy": 96000
+      }
+    ]
+  },
+  {
+    "batch": "survival2",
+    "id": "3-11-shared",
+    "fly": 2,
+    "layout": 3,
+    "control": "shared",
+    "alive": true,
+    "drinks": 4,
+    "old": true,
+    "originalErrors": [],
+    "pass": true,
+    "errors": [],
+    "minWater": 0.7156989274551662,
+    "water": 0.8936521198575393,
+    "energy": 0.6187783476439728,
+    "demand": {
+      "basal": 1.6266493188033635,
+      "startingEnergy": 0.6409675819776021,
+      "evaporated": 1036.7479846439749,
+      "usableWater": 159.94910454051575
+    },
+    "daily": [
+      {
+        "water": 9,
+        "energy": 8,
+        "foodWater": 514.98150403747,
+        "pure": 191.60282377594555,
+        "firstWater": 300,
+        "firstEnergy": 300
+      },
+      {
+        "water": 5,
+        "energy": 4,
+        "foodWater": 495.67413215568195,
+        "pure": 41.28884391947659,
+        "firstWater": 95700,
+        "firstEnergy": 95700
+      }
+    ]
+  }
+]
