@@ -1,5 +1,7 @@
 # 同一个世界里的果蝇
 
+[视柱实测与局部反馈](OPTIC.md)已在独立的神经模型复测，早期周围抑制有响应，LC10a 的目标尺寸偏好仍未复现。
+
 [重新观察第 3,686.05 秒产下的那枚卵](https://megagimen.github.io/Cyber-Fruitfly/?scene=deposited) · [原始记录](../results/unified/contact/LIFE.md) · [复测](CONTACT.md#从双亲到一枚卵)
 
 开阔地现在有储能 0.49 与 0.89 两种初态，其他设置相同。同一批 4 个种子里，储能 0.49 时均持续离地并复飞，0.89 时四只均未持续离地。

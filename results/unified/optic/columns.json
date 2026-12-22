@@ -1,0 +1,398 @@
+{
+  "spreadsheets": {
+    "R": {
+      "rows": 920,
+      "columns": 892,
+      "assigned": {
+        "L1": {
+          "bodies": 892,
+          "difference": {
+            "0": 892
+          }
+        },
+        "L2": {
+          "bodies": 893,
+          "difference": {
+            "0": 893
+          }
+        },
+        "L3": {
+          "bodies": 892,
+          "difference": {
+            "0": 892
+          }
+        },
+        "Mi1": {
+          "bodies": 887,
+          "difference": {
+            "0": 887
+          }
+        }
+      }
+    },
+    "L": {
+      "rows": 887,
+      "columns": 887,
+      "assigned": {
+        "L1": {
+          "bodies": 878,
+          "difference": {
+            "0": 520,
+            "1": 349,
+            "11": 1,
+            "2": 4,
+            "unassigned": 4
+          }
+        },
+        "L2": {
+          "bodies": 879,
+          "difference": {
+            "0": 522,
+            "1": 348,
+            "2": 4,
+            "unassigned": 5
+          }
+        },
+        "Mi1": {
+          "bodies": 878,
+          "difference": {
+            "0": 522,
+            "1": 347,
+            "11": 1,
+            "2": 4,
+            "unassigned": 4
+          }
+        }
+      }
+    }
+  },
+  "bundleCount": 5025,
+  "bundleHash": "e11225deb41a948b28e5e63b7f3f6cff25b46504574924b6613eda50cb2d3254",
+  "missingPreNoOutput": [
+    500086,
+    500119,
+    500122,
+    500123,
+    500126,
+    500136,
+    500141,
+    500145,
+    500147,
+    500151,
+    500183,
+    500185,
+    500188,
+    500189,
+    500197,
+    500203,
+    500206,
+    500208,
+    500209,
+    500210,
+    500211,
+    500212,
+    500214,
+    500215,
+    500220,
+    500221,
+    500224,
+    500226,
+    500237,
+    500241,
+    500244,
+    500253,
+    500254,
+    500255,
+    500256,
+    500264,
+    500265,
+    500267,
+    500268,
+    500269,
+    500270,
+    500274,
+    500287,
+    500291,
+    500296,
+    500299,
+    500302,
+    500303,
+    500304,
+    500307,
+    500310,
+    500311,
+    500314,
+    500317,
+    500318,
+    500322,
+    500329,
+    500331,
+    500332,
+    500360,
+    500367,
+    500417,
+    101197072,
+    123539461,
+    126591604
+  ],
+  "sites": {
+    "L1_L": {
+      "sampled": 91,
+      "withPeak": 88,
+      "noMEColumn": 2,
+      "tied": 1
+    },
+    "L1_R": {
+      "sampled": 81,
+      "withPeak": 81
+    },
+    "L2_L": {
+      "sampled": 102,
+      "withPeak": 100,
+      "noMEColumn": 2
+    },
+    "L2_R": {
+      "sampled": 85,
+      "withPeak": 85
+    },
+    "L3_L": {
+      "sampled": 880,
+      "withPeak": 878,
+      "noMEColumn": 2
+    },
+    "L3_R": {
+      "sampled": 892,
+      "withPeak": 892
+    },
+    "Mi1_L": {
+      "sampled": 85,
+      "withPeak": 85
+    },
+    "Mi1_R": {
+      "sampled": 96,
+      "withPeak": 96
+    },
+    "R7R8_unclear_R": {
+      "sampled": 85,
+      "withPeak": 40,
+      "missingPreNoOutput": 45
+    },
+    "R7_unclear_L": {
+      "sampled": 165,
+      "withPeak": 165
+    },
+    "R7_unclear_R": {
+      "sampled": 239,
+      "withPeak": 218,
+      "noMEColumn": 3,
+      "missingPreNoOutput": 18
+    },
+    "R7d_L": {
+      "sampled": 40,
+      "withPeak": 40
+    },
+    "R7d_R": {
+      "sampled": 42,
+      "withPeak": 42
+    },
+    "R7p_L": {
+      "sampled": 173,
+      "withPeak": 173
+    },
+    "R7p_R": {
+      "sampled": 159,
+      "withPeak": 159
+    },
+    "R7y_L": {
+      "sampled": 229,
+      "withPeak": 229
+    },
+    "R7y_R": {
+      "sampled": 252,
+      "withPeak": 252
+    },
+    "R8_unclear_L": {
+      "sampled": 188,
+      "withPeak": 188
+    },
+    "R8_unclear_R": {
+      "sampled": 254,
+      "withPeak": 252,
+      "missingPreNoOutput": 2
+    },
+    "R8d_L": {
+      "sampled": 35,
+      "withPeak": 34,
+      "noMEColumn": 1
+    },
+    "R8d_R": {
+      "sampled": 41,
+      "withPeak": 41
+    },
+    "R8p_L": {
+      "sampled": 172,
+      "withPeak": 172
+    },
+    "R8p_R": {
+      "sampled": 158,
+      "withPeak": 158
+    },
+    "R8y_L": {
+      "sampled": 230,
+      "withPeak": 230
+    },
+    "R8y_R": {
+      "sampled": 251,
+      "withPeak": 251
+    }
+  },
+  "validation": {
+    "L1_L": {
+      "0": 82
+    },
+    "L1_R": {
+      "0": 81
+    },
+    "L2_L": {
+      "0": 90
+    },
+    "L2_R": {
+      "0": 85
+    },
+    "L3_R": {
+      "0": 892
+    },
+    "Mi1_L": {
+      "0": 85
+    },
+    "Mi1_R": {
+      "0": 96
+    }
+  },
+  "R1to6": {
+    "R1-R6_L": {
+      "L1_contacts": 20356,
+      "L2_contacts": 22005,
+      "L3_contacts": 6172
+    },
+    "R1-R6_R": {
+      "L2_contacts": 32451,
+      "L1_contacts": 31456,
+      "L3_contacts": 7475
+    }
+  },
+  "census": {
+    "L1_L": {
+      "assigned": 875,
+      "ME_pre": 6,
+      "unlocated": 3,
+      "columns": 875
+    },
+    "L1_R": {
+      "assigned": 892,
+      "columns": 892
+    },
+    "L2_L": {
+      "assigned": 874,
+      "unlocated": 2,
+      "ME_pre": 10,
+      "columns": 875
+    },
+    "L2_R": {
+      "assigned": 893,
+      "columns": 892
+    },
+    "L3_L": {
+      "ME_pre": 878,
+      "unlocated": 2,
+      "columns": 867
+    },
+    "L3_R": {
+      "assigned": 892,
+      "columns": 892
+    },
+    "R1-R6_L": {
+      "L_post": 498,
+      "no_L_peak": 3,
+      "columns": 183
+    },
+    "R1-R6_R": {
+      "L_post": 888,
+      "no_L_peak": 5,
+      "columns": 380
+    },
+    "R7R8_unclear_R": {
+      "ME_pre": 40,
+      "unlocated": 45,
+      "columns": 34
+    },
+    "R7_unclear_L": {
+      "ME_pre": 165,
+      "columns": 159
+    },
+    "R7_unclear_R": {
+      "ME_pre": 218,
+      "unlocated": 21,
+      "columns": 217
+    },
+    "R7d_L": {
+      "ME_pre": 40,
+      "columns": 37
+    },
+    "R7d_R": {
+      "ME_pre": 42,
+      "columns": 42
+    },
+    "R7p_L": {
+      "ME_pre": 173,
+      "columns": 172
+    },
+    "R7p_R": {
+      "ME_pre": 159,
+      "columns": 159
+    },
+    "R7y_L": {
+      "ME_pre": 229,
+      "columns": 228
+    },
+    "R7y_R": {
+      "ME_pre": 252,
+      "columns": 252
+    },
+    "R8_unclear_L": {
+      "ME_pre": 188,
+      "columns": 188
+    },
+    "R8_unclear_R": {
+      "ME_pre": 252,
+      "unlocated": 2,
+      "columns": 252
+    },
+    "R8d_L": {
+      "ME_pre": 34,
+      "unlocated": 1,
+      "columns": 34
+    },
+    "R8d_R": {
+      "ME_pre": 41,
+      "columns": 41
+    },
+    "R8p_L": {
+      "ME_pre": 172,
+      "columns": 172
+    },
+    "R8p_R": {
+      "ME_pre": 158,
+      "columns": 158
+    },
+    "R8y_L": {
+      "ME_pre": 230,
+      "columns": 230
+    },
+    "R8y_R": {
+      "ME_pre": 251,
+      "columns": 251
+    }
+  },
+  "cells": 9434
+}

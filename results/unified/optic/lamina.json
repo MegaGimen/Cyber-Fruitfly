@@ -1,0 +1,145 @@
+{
+  "source": "https://raw.githubusercontent.com/ClandininLab/L1L2-recurrent-feedback/7fa5829e37d566e02beaaa87efd6a0f1de4e48c0/computational-model/data/",
+  "hashes": {
+    "L1_highLum.mat": "bbc8c90dbc57fba0c4d2afdebe29797e06360448a9dfb0b9018cd32583da6746",
+    "L1_lowLum.mat": "8b539a2b34c39e8fec11e6576f3f7badd1fc80815e93319093a4cf41ea03d33a",
+    "L2_highLum.mat": "1c9266f5c387a217013f8715a49f6351f78e9a9de9894a5ac2892b2a06cf6e36",
+    "L2_lowLum.mat": "49c0e5587618f9d11e0dea12a218b6eecd511e563d8d42ad986e9c410c6d012c",
+    "L2_2s_natstim_corrected_fixedtiming.mat": "1160cf372b1e98999c3cddc4874a9496776b787641551354da441fd0326231ed",
+    "L2_2s_natstim.fig": "a1d21c36e0aae1976b3ff1834660ad464b3357e2b71e00590ac0ee0974280bf7"
+  },
+  "transductionDelay": 0.0167,
+  "coefficientSource": "Pang et al. Fig. 3B",
+  "cells": {
+    "L1": {
+      "tauV": 0.0127,
+      "tauY": 0.165,
+      "w": 8,
+      "g": 0.0277,
+      "dark": 0.6379487052,
+      "bright": 1.3620512948,
+      "reporterGains": [
+        0.02485313,
+        0.0530626327,
+        -3.31684e-05
+      ],
+      "pulseOrder": [
+        "dark",
+        "bright"
+      ],
+      "highR2": [
+        0.931076,
+        0.947083
+      ],
+      "feedbackOffR2": [
+        -0.157386,
+        0.945438
+      ],
+      "lowR2": [
+        -0.644985,
+        0.511025
+      ],
+      "lowPearson": [
+        0.773523,
+        0.918907
+      ],
+      "peakMs": [
+        25.0,
+        25.0
+      ],
+      "rebound": [
+        -0.0241473,
+        0.0031268
+      ]
+    },
+    "L2": {
+      "tauV": 0.0131,
+      "tauY": 0.561,
+      "w": 12.7,
+      "g": 0.169,
+      "dark": 0.7504794731,
+      "bright": 1.2495205269,
+      "reporterGains": [
+        0.0273725028,
+        0.0455742033,
+        0.0005015652
+      ],
+      "pulseOrder": [
+        "dark",
+        "bright"
+      ],
+      "highR2": [
+        0.917755,
+        0.941061
+      ],
+      "feedbackOffR2": [
+        0.32822,
+        0.904574
+      ],
+      "lowR2": [
+        0.555923,
+        0.680621
+      ],
+      "lowPearson": [
+        0.8236,
+        0.885665
+      ],
+      "peakMs": [
+        25.0,
+        25.0
+      ],
+      "rebound": [
+        -0.0121348,
+        0.0064019
+      ]
+    }
+  },
+  "natural": {
+    "n": 708,
+    "detectors": 52,
+    "samples": {
+      "6": {
+        "ms": 16.929492,
+        "feedback": {
+          "r": 0.799225,
+          "r2": 0.638761,
+          "medianROI": 0.605504,
+          "positiveROI": 52
+        },
+        "noFeedback": {
+          "r": 0.585701,
+          "r2": 0.343045,
+          "medianROI": 0.462964,
+          "positiveROI": 52
+        },
+        "intensity": {
+          "r": 0.705045,
+          "r2": 0.497089,
+          "medianROI": 0.53424,
+          "positiveROI": 52
+        }
+      },
+      "5": {
+        "ms": 14.10791,
+        "feedback": {
+          "r": 0.836431,
+          "r2": 0.699617,
+          "medianROI": 0.630144,
+          "positiveROI": 52
+        },
+        "noFeedback": {
+          "r": 0.625269,
+          "r2": 0.390961,
+          "medianROI": 0.485079,
+          "positiveROI": 52
+        },
+        "intensity": {
+          "r": 0.728378,
+          "r2": 0.530534,
+          "medianROI": 0.547724,
+          "positiveROI": 52
+        }
+      }
+    }
+  }
+}

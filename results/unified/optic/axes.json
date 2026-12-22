@@ -1,0 +1,350 @@
+{
+  "sources": {
+    "Buchner.xlsx": {
+      "url": "https://static-content.springer.com/esm/art%3A10.1007%2Fs00359-026-01855-9/MediaObjects/359_2026_1855_MOESM1_ESM.xlsx",
+      "sha256": "c34285f8b1d6c4247fb1072f7a93e441c7a8300df0fd80ec051c76c1ad9dcf1b"
+    },
+    "2.xlsx": {
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0092867426009414-mmc2.xlsx",
+      "sha256": "18866e63f142a780bbab7af3166cc647f660ba04b310d07662401a2becaaa875"
+    },
+    "3.xlsx": {
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0092867426009414-mmc3.xlsx",
+      "sha256": "883e300c91452c41fbfc35bb20e931bb08ea90a1ab48704a6aa2c4b55da3e6c1"
+    },
+    "ME_columnar-cells_location.xlsx": {
+      "url": "https://raw.githubusercontent.com/reiserlab/visualpathways/aca1efe8ba7de38ab74cc76fd881be45c6a58bb5/params/ME_columnar-cells_location.xlsx",
+      "sha256": "cabb48a8ab040a63c5d379e01bd4a9189b27b816add372d0a472187323e294be"
+    },
+    "ME_L_columnar-cells_location.xlsx": {
+      "url": "https://raw.githubusercontent.com/reiserlab/visualpathways/aca1efe8ba7de38ab74cc76fd881be45c6a58bb5/params/ME_L_columnar-cells_location.xlsx",
+      "sha256": "877b4cc33c504540406e55c33f3d7a7ed6b3542469db64184cbcecd68df3abc4"
+    },
+    "eyemap.RData": {
+      "url": "https://raw.githubusercontent.com/reiserlab/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/data/eyemap.RData",
+      "sha256": "c3f63c69afdc3f381cdafabb1d376b8e25ec5a71bce67550ae42fcdd79cf618e"
+    },
+    "med_ixy.RData": {
+      "url": "https://raw.githubusercontent.com/reiserlab/eyemap_T4/99d2a43123db636cedb55af9ff31a59657e7d17e/data/med_ixy.RData",
+      "sha256": "4c2430e8e2b8e488d2d26643e141b1622d46b464ea3f43b016d0cb0b27bd5ff7"
+    },
+    "LC10a_R.html": {
+      "url": "https://raw.githubusercontent.com/reiserlab/visualpathways/aca1efe8ba7de38ab74cc76fd881be45c6a58bb5/gallery_vpn/pages/LC10a_R.html",
+      "sha256": "ce4d8fde3391332c400da17742141e365113b18e610dc3d59d0ed9124b2d3b22"
+    }
+  },
+  "FAFB": 778,
+  "sixFold": {
+    "all": {
+      "n": 778,
+      "mean": 0.32256,
+      "median": 0.26897,
+      "p90": 0.58015,
+      "max": 2.16097
+    },
+    "interior": {
+      "n": 675,
+      "mean": 0.28502,
+      "median": 0.25443,
+      "p90": 0.49566,
+      "max": 1.09379
+    },
+    "border": {
+      "n": 103,
+      "mean": 0.56857,
+      "median": 0.43999,
+      "p90": 1.14236,
+      "max": 2.16097
+    }
+  },
+  "buchner": {
+    "n": 699,
+    "excluded": [
+      2,
+      -10
+    ],
+    "translations": [
+      [
+        15,
+        -1,
+        699
+      ],
+      [
+        14,
+        -2,
+        697
+      ],
+      [
+        15,
+        -3,
+        693
+      ],
+      [
+        16,
+        -2,
+        691
+      ],
+      [
+        15,
+        1,
+        690
+      ]
+    ],
+    "matched": 699,
+    "difference": {
+      "n": 699,
+      "mean": 17.20873,
+      "median": 16.75507,
+      "p90": 29.18647,
+      "max": 31.82507
+    },
+    "frameControl": {
+      "pitchOnly": {
+        "n": 699,
+        "mean": 17.19544,
+        "median": 16.55721,
+        "p90": 29.14679,
+        "max": 31.87688
+      },
+      "monocular": {
+        "n": 699,
+        "mean": 15.14442,
+        "median": 16.10011,
+        "p90": 19.17658,
+        "max": 21.71511
+      },
+      "monocularRotation": {
+        "n": 6,
+        "mean": 13.08107,
+        "median": 13.07743,
+        "p90": 13.10097,
+        "max": 13.11393
+      }
+    },
+    "alternativeShifts": [
+      {
+        "n": 699,
+        "mean": 16.00465,
+        "median": 15.25067,
+        "p90": 26.78159,
+        "max": 29.15155
+      },
+      {
+        "n": 699,
+        "mean": 18.31735,
+        "median": 16.86563,
+        "p90": 32.7713,
+        "max": 36.2906
+      },
+      {
+        "n": 699,
+        "mean": 19.77162,
+        "median": 18.92487,
+        "p90": 35.11024,
+        "max": 39.2073
+      },
+      {
+        "n": 699,
+        "mean": 16.66252,
+        "median": 16.93297,
+        "p90": 26.74142,
+        "max": 30.24473
+      }
+    ],
+    "flipped": {
+      "n": 699,
+      "mean": 63.49687,
+      "median": 58.09665,
+      "p90": 116.76158,
+      "max": 162.38074
+    }
+  },
+  "sides": {
+    "L": {
+      "loci": 879,
+      "interior": 770,
+      "translations": [
+        [
+          0,
+          38,
+          753
+        ],
+        [
+          0,
+          36,
+          751
+        ],
+        [
+          1,
+          37,
+          746
+        ],
+        [
+          1,
+          39,
+          741
+        ],
+        [
+          -1,
+          37,
+          733
+        ]
+      ],
+      "flipped": [
+        [
+          2,
+          38,
+          715
+        ],
+        [
+          3,
+          37,
+          715
+        ],
+        [
+          2,
+          36,
+          709
+        ],
+        [
+          1,
+          37,
+          707
+        ],
+        [
+          3,
+          39,
+          706
+        ]
+      ],
+      "direct": 778,
+      "extrapolated": 101,
+      "alternateShift": {
+        "n": 879,
+        "mean": 4.94146,
+        "median": 4.937,
+        "p90": 6.56156,
+        "max": 8.32536
+      },
+      "legacyDifference": {
+        "n": 879,
+        "mean": 12.61743,
+        "median": 12.98479,
+        "p90": 19.36548,
+        "max": 27.23039
+      },
+      "rimElevation": {
+        "n": 43,
+        "mean": 60.43444,
+        "median": 65.11735,
+        "p90": 80.92705,
+        "max": 86.82431
+      },
+      "range": [
+        [
+          -151.94394,
+          -76.3458
+        ],
+        [
+          173.45868,
+          87.79132
+        ]
+      ],
+      "overlap": 53,
+      "medianAbsoluteElevation": 26.5546
+    },
+    "R": {
+      "loci": 892,
+      "interior": 783,
+      "translations": [
+        [
+          0,
+          38,
+          761
+        ],
+        [
+          0,
+          36,
+          757
+        ],
+        [
+          1,
+          37,
+          752
+        ],
+        [
+          1,
+          39,
+          748
+        ],
+        [
+          -1,
+          37,
+          740
+        ]
+      ],
+      "flipped": [
+        [
+          3,
+          37,
+          721
+        ],
+        [
+          2,
+          38,
+          720
+        ],
+        [
+          2,
+          36,
+          715
+        ],
+        [
+          3,
+          39,
+          714
+        ],
+        [
+          1,
+          37,
+          713
+        ]
+      ],
+      "direct": 778,
+      "extrapolated": 114,
+      "alternateShift": {
+        "n": 892,
+        "mean": 4.9523,
+        "median": 4.94011,
+        "p90": 6.593,
+        "max": 8.32536
+      },
+      "legacyDifference": {
+        "n": 892,
+        "mean": 12.63228,
+        "median": 13.00048,
+        "p90": 19.4138,
+        "max": 27.23039
+      },
+      "rimElevation": {
+        "n": 42,
+        "mean": 58.55439,
+        "median": 61.59137,
+        "p90": 81.62566,
+        "max": 87.79132
+      },
+      "range": [
+        [
+          -174.43073,
+          -79.68785
+        ],
+        [
+          170.79674,
+          87.79132
+        ]
+      ],
+      "overlap": 60,
+      "medianAbsoluteElevation": 26.9113
+    }
+  }
+}

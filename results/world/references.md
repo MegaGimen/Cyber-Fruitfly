@@ -2,7 +2,7 @@
 
 [实验记录](../../essay.md) · [运行方式](../../observe/WORLD.md) · [全部结果](README.md) · [书目数据](references.json)
 
-按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 323 条，包括 310 份期刊条目、7 份预印本、1 份经评议的预印本、1 份学位论文、4 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
+按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 331 条，包括 318 份期刊条目、7 份预印本、1 份经评议的预印本、1 份学位论文、4 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
 
 题录在 2026 年 12 月按原链接核对，使用了 [PubMed](https://pubmed.ncbi.nlm.nih.gov/)、[Crossref](https://www.crossref.org/)、[DataCite](https://datacite.org/)及学位论文首页。同一论文的网上首发年和卷期年份可能不同。预印本按所引用的版本标注。网站、代码仓库和另列的补充文件可从正文直接打开。此表限于本项目实际引用的资料。
 
@@ -31,10 +31,10 @@
 
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
-| 3.1 | 视觉连接组 | [Connectome-driven neural inventory of a complete visual system](https://doi.org/10.1038/s41586-025-08746-0) | Nern A · 2025 · Nature |
-| 3.1、9.60 | 眼球几何研究 | [Eye structure shapes neuron function in Drosophila motion vision](https://doi.org/10.1038/s41586-025-09276-5) | Zhao A · 2025 · Nature |
+| 3.1、9.134 | 视觉连接组 | [Connectome-driven neural inventory of a complete visual system](https://doi.org/10.1038/s41586-025-08746-0) | Nern A · 2025 · Nature |
+| 3.1、9.60、9.134 | 眼球几何研究 | [Eye structure shapes neuron function in Drosophila motion vision](https://doi.org/10.1038/s41586-025-09276-5) | Zhao A · 2025 · Nature |
 | 3.1 | 目标追逐研究 | [Specialized parallel pathways for adaptive control of visual object pursuit](https://doi.org/10.1016/j.neuron.2026.01.001) | Collie MF · 2026 · Neuron |
-| 3.1、9.123 | 社交状态的视觉调节 | [Social state alters vision using three circuit mechanisms in Drosophila](https://doi.org/10.1038/s41586-024-08255-6) | Schretter CE · 2024 · Nature |
+| 3.1、9.123、9.136 | 社交状态的视觉调节 | [Social state alters vision using three circuit mechanisms in Drosophila](https://doi.org/10.1038/s41586-024-08255-6) | Schretter CE · 2024 · Nature |
 
 ## 3.2　逃逸与飞行招募
 
@@ -563,7 +563,7 @@
 
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
-| 9.60 | 光感受器的细胞内记录 | [Microsaccadic sampling of moving image information provides Drosophila hyperacute vision](https://doi.org/10.7554/elife.26117) | Juusola M · 2017 · eLife |
+| 9.60、9.134 | 光感受器的细胞内记录 | [Microsaccadic sampling of moving image information provides Drosophila hyperacute vision](https://doi.org/10.7554/elife.26117) | Juusola M · 2017 · eLife |
 
 ## 9.63　建立局部风场后左右触角的浓度差还一样吗
 
@@ -648,7 +648,7 @@
 
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
-| 9.116 | Ribeiro 等 | [Visual Projection Neurons Mediating Directed Courtship in Drosophila](https://doi.org/10.1016/j.cell.2018.06.020) | Ribeiro IMA · 2018 · Cell |
+| 9.116、9.136 | Ribeiro 等 | [Visual Projection Neurons Mediating Directed Courtship in Drosophila](https://doi.org/10.1016/j.cell.2018.06.020) | Ribeiro IMA · 2018 · Cell |
 
 ## 9.117　从自然产卵到成虫的验证边界
 
@@ -744,3 +744,21 @@
 | 9.131 | Chou 等 | [Mating-driven variability in olfactory local interneuron wiring](https://doi.org/10.1126/sciadv.abm7723) | Chou YH · 2022 · Sci Adv |
 | 9.131 | Lyu 等 | [Rewiring an olfactory circuit by altering cell-surface combinatorial code](https://doi.org/10.1038/s41586-025-09769-3) | Lyu C · 2026 · Nature |
 | 9.131 | 作者更正 | [Author Correction: Rewiring an olfactory circuit by altering cell-surface combinatorial code](https://doi.org/10.1038/s41586-025-10090-2) | Lyu C · 2026 · Nature |
+
+## 9.134　用实测视柱核对复眼输入
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.134 | Hoeller 等表 S1 和 S2 | [The organization of visual pathways in the Drosophila brain](https://doi.org/10.1016/j.cell.2026.08.014) | Hoeller J · 2026 · Cell |
+| 9.134 | Stavenga 整理的伪瞳测量 | [Charting Drosophila's non-ideal neural superposition eyes](https://doi.org/10.1007/s00359-026-01855-9) | Stavenga DG · 2026 · J Comp Physiol A Neuroethol Sens Neural Behav Physiol |
+
+## 9.135　L1、L2 的电位和空间反馈
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.135 | Pang 等 | [A recurrent neural circuit in Drosophila temporally sharpens visual inputs](https://doi.org/10.1016/j.cub.2024.11.064) | Pang MM · 2025 · Curr Biol |
+| 9.135 | Freifeld 等 | [GABAergic lateral interactions tune the early stages of visual processing in Drosophila](https://doi.org/10.1016/j.neuron.2013.04.024) | Freifeld L · 2013 · Neuron |
+| 9.135 | Henning 等 | [Inhibitory columnar feedback neurons are involved in motion processing in Drosophila](https://doi.org/10.7554/elife.108529) | Henning M · 2026 · Elife |
+| 9.135 | Gür 等 | [Neural pathways and computations that achieve stable contrast processing tuned to natural scenes](https://doi.org/10.1038/s41467-024-52724-5) | Gür B · 2024 · Nat Commun |
+| 9.135 | Molina-Obando 等 | [ON selectivity in the Drosophila visual system is a multisynaptic process involving both glutamatergic and GABAergic inhibition](https://doi.org/10.7554/elife.49373) | Molina-Obando S · 2019 · Elife |
+| 9.135 | Keleş 等 | [Inhibitory Interactions and Columnar Inputs to an Object Motion Detector in Drosophila](https://doi.org/10.1016/j.celrep.2020.01.061) | Keleş MF · 2020 · Cell Rep |

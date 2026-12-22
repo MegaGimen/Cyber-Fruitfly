@@ -1,0 +1,1420 @@
+{
+  "AOTU": {
+    "total": 91792,
+    "paired": 91656,
+    "maxRowBound": 0.7684422,
+    "between": 5.979691490565148,
+    "relays": {
+      "5-HTPMPV01": {
+        "n": 2,
+        "up": 35,
+        "down": 12,
+        "mean": 9.8e-07,
+        "hash": "fa6ea7232ab3f0c3abb2c289112609c715768e37f721ada2fd1f970fdb91fed1"
+      },
+      "AOTU001": {
+        "n": 1,
+        "up": 596,
+        "down": 1,
+        "mean": 4.22e-06,
+        "hash": "65b8f84a67cb09555e514f6982e0efaa66c14db43601953d004b577c3006ebb8"
+      },
+      "AOTU002_a": {
+        "n": 3,
+        "up": 2237,
+        "down": 11,
+        "mean": 9.611e-05,
+        "hash": "a1dd79c6ba7793c6a8c093c8af0e2eea4a98f77e77d54ea9c36c227d1cb8cb6c"
+      },
+      "AOTU002_b": {
+        "n": 3,
+        "up": 2012,
+        "down": 5,
+        "mean": 1.478e-05,
+        "hash": "c371d9ce59e6c48251d12db24b5bd9d39892450fed09b81dea9a4cacc357782b"
+      },
+      "AOTU002_c": {
+        "n": 2,
+        "up": 1638,
+        "down": 2,
+        "mean": 1.138e-05,
+        "hash": "0d8dc3291c3dab150007b6b759a066ed580307d4fd1cd67b3aa3e8076c61360d"
+      },
+      "AOTU003": {
+        "n": 1,
+        "up": 533,
+        "down": 1,
+        "mean": 3.07e-06,
+        "hash": "db7a0bfa7a9cf4303a4e91328552f3bc161b8f0956345018104a0f3eca78e146"
+      },
+      "AOTU004": {
+        "n": 1,
+        "up": 152,
+        "down": 1,
+        "mean": 1.57e-06,
+        "hash": "a73e64997c449d150b29f5cfea02f7d4f734491dfce3f27663494b6acbc72d41"
+      },
+      "AOTU005": {
+        "n": 2,
+        "up": 2333,
+        "down": 7,
+        "mean": 1.743e-05,
+        "hash": "054ddb9bbea2416bb45e27b302364d457f9ffba11070726c9471ccbd809835d6"
+      },
+      "AOTU006": {
+        "n": 2,
+        "up": 2788,
+        "down": 5,
+        "mean": 1.937e-05,
+        "hash": "7b869a475da009f920321ee2a91597f7b0d328073aa40be52989ef3c828f2850"
+      },
+      "AOTU007": {
+        "n": 1,
+        "up": 228,
+        "down": 2,
+        "mean": 3.41e-06,
+        "hash": "200fcadb58200fd82b26210712453985da2c9536b6d26fdd7396ee9007747370"
+      },
+      "AOTU007_a": {
+        "n": 3,
+        "up": 726,
+        "down": 5,
+        "mean": 7.03e-06,
+        "hash": "14e07417f2079b8118a478d84ca41ffd8c86078509e6eb1a8995bc08ffd66542"
+      },
+      "AOTU007_b": {
+        "n": 2,
+        "up": 516,
+        "down": 2,
+        "mean": 3.12e-06,
+        "hash": "3f962a64338cd9022eebebe2b0231afd1fc41a3ab8f39eb55beeba4f729dff59"
+      },
+      "AOTU008": {
+        "n": 9,
+        "up": 6731,
+        "down": 11,
+        "mean": 3.634e-05,
+        "hash": "9690514704d1f8962ccb8b3a50c17078499b946ae1764c05c39363026052ed2e"
+      },
+      "AOTU009": {
+        "n": 1,
+        "up": 10,
+        "down": 3,
+        "mean": -7e-08,
+        "hash": "18fab59a6e3e9ddcf525a37faaeaf6b3c57357c4c861e444cf7dc037ac358b66"
+      },
+      "AOTU011": {
+        "n": 3,
+        "up": 16,
+        "down": 7,
+        "mean": -3.8e-07,
+        "hash": "9e594b6428037f2e340639341dfd945dfb10451f6db4a7163f040faeddab9285"
+      },
+      "AOTU012": {
+        "n": 2,
+        "up": 4409,
+        "down": 4,
+        "mean": 9.92e-06,
+        "hash": "05c41ca0812ad0718577b65089db078162d6a6afdb4c858c6bd62b3a171f4c1c"
+      },
+      "AOTU013": {
+        "n": 2,
+        "up": 584,
+        "down": 6,
+        "mean": 9.45e-06,
+        "hash": "46d2d0083e5f7c5dca677d7d70b9698b48affa8463b45eb025b61ced679af84f"
+      },
+      "AOTU014": {
+        "n": 2,
+        "up": 8644,
+        "down": 20,
+        "mean": 9.657e-05,
+        "hash": "dcb6022324940a4c9a44cd638fd0790f2ad7e6c6766f5aa99256ac382369badd"
+      },
+      "AOTU015": {
+        "n": 4,
+        "up": 2983,
+        "down": 7,
+        "mean": 1.599e-05,
+        "hash": "ead404c26253f821a9d80d6f505fc5d930d25bcf4ede98f1bec3847675b84bc9"
+      },
+      "AOTU016_a": {
+        "n": 2,
+        "up": 2509,
+        "down": 4,
+        "mean": 1.426e-05,
+        "hash": "5e8c8687f643aa3c6b8c1c83cfb48849784bad133fec86ba6cef49e428fdf49e"
+      },
+      "AOTU016_b": {
+        "n": 5,
+        "up": 5189,
+        "down": 13,
+        "mean": 8.499e-05,
+        "hash": "a846aa9935a24a36928ed242d165996628cfa7ca417c275f0580c9ce942e1bf1"
+      },
+      "AOTU016_c": {
+        "n": 2,
+        "up": 1837,
+        "down": 6,
+        "mean": 1.877e-05,
+        "hash": "4042c99113c258499642ff64a77badf9c9c6c6d0c5a87cd9ae2668e0a63026ff"
+      },
+      "AOTU017": {
+        "n": 1,
+        "up": 376,
+        "down": 1,
+        "mean": 2.18e-06,
+        "hash": "3435d8a9c0895f2f45c6ac1471f7aa605ea4ec045aba4bff4f879e56fa27eee4"
+      },
+      "AOTU018": {
+        "n": 1,
+        "up": 71,
+        "down": 1,
+        "mean": 1.9e-06,
+        "hash": "95a4709297181beaa277d4d1462d5b298a0799d81b7a509f3227f7174b7a621e"
+      },
+      "AOTU019": {
+        "n": 2,
+        "up": 14210,
+        "down": 11,
+        "mean": -2.553e-05,
+        "hash": "85de9f0be23733e4ff52191758518d9f2b4df11bbbff235feb87a04fd84ce962"
+      },
+      "AOTU020": {
+        "n": 1,
+        "up": 47,
+        "down": 2,
+        "mean": -8.6e-07,
+        "hash": "0adf1ac840829b011917b09bad3d036f81bafb6bfcd29089f0c1584fa614399f"
+      },
+      "AOTU022": {
+        "n": 1,
+        "up": 293,
+        "down": 1,
+        "mean": -1.84e-06,
+        "hash": "42978ee7a9cf2611572e50deee14b64264ff05951690bec3ce3ad896f5acd54c"
+      },
+      "AOTU023": {
+        "n": 2,
+        "up": 6608,
+        "down": 4,
+        "mean": 1.057e-05,
+        "hash": "f6f54302dea33edaf7a5787ab62f7c4880842771d66f22d9e5ad58d6bed97395"
+      },
+      "AOTU025": {
+        "n": 2,
+        "up": 7031,
+        "down": 20,
+        "mean": 6.077e-05,
+        "hash": "b3d1be484faaa214cae70334e782ca75e243da54573079cb828242a371fd11cc"
+      },
+      "AOTU026": {
+        "n": 2,
+        "up": 2318,
+        "down": 9,
+        "mean": 2.27e-05,
+        "hash": "6adc0d737c1da0b8890ac8b1181fed2a56dd88d9e3e61d8d4c429a0819f6f52d"
+      },
+      "AOTU027": {
+        "n": 2,
+        "up": 1863,
+        "down": 7,
+        "mean": 1.259e-05,
+        "hash": "8918e3e9c2b072b036edd4bf3b3742f30f20bc0562b0eaadef4c0397e26404c3"
+      },
+      "AOTU028": {
+        "n": 2,
+        "up": 876,
+        "down": 4,
+        "mean": 5.95e-06,
+        "hash": "b29b4ac332b746b55f43ac266faec5473ac31d55b019ef961833e09c11ae4b79"
+      },
+      "AOTU029": {
+        "n": 1,
+        "up": 452,
+        "down": 3,
+        "mean": 2.18e-06,
+        "hash": "231e6d6a7a955d9a423433e4b379f000e6f324ec759103dd4ffe27f4710aec82"
+      },
+      "AOTU030": {
+        "n": 2,
+        "up": 172,
+        "down": 3,
+        "mean": 9.5e-07,
+        "hash": "0bc2d1fe54c2a08d54929100f78b9a1e8149c0192c91a6a370465d9367171a70"
+      },
+      "AOTU032": {
+        "n": 2,
+        "up": 9,
+        "down": 3,
+        "mean": 1.5e-07,
+        "hash": "da3ef052c3336092f84038aeb82d0d258e656053c58df41f60b4206a665f454f"
+      },
+      "AOTU033": {
+        "n": 2,
+        "up": 137,
+        "down": 1406,
+        "mean": 0.00014713,
+        "hash": "1cd307dc4a8798981dae3520c6c9490ff638ebed333804f5636fa680e70fd0da"
+      },
+      "AOTU034": {
+        "n": 4,
+        "up": 17,
+        "down": 7,
+        "mean": 3.7e-07,
+        "hash": "326e72d84a13e768aa6b4d367b4577e55cb817feed9eba55fa5030607617349b"
+      },
+      "AOTU035": {
+        "n": 2,
+        "up": 248,
+        "down": 3869,
+        "mean": -0.00058736,
+        "hash": "a51dd46bdfcda6150dacca10fc511cc9607099fc700800651af72d87512795be"
+      },
+      "AOTU041": {
+        "n": 4,
+        "up": 14304,
+        "down": 2896,
+        "mean": -0.00668811,
+        "hash": "9111308492c54fbc309db0948b99d5642e8bec16d2407c1027fd3f6412dfc681"
+      },
+      "AOTU042": {
+        "n": 4,
+        "up": 3609,
+        "down": 14460,
+        "mean": -0.01241796,
+        "hash": "f3b69cb6074049cccba9c8d7081bdf3f267b64c91393f3de0a54f32467cc3646"
+      },
+      "AOTU043": {
+        "n": 3,
+        "up": 87,
+        "down": 137,
+        "mean": 3.434e-05,
+        "hash": "4f87be9805fc4e2b2073bcaae2563755b513a759e7b54aa895f95f55140bbc86"
+      },
+      "AOTU045": {
+        "n": 2,
+        "up": 17,
+        "down": 18,
+        "mean": -1.2e-06,
+        "hash": "949591524231ed587196232f9c576779352da98ad48b7a688b9d510e30c54e90"
+      },
+      "AOTU046": {
+        "n": 2,
+        "up": 4,
+        "down": 4,
+        "mean": -3e-08,
+        "hash": "472d3e40eafb19e8aa34e499ff6838c163bbddc96b960cdf5e00b54e29c55b66"
+      },
+      "AOTU047": {
+        "n": 2,
+        "up": 15,
+        "down": 9,
+        "mean": -1e-06,
+        "hash": "34da401783d2c7ebea3e4eb6d426e6f64ee66d211908e8799415f2b853738a97"
+      },
+      "AOTU048": {
+        "n": 2,
+        "up": 22,
+        "down": 49,
+        "mean": -6.02e-06,
+        "hash": "179b1deb353e41b4245e33153d3ef082c855e67b8cc3393c6142684f65f79b33"
+      },
+      "AOTU049": {
+        "n": 1,
+        "up": 7,
+        "down": 15,
+        "mean": -9.3e-07,
+        "hash": "5fd6dd777be6321d0101962dd47e1f6d0aa76ce62eb233a986a98c9d70662d14"
+      },
+      "AOTU050": {
+        "n": 12,
+        "up": 491,
+        "down": 562,
+        "mean": -0.00022906,
+        "hash": "e6365997176ff5779f2e06880b9c3bb291eed194483a6d005cec7c433f123451"
+      },
+      "AOTU051": {
+        "n": 4,
+        "up": 24,
+        "down": 7,
+        "mean": -4.5e-07,
+        "hash": "8056111c0f2f0d584794d121be3a5994e74cab717f1788a00343bfdd93a6a2a7"
+      },
+      "AOTU052": {
+        "n": 2,
+        "up": 211,
+        "down": 64,
+        "mean": -4.185e-05,
+        "hash": "43d231e821dd095d8064e62ca0ae0015261c6d1b2eb43d02a472110fc19a197c"
+      },
+      "AOTU053": {
+        "n": 3,
+        "up": 190,
+        "down": 15,
+        "mean": -2.33e-05,
+        "hash": "6a440f0c00e13cdd707052985e6e80567a2c8dd045c2019b521cc26519a5f912"
+      },
+      "AOTU056": {
+        "n": 1,
+        "up": 11,
+        "down": 3,
+        "mean": -9.1e-07,
+        "hash": "5c89f6649fa7531739eb447850a69996f073547db6667875353f5026a881d0f4"
+      },
+      "AOTU058": {
+        "n": 5,
+        "up": 121,
+        "down": 41,
+        "mean": -3.96e-05,
+        "hash": "4e1cd451a50e32dd60b38c7acc58d66a59e39b0bf0a79d35dc30f19c2e48f773"
+      },
+      "AOTU059": {
+        "n": 11,
+        "up": 2193,
+        "down": 153,
+        "mean": -0.00057939,
+        "hash": "a0d359357597ab167fb5445647b6e99f350195787d269c2545ece7f4201a5e36"
+      },
+      "AOTU060": {
+        "n": 2,
+        "up": 83,
+        "down": 4,
+        "mean": -1.9e-06,
+        "hash": "d2c15b2e09e4395a90740181038fb16a5cae7f6bd18c229c6405c1fae3e7b486"
+      },
+      "AOTU061": {
+        "n": 1,
+        "up": 11,
+        "down": 1,
+        "mean": -8e-08,
+        "hash": "95d628763a9c68212c42a8c12464bee7c5bdad2f1f3deefa4bf22f873edd9cee"
+      },
+      "AOTU062": {
+        "n": 2,
+        "up": 90,
+        "down": 3,
+        "mean": -8.5e-07,
+        "hash": "e51a1f3909a4362e98996e56e0de0abfb8e6669206f53b2722745885e4ea7847"
+      },
+      "AOTU063_a": {
+        "n": 2,
+        "up": 4053,
+        "down": 21,
+        "mean": -5.986e-05,
+        "hash": "bb925464def22b5261992aef5f0b9a167c1e7b268e867bfe8c7f9b8542fc89d8"
+      },
+      "AOTU063_b": {
+        "n": 2,
+        "up": 5155,
+        "down": 41,
+        "mean": -0.00011063,
+        "hash": "d305ebfcac5bcaaedaddc3a1a8740e3888661d723625e5268b83fc5025f72051"
+      },
+      "AOTU065": {
+        "n": 2,
+        "up": 11,
+        "down": 12,
+        "mean": 3.7e-07,
+        "hash": "7130d24b8fcdd48190a4e760271fc1bd87a0071dcf6ab999ec58aa951b33efe9"
+      },
+      "AOTU101m": {
+        "n": 2,
+        "up": 3444,
+        "down": 4,
+        "mean": 1.212e-05,
+        "hash": "25224209082c366619e167000f1cd4bebeb92c35a9e01d45ef21ea78aeea4d44"
+      },
+      "AVLP047": {
+        "n": 1,
+        "up": 5,
+        "down": 2,
+        "mean": 1.3e-07,
+        "hash": "26f6b85b863af7bfab57d8bdf891c60cc0668bcb6098dc672fb7a2eed4e29290"
+      },
+      "AVLP590": {
+        "n": 2,
+        "up": 8,
+        "down": 2,
+        "mean": -1e-08,
+        "hash": "3c9b1519b231adeab83ee0bfe75cab1fad894855a849dd2cdead95fe9999020d"
+      },
+      "CB3127": {
+        "n": 1,
+        "up": 471,
+        "down": 1,
+        "mean": 3.99e-06,
+        "hash": "5a3dd55281a64350f19cc96b17a45ae96cae0587ae53e581dcce6a28dc22edd0"
+      },
+      "CB3961": {
+        "n": 1,
+        "up": 3,
+        "down": 2,
+        "mean": 6e-08,
+        "hash": "d89b10692ae3550bde81c01d388cfe8dd1cddfb3d185a27165ebb7548bef2e1c"
+      },
+      "CL175": {
+        "n": 1,
+        "up": 1,
+        "down": 5,
+        "mean": -2e-08,
+        "hash": "6ff54649edce1524be26706cd47150c05740eec4f293e1f8fc4e590e61032ec9"
+      },
+      "DGI": {
+        "n": 2,
+        "up": 20,
+        "down": 35,
+        "mean": -4.57e-06,
+        "hash": "926ecd06bb0c21dbb39917048731343081ae2bcf6b829dfc001050e936e64da3"
+      },
+      "DN1pB": {
+        "n": 1,
+        "up": 3,
+        "down": 1,
+        "mean": -3e-08,
+        "hash": "23825ae391f3fee71a8e10041a633bafaf29ea0f6ba761cd58b75a020b140467"
+      },
+      "DNa10": {
+        "n": 2,
+        "up": 801,
+        "down": 6,
+        "mean": 1.83e-06,
+        "hash": "206e42ac0aa27a9675b07d9ff5f0fdd58e322e40b2d59c0235536d821914b536"
+      },
+      "DNp63": {
+        "n": 1,
+        "up": 78,
+        "down": 1,
+        "mean": 1.1e-07,
+        "hash": "5f98010cdf27ca6d0f2db3b93811240eb62231d4cf0c7102727c5e03cfe6c34a"
+      },
+      "IB018": {
+        "n": 2,
+        "up": 551,
+        "down": 3,
+        "mean": 4.4e-07,
+        "hash": "d9210ce0b4e236e2ef964c224a6371028b1684edf2de8bbc3ff6256fb75122d5"
+      },
+      "LAL025": {
+        "n": 1,
+        "up": 15,
+        "down": 1,
+        "mean": 7e-08,
+        "hash": "73eaf251c9339262d0fdf2bc52f7456aef80ee13e3f8e61d4bc08179bbcf38f5"
+      },
+      "LAL026_a": {
+        "n": 2,
+        "up": 1013,
+        "down": 5,
+        "mean": 5.65e-06,
+        "hash": "0b89c849e9d9966a8f8045bf3d17af0d625dc2ef33b2f5d5dd6ad8f8d61d4dfb"
+      },
+      "LAL026_b": {
+        "n": 2,
+        "up": 386,
+        "down": 3,
+        "mean": 2.24e-06,
+        "hash": "695b88391e74a476aa4bfa7eb95ffd12245f91fe8a692810d63f778019a2bed4"
+      },
+      "LAL027": {
+        "n": 1,
+        "up": 677,
+        "down": 1,
+        "mean": 1.77e-06,
+        "hash": "fb24da53393e59496ed3c49fa9d5673eef092b63293dce7e98e5fab52c0763af"
+      },
+      "LAL028": {
+        "n": 2,
+        "up": 1198,
+        "down": 7,
+        "mean": 1.454e-05,
+        "hash": "ffa842e245ce8a9ba8f0ed0dd1f4bfc5228f01f8e39365adaaa1391fd4dca74d"
+      },
+      "LAL029_c": {
+        "n": 1,
+        "up": 312,
+        "down": 8,
+        "mean": 1.073e-05,
+        "hash": "3d784699d254a21a091b03fcf259c85a9b9eb707cc995c8aa33d1517c8ad8b7b"
+      },
+      "LAL029_e": {
+        "n": 1,
+        "up": 602,
+        "down": 4,
+        "mean": 8.18e-06,
+        "hash": "71d0aa8eb8bee279fee01b385f95d555bad5b2e15c47cf3c8fce7ff82642168c"
+      },
+      "LAL300m": {
+        "n": 1,
+        "up": 52,
+        "down": 2,
+        "mean": 5e-07,
+        "hash": "cad69526275da7ab9cae2c821ae402c77afd32c78ac4fa3d22eb476c73af83e8"
+      },
+      "LAL301m": {
+        "n": 1,
+        "up": 32,
+        "down": 1,
+        "mean": 2.7e-07,
+        "hash": "b85ca9ae609e2c2a30057b5c14d16855877976cf56cb7162c605ee5f3a802a35"
+      },
+      "LC10_unclear": {
+        "n": 11,
+        "up": 428,
+        "down": 564,
+        "mean": 0.00190644,
+        "hash": "0c4a46f4e0570d3e7234f50f98af0c6281965a65765ef3bf23718a5b94113083"
+      },
+      "LC10a": {
+        "n": 275,
+        "up": 0,
+        "down": 24218,
+        "mean": 0.28026716,
+        "hash": "08936cf9990f42ea98560910d7d96507f2a0bd1031acbda25151c5d5fed58467"
+      },
+      "LC10b": {
+        "n": 10,
+        "up": 40,
+        "down": 10,
+        "mean": 3.7e-07,
+        "hash": "9d464a7e10471e31e7499a61080bd912207387676a0cb6775079c6ea74dfaa04"
+      },
+      "LC10c-1": {
+        "n": 130,
+        "up": 2109,
+        "down": 8728,
+        "mean": 0.00196308,
+        "hash": "26f2e1f0707544f2f2db5e6a59d94a56a8670543c8a32ed4149c5302234352c2"
+      },
+      "LC10c-2": {
+        "n": 124,
+        "up": 2174,
+        "down": 6951,
+        "mean": 0.00210831,
+        "hash": "c928053c2545afcf6f0fca286cbb2e6d0746dab5537ae143b1b07021e44a0dfd"
+      },
+      "LC10d": {
+        "n": 213,
+        "up": 13792,
+        "down": 2683,
+        "mean": 0.00275029,
+        "hash": "8663a3719e929968dea593d2c0f7953023c28a2fd37f5d622018431f5d54e72c"
+      },
+      "LC10e": {
+        "n": 103,
+        "up": 1026,
+        "down": 1459,
+        "mean": 0.00060757,
+        "hash": "2eab81f454c83ee944f107b5514847ccff8b271841ca0f1fa9a096d1011b43a1"
+      },
+      "LT43": {
+        "n": 1,
+        "up": 1,
+        "down": 2,
+        "mean": -2e-08,
+        "hash": "0b0ce0b794e91d33c1c24ab46bc7838cf9ce1c649d1d0f77f30409fffcf095b8"
+      },
+      "LT52": {
+        "n": 34,
+        "up": 12858,
+        "down": 4116,
+        "mean": -0.005225,
+        "hash": "3b8eb120131a3be466d092b185a4c9ab88a6418dabac55a2971b8c8c880b9766"
+      },
+      "LT55": {
+        "n": 1,
+        "up": 4,
+        "down": 3,
+        "mean": -6e-08,
+        "hash": "2d32a736f77f65a49fd2bf421fab8c0b32f6056c7bc18a0a8f0c8930c68eb4a0"
+      },
+      "LT84": {
+        "n": 2,
+        "up": 37,
+        "down": 9,
+        "mean": 1.31e-06,
+        "hash": "b382b933d96c5423ab9143b3c3677fbc1253d56a6a71304fe192e836c6efefff"
+      },
+      "LoVC1": {
+        "n": 1,
+        "up": 9,
+        "down": 4,
+        "mean": -3e-08,
+        "hash": "e2a326aa38bd190e898510fc5d46b094ffc57ad76630cedf9bfdf53979852eaf"
+      },
+      "LoVC22": {
+        "n": 4,
+        "up": 50,
+        "down": 55,
+        "mean": 2.08e-06,
+        "hash": "d6f92faebce6a6f0c847eef19fc5e24bddd8ffcd128ee3bfc028c43cd96cfb8d"
+      },
+      "LoVP76": {
+        "n": 4,
+        "up": 665,
+        "down": 133,
+        "mean": -0.00017765,
+        "hash": "f9b358d0d2a30aa385be62867c0a66d17762e4ea952e3620e30446ec24b2825d"
+      },
+      "LoVP77": {
+        "n": 2,
+        "up": 64,
+        "down": 16,
+        "mean": 4.49e-06,
+        "hash": "e781ce0d64d4ba3a15d0efdd95bec4d99437e8d17ccacce0b4adc32d8ab4acb8"
+      },
+      "LoVP78": {
+        "n": 1,
+        "up": 6,
+        "down": 3,
+        "mean": 2.2e-07,
+        "hash": "9871d694120f097be752c44af88b2bcb14715e2637e42c182f759cd80cd7b450"
+      },
+      "LoVP83": {
+        "n": 5,
+        "up": 45,
+        "down": 12,
+        "mean": 1.39e-06,
+        "hash": "b46ff09c25b366998c406bac842a5b889b0756f4b19e92115984a1ac0f7700bf"
+      },
+      "LoVP_unclear": {
+        "n": 1,
+        "up": 1,
+        "down": 1,
+        "mean": 1e-07,
+        "hash": "5afb7752008c07b9ba6f4ec25a8521454356b4e9f00c65246ef294b8fe0b9da1"
+      },
+      "MeTu1": {
+        "n": 5,
+        "up": 12,
+        "down": 8,
+        "mean": 3.8e-07,
+        "hash": "5f8f829198a53d0dd72fde0c3b281c284a0070dc4ffef836a15762dea6dc3764"
+      },
+      "MeTu2a": {
+        "n": 2,
+        "up": 4,
+        "down": 3,
+        "mean": 1.6e-07,
+        "hash": "4f4025211f37cf293b418743115590e316be24986e513a12446631345b10f9b7"
+      },
+      "MeTu3a": {
+        "n": 2,
+        "up": 4,
+        "down": 2,
+        "mean": 7e-08,
+        "hash": "0244a29afc0cc3acff2c26d9afd52501924ff5588a86a4ff2d9e6b2450341b1e"
+      },
+      "MeTu3c": {
+        "n": 1,
+        "up": 1,
+        "down": 2,
+        "mean": 7e-08,
+        "hash": "3202e906eec168127f2dba98f8e2168a72141194e6750d33d1fc5dd703fa095f"
+      },
+      "MeTu4_unclear": {
+        "n": 2,
+        "up": 11,
+        "down": 37,
+        "mean": 4.15e-06,
+        "hash": "9ecaaf5b21e496c34f9b45d3fc8f8458b741b3921603dda240aa7f2b41526c05"
+      },
+      "MeTu4a": {
+        "n": 13,
+        "up": 18,
+        "down": 31,
+        "mean": 7e-07,
+        "hash": "00ab5b0e413353b8bb8d4a162e9884b8aebc00a5f8fc857af85234dd476ce20f"
+      },
+      "MeTu4b": {
+        "n": 6,
+        "up": 8,
+        "down": 9,
+        "mean": 7.1e-07,
+        "hash": "7c7808e60b95b10ae39a2fe355c4b968e2e0cc4e3a70944d9ec51cfe081c7cde"
+      },
+      "MeTu4c": {
+        "n": 6,
+        "up": 19,
+        "down": 7,
+        "mean": 6.6e-07,
+        "hash": "92fd3f5e288b684fce1f7a8d9478b1fc8795282a4d28f34d32128a3881b2a528"
+      },
+      "MeTu4d": {
+        "n": 4,
+        "up": 4,
+        "down": 5,
+        "mean": 5.5e-07,
+        "hash": "b6002419d4c91f30c144db3fdda646c36b04ec5cb6dca9603d3226fd51fd354b"
+      },
+      "MeTu4e": {
+        "n": 4,
+        "up": 8,
+        "down": 5,
+        "mean": 4.2e-07,
+        "hash": "9375f55b04e86a840319c452a59f5392438244197997a02795ac533d794fe451"
+      },
+      "MeTu4f": {
+        "n": 5,
+        "up": 5,
+        "down": 8,
+        "mean": 3.5e-07,
+        "hash": "19641b9aa0ef7bbced48e2365c36e18cd6a0785725a3638534f9a323efb6a00d"
+      },
+      "OA-VUMa6": {
+        "n": 2,
+        "up": 9,
+        "down": 6,
+        "mean": 2e-08,
+        "hash": "8361e0db421c8847a84db3964838d75fa6016d142e51305682a8ea6d85cabef9"
+      },
+      "PAL03": {
+        "n": 2,
+        "up": 74,
+        "down": 91,
+        "mean": 1.249e-05,
+        "hash": "aca631d36bbbfd37dfa1927c1051c1eaf2631600c3f14cb7505db95325ba2b7d"
+      },
+      "PLP009": {
+        "n": 1,
+        "up": 1,
+        "down": 1,
+        "mean": -0.0,
+        "hash": "df6387c255faa539846d719409e7f835679e9ec87178d270b422cebc631ef776"
+      },
+      "PLP122_b": {
+        "n": 1,
+        "up": 4,
+        "down": 1,
+        "mean": 4e-08,
+        "hash": "8a42d6b48d4f95731fb82b374d9c5ca3b51b4640c95305ea8c0533620eb75f15"
+      },
+      "PS084": {
+        "n": 1,
+        "up": 1,
+        "down": 2,
+        "mean": -3e-08,
+        "hash": "7fe68c8fc87913fffcbe4872865b16f39e152b3183fce44a0923b71a22d1b08e"
+      },
+      "PVLP114": {
+        "n": 1,
+        "up": 10,
+        "down": 1,
+        "mean": 1e-08,
+        "hash": "8f81920f293edf5eeacae27d38df1bcfe92bad7a47dd58dda49726b4bb993490"
+      },
+      "SIP004": {
+        "n": 1,
+        "up": 8,
+        "down": 1,
+        "mean": 2e-08,
+        "hash": "a2a0b77d05a36620db58dd5175433bbe47e54fa566c0794aab6f8700a4862448"
+      },
+      "SIP017": {
+        "n": 2,
+        "up": 22,
+        "down": 3,
+        "mean": -9e-08,
+        "hash": "dc901647339628ef2816a56e3c6d88171f8b6af54a4575488fb8ce89c0bac0b3"
+      },
+      "SIP020_b": {
+        "n": 1,
+        "up": 102,
+        "down": 1,
+        "mean": -7.5e-07,
+        "hash": "79aaa5b88724fe4e97cabc50071257ac1b683ecfa32b0e6b29a11f76d5510f4e"
+      },
+      "SLP122_b": {
+        "n": 2,
+        "up": 30,
+        "down": 21,
+        "mean": 5.22e-06,
+        "hash": "c96cf24f04087ace0e56a7a4f0a710c4cc95302067687370b473d92bc0b2ea78"
+      },
+      "SLP170": {
+        "n": 1,
+        "up": 10,
+        "down": 1,
+        "mean": -1.5e-07,
+        "hash": "43aafe993e975bad6534831cd1a5b6135a40f0ee56a2441d31478f562d9b5435"
+      },
+      "SLP212_b": {
+        "n": 1,
+        "up": 2,
+        "down": 2,
+        "mean": 1e-07,
+        "hash": "23129a22da2864df0f55624c2a7c7f863338a9f9a21673627fb0a37820ecd2ee"
+      },
+      "SMP014": {
+        "n": 1,
+        "up": 4,
+        "down": 1,
+        "mean": 1e-08,
+        "hash": "adf1c590fbc3a34b2d0fc5fa2c6867570f3ced12e1a4e8e5bd3d9fc84e0d46ba"
+      },
+      "SMP020": {
+        "n": 1,
+        "up": 1,
+        "down": 1,
+        "mean": 2e-08,
+        "hash": "cb9c0c598f9631c474ea248931d236450a762c3f8bdada00e74aabfece1e25a1"
+      },
+      "SMP039": {
+        "n": 3,
+        "up": 4,
+        "down": 5,
+        "mean": 2.1e-07,
+        "hash": "b90a265a9f436067108bc23a85eb13dd5e03b98bf10d33c9bed0bfe83cd46b9b"
+      },
+      "SMP054": {
+        "n": 1,
+        "up": 7,
+        "down": 1,
+        "mean": -1e-08,
+        "hash": "4155ea5f4e4036f1a12aabed8f7c20d9062ce575c8f5504ad00d5777a1edce3b"
+      },
+      "SMP143": {
+        "n": 3,
+        "up": 31,
+        "down": 13,
+        "mean": 2.3e-07,
+        "hash": "4cc7c94342fa9e98ce621a4e5bce05d4eee9d9285ec4f10f171fbd8ee2d3223e"
+      },
+      "SMP155": {
+        "n": 1,
+        "up": 3,
+        "down": 1,
+        "mean": -1e-08,
+        "hash": "20906f59a2eff10ef3f75e06fa8a695d7428d337bd3d49b2df6c6de51f96ae39"
+      },
+      "SMP398_a": {
+        "n": 1,
+        "up": 7,
+        "down": 6,
+        "mean": 3.2e-07,
+        "hash": "ef2d828818556e27e1c9e39e0a824611625e60817d10ac64ad39ad1e1cb5fe82"
+      },
+      "SMP398_b": {
+        "n": 1,
+        "up": 1,
+        "down": 1,
+        "mean": 1e-08,
+        "hash": "46e2889f31737ee8c8e65965d9964ddb65c754d33c9929e415fdbcd2f74ecf5c"
+      },
+      "SMP588": {
+        "n": 3,
+        "up": 41,
+        "down": 13,
+        "mean": 5.6e-07,
+        "hash": "c52cff0f5c03673e37e7f11e8e4120b971916c302a0b8e8c2acba49700753f3d"
+      },
+      "TuBu06": {
+        "n": 2,
+        "up": 33,
+        "down": 4,
+        "mean": 5.4e-07,
+        "hash": "c1c12573465001e653bea39e0466401c26e7d7f6eb7ed78c563e386e57d48b92"
+      },
+      "TuBu07": {
+        "n": 1,
+        "up": 1,
+        "down": 1,
+        "mean": 2e-08,
+        "hash": "bb98245ed8cca6f798afc311e78a793f20e3791c6dbada565becec34e738f992"
+      },
+      "TuTuA_1": {
+        "n": 2,
+        "up": 5699,
+        "down": 199,
+        "mean": -0.00046144,
+        "hash": "0da979efca7acfb059efa0f4538dd604dd6472766604bf8f6e7b7fe65e1f8503"
+      },
+      "TuTuA_2": {
+        "n": 2,
+        "up": 23354,
+        "down": 18092,
+        "mean": -0.14062805,
+        "hash": "5f42b8c443878d239fc536be5922576387549fd8dbe5809c0e5f578f38ac6f39"
+      },
+      "TuTuB_a": {
+        "n": 1,
+        "up": 7,
+        "down": 1,
+        "mean": -0.0,
+        "hash": "660d4db644c6005c8c9fd45050853b57b6e58f3a7b32849968aaf375909e41b6"
+      },
+      "TuTuB_b": {
+        "n": 2,
+        "up": 10,
+        "down": 6,
+        "mean": -9e-08,
+        "hash": "e0a955a6aa24a2d5a95629697ad0b25319f7e656b54b9d3c1e3683d2ee757105"
+      },
+      "aIPg4": {
+        "n": 1,
+        "up": 16,
+        "down": 1,
+        "mean": 2.2e-07,
+        "hash": "189b4b24ca242f18b9b5a141992cb654b07a83d63297c8cb2e2a4fa423299b62"
+      }
+    }
+  },
+  "R": {
+    "available": 91553,
+    "contributing": 89799,
+    "skipped": {
+      "LC14a-1": 831,
+      "LC14b": 221,
+      "LoVC2": 117,
+      "LC10a": 106,
+      "OLVC5": 91,
+      "OA-ASM1": 60,
+      "DNp27": 49,
+      "LO_unclear": 42,
+      "LoVCLo3": 41,
+      "LC14a-2": 35,
+      "MeTu4_unclear": 33,
+      "5-HTPMPV03": 27,
+      "LAL047": 15,
+      "Tm_unclear": 12,
+      "LT54": 10,
+      "LLPC_unclear": 9,
+      "LoVC1": 8,
+      "LoVCLo2": 8,
+      "LT55": 7,
+      "MeVPOL1": 5,
+      "mALD1": 5,
+      "LoVC26": 5,
+      "PLP231": 3,
+      "LoVP_unclear": 3
+    },
+    "excitatory": {
+      "pairs": 15673,
+      "contacts": 51792,
+      "top": [
+        [
+          "Tm5Y",
+          8741
+        ],
+        [
+          "LC9",
+          5418
+        ],
+        [
+          "TmY21",
+          4487
+        ],
+        [
+          "Tm5a",
+          3568
+        ],
+        [
+          "Tm3",
+          2147
+        ],
+        [
+          "LC28",
+          2060
+        ],
+        [
+          "Tm6",
+          2035
+        ],
+        [
+          "T2a",
+          1826
+        ],
+        [
+          "Y3",
+          1574
+        ],
+        [
+          "Tm4",
+          1511
+        ],
+        [
+          "LC11",
+          1446
+        ],
+        [
+          "Tm39",
+          1286
+        ],
+        [
+          "Tm5b",
+          1243
+        ],
+        [
+          "LLPC1",
+          1156
+        ],
+        [
+          "Tm16",
+          1128
+        ],
+        [
+          "LLPC2",
+          919
+        ],
+        [
+          "Tm24",
+          915
+        ],
+        [
+          "Tm40",
+          907
+        ],
+        [
+          "Tm20",
+          851
+        ],
+        [
+          "LLPC3",
+          792
+        ]
+      ],
+      "depths": [
+        0.0,
+        2.786395317,
+        2.5896834422,
+        0.9687910326,
+        0.7338895573,
+        0.195587913,
+        0.1589862056,
+        0.04397086,
+        0.0311646427,
+        0.0089832364
+      ],
+      "hash": "dc711a07279d8781893fb5c90758fd1980918812ba32d1fdcc3892929c15d0f1"
+    },
+    "inhibitory": {
+      "pairs": 11589,
+      "contacts": 38007,
+      "top": [
+        [
+          "Li22",
+          3200
+        ],
+        [
+          "LC20b",
+          2844
+        ],
+        [
+          "MeLo8",
+          2026
+        ],
+        [
+          "Li14",
+          1943
+        ],
+        [
+          "Li16",
+          1565
+        ],
+        [
+          "LC25",
+          1510
+        ],
+        [
+          "Li13",
+          1470
+        ],
+        [
+          "Tm32",
+          1463
+        ],
+        [
+          "Li34b",
+          1313
+        ],
+        [
+          "LT58",
+          1247
+        ],
+        [
+          "Tm37",
+          1213
+        ],
+        [
+          "Li30",
+          1158
+        ],
+        [
+          "Tm31",
+          1093
+        ],
+        [
+          "Tm30",
+          995
+        ],
+        [
+          "LoVP1",
+          826
+        ],
+        [
+          "Li34a",
+          777
+        ],
+        [
+          "TmY5a",
+          775
+        ],
+        [
+          "Li11a",
+          722
+        ],
+        [
+          "LT56",
+          717
+        ],
+        [
+          "Li12",
+          658
+        ]
+      ],
+      "depths": [
+        0.0,
+        0.0809204198,
+        1.3418704887,
+        1.1462080922,
+        0.3993558087,
+        0.2590632428,
+        0.0816735111,
+        0.0578082908,
+        0.0146514597,
+        0.0114318316
+      ],
+      "hash": "0241813e393952bda229aa76a11b4225a1a018e2d91f5a1305306eac2187ac37"
+    },
+    "unsigned": 0
+  },
+  "L": {
+    "available": 64893,
+    "contributing": 63377,
+    "skipped": {
+      "LC14a-1": 673,
+      "LC14b": 159,
+      "LPi_unclear": 104,
+      "LO_unclear": 68,
+      "LC10a": 66,
+      "LoVC18": 63,
+      "LoVC2": 63,
+      "OLVC5": 58,
+      "OA-ASM1": 45,
+      "DNp27": 31,
+      "LO_ME_unclear": 28,
+      "LC14a-2": 19,
+      "LoVP_unclear": 18,
+      "LoVCLo3": 17,
+      "5-HTPMPV03": 16,
+      "ME_LO_unclear": 14,
+      "LAL047": 11,
+      "TmY_unclear": 11,
+      "LoVC1": 10,
+      "LT55": 8,
+      "Li_unclear": 8,
+      "PLP231": 5,
+      "LC10_unclear": 5,
+      "LoVCLo1": 4
+    },
+    "excitatory": {
+      "pairs": 11913,
+      "contacts": 35684,
+      "top": [
+        [
+          "Tm5Y",
+          5419
+        ],
+        [
+          "LC9",
+          4206
+        ],
+        [
+          "TmY21",
+          2808
+        ],
+        [
+          "Tm5a",
+          2785
+        ],
+        [
+          "Tm3",
+          1731
+        ],
+        [
+          "Tm6",
+          1623
+        ],
+        [
+          "LC28",
+          1354
+        ],
+        [
+          "Y3",
+          1167
+        ],
+        [
+          "Tm4",
+          1142
+        ],
+        [
+          "T2a",
+          1083
+        ],
+        [
+          "LC11",
+          994
+        ],
+        [
+          "Tm5b",
+          933
+        ],
+        [
+          "LLPC1",
+          779
+        ],
+        [
+          "Tm39",
+          768
+        ],
+        [
+          "Tm16",
+          695
+        ],
+        [
+          "Tm24",
+          680
+        ],
+        [
+          "LLPC2",
+          616
+        ],
+        [
+          "Tm40",
+          574
+        ],
+        [
+          "Tm20",
+          520
+        ],
+        [
+          "LLPC3",
+          508
+        ]
+      ],
+      "depths": [
+        0.0,
+        2.6029141537,
+        2.3703788939,
+        0.8616555243,
+        0.6649498482,
+        0.17419168,
+        0.1516613821,
+        0.0389831828,
+        0.0321406035,
+        0.0082160468
+      ],
+      "hash": "c729b20275cd71c8f7a9fbe7a0407a33d5bdd92292840bc829c47cfd7a08778b"
+    },
+    "inhibitory": {
+      "pairs": 9368,
+      "contacts": 27693,
+      "top": [
+        [
+          "Li22",
+          2377
+        ],
+        [
+          "LC20b",
+          2354
+        ],
+        [
+          "MeLo8",
+          1686
+        ],
+        [
+          "Li14",
+          1272
+        ],
+        [
+          "LC25",
+          1062
+        ],
+        [
+          "Tm32",
+          1026
+        ],
+        [
+          "Li13",
+          983
+        ],
+        [
+          "Li16",
+          956
+        ],
+        [
+          "LT58",
+          836
+        ],
+        [
+          "Li34b",
+          835
+        ],
+        [
+          "Tm37",
+          822
+        ],
+        [
+          "Tm31",
+          807
+        ],
+        [
+          "Tm30",
+          673
+        ],
+        [
+          "Li30",
+          629
+        ],
+        [
+          "TmY5a",
+          611
+        ],
+        [
+          "LT56",
+          587
+        ],
+        [
+          "Li34a",
+          572
+        ],
+        [
+          "LoVP1",
+          554
+        ],
+        [
+          "Li11b",
+          540
+        ],
+        [
+          "Li11a",
+          522
+        ]
+      ],
+      "depths": [
+        0.0,
+        0.0857324202,
+        1.2769386767,
+        1.0374580829,
+        0.4063599323,
+        0.2407865101,
+        0.0916174041,
+        0.0568705189,
+        0.018171552,
+        0.0121038877
+      ],
+      "hash": "85486025817b8e2665ce8a77cb8f2e80d481441e455e1b726950a811a3d19b6a"
+    },
+    "unsigned": 0
+  }
+}
