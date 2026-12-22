@@ -33,15 +33,24 @@ function duration(stage, draw, elapsed = 0) {
   throw RangeError('larval age outside calibrated range')
 }
 export const stages = ['卵', '一龄', '二龄', '三龄', '蛹', '已羽化', '未受精', '未孵化', '未羽化']
-export function offspring({ x, y, mother = null, fertilized = true, stage = 0, elapsed = 0 }, draw) {
+export function offspring(
+  { x, y, mother = null, fertilized = true, stage = 0, elapsed = 0, span = null },
+  draw,
+) {
   if (!Number.isInteger(stage) || stage < 0 || stage > 4 || !(elapsed >= 0)) throw Error('invalid brood')
+  // A transferred egg keeps the duration already drawn at oviposition.
+  if (
+    span != null &&
+    !(stage === 0 && fertilized && span >= 18 * hour && span <= 24 * hour && span > elapsed)
+  )
+    throw Error('invalid transferred egg')
   return {
     x,
     y,
     mother,
     stage: fertilized ? stage : 6,
     elapsed,
-    span: fertilized ? duration(stage, draw, elapsed) : 0,
+    span: fertilized ? (span ?? duration(stage, draw, elapsed)) : 0,
     age: 0,
     history: [],
   }
@@ -77,6 +86,9 @@ export function develop(w, dt) {
         sex: w.draw() < 0.5 ? 'F' : 'M',
         yaw: 2 * Math.PI * w.draw(),
         age: 0,
+        // Under the shared 12:12 light cycle the developmental clock is
+        // assumed entrained. Eclosion starts adult age, not a new dawn.
+        clock: { zeitgeber: (w.t % day) / hour },
         energy: 0.64,
         water: 0.86,
       })

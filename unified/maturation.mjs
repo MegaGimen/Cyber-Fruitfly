@@ -57,7 +57,7 @@ export function modulate(a, dt) {
     const da = q.da ?? b.dopamine
     if (q.da != null) b.dopamine = da
     m.inhibition = loop * (1 - da)
-    b.P1 *= exp((-dt * m.inhibition) / 0.02)
+    b.P1 *= exp((-dt * m.inhibition) / 0.005)
   } else {
     m.lk = q.lk ?? (q.noEcR ? 0 : (q.e20 ?? m.e20) * m.release)
     const pyx = ramp((m.pyx - 0.3) / 0.42)

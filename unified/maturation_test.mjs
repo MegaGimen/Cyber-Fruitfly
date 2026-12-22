@@ -5,7 +5,7 @@ import { mean } from '../motor/connect.mjs'
 import { initialize, physiology } from './maturation.mjs'
 import assert from 'node:assert/strict'
 import { readFile, writeFile } from 'node:fs/promises'
-const out = new URL('../results/unified/maturation.json', import.meta.url)
+const out = new URL('../results/unified/social/maturation.json', import.meta.url)
 const cases = [
   [0, 4, {}],
   [0, 4, { da: 1 }],
@@ -23,7 +23,9 @@ const cases = [
   [1, 96, { lk: 1 }],
   [1, 96, { noDh44: true }],
 ]
-const seeds = [4119, 76483, 112019, 387127, 677531, 801843, 201239, 787711, 953201]
+const seeds = [
+  4119, 76483, 112019, 387127, 677531, 801843, 201239, 787711, 953201, 424237, 569761, 624031, 938579,
+]
 function run(seed, [idx, age, arm]) {
   const s = setup('orchard')
   s.seed = seed
@@ -99,7 +101,7 @@ if (quick)
     cases.map((q) => run(seeds[0], q)),
   )
 for (const [i, q] of cases.entries()) {
-  const test = report.rows.slice(5).map((r) => r[i])
+  const test = report.rows.slice(9).map((r) => r[i])
   console.log(
     q,
     test.filter((r) => r.contact != null).length,

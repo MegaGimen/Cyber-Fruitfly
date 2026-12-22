@@ -4,7 +4,7 @@
 <header>
 <div class="brand"><svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#115b4b"/><g transform="rotate(35 18 18)" fill="#fafff7"><ellipse cx="18" cy="20" rx="3.1" ry="9"/><circle cx="18" cy="9" r="3.6"/><ellipse cx="11" cy="18" rx="3.8" ry="8" transform="rotate(30 11 18)" fill="#9fe1ce"/><ellipse cx="25" cy="18" rx="3.8" ry="8" transform="rotate(-30 25 18)" fill="#9fe1ce"/></g></svg><strong>果蝇观察室</strong></div>
 <label class="choose"><span>场景</span><select id="scene" aria-label="场景" disabled></select></label>
-<div class="links"><a href="life.html">实验记录</a><button id="events">事件</button><button id="help">说明</button></div>
+<div class="links"><a href="https://github.com/MegaGimen/Cyber-Fruitfly/blob/main/results/unified/social/README.md" target="_blank" rel="noopener">实验记录</a><button id="events">事件</button><button id="help">说明</button></div>
 </header>
 <main>
 <canvas id="world" aria-label="实时观察室，可拖动旋转、滚轮或双指缩放"></canvas>
@@ -31,9 +31,10 @@
 <dialog id="notes"><div class="heading"><h2>如何观察</h2><button id="close">关闭</button></div>
 <p>选择场景后点「启动」。切换场景会从新初态开始。拖动画面旋转，滚轮或双指缩放。左右键每次移动一帧，空格播放或暂停。回看不改写已经发生的状态。</p>
 <p>果园前三项只改变雄蝇的初始能量或体水。食物、墙、同伴、发育和每个神经模块都在同一套程序里运行。读数是模型活动量。取食和饮水只记实际咽下的液体。学习更新统计可塑性更新步数，不等于学会了多少种气味。</p>
+<p>两种雄蝇初态只改变此前 24 小时的气味暴露。左侧为触角处 cVA 强度和慢性适应，右侧为雄性嗅觉、接触、接近与攻击回路。前扑次数按肌肉发力统计，不代表击中或取胜。动作可在事件记录中逐帧查看。</p>
 <p>两组幼龄果园可与默认果园比较。切换到对应个体，左侧查看发育激素，右侧查看雄性多巴胺、pCd 或雌性 LK、pC1。读数为归一化模型量，20E 显示合成驱动。幼龄雌蝇尚无成熟卵。</p>
 <p>神经与身体每 10 ms 更新，振翅肌以 1 ms 积分。时间按实际计算进度推进。成虫使用简化接触和升力模型，外观展示运动读数，没有逐关节求解。求偶振翅、足部动作和发育阶段外形为示意。</p>
-<p>「产卵场」从已经交配并持有一枚受精卵的雌蝇开始。「发育后期」从临近下一阶段的个体开始。只有卵、幼虫或蛹时自动快进发育时钟，首只成虫羽化即恢复神经步长。成虫寿命按雌雄实验死亡分布抽样，缺水、能量耗尽或热伤可提前死亡。没有详细模拟器官衰老或幼虫觅食。</p>
+<p>「果园子代」载入长时试验中新产下的卵，保留卵龄和卵期，在独立场地重新计算后续发育。分养后亲代不在场，子代可能未能羽化。「产卵场」从已经交配并持有一枚受精卵的雌蝇开始。「发育后期」从临近下一阶段的个体开始。只有卵、幼虫或蛹时自动快进发育时钟，首只成虫羽化即恢复神经步长。成虫寿命按雌雄实验死亡分布抽样，缺水、能量耗尽或热伤可提前死亡。没有详细模拟器官衰老或幼虫觅食。</p>
 <p><a href="https://github.com/MegaGimen/Cyber-Fruitfly/blob/main/unified/README.md" target="_blank" rel="noopener">数据与限制 ↗</a>　<a href="classic.html">旧版观察室</a>　<a href="adult.html">独立生存试验</a>　<a href="cycle.html">繁殖实验</a></p>
 <details><summary>模型与软件许可</summary><pre>LICENSE_TEXT</pre></details></dialog>
 <script>window.assets=/*DATA*/</script><script>/*APP*/</script></body></html>

@@ -1,0 +1,40 @@
+[
+  {
+    "id": "open",
+    "flights": [
+      0.66,
+      18.58,
+      38.01,
+      58.88
+    ],
+    "height": 23.264396512287313,
+    "crossings": [],
+    "landings": 3,
+    "food": 0,
+    "water": 0
+  },
+  {
+    "id": "screen",
+    "flights": [],
+    "height": 0.030851605645718663,
+    "crossings": [
+      [
+        1.73,
+        7.710072927880113,
+        0
+      ]
+    ],
+    "landings": 0,
+    "food": 218.5646926354175,
+    "water": 0
+  },
+  {
+    "id": "pool",
+    "flights": [],
+    "height": 0,
+    "crossings": [],
+    "landings": 0,
+    "food": 0,
+    "water": 157.29019704381017
+  }
+]

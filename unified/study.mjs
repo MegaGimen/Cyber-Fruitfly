@@ -4,11 +4,25 @@ import { writeFile, rename, readFile } from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 const h = createHash('sha256')
-for (const name of ['world.mjs', 'maturation.mjs', 'time.mjs', 'longevity.json', 'scenes.mjs', 'study.mjs', 'PLAN.md'])
+for (const name of [
+  'world.mjs',
+  'antennal.json',
+  'rivals.mjs',
+  'social-plan.md',
+  'maturation.mjs',
+  'time.mjs',
+  'longevity.json',
+  'scenes.mjs',
+  'study.mjs',
+  'PLAN.md',
+])
   h.update(await readFile(new URL(name, import.meta.url)))
 const version = h.digest('hex')
 const long = process.argv.includes('--long')
-const file = new URL('../results/unified/' + (long ? 'long' : 'competition') + '.json', import.meta.url)
+const file = new URL(
+  '../results/unified/social/' + (long ? 'long' : 'competition') + '.json',
+  import.meta.url,
+)
 function snap(w) {
   return {
     ms: w.ms,

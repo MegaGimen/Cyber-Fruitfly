@@ -1,3 +1,4 @@
+import eggs from './founders.json' with { type: 'json' }
 // Only object geometry, stock and body state. All scenes share the same
 // weather, clock, solver, receptor map and default noise stream.
 const male = { sex: 'M', x: -3, y: 0, yaw: 0, energy: 0.89, water: 0.94 }
@@ -12,12 +13,28 @@ const shared = {
   boxes: [{ ...stone, left: 3, right: 5, top: 3 }],
   substrates: [soil],
 }
+const rivals = [
+  { ...male, x: -2 },
+  { ...male, x: 2, yaw: Math.PI },
+]
+const patch = [{ ...apple, x: 0, y: 0, r: 3 }]
 export const presets = [
   ['orchard', '果园相遇', { ...shared, flies: [male, female] }],
   ['hungry', '同一果园 · 饥饿', { ...shared, flies: [{ ...male, energy: 0.3 }, female] }],
   ['thirst', '同一果园 · 口渴', { ...shared, flies: [{ ...male, water: 0.59 }, female] }],
   ['youngM', '果园 · 雄蝇羽化 4 小时', { ...shared, flies: [{ ...male, age: 4 * 3600 }, female] }],
   ['youngF', '果园 · 雌蝇羽化 36 小时', { ...shared, flies: [male, { ...female, age: 36 * 3600, ripe: 0 }] }],
+  ['rivals', '两只雄蝇 · 食物斑块', { flies: rivals, food: patch, substrates: [soil] }],
+  [
+    'familiar',
+    '两只雄蝇 · 既往气味暴露',
+    {
+      flies: rivals.map((v) => ({ ...v, background: 0.65, exposureHours: 24 })),
+      food: patch,
+      substrates: [soil],
+    },
+  ],
+  ['trio', '两雄一雌 · 果园', { ...shared, flies: [...rivals, { ...female, y: 4, yaw: -1.57 }] }],
   ['court', '近距离相遇', { flies: [male, female], substrates: [soil] }],
   [
     'fruit',
@@ -81,6 +98,12 @@ export const presets = [
     },
   ],
 ]
+for (const [i, snapshot] of eggs.entries())
+  presets.push([
+    i ? 'founders' + (i + 1) : 'founders',
+    '果园子代 · 独立分养' + (i ? ' ' + (i + 1) : ''),
+    { flies: [], food: [apple, pear, water], substrates: [soil], ...snapshot },
+  ])
 export function setup(id) {
   const item = presets.find((v) => v[0] === id)
   if (!item) throw new Error('unknown release')

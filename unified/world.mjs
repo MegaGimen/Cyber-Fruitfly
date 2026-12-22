@@ -1,3 +1,5 @@
+import { initializeRival, sampleRival, rivalry, recruit } from './rivals.mjs'
+import { radius } from '../habitat/mechanics.mjs'
 import { initialize, physiology, modulate } from './maturation.mjs'
 // One 10 ms neural clock, one muscular integration and one resource ledger.
 // Only initial geometry and body states enter this constructor.
@@ -90,6 +92,7 @@ function bind(w, a, initial) {
   a.age = initial.age ?? 345600
   a.lifetime = clockFor(a.sex, a.age, w.draw)
   initialize(a)
+  initializeRival(a, initial)
   a.socialPressure = 0
   a.grasp = 0
   a.stimulus.pixels = []
@@ -103,6 +106,7 @@ function social(w, a, s) {
   s.touch = max(s.touch, a.grasp)
   s.sound = s.vibration = 0
   a.radius.fill(0)
+  s.cva = s.tricosene = 0
   let angular = 0
   for (const b of w.flies) {
     if (b === a || !b.alive) continue
@@ -111,17 +115,16 @@ function social(w, a, s) {
       dz = b.z - a.z,
       d = hypot(dx, dy, dz),
       dist = hypot(dx, dy)
+    const blocked = w.boxes.some((box) => {
+      const f = hit(a.x, a.y, dx, dy, box)
+      return f > 0 && f < 1 && a.z + 1.3 + f * dz < box.height
+    })
+    sampleRival(s, b.coat, d, blocked ? 0 : (dx * cos(a.yaw) + dy * sin(a.yaw)) / max(1e-9, d))
+    s.social += b.plume * exp(-d / 11)
     s.sound += b.muscle.song * exp(-d / 7)
     s.vibration += b.muscle.song * exp(-d / 3)
-    s.touch = max(s.touch, clip((3 - d) / 1.28))
-    if (!w.light || d >= 55 || dist < 0.001) continue
-    if (
-      w.boxes.some((box) => {
-        const f = hit(a.x, a.y, dx, dy, box)
-        return f > 0 && f < 1 && a.z + 1.3 + f * dz < box.height
-      })
-    )
-      continue
+    if (!blocked) s.touch = max(s.touch, clip((3 - d) / 1.28))
+    if (blocked || !w.light || d >= 55 || dist < 0.001) continue
     const phi = Math.atan2(dy, dx) - a.yaw,
       theta = Math.atan2(sin(phi), cos(phi))
     const half = Math.asin(min(0.97, 1.32 / d)),
@@ -142,7 +145,8 @@ function social(w, a, s) {
     angular = max(angular, deg)
   }
   const r = a.reproductive
-  const rise = clip((angular - (r.angular ?? angular) - 0.65) / 4.6)
+  const area = (1 - Math.sqrt(1 - ((radius * sin((angular * PI) / 180)) / 1.32) ** 2)) / 2
+  const rise = area * clip((angular - (r.angular ?? angular) - 0.65) / 4.6)
   r.angular = angular
   s.near = max(s.near, clip((angular - 4.8) / 5.5))
   s.expansion = max(s.expansion, rise)
@@ -163,9 +167,12 @@ function decide(w, a) {
   else a.h.satiety = r.engagement.report(a.socialPressure, cut, dt)
   physiology(a, dt)
   modulate(a, dt)
-  a.mouthSource = sense(w, a, w.env, dt)
+  // Habitat rays classify nearby bodies as walls. Here the retina already
+  // receives body silhouettes, looming and contact on separate channels.
+  a.mouthSource = sense(w.staticField, a, w.env, dt)
   s.panorama = verticalImage(0, a.panorama, (2 * PI * a.z) / (14 * w.cfg.stripes))
   social(w, a, s)
+  rivalry(a, s, dt, cut)
   a.clean.sense(s, cut, dt)
   s.groomReflex = a.clean.drive
   a.demand.step(s, a.h, dt, cut)
@@ -231,10 +238,19 @@ function decide(w, a) {
   a.lateral +=
     -Math.expm1(-dt / 0.12) *
     (Math.tanh(2 * (s.waterPads[0] + s.tarsal[0] - s.waterPads[1] - s.tarsal[1])) - a.lateral)
+  recruit(a, dt, cut)
   a.thorax.activate(a, a.drive, dt, cut)
 }
 export class Community extends Habitat {
-  constructor({ flies = [], food = [], boxes = [], substrates = [], brood = [], seed = 4119 }) {
+  constructor({
+    flies = [],
+    food = [],
+    boxes = [],
+    substrates = [],
+    brood = [],
+    initialMs = 0,
+    seed = 4119,
+  }) {
     super(
       integrate({
         seed,
@@ -244,7 +260,10 @@ export class Community extends Habitat {
         food: food.map(({ x, y, ...opts }) => target(x, y, opts)),
       }),
     )
-    this.light = 1
+    this.staticField = Object.assign(Object.create(this), { flies: [], rand: () => this.rand() })
+    this.ms = initialMs
+    this.t = this.ms / 1000
+    this.light = daytime(this.t)
     this.substrates = substrates.map((v, index) => ({ ...v, index }))
     this.links = []
     this.brood = []
@@ -305,10 +324,9 @@ export class Community extends Habitat {
       if (a.alive) {
         a.muscle.song = a.nextSong ?? 0
         a.mech.integrate(a, a.drive, this.env, this.limits, this.boxes, dt)
-        if (a.thorax) {
-          a.thorax.observe(this, a, dt)
-          a.stats.flights = a.thorax.air.total
-        } else if (old <= 1 && a.z > 1) a.stats.flights++
+        a.body.legWork = max(a.body.legWork, a.rival.force)
+        a.thorax.observe(this, a, dt)
+        a.stats.flights = a.thorax.air.total
         a.physical.travel = a.speed
         a.brain.activity = a.mech.limb[4]
         spend(a, (a.thermal.metabolic * dt) / 4.1, dt)
@@ -359,6 +377,7 @@ export class Community extends Habitat {
         if (a.sleep.quiet >= 300) r.wasAsleep = true
       }
     if (live.length > 1) contact(this, dt)
+    for (const a of live) if (a.alive && a.rival.force > 0.32 && a.mech.otherContact) a.rival.contacts++
     const reserved = new Set()
     for (const a of live) {
       a.socialPressure = 0

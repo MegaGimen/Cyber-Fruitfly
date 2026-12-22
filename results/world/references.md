@@ -2,7 +2,7 @@
 
 [实验记录](../../essay.md) · [运行方式](../../observe/WORLD.md) · [全部结果](README.md) · [书目数据](references.json)
 
-按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 280 条，包括 268 份期刊条目、6 份预印本、1 份经评议的预印本、1 份学位论文、4 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
+按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 289 条，包括 277 份期刊条目、6 份预印本、1 份经评议的预印本、1 份学位论文、4 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
 
 题录在 2026 年 12 月按原链接核对，使用了 [PubMed](https://pubmed.ncbi.nlm.nih.gov/)、[Crossref](https://www.crossref.org/)、[DataCite](https://datacite.org/)及学位论文首页。同一论文的网上首发年和卷期年份可能不同。预印本按所引用的版本标注。网站、代码仓库和另列的补充文件可从正文直接打开。此表限于本项目实际引用的资料。
 
@@ -631,3 +631,27 @@
 | 9.114 | Zhang 等，2021 | [Hormonal control of motivational circuitry orchestrates the transition to sexuality in Drosophila](https://doi.org/10.1126/sciadv.abg6926) | Zhang SX · 2021 · Science Advances |
 | 9.114 | Chen 等，2025 | [A hormone-to-neuropeptide pathway inhibits sexual receptivity in immature Drosophila females](https://doi.org/10.1073/pnas.2418481122) | Chen J · 2025 · Proceedings of the National Academy of Sciences |
 | 9.114 | Kim 等，2024 | [Long-term neuropeptide modulation of female sexual drive via the TRP channel in Drosophila melanogaster](https://doi.org/10.1073/pnas.2310841121) | Kim DH · 2024 · Proceedings of the National Academy of Sciences |
+
+## 9.115　雄性同伴的气味、接触和攻击
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.115 | Wang 与 Anderson | [Identification of an aggression-promoting pheromone and its receptor neurons in Drosophila](https://doi.org/10.1038/nature08678) | Wang L · 2010 · Nature |
+| 9.115 | Wang 等 | [Hierarchical chemosensory regulation of male-male social interactions in Drosophila](https://doi.org/10.1038/nn.2800) | Wang L · 2011 · Nat Neurosci |
+| 9.115 | Lebreton 等 | [Love makes smell blind: mating suppresses pheromone attraction in Drosophila females via Or65a olfactory neurons](https://doi.org/10.1038/srep07119) | Lebreton S · 2014 · Sci Rep |
+| 9.115 | Liu 等 | [Social regulation of aggression by pheromonal activation of Or65a olfactory neurons in Drosophila](https://doi.org/10.1038/nn.2836) | Liu W · 2011 · Nat Neurosci |
+| 9.115 | Chiu 等 | [A circuit logic for sexually shared and dimorphic aggressive behaviors in Drosophila](https://doi.org/10.1016/j.cell.2020.11.048) | Chiu H · 2021 · Cell |
+| 9.115 | 扑击测量 | [Quantifying influence of human choice on the automated detection of Drosophila behavior by a supervised machine learning algorithm](https://doi.org/10.1371/journal.pone.0241696) | Leng X · 2020 · PLoS One |
+| 9.115 | Asahina 等 | [Tachykinin-expressing neurons control male-specific aggressive arousal in Drosophila](https://doi.org/10.1016/j.cell.2013.11.045) | Asahina K · 2014 · Cell |
+
+## 9.116　近距离同伴与墙壁的视觉分离
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.116 | Ribeiro 等 | [Visual Projection Neurons Mediating Directed Courtship in Drosophila](https://doi.org/10.1016/j.cell.2018.06.020) | Ribeiro IMA · 2018 · Cell |
+
+## 9.117　从自然产卵到成虫的验证边界
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.117 | Sehgal 等 | [Ontogeny of a biological clock in Drosophila melanogaster](https://doi.org/10.1073/pnas.89.4.1423) | Sehgal A · 1992 · Proceedings of the National Academy of Sciences |

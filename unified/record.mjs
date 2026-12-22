@@ -27,7 +27,10 @@ function snapshot(a) {
     age: a.age,
     alive: a.alive,
     reason: a.vital.cause,
+    strikes: a.rival.strikes,
+    contacts: a.rival.contacts,
     pose: {
+      thrust: a.rival.force,
       x: a.x,
       y: a.y,
       z: a.z,
@@ -61,6 +64,8 @@ function snapshot(a) {
       a.h.itp ?? 0,
       a.sleep.pressure,
       a.maturation.jh ?? a.maturation.e20,
+      a.stimulus.cva ?? 0,
+      a.rival.exposure,
     ],
     neural: [
       b.hunger,
@@ -77,6 +82,10 @@ function snapshot(a) {
       a.memory.mb.pam ?? 0,
       t ? a.maturation.lk : b.dopamine,
       t ? mean(b.banc.pC1) : b.pCd,
+      a.rival.da1,
+      a.rival.gr,
+      a.rival.cap,
+      a.rival.map,
     ],
     food: a.stats.foodNL,
     water: a.stats.waterNL,
@@ -193,6 +202,7 @@ export class Record {
         continue
       }
       if (!a.alive && b.alive) event(name + ' 生命结束')
+      if (a.strikes > b.strikes) event(name + ' 前扑发力')
       if (a.air > b.air) event(name + ' 离地')
       if (a.alive && b.flight && !a.flight) event(name + ' 落地')
       if (a.food > 0 && !b.food) event(name + ' 首次吞下食物')

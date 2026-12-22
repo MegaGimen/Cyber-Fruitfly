@@ -21,7 +21,8 @@ for (const forbidden of [
 ])
   assert.ok(!js.includes(forbidden), forbidden)
 const read = async (file) => JSON.parse(await get('results/unified/' + file + '.json'))
-const reference = (await read('competition')).rows
+const reference = (await read('social/competition')).rows
+const matched = (await read('social/rivals'))[0]
 const controls = ['orchard', 'hungry', 'thirst'].map(setup)
 for (const q of controls.slice(1)) {
   for (const key of ['boxes', 'food', 'substrates']) assert.deepEqual(q[key], controls[0][key])
@@ -31,7 +32,15 @@ for (const q of controls.slice(1)) {
 }
 const keys = new Set(['flies', 'boxes', 'food', 'substrates', 'brood'])
 for (const [id, label, config] of presets) {
-  assert.ok(Object.keys(config).every((k) => keys.has(k)))
+  const { seed, initialMs, ...physical } = config
+  assert.ok(Object.keys(physical).every((k) => keys.has(k)))
+  if (seed != null || initialMs != null) {
+    const i = Number(id.slice(8) || 1) - 1
+    assert.ok(id.startsWith('founders'))
+    assert.equal(seed, 340171 + i)
+    assert.equal(initialMs, Math.round((await read('lineage')).eggs[i].at * 1000))
+    assert.deepEqual(physical.flies, [])
+  }
   const x = setup(id),
     y = setup(id)
   x.flies.push({ sex: 'F' })
@@ -100,26 +109,30 @@ const live = process.argv.includes('--deep')
 for (const [id] of presets) {
   epoch++
   let f = send({ reset: id })
-  assert.equal(f.ms, 0)
+  assert.equal(f.ms, setup(id).initialMs ?? 0)
   assert.equal(message.active, false)
   assert.equal(message.end, 0)
   const model = new Record(id)
-  const steps =
-    id === 'nursery'
-      ? 305
-      : live
-        ? 1200
-        : ({
-            orchard: 120,
-            hungry: 150,
-            thirst: 130,
-            fruit: 215,
-            pool: 105,
-            screen: 210,
-            brood: 65,
-            lay: 780,
-            open: 230,
-          }[id] ?? 12)
+  const steps = ['nursery', 'founders'].includes(id)
+    ? 305
+    : live
+      ? 1200
+      : ({
+          rivals: 220,
+          familiar: 220,
+          trio: 200,
+          youngM: 150,
+          youngF: 150,
+          orchard: 120,
+          hungry: 150,
+          thirst: 130,
+          fruit: 215,
+          pool: 105,
+          screen: 210,
+          brood: 65,
+          lay: 780,
+          open: 230,
+        }[id] ?? 12)
   for (let j = 1; j <= steps && !f.done; j++) {
     f = send({ step: 1 })
     model.next()
@@ -143,6 +156,26 @@ for (const [id] of presets) {
         )
       }
     }
+  }
+  if (id === 'founders') {
+    const egg = setup(id).brood[0]
+    assert.equal(model.frames[0].brood[0].span, egg.span)
+    assert.ok(f.brood.every((q) => q.stage >= 5) || f.live)
+    const birth = model.frames.find((q) => q?.live)
+    if (birth) assert.ok(birth.ms > 18 * 3600 * 1000)
+  }
+  if (['rivals', 'familiar', 'trio'].includes(id)) {
+    const test = matched.find((q) => q.arm === id)
+    const at = Math.min(3000, f.ms)
+    const sample = model.frames[at / 10]
+    assert.deepEqual(
+      sample.flies.map((a) => a.strikes),
+      test.stats.map((q) => q.swings.filter((s) => s.start <= at).length),
+    )
+    assert.deepEqual(
+      sample.flies.map((a) => [a.pose.x, a.pose.y, a.pose.z, a.pose.thrust].map((z) => +z.toFixed(6))),
+      test.trace[at / 50 - 1],
+    )
   }
   const cur = message.end
   send({ seek: Math.max(0, cur - 2) })

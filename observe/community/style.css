@@ -575,3 +575,14 @@ body.minimal #mapbox {
     width: 43vw;
   }
 }
+
+/* Keep the social readouts in view when observing a male with a rival. */
+.rivalSignals #signals,
+.rivalSignals #phys {
+  display: flex;
+  flex-direction: column;
+}
+.rivalSignals #signals > div:nth-child(n+15),
+.rivalSignals #phys > div:nth-child(n+9) {
+  order: -1;
+}

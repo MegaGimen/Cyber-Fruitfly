@@ -14,7 +14,7 @@
 
 [完整结果](../results/unified/README.md)包含失败和干预。浏览器现场计算，无预录轨迹。短窗使用新随机种子，长窗仅一个展示初态。独立生存试验的成功率不适用于这个版本。
 
-在装好仓库依赖的 Node 24 环境中运行以下检查。最后一条将 13 个场景的打包程序输出与源码逐段对照。
+在装好仓库依赖的 Node 24 环境中运行以下检查。最后一条将全部场景的打包程序输出与源码逐段对照。
 
 ```bash
 python3 tools/pair_page.py --community
@@ -29,9 +29,21 @@ python3 tools/lifespan_table.py
 node unified/life_test.mjs
 node unified/maturation_test.mjs
 node unified/maturation_pairs.mjs
-python3 tools/maturation_report.py
-node unified/contrasts.mjs
-node unified/study.mjs
-node --max-old-space-size=108 --max-semi-space-size=3 unified/study.mjs --long
-python3 tools/unified_report.py
+node unified/sight_test.mjs
+node unified/dispersion.mjs
+node unified/open_test.mjs
+node --max-old-space-size=112 --max-semi-space-size=4 unified/rival_test.mjs
+node --max-old-space-size=115 --max-semi-space-size=4 unified/study.mjs
+node unified/competition_probe.mjs
+node --max-old-space-size=110 --max-semi-space-size=3 unified/lineage.mjs
+python3 tools/transfer_eggs.py
+python3 tools/social_report.py
+python3 tools/pair_page.py --community
 ```
+
+
+## 同伴与子代
+
+[两只雄蝇](https://megagimen.github.io/Cyber-Fruitfly/?scene=rivals)和[既往气味暴露](https://megagimen.github.io/Cyber-Fruitfly/?scene=familiar)只改变初始暴露史。选 0.1× 或从「事件」回看前扑。体表 7-T 需要足够靠近，cVA 可以在较远处起作用。[两雄一雌](https://megagimen.github.io/Cyber-Fruitfly/?scene=trio)让求偶、攻击和觅食同时运行。真实的嗅小球接触计数可用 `python3 tools/social_contacts.py --check` 复核，需已重建的 MaleCNS 图与 NumPy。攻击调节及肌肉输出是功能模型。
+
+[本轮结果](../results/unified/social/README.md)对应视觉和竞争回路更新。历史长窗、干预和成熟数据分别保存在原目录。例行检查会重新计算部分条件，完整复算按上面的命令运行。室内真实产下的卵会在原世界继续发育。活成虫存在时不会加速发育时钟，多日混养的 CPU 成本很高。独立分养实验只导入卵的初始状态，不导入动作、孵化或羽化结果。分养入口从独立培养开始时的时钟和随机状态恢复。普通场景用种子 4119，分养试验使用预先登记的 340171 加卵序号。

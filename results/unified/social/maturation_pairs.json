@@ -1,0 +1,535 @@
+{
+  "seconds": 12,
+  "arms": [
+    [
+      18,
+      false
+    ],
+    [
+      36,
+      false
+    ],
+    [
+      36,
+      true
+    ],
+    [
+      96,
+      false
+    ]
+  ],
+  "samples": [
+    [
+      76483,
+      3,
+      0
+    ],
+    [
+      112019,
+      3,
+      0
+    ],
+    [
+      387127,
+      3,
+      0
+    ],
+    [
+      677531,
+      3,
+      0
+    ],
+    [
+      757381,
+      2.5,
+      -0.2
+    ],
+    [
+      757418,
+      2.5,
+      0.2
+    ],
+    [
+      757455,
+      3.5,
+      -0.2
+    ],
+    [
+      757492,
+      3.5,
+      0.2
+    ],
+    [
+      757529,
+      4.5,
+      -0.2
+    ],
+    [
+      757566,
+      4.5,
+      0.2
+    ]
+  ],
+  "rows": [
+    [
+      {
+        "counts": {
+          "open": 0,
+          "gripped": 0,
+          "gap": 0,
+          "aligned": 0
+        },
+        "opening": 0.2216807565094287,
+        "song": 1,
+        "first": null
+      },
+      {
+        "counts": {
+          "open": 0,
+          "gripped": 0,
+          "gap": 0,
+          "aligned": 0
+        },
+        "opening": 0.357304718539806,
+        "song": 1,
+        "first": null
+      },
+      {
+        "counts": {
+          "open": 46,
+          "gripped": 46,
+          "gap": 46,
+          "aligned": 46
+        },
+        "opening": 0.6457398213390668,
+        "song": 0.9997607094010197,
+        "first": 0.8900000000000006
+      },
+      {
+        "counts": {
+          "open": 46,
+          "gripped": 46,
+          "gap": 46,
+          "aligned": 46
+        },
+        "opening": 0.6457398213390668,
+        "song": 0.9997607094010197,
+        "first": 0.8900000000000006
+      }
+    ],
+    [
+      {
+        "counts": {
+          "open": 0,
+          "gripped": 0,
+          "gap": 0,
+          "aligned": 0
+        },
+        "opening": 0.22158654138603545,
+        "song": 0.999992146262821,
+        "first": null
+      },
+      {
+        "counts": {
+          "open": 0,
+          "gripped": 0,
+          "gap": 0,
+          "aligned": 0
+        },
+        "opening": 0.3572769403941723,
+        "song": 0.9999997776718905,
+        "first": null
+      },
+      {
+        "counts": {
+          "open": 40,
+          "gripped": 40,
+          "gap": 40,
+          "aligned": 40
+        },
+        "opening": 0.6125046382891617,
+        "song": 0.9987047925296377,
+        "first": 0.8100000000000005
+      },
+      {
+        "counts": {
+          "open": 40,
+          "gripped": 40,
+          "gap": 40,
+          "aligned": 40
+        },
+        "opening": 0.6125046382891617,
+        "song": 0.9987047925296377,
+        "first": 0.8100000000000005
+      }
+    ],
+    [
+      {
+        "counts": {
+          "open": 0,
+          "gripped": 0,
+          "gap": 0,
+          "aligned": 0
+        },
+        "opening": 0.2218395132449363,
+        "song": 1,
+        "first": null
+      },
+      {
+        "counts": {
+          "open": 0,
+          "gripped": 0,
+          "gap": 0,
+          "aligned": 0
+        },
+        "opening": 0.3576781600724692,
+        "song": 1,
+        "first": null
+      },
+      {
+        "counts": {
+          "open": 47,
+          "gripped": 47,
+          "gap": 47,
+          "aligned": 47
+        },
+        "opening": 0.6436166005964099,
+        "song": 0.9987833639109244,
+        "first": 0.8100000000000005
+      },
+      {
+        "counts": {
+          "open": 47,
+          "gripped": 47,
+          "gap": 47,
+          "aligned": 47
+        },
+        "opening": 0.6436166005964099,
+        "song": 0.9987833639109244,
+        "first": 0.8100000000000005
+      }
+    ],
+    [
+      {
+        "counts": {
+          "open": 0,
+          "gripped": 0,
+          "gap": 0,
+          "aligned": 0
+        },
+        "opening": 0.22222639863382754,
+        "song": 1,
+        "first": null
+      },
+      {
+        "counts": {
+          "open": 0,
+          "gripped": 0,
+          "gap": 0,
+          "aligned": 0
+        },
+        "opening": 0.35732058823950347,
+        "song": 1,
+        "first": null
+      },
+      {
+        "counts": {
+          "open": 523,
+          "gripped": 47,
+          "gap": 0,
+          "aligned": 0
+        },
+        "opening": 0.952971797963439,
+        "song": 1,
+        "first": null
+      },
+      {
+        "counts": {
+          "open": 523,
+          "gripped": 47,
+          "gap": 0,
+          "aligned": 0
+        },
+        "opening": 0.952971797963439,
+        "song": 1,
+        "first": null
+      }
+    ],
+    [
+      {
+        "counts": {
+          "open": 0,
+          "gripped": 0,
+          "gap": 0,
+          "aligned": 0
+        },
+        "opening": 0.21625477577260008,
+        "song": 1,
+        "first": null
+      },
+      {
+        "counts": {
+          "open": 0,
+          "gripped": 0,
+          "gap": 0,
+          "aligned": 0
+        },
+        "opening": 0.3572454381937434,
+        "song": 1,
+        "first": null
+      },
+      {
+        "counts": {
+          "open": 703,
+          "gripped": 116,
+          "gap": 54,
+          "aligned": 53
+        },
+        "opening": 0.9514556862385544,
+        "song": 1,
+        "first": 9.249999999999847
+      },
+      {
+        "counts": {
+          "open": 703,
+          "gripped": 116,
+          "gap": 54,
+          "aligned": 53
+        },
+        "opening": 0.9514556862385544,
+        "song": 1,
+        "first": 9.249999999999847
+      }
+    ],
+    [
+      {
+        "counts": {
+          "open": 0,
+          "gripped": 0,
+          "gap": 0,
+          "aligned": 0
+        },
+        "opening": 0.2210864759150698,
+        "song": 1,
+        "first": null
+      },
+      {
+        "counts": {
+          "open": 0,
+          "gripped": 0,
+          "gap": 0,
+          "aligned": 0
+        },
+        "opening": 0.35743498908564353,
+        "song": 1,
+        "first": null
+      },
+      {
+        "counts": {
+          "open": 924,
+          "gripped": 169,
+          "gap": 0,
+          "aligned": 0
+        },
+        "opening": 0.9533505303925361,
+        "song": 1,
+        "first": null
+      },
+      {
+        "counts": {
+          "open": 924,
+          "gripped": 169,
+          "gap": 0,
+          "aligned": 0
+        },
+        "opening": 0.9533505303925361,
+        "song": 1,
+        "first": null
+      }
+    ],
+    [
+      {
+        "counts": {
+          "open": 0,
+          "gripped": 0,
+          "gap": 0,
+          "aligned": 0
+        },
+        "opening": 0.22196957133317186,
+        "song": 1,
+        "first": null
+      },
+      {
+        "counts": {
+          "open": 0,
+          "gripped": 0,
+          "gap": 0,
+          "aligned": 0
+        },
+        "opening": 0.357658489287481,
+        "song": 1,
+        "first": null
+      },
+      {
+        "counts": {
+          "open": 37,
+          "gripped": 37,
+          "gap": 37,
+          "aligned": 37
+        },
+        "opening": 0.6169981165181819,
+        "song": 0.9984879292740243,
+        "first": 0.7500000000000004
+      },
+      {
+        "counts": {
+          "open": 37,
+          "gripped": 37,
+          "gap": 37,
+          "aligned": 37
+        },
+        "opening": 0.6169981165181819,
+        "song": 0.9984879292740243,
+        "first": 0.7500000000000004
+      }
+    ],
+    [
+      {
+        "counts": {
+          "open": 0,
+          "gripped": 0,
+          "gap": 0,
+          "aligned": 0
+        },
+        "opening": 0.2217878042960939,
+        "song": 1,
+        "first": null
+      },
+      {
+        "counts": {
+          "open": 0,
+          "gripped": 0,
+          "gap": 0,
+          "aligned": 0
+        },
+        "opening": 0.3575109010683283,
+        "song": 0.9999999999999984,
+        "first": null
+      },
+      {
+        "counts": {
+          "open": 45,
+          "gripped": 45,
+          "gap": 45,
+          "aligned": 45
+        },
+        "opening": 0.6494030676406055,
+        "song": 0.9989597457361677,
+        "first": 0.8900000000000006
+      },
+      {
+        "counts": {
+          "open": 45,
+          "gripped": 45,
+          "gap": 45,
+          "aligned": 45
+        },
+        "opening": 0.6494030676406055,
+        "song": 0.9989597457361677,
+        "first": 0.8900000000000006
+      }
+    ],
+    [
+      {
+        "counts": {
+          "open": 0,
+          "gripped": 0,
+          "gap": 0,
+          "aligned": 0
+        },
+        "opening": 0.22220877097962882,
+        "song": 1,
+        "first": null
+      },
+      {
+        "counts": {
+          "open": 0,
+          "gripped": 0,
+          "gap": 0,
+          "aligned": 0
+        },
+        "opening": 0.3577647338012583,
+        "song": 1,
+        "first": null
+      },
+      {
+        "counts": {
+          "open": 69,
+          "gripped": 63,
+          "gap": 56,
+          "aligned": 56
+        },
+        "opening": 0.7702556729829305,
+        "song": 1,
+        "first": 0.6300000000000003
+      },
+      {
+        "counts": {
+          "open": 69,
+          "gripped": 63,
+          "gap": 56,
+          "aligned": 56
+        },
+        "opening": 0.7702556729829305,
+        "song": 1,
+        "first": 0.6300000000000003
+      }
+    ],
+    [
+      {
+        "counts": {
+          "open": 0,
+          "gripped": 0,
+          "gap": 0,
+          "aligned": 0
+        },
+        "opening": 0.22201155329002542,
+        "song": 1,
+        "first": null
+      },
+      {
+        "counts": {
+          "open": 0,
+          "gripped": 0,
+          "gap": 0,
+          "aligned": 0
+        },
+        "opening": 0.35751046748452386,
+        "song": 1,
+        "first": null
+      },
+      {
+        "counts": {
+          "open": 70,
+          "gripped": 66,
+          "gap": 59,
+          "aligned": 59
+        },
+        "opening": 0.7379034868144092,
+        "song": 1,
+        "first": 0.6500000000000004
+      },
+      {
+        "counts": {
+          "open": 70,
+          "gripped": 66,
+          "gap": 59,
+          "aligned": 59
+        },
+        "opening": 0.7379034868144092,
+        "song": 1,
+        "first": 0.6500000000000004
+      }
+    ]
+  ]
+}

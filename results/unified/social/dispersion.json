@@ -1,0 +1,117 @@
+[
+  {
+    "d": 0,
+    "record": [
+      {
+        "sex": "M",
+        "air": 0,
+        "landed": 0,
+        "near": 134,
+        "walk": 247.03837040196112,
+        "rest": 2246,
+        "pressure": 0,
+        "social": 0
+      }
+    ],
+    "far": 0,
+    "close": 0
+  },
+  {
+    "d": null,
+    "record": [
+      {
+        "sex": "F",
+        "air": 0,
+        "landed": 0,
+        "near": 345,
+        "walk": 262.4164549347527,
+        "rest": 2078,
+        "pressure": 0,
+        "social": 0
+      }
+    ],
+    "far": 0,
+    "close": 0
+  },
+  {
+    "d": 2,
+    "record": [
+      {
+        "sex": "M",
+        "air": 0,
+        "landed": 0,
+        "near": 6000,
+        "walk": 24.294253330237915,
+        "rest": 5583,
+        "pressure": 0,
+        "social": 5994.333333333333
+      },
+      {
+        "sex": "F",
+        "air": 0,
+        "landed": 0,
+        "near": 6000,
+        "walk": 25.39229192065108,
+        "rest": 5582,
+        "pressure": 0,
+        "social": 0
+      }
+    ],
+    "far": 3.258210009460448,
+    "close": 6000
+  },
+  {
+    "d": 12,
+    "record": [
+      {
+        "sex": "M",
+        "air": 0,
+        "landed": 0,
+        "near": 5968,
+        "walk": 23.812222426432314,
+        "rest": 5665,
+        "pressure": 0,
+        "social": 5994.333333333333
+      },
+      {
+        "sex": "F",
+        "air": 0,
+        "landed": 0,
+        "near": 6000,
+        "walk": 21.527739489192804,
+        "rest": 5673,
+        "pressure": 0,
+        "social": 0
+      }
+    ],
+    "far": 12,
+    "close": 5861
+  },
+  {
+    "d": 35,
+    "record": [
+      {
+        "sex": "M",
+        "air": 0,
+        "landed": 0,
+        "near": 5786,
+        "walk": 307.2623524606853,
+        "rest": 206,
+        "pressure": 0,
+        "social": 5962.215830928503
+      },
+      {
+        "sex": "F",
+        "air": 0,
+        "landed": 0,
+        "near": 5937,
+        "walk": 309.0005504445582,
+        "rest": 206,
+        "pressure": 0,
+        "social": 0
+      }
+    ],
+    "far": 35,
+    "close": 3118
+  }
+]

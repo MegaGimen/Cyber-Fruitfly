@@ -12,7 +12,18 @@ const unpack = async (s) =>
       .pipeThrough(new DecompressionStream('gzip')),
   ).arrayBuffer()
 const link = new URL(location.href)
-const ids = ['储备能量', '体水', '胰岛素样信号', 'AKH', '酪胺', 'ITP', '睡眠压力', 'JHB3']
+const ids = [
+  '储备能量',
+  '体水',
+  '胰岛素样信号',
+  'AKH',
+  '酪胺',
+  'ITP',
+  '睡眠压力',
+  'JHB3',
+  '触角 cVA',
+  '慢性暴露',
+]
 const neurons = [
   '饥饿',
   '口渴',
@@ -28,6 +39,10 @@ const neurons = [
   '奖赏 PAM',
   '多巴胺',
   'pCd',
+  'DA1',
+  'Gr32a',
+  '接近 CAP',
+  '攻击 MAP',
 ]
 function meters(id, names) {
   const rows = names.map((name) => {
@@ -161,11 +176,11 @@ function show() {
   $('next').disabled = f.done
   $('live').disabled = cursor === end
   const female = a?.pose.sex === 'F'
-  const names = [
-    $('phys').lastElementChild,
-    $('signals').lastElementChild.previousElementSibling,
-    $('signals').lastElementChild,
-  ]
+  document.body.classList.toggle(
+    'rivalSignals',
+    !!a && !female && f.flies.some((v) => v.id !== a.id && v.alive && v.pose.sex === 'M'),
+  )
+  const names = [$('phys').children[7], $('signals').children[12], $('signals').children[13]]
   const labels = !a
     ? ['发育激素', '调节信号', '求偶回路']
     : female
@@ -175,6 +190,8 @@ function show() {
     const span = el.querySelector('span')
     if (span.textContent !== labels[i]) span.textContent = labels[i]
   })
+  for (const row of Array.from($('signals').children).slice(14)) row.hidden = female || !a
+  $('phys').lastElementChild.hidden = female || !a
   body(a?.body)
   brain(a?.neural)
   text('ate', a ? fmt(a.food) : '—')
@@ -204,6 +221,7 @@ function show() {
     facts.push('日龄 ' + (a.age / day).toFixed(2))
     if (!a.alive) facts.push(cause[a.reason] ?? '死亡')
     else {
+      if (a.strikes) facts.push((a.pose.thrust > 0.32 ? '前扑中' : '前扑') + ' × ' + a.strikes)
       if (a.asleep) facts.push('休息')
       if (a.flight) facts.push('飞行')
       if (a.contact > 0) facts.push('接合')

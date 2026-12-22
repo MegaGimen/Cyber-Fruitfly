@@ -5,7 +5,7 @@ import { setup } from './scenes.mjs'
 import { hour } from './time.mjs'
 import { writeFile, readFile } from 'node:fs/promises'
 import assert from 'node:assert/strict'
-const dest = new URL('../results/unified/maturation_pairs.json', import.meta.url)
+const dest = new URL('../results/unified/social/maturation_pairs.json', import.meta.url)
 const samples = [
   [76483, 3, 0],
   [112019, 3, 0],
