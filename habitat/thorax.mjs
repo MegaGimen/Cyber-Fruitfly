@@ -38,6 +38,8 @@ export class ThoraxTransfer {
       const stance = clip(0.65 + group * cos(m.swing) * 1.2)
       this.pads[i] = m.foot * (1 - moving * (1 - stance))
     }
+    if (m.stance && !m.stance.oldLoad)
+      for (let j = 0; j < 2; j++) this.pads[2 + j] = m.foot * m.stance.contact[j]
     s.pads = this.pads
     l.touchDrive(s, cut)
   }

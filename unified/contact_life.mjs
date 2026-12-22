@@ -2,15 +2,19 @@
 // adult. Each deposited egg is copied for an independent rearing trial.
 import './native_node.mjs'
 import { Community } from './world.mjs'
+import { LensRoom } from '../radial/active.mjs'
 import { setup } from './scenes.mjs'
 import { rear } from './rear.mjs'
 import { checkCuticle } from './cuticle.mjs'
 import { referenceHz } from './va_input.mjs'
 import { writeFileSync, renameSync, readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
-const file = new URL('../results/unified/contact/life.json', import.meta.url).pathname
+const optic = process.argv.includes('--active')
+const Room = optic ? LensRoom : Community
+const file = new URL('../results/unified/' + (optic ? 'radial' : 'contact') + '/life.json', import.meta.url)
+  .pathname
 const short = process.argv.includes('--check')
-const w = new Community(setup('orchard'))
+const w = new Room(setup('orchard'))
 const [m, f] = w.flies
 const ov = f.reproductive.tract
 const status = {
@@ -149,11 +153,14 @@ while (w.ms < (short ? 4500 : 4500000)) {
 if (short) {
   assert.ok(prior.complete && prior.history.at(-1).ms === 4500000)
   assert.ok(prior.surfaceError < 1e-6)
-  const eggs = rear(prior.eggs.map(({ egg, at }) => ({ egg, at })))
+  const eggs = rear(
+    prior.eggs.map(({ egg, at }) => ({ egg, at })),
+    Room,
+  )
   assert.deepEqual(eggs, prior.eggs)
   console.log('4.5-second replay and', eggs.length, 'independent rearings verified')
 } else {
-  status.eggs = rear(status.eggs)
+  status.eggs = rear(status.eggs, Room)
   status.complete = true
   save(file)
   console.log('done', status.history.length, status.eggs.length, status.surfaceError)

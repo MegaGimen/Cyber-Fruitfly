@@ -4,10 +4,10 @@ import { day, hour, develop } from './time.mjs'
 import { daytime } from '../physiology/sleep.mjs'
 import assert from 'node:assert/strict'
 
-export function rear(eggs) {
+export function rear(eggs, Room = Community) {
   const entries = eggs.map(({ at, egg }) => ({ at, egg }))
   for (const [i, entry] of entries.entries()) {
-    const n = new Community({ ...setup('nursery'), seed: 340171 + i, brood: [] })
+    const n = new Room({ ...setup('nursery'), seed: 340171 + i, brood: [] })
     n.brood.push(structuredClone(entry.egg))
     n.ms = Math.round(entry.at * 1000)
     const egg = n.brood[0]

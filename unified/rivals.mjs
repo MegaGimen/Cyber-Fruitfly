@@ -137,7 +137,9 @@ export function rivalry(a, s, dt, cut, light, peers) {
   for (let j = 0; j < eye.length; j++) {
     const [id, col, el] = eye[j]
     const dark = s.radius[col] > 0 && abs(el - s.elevation[col]) < s.radius[col] + 1
-    const luminosity = light * (el > 0 ? 1 : 0.39) * (dark ? 0.09 : 1) * (1 - 0.94 * s.expansion)
+    const luminosity = r.retinalLight
+      ? r.retinalLight[j]
+      : light * (el > 0 ? 1 : 0.39) * (dark ? 0.09 : 1) * (1 - 0.94 * s.expansion)
     if (!r.steps) r.photo[j] = luminosity
     const contrast = luminosity - r.photo[j]
     r.photo[j] += 0.092 * contrast

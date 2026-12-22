@@ -1,5 +1,7 @@
 # 同一个世界里的果蝇
 
+[当前观察室](https://megagimen.github.io/Cyber-Fruitfly/?scene=loomLeft)的 39 个初态使用同一 [LensRoom](../radial/active.mjs)。[实验结果](../results/unified/radial/)包括暗盘视觉、双侧传入、中足承重、飞行和饮水。见[重算说明](../radial/README.md)。[前一版](https://megagimen.github.io/Cyber-Fruitfly/contact.html)保留接触化学实验当时的 27 个初态和计算代码。
+
 [视柱实测与局部反馈](OPTIC.md)已在独立的神经模型复测，早期周围抑制有响应，LC10a 的目标尺寸偏好仍未复现。
 
 [重新观察第 3,686.05 秒产下的那枚卵](https://megagimen.github.io/Cyber-Fruitfly/?scene=deposited) · [原始记录](../results/unified/contact/LIFE.md) · [复测](CONTACT.md#从双亲到一枚卵)

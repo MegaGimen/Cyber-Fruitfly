@@ -1,0 +1,296 @@
+{
+  "sha256": "94c201eb12ac678723028530601b78a955e8c847b929eb801754f5230e49e896",
+  "bytes": 2014912,
+  "layout": {
+    "rays": [
+      "f8",
+      0,
+      5313
+    ],
+    "left": [
+      "u1",
+      42504,
+      1771
+    ],
+    "on": [
+      "u1",
+      44280,
+      13580
+    ],
+    "LPi43": [
+      "u1",
+      57864,
+      751
+    ],
+    "lplc": [
+      "u2",
+      58616,
+      185
+    ],
+    "sourceIds": [
+      "u4",
+      58992,
+      14516
+    ],
+    "bodyIds": [
+      "u4",
+      117056,
+      14516
+    ],
+    "centres": [
+      "f8",
+      175120,
+      555
+    ],
+    "leftTarget": [
+      "u1",
+      179560,
+      185
+    ],
+    "trailingRows": [
+      "u4",
+      179752,
+      13581
+    ],
+    "trailingIndices": [
+      "u2",
+      234080,
+      78151
+    ],
+    "trailingContacts": [
+      "u1",
+      390384,
+      78151
+    ],
+    "trailingTotal": [
+      "u4",
+      468536,
+      13580
+    ],
+    "centralRows": [
+      "u4",
+      522856,
+      13581
+    ],
+    "centralIndices": [
+      "u2",
+      577184,
+      104833
+    ],
+    "centralContacts": [
+      "u1",
+      786856,
+      104833
+    ],
+    "centralTotal": [
+      "u4",
+      891696,
+      13580
+    ],
+    "leadingRows": [
+      "u4",
+      946016,
+      13581
+    ],
+    "leadingIndices": [
+      "u2",
+      1000344,
+      48183
+    ],
+    "leadingContacts": [
+      "u1",
+      1096712,
+      48183
+    ],
+    "leadingTotal": [
+      "u4",
+      1144896,
+      13580
+    ],
+    "T_LPiRows": [
+      "u4",
+      1199216,
+      752
+    ],
+    "T_LPiIndices": [
+      "u2",
+      1202224,
+      120024
+    ],
+    "T_LPiContacts": [
+      "u1",
+      1442272,
+      120024
+    ],
+    "T_LPiTotal": [
+      "u4",
+      1562296,
+      751
+    ],
+    "LPi_TRows": [
+      "u4",
+      1565304,
+      13581
+    ],
+    "LPi_TIndices": [
+      "u2",
+      1619632,
+      44480
+    ],
+    "LPi_TContacts": [
+      "u1",
+      1708592,
+      44480
+    ],
+    "LPi_TTotal": [
+      "u4",
+      1753072,
+      13580
+    ],
+    "LPi_LPiRows": [
+      "u4",
+      1807392,
+      752
+    ],
+    "LPi_LPiIndices": [
+      "u2",
+      1810400,
+      15829
+    ],
+    "LPi_LPiContacts": [
+      "u2",
+      1842064,
+      15829
+    ],
+    "LPi_LPiTotal": [
+      "u4",
+      1873728,
+      751
+    ],
+    "TFieldsRows": [
+      "u4",
+      1876736,
+      741
+    ],
+    "TFieldsIndices": [
+      "u2",
+      1879704,
+      36447
+    ],
+    "TFieldsContacts": [
+      "u1",
+      1952600,
+      36447
+    ],
+    "TFieldsTotal": [
+      "u4",
+      1989048,
+      740
+    ],
+    "LPiFieldsRows": [
+      "u4",
+      1992008,
+      741
+    ],
+    "LPiFieldsIndices": [
+      "u2",
+      1994976,
+      5460
+    ],
+    "LPiFieldsContacts": [
+      "u1",
+      2005896,
+      5460
+    ],
+    "LPiFieldsTotal": [
+      "u4",
+      2011360,
+      740
+    ],
+    "toGFRows": [
+      "u4",
+      2014320,
+      3
+    ],
+    "toGFIndices": [
+      "u2",
+      2014336,
+      185
+    ],
+    "toGFContacts": [
+      "u1",
+      2014712,
+      185
+    ],
+    "toGFTotal": [
+      "u4",
+      2014904,
+      2
+    ]
+  },
+  "tables": {
+    "trailing": {
+      "n": 13580,
+      "sources": 1771,
+      "terms": 78151,
+      "contacts": 420738,
+      "noInputs": 9
+    },
+    "central": {
+      "n": 13580,
+      "sources": 1771,
+      "terms": 104833,
+      "contacts": 1154670,
+      "noInputs": 1
+    },
+    "leading": {
+      "n": 13580,
+      "sources": 1771,
+      "terms": 48183,
+      "contacts": 231004,
+      "noInputs": 24
+    },
+    "T_LPi": {
+      "n": 751,
+      "sources": 13580,
+      "terms": 120024,
+      "contacts": 953115,
+      "noInputs": 0
+    },
+    "LPi_T": {
+      "n": 13580,
+      "sources": 751,
+      "terms": 44480,
+      "contacts": 134995,
+      "noInputs": 420
+    },
+    "LPi_LPi": {
+      "n": 751,
+      "sources": 751,
+      "terms": 15829,
+      "contacts": 112327,
+      "noInputs": 0
+    },
+    "TFields": {
+      "n": 740,
+      "sources": 13580,
+      "terms": 36447,
+      "contacts": 112156,
+      "noInputs": 2
+    },
+    "LPiFields": {
+      "n": 740,
+      "sources": 751,
+      "terms": 5460,
+      "contacts": 15842,
+      "noInputs": 7
+    },
+    "toGF": {
+      "n": 2,
+      "sources": 185,
+      "terms": 185,
+      "contacts": 4862,
+      "noInputs": 0
+    }
+  }
+}

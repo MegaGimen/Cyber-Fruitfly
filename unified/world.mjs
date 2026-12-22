@@ -238,7 +238,7 @@ function decide(w, a) {
     left: b.turnL * motor,
     right: b.turnR * motor,
     leg: mean(b.wings.jump) * motor,
-    twitch: b.wings.jump,
+    twitch: b.wings.terminal?.twitch(b.wings.jump) ?? b.wings.jump,
     raise: b.wings.raise,
     lift: clip(b.wings.tonic) * motor,
     flow: s.flow,
@@ -320,6 +320,8 @@ export class Community extends Habitat {
       // All contacts are sampled from poses at the same instant.
       prepareLegs(this)
     }
+    // Evaluate all optical inputs from the common pre-movement pose.
+    this.expose?.()
     for (const a of this.flies)
       if (a.alive) {
         a.age += dt

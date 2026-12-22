@@ -608,3 +608,28 @@ body.minimal #mapbox {
 @media (max-width:530px) {
  #coat summary, #relay span, #relay b, #amounts span, #amounts b {font-size:10px}
 }
+
+.eyeLabel,.optPair.small {font-size:11px;color:var(--weak)}
+.eyeLabel {display:flex;justify-content:space-between}
+.field {position:relative;overflow:hidden;border-radius:6px;margin:5px 0 8px;border:1px solid #c7d3cd}
+.field::after{content:"";position:absolute;width:1px;left:50%;top:0;bottom:0;background:#367b727a}
+#facets{width:100%;display:block;image-rendering:pixelated}
+.optPair{display:grid;grid-template-columns:1fr 29% 29%;column-gap:3px;line-height:2.12;color:var(--weak);font-variant-numeric:tabular-nums}
+.optPair b{color:var(--ink);text-align:right;font-weight:550;font-size:11px}
+.optPair.small b{color:var(--weak);font-weight:400}
+#opticData .optPair b{background:linear-gradient(90deg,#675bc6 var(--level,0%),#e3e6ef var(--level,0%)) left bottom/100% 2px no-repeat}
+#opticData .optPair:nth-last-child(-n+2) b{background:none}
+.optical.read {line-height:1.9}
+@media(max-width:855px){
+ .optPair {font-size:10px;column-gap:2px}
+ .optPair b, .optical.read b, .eyeLabel {font-size:10px}
+ .optical.read{font-size:10px;line-height:1.65}
+}
+
+#signals[hidden]+.read {display:none}
+#neural:has(#optic:not([hidden])) {padding-bottom:12px}
+#optic .small span {white-space:nowrap}
+@media (max-width:855px) {
+ .optPair.small {font-size:10px}
+ .optPair{grid-template-columns:1fr 28% 28%}
+}

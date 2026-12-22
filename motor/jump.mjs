@@ -87,7 +87,9 @@ export class JumpMuscle {
     // tarsi facilitates recruitment. Stance is read from contact sensors,
     // never from a countdown, a scene flag or the body's altitude.
     this.support += 0.1 * (Math.sqrt(this.pads[0] * this.pads[1]) - this.support)
-    const facilitation = this.cut.tdtStance ? 1 : this.support
+    // Tethered preparations can extend the legs without force on both
+    // tarsi. The paired pressure gain remains in the historical control.
+    const facilitation = this.unloadedContraction || this.cut.tdtStance ? 1 : this.support
     for (let i = 0; i < 2; i++) {
       const j = ss[i],
         c = input[j]

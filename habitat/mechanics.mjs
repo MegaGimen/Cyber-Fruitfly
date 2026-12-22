@@ -62,24 +62,30 @@ export class Mechanics {
         muscle.angular[i] = clip((p.frequency * 5 * (i ? p.right : p.left) - 30) / 600)
         muscle.angle[i] = contact
         muscle.joint[i] = clip(limb[3] / 25)
-        muscle.pads[i] = contact
+        muscle.pads[i] = this.stance && !this.stance.oldLoad ? contact * this.stance.contact[i] : contact
       }
       muscle.project(drive.raise)
-      const old = muscle.spikes[0] + muscle.spikes[1]
+      const oldLeft = muscle.spikes[0], oldRight = muscle.spikes[1]
       for (let i = 0; i < Math.round(dt * 1000); i++) muscle.contract(drive.twitch)
-      const fired = muscle.spikes[0] + muscle.spikes[1] - old
+      const fired = this.stance
+        ? this.stance.transmitted(a, muscle.spikes, oldLeft, oldRight)
+        : muscle.spikes[0] + muscle.spikes[1] - oldLeft - oldRight
       impulse = 400 * Math.sqrt(min(1, fired / 2)) * (0.7 + 0.3 * drive.leg) * contact * strength
     } else {
       for (let i = 0; i < 2; i++) {
         muscle.ready[i] = 1 - (1 - muscle.ready[i]) * exp(-dt / 0.2)
-        muscle.pads[i] = contact
+        muscle.pads[i] = this.stance && !this.stance.oldLoad ? contact * this.stance.contact[i] : contact
       }
-      muscle.support = contact + (muscle.support - contact) * exp(-dt / 0.01)
+      const load = this.stance && !this.stance.oldLoad ? Math.sqrt(muscle.pads[0] * muscle.pads[1]) : contact
+      muscle.support = load + (muscle.support - load) * exp(-dt / 0.01)
     }
     this.tension = drive.leg
-    a.vz += 0.95 * impulse
-    p.vx += 0.31 * impulse * cos(a.yaw)
-    p.vy += 0.31 * impulse * sin(a.yaw)
+    if (this.stance && !this.stance.override) this.stance.apply(a, impulse)
+    else {
+      a.vz += 0.95 * impulse
+      p.vx += 0.31 * impulse * cos(a.yaw)
+      p.vy += 0.31 * impulse * sin(a.yaw)
+    }
     // Motion contrast and bilateral steering select a neighborhood of the
     // isolated thorax preparations. Envelope dynamics still run in real seconds.
     const t = a.thorax

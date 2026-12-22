@@ -30,6 +30,7 @@ export function viewer(canvas, assets, mesh, lod) {
   const actors = { F: [], M: [] },
     drops = [],
     walls = [],
+    spheres = [],
     immature = []
   const factory = gl ? anatomy(assets.body, mesh, lod) : null
   function add(g, color, params = {}) {
@@ -65,9 +66,10 @@ export function viewer(canvas, assets, mesh, lod) {
     if (!frame || !width || !height) return
     const chosen = frame.flies[index]?.pose
     const mobile = width < 760
-    const radius = wide ? 116 : chosen ? 17 : 45
+    const railView = wide && frame.rails.length > 0
+    const radius = wide ? (railView ? 207 : 116) : chosen ? 17 : 45
     const k = scale * min(width / radius, height / (wide ? 85 : chosen ? 12 : 32))
-    const x = wide ? 0 : (chosen?.x ?? 0),
+    const x = wide ? (railView ? 20 : 0) : (chosen?.x ?? 0),
       y = wide ? 0 : (chosen?.y ?? 0),
       z = wide ? 6 : (chosen?.z ?? 0) + (chosen ? 1.3 : 0)
     const fade = frame.light === 0
@@ -83,6 +85,12 @@ export function viewer(canvas, assets, mesh, lod) {
       c.lineWidth = 1 / k
       c.strokeStyle = '#8ea69e'
       c.strokeRect(-52, -32, 104, 64)
+      for (const q of frame.rails) {
+        c.fillStyle = '#283947'
+        c.beginPath()
+        c.arc(q.x, q.y, q.r, 0, 2 * PI)
+        c.fill()
+      }
       for (const box of frame.boxes) {
         c.fillStyle = '#718981'
         c.fillRect(box.left, box.bottom, box.right - box.left, box.top - box.bottom)
@@ -108,7 +116,7 @@ export function viewer(canvas, assets, mesh, lod) {
         c.rotate(a.yaw)
         c.strokeStyle = sexColor(a)
         c.lineWidth = 1.6 / k
-        if (i === index || wide) {
+        if (wide || (i === index && frame.flies.length > 1)) {
           c.beginPath()
           c.arc(0, 0, max(1.75, 7 / k), 0, 2 * PI)
           c.stroke()
@@ -183,7 +191,14 @@ export function viewer(canvas, assets, mesh, lod) {
     sky.color.setHex(fade ? 0x678acc : 0xf7fffc)
     sun.intensity = fade ? 0.42 : 1.95
     scene.background.setHex(fade ? 0x2e4754 : 0xe6ede6)
-    for (const p of [...drops, ...walls, ...immature]) p.visible = false
+    for (const p of [...drops, ...walls, ...immature, ...spheres]) p.visible = false
+    frame.rails.forEach((p, i) => {
+      if (!spheres[i]) spheres[i] = add(new T.SphereGeometry(1, 32, 20), 0x26313d, { roughness: 0.52 })
+      const marker = spheres[i]
+      marker.position.set(p.x, p.y, p.z)
+      marker.scale.setScalar(p.r)
+      marker.visible = true
+    })
     frame.food.forEach((f, i) => {
       if (!drops[i]) {
         const shape = new T.CylinderGeometry(1, 1, 0.105, 72)
@@ -258,10 +273,11 @@ export function viewer(canvas, assets, mesh, lod) {
       }
       const { ring, fly } = list[n]
       fly.pose(a, frame.ms * 0.001, k * 2.6, k < 27 || mobile || prev > 29 || frame.flies.length > 4)
-      ring.visible = j === index || wide
+      ring.visible = wide || (frame.flies.length > 1 && j === index)
       ring.position.set(a.x, a.y, a.z + 0.17)
       ring.scale.setScalar(max(1.73, 8 / k))
-      ring.material.opacity = j === index ? 0.78 : 0.38
+      ring.material.opacity = wide ? (j === index ? 0.78 : 0.38) : 0.32
+      ring.material.depthTest = !wide
     })
     for (const m of touchMarks) m.visible = false
     for (const [i, p] of (frame.flies[index]?.sites ?? []).entries()) {

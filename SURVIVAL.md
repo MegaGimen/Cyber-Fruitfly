@@ -1,8 +1,10 @@
 # 数字果蝇自主生存追踪清单
 
+**39 场景的复眼与中足版已逐帧核对。** [44 场一分钟的同体复验](results/unified/radial/LIVING.md)中，低储能开阔地复飞 4/4，饱足开阔地 0/4 起飞。墙后取食 4/4，都是步行。缺水独处实吞从 4/4 降至 3/4，有雌蝇时为 1/4。[动态对照](results/unified/radial/BODY.md)只有 2/39 出现短飞。[跨眼反应](results/unified/radial/DESCENDING.md)、[LC4 瞬时闪光](results/unified/radial/LC4.md)和此前 LC10a 尺寸响应仍不匹配。旧版的局部结果不能替代当前版 G2 联合条件。
+
 **视觉机制复核**。[1,411 个已标注的视柱定位](results/unified/optic/README.md)和[早期反馈](results/unified/optic/TIMING.md)已有一致结果。[LC10a 的 48 组剩余细胞尺寸比较](results/unified/optic/TUNING.md)均为负相关，不能由解剖位置的一致性推断真实追逐已通过，A1 和 G2 的验收边界保留。
 
-**新体表回路的 75 分钟实验与配对干预已结束**。[一对成虫](results/unified/contact/LIFE.md)均存活，4,000 个模型精子完成转移，一枚卵受精并在 3,686.05 秒产下。双亲全程没有进食、饮水或持续飞行。[独立分养](https://megagimen.github.io/Cyber-Fruitfly/?scene=deposited)产生一只雄性子代，前 30 秒摄入果汁 5.11 nL。另有[两个窗口各 28 场](results/unified/contact/CHOICE.md)，窗口共享初态，不是 56 个独立起点。完整组 1/4 喝到水，断追逐的 4/4，断嗅觉传入的 0/4。保留 G2 未通过。
+**此前体表接触版的 75 分钟实验与配对干预已结束**。[一对成虫](results/unified/contact/LIFE.md)均存活，4,000 个模型精子完成转移，一枚卵受精并在 3,686.05 秒产下。双亲全程没有进食、饮水或持续飞行。[独立分养](https://megagimen.github.io/Cyber-Fruitfly/?scene=deposited)产生一只雄性子代，前 30 秒摄入果汁 5.11 nL。另有[两个窗口各 28 场](results/unified/contact/CHOICE.md)，窗口共享初态，不是 56 个独立起点。完整组 1/4 喝到水，断追逐的 4/4，断嗅觉传入的 0/4。保留 G2 未通过。
 
 **同场补给和复飞受初态影响**。[5c46765，四个旧种子各 11 场](results/unified/contact/RESOURCES.md)，每场 60 秒。3/4 有同伴的口渴雄蝇全程没有碰水。墙后果实 4/4 从墙侧绕行并吞咽，越过墙中线时均在地面。开阔地饱足 0/4 和较低储能 4/4 持续离地。[翼肌和候选下行群](results/unified/contact/LIFT.md)复查支持继续追查启动门槛。这里没有重新通过 B2、B3、B4 或 G2。[配对干预](results/unified/contact/CHOICE.md)只用于定位竞争通路。
 

@@ -120,12 +120,14 @@ function capture(w, delta) {
   }
 }
 export class Record {
-  constructor(id) {
-    this.w = new Community(setup(id))
+  constructor(id, Room = Community, release = setup, instrument = null) {
+    this.w = new Room(release(id))
+    this.instrument = instrument
     this.id = id
     this.end = this.current = 0
     this.frames = new Array(size)
     this.frames[0] = capture(this.w, 0)
+    this.instrument?.(this.w, this.frames[0])
     this.log = []
   }
   get first() {
@@ -171,6 +173,7 @@ export class Record {
     this.current = ++this.end
     this.frames[this.current % size] = capture(w, w.ms - before)
     const f = this.frame
+    this.instrument?.(w, f)
     const event = (label, subject) => this.log.unshift({ ms: w.ms, index: this.end, label, subject })
     for (const [i, a] of f.flies.entries()) {
       const b = old.flies[i]
@@ -224,6 +227,10 @@ export class Record {
       ])
         if (a.nativeSpikes[key] && !b.nativeSpikes[key])
           event(name + ' ' + (signals.find((q) => q[0] === key)?.[1] ?? key) + ' 首次放电', i)
+      if (a.optic && b.optic) {
+        if (a.optic.spikes > b.optic.spikes) event(name + ' 中足跳肌脉冲', i)
+        if (a.optic.impulse > 0 && b.optic.impulse <= 0) event(name + ' 中足蹬地', i)
+      }
       if (a.air > b.air) event(name + ' 离地')
       if (a.alive && b.flight && !a.flight) event(name + ' 落地')
       if (a.food > 0 && !b.food) event(name + ' 首次吞下食物')

@@ -1,7 +1,8 @@
 import { signals, feet } from '../../unified/nerve_readout.mjs'
 import { connectome } from '../world/cns.mjs'
 import { viewer } from './view.mjs'
-import { presets } from '../../unified/scenes.mjs'
+import { presets } from '../../radial/scenes.mjs'
+import { vision } from './optic.mjs'
 import { stages, day } from '../../unified/time.mjs'
 const $ = (k) => document.getElementById(k)
 const text = (k, v) => {
@@ -295,17 +296,30 @@ function show() {
     if (span.textContent !== labels[i]) span.textContent = labels[i]
   })
   const canSee = !!a && !female && f.flies.length > 1
-  $('channel').hidden = !canSee
-  const which = $('channel').value === 'auto' ? (suggestedPanel ?? 'auto') : $('channel').value
+  $('channel').hidden = !a
+  const channel = $('channel')
+  for (const item of channel.options) {
+    const local = ['auto', 'basic', 'optic'].includes(item.value)
+    item.disabled = item.hidden = !local && !canSee
+  }
+  if (channel.selectedOptions[0]?.disabled) channel.value = 'auto'
+  const probe = f.rails.length > 0 || f.disks.length > 0
+  const which = channel.value === 'auto' ? (suggestedPanel ?? (probe ? 'optic' : 'auto')) : channel.value
+  const optics = !!a && which === 'optic'
+  $('optic').hidden = !optics
+  $('signals').hidden = optics
+  if (optics) vision(a)
   const native =
-    canSee && (which === 'auto' ? document.body.classList.contains('rivalSignals') : which !== 'basic')
+    canSee &&
+    !optics &&
+    (which === 'auto' ? document.body.classList.contains('rivalSignals') : which !== 'basic')
   const showVoltage = native && which === 'voltage'
   $('signals').classList.toggle('voltage', showVoltage)
   const subset = which === 'foot' ? footView : which === 'odor' || which === 'auto' ? odorView : null
   for (const [i, row] of Array.from($('signals').children).entries()) {
     row.hidden = native ? i < 14 || !!(subset && !subset.has(signals[i - 14][0])) : i >= 14
   }
-  $('relay').hidden = !canSee
+  $('relay').hidden = !canSee || optics
   if (canSee) {
     $('localP1').parentElement.hidden = !native
     $('spikeP1').parentElement.hidden = native
@@ -343,7 +357,9 @@ function show() {
   text('repro', a ? String(val) : '—')
   let facts = []
   if (a) {
-    facts.push('日龄 ' + (a.age / day).toFixed(2))
+    if (f.disks.length) facts.push('箱外暗盘 · 距中心 ' + f.disks[0].depth.toFixed(0) + ' mm')
+    else if (f.rails.length) facts.push('箱外球 · X ' + f.rails[0].x.toFixed(1) + ' mm')
+    else facts.push('日龄 ' + (a.age / day).toFixed(2))
     if (!a.alive) facts.push(cause[a.reason] ?? '死亡')
     else {
       if (a.sites.length)
@@ -377,11 +393,24 @@ async function init() {
   trials.label = '接触复验'
   const scents = document.createElement('optgroup')
   scents.label = '同伴气味对照'
-  for (const [id, name] of presets)
-    (id.startsWith('contact') ? trials : id.startsWith('scent') ? scents : $('scene')).append(
-      new Option(name, id),
-    )
-  $('scene').append(scents, trials)
+  const visionGroup = document.createElement('optgroup')
+  visionGroup.label = '复眼与起跳'
+  const solo = document.createElement('optgroup')
+  solo.label = '独处对照'
+  for (const [id, name, cfg] of presets) {
+    const group =
+      cfg.rails || cfg.disks
+        ? visionGroup
+        : id.endsWith('Solo')
+          ? solo
+          : id.startsWith('contact')
+            ? trials
+            : id.startsWith('scent')
+              ? scents
+              : $('scene')
+    group.append(new Option(id === 'deposited' ? '留存受精卵 · 分养' : name, id))
+  }
+  $('scene').append(visionGroup, solo, scents, trials)
   if (presets.some(([id]) => id === link.searchParams.get('scene')))
     $('scene').value = link.searchParams.get('scene')
   const [mesh, lod, src] = await Promise.all([assets.mesh, assets.lod, assets.worker].map(unpack))
@@ -470,6 +499,7 @@ function events() {
         selected = item.subject
         if ($('channel').value === 'auto' && /接触 |AN05B|PPN1|前足 |mAL|vAB3|LgAG1/.test(item.label))
           suggestedPanel = 'foot'
+        if ($('channel').value === 'auto' && /中足蹬地|中足跳肌/.test(item.label)) suggestedPanel = 'optic'
         if ($('channel').value === 'auto' && /v2LN36|VA1v|il3LN6/.test(item.label)) suggestedPanel = 'odor'
       }
       msg({ seek: item.index })

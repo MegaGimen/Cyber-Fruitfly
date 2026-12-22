@@ -4,7 +4,7 @@
 <header>
 <div class="brand"><svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#115b4b"/><g transform="rotate(35 18 18)" fill="#fafff7"><ellipse cx="18" cy="20" rx="3.1" ry="9"/><circle cx="18" cy="9" r="3.6"/><ellipse cx="11" cy="18" rx="3.8" ry="8" transform="rotate(30 11 18)" fill="#9fe1ce"/><ellipse cx="25" cy="18" rx="3.8" ry="8" transform="rotate(-30 25 18)" fill="#9fe1ce"/></g></svg><strong>果蝇观察室</strong></div>
 <label class="choose"><span>场景</span><select id="scene" aria-label="场景" disabled></select></label>
-<div class="links"><a href="https://github.com/MegaGimen/Cyber-Fruitfly/blob/main/results/unified/contact/README.md" target="_blank" rel="noopener">实验记录</a><button id="events">事件</button><button id="help">说明</button></div>
+<div class="links"><a href="https://github.com/MegaGimen/Cyber-Fruitfly/blob/main/results/unified/radial/README.md" target="_blank" rel="noopener">实验记录</a><button id="events">事件</button><button id="help">说明</button></div>
 </header>
 <main>
 <canvas id="world" aria-label="实时观察室，可拖动旋转、滚轮或双指缩放"></canvas>
@@ -12,7 +12,16 @@
 <section id="body" class="panel"><h2>身体与激素</h2><div id="phys"></div>
 <details id="coat"><summary>自身化学量 · ng</summary><div id="amounts"></div></details>
 <div class="read"><div>取食 <b id="ate">—</b></div><div>饮水 <b id="drank">—</b></div><div>离地 <b id="flights">—</b></div><div id="sexinfo"></div></div></section>
-<section id="neural" class="panel"><h2>神经活动</h2><select id="channel" aria-label="神经读数" hidden><option value="auto">自动</option><option value="basic">常规活动</option><option value="odor">嗅觉与求偶 / 10 ms</option><option value="foot">足部接触 / 10 ms</option><option value="spike">全图读数 / 10 ms</option><option value="voltage">平均膜电位 / mV</option></select><div id="relay" hidden><div class="row"><span>VA1v 均频</span><b id="pnHz"></b></div><div class="row"><span>全图 pC1</span><b id="spikeP1"></b></div><div class="row"><span>局部 P1</span><b id="localP1"></b></div></div><div id="signals"></div><div class="read"><div>学习更新 <b id="writes">—</b></div><div>改变的连接 <b id="plastic">—</b></div></div></section>
+<section id="neural" class="panel"><h2>神经活动</h2><select id="channel" aria-label="神经读数" hidden><option value="auto">自动</option><option value="basic">常规活动</option><option value="optic">复眼与起跳</option><option value="odor">嗅觉与求偶 / 10 ms</option><option value="foot">足部接触 / 10 ms</option><option value="spike">全图读数 / 10 ms</option><option value="voltage">平均膜电位 / mV</option></select><div id="relay" hidden><div class="row"><span>VA1v 均频</span><b id="pnHz"></b></div><div class="row"><span>全图 pC1</span><b id="spikeP1"></b></div><div class="row"><span>局部 P1</span><b id="localP1"></b></div></div><div id="optic" hidden>
+<div class="eyeLabel">复眼亮度 <span>前方居中</span></div>
+<div class="field"><canvas id="facets" aria-label="头部视野，左眼方向在左，前方居中" title="上为背侧、下为腹侧，左侧是头部左方。灰色为未覆盖方向。"></canvas></div>
+<div class="optPair small"><span>局部模型</span><b>左</b><b>右</b></div>
+<div id="opticData"></div>
+<div class="read optical">
+<div title="最近 10 毫秒内压翅与提翅运动神经元的放电数">DLM / DVM <b id="psp"></b></div>
+<div>垂直翼力 <b id="load"></b></div>
+<div>蹬地速度增量 <b id="push"></b></div>
+</div></div><div id="signals"></div><div class="read"><div>学习更新 <b id="writes">—</b></div><div>改变的连接 <b id="plastic">—</b></div></div></section>
 <section id="tools"><select id="fly" aria-label="观察个体"></select><button id="overview" title="切换跟随与全景">全景</button><button id="out" aria-label="缩小">−</button><button id="in" aria-label="放大">+</button></section>
 <section id="mapbox"><canvas id="map" width="312" height="192" aria-label="全场位置"></canvas><div id="key"><span>果汁</span><span>水</span><span>障碍</span></div></section>
 <div id="badge"></div>
@@ -31,14 +40,16 @@
 <dialog id="log"><div class="heading"><h2>本次观察</h2><button id="back">关闭</button></div><p>显示最近 64 个事件。点击可在已计算的帧之间跳转。绿色表示当前帧，灰色表示已移出回放缓存。</p><div id="history"></div></dialog>
 <dialog id="notes"><div class="heading"><h2>如何观察</h2><button id="close">关闭</button></div>
 <p>选择场景后点「启动」。切换场景会从新初态开始。拖动画面旋转，滚轮或双指缩放。左右键每次移动一帧，空格播放或暂停。回看不改写已经发生的状态。</p>
+<p>「复眼与起跳」中，外轨球沿箱外轨道移动。隔板能挡住光线，观察时半透明显示。远处暗盘在箱外，变化直接显示在复眼亮度图里。选择 0.1× 或用左右键看最初几百毫秒。切换个体后也能查看它接收到的画面。</p>
+<p>亮度图取自这一步运动前的 1,771 个视柱，头部左方在左，背侧在上。图像按视角展开，未覆盖方向为灰色。LC4、LPLC2 显示单侧最高活动。GF 是巨纤维，TTMn 是中足跳肌运动神经元。数值是局部模型的相对活动。DLM 和 DVM 分别给出压翅、提翅运动神经元在这一步的放电数。跳肌脉冲是累计数，只有触地的脚才能蹬地。短跳、收缩和持续飞行分开计数。</p>
 <p>「同伴气味对照」四个场景使用相同的食物和释放位置。双雄两组只改变两只雄蝇体表的初始 cVA。雌雄两组只改变雌蝇体表的初始 cVA。事件中的鸣唱根据单翼运动量记录。切换到「嗅觉与求偶」可查看传入和中继。</p>
 <p>果园前三项只改变雄蝇的初始能量或体水。食物、墙、同伴、发育和每个神经模块都在同一套程序里运行。读数是模型活动量。取食和饮水只记实际咽下的液体。学习更新统计可塑性更新步数，不等于学会了多少种气味。</p>
 <p>多只同场首次下载约 48 MiB 连接表。雄蝇社交分支单独运行 MaleCNS 全图，右侧可看最近 10 毫秒的脉冲总数或各组帧末平均膜电位。色条居中表示 −52 mV，左移表示电位降低。左、右触角 cVA 是根据对方腹端距离估计的单个受器诱发频率增量。右侧 il3LN6 左、右局部分开显示同一对神经元在 DA1 的局部输出事件和模型电位。这些局部事件不能当作胞体放电。</p>
 <p>琥珀色圆点表示碰到了带 7-T 的体表，蓝色表示同时接触到 7,11-HD。角标对应这一帧感觉采样时的跗节中心。前足五个跗节都接入接触感受器，Gr32a 候选输入只来自末两节。左侧的足部量按化合物分别归一化。展开「自身化学量」可查看个体身上的估计量，体内 cVA 不直接当作气味输入。</p>
 <p>雄蝇的 Or47b 通道接收雌雄共有的短程气味。v2LN36 是 cVA 抑制 VA1v 的候选中继。VA1v 均频是八个投射神经元经 55 毫秒平滑后的平均放电频率。局部 P1 是接收全图 VA1v 输出的简化求偶回路活动量。全图 pC1 显示 148 颗标注细胞的脉冲或膜电位，两者可不同。点「事件」可回看接触或首次放电。LgAG1 是 Gr32a 候选群，pC1x 和 aIPg 分别按 SS59911、SS86900 涵盖的细胞类型汇总。既往暴露条件用于对照，暂无长期神经适应模型。没有用人工 CAP、MAP 方程或动作模板触发扑击。<a href="antenna.html?scene=contactA">上版观察室</a>保留原始接触复验。翼肌读数不能单独证明威胁行为。</p>
 <p>两组幼龄果园可与默认果园比较。切换到对应个体，左侧查看发育激素，右侧查看雄性多巴胺、pCd 或雌性 LK、pC1。读数为归一化模型量，20E 显示合成驱动。幼龄雌蝇尚无成熟卵。</p>
-<p>神经与身体每 10 ms 更新，振翅肌以 1 ms 积分。时间按实际计算进度推进。成虫使用简化接触和升力模型，外观展示运动读数，没有逐关节求解。求偶振翅、足部动作和发育阶段外形为示意。</p>
-<p>「本次果园」从开场后 61 分 26 秒产下的卵开始，保留原来的位置、卵龄与卵期。「早期果园」使用前一版实验的卵。两组都在独立场地重新计算发育。分养后亲代不在场，子代可能未能羽化。「产卵场」从已经交配并持有一枚受精卵的雌蝇开始。「发育后期」从临近下一阶段的个体开始。只有卵、幼虫或蛹时自动快进发育时钟，首只成虫羽化即恢复神经步长。成虫寿命按雌雄实验死亡分布抽样，缺水、能量耗尽或热伤可提前死亡。发育概率取自参考饲养条件，未模拟幼虫去找食物。两种开阔地只有初始能量不同。</p>
-<p><a href="https://github.com/MegaGimen/Cyber-Fruitfly/blob/main/unified/README.md" target="_blank" rel="noopener">数据与限制 ↗</a>　<a href="classic.html">旧版观察室</a>　<a href="adult.html">独立生存试验</a>　<a href="cycle.html">繁殖实验</a></p>
+<p>神经与身体每 10 ms 更新，振翅肌以 1 ms 积分。时间按实际计算进度推进。成虫的中足按关节位置求接触和冲量方向。身体运动和升力仍用简化动力学。求偶振翅、足部动作和发育阶段外形为示意。</p>
+<p>「留存受精卵」来自先前果园实验，在开场后 61 分 26 秒产下，保留原来的位置、卵龄与卵期。「早期果园」使用前一版实验的卵。两组都在独立场地重新计算发育。分养后亲代不在场，子代可能未能羽化。「产卵场」从已经交配并持有一枚受精卵的雌蝇开始。「发育后期」从临近下一阶段的个体开始。只有卵、幼虫或蛹时自动快进发育时钟，首只成虫羽化即恢复神经步长。成虫寿命按雌雄实验死亡分布抽样，缺水、能量耗尽或热伤可提前死亡。发育概率取自参考饲养条件，未模拟幼虫去找食物。两种开阔地只有初始能量不同。</p>
+<p><a href="https://github.com/MegaGimen/Cyber-Fruitfly/blob/main/unified/README.md" target="_blank" rel="noopener">数据与限制 ↗</a>　<a href="contact.html">27 场景版</a>　<a href="classic.html">旧版观察室</a>　<a href="adult.html">独立生存试验</a>　<a href="cycle.html">繁殖实验</a></p>
 <details><summary>模型与软件许可</summary><pre>LICENSE_TEXT</pre></details></dialog>
 <script>window.assets=/*DATA*/</script><script>/*APP*/</script></body></html>

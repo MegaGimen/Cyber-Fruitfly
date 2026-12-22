@@ -147,6 +147,7 @@ export class Initiation {
     const { buf, drive, upper, lower, legIN, inhibit } = this
     // Feed-forward inhibition and inter-segmental recurrence.
     P['drive>inhibit'](drive, buf.inhibit.fill(0), 1 / 500)
+    this.terminal?.add('inhibit', f.long, buf.inhibit, cut)
     P['inhibit>inhibit'](inhibit, buf.inhibit, 1 / 65)
     relax(inhibit, buf.inhibit, 0.17, cut.AN05B006)
     P['drive>upper'](drive, buf.upper.fill(0), 1 / 230)
@@ -162,10 +163,12 @@ export class Initiation {
       f.raise[slot] += upper[i] * (1 - f.raise[slot])
     }
     P['drive>lower'](drive, buf.lower.fill(0), 1 / 470)
+    this.terminal?.add('lower', f.long, buf.lower, cut)
     P['inhibit>lower'](inhibit, buf.lower, 1 / 230)
     relax(lower, buf.lower, 0.3, cut.AN18B001, 0.22 + f.arrest)
     const pre = buf.legIN.fill(0)
     P['drive>legIN'](drive, pre, 1 / 90)
+    this.terminal?.add('legIN', f.long, pre, cut)
     P['legIN>legIN'](legIN, pre, 1 / 160)
     P['lower>legIN'](lower, pre, 1 / 43)
     P['inhibit>legIN'](inhibit, pre, 1 / 24)
@@ -176,8 +179,13 @@ export class Initiation {
     const post = buf.jump.fill(0)
     P['legIN>jump'](legIN, post, (cut.inhibitoryTTM ? 1 : -1) / 122)
     P['drive>jump'](drive, post, 1 / 60)
-    relax(this.jump, post, 0.54, cut.TTMn || cut.flight || cut.legIN, 0.2)
-    for (let i = 0; i < 2; i++) f.jump[i] = max(f.jump[i], this.legGain * this.jump[i])
+    if (this.terminal?.shared) {
+      this.terminal.integrate(post, cut)
+      this.jump.set(f.jump)
+    } else {
+      relax(this.jump, post, 0.54, cut.TTMn || cut.flight || cut.legIN, 0.2)
+      for (let i = 0; i < 2; i++) f.jump[i] = max(f.jump[i], this.legGain * this.jump[i])
+    }
     // Separate early tp2/b2 recruitment from the sustained IFM drive.
     // These neurons already contribute to the shared steering pool.
     const muscle = buf.steerMN.fill(0)

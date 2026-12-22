@@ -1,0 +1,26 @@
+{
+  "R": {
+    "count": 55,
+    "signedMedian": [
+      -0.02236442,
+      0.06692153,
+      -0.00077914
+    ],
+    "withDark12": 55,
+    "withDark123": 55,
+    "normalized12": 0.111895352,
+    "sha256": "ba336c3d5df79c284d7d070656b3a1290109b753ef7e8876a70b7fc1708e43e7"
+  },
+  "L": {
+    "count": 71,
+    "signedMedian": [
+      -0.01842362,
+      0.05476577,
+      -0.00118532
+    ],
+    "withDark12": 71,
+    "withDark123": 71,
+    "normalized12": 0.093713023,
+    "sha256": "31a88a7274d11dc5de11c417e5ee3533fcd85af9261a388b7f112262da22cfbf"
+  }
+}

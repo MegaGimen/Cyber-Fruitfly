@@ -1,5 +1,5 @@
 import { installGraph } from '../../unified/rivals.mjs'
-import { Record } from '../../unified/record.mjs'
+import { Observation } from '../../radial/record.mjs'
 let history,
   epoch,
   active = false,
@@ -27,7 +27,7 @@ self.onmessage = ({ data: m }) => {
       epoch = m.epoch
       active = false
       waiting = false
-      history = new Record(m.reset)
+      history = new Observation(m.reset)
     }
     if (!history || m.epoch !== epoch) return
     if (m.ack !== undefined) {

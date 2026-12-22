@@ -1,0 +1,133 @@
+{
+  "pairs": 971,
+  "contacts": 9944,
+  "sources": {
+    "LC4": 634,
+    "LPLC2": 6367,
+    "LPLC1": 2940,
+    "LPLC4": 3
+  },
+  "cells": {
+    "10091": {
+      "type": "DNpe042",
+      "contacts": {
+        "LC4": 3,
+        "LPLC2": 276
+      }
+    },
+    "10234": {
+      "type": "DNp35",
+      "contacts": {
+        "LC4": 251,
+        "LPLC1": 1750,
+        "LPLC2": 439
+      }
+    },
+    "10283": {
+      "type": "DNp103",
+      "contacts": {
+        "LC4": 183,
+        "LPLC1": 608,
+        "LPLC2": 2867
+      }
+    },
+    "10417": {
+      "type": "DNp103",
+      "contacts": {
+        "LC4": 152,
+        "LPLC1": 390,
+        "LPLC2": 2198
+      }
+    },
+    "10700": {
+      "type": "DNpe001",
+      "contacts": {}
+    },
+    "10844": {
+      "type": "DNge053",
+      "contacts": {}
+    },
+    "10931": {
+      "type": "DNpe045",
+      "contacts": {
+        "LC4": 7,
+        "LPLC2": 132
+      }
+    },
+    "10957": {
+      "type": "DNp69",
+      "contacts": {
+        "LC4": 16,
+        "LPLC1": 108,
+        "LPLC2": 17,
+        "LPLC4": 1
+      }
+    },
+    "11246": {
+      "type": "DNbe006",
+      "contacts": {}
+    },
+    "11334": {
+      "type": "DNpe045",
+      "contacts": {
+        "LC4": 5,
+        "LPLC2": 190
+      }
+    },
+    "11613": {
+      "type": "DNp45",
+      "contacts": {}
+    },
+    "11724": {
+      "type": "DNp64",
+      "contacts": {}
+    },
+    "11944": {
+      "type": "DNpe026",
+      "contacts": {}
+    },
+    "11965": {
+      "type": "DNge053",
+      "contacts": {}
+    },
+    "12628": {
+      "type": "DNpe042",
+      "contacts": {
+        "LPLC2": 246
+      }
+    },
+    "13615": {
+      "type": "DNbe006",
+      "contacts": {}
+    },
+    "13815": {
+      "type": "DNpe026",
+      "contacts": {}
+    },
+    "27254": {
+      "type": "DNg01_c",
+      "contacts": {}
+    },
+    "33037": {
+      "type": "DNp69",
+      "contacts": {
+        "LC4": 17,
+        "LPLC1": 84,
+        "LPLC2": 2,
+        "LPLC4": 2
+      }
+    },
+    "55546": {
+      "type": "DNg01_c",
+      "contacts": {}
+    },
+    "513783": {
+      "type": "DNg01_d",
+      "contacts": {}
+    },
+    "924571": {
+      "type": "DNp64",
+      "contacts": {}
+    }
+  }
+}

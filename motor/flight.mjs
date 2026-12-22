@@ -57,6 +57,14 @@ const dlmIndex = Array.from({ length: 24 }, (_, i) => i)
   .filter((i) => dlm[i])
   .sort((a, b) => half[a] - half[b])
 const dvmIndex = Array.from({ length: 24 }, (_, i) => i).filter((i) => !dlm[i])
+// Same electrical conversion at each power cell in the conductance assay.
+// Only the anatomical drive, onset and intrinsic voltage state differ.
+export function muscleCurrent(v, onset, baseline, j) {
+  const a = tanh(0.93 * v)
+  const phasic = positive(a - baseline[j])
+  baseline[j] += 0.41 * (a - baseline[j])
+  return 0.108 * (1 - exp(-v * 16)) + 0.00145 * a * a + 0.046 * phasic + 0.29 * onset
+}
 class PowerCells {
   constructor() {
     this.vm = vec(24)
@@ -73,33 +81,33 @@ class PowerCells {
     // and the initial transient are inferred, not the measured conductances.
     const gap = cut.gap ? 0 : cut.strongGap ? 0.003 : weakGap
     for (let j = 0; j < 10; j++) {
-      const i = dlmIndex[j],
-        v = drive[i],
-        a = tanh(0.93 * v)
-      const phasic = positive(a - baseline[j])
-      baseline[j] += 0.41 * (a - baseline[j])
-      dlm.current[j] = 0.108 * (1 - exp(-v * 16)) + 0.00145 * a * a + 0.046 * phasic + 0.29 * onset[i]
+      const i = dlmIndex[j]
+      dlm.current[j] = muscleCurrent(drive[i], onset[i], baseline, j)
     }
     // The intracellular parameters in the paper are for DLMns. DVMns retain
     // a separate integrate-to-threshold approximation and a refractory current.
-    for (let j = 0; j < 14; j++) {
-      const i = dvmIndex[j]
-      current[i] = 0.016 * tanh(drive[i] * 0.92) + onset[i] * 0.13
-    }
+    if (this.elevator) this.elevator.excite(drive, onset, cut)
+    else
+      for (let j = 0; j < 14; j++) {
+        const i = dvmIndex[j]
+        current[i] = 0.016 * tanh(drive[i] * 0.92) + onset[i] * 0.13
+      }
     for (let t = 0; t < 10; t++) {
       let fired = 0
       const events = dlm.ms(gap)
       for (let j = 0; j < 10; j++) if ((events >> j) & 1) fired |= 1 << dlmIndex[j]
-      for (let j = 0; j < 14; j++) {
-        const i = dvmIndex[j]
-        vm[i] = max(0, 0.997 * vm[i] + current[i] - 0.012 * ahp[i])
-        ahp[i] *= 0.915
-        if (vm[i] >= 1) {
-          vm[i] -= 1
-          ahp[i] = 1
-          fired |= 1 << i
+      if (this.elevator) fired |= this.elevator.ms()
+      else
+        for (let j = 0; j < 14; j++) {
+          const i = dvmIndex[j]
+          vm[i] = max(0, 0.997 * vm[i] + current[i] - 0.012 * ahp[i])
+          ahp[i] *= 0.915
+          if (vm[i] >= 1) {
+            vm[i] -= 1
+            ahp[i] = 1
+            fired |= 1 << i
+          }
         }
-      }
       for (let i = 0; i < 24; i++) rate[i] = 0.99446 * rate[i] + 0.463 * ((fired >> i) & 1)
       spikes[t] = fired
     }
@@ -211,6 +219,9 @@ export class Flight {
     this.ventral += 0.39 * ((s.ventral || 0) * stroke - this.ventral)
     const underneath = cut.blind || cut.ventral ? 1 : exp(-2.4 * this.ventral)
     localLoom(s.loomAngle ?? 0, loom, this.expanding)
+    // A measured-column preparation can replace specific populations
+    // before the existing contact matrices. Never sum two copies.
+    this.retinalInput?.(this.expanding, cut)
     if (cut.LC4)
       for (let j = 0; j < this.expanding.length; j++) if (types.loom[j] === 'LC4') this.expanding[j] = 0
     // Alternative descending branches are selected by anatomical reach,
@@ -221,6 +232,7 @@ export class Flight {
     settle(this.glide, buf.glide, 0.56, cut.parallel ? 0 : 1)
     settle(this.flowIN, buf.flowIN, 0.35, cut.parallel ? 0 : 1, gain.flowIN)
     P['loom>gf'](this.expanding, buf.gf.fill(0), 1 / 5200)
+    this.retinalRelay?.(this.expanding, buf.gf, cut)
     P['loom>gfDrive'](this.expanding, buf.gfDrive.fill(0), 1 / 130)
     settle(this.gfDrive, buf.gfDrive, 0.61, cut.escape ? 0 : 1)
     P['gfDrive>gf'](this.gfDrive, buf.gf, 1 / 5400)
@@ -292,6 +304,7 @@ export class Flight {
     P['gf>jump'](this.gf, buf.jump.fill(0), 1 / 105)
     P['long>jump'](this.long, buf.jump, 1 / 48)
     P['gfc>jump'](this.gfc, buf.jump, 1 / 86)
+    if (this.terminal?.shared) for (let i = 0; i < 2; i++) buf.jump[i] += this.terminal.current[i]
     for (let i = 0; i < 2; i++) {
       const depolarization = buf.jump[i] + (cut.fastGap ? 0 : 1.8 * this.gf[i])
       this.jump[i] = cut.TTMn || cut.flight ? 0 : relu(13 * (depolarization - 0.34))

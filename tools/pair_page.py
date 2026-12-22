@@ -50,6 +50,8 @@ page = (
     .replace("LICENSE_TEXT", license)
 )
 out = repo / "docs" / ("index.html" if name=="community" else name + ".html")
+if name == "community" and "--preview" in sys.argv:
+    out = repo / "docs" / "optic-preview.html"
 if "--check" in sys.argv:
     assert page == out.read_text()
 else:

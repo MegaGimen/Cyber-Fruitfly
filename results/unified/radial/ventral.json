@@ -1,0 +1,340 @@
+{
+  "cells": [
+    {
+      "index": 178,
+      "bodyId": 10197,
+      "type": "DNp02",
+      "instance": "DNp02_L",
+      "sign": 1
+    },
+    {
+      "index": 103,
+      "bodyId": 10117,
+      "type": "DNp02",
+      "instance": "DNp02_R",
+      "sign": 1
+    },
+    {
+      "index": 133740,
+      "bodyId": 531898,
+      "type": "DNp04",
+      "instance": "DNp04_L",
+      "sign": 1
+    },
+    {
+      "index": 1052,
+      "bodyId": 11137,
+      "type": "DNp04",
+      "instance": "DNp04_R",
+      "sign": 1
+    },
+    {
+      "index": 207,
+      "bodyId": 10228,
+      "type": "DNp06",
+      "instance": "DNp06_L",
+      "sign": 1
+    },
+    {
+      "index": 545,
+      "bodyId": 10584,
+      "type": "DNp06",
+      "instance": "DNp06_R",
+      "sign": 1
+    },
+    {
+      "index": 238,
+      "bodyId": 10259,
+      "type": "DNp11",
+      "instance": "DNp11_L",
+      "sign": 1
+    },
+    {
+      "index": 92,
+      "bodyId": 10106,
+      "type": "DNp11",
+      "instance": "DNp11_R",
+      "sign": 1
+    },
+    {
+      "index": 6875,
+      "bodyId": 17522,
+      "type": "AN18B001",
+      "instance": "AN18B001_L",
+      "sign": 1
+    },
+    {
+      "index": 134794,
+      "bodyId": 534063,
+      "type": "AN18B001",
+      "instance": "AN18B001_R",
+      "sign": 1
+    },
+    {
+      "index": 4527,
+      "bodyId": 14899,
+      "type": "AN05B006",
+      "instance": "AN05B006_L",
+      "sign": -1
+    },
+    {
+      "index": 8152,
+      "bodyId": 18940,
+      "type": "AN05B006",
+      "instance": "AN05B006_L",
+      "sign": -1
+    },
+    {
+      "index": 129900,
+      "bodyId": 521675,
+      "type": "AN05B006",
+      "instance": "AN05B006_R",
+      "sign": -1
+    },
+    {
+      "index": 144396,
+      "bodyId": 802156,
+      "type": "IN07B023",
+      "instance": "IN07B023_R",
+      "sign": -1
+    },
+    {
+      "index": 144536,
+      "bodyId": 802359,
+      "type": "IN07B023",
+      "instance": "IN07B023_R",
+      "sign": -1
+    },
+    {
+      "index": 145603,
+      "bodyId": 803743,
+      "type": "IN07B023",
+      "instance": "IN07B023_L",
+      "sign": -1
+    },
+    {
+      "index": 145983,
+      "bodyId": 804208,
+      "type": "IN21A027",
+      "instance": "IN21A027_R",
+      "sign": -1
+    },
+    {
+      "index": 149176,
+      "bodyId": 808060,
+      "type": "IN21A026",
+      "instance": "IN21A026_L",
+      "sign": -1
+    },
+    {
+      "index": 149277,
+      "bodyId": 808185,
+      "type": "IN21A026",
+      "instance": "IN21A026_R",
+      "sign": -1
+    },
+    {
+      "index": 149371,
+      "bodyId": 808305,
+      "type": "IN21A026",
+      "instance": "IN21A026_L",
+      "sign": -1
+    },
+    {
+      "index": 150578,
+      "bodyId": 809739,
+      "type": "IN21A027",
+      "instance": "IN21A027_L",
+      "sign": -1
+    },
+    {
+      "index": 162996,
+      "bodyId": 936452,
+      "type": "IN07B023",
+      "instance": "IN07B023_L",
+      "sign": -1
+    },
+    {
+      "index": 142900,
+      "bodyId": 800146,
+      "type": "TTMn",
+      "instance": "TTMn_R",
+      "sign": -1
+    },
+    {
+      "index": 146333,
+      "bodyId": 804642,
+      "type": "TTMn",
+      "instance": "TTMn_L",
+      "sign": -1
+    }
+  ],
+  "counts": {
+    "long>inhibit": {
+      "edges": 22,
+      "synapses": 343,
+      "types": {
+        "DNp02 → AN05B006": 36,
+        "DNp04 → AN05B006": 7,
+        "DNp06 → AN05B006": 290,
+        "DNp11 → AN05B006": 10
+      }
+    },
+    "long>upper": {
+      "edges": 32,
+      "synapses": 2703,
+      "types": {
+        "DNp02 → AN19B001": 818,
+        "DNp04 → AN19B001": 511,
+        "DNp06 → AN19B001": 806,
+        "DNp11 → AN19B001": 568
+      }
+    },
+    "long>lower": {
+      "edges": 16,
+      "synapses": 695,
+      "types": {
+        "DNp02 → AN18B001": 96,
+        "DNp04 → AN18B001": 286,
+        "DNp06 → AN18B001": 291,
+        "DNp11 → AN18B001": 22
+      }
+    },
+    "long>legIN": {
+      "edges": 12,
+      "synapses": 313,
+      "types": {
+        "DNp02 → IN21A026": 1,
+        "DNp06 → IN21A026": 1,
+        "DNp11 → IN07B023": 150,
+        "DNp11 → IN21A026": 112,
+        "DNp11 → IN21A027": 49
+      }
+    },
+    "long>jump": {
+      "edges": 4,
+      "synapses": 79,
+      "types": {
+        "DNp02 → TTMn": 26,
+        "DNp06 → TTMn": 53
+      }
+    },
+    "drive>jump": {
+      "edges": 1,
+      "synapses": 1,
+      "types": {
+        "DNp103 → TTMn": 1
+      }
+    },
+    "drive>legIN": {
+      "edges": 13,
+      "synapses": 228,
+      "types": {
+        "DNp103 → IN07B023": 1,
+        "DNbe006 → IN07B023": 178,
+        "DNbe006 → IN21A026": 37,
+        "DNpe026 → IN07B023": 7,
+        "DNg01_d → IN21A026": 3,
+        "DNg01_d → IN21A027": 2
+      }
+    },
+    "inhibit>legIN": {
+      "edges": 10,
+      "synapses": 39,
+      "types": {
+        "AN05B006 → IN07B023": 36,
+        "AN05B006 → IN21A026": 1,
+        "AN05B006 → IN21A027": 2
+      }
+    },
+    "lower>legIN": {
+      "edges": 14,
+      "synapses": 274,
+      "types": {
+        "AN18B001 → IN07B023": 72,
+        "AN18B001 → IN21A026": 126,
+        "AN18B001 → IN21A027": 76
+      }
+    },
+    "legIN>legIN": {
+      "edges": 15,
+      "synapses": 448,
+      "types": {
+        "IN07B023 → IN21A026": 303,
+        "IN07B023 → IN21A027": 102,
+        "IN07B023 → IN07B023": 1,
+        "IN21A027 → IN21A026": 10,
+        "IN21A026 → IN21A026": 18,
+        "IN21A026 → IN21A027": 13,
+        "IN21A026 → IN07B023": 1
+      }
+    },
+    "legIN>jump": {
+      "edges": 5,
+      "synapses": 820,
+      "types": {
+        "IN21A027 → TTMn": 313,
+        "IN21A026 → TTMn": 507
+      }
+    },
+    "gf>jump": {
+      "edges": 2,
+      "synapses": 90,
+      "types": {
+        "DNp01 → TTMn": 90
+      }
+    },
+    "long>gfc": {
+      "edges": 5,
+      "synapses": 100,
+      "types": {
+        "DNp02 → GFC2": 1,
+        "DNp06 → GFC2": 99
+      }
+    },
+    "gfc>jump": {
+      "edges": 12,
+      "synapses": 481,
+      "types": {
+        "GFC2 → TTMn": 481
+      }
+    },
+    "long>raise": {
+      "edges": 62,
+      "synapses": 3578,
+      "types": {
+        "DNp02 → AN19B001": 818,
+        "DNp02 → AN18B004": 346,
+        "DNp02 → IN18B032": 53,
+        "DNp04 → AN19B001": 511,
+        "DNp04 → AN18B004": 165,
+        "DNp04 → IN18B032": 45,
+        "DNp06 → AN19B001": 806,
+        "DNp06 → AN18B004": 211,
+        "DNp06 → IN18B032": 28,
+        "DNp06 → IN18B034": 13,
+        "DNp11 → AN19B001": 568,
+        "DNp11 → AN18B004": 12,
+        "DNp11 → IN18B032": 2
+      }
+    },
+    "loom>long": {
+      "edges": 1176,
+      "synapses": 29957,
+      "types": {
+        "LC4 → DNp11": 3666,
+        "LC4 → DNp04": 11597,
+        "LC4 → DNp02": 4209,
+        "LC4 → DNp06": 1152,
+        "LPLC1 → DNp06": 2773,
+        "LPLC1 → DNp11": 1041,
+        "LPLC1 → DNp04": 21,
+        "LPLC2 → DNp04": 3398,
+        "LPLC2 → DNp06": 1719,
+        "LPLC2 → DNp11": 71,
+        "LPLC2 → DNp02": 5,
+        "LPLC4 → DNp11": 305
+      }
+    }
+  }
+}

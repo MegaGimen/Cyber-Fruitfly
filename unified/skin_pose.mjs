@@ -17,7 +17,9 @@ export function skinPose(a) {
     leg[i + 18] = a.thorax.flex
     leg[i + 26] = clip(3 * (u.reverse ?? 0))
   }
-  return {
+  if (m.stance) leg.set(b.legs.lean, 24)
+  const pose = {
+    ...(m.stance ? { t2: m.stance.angles(b.legs.lean, step, max(p.left, p.right)) } : {}),
     unfold: [a.rival.left, a.rival.right],
     x: a.x,
     y: a.y,
@@ -43,4 +45,6 @@ export function skinPose(a) {
     displays: r.song ? [max(r.song.left, a.rival.left), max(r.song.right, a.rival.right)] : [0, 0],
     flexion: t ? r.sensor.angle : r.engagement.curl,
   }
+  m.stance?.constrain(pose, a)
+  return pose
 }

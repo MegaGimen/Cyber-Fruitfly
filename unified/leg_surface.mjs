@@ -89,7 +89,12 @@ function angles(p, t, a, air) {
       v += 0.6 * air * min(1, p.z / 0.32) * (1 - extension) * rest[j + suffix]
       if (j === 'tibia' && seg === 'T2') v += 0.72 * p.jump
       if (j === 'femur') v += 0.68 * air * extension
-      if (seg === 'T2' && j === 'coxa') v += p.leg[24 + (sign < 0 ? 1 : 0)] * 0.35
+      if (seg === 'T2' && p.t2) {
+        if (j === 'coxa_twist') v += p.t2[sign < 0 ? 2 : 0]
+        if (j === 'coxa') v += p.t2[sign < 0 ? 3 : 1]
+        if (j === 'femur') v += p.t2[sign < 0 ? 5 : 4]
+        if (j === 'tibia') v += p.t2[sign < 0 ? 7 : 6]
+      } else if (seg === 'T2' && j === 'coxa') v += p.leg[24 + (sign < 0 ? 1 : 0)] * 0.35
       if (seg === 'T1' && (j === 'coxa' || j === 'tibia')) v += 0.25 * p.hinge
       if (seg === 'T1' && j === 'coxa') v += p.groom * (0.8 + 0.22 * sin(t * 25) * sign)
       if (seg === 'T1' && j === 'tibia') v -= p.groom

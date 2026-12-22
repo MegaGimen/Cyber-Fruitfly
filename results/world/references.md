@@ -2,7 +2,7 @@
 
 [实验记录](../../essay.md) · [运行方式](../../observe/WORLD.md) · [全部结果](README.md) · [书目数据](references.json)
 
-按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 331 条，包括 318 份期刊条目、7 份预印本、1 份经评议的预印本、1 份学位论文、4 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
+按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 339 条，包括 326 份期刊条目、7 份预印本、1 份经评议的预印本、1 份学位论文、4 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
 
 题录在 2026 年 12 月按原链接核对，使用了 [PubMed](https://pubmed.ncbi.nlm.nih.gov/)、[Crossref](https://www.crossref.org/)、[DataCite](https://datacite.org/)及学位论文首页。同一论文的网上首发年和卷期年份可能不同。预印本按所引用的版本标注。网站、代码仓库和另列的补充文件可从正文直接打开。此表限于本项目实际引用的资料。
 
@@ -40,11 +40,11 @@
 
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
-| 3.2 | 视觉膨胀 | [Neural Basis for Looming Size and Velocity Encoding in the Drosophila Giant Fiber Escape Pathway](https://doi.org/10.1016/j.cub.2019.01.079) | Ache JM · 2019 · Current Biology |
-| 3.2 | 巨纤维时序 | [A spike-timing mechanism for action selection](https://doi.org/10.1038/nn.3741) | von Reyn CR · 2014 · Nature Neuroscience |
-| 3.2 | 连接梯度研究 | [Synaptic gradients transform object location to action](https://doi.org/10.1038/s41586-022-05562-8) | Dombrovski M · 2023 · Nature |
+| 3.2、9.139 | 视觉膨胀 | [Neural Basis for Looming Size and Velocity Encoding in the Drosophila Giant Fiber Escape Pathway](https://doi.org/10.1016/j.cub.2019.01.079) | Ache JM · 2019 · Current Biology |
+| 3.2、9.141 | 巨纤维时序 | [A spike-timing mechanism for action selection](https://doi.org/10.1038/nn.3741) | von Reyn CR · 2014 · Nature Neuroscience |
+| 3.2、9.140 | 连接梯度研究 | [Synaptic gradients transform object location to action](https://doi.org/10.1038/s41586-022-05562-8) | Dombrovski M · 2023 · Nature |
 | 3.2 | AN08B098 的轴突调节 | [The Drosophila connectome reveals axo-axonic synapses on descending neurons](https://doi.org/10.1016/j.isci.2026.115624) | Ceballos C · 2026 · iScience |
-| 3.2、9.1、9.133 | 神经索投射分析 | [Organization of circuits linking descending input to motor output in the Drosophila Male Adult Nerve Cord connectome](https://doi.org/10.7554/eLife.96084) | Cheong HSJ · 2026 · eLife |
+| 3.2、9.1、9.133、9.140 | 神经索投射分析 | [Organization of circuits linking descending input to motor output in the Drosophila Male Adult Nerve Cord connectome](https://doi.org/10.7554/eLife.96084) | Cheong HSJ · 2026 · eLife |
 | 3.2、9.23、9.44 | DNg02 研究 | [A population of descending neurons that regulates the flight motor of Drosophila](https://doi.org/10.1016/j.cub.2022.01.008) | Namiki S · 2022 · Current Biology |
 | 3.2 | 飞行状态研究 | [Organization of an ascending circuit that conveys flight motor state in Drosophila](https://doi.org/10.1016/j.cub.2024.01.071) | Cheong HSJ · 2024 · Current Biology |
 
@@ -52,7 +52,7 @@
 
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
-| 3.3 | Hürkey 等，2023 | [Gap junctions desynchronize a neural circuit to stabilize insect flight](https://doi.org/10.1038/s41586-023-06099-0) | Hürkey S · 2023 · Nature |
+| 3.3、9.141 | Hürkey 等，2023 | [Gap junctions desynchronize a neural circuit to stabilize insect flight](https://doi.org/10.1038/s41586-023-06099-0) | Hürkey S · 2023 · Nature |
 | 3.3 | 异步飞行肌 | [Bridging two insect flight modes in evolution, physiology and robophysics](https://doi.org/10.1038/s41586-023-06606-3) | Gau J · 2023 · Nature |
 
 ## 3.4　转向、调高和着陆
@@ -62,7 +62,7 @@
 | 3.4 | 翼关节力学 | [Machine learning reveals the control mechanics of an insect wing hinge](https://doi.org/10.1038/s41586-024-07293-4) | Melis JM · 2024 · Nature |
 | 3.4、9.2、9.79 | DNp03 侧向避让 | [Drosophila DNp03 descending neurons serve as a hub within a flight saccade network](https://doi.org/10.1016/j.cub.2025.11.035) | Croke H · 2026 · Current Biology |
 | 3.4 | 平衡棒反射 | [Haltere-mediated equilibrium reflexes of the fruit fly, Drosophila melanogaster](https://doi.org/10.1098/rstb.1999.0442) | Dickinson MH · 1999 · Philos Trans R Soc Lond B Biol Sci |
-| 3.4 | 运动拮抗回路 | [Multilevel visual motion opponency in Drosophila](https://doi.org/10.1038/s41593-023-01443-z) | Ammer G · 2023 · Nature Neuroscience |
+| 3.4、9.138 | 运动拮抗回路 | [Multilevel visual motion opponency in Drosophila](https://doi.org/10.1038/s41593-023-01443-z) | Ammer G · 2023 · Nature Neuroscience |
 | 3.4、9.4、9.8、9.23、9.41、9.66、9.67 | 高度调节研究 | [A neural circuit mediating altitude control in Drosophila](https://doi.org/10.1016/j.cub.2026.10.049) | Erickson AL · 2026 · Current Biology |
 | 3.4、9.2、9.23、9.40、9.53 | 着陆下行细胞 | [State-dependent decoupling of sensory and motor circuits underlies behavioral flexibility in Drosophila](https://doi.org/10.1038/s41593-019-0413-4) | Ache JM · 2019 · Nature Neuroscience |
 | 3.4、9.2、9.23 | 足部接触研究 | [Sticking the landing: leg mechanosensory feedback coordinates the transition from flight to landing](https://doi.org/10.64898/2026.09.14.751322) | Kuo TW · 2026 · bioRxiv · 预印本 |
@@ -180,9 +180,9 @@
 | 9.1、9.71 | 章鱼胺和酪胺操纵 | [Flight initiation and maintenance deficits in flies with genetically altered biogenic amine levels](https://doi.org/10.1523/JNEUROSCI.2704-07.2007) | Brembs B · 2007 · J Neurosci |
 | 9.1、9.6 | 持续飞行实验 | [Extended Flight Bouts Require Disinhibition from GABAergic Mushroom Body Neurons](https://doi.org/10.1016/j.cub.2018.11.070) | Manjila SB · 2019 · Current Biology |
 | 9.1 | 对应论文的学位论文版本 | [Neural Control and Biomechanics of Flight Initiation in Drosophila melanogaster](https://thesis.library.caltech.edu/2225/1/GCard_Thesis-revised.pdf) | Card GM · 2009 · Caltech PhD thesis · 学位论文 |
-| 9.1 | 另一个姿态研究 | [Visually mediated motor planning in the escape response of Drosophila](https://doi.org/10.1016/j.cub.2008.07.094) | Card G · 2008 · Current Biology |
+| 9.1、9.141 | 另一个姿态研究 | [Visually mediated motor planning in the escape response of Drosophila](https://doi.org/10.1016/j.cub.2008.07.094) | Card G · 2008 · Current Biology |
 | 9.1 | 中腿测力 | [Direct measurement of the performance of the Drosophila jump muscle in whole flies](https://doi.org/10.4161/fly.3979) | Elliott CJ · 2007 · Fly (Austin) |
-| 9.1 | Zumstein 等 | [Distance and force production during jumping in wild-type and mutant Drosophila melanogaster](https://doi.org/10.1242/jeb.01181) | Zumstein N · 2004 · Journal of Experimental Biology |
+| 9.1、9.141 | Zumstein 等 | [Distance and force production during jumping in wild-type and mutant Drosophila melanogaster](https://doi.org/10.1242/jeb.01181) | Zumstein N · 2004 · Journal of Experimental Biology |
 | 9.1 | Zabala 于 2026 年 12 月发布的预印本 | [Lean before you leap: posture, stance width, and steering limits in a whole-body Drosophila model](https://doi.org/10.64898/2026.12.07.772038) | Zabala FA · 2026 · bioRxiv · 预印本 |
 
 ## 9.2　为什么要把空中避让和地面逃逸分开
@@ -202,7 +202,7 @@
 | 9.3 | 果蝇嗅觉增益控制 | [Lateral presynaptic inhibition mediates gain control in an olfactory circuit](https://doi.org/10.1038/nature06864) | Olsen SR · 2008 · Nature |
 | 9.3 | 适应研究 | [Slow presynaptic mechanisms that mediate adaptation in the olfactory pathway of Drosophila](https://doi.org/10.7554/eLife.43735) | Martelli C · 2019 · eLife |
 | 9.3 | 运动神经元记录 | [A size principle for recruitment of Drosophila leg motor neurons](https://doi.org/10.7554/elife.56754) | Azevedo AW · 2020 · eLife |
-| 9.3 | 腿和翼的运动前网络研究 | [Synaptic architecture of leg and wing premotor control networks in Drosophila](https://doi.org/10.1038/s41586-024-07600-z) | Lesser E · 2024 · Nature |
+| 9.3、9.141 | 腿和翼的运动前网络研究 | [Synaptic architecture of leg and wing premotor control networks in Drosophila](https://doi.org/10.1038/s41586-024-07600-z) | Lesser E · 2024 · Nature |
 
 ## 9.4　温度、风和饥饿怎样改变活动
 
@@ -423,7 +423,7 @@
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
 | 9.29 | 行走气味追踪研究，图 4 | [Walking Drosophila navigate complex plumes using stochastic decisions biased by the timing of odor encounters](https://doi.org/10.7554/elife.57524) | Demir M · 2020 · Elife |
-| 9.29 | 另一项自由行走研究，图 8 | [Visual and motor signatures of locomotion dynamically shape a population code for feature detection in Drosophila](https://doi.org/10.7554/elife.82587) | Turner MH · 2022 · Elife |
+| 9.29、9.139 | 另一项自由行走研究，图 8 | [Visual and motor signatures of locomotion dynamically shape a population code for feature detection in Drosophila](https://doi.org/10.7554/elife.82587) | Turner MH · 2022 · Elife |
 
 ## 9.30　换源、消化与餐次
 
@@ -756,9 +756,37 @@
 
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
-| 9.135 | Pang 等 | [A recurrent neural circuit in Drosophila temporally sharpens visual inputs](https://doi.org/10.1016/j.cub.2024.11.064) | Pang MM · 2025 · Curr Biol |
-| 9.135 | Freifeld 等 | [GABAergic lateral interactions tune the early stages of visual processing in Drosophila](https://doi.org/10.1016/j.neuron.2013.04.024) | Freifeld L · 2013 · Neuron |
+| 9.135、9.139 | Pang 等 | [A recurrent neural circuit in Drosophila temporally sharpens visual inputs](https://doi.org/10.1016/j.cub.2024.11.064) | Pang MM · 2025 · Curr Biol |
+| 9.135、9.139 | Freifeld 等 | [GABAergic lateral interactions tune the early stages of visual processing in Drosophila](https://doi.org/10.1016/j.neuron.2013.04.024) | Freifeld L · 2013 · Neuron |
 | 9.135 | Henning 等 | [Inhibitory columnar feedback neurons are involved in motion processing in Drosophila](https://doi.org/10.7554/elife.108529) | Henning M · 2026 · Elife |
 | 9.135 | Gür 等 | [Neural pathways and computations that achieve stable contrast processing tuned to natural scenes](https://doi.org/10.1038/s41467-024-52724-5) | Gür B · 2024 · Nat Commun |
 | 9.135 | Molina-Obando 等 | [ON selectivity in the Drosophila visual system is a multisynaptic process involving both glutamatergic and GABAergic inhibition](https://doi.org/10.7554/elife.49373) | Molina-Obando S · 2019 · Elife |
-| 9.135 | Keleş 等 | [Inhibitory Interactions and Columnar Inputs to an Object Motion Detector in Drosophila](https://doi.org/10.1016/j.celrep.2020.01.061) | Keleş MF · 2020 · Cell Rep |
+| 9.135、9.139 | Keleş 等 | [Inhibitory Interactions and Columnar Inputs to an Object Motion Detector in Drosophila](https://doi.org/10.1016/j.celrep.2020.01.061) | Keleş MF · 2020 · Cell Rep |
+
+## 9.138　由视柱的时间差产生方向响应
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.138 | Ramos-Traslosheros 与 Silies | [The physiological basis for contrast opponency in motion computation in Drosophila](https://doi.org/10.1038/s41467-021-24986-w) | Ramos-Traslosheros G · 2021 · Nat Commun |
+| 9.138 | Klapoetke 等 | [Ultra-selective looming detection from radial motion opponency](https://doi.org/10.1038/nature24626) | Klapoetke NC · 2017 · Nature |
+| 9.138 | Zhao 等 | [A fly inspired solution to looming detection for collision avoidance](https://doi.org/10.1016/j.isci.2023.106337) | Zhao J · 2023 · iScience |
+| 9.138 | Dombrovski 等 | [Molecular gradients shape synaptic specificity of a visuomotor transformation](https://doi.org/10.1038/s41586-025-09037-4) | Dombrovski M · 2025 · Nature |
+
+## 9.139　速度通路能否在静止后安静下来
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.139 | Zheng 等 | [Network adaptation improves temporal representation of naturalistic stimuli in Drosophila eye: I dynamics](https://doi.org/10.1371/journal.pone.0004307) | Zheng L · 2009 · PLoS One |
+| 9.139 | 指示剂动力学的量级 | [Glutamate Signaling in the Fly Visual System](https://doi.org/10.1016/j.isci.2018.08.019) | Richter FG · 2018 · iScience |
+
+## 9.140　为什么看见物体不一定跳起来
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.140 | Jang 等 | [Azimuthal invariance to looming stimuli in the Drosophila giant fiber escape circuit](https://doi.org/10.1242/jeb.244790) | Jang H · 2023 · J Exp Biol |
+
+## 9.141　从神经脉冲到实际支撑
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.141 | 成对肌纤维记录 | [Role of calcium in the regulation of mechanical power in insect flight](https://doi.org/10.1073/pnas.0510109103) | Gordon S · 2006 · Proc Natl Acad Sci U S A |

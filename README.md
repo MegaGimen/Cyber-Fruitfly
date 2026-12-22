@@ -1,18 +1,26 @@
 # Cyber-Fruitfly · 数字果蝇观察室
 
-[本次果园产下的卵](https://megagimen.github.io/Cyber-Fruitfly/?scene=deposited) · [开阔地，饱足](https://megagimen.github.io/Cyber-Fruitfly/?scene=openFed) · [双亲和子代记录](results/unified/contact/LIFE.md)
+[进入观察室](https://megagimen.github.io/Cyber-Fruitfly/) · [复眼与起跳](https://megagimen.github.io/Cyber-Fruitfly/?scene=loomLeft) · [口渴独处](https://megagimen.github.io/Cyber-Fruitfly/?scene=thirstSolo) · [有同伴的缺水雄蝇](https://megagimen.github.io/Cyber-Fruitfly/?scene=thirst)
+
+选择场景后点「启动」。39 个初态共用一套计算程序，左右方向键每次走 10 ms。右栏选「复眼与起跳」，可同时看左右眼亮度、局部神经活动、足部支撑和翼力。雄蝇有同伴时才额外运行社会支路的 MaleCNS 全图。运动和生理仍是实测接触与局部模型的组合。CPU 可运行。
+
+[当前版 44 场一分钟复测](results/unified/radial/LIVING.md)里，56 只次均存活。墙后取食 4/4，均走过去。低储能开阔地复飞 4/4，饱足开阔地起飞 0/4。口渴独处时 3/4 喝到水，有同伴时 1/4。[动态物体](results/unified/radial/BODY.md)仅 2/39 有短暂飞行，仍未复现实蝇快速逃逸。另有[视觉测量、断路与论文](results/unified/radial/)和[重做说明](radial/README.md)。
+
+### 早期版本的对应实验
+
+[27 场景版留存的受精卵](https://megagimen.github.io/Cyber-Fruitfly/contact.html?scene=deposited) · [开阔地，饱足](https://megagimen.github.io/Cyber-Fruitfly/contact.html?scene=openFed) · [双亲和子代记录](results/unified/contact/LIFE.md)
 
 点击「启动」。分养时没有成虫，发育时钟会快进。新成虫出现后恢复 10 ms 步长。卵来自 75 分钟果园试验的第 61 分 26 秒。双亲都活到观察结束，但均未摄入或持续离地。分养子代在模型中羽化后 30 秒内吞入 5.11 nL 果汁。
 
-[饥饿果园](https://megagimen.github.io/Cyber-Fruitfly/?scene=hungry) · [口渴果园](https://megagimen.github.io/Cyber-Fruitfly/?scene=thirst) · [墙后果实](https://megagimen.github.io/Cyber-Fruitfly/?scene=screen) · [开阔地](https://megagimen.github.io/Cyber-Fruitfly/?scene=open)
+[饥饿果园](https://megagimen.github.io/Cyber-Fruitfly/contact.html?scene=hungry) · [口渴果园](https://megagimen.github.io/Cyber-Fruitfly/contact.html?scene=thirst) · [墙后果实](https://megagimen.github.io/Cyber-Fruitfly/contact.html?scene=screen) · [开阔地](https://megagimen.github.io/Cyber-Fruitfly/contact.html?scene=open)
 
-[44 场复测](results/unified/contact/RESOURCES.md)中，饥饿雄蝇 4/4 吃到果汁。口渴雄蝇单只时 4/4 喝水，有同伴时为 1/4。[切断追逐与求偶支路](results/unified/contact/CHOICE.md)后，不同种子反应不同。开阔地储能 0.49 的 4 只都曾复飞，0.89 的 4 只均未持续离地。详见[逐步检查](results/unified/contact/LIFT.md)。每场 60 模拟秒。
+[体表接触版的 44 场复测](results/unified/contact/RESOURCES.md)中，饥饿雄蝇 4/4 吃到果汁。口渴雄蝇单只时 4/4 喝水，有同伴时为 1/4。[切断追逐与求偶支路](results/unified/contact/CHOICE.md)后，不同种子反应不同。开阔地储能 0.49 的 4 只都曾复飞，0.89 的 4 只均未持续离地。详见[逐步检查](results/unified/contact/LIFT.md)。每场 60 模拟秒。
 
-[雌雄自然体表](https://megagimen.github.io/Cyber-Fruitfly/?scene=scentMF) · [雌蝇增加 cVA](https://megagimen.github.io/Cyber-Fruitfly/?scene=scentAdded) · [双雄自然体表](https://megagimen.github.io/Cyber-Fruitfly/?scene=scentMM) · [双雄去除 cVA](https://megagimen.github.io/Cyber-Fruitfly/?scene=scentBare)
+[雌雄自然体表](https://megagimen.github.io/Cyber-Fruitfly/contact.html?scene=scentMF) · [雌蝇增加 cVA](https://megagimen.github.io/Cyber-Fruitfly/contact.html?scene=scentAdded) · [双雄自然体表](https://megagimen.github.io/Cyber-Fruitfly/contact.html?scene=scentMM) · [双雄去除 cVA](https://megagimen.github.io/Cyber-Fruitfly/contact.html?scene=scentBare)
 
 点击「启动」，选「嗅觉与求偶」，对比同一位置改变同伴体表气味后的鸣唱。在六组独立起点的双雄对照中，断开 v2LN36 到 VA1v 的 761 个真实突触接触后，12 只雄蝇都增加了鸣唱。下游保留局部 P1 和翼肌模型。全图 pC1 在这些试验中未放电。详见[完整结果](results/unified/contact/README.md)与[复算方法](unified/CONTACT.md)。
 
-**[上版三蝇接触复验 A](https://megagimen.github.io/Cyber-Fruitfly/antenna.html?scene=contactA)** · [B](https://megagimen.github.io/Cyber-Fruitfly/antenna.html?scene=contactB) · [C](https://megagimen.github.io/Cyber-Fruitfly/antenna.html?scene=contactC) · [D](https://megagimen.github.io/Cyber-Fruitfly/antenna.html?scene=contactD) · [细胞编号、触碰和断路](results/unified/identity/README.md)
+**[21 场景版三蝇接触复验 A](https://megagimen.github.io/Cyber-Fruitfly/antenna.html?scene=contactA)** · [B](https://megagimen.github.io/Cyber-Fruitfly/antenna.html?scene=contactB) · [C](https://megagimen.github.io/Cyber-Fruitfly/antenna.html?scene=contactC) · [D](https://megagimen.github.io/Cyber-Fruitfly/antenna.html?scene=contactD) · [细胞编号、触碰和断路](results/unified/identity/README.md)
 
 点击「启动」，用「事件」定位雄蝇 1 的 AN05B023a 首次放电。A 组在 1.97 秒窗口记录到该事件。方向键逐帧检查右前足接触和 PPN1 膜电位。四组场景只保存初始位置、朝向和随机状态。C、D 没有出现下游放电。已接入的是候选接触抑制通路，自主扑击仍未复现。
 

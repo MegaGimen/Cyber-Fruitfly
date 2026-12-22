@@ -10,7 +10,7 @@ from optic_source import Cells, cache, graph, write, read
 from malecns_sites import bundle, decode, mmh3, info
 
 
-def postsyn():
+def postsyn(cell_type="LC10a", cell_count=275):
     sh = next(t["sharding"] for t in info["relationships"] if t["id"] == "body_post")
 
     def shard(b):
@@ -22,7 +22,7 @@ def postsyn():
     todo = defaultdict(list)
     with (graph / "nodes.csv").open() as fp:
         for q in csv.DictReader(fp):
-            if q["type"] == "LC10a":
+            if q["type"] == cell_type:
                 b = int(q["bodyId"])
                 todo[shard(b)].append(b)
 
@@ -43,7 +43,7 @@ def postsyn():
             rows.update(x)
             if i % 25 == 0:
                 print("postsynaptic cells", len(rows), flush=True)
-    assert len(rows) == 275
+    assert len(rows) == cell_count
     return rows
 
 

@@ -125,7 +125,12 @@ export function anatomy(data,buffer,lod){
         v+=.60*air*min(1,a.z/.32)*(1-extension)*joint.rest
         if(j==='tibia'&&seg==='T2')v+=.72*a.jump
         if(j==='femur')v+=.68*air*extension
-        if(seg==='T2'&&j==='coxa')v+=a.leg[24+(sign<0?1:0)]*.35
+        if(seg==='T2'&&a.t2){
+          if(j==='coxa_twist')v+=a.t2[sign<0?2:0]
+          if(j==='coxa')v+=a.t2[sign<0?3:1]
+          if(j==='femur')v+=a.t2[sign<0?5:4]
+          if(j==='tibia')v+=a.t2[sign<0?7:6]
+        }else if(seg==='T2'&&j==='coxa')v+=a.leg[24+(sign<0?1:0)]*.35
         if(seg==='T1'&&(j==='coxa'||j==='tibia'))v+=.25*a.hinge
         if(seg==='T1'&&j==='coxa')v+=a.groom*(.8+.22*sin(t*25)*sign)
         if(seg==='T1'&&j==='tibia')v-=a.groom

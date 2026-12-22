@@ -1,0 +1,35 @@
+{
+  "info": {
+    "L": {
+      "counts": {
+        "LPLC2": 864,
+        "T5b": 480,
+        "T5c": 1560,
+        "T5d": 87,
+        "T5a": 510
+      },
+      "total": 132730,
+      "before": 129229,
+      "terms": 1389,
+      "digest": "39f237dab71f36044dadc7de10b3624db8f9658a2bba726524ae174a8d228161"
+    },
+    "R": {
+      "counts": {
+        "LPLC2": 917,
+        "T5c": 2057,
+        "T5a": 707,
+        "T5b": 580,
+        "T5d": 93
+      },
+      "total": 133748,
+      "before": 129394,
+      "terms": 1563,
+      "digest": "1f916735624d736dab78ee14bfe7c280d1c25bf630fa76e5b59bd5902628a45e"
+    }
+  },
+  "photoreceptorUnit": 0.0201797945,
+  "T": 6074,
+  "L": 1781,
+  "direct": 17867,
+  "recurrent": 14465
+}
