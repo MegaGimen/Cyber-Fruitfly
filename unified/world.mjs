@@ -1,0 +1,394 @@
+// One 10 ms neural clock, one muscular integration and one resource ledger.
+// Only initial geometry and body states enter this constructor.
+import { Habitat, target } from '../habitat/world.mjs'
+import { integrate } from '../habitat/facility.mjs'
+import { sense } from '../habitat/sense.mjs'
+import { prepare, contact } from '../habitat/contact.mjs'
+import { collision } from '../habitat/wing-contact.mjs'
+import { heat, ambient, weather } from '../observe/world/weather.mjs'
+import { guard, rhythm } from '../physiology/embodiment.mjs'
+import { daytime } from '../physiology/sleep.mjs'
+import { die } from '../physiology/vital.mjs'
+import { verticalImage } from '../motor/retina.mjs'
+import { mealNL } from '../endocrine/hydration.mjs'
+import { spend } from '../endocrine/reserves.mjs'
+import { ingest } from '../endocrine/feeding.mjs'
+import { mean, clip } from '../motor/connect.mjs'
+import { install } from '../wake/field.mjs'
+import lock from '../wake/registration.json' with { type: 'json' }
+import { halfDirect } from '../dimming/half.mjs'
+import { probe } from '../dimming/contact.mjs'
+import { hit } from '../observe/barriers.mjs'
+import { CourtshipWings } from '../motor/periphery.mjs'
+import { Engagement, ReceptiveBrain, CourtshipFilter } from '../reproduction/engagement.mjs'
+import { LocalCord } from '../reproduction/detachment.mjs'
+import { Ovaries, SeminalStore } from '../reproduction/organs.mjs'
+import { Rejection, Seal, SexCombs } from '../reproduction/coupling.mjs'
+import { CompliantTip, ProbeCircuit } from '../reproduction/burrow/probe.mjs'
+import { clockFor, develop, offspring } from './time.mjs'
+const { sin, cos, hypot, max, min, abs, exp, PI } = Math
+const dt = 0.01,
+  ms = 10
+const defaults = ambient({ temperature: 25, humidity: 60, windX: 0, windY: 0 })
+// The general Brain and the thorax both request these same motor pools.
+// Only integrate each pool once, retaining its output for both consumers.
+function sharedPool(w, cell, name) {
+  const run = cell[name].bind(cell)
+  let tick = -1
+  cell[name] = (...args) => {
+    if (w.steps === tick) return
+    tick = w.steps
+    run(...args)
+  }
+}
+function bind(w, a, initial) {
+  const male = a.sex === 'M'
+  if (!male) a.brain = new ReceptiveBrain(a.brain)
+  const b = a.brain
+  b.memory = { sample: (s, h, cut, seconds) => a.memory.sense(s, seconds, cut) }
+  for (const [obj, k] of [
+    [b.wings, 'thoracic'],
+    [b.legs, 'touchDrive'],
+    [b.legs, 'landingDrive'],
+  ])
+    sharedPool(w, obj, k)
+  a.reproductive = male
+    ? {
+        filter: new CourtshipFilter(),
+        cord: new LocalCord(),
+        engagement: new Engagement(),
+        song: new CourtshipWings(),
+        store: new SeminalStore(),
+      }
+    : {
+        tract: new Ovaries({ ripe: initial.ripe ?? 0, developing: initial.developing ?? [] }),
+        valve: new Rejection(),
+        sensor: new CompliantTip(),
+      }
+  if (!male) {
+    b.banc = new ProbeCircuit()
+    const r = a.reproductive.tract
+    r.receive(initial.sperm ?? 0, initial.fluid ?? 0, w.cut)
+    if (initial.stored) {
+      if (initial.stored > r.free) throw RangeError('sperm ledger')
+      r.free -= initial.stored
+      r.stored += initial.stored
+    }
+    if (initial.uterusAge != null) {
+      if (!r.ripe) throw Error('Mature egg required')
+      r.ripe--
+      r.ovulated++
+      r.uterus = { ovulatedAt: -initial.uterusAge, age: initial.uterusAge, fertilized: false, spermUsed: 0 }
+      if (initial.stored) {
+        r.stored--
+        r.used++
+        Object.assign(r.uterus, { passed: true, fertilized: true, spermUsed: 1 })
+      }
+    }
+  }
+  a.age = initial.age ?? 345600
+  a.lifetime = clockFor(a.sex, a.age, w.draw)
+  a.maturity = a.sex === 'M' ? 172800 : 259200
+  a.socialPressure = 0
+  a.grasp = 0
+  a.stimulus.pixels = []
+}
+function social(w, a, s) {
+  const pixels = s.pixels
+  pixels.length = 0
+  s.elevation = a.elevation
+  s.radius = a.radius
+  s.pressure = a.socialPressure
+  s.touch = max(s.touch, a.grasp)
+  s.sound = s.vibration = 0
+  a.radius.fill(0)
+  let angular = 0
+  for (const b of w.flies) {
+    if (b === a || !b.alive) continue
+    const dx = b.x - a.x,
+      dy = b.y - a.y,
+      dz = b.z - a.z,
+      d = hypot(dx, dy, dz),
+      dist = hypot(dx, dy)
+    s.sound += b.muscle.song * exp(-d / 7)
+    s.vibration += b.muscle.song * exp(-d / 3)
+    s.touch = max(s.touch, clip((3 - d) / 1.28))
+    if (!w.light || d >= 55 || dist < 0.001) continue
+    if (
+      w.boxes.some((box) => {
+        const f = hit(a.x, a.y, dx, dy, box)
+        return f > 0 && f < 1 && a.z + 1.3 + f * dz < box.height
+      })
+    )
+      continue
+    const phi = Math.atan2(dy, dx) - a.yaw,
+      theta = Math.atan2(sin(phi), cos(phi))
+    const half = Math.asin(min(0.97, 1.32 / d)),
+      deg = (half * 180) / PI
+    const elev = (Math.atan2(dz, dist) * 180) / PI
+    for (
+      let j = Math.ceil(((theta - half) * 90) / PI + 89.5);
+      j <= Math.floor(((theta + half) * 90) / PI + 89.5);
+      j++
+    ) {
+      const i = (j + 180) % 180
+      if (!a.radius[i]) pixels.push(i)
+      if (deg > a.radius[i]) {
+        a.radius[i] = deg
+        a.elevation[i] = elev
+      }
+    }
+    angular = max(angular, deg)
+  }
+  const r = a.reproductive
+  const rise = clip((angular - (r.angular ?? angular) - 0.65) / 4.6)
+  r.angular = angular
+  s.near = max(s.near, clip((angular - 4.8) / 5.5))
+  s.expansion = max(s.expansion, rise)
+  s.expandL = max(s.expandL, rise)
+  s.expandR = max(s.expandR, rise)
+  s.texture = s.sweet
+  s.dopamineGain = a.brain.akhr * (1 - a.h.tyramine)
+  s.recovery = 0
+  s.dust = 0
+  s.groomReflex = 0
+}
+function decide(w, a) {
+  const r = a.reproductive,
+    b = a.brain,
+    s = a.stimulus,
+    cut = w.light ? w.cut : w.dark
+  if (r.tract) r.tract.advance(a, dt, cut)
+  else a.h.satiety = max(clip(1 - a.age / a.maturity), r.engagement.report(a.socialPressure, cut, dt))
+  a.mouthSource = sense(w, a, w.env, dt)
+  s.panorama = verticalImage(0, a.panorama, (2 * PI * a.z) / (14 * w.cfg.stripes))
+  social(w, a, s)
+  a.clean.sense(s, cut, dt)
+  s.groomReflex = a.clean.drive
+  a.demand.step(s, a.h, dt, cut)
+  if (r.tract) {
+    Object.assign(s, r.sensor.sense(a, w.substrates, b.banc, r.tract, dt))
+    s.hunger = b.hunger
+    s.alarm = b.alarm
+    b.banc.step(s, a.h, cut, dt)
+  } else r.filter.step(b, r.engagement, s, cut, dt)
+  rhythm(w, a, s, dt)
+  a.thermal.relativeDensity = w.env.rho / 1.28
+  probe(w, a, s, { noLeg: true })
+  a.thorax.feedback(a, s, cut)
+  collision(w, a, dt, cut)
+  a.oral.input(s, cut)
+  b.environment.flight.maintenance.seconds = dt
+  // The shared pursuit and feeding competition in Brain.update also calls
+  // the mushroom body, compass, tarsal CPG and flight circuitry.
+  const u = b.update(s, a.h, cut)
+  a.clean.motor(b, s, cut, dt)
+  a.clean.step(b, s, cut, dt)
+  if (r.tract) {
+    const c = b.banc
+    r.valve.open = c.aperture * clip(a.age / a.maturity)
+    r.valve.pulse = c.envelope
+    r.valve.extension = c.extrusion
+    r.valve.reject.set(c.reject)
+    const egg = r.tract.deposit(a, r.sensor.contact, c.contraction, dt, cut)
+    if (egg) w.lay(a, egg)
+    r.tract.check()
+    a.command = u
+  } else {
+    r.song.update(b, cut)
+    r.cord.step(s.pressure, b.alarm, cut, dt)
+    b.vCrz = r.cord.population
+    b.ssft = r.cord.ssft
+    b.copGABA = r.cord.activity
+    b.release = r.cord.release
+    a.command = {
+      ...u,
+      transfer: b.ssft,
+      release: b.release,
+      grip: r.engagement.update(b, r.song, s, cut, dt),
+    }
+    let rms = 0
+    for (let i = 0; i < 10; i++) rms += r.song.vibration(0.001, a.thermal.wbf) ** 2 / 10
+    a.nextSong = clip(Math.sqrt(rms) * max(r.song.left, r.song.right) * 4.5) * clip(1 - a.body.stroke * 1.6)
+  }
+  const motor = s.capacity * s.wake
+  Object.assign(a.drive, {
+    gait: b.advance * motor,
+    left: b.turnL * motor,
+    right: b.turnR * motor,
+    leg: mean(b.wings.jump) * motor,
+    twitch: b.wings.jump,
+    raise: b.wings.raise,
+    lift: clip(b.wings.tonic) * motor,
+    flow: s.flow,
+    capacity: s.capacity,
+  })
+  a.proboscis += -Math.expm1(-dt / 0.035) * (b.mouth.hinge - a.proboscis)
+  a.probe += -Math.expm1(-dt / 0.12) * (b.mouth.pump * (1 - max(...s.lipTouch)) - a.probe)
+  a.lateral +=
+    -Math.expm1(-dt / 0.12) *
+    (Math.tanh(2 * (s.waterPads[0] + s.tarsal[0] - s.waterPads[1] - s.tarsal[1])) - a.lateral)
+  a.thorax.activate(a, a.drive, dt, cut)
+}
+export class Community extends Habitat {
+  constructor({ flies = [], food = [], boxes = [], substrates = [], brood = [], seed = 4119 }) {
+    super(
+      integrate({
+        seed,
+        flies: [],
+        env: defaults,
+        boxes,
+        food: food.map(({ x, y, ...opts }) => target(x, y, opts)),
+      }),
+    )
+    this.light = 1
+    this.substrates = substrates.map((v, index) => ({ ...v, index }))
+    this.links = []
+    this.brood = []
+    this.offspring = 0
+    this.deposited = 0
+    let k = (seed ^ 0x51a2f347) >>> 0
+    this.draw = () => {
+      k = (Math.imul(k, 1664525) + 1013904223) >>> 0
+      return (k + 0.5) / 4294967296
+    }
+    for (const def of flies) this.emerge(def)
+    for (const def of brood) this.brood.push(offspring(def, this.draw))
+  }
+  emerge(initial) {
+    const a = this.spawn(initial)
+    const list = this.flies
+    this.flies = [a]
+    try {
+      halfDirect(install(this, lock.parameters))
+    } finally {
+      this.flies = list
+    }
+    bind(this, a, initial)
+    for (const other of this.flies) {
+      if (a.sex === other.sex) continue
+      const [male, female] = a.sex === 'M' ? [a, other] : [other, a]
+      this.links.push({ male, female, seal: new Seal(), comb: new SexCombs() })
+    }
+    return a
+  }
+  lay(a, egg) {
+    this.deposited++
+    this.brood.push(offspring({ x: egg.x, y: egg.y, fertilized: egg.fertilized, mother: a.id }, this.draw))
+  }
+  step() {
+    this.steps++
+    this.ms += ms
+    this.t = this.ms / 1000
+    this.light = daytime(this.t)
+    this.env = weather(defaults, this.t)
+    if (this.flies.length > 1) prepare(this, ms)
+    for (const a of this.flies)
+      if (a.alive) {
+        a.age += dt
+        if (a.age >= a.lifetime) {
+          die(this, a, 'age')
+          this.events[0].note = '寿命终点'
+          continue
+        }
+        heat(a, this.env, this.cut, dt, this.food)
+        guard(this, a, dt)
+        if (!a.alive) continue
+        a.endocrine.secrete(a, this.cut, dt)
+        decide(this, a)
+      }
+    const live = this.flies
+    for (const a of live)
+      if (a.alive) {
+        a.muscle.song = a.nextSong ?? 0
+        a.mech.integrate(a, a.drive, this.env, this.limits, this.boxes, dt)
+        if (a.thorax) {
+          a.thorax.observe(this, a, dt)
+          a.stats.flights = a.thorax.air.total
+        } else if (old <= 1 && a.z > 1) a.stats.flights++
+        a.physical.travel = a.speed
+        a.brain.activity = a.mech.limb[4]
+        spend(a, (a.thermal.metabolic * dt) / 4.1, dt)
+        a.life += dt
+        if (a.e <= 0) {
+          die(this, a, 'energy')
+          continue
+        }
+        const f = a.thermal.fluid,
+          pre = f.pure,
+          total = a.foodIntake * mealNL
+        if (!a.vital.coma && a.brain.feeding.batch) {
+          const q = a.mouthSource
+          if (q && a.stimulus.lipTouch[0] + a.stimulus.lipTouch[1] === 0) throw Error('dry transfer')
+          const available = q?.amount
+          ingest(a, q)
+          if (q && available > q.amount) {
+            const j = this.food.indexOf(q)
+            if (j === -1 || (a.thorax && ms !== 10)) throw Error('invalid contact interval @ ' + this.t)
+            a.stats.intakeBySource[j] += (available - q.amount) * mealNL
+            a.stats.firstDraw[j] ??= this.t
+            a.stats.lastDraw[j] = this.t
+          }
+          if (q) a.stats.contacts += dt
+        } else a.intake = 0
+        const water = f.pure - pre,
+          nutrient = a.foodIntake * mealNL - total - water
+        const r = a.stats
+        for (const [name, kind, volume] of [
+          ['water', 'Water', water],
+          ['food', 'Food', nutrient],
+        ])
+          if (volume > 1e-9) {
+            r[name + 'NL'] += volume
+            const list = r[name + 'Meals']
+            let meal = list.at(-1)
+            if (!meal || this.t - meal.last >= 60) list.push((meal = { start: this.t, nL: 0 }))
+            meal.nL += volume
+            meal.last = this.t
+            r['first' + kind] ??= this.t
+            r['last' + kind] = this.t
+          }
+        if (a.sleep.quiet >= 300) r.asleep += dt
+        if (r.wasAsleep && a.sleep.wake > 0.8) {
+          r.awakenings++
+          r.wasAsleep = false
+        }
+        if (a.sleep.quiet >= 300) r.wasAsleep = true
+      }
+    if (live.length > 1) contact(this, dt)
+    const reserved = new Set()
+    for (const a of live) {
+      a.socialPressure = 0
+      a.grasp = 0
+    }
+    for (const l of this.links)
+      if (l.seal.engaged) {
+        reserved.add(l.male)
+        reserved.add(l.female)
+      }
+    for (const { male: m, female: f, seal, comb } of this.links) {
+      if (!m.alive || !f.alive) {
+        seal.engaged = seal.pressure = seal.seal = 0
+        continue
+      }
+      if (!seal.engaged && (reserved.has(m) || reserved.has(f))) continue
+      comb.update(m, f, 0, this.cut, dt)
+      seal.closeAt(m, f, 0, this.cut, dt)
+      if (seal.engaged) {
+        reserved.add(m)
+        reserved.add(f)
+      }
+      for (const a of [m, f]) {
+        a.socialPressure = max(a.socialPressure, seal.pressure)
+        a.grasp = max(a.grasp, comb.grasp)
+      }
+    }
+    this.check()
+    develop(this, dt)
+  }
+  stepUntil(end) {
+    if (end - this.ms < ms) throw RangeError('10 ms clock')
+    this.step()
+    return ms
+  }
+}

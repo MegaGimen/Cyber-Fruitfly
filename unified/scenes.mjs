@@ -1,0 +1,86 @@
+// Only object geometry, stock and body state. All scenes share the same
+// weather, clock, solver, receptor map and default noise stream.
+const male = { sex: 'M', x: -3, y: 0, yaw: 0, energy: 0.89, water: 0.94 }
+const female = { sex: 'F', x: 0, y: 0, yaw: 0, energy: 0.86, water: 0.94, ripe: 3 }
+const apple = { x: 14, y: 8, r: 5.8, units: 15, molarity: 1, protein: 0.7, channel: 0 }
+const pear = { ...apple, x: -22, y: -10, channel: 1 }
+const water = { x: 10, y: -12, r: 5.8, water: true, units: 15 }
+const soil = { x: 0, y: 0, r: 65, compliance: 1, sucrose: 0 }
+const stone = { left: -6, right: -4, bottom: -9, top: 2.5, height: 22 }
+const shared = {
+  food: [apple, pear, water],
+  boxes: [{ ...stone, left: 3, right: 5, top: 3 }],
+  substrates: [soil],
+}
+export const presets = [
+  ['orchard', '果园相遇', { ...shared, flies: [male, female] }],
+  ['hungry', '同一果园 · 饥饿', { ...shared, flies: [{ ...male, energy: 0.3 }, female] }],
+  ['thirst', '同一果园 · 口渴', { ...shared, flies: [{ ...male, water: 0.59 }, female] }],
+  ['court', '近距离相遇', { flies: [male, female], substrates: [soil] }],
+  [
+    'fruit',
+    '气味与取食',
+    {
+      flies: [{ ...male, x: -12, energy: 0.32 }],
+      food: [{ ...apple, x: 0, y: 1 }, water],
+      substrates: [soil],
+    },
+  ],
+  [
+    'pool',
+    '水源与果汁',
+    {
+      flies: [{ ...male, x: -3, y: 0, water: 0.6 }],
+      food: [{ ...water, x: 3, y: 0 }, pear],
+      substrates: [soil],
+    },
+  ],
+  [
+    'screen',
+    '墙后的果实',
+    {
+      flies: [{ ...male, x: -12, energy: 0.32 }],
+      food: [{ ...apple, x: 6, y: 3.2 }, water],
+      boxes: [stone],
+      substrates: [soil],
+    },
+  ],
+  ['open', '开阔地', { flies: [{ ...male, x: -12, energy: 0.49 }], substrates: [soil] }],
+  [
+    'lay',
+    '产卵场 · 已交配',
+    {
+      flies: [{ ...female, sperm: 800, fluid: 1, uterusAge: 930, stored: 800 }],
+      food: [apple, water],
+      substrates: [soil],
+    },
+  ],
+  [
+    'brood',
+    '新一代 · 发育后期',
+    {
+      flies: [],
+      food: [apple, pear, water],
+      substrates: [soil],
+      brood: [
+        ...[-15, -9, -3, 3, 9, 15].map((x) => ({ x, y: 0, stage: 4, elapsed: 108 * 3600 - 12 })),
+        { x: 0, y: 6, stage: 0, elapsed: 24 * 3600 - 8 },
+      ],
+    },
+  ],
+  [
+    'nursery',
+    '从卵开始',
+    {
+      flies: [],
+      food: [apple, pear, water],
+      substrates: [soil],
+      brood: [-8, -4, 0, 4, 8].map((x, i) => ({ x, y: i % 2 ? 3 : -3, stage: 0 })),
+    },
+  ],
+]
+export function setup(id) {
+  const item = presets.find((v) => v[0] === id)
+  if (!item) throw new Error('unknown release')
+  return structuredClone(item[2])
+}
