@@ -51,7 +51,9 @@ export function offspring(
     stage: fertilized ? stage : 6,
     elapsed,
     span: fertilized ? (span ?? duration(stage, draw, elapsed)) : 0,
-    age: 0,
+    // A transferred egg's entire chronological age is known. Later-stage
+    // snapshots have no observed durations for the preceding stages.
+    age: stage === 0 ? elapsed : 0,
     history: [],
   }
 }

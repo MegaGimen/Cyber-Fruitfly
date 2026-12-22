@@ -1,5 +1,7 @@
 # 数字果蝇自主生存追踪清单
 
+**新体表回路的 75 分钟实验与配对干预已结束**。[一对成虫](results/unified/contact/LIFE.md)均存活，4,000 个模型精子完成转移，一枚卵受精并在 3,686.05 秒产下。双亲全程没有进食、饮水或持续飞行。[独立分养](https://megagimen.github.io/Cyber-Fruitfly/?scene=deposited)产生一只雄性子代，前 30 秒摄入果汁 5.11 nL。另有[两个窗口各 28 场](results/unified/contact/CHOICE.md)，窗口共享初态，不是 56 个独立起点。完整组 1/4 喝到水，断追逐的 4/4，断嗅觉传入的 0/4。保留 G2 未通过。
+
 **同场补给和复飞受初态影响**。[5c46765，四个旧种子各 11 场](results/unified/contact/RESOURCES.md)，每场 60 秒。3/4 有同伴的口渴雄蝇全程没有碰水。墙后果实 4/4 从墙侧绕行并吞咽，越过墙中线时均在地面。开阔地饱足 0/4 和较低储能 4/4 持续离地。[翼肌和候选下行群](results/unified/contact/LIFT.md)复查支持继续追查启动门槛。这里没有重新通过 B2、B3、B4 或 G2。[配对干预](results/unified/contact/CHOICE.md)只用于定位竞争通路。
 
 **体表化学与鸣唱已有局部闭环**。[48 场新初态](results/unified/contact/README.md)中，切断 v2LN36 到 VA1v_adPN 的投射后，双雄组 12 只雄蝇的鸣唱均增加。雌雄组给雌性增加 cVA 后，6 只雄蝇鸣唱均减少。保留 cVA 并断开同一投射，6 只均增加。所有短窗没有接合。下游仍为局部回路，[五节足部输入](results/unified/contact/PHYSICAL.md)在实测参考强度下未令全图 pC1 放电。口渴果园 4119 前 4.5 秒从旧版饮水 4.64 nL 变为零。新证据没有改变 G2 的验收状态。

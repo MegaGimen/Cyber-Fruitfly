@@ -277,7 +277,164 @@ VA1v_adPN 沉默与阻断 Or47b 后，{ok}/4 组有相同的两只成虫位置�
 
 12 秒内 4119 仅关局部 P1 时喝到水，另三个种子反而仅关两组追逐输出就有摄入。这些方向并不一致。原始 60 秒试验的 271723 第一次吞水在 14.73 秒，超过短窗。不能由一次干预得出实蝇口渴时必然压低求偶，或用摄入率决定哪些通路该永久删除。
 """
+    if minute:
+        s += """
+**完整一分钟。** 28 场的初始 12 秒与短窗逐采样相符。完整条件 1/4 实际摄入。仅关闭局部 P1 后为 3/4，仅关闭局部追逐为 4/4，同时关闭两者为 3/4。VA1v_adPN 沉默与阻断 Or47b 均为 0/4。有同伴条件下，追逐和转向改变会连带改变下一帧的湿度、气味和接触。不能用移除追逐后的改善宣称已解决同场竞争。早期完整组 271723 到第 14.73 秒才喝到水，表明短窗中没有事件只能说明观察截止前没有发生。
+"""
     save("CHOICE.md", s)
+
+
+def life():
+    from chemical_report import folder
+
+    q = read("life")
+    check_numeric(q)
+    r = read("prefix_840")
+    h = q["history"]
+    assert q["complete"] and q["seed"] == 4119 and q["surfaceError"] < 1e-6
+    assert [t["ms"] for t in h] == list(range(0, 4501, 250)) + list(
+        range(10000, 4500001, 10000)
+    )
+    assert not r["complete"] and r["history"] == h[:103]
+    assert r["history"][-1]["ms"] == 840000
+    assert r["events"] == [v for v in q["events"] if v["at"] <= 840]
+    assert not r["eggs"] and q["referenceHz"] == r["referenceHz"]
+    prefix = hashlib.sha256((folder / "prefix_840.json").read_bytes()).hexdigest()
+    assert prefix == "3a87f3f1dece478c5052554723f5b85a7ceb0b12d47afcf5733e919dddf34874"
+    ref = resources()[0]
+    for t in h:
+        assert len(t["flies"]) == 2 and t["error"] < 1e-5
+        assert t["got"] == sum(t[k] for k in ("free", "stored", "lost", "used"))
+        assert 0 <= t["stored"] <= 1000 and 0 <= t["got"] <= 4000
+        a, b = t["flies"]
+        assert abs(a["sent"] - b["deposited"]) < 2e-8
+        assert abs(a["seven"] + a["sent"] - 454) < 3e-8
+        assert abs(b["seven"] + b["lost"] - b["deposited"] - 21.7) < 3e-8
+        if t["ms"] in [4500, 60000]:
+            baseline = next(row for row in ref["history"] if row["ms"] == t["ms"])
+            assert (
+                t["song"] == baseline["tally"]["song"]
+                and t["spouse"] == baseline["tally"]["engaged"]
+            )
+            assert (
+                t["p1"] == baseline["p1"]
+                and t["spikes"]["pC1cluster"] == baseline["spikes"]
+            )
+            for x, y in zip(t["flies"], baseline["flies"]):
+                for field in ["x", "y", "z", "alive", "energy", "water", "landings"]:
+                    assert x[field] == y[field]
+                assert (x["foodNL"], x["waterNL"], x["airborne"]) == (
+                    y["fruit"],
+                    y["drink"],
+                    y["flights"],
+                )
+    for a, b in zip(h, h[1:]):
+        assert all(
+            b[k] >= a[k]
+            for k in [
+                "got",
+                "lost",
+                "used",
+                "laid",
+                "spouse",
+                "tc",
+                "song",
+                "hits",
+                "fluid",
+            ]
+        )
+        assert all(b["spikes"][k] >= a["spikes"][k] for k in a["spikes"])
+    assert all(
+        h[0][k] == 0 for k in ["got", "stored", "free", "lost", "used", "laid", "fluid"]
+    )
+    final = h[-1]
+    assert final["laid"] == len(q["eggs"])
+
+    def onset(key, test=lambda x: x > 0):
+        for prev, current in zip(h, h[1:]):
+            if test(current[key]):
+                return f"({prev['ms']/1000:g}, {current['ms']/1000:g}]"
+        return "未见"
+
+    s = f"""# 同一对成虫的 75 分钟记录
+
+[全程采样与分养](life.json) · [中断时的独立记录](prefix_840.json) · [复算代码](../../../unified/contact_life.mjs) · [60 秒对照](RESOURCES.md)
+
+按 5c46765 的动力学，从普通果园种子 4119 开始。每步 10 ms，成虫连续计算 450,000 步，期间没有重置或救援。75 分钟是观察截止时间。雄蝇本地 P1 和全图 pC1 的计算不同。
+
+## 接合与物质转移
+
+|事件|模拟秒|记录量|
+|---|---:|---:|
+"""
+    for v in q["events"]:
+        s += row(
+            "接合" if v["locked"] else "分离", f"{v['at']:.2f}", f"累计转移 {v['sperm']} 个"
+        )
+    for title, key, unit in [
+        ("首次收到精子", "got", "个"),
+        ("首次入储", "stored", "个"),
+        ("首次消耗精子用于受精", "used", "个"),
+    ]:
+        s += row(title, onset(key), f"截止时 {final[key]} {unit}")
+    for e in q["eggs"]:
+        s += row(
+            "产下受精卵" if e["egg"]["stage"] == 0 else "产下未受精卵", f"{e['at']:.2f}", "1 枚"
+        )
+    s += f"""
+接合和产下由实际发生的物理步记录，圆括号左开、方括号右闭表示相邻两个采样点之间。各步有守恒断言，最终接收 {final['got']} 个，其中游离 {final['free']} 个、储存 {final['stored']} 个、丢失 {final['lost']} 个、用于受精 {final['used']} 个。混合体液转移量为 {final['fluid']:.4f} 个初始剂量。雌蝇外部与体内的 cVA 单独核算，雄蝇转出的 7-T 与雌蝇接收量核对，整场最大体表收支误差 {q['surfaceError']:.3g} ng。
+
+## 截止时的双亲
+
+|个体|存活|能量|体水|摄入果汁 nL|独立饮水 nL|离地|着陆|体表 7-T ng|外部 cVA ng|体内 cVA ng|
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+"""
+    for tag, v in zip(["雄", "雌"], final["flies"]):
+        s += row(
+            tag,
+            "存活" if v["alive"] else v["cause"],
+            *(f"{v[k]:.4f}" for k in ["energy", "water", "foodNL", "waterNL"]),
+            v["airborne"],
+            v["landings"],
+            *(f"{v[k]:.2f}" for k in ["seven", "cvaBody", "cvaInternal"]),
+        )
+    s += f"""
+雄蝇累计鸣唱 {final['song']/100:.2f} 秒。VA1v_adPN 群 {final['spikes']['VA1v_adPN']:,} 次脉冲，v2LN36 两颗共 {final['tc']:,} 次，全图 pC1 的 148 颗合计 {final['spikes']['pC1cluster']:,} 次。不能由真实连接的嗅觉响应推断整个求偶过程都由全图直接发起。也不能由这两只成虫在最初 75 分钟仍有储备推断已经能跨昼夜补给。
+
+## 独立分养
+
+"""
+    for i, e in enumerate(q["eggs"]):
+        egg = e["egg"]
+        assert egg["mother"] == 2 and not egg["history"]
+        assert e["stage"] in (5, 6, 7, 8)
+        if egg["stage"] == 0:
+            assert 18 * 3600 <= egg["span"] <= 24 * 3600
+        assert sum(z["egg"]["stage"] == 0 for z in q["eggs"]) <= final["used"]
+        s += f"""第 {i+1} 枚的位置为 ({egg['x']:.3f}, {egg['y']:.3f}) mm。离开双亲后，保留位置、已抽得的卵期时长、母体编号、绝对时刻，用独立种子 {340171+i} 和苗圃布局分养。
+
+|进入阶段|产下后小时|
+|---|---:|
+"""
+        for v in e["transitions"]:
+            s += row(
+                ["卵", "一龄", "二龄", "三龄", "蛹", "羽化", "未受精", "未孵化", "未羽化"][v["stage"]],
+                f"{v['age']/3600:.3f}",
+            )
+        if e["stage"] == 5:
+            a = e["child"]
+            assert a["elapsed"] > 29.99 and a["error"] < 1e-5
+            s += f"""
+羽化后连续观察 {a['elapsed']:.2f} 秒。子代为{'雄' if a['sex']=='M'else '雌'}性，{'存活'if a['alive']else'死亡'}，起终点位移 {a['distance']:.3f} mm，吞入果汁 {a['food']:.2f} nL、纯水 {a['water']:.2f} nL，离地 {a['air']} 次。
+"""
+    s += f"""
+卵、幼虫和蛹按参考饲养条件的发育分布与存活率推进，没有模拟幼虫爬到果实或逐步消耗食物。落点相同不代表这一环境真实支持发育。分养不计入同箱连续繁殖或 G2。
+
+## 重复核查
+
+最初进程在运行 20 分钟墙钟时间后被外部终止，最后一个完整检查点为模拟第 840 秒。由相同初态从零重跑，检查点逐字节一致，SHA-256 为 `{prefix}`。全程记录保留 {len(h)} 个采样点，前 103 个和接合事件与[中断记录](prefix_840.json)逐一相符。另与 60 秒独立试验核对共同的 4.5 秒和 60 秒采样，包括两只成虫的位置、存活、储备、摄入、离地及雄蝇局部 P1 和全图 pC1。不能把两次相同初态复算当作两对独立动物。
+"""
+    save("LIFE.md", s)
 
 
 if __name__ == "__main__":
@@ -285,3 +442,5 @@ if __name__ == "__main__":
     lift()
     if "--choice" in sys.argv or "--minute" in sys.argv:
         choice("--minute" in sys.argv)
+    if "--life" in sys.argv:
+        life()

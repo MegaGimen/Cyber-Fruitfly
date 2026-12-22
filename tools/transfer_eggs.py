@@ -3,7 +3,9 @@ import json, sys
 from pathlib import Path
 
 repo = Path(__file__).resolve().parents[1]
-source = json.loads((repo / "results/unified/lineage.json").read_text())
+contact = "--contact" in sys.argv
+data = "contact/life.json" if contact else "lineage.json"
+source = json.loads((repo / "results/unified" / data).read_text())
 assert source["complete"] or "--preview" in sys.argv
 eggs = []
 for entry in source["eggs"]:
@@ -18,7 +20,7 @@ for entry in source["eggs"]:
             brood=[birth], seed=340171 + len(eggs), initialMs=round(entry["at"] * 1000)
         )
     )
-out = repo / "unified/founders.json"
+out = repo / "unified" / ("deposited.json" if contact else "founders.json")
 if "--check" in sys.argv:
     assert json.loads(out.read_text()) == eggs
 else:

@@ -82,7 +82,21 @@ python3 tools/leg_oracle.py --integrated --check
 node --max-old-space-size=114 --max-semi-space-size=3 unified/living_assay.mjs
 node --max-old-space-size=104 --max-semi-space-size=2 unified/lift_trace.mjs
 node --max-old-space-size=114 --max-semi-space-size=3 unified/choice_probe.mjs
-python3 tools/living_report.py --choice
+node --max-old-space-size=114 --max-semi-space-size=3 unified/choice_probe.mjs --minute
+python3 tools/living_report.py --minute
 ```
 
 可通过 CYBER_LIVING_PROGRESS 和 CYBER_CHOICE_PROGRESS 设定各自的临时文件。用相同输入重启时加 `--resume` 即可保留已完成的整场。不同版本和不同时长不能共享进度。
+
+## 从双亲到一枚卵
+
+[75 分钟连续试验](../results/unified/contact/LIFE.md)在初次运行时 840 秒后中断，保存的独立检查点为 [prefix_840.json](../results/unified/contact/prefix_840.json)。相同版本从零重跑后每一项都相符。归档的主记录只在完整运行后写入。全量复算和日常测试分别如下。
+
+```bash
+node --max-old-space-size=112 --max-semi-space-size=3 unified/contact_life.mjs
+python3 tools/transfer_eggs.py --contact
+python3 tools/living_report.py --life --minute
+npm run test:contact-life
+```
+
+日常检查只重放起始的 4.5 秒、所有卵的独立发育和子代的头 30 秒，再验证完整记录与中断记录、资源复测的共同部分。双亲场不会自动变成苗圃。在[分养场景](https://megagimen.github.io/Cyber-Fruitfly/?scene=deposited)中只导入当时已知的初态，后续性别、存活、行为和摄入由程序重新计算。分养期间没有双亲，发育期使用参考饲养条件下的分布。

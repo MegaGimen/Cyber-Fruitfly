@@ -1,5 +1,9 @@
 # Cyber-Fruitfly · 数字果蝇观察室
 
+[本次果园产下的卵](https://megagimen.github.io/Cyber-Fruitfly/?scene=deposited) · [开阔地，饱足](https://megagimen.github.io/Cyber-Fruitfly/?scene=openFed) · [双亲和子代记录](results/unified/contact/LIFE.md)
+
+点击「启动」。分养时没有成虫，发育时钟会快进。新成虫出现后恢复 10 ms 步长。卵来自 75 分钟果园试验的第 61 分 26 秒。双亲都活到观察结束，但均未摄入或持续离地。分养子代在模型中羽化后 30 秒内吞入 5.11 nL 果汁。
+
 [饥饿果园](https://megagimen.github.io/Cyber-Fruitfly/?scene=hungry) · [口渴果园](https://megagimen.github.io/Cyber-Fruitfly/?scene=thirst) · [墙后果实](https://megagimen.github.io/Cyber-Fruitfly/?scene=screen) · [开阔地](https://megagimen.github.io/Cyber-Fruitfly/?scene=open)
 
 [44 场复测](results/unified/contact/RESOURCES.md)中，饥饿雄蝇 4/4 吃到果汁。口渴雄蝇单只时 4/4 喝水，有同伴时为 1/4。[切断追逐与求偶支路](results/unified/contact/CHOICE.md)后，不同种子反应不同。开阔地储能 0.49 的 4 只都曾复飞，0.89 的 4 只均未持续离地。详见[逐步检查](results/unified/contact/LIFT.md)。每场 60 模拟秒。

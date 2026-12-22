@@ -1,5 +1,9 @@
 # 同一个世界里的果蝇
 
+[重新观察第 3,686.05 秒产下的那枚卵](https://megagimen.github.io/Cyber-Fruitfly/?scene=deposited) · [原始记录](../results/unified/contact/LIFE.md) · [复测](CONTACT.md#从双亲到一枚卵)
+
+开阔地现在有储能 0.49 与 0.89 两种初态，其他设置相同。同一批 4 个种子里，储能 0.49 时均持续离地并复飞，0.89 时四只均未持续离地。
+
 [同伴仍在场的干预](../results/unified/contact/CHOICE.md) · [同场补给](../results/unified/contact/RESOURCES.md) · [开阔地起飞](../results/unified/contact/LIFT.md) · [复测方法](CONTACT.md#living)
 
 [同伴气味对照](CONTACT.md)使用全图中真实的 VA1v 投射输出接入局部求偶模型。左侧「自身化学量」和足部输入分别来自自身与接触到的体表。右侧分开标注局部 P1 和全图 pC1。复核时保留初态、读数和回放。[当前三蝇接触现场](https://megagimen.github.io/Cyber-Fruitfly/?scene=contactA)

@@ -1,4 +1,5 @@
 import eggs from './founders.json' with { type: 'json' }
+import offspring from './deposited.json' with { type: 'json' }
 // Only object geometry, stock and body state. All scenes share the same
 // weather, clock, solver, receptor map and default noise stream.
 const male = { sex: 'M', x: -3, y: 0, yaw: 0, energy: 0.89, water: 0.94 }
@@ -65,6 +66,12 @@ export const presets = [
     },
   ],
   ['open', '开阔地', { flies: [{ ...male, x: -12, energy: 0.49 }], substrates: [soil] }],
+  ['openFed', '开阔地 · 饱足', { flies: [{ ...male, x: -12 }], substrates: [soil] }],
+  [
+    'deposited',
+    '本次果园 · 受精卵分养',
+    { flies: [], food: [apple, pear, water], substrates: [soil], ...offspring[0] },
+  ],
   [
     'lay',
     '产卵场 · 已交配',
@@ -101,7 +108,7 @@ export const presets = [
 for (const [i, snapshot] of eggs.entries())
   presets.push([
     i ? 'founders' + (i + 1) : 'founders',
-    '果园子代 · 独立分养' + (i ? ' ' + (i + 1) : ''),
+    '早期果园 · 受精卵分养' + (i ? ' ' + (i + 1) : ''),
     { flies: [], food: [apple, pear, water], substrates: [soil], ...snapshot },
   ])
 // Previously specified physical releases. No traces or behavioral labels.

@@ -61,8 +61,11 @@ const liveSites = archive || collect ? [] : await read('contact/scenes')
 const scenes = []
 const conditions = { scentMM: 'intact', scentBare: 'noCVA', scentMF: 'pair', scentAdded: 'pairCVA' }
 const retest = await read('contact/validation')
-const view = archive ? presets.filter(([k]) => !(k in conditions)) : presets
-assert.equal(view.length, archive ? 21 : 25)
+const reproduction = (await read('contact/life')).eggs[0]
+const view = archive
+  ? presets.filter(([k]) => !(k in conditions) && !['deposited', 'openFed'].includes(k))
+  : presets
+assert.equal(view.length, archive ? 21 : 27)
 const antenna = (await read('antenna/local_room')).rows
 const tarsal = await read('identity/tarsal')
 const matched = (await read('identity/rivals')).rows
@@ -100,6 +103,18 @@ for (const [id, label, config] of presets) {
     })
     assert.deepEqual(model, physical)
     assert.equal(initialMs, undefined)
+  } else if (id === 'deposited') {
+    assert.equal(seed, 340171)
+    assert.equal(initialMs, Math.round(reproduction.at * 1000))
+    const { x, y, mother, elapsed, span } = reproduction.egg
+    assert.deepEqual(physical.brood, [
+      { x, y, mother, elapsed, fertilized: reproduction.egg.stage === 0, span },
+    ])
+    assert.deepEqual(physical.flies, [])
+  } else if (id === 'openFed') {
+    const base = setup('open')
+    base.flies[0].energy = setup('orchard').flies[0].energy
+    assert.deepEqual(base, physical)
   } else if (seed != null || initialMs != null) {
     const i = Number(id.slice(8) || 1) - 1
     assert.ok(id.startsWith('founders'))
@@ -194,7 +209,7 @@ for (const [id] of view) {
   const steps =
     !archive && !live && (observed || treatment)
       ? 450
-      : ['nursery', 'founders'].includes(id)
+      : ['nursery', 'founders', 'deposited'].includes(id)
         ? 305
         : live
           ? 1200
@@ -217,6 +232,7 @@ for (const [id] of view) {
               brood: 65,
               lay: 780,
               open: 230,
+              openFed: 450,
             }[id] ?? 12)
   for (let j = 1; j <= steps && !f.done; j++) {
     f = send({ step: 1 })
@@ -312,12 +328,17 @@ for (const [id] of view) {
       }
     }
   }
-  if (id === 'founders') {
+  if (id === 'founders' || id === 'deposited') {
     const egg = setup(id).brood[0]
     assert.equal(model.frames[0].brood[0].span, egg.span)
     assert.ok(f.brood.every((q) => q.stage >= 5) || f.live)
     const birth = model.frames.find((q) => q?.live)
     if (birth) assert.ok(birth.ms > 18 * 3600 * 1000)
+    if (id === 'deposited') {
+      assert.equal(birth.ms, Math.round(reproduction.birthTime * 1000))
+      assert.equal(birth.flies[0].pose.sex, reproduction.child.sex)
+      assert.deepEqual(model.w.brood[0].history, reproduction.transitions)
+    }
   }
   if (['rivals', 'familiar', 'trio'].includes(id) || id.startsWith('contact')) {
     if (!archive) {
