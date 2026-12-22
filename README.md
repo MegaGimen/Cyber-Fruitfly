@@ -1,5 +1,9 @@
 # Cyber-Fruitfly · 数字果蝇观察室
 
+[饥饿果园](https://megagimen.github.io/Cyber-Fruitfly/?scene=hungry) · [口渴果园](https://megagimen.github.io/Cyber-Fruitfly/?scene=thirst) · [墙后果实](https://megagimen.github.io/Cyber-Fruitfly/?scene=screen) · [开阔地](https://megagimen.github.io/Cyber-Fruitfly/?scene=open)
+
+[44 场复测](results/unified/contact/RESOURCES.md)中，饥饿雄蝇 4/4 吃到果汁。口渴雄蝇单只时 4/4 喝水，有同伴时为 1/4。[切断追逐与求偶支路](results/unified/contact/CHOICE.md)后，不同种子反应不同。开阔地储能 0.49 的 4 只都曾复飞，0.89 的 4 只均未持续离地。详见[逐步检查](results/unified/contact/LIFT.md)。每场 60 模拟秒。
+
 [雌雄自然体表](https://megagimen.github.io/Cyber-Fruitfly/?scene=scentMF) · [雌蝇增加 cVA](https://megagimen.github.io/Cyber-Fruitfly/?scene=scentAdded) · [双雄自然体表](https://megagimen.github.io/Cyber-Fruitfly/?scene=scentMM) · [双雄去除 cVA](https://megagimen.github.io/Cyber-Fruitfly/?scene=scentBare)
 
 点击「启动」，选「嗅觉与求偶」，对比同一位置改变同伴体表气味后的鸣唱。在六组独立起点的双雄对照中，断开 v2LN36 到 VA1v 的 761 个真实突触接触后，12 只雄蝇都增加了鸣唱。下游保留局部 P1 和翼肌模型。全图 pC1 在这些试验中未放电。详见[完整结果](results/unified/contact/README.md)与[复算方法](unified/CONTACT.md)。

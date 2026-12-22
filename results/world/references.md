@@ -44,7 +44,7 @@
 | 3.2 | 巨纤维时序 | [A spike-timing mechanism for action selection](https://doi.org/10.1038/nn.3741) | von Reyn CR · 2014 · Nature Neuroscience |
 | 3.2 | 连接梯度研究 | [Synaptic gradients transform object location to action](https://doi.org/10.1038/s41586-022-05562-8) | Dombrovski M · 2023 · Nature |
 | 3.2 | AN08B098 的轴突调节 | [The Drosophila connectome reveals axo-axonic synapses on descending neurons](https://doi.org/10.1016/j.isci.2026.115624) | Ceballos C · 2026 · iScience |
-| 3.2、9.1 | 神经索投射分析 | [Organization of circuits linking descending input to motor output in the Drosophila Male Adult Nerve Cord connectome](https://doi.org/10.7554/eLife.96084) | Cheong HSJ · 2026 · eLife |
+| 3.2、9.1、9.133 | 神经索投射分析 | [Organization of circuits linking descending input to motor output in the Drosophila Male Adult Nerve Cord connectome](https://doi.org/10.7554/eLife.96084) | Cheong HSJ · 2026 · eLife |
 | 3.2、9.23、9.44 | DNg02 研究 | [A population of descending neurons that regulates the flight motor of Drosophila](https://doi.org/10.1016/j.cub.2022.01.008) | Namiki S · 2022 · Current Biology |
 | 3.2 | 飞行状态研究 | [Organization of an ascending circuit that conveys flight motor state in Drosophila](https://doi.org/10.1016/j.cub.2024.01.071) | Cheong HSJ · 2024 · Current Biology |
 
@@ -112,7 +112,7 @@
 | 5.2、9.1、9.91 | 饥饿相关运动 | [Regulation of starvation-induced hyperactivity by insulin and glucagon signaling in adult Drosophila](https://doi.org/10.7554/eLife.15693) | Yu Y · 2016 · eLife |
 | 5.2、9.10、9.11、9.46、9.109 | ISN 与 BiT | [Hunger- and thirst-sensing neurons modulate a neuroendocrine network to coordinate sugar and water ingestion](https://doi.org/10.7554/elife.88143) | González Segarra AJ · 2023 · eLife |
 | 5.2 | 膳食氨基酸与 AKH | [Dietary amino acids promote glucagon-like hormone release to generate global calcium waves in adipose tissues in Drosophila](https://doi.org/10.1038/s41467-024-55371-y) | Ahmad M · 2025 · Nature Communications |
-| 5.2 | Cheriyamkunnel 等，图 3M | [A neuronal mechanism controlling the choice between feeding and sexual behaviors in Drosophila](https://doi.org/10.1016/j.cub.2021.07.029) | Cheriyamkunnel SJ · 2021 · Current Biology |
+| 5.2、9.132 | Cheriyamkunnel 等，图 3M | [A neuronal mechanism controlling the choice between feeding and sexual behaviors in Drosophila](https://doi.org/10.1016/j.cub.2021.07.029) | Cheriyamkunnel SJ · 2021 · Current Biology |
 | 5.2、9.11 | 氨基酸诱发肠源 Dh31 | [A nutrient-specific gut hormone arbitrates between courtship and feeding](https://doi.org/10.1038/s41586-022-04408-7) | Lin HH · 2022 · Nature |
 | 5.2、9.5、9.12 | Piezo 饱腹通路 | [Visceral Mechano-sensing Neurons Control Drosophila Feeding by Using Piezo as a Sensor](https://doi.org/10.1016/j.neuron.2020.08.017) | Wang P · 2020 · Neuron |
 | 5.2 | Gr43a 果糖检测 | [A fructose receptor functions as a nutrient sensor in the Drosophila brain](https://doi.org/10.1016/j.cell.2012.10.024) | Miyamoto T · 2012 · Cell |
@@ -175,7 +175,7 @@
 
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
-| 9.1 | Card 与 Dickinson 的自由飞行实验 | [Performance trade-offs in the flight initiation ofDrosophila](https://doi.org/10.1242/jeb.012682) | Card G · 2008 · Journal of Experimental Biology |
+| 9.1、9.133 | Card 与 Dickinson 的自由飞行实验 | [Performance trade-offs in the flight initiation ofDrosophila](https://doi.org/10.1242/jeb.012682) | Card G · 2008 · Journal of Experimental Biology |
 | 9.1、9.83 | 气味风洞研究 | [Gene Regulation and Species-Specific Evolution of Free Flight Odor Tracking in Drosophila](https://doi.org/10.1093/molbev/msx241) | Houot B · 2017 · Molecular Biology and Evolution |
 | 9.1、9.71 | 章鱼胺和酪胺操纵 | [Flight initiation and maintenance deficits in flies with genetically altered biogenic amine levels](https://doi.org/10.1523/JNEUROSCI.2704-07.2007) | Brembs B · 2007 · J Neurosci |
 | 9.1、9.6 | 持续飞行实验 | [Extended Flight Bouts Require Disinhibition from GABAergic Mushroom Body Neurons](https://doi.org/10.1016/j.cub.2018.11.070) | Manjila SB · 2019 · Current Biology |
@@ -212,7 +212,7 @@
 | 9.4 | 热偏好研究 | [Evolution of temperature preference in flies of the genus Drosophila](https://doi.org/10.1038/s41586-025-08682-z) | Capek M · 2025 · Nature |
 | 9.4 | 温湿感觉连接图 | [Connectomics Analysis Reveals First-, Second-, and Third-Order Thermosensory and Hygrosensory Neurons in the Adult Drosophila Brain](https://doi.org/10.1016/j.cub.2020.06.028) | Marin EC · 2020 · Current Biology |
 | 9.4 | 干湿感受器研究 | [Ionotropic Receptor-dependent moist and dry cells control hygrosensation in Drosophila](https://doi.org/10.7554/elife.26654) | Knecht ZA · 2017 · eLife |
-| 9.4、9.10 | 缺水状态依赖的感受调制 | [Thirst-driven hygrosensory suppression promotes water seeking in Drosophila](https://doi.org/10.1073/pnas.2404454121) | Chu LA · 2024 · PNAS |
+| 9.4、9.10、9.132 | 缺水状态依赖的感受调制 | [Thirst-driven hygrosensory suppression promotes water seeking in Drosophila](https://doi.org/10.1073/pnas.2404454121) | Chu LA · 2024 · PNAS |
 | 9.4 | 成虫热趋避实验 | [Robustness and plasticity in Drosophila heat avoidance](https://doi.org/10.1038/s41467-021-22322-w) | Simões JM · 2021 · Nature Communications |
 | 9.4 | 快速温变实验 | [Rapid threat assessment in the Drosophila thermosensory system](https://doi.org/10.1038/s41467-023-42864-5) | Jouandet GC · 2023 · Nature Communications |
 | 9.4 | 2026 年的成虫群体分析 | [A quantitative framework dissects collective heat avoidance in Drosophila melanogaster](https://doi.org/10.7554/eLife.108515) | Moradi Z · 2026 · eLife |
@@ -294,7 +294,7 @@
 
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
-| 9.12 | Landayan 等，图 1 | [Thirst interneurons that promote water seeking and limit feeding behavior in Drosophila](https://doi.org/10.7554/elife.66286) | Landayan D · 2021 · Elife |
+| 9.12、9.132 | Landayan 等，图 1 | [Thirst interneurons that promote water seeking and limit feeding behavior in Drosophila](https://doi.org/10.7554/elife.66286) | Landayan D · 2021 · Elife |
 | 9.12、9.24 | 水奖赏实验 | [Neural correlates of water reward in thirsty Drosophila](https://doi.org/10.1038/nn.3827) | Lin S · 2014 · Nat Neurosci |
 | 9.12 | 行为优先级随情境改变 | [Behavior choices amongst grooming, feeding and courting in Drosophila show contextual flexibility, not an absolute hierarchy of needs](https://doi.org/10.1242/jeb.250826) | Ladd CE · 2025 · J Exp Biol |
 

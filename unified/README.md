@@ -1,5 +1,7 @@
 # 同一个世界里的果蝇
 
+[同伴仍在场的干预](../results/unified/contact/CHOICE.md) · [同场补给](../results/unified/contact/RESOURCES.md) · [开阔地起飞](../results/unified/contact/LIFT.md) · [复测方法](CONTACT.md#living)
+
 [同伴气味对照](CONTACT.md)使用全图中真实的 VA1v 投射输出接入局部求偶模型。左侧「自身化学量」和足部输入分别来自自身与接触到的体表。右侧分开标注局部 P1 和全图 pC1。复核时保留初态、读数和回放。[当前三蝇接触现场](https://megagimen.github.io/Cyber-Fruitfly/?scene=contactA)
 
 [上版三蝇接触现场](https://megagimen.github.io/Cyber-Fruitfly/antenna.html?scene=contactA) · [新版细胞与接触记录](../results/unified/identity/README.md) · [复算方式](IDENTITY.md)。右侧「神经活动」可以切换常规读数、社交脉冲和帧末群体平均电位。只有雄性接入 MaleCNS 社交分支。雌性仍显示局部模型读数。

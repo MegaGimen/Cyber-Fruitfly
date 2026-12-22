@@ -71,3 +71,18 @@ python3 tools/leg_oracle.py --integrated --check
 ```
 
 体表量来源是两篇研究里的 Canton-S 均值。换算假设、图表误差、外周记录与模拟中央放电之间的差异见[身体与受器](../results/unified/contact/PHYSICAL.md)。同一只雄蝇内的化合物和两个本体间的材料分别记账。检测到目标的位置、受器活动和转向或鸣唱事件需分别看待。
+
+<a id="living"></a>
+
+## 补给、追逐和复飞的同场复测
+
+[场景和干预约定](living-plan.md)沿用历史种子。结果分别为[摄入和墙体绕行](../results/unified/contact/RESOURCES.md)、[飞行动力](../results/unified/contact/LIFT.md)、[神经干预](../results/unified/contact/CHOICE.md)。日常核对使用 `npm run test:living`，重放一部分短窗与两场完整开阔地，另核对所有记录的时长、抽样、范围和跨表一致性。全量重算在独立副本执行以下命令。
+
+```bash
+node --max-old-space-size=114 --max-semi-space-size=3 unified/living_assay.mjs
+node --max-old-space-size=104 --max-semi-space-size=2 unified/lift_trace.mjs
+node --max-old-space-size=114 --max-semi-space-size=3 unified/choice_probe.mjs
+python3 tools/living_report.py --choice
+```
+
+可通过 CYBER_LIVING_PROGRESS 和 CYBER_CHOICE_PROGRESS 设定各自的临时文件。用相同输入重启时加 `--resume` 即可保留已完成的整场。不同版本和不同时长不能共享进度。
