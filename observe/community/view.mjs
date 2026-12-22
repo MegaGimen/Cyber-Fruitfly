@@ -159,7 +159,7 @@ export function viewer(canvas, assets, mesh, lod) {
       for (const p of frame.flies[index]?.sites ?? []) {
         c.beginPath()
         c.arc(p.x, p.y, 4 / k, 0, 2 * PI)
-        c.fillStyle = '#ffa114'
+        c.fillStyle = p.hd > 0 ? '#227de1' : '#ffa114'
         c.fill()
         c.strokeStyle = '#492d00'
         c.stroke()
@@ -281,6 +281,7 @@ export function viewer(canvas, assets, mesh, lod) {
       }
       const m = touchMarks[i]
       m.visible = true
+      m.material.color.setHex(p.hd > 0 ? 0x227de1 : 0xffa114)
       m.position.set(p.x, p.y, p.z)
       m.scale.setScalar(max(0.03, 4 / k))
     }

@@ -123,6 +123,23 @@ for (const [i, settings] of contactStarts.entries()) {
   const key = 'ABCD'[i]
   presets.push(['contact' + key, '三蝇接触 · ' + key, trioRelease(...settings)])
 }
+// First predeclared holdout, no sensory cuts or model parameters. Only
+// the initial amount on the surface changes within either matched pair.
+for (const [id, label, sex, first, second] of [
+  ['scentMM', '双雄 · 自然体表', 'M', 90, 90],
+  ['scentBare', '双雄 · 去除 cVA', 'M', 0, 0],
+  ['scentMF', '雌雄 · 自然体表', 'F', 90, 0],
+  ['scentAdded', '雌雄 · 雌蝇增加 cVA', 'F', 90, 90],
+]) {
+  const flies = rivals.map((b, i) => ({
+    ...b,
+    x: ((i ? 1 : -1) * 3.5) / 2,
+    yaw: b.yaw + 0.17,
+    sex: i ? sex : b.sex,
+    surfaceCVA: i ? second : first,
+  }))
+  presets.push([id, label, { seed: 131887, flies, food: patch, substrates: [soil] }])
+}
 export function setup(id) {
   const item = presets.find((v) => v[0] === id)
   if (!item) throw new Error('unknown release')

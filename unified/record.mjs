@@ -19,6 +19,16 @@ function snapshot(a) {
     alive: a.alive,
     reason: a.vital.cause,
     nativeSpikes: { ...a.rival.sum },
+    tc: a.rival.counts.v2LN36 ?? 0,
+    surface: [
+      a.coat.sevenNg ?? 0,
+      a.coat.hdNg ?? 0,
+      (a.coat.cvaSurface ?? 0) + (a.coat.outsideNg ?? 0),
+      a.coat.tractNg ?? 0,
+    ],
+    relay: a.scentRelay
+      ? { input: b.chem, mean: (a.scentRelay.rates.reduce((t, x) => t + x, 0) * a.scentRelay.reference) / 8 }
+      : null,
     sites: a.alive && s.sites ? s.sites.slice() : [],
     voltage: a.rival.core
       ? signals.map(([key, , n]) => groups[key].reduce((v, i) => v + membrane(a.rival.core, i), 0) / n)
@@ -35,7 +45,8 @@ function snapshot(a) {
       a.maturation.jh ?? a.maturation.e20,
       (a.rival.nose.left ?? 0) / 50,
       (a.rival.nose.right ?? 0) / 50,
-      a.stimulus.tricosene ?? 0,
+      s.ppkSeven ? max(...s.ppkSeven) : (s.tricosene ?? 0),
+      s.hd ? max(...s.hd) : 0,
     ],
     neural: [
       b.hunger,
@@ -169,14 +180,37 @@ export class Record {
         continue
       }
       if (!a.alive && b.alive) event(name + ' 生命结束')
-      for (const site of a.sites)
-        if (!b.sites.some((q) => q.leg === site.leg)) event(name + ' ' + feet[site.leg] + ' 接触 7-T', i)
+      if (a.tc && !this.tcSeen?.has(a.id)) {
+        this.tcSeen ??= new Set()
+        this.tcSeen.add(a.id)
+        event(name + ' v2LN36 首次放电', i)
+      }
+      const touches = new Set()
+      for (const site of a.sites) {
+        const code = site.leg + '-' + site.donor
+        if (touches.has(code)) continue
+        touches.add(code)
+        if (!b.sites.some((q) => q.leg === site.leg && q.donor === site.donor)) {
+          const chemistry = [site.seven > 0 ? '7-T' : '', site.hd > 0 ? '7,11-HD' : '']
+            .filter(Boolean)
+            .join('、')
+          event(name + ' ' + feet[site.leg] + ' 接触 ' + chemistry + ' · 来源 ' + site.donor, i)
+        }
+      }
       for (const side of ['L', 'R']) {
         const key = 'il3LN6_' + side
         if (a.nativeSpikes[key] && !b.nativeSpikes[key])
           event(name + ' il3LN6 ' + (side === 'L' ? '左' : '右') + '侧首次局部输出', i)
       }
       for (const key of [
+        'VA1v_adPN',
+        'F',
+        'M',
+        'AN09B017e',
+        'AN09B017f',
+        'AN09B017g',
+        'mAL',
+        'pC1cluster',
         'LgAG1',
         'AN05B023a',
         'AN05B102a',
@@ -197,7 +231,7 @@ export class Record {
       if (a.asleep && !b.asleep) event(name + ' 连续静息达到 5 分钟')
       if (a.written && !b.written) event(name + ' 首次更新气味记忆')
       if (a.pose.song > 0.2 && b.pose.song <= 0.2 && this.log.every((e) => e.label !== name + ' 鸣唱'))
-        event(name + ' 鸣唱')
+        event(name + ' 鸣唱', i)
       if (a.pose.sex === 'F') {
         if (a.received && !b.received) event(name + ' 开始接收精子')
         if (a.used > b.used) event(name + ' 受精')

@@ -1,6 +1,10 @@
 # Cyber-Fruitfly · 数字果蝇观察室
 
-**[三蝇接触复验 A](https://megagimen.github.io/Cyber-Fruitfly/?scene=contactA)** · [B](https://megagimen.github.io/Cyber-Fruitfly/?scene=contactB) · [C](https://megagimen.github.io/Cyber-Fruitfly/?scene=contactC) · [D](https://megagimen.github.io/Cyber-Fruitfly/?scene=contactD) · [细胞编号、触碰和断路](results/unified/identity/README.md)
+[雌雄自然体表](https://megagimen.github.io/Cyber-Fruitfly/?scene=scentMF) · [雌蝇增加 cVA](https://megagimen.github.io/Cyber-Fruitfly/?scene=scentAdded) · [双雄自然体表](https://megagimen.github.io/Cyber-Fruitfly/?scene=scentMM) · [双雄去除 cVA](https://megagimen.github.io/Cyber-Fruitfly/?scene=scentBare)
+
+点击「启动」，选「嗅觉与求偶」，对比同一位置改变同伴体表气味后的鸣唱。在六组独立起点的双雄对照中，断开 v2LN36 到 VA1v 的 761 个真实突触接触后，12 只雄蝇都增加了鸣唱。下游保留局部 P1 和翼肌模型。全图 pC1 在这些试验中未放电。详见[完整结果](results/unified/contact/README.md)与[复算方法](unified/CONTACT.md)。
+
+**[上版三蝇接触复验 A](https://megagimen.github.io/Cyber-Fruitfly/antenna.html?scene=contactA)** · [B](https://megagimen.github.io/Cyber-Fruitfly/antenna.html?scene=contactB) · [C](https://megagimen.github.io/Cyber-Fruitfly/antenna.html?scene=contactC) · [D](https://megagimen.github.io/Cyber-Fruitfly/antenna.html?scene=contactD) · [细胞编号、触碰和断路](results/unified/identity/README.md)
 
 点击「启动」，用「事件」定位雄蝇 1 的 AN05B023a 首次放电。A 组在 1.97 秒窗口记录到该事件。方向键逐帧检查右前足接触和 PPN1 膜电位。四组场景只保存初始位置、朝向和随机状态。C、D 没有出现下游放电。已接入的是候选接触抑制通路，自主扑击仍未复现。
 
@@ -10,11 +14,11 @@
 
 [果园子代分养](https://megagimen.github.io/Cyber-Fruitfly/?scene=founders) · [双雄](https://megagimen.github.io/Cyber-Fruitfly/?scene=rivals) · [历史暴露对照（暂无慢适应）](https://megagimen.github.io/Cyber-Fruitfly/?scene=familiar) · [两雄一雌](https://megagimen.github.io/Cyber-Fruitfly/?scene=trio) · [旧版生活史与失败记录](results/unified/social/README.md)
 
-「果园子代」从本轮长时实验中亲代实际产下的受精卵开始，按启动后现场计算发育。卵期、幼虫和蛹使用统计模型，首只成虫羽化后恢复 10 ms 神经步长。分养不等同于亲代和子代连续共同生活。主果园的长期复飞和多需求补水仍待解决。
+「果园子代」从早期长时实验中亲代实际产下的受精卵开始，按启动后现场计算发育。卵期、幼虫和蛹使用统计模型，首只成虫羽化后恢复 10 ms 神经步长。分养不等同于亲代和子代连续共同生活。主果园的长期复飞和多需求补水仍待解决。
 
 [雄蝇羽化 4 小时](https://megagimen.github.io/Cyber-Fruitfly/?scene=youngM) · [雌蝇羽化 36 小时](https://megagimen.github.io/Cyber-Fruitfly/?scene=youngF) · [性成熟对照](results/unified/maturation.md)。按启动后切换到对应个体，左侧查看发育激素，右侧查看相关神经读数。
 
-**[打开统一观察室](https://megagimen.github.io/Cyber-Fruitfly/)**，选一个初态，按「启动」。21 个场景共用同一套身体与神经计算。前三项只改变雄蝇的能量或体水。可查看[操作与模型边界](unified/README.md)、[同场 75 分钟及对照实测](results/unified/README.md)和[发育与寿命依据](essay.md#community)。下面保留各阶段的独立实验和[旧版观察室](https://megagimen.github.io/Cyber-Fruitfly/classic.html)。
+**[打开统一观察室](https://megagimen.github.io/Cyber-Fruitfly/)**，选一个初态，按「启动」。25 个场景共用同一套身体与神经计算。前三项只改变雄蝇的能量或体水。可查看[操作与模型边界](unified/README.md)、[同场 75 分钟及对照实测](results/unified/README.md)和[发育与寿命依据](essay.md#community)。下面保留各阶段的独立实验和[旧版观察室](https://megagimen.github.io/Cyber-Fruitfly/classic.html)。
 
 [自主生存追踪清单](SURVIVAL.md) · [回路与论文依据](essay.md) · [实验记录](results/world/)
 

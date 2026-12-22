@@ -1,6 +1,6 @@
 # 复核雄性社交神经分支
 
-[观察三蝇接触](https://megagimen.github.io/Cyber-Fruitfly/?scene=contactA) · [触碰到神经传递](../results/unified/identity/README.md) · [细胞身份](../results/unified/identity/IDENTITY.md) · [电位与断路](../results/unified/identity/CIRCUITS.md) · [实验计划和新增条件](social-identity-plan.md)
+[观察三蝇接触](https://megagimen.github.io/Cyber-Fruitfly/antenna.html?scene=contactA) · [触碰到神经传递](../results/unified/identity/README.md) · [细胞身份](../results/unified/identity/IDENTITY.md) · [电位与断路](../results/unified/identity/CIRCUITS.md) · [实验计划和新增条件](social-identity-plan.md)
 
 网页只包含初态、身体几何、感觉映射和神经模型。多只同场时还需加载同源的 docs/cns 图数据。实验中的细胞直接刺激、断路、强度测试、膜电位基线比较和形态排名不进观察室。日常复查不需要下载显微镜原图。
 
@@ -13,7 +13,7 @@ npm run test:identity
 npm run test:community
 ```
 
-前者重算驱动线、基线、翅肌来源和一部分固定条件重放，检查全部归档。后者复核网页中的打包程序、21 种初始条件、回放、发育、历史实验和文献索引。完整复算需要更长时间。下面的命令会替换相应的结果文件，建议在独立副本执行。
+前者重算驱动线、基线、翅肌来源和一部分固定条件重放，检查全部归档。后者复核网页中的打包程序、现版 25 种初态及另存的 21 种历史初态、回放、发育、历史实验和文献索引。完整复算需要更长时间。下面的命令会替换相应的结果文件，建议在独立副本执行。
 
 ```bash
 node unified/driver_assay.mjs

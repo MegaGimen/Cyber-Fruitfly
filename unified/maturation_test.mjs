@@ -1,3 +1,4 @@
+import { archiveSkin } from './archive_skin.mjs'
 import './native_node.mjs'
 import { Community } from './world.mjs'
 import { setup } from './scenes.mjs'
@@ -33,7 +34,7 @@ function run(seed, [idx, age, arm]) {
   s.flies[idx].age = age * hour
   // Match gonadal state within all female comparisons.
   if (idx) s.flies[idx].ripe = 0
-  const w = new Community(s),
+  const w = archiveSkin(new Community(s)),
     [m, f] = w.flies
   if (arm.noDh44) initialize(w.flies[idx], arm)
   else w.flies[idx].maturation.intervention = arm

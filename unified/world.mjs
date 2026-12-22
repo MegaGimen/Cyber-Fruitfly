@@ -1,4 +1,5 @@
-import { prepareLegs, legContact } from './leg_surface.mjs'
+import { transfer7 } from './cuticle.mjs'
+import { prepareLegs } from './leg_surface.mjs'
 import { initializeRival, rivalry } from './rivals.mjs'
 import { radius } from '../habitat/mechanics.mjs'
 import { initialize, physiology, modulate } from './maturation.mjs'
@@ -110,6 +111,7 @@ function social(w, a, s) {
   s.cva = s.tricosene = 0
   const nose = a.rival.nose
   nose.reset()
+  a.rival.skin.reset?.(s)
   s.coating ??= new Float64Array(6)
   s.coating.fill(0)
   s.sites ??= []
@@ -127,9 +129,7 @@ function social(w, a, s) {
       return f > 0 && f < 1 && a.z + 1.3 + f * dz < box.height
     })
     nose.sample(a.cuticle, b.cuticle, b.coat, d)
-    if (!blocked && b.coat.tricosene > 0 && a.cuticle && b.cuticle)
-      legContact(a.cuticle, b.cuticle, s.coating, b.coat.tricosene, s.sites)
-    s.social += b.plume * exp(-d / 11)
+    a.rival.skin.sample(s, a, b, d, blocked)
     s.sound += b.muscle.song * exp(-d / 7)
     s.vibration += b.muscle.song * exp(-d / 3)
     if (!blocked) s.touch = max(s.touch, clip((3 - d) / 1.28))
@@ -314,6 +314,7 @@ export class Community extends Habitat {
     this.t = this.ms / 1000
     this.light = daytime(this.t)
     this.env = weather(defaults, this.t)
+    for (const a of this.flies) if (a.alive) a.coat.refresh?.(a, dt)
     if (this.flies.length > 1) {
       prepare(this, ms)
       // All contacts are sampled from poses at the same instant.
@@ -408,6 +409,7 @@ export class Community extends Habitat {
       if (!seal.engaged && (reserved.has(m) || reserved.has(f))) continue
       comb.update(m, f, 0, this.cut, dt)
       seal.closeAt(m, f, 0, this.cut, dt)
+      if (seal.engaged && m.coat.refresh && f.coat.refresh) transfer7(m.coat, f.coat, seal.pressure, dt)
       if (seal.engaged) {
         reserved.add(m)
         reserved.add(f)

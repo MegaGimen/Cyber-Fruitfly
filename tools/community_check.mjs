@@ -1,3 +1,7 @@
+import { archiveSkin } from '../unified/archive_skin.mjs'
+import { signals } from '../unified/nerve_readout.mjs'
+import { createHash } from 'node:crypto'
+import { writeFile } from 'node:fs/promises'
 import { graph } from '../unified/native_node.mjs'
 // Exercise the exact compressed worker served by Pages. No source records
 // are imported into the browser engine.
@@ -9,7 +13,31 @@ import { Community } from '../unified/world.mjs'
 import { presets, setup } from '../unified/scenes.mjs'
 import { Record } from '../unified/record.mjs'
 const get = (p) => readFile(new URL('../' + p, import.meta.url), 'utf8')
-const doc = await get('docs/index.html')
+const archive = process.argv.includes('--archive')
+const collect = process.argv.includes('--collect')
+const doc = await get(archive ? 'docs/antenna.html' : 'docs/index.html')
+if (archive)
+  assert.equal(
+    createHash('sha256').update(doc).digest('hex'),
+    '6891be1fc5f9906c78b0cb1874d3df39c958f74b709f9f521881d1d513aa6d82',
+  )
+// Compare every field of the 8dfe757 worker to the original inputs using
+// today's source, projecting the response to its original public schema.
+const initialIndex = signals.findIndex((q) => q[0] === 'DA1_lPN')
+function format(frame) {
+  if (!archive) return frame
+  return {
+    ...frame,
+    flies: frame.flies.map((f) => {
+      const { surface, relay, tc, ...v } = f
+      v.body = v.body.slice(0, 11)
+      v.neural = v.neural.slice(0, 14).concat(v.neural.slice(14 + initialIndex))
+      if (v.voltage) v.voltage = v.voltage.slice(initialIndex)
+      v.sites = v.sites.map(({ segment, ...q }) => q)
+      return v
+    }),
+  }
+}
 const assets = JSON.parse(doc.split('<script>window.assets=')[1].split('</script>', 1)[0])
 const js = gunzipSync(Buffer.from(assets.worker, 'base64')).toString()
 for (const forbidden of [
@@ -17,6 +45,8 @@ for (const forbidden of [
   'ArchivedAntennae',
   'archiveOdor',
   'terminal_assay',
+  'archiveSkin',
+  'contact_replica',
   'results/unified',
   'setTimeout(',
   'fetch(',
@@ -26,6 +56,13 @@ for (const forbidden of [
   assert.ok(!js.includes(forbidden), forbidden)
 const read = async (file) => JSON.parse(await get('results/unified/' + file + '.json'))
 const reference = (await read('social/competition')).rows
+const standard = (await read('contact/va_body')).rows.filter((r) => r.arm === 'reference')
+const liveSites = archive || collect ? [] : await read('contact/scenes')
+const scenes = []
+const conditions = { scentMM: 'intact', scentBare: 'noCVA', scentMF: 'pair', scentAdded: 'pairCVA' }
+const retest = await read('contact/validation')
+const view = archive ? presets.filter(([k]) => !(k in conditions)) : presets
+assert.equal(view.length, archive ? 21 : 25)
 const antenna = (await read('antenna/local_room')).rows
 const tarsal = await read('identity/tarsal')
 const matched = (await read('identity/rivals')).rows
@@ -50,6 +87,18 @@ for (const [id, label, config] of presets) {
       a.yaw += theta
     })
     assert.deepEqual(physical, base)
+    assert.equal(initialMs, undefined)
+  } else if (id in conditions) {
+    const arm = conditions[id]
+    const treatment = retest.plan.find((r) => r.arm === arm && r.seed === seed)
+    const model = setup('rivals')
+    model.flies.forEach((a, i) => {
+      a.x = ((i ? 1 : -1) * treatment.d) / 2
+      a.yaw += treatment.yaw
+      if (arm.startsWith('pair') && i) a.sex = 'F'
+      a.surfaceCVA = arm === 'noCVA' || (arm === 'pair' && i) ? 0 : 90
+    })
+    assert.deepEqual(model, physical)
     assert.equal(initialMs, undefined)
   } else if (seed != null || initialMs != null) {
     const i = Number(id.slice(8) || 1) - 1
@@ -124,42 +173,118 @@ const send = (data) => {
   return message.frame
 }
 const live = process.argv.includes('--deep')
-for (const [id] of presets) {
+for (const [id] of view) {
   epoch++
   let f = send({ reset: id })
   assert.equal(f.ms, setup(id).initialMs ?? 0)
   assert.equal(message.active, false)
   assert.equal(message.end, 0)
   const model = new Record(id)
-  const steps = ['nursery', 'founders'].includes(id)
-    ? 305
-    : live
-      ? 1200
-      : ({
-          contactA: 300,
-          contactB: 300,
-          contactC: 300,
-          contactD: 300,
-          rivals: 220,
-          familiar: 220,
-          trio: 200,
-          youngM: 150,
-          youngF: 150,
-          orchard: 120,
-          hungry: 150,
-          thirst: 130,
-          fruit: 215,
-          pool: 105,
-          screen: 210,
-          brood: 65,
-          lay: 780,
-          open: 230,
-        }[id] ?? 12)
+  if (archive) archiveSkin(model.w)
+  const observed = standard.find((q) => q.name === id)
+  const sumTC = Array.from(f.flies, () => 0)
+  const contact = id.startsWith('contact')
+  const treatment =
+    id in conditions
+      ? retest.rows[retest.plan.findIndex((r) => r.arm === conditions[id] && r.seed === setup(id).seed)]
+      : null
+  const song = Array.from(f.flies, () => 0)
+  let capturedLog
+  const train = []
+  const steps =
+    !archive && !live && (observed || treatment)
+      ? 450
+      : ['nursery', 'founders'].includes(id)
+        ? 305
+        : live
+          ? 1200
+          : ({
+              contactA: 300,
+              contactB: 300,
+              contactC: 300,
+              contactD: 300,
+              rivals: 220,
+              familiar: archive ? 220 : 300,
+              trio: 200,
+              youngM: 150,
+              youngF: 150,
+              orchard: 120,
+              hungry: 150,
+              thirst: 130,
+              fruit: 215,
+              pool: 105,
+              screen: 210,
+              brood: 65,
+              lay: 780,
+              open: 230,
+            }[id] ?? 12)
   for (let j = 1; j <= steps && !f.done; j++) {
     f = send({ step: 1 })
     model.next()
+    if (!archive) {
+      for (const [i, a] of f.flies.entries()) {
+        if (!sumTC[i]) sumTC[i] = 0
+        sumTC[i] += a.tc
+        if (treatment && j <= 450 && i < treatment.state.length) {
+          const r = treatment.state[i]
+          if (a.pose.song > 0.2) song[i]++
+          if (j % 50 === 0) {
+            const t = r.frames[j / 50 - 1]
+            assert.deepEqual(
+              [a.pose.x, a.pose.y, a.pose.z, a.motion, a.neural[6], a.pose.song, a.nativeSpikes.VA1v_adPN],
+              t,
+            )
+          }
+          if (j === 450) {
+            assert.equal(song[i], r.song)
+            assert.equal(sumTC[i], r.tc)
+            assert.deepEqual(a.nativeSpikes, r.spikes)
+          }
+        }
+        assert.ok(a.surface.every((x) => Number.isFinite(x) && x >= 0))
+        if (a.pose.sex === 'M') {
+          assert.ok(Number.isFinite(a.relay.input) && Number.isFinite(a.relay.mean))
+          assert.equal(a.tc, a.neural[14 + signals.findIndex((q) => q[0] === 'v2LN36')])
+        }
+        for (const p of a.sites) {
+          assert.ok(p.donor !== a.id && f.flies.some((b) => b.id === p.donor))
+          assert.ok(p.segment >= 1 && p.segment <= 5)
+          if (p.segment < 4) assert.ok(p.leg < 2)
+          assert.ok(p.seven > 0 || p.hd > 0)
+        }
+      }
+      if (observed && j % 25 === 0 && j <= 450)
+        for (const [i, r] of observed.stats.entries()) {
+          const a = f.flies[i]
+          assert.deepEqual(
+            [
+              a.pose.x,
+              a.pose.y,
+              a.pose.z,
+              a.neural[6],
+              a.pose.song,
+              a.relay.input,
+              a.nativeSpikes.VA1v_adPN,
+              sumTC[i],
+            ],
+            r.trace[j / 25 - 1],
+            id + ' ' + j,
+          )
+          if (j === 450) {
+            assert.deepEqual(a.nativeSpikes, r.spikes)
+            assert.equal(a.food, r.food)
+            assert.equal(a.water, r.water)
+          }
+        }
+      if (contact && j <= 300) {
+        for (const [i, a] of f.flies.entries())
+          for (const p of a.sites)
+            train.push([f.ms, i, p.leg, p.segment, p.donor, +p.seven.toFixed(6), +p.hd.toFixed(6)])
+        if (j === 300) capturedLog = message.log.slice()
+      }
+    }
     if (j % 23 === 0 || j === steps || j === 1) {
-      assert.deepEqual(f, model.frame)
+      assert.deepEqual(f, format(model.frame), id + ' ' + j)
       for (const a of f.flies)
         assert.ok(
           [
@@ -176,7 +301,7 @@ for (const [id] of presets) {
           id,
         )
     }
-    if (f.ms % 1000 === 0 && ['orchard', 'hungry', 'thirst'].includes(id)) {
+    if (archive && f.ms % 1000 === 0 && ['orchard', 'hungry', 'thirst'].includes(id)) {
       const archived = reference.find((r) => r.seed === 4119 && r.id === id).history[f.ms / 1000]
       for (const [i, a] of f.flies.entries()) {
         const b = archived.flies[i]
@@ -195,29 +320,40 @@ for (const [id] of presets) {
     if (birth) assert.ok(birth.ms > 18 * 3600 * 1000)
   }
   if (['rivals', 'familiar', 'trio'].includes(id) || id.startsWith('contact')) {
-    const entry = antenna.find((r) => r.arm === id)
-    assert.ok(entry)
-    const last = Math.min(300, f.ms / 10)
-    for (const [i, fly] of entry.flies.entries()) {
-      let varied = false
-      for (let k = 1; k <= last; k++) {
-        const sample = model.frames[k].flies[i]
-        assert.deepEqual(
-          sample.body.slice(8, 10).map((x) => +(x * 50).toFixed(6)),
-          fly.trace[k - 1],
-        )
-        if (sample.body[8] !== sample.body[9]) varied = true
+    if (!archive) {
+      const sample = model.frames[300]
+      for (const [idx, a] of sample.flies.entries()) {
+        if (a.pose.sex === 'F') continue
+        for (const k of ['ORN_DA1', 'ORN_VA1v', 'DA1_lPN', 'il3LN6_L', 'il3LN6_R'])
+          assert.ok(a.nativeSpikes[k] > 0, id + ' ' + idx + ' ' + k)
+        assert.ok(model.frames.slice(1, 300).some((t) => t.flies[idx].body[8] !== t.flies[idx].body[9]))
+        assert.ok(!('strikes' in a) && !('thrust' in a.pose))
       }
-      assert.ok(varied)
-      const spikes = model.frames[last].flies[i].nativeSpikes
-      if (last === 300) {
-        for (const [k, v] of Object.entries(spikes)) assert.equal(v, fly.counts[k], id + ' ' + k)
+    } else {
+      const entry = antenna.find((r) => r.arm === id)
+      assert.ok(entry)
+      const last = Math.min(300, f.ms / 10)
+      for (const [i, fly] of entry.flies.entries()) {
+        let varied = false
+        for (let k = 1; k <= last; k++) {
+          const sample = model.frames[k].flies[i]
+          assert.deepEqual(
+            sample.body.slice(8, 10).map((x) => +(x * 50).toFixed(6)),
+            fly.trace[k - 1],
+          )
+          if (sample.body[8] !== sample.body[9]) varied = true
+        }
+        assert.ok(varied)
+        const spikes = model.frames[last].flies[i].nativeSpikes
+        if (last === 300) {
+          for (const [k, v] of Object.entries(spikes)) assert.equal(v, fly.counts[k], id + ' ' + k)
+        }
+        for (const key of ['il3LN6_L', 'il3LN6_R']) assert.ok(spikes[key] > 0)
+        assert.ok(message.log.some((e) => e.subject === i && e.label.includes('il3LN6')))
       }
-      for (const key of ['il3LN6_L', 'il3LN6_R']) assert.ok(spikes[key] > 0)
-      assert.ok(message.log.some((e) => e.subject === i && e.label.includes('il3LN6')))
     }
   }
-  if (['rivals', 'familiar', 'trio'].includes(id)) {
+  if (archive && ['rivals', 'familiar', 'trio'].includes(id)) {
     const test = matched.find((q) => q.arm === id)
     const at = Math.min(3000, f.ms)
     const sample = model.frames[at / 10]
@@ -233,29 +369,60 @@ for (const [id] of presets) {
   }
   if (id.startsWith('contact')) {
     const sample = model.frames[300]
-    const rows = tarsal.rows.filter((q) => q.seed === setup(id).seed)
-    assert.equal(rows.length, 2)
-    const history = message.log.slice()
-    const first = history.find((v) => v.label.includes('il3LN6'))
-    assert.ok(first)
-    send({ seek: first.index })
-    assert.deepEqual(message.log, history)
-    assert.ok(message.log.some((e) => e.index > first.index))
-    send({ seek: model.current })
-    for (const row of rows) {
-      const spikes = sample.flies[row.index].nativeSpikes
-      for (const [key, num] of Object.entries(row.results[0].counts)) assert.equal(spikes[key], num)
-      const contacts = model.frames
+    if (!archive) {
+      const rows = sample.flies.map((q, i) => ({
+        p: [q.pose.x, q.pose.y, q.pose.z],
+        c: q.nativeSpikes,
+        first: capturedLog
+          .filter((r) => r.subject === i && r.label.includes('首次'))
+          .map((r) => [r.ms, r.label]),
+      }))
+      const chemicals = model.frames
         .slice(1, 301)
-        .flatMap((t) =>
-          t.flies[row.index].sites.map((s) => [t.ms, ['1L', '1R', '2L', '2R', '3L', '3R'][s.leg], 1]),
+        .map((t) => t.flies.slice(0, 2).flatMap((q) => q.body.slice(8, 12).map((v) => +v.toFixed(6))))
+      const data = { id, rows, train, chemicals }
+      if (!collect)
+        assert.deepEqual(
+          data,
+          liveSites.find((q) => q.id === id),
         )
-      assert.deepEqual(contacts, row.contacts)
-      if (contacts.length) {
-        const ix = contacts[0][0] / 10
-        assert.deepEqual(send({ seek: ix }), model.frames[ix])
-        assert.ok(message.log.some((event) => event.subject === row.index && event.label.includes('7-T')))
-        send({ seek: model.current })
+      scenes.push(data)
+      assert.ok(train.length > 0)
+      assert.ok(capturedLog.some((q) => q.label.includes('接触')))
+      assert.ok(capturedLog.some((q) => q.label.includes('v2LN36')))
+      const history = message.log.slice()
+      const stamped = history.find((q) => q.index < model.current && q.index >= model.first)
+      assert.ok(stamped)
+      assert.deepEqual(send({ seek: stamped.index }), model.frames[stamped.index])
+      assert.deepEqual(message.log, history)
+      for (const j of new Set(train.map((q) => q[0] / 10)))
+        assert.deepEqual(send({ seek: j }), model.frames[j])
+      send({ seek: model.current })
+    } else {
+      const rows = tarsal.rows.filter((q) => q.seed === setup(id).seed)
+      assert.equal(rows.length, 2)
+      const history = message.log.slice()
+      const first = history.find((v) => v.label.includes('il3LN6'))
+      assert.ok(first)
+      send({ seek: first.index })
+      assert.deepEqual(message.log, history)
+      assert.ok(message.log.some((e) => e.index > first.index))
+      send({ seek: model.current })
+      for (const row of rows) {
+        const spikes = sample.flies[row.index].nativeSpikes
+        for (const [key, num] of Object.entries(row.results[0].counts)) assert.equal(spikes[key], num)
+        const contacts = model.frames
+          .slice(1, 301)
+          .flatMap((t) =>
+            t.flies[row.index].sites.map((s) => [t.ms, ['1L', '1R', '2L', '2R', '3L', '3R'][s.leg], 1]),
+          )
+        assert.deepEqual(contacts, row.contacts)
+        if (contacts.length) {
+          const ix = contacts[0][0] / 10
+          assert.deepEqual(send({ seek: ix }), format(model.frames[ix]))
+          assert.ok(message.log.some((event) => event.subject === row.index && event.label.includes('7-T')))
+          send({ seek: model.current })
+        }
       }
     }
   }
@@ -273,6 +440,14 @@ for (const [id] of presets) {
     f.brood.map((a) => a.stage),
   )
 }
+if (!archive) {
+  assert.equal(scenes.length, 4)
+  if (collect)
+    await writeFile(
+      new URL('../results/unified/contact/scenes.json', import.meta.url),
+      JSON.stringify(scenes) + '\n',
+    )
+}
 send({ reset: 'fruit', rate: 0 })
 send({ active: true })
 self.onmessage({ data: { epoch, ack: message.ticket } })
@@ -285,8 +460,4 @@ assert.equal(message.end, at)
 send({ visible: true, active: false })
 pump()
 assert.equal(message.end, at)
-console.log(
-  'One engine verified for all',
-  presets.length,
-  'scenes, worker replay, births and suspended ticks',
-)
+console.log('One engine verified for all', view.length, 'scenes, worker replay, births and suspended ticks')

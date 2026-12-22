@@ -1,3 +1,4 @@
+import { archiveSkin } from './archive_skin.mjs'
 import body from '../fly-brain/public/data/bodymap.json' with { type: 'json' }
 import { graph } from './native_node.mjs'
 import { NerveCord } from '../observe/world/cns.mjs'
@@ -26,6 +27,7 @@ export function pointCell(w) {
   return w
 }
 export function archiveOdor(w) {
+  archiveSkin(w)
   for (const a of w.flies) a.rival.nose = new ArchivedAntennae()
   return pointCell(w)
 }

@@ -2,7 +2,7 @@
 
 [实验记录](../../essay.md) · [运行方式](../../observe/WORLD.md) · [全部结果](README.md) · [书目数据](references.json)
 
-按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 307 条，包括 294 份期刊条目、7 份预印本、1 份经评议的预印本、1 份学位论文、4 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
+按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 323 条，包括 310 份期刊条目、7 份预印本、1 份经评议的预印本、1 份学位论文、4 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
 
 题录在 2026 年 12 月按原链接核对，使用了 [PubMed](https://pubmed.ncbi.nlm.nih.gov/)、[Crossref](https://www.crossref.org/)、[DataCite](https://datacite.org/)及学位论文首页。同一论文的网上首发年和卷期年份可能不同。预印本按所引用的版本标注。网站、代码仓库和另列的补充文件可从正文直接打开。此表限于本项目实际引用的资料。
 
@@ -129,7 +129,7 @@
 |---|---|---|---|
 | 6 | 交配动机和多巴胺 | [Dopaminergic Circuitry Underlying Mating Drive](https://doi.org/10.1016/j.neuron.2016.05.020) | Zhang SX · 2016 · Neuron |
 | 6、9.34 | 持续动机 | [Recurrent Circuitry Sustains Drosophila Courtship Drive While Priming Itself for Satiety](https://doi.org/10.1016/j.cub.2019.08.015) | Zhang SX · 2019 · Current Biology |
-| 6 | 接触化学感受器 | [Contact chemoreceptors mediate male-male repulsion and male-female attraction during Drosophila courtship](https://doi.org/10.1016/j.cell.2012.03.045) | Thistle R · 2012 · Cell |
+| 6、9.128 | 接触化学感受器 | [Contact chemoreceptors mediate male-male repulsion and male-female attraction during Drosophila courtship](https://doi.org/10.1016/j.cell.2012.03.045) | Thistle R · 2012 · Cell |
 | 6 | 鸣唱通路 | [Neuronal control of Drosophila courtship song](https://doi.org/10.1016/j.neuron.2011.01.011) | von Philipsborn AC · 2011 · Neuron |
 | 6、9.33、9.114 | Wang 等 | [Neural circuit mechanisms of sexual receptivity in Drosophila females](https://doi.org/10.1038/s41586-020-2972-7) | Wang K · 2020 · Nature |
 | 6、9.34 | 腹部 Crz 研究 | [A neuropeptide circuit that coordinates sperm transfer and copulation duration in Drosophila](https://doi.org/10.1073/pnas.1218246109) | Tayler TD · 2012 · PNAS |
@@ -277,7 +277,7 @@
 |---|---|---|---|
 | 9.10 | Jourjine 等，图 6 | [Coupled Sensing of Hunger and Thirst Signals Balances Sugar and Water Consumption](https://doi.org/10.1016/j.cell.2016.06.046) | Jourjine N · 2016 · Cell |
 | 9.10、9.109 | 水味受体实验 | [The molecular basis for water taste in Drosophila](https://doi.org/10.1038/nature09011) | Cameron P · 2010 · Nature |
-| 9.10、9.122 | 成虫味觉连接组 | [The complete gustatory connectome of adult Drosophila reveals how taste guides feeding, foraging, and social behavior](https://doi.org/10.1016/j.cell.2026.08.016) | Tastekin I · 2026 · Cell |
+| 9.10、9.122、9.128 | 成虫味觉连接组 | [The complete gustatory connectome of adult Drosophila reveals how taste guides feeding, foraging, and social behavior](https://doi.org/10.1016/j.cell.2026.08.016) | Tastekin I · 2026 · Cell |
 | 9.10 | 前足水刺激实验 | [Function of desiccate in gustatory sensilla of drosophila melanogaster](https://doi.org/10.1038/srep17195) | Kawano T · 2015 · Sci Rep |
 | 9.10 | 伸吻与运动互抑 | [A pair of interneurons influences the choice between feeding and locomotion in Drosophila](https://doi.org/10.1016/j.neuron.2013.06.018) | Mann K · 2013 · Neuron |
 | 9.10 | Pool 等的对照餐 | [Four GABAergic interneurons impose feeding restraint in Drosophila](https://doi.org/10.1016/j.neuron.2014.05.006) | Pool AH · 2014 · Neuron |
@@ -674,9 +674,9 @@
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
 | 9.122 | Gr32a 求偶抑制 | [Suppression of male courtship by a Drosophila pheromone receptor](https://doi.org/10.1038/nn.2161) | Miyamoto T · 2008 · Nat Neurosci |
-| 9.122 | Kallman 等 | [Excitation and inhibition onto central courtship neurons biases Drosophila mate choice](https://doi.org/10.7554/elife.11188) | Kallman BR · 2015 · Elife |
+| 9.122、9.129 | Kallman 等 | [Excitation and inhibition onto central courtship neurons biases Drosophila mate choice](https://doi.org/10.7554/elife.11188) | Kallman BR · 2015 · Elife |
 | 9.122 | Andrews 等 | [Octopamine neuromodulation regulates Gr32a-linked aggression and courtship pathways in Drosophila males](https://doi.org/10.1371/journal.pgen.1004356) | Andrews JC · 2014 · PLoS Genet |
-| 9.122 | Ng 等图 7 | [Amplification of Drosophila Olfactory Responses by a DEG/ENaC Channel](https://doi.org/10.1016/j.neuron.2019.08.041) | Ng R · 2019 · Neuron |
+| 9.122、9.128 | Ng 等图 7 | [Amplification of Drosophila Olfactory Responses by a DEG/ENaC Channel](https://doi.org/10.1016/j.neuron.2019.08.041) | Ng R · 2019 · Neuron |
 
 ## 9.124　同伴腹端到两根触角
 
@@ -703,3 +703,44 @@
 |---|---|---|---|
 | 9.126 | Nagel 等 | [Synaptic and circuit mechanisms promoting broadband transmission of olfactory stimulus dynamics](https://doi.org/10.1038/nn.3895) | Nagel KI · 2015 · Nat Neurosci |
 | 9.126 | Tobin 等 | [Wiring variations that enable and constrain neural computation in a sensory microcircuit](https://doi.org/10.7554/elife.24838) | Tobin WF · 2017 · Elife |
+
+## 9.127　身体表面的信号与转移
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.127 | Arienti 等 | [Ontogeny of Drosophila melanogaster female sex-appeal and cuticular hydrocarbons](https://doi.org/10.1111/j.1749-4877.2010.00213.x) | Arienti M · 2010 · Integr Zool |
+| 9.127 | Scott 等表 2 | [Variation in the male pheromones and mating success of wild caught Drosophila melanogaster](https://doi.org/10.1371/journal.pone.0023645) | Scott D · 2011 · PLoS One |
+| 9.127 | Laturney 与 Billeter | [Drosophila melanogaster females restore their attractiveness after mating by removing male anti-aphrodisiac pheromones](https://doi.org/10.1038/ncomms12322) | Laturney M · 2016 · Nat Commun |
+
+## 9.128　前足的接触化学感受
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.128 | Vijayan 等 | [Drosophila pheromone-sensing neurons expressing the ppk25 ion channel subunit stimulate male courtship and female receptivity](https://doi.org/10.1371/journal.pgen.1004238) | Vijayan V · 2014 · PLoS Genet |
+| 9.128 | Hopkins 等 | [A single-cell atlas of the sexually dimorphic Drosophila foreleg and its sensory organs during development](https://doi.org/10.1371/journal.pbio.3002148) | Hopkins BR · 2023 · PLoS Biol |
+| 9.128 | Starostina 等图 3 | [A Drosophila DEG/ENaC subunit functions specifically in gustatory neurons required for male courtship behavior](https://doi.org/10.1523/jneurosci.6178-11.2012) | Starostina E · 2012 · J Neurosci |
+
+## 9.129　从感觉到 P1 的解剖与功能
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.129 | Ryba 等 | [Strain variation identifies a neural substrate for behavioral evolution in Drosophila](https://doi.org/10.1016/j.cub.2026.01.071) | Ryba A · 2026 · Curr Biol |
+| 9.129 | Clowney 等 | [Multimodal Chemosensory Circuits Controlling Male Courtship in Drosophila](https://doi.org/10.1016/j.neuron.2015.07.025) | Clowney EJ · 2015 · Neuron |
+| 9.129 | Seeholzer 等 | [Evolution of a central neural circuit underlies Drosophila mate preferences](https://doi.org/10.1038/s41586-018-0322-9) | Seeholzer LF · 2018 · Nature |
+| 9.129 | Zhang 等 | [Motivation, Perception, and Chance Converge to Make a Binary Decision](https://doi.org/10.1016/j.neuron.2018.06.014) | Zhang SX · 2018 · Neuron |
+| 9.129 | Crocker 等 | [Transcriptional profiling of Drosophila male-specific P1 neurons](https://doi.org/10.1038/s41598-026-60767-5) | Crocker A · 2026 · Sci Rep |
+
+## 9.130　用细胞表面积检查突触效能
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.130 | Liu 等 | [Connectomic features underlying diverse synaptic connection strengths and subcellular computation](https://doi.org/10.1016/j.cub.2021.11.056) | Liu TX · 2022 · Curr Biol |
+
+## 9.131　共有气味、局部抑制与实际行为
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.131 | Lin 等 | [Hormonal Modulation of Pheromone Detection Enhances Male Courtship Success](https://doi.org/10.1016/j.neuron.2016.05.004) | Lin HH · 2016 · Neuron |
+| 9.131 | Chou 等 | [Mating-driven variability in olfactory local interneuron wiring](https://doi.org/10.1126/sciadv.abm7723) | Chou YH · 2022 · Sci Adv |
+| 9.131 | Lyu 等 | [Rewiring an olfactory circuit by altering cell-surface combinatorial code](https://doi.org/10.1038/s41586-025-09769-3) | Lyu C · 2026 · Nature |
+| 9.131 | 作者更正 | [Author Correction: Rewiring an olfactory circuit by altering cell-surface combinatorial code](https://doi.org/10.1038/s41586-025-10090-2) | Lyu C · 2026 · Nature |

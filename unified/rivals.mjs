@@ -1,9 +1,14 @@
+import { couplePN } from './va_input.mjs'
+import va from './va_ids.json' with { type: 'json' }
+import { Cuticle } from './cuticle.mjs'
+import { Peripheral } from './tarsal_input.mjs'
+import { channel, checkSensory } from './contact_atlas.mjs'
 import { arbors, withCompartments } from './arbors.mjs'
 import { Antennae, territory } from './antenna.mjs'
 import sensory from './antenna_ids.json' with { type: 'json' }
 import { signals } from './nerve_readout.mjs'
-// No behavioral decoder. The only output to the body is the activity of
-// the mapped wing motor pools. Readouts are passive, including Tk and AIP.
+// No attack decoder. In addition to the VA1v sensory relay to local P1,
+// mapped wing pools can actuate the wings. Tk and AIP remain passive readouts.
 import { NerveCord } from '../observe/world/cns.mjs'
 import base from './native_ids.json' with { type: 'json' }
 import feet from './leg_ids.json' with { type: 'json' }
@@ -22,7 +27,7 @@ atlas.ids.LgAG1 = ['1L', '1R', '2L', '2R', '3L', '3R'].flatMap((side) => feet.id
 const eye = body.eyes.flatMap((v) =>
   v.idx.map((id, i) => [id, min(179, max(0, Math.floor((v.az[i] + 180) / 2))), v.el[i]]),
 )
-export const readout = { ...groups, ...territory, ...arbors }
+export const readout = { ...groups, ...territory, ...arbors, ...channel, ...va.indices }
 const expected = { ...atlas.ids, ...sensory.ids }
 let graph
 export function installGraph(g) {
@@ -43,12 +48,24 @@ export function installGraph(g) {
   for (const i of [...groups.left, ...groups.right]) if (!g.motor[i]) throw Error('翅肌神经元标注错误')
   for (const [k, , count] of signals)
     if (readout[k]?.length !== count) throw Error('读数细胞数与连接表不一致 ' + k)
+  for (const [k, i] of va.indices.v2LN36.entries())
+    if (g.ids[i] !== va.ids.v2LN36[k] || g.sign[i] !== -1) throw Error('TC-LN 标注不一致')
+  checkSensory(g)
   graph = withCompartments(g)
 }
 export function initializeRival(a, initial) {
-  const source = Number(a.sex === 'M')
-  a.coat = { cva: initial.cva ?? source, tricosene: initial.tricosene ?? source }
-  a.rival = { nose: new Antennae(), core: null, left: 0, right: 0, counts: {}, sum: {}, steps: 0 }
+  a.coat = new Cuticle(a, initial)
+  if (a.sex === 'M') couplePN(a)
+  a.rival = {
+    skin: new Peripheral(),
+    nose: new Antennae(),
+    core: null,
+    left: 0,
+    right: 0,
+    counts: {},
+    sum: {},
+    steps: 0,
+  }
 }
 const measured = [
   'ORN_DA1',
@@ -70,6 +87,26 @@ const measured = [
   'AN05B102a',
   ...Object.keys(identified.indices),
 ]
+const tarsalGroups = [
+  'ORN_VA1v',
+  'VA1v_adPN',
+  'F',
+  'M',
+  'FB',
+  'MA',
+  'AN09B017e',
+  'AN09B017f',
+  'AN09B017g',
+  'mAL',
+  'mAL_m1',
+  'mAL_m8',
+  'pC1_3c',
+  'pC1_4a',
+  'pC1_4b',
+  'pC1cluster',
+  'DNp06',
+  'AVLP243',
+]
 function inject(n, ids, drive) {
   for (const i of ids) n.inject(i, drive)
 }
@@ -84,6 +121,11 @@ export function rivalry(a, s, dt, cut, light, peers) {
   }
   const n = r.core
   for (const name of measured) for (const i of groups[name]) n.silent[i] = Number(!!cut[name])
+  if (r.skin.drive) {
+    for (const name of tarsalGroups) for (const i of readout[name]) n.silent[i] = 0
+    for (const name of tarsalGroups) if (cut[name]) for (const i of readout[name]) n.silent[i] = 1
+    r.skin.drive(n, s, a, cut, dt)
+  }
   r.nose.drive(n, dt, cut)
   // Candidate 7-T input (Tastekin et al., Fig. 3 and 5). A receptor
   // current can be delivered only for a physically touched leg, never
@@ -120,6 +162,14 @@ export function rivalry(a, s, dt, cut, light, peers) {
       r.counts[key] = count
       if (n.graph.arbors) r.sum[key] = (r.sum[key] ?? 0) + count
     }
+  if (r.skin.drive)
+    for (const key of tarsalGroups) {
+      let count = 0
+      for (const i of readout[key]) count += n.spikes[i]
+      r.counts[key] = count
+      r.sum[key] = (r.sum[key] ?? 0) + count
+    }
+  r.counts.v2LN36 = va.indices.v2LN36.reduce((s, i) => s + n.spikes[i], 0)
   // First-order muscle activation at the existing wing-unfold actuator.
   for (const side of ['left', 'right']) {
     const drive = clip(r.counts[side] / groups[side].length)

@@ -1,0 +1,1289 @@
+{
+  "genotype": [
+    [
+      "2A",
+      "CO13N hybrid, Ppk23+/VGlut- > GCaMP",
+      "CO13N (wt) X w; VGlut-Gal80; Ppk23-Gal4, UAS-GCaMP6s"
+    ],
+    [
+      null,
+      "CS hybrid, Ppk23+/Vglut- > GCaMP",
+      "CS (wt) X w; VGlut-Gal80; Ppk23-Gal4, UAS-GCaMP6s"
+    ],
+    [
+      "2C-G",
+      "CO13N hybrid, Ppk23+/VGlut- > Chrimson",
+      "CO13N (wt) X w; VGlut-Gal80; Ppk23-Gal4, UAS-CsChrimson:mVenus"
+    ],
+    [
+      null,
+      "CS hybrid, Ppk23+/Vglut- > Chrimson",
+      "CS (wt) X w; VGlut-Gal80; Ppk23-Gal4, UAS-CsChrimson:mVenus"
+    ],
+    [
+      "3A-B",
+      "CO13N hybrid, P1 > GCaMP",
+      "CO13N (wt) X w; UAS-GCaMP6s; R71G01-Gal4"
+    ],
+    [
+      null,
+      "CS hybrid, P1 > GCaMP",
+      "CS (wt) X w; UAS-GCaMP6s; R71G01-Gal4"
+    ],
+    [
+      "3C",
+      "CO13N hybrid, P1 > GCaMP Rdl RNAI-Knockdown",
+      "CO13N (wt) X w; UAS-GCaMP6s; R71G01-Gal4, UAS-Rdl.RNAi(8-10)"
+    ],
+    [
+      null,
+      "CO13N hybrid, P1 > GCaMP Knockdown Control",
+      "CO13N (wt) X w; UAS-GCaMP6s; R71G01-Gal4"
+    ],
+    [
+      "3D",
+      "P1 > Rdl RNAi-Knockdown",
+      "CO13N (wt) X w; +; R71G01-Gal4, UAS-Rdl.RNAi(8-10)"
+    ],
+    [
+      null,
+      "Gal4 Control",
+      "CO13N (wt) X w; +; R71G01-Gal4"
+    ],
+    [
+      "4B",
+      "CO13N hybrid, mAL > GCaMP",
+      "CO13N (wt) X w; UAS-GCaMP6s; R25E04-Gal4"
+    ],
+    [
+      null,
+      "CS hybrid, mAL > GCaMP",
+      "CS (wt) X w; UAS-GCaMP6s; R25E04-Gal4"
+    ],
+    [
+      "4C",
+      "CO13N hybrid, mAL > Kir",
+      "CO13N (wt) X w; 25E04-p65.AD; Fru-Gal4.DBD, UAS-Kir2.1:tdTomato"
+    ],
+    [
+      null,
+      "CO13N hybrid, Control",
+      "CO13N (wt) X w; 25E04-p65.AD; Fru-Gal4.DBD"
+    ],
+    [
+      null,
+      "CS hybrid, mAL > NaChBac",
+      "CS (wt) X w; 25E04-p65.AD; Fru-Gal4.DBD, UAS-NaChBac:EGFP"
+    ],
+    [
+      null,
+      "CS hybrid, Control",
+      "CS (wt) X w; 25E04-p65.AD; Fru-Gal4.DBD"
+    ],
+    [
+      "4D-H",
+      "CO13N hybrid, mAL > Chrimson",
+      "CO13N (wt) X w; 25E04-p65.AD; Fru-Gal4.DBD, UAS-CsChrimson:mVenus"
+    ],
+    [
+      null,
+      "CS hybrid, mAL > Chrimson",
+      "CS (wt) X w; 25E04-p65.AD; Fru-Gal4.DBD, UAS-CsChrimson:mVenus"
+    ],
+    [
+      null,
+      "CO13N hybrid, ppk23/VGlut-",
+      "CO13N (wt) X w; VGlut-Gal80; Ppk23-Gal4"
+    ],
+    [
+      null,
+      "CO13N hybrid, P1",
+      "CO13N (wt) X w; +; R71G01-Gal4"
+    ],
+    [
+      null,
+      "CO13N hybrid, mAL",
+      "CO13N (wt) X w; +; R25E04-Gal4"
+    ],
+    [
+      null,
+      "CS hybrid, ppk23/Vglut-",
+      "CS (wt) X w; VGlut-Gal80; Ppk23-Gal4"
+    ],
+    [
+      null,
+      "CS hybrid, P1",
+      "CS (wt) X w; +; R71G01-Gal4"
+    ],
+    [
+      null,
+      "CS hybrid, mAL",
+      "CS (wt) X w; +; R25E04-Gal4"
+    ],
+    [
+      null,
+      "CO13N hybrid, Δppk23",
+      "ΔPpk23; +; + X CO13N (wt ♂) "
+    ],
+    [
+      null,
+      "CS hybrid, Δppk23",
+      "ΔPpk23; +; + X CS(wt ♂) "
+    ],
+    [
+      "S2C",
+      "CO13N hybrid, Ppk23+/VGlut- > GCaMP",
+      "CO13N (wt) X w; VGlut-Gal80; Ppk23-Gal4, UAS-GCaMP6s"
+    ],
+    [
+      null,
+      "CS hybrid, Ppk23+/Vglut- > GCaMP",
+      "CS (wt) X w; VGlut-Gal80; Ppk23-Gal4, UAS-GCaMP6s"
+    ],
+    [
+      "S2D",
+      "Ppk23 > GFP",
+      "w; UAS-myr:GFP; Ppk23-Gal4"
+    ],
+    [
+      "S2G",
+      "CO13N hybrid, Ppk23+/VGlut- > Chrimson",
+      "CO13N (wt) X w; VGlut-Gal80; Ppk23-Gal4, UAS-CsChrimson:mVenus"
+    ],
+    [
+      null,
+      "CS hybrid, Ppk23+/Vglut- > Chrimson",
+      "CS (wt) X w; VGlut-Gal80; Ppk23-Gal4, UAS-CsChrimson:mVenus"
+    ],
+    [
+      "S3A",
+      "CO13N hybrid, mAL > GCaMP",
+      "CO13N (wt) X w; UAS-GCaMP6s; R25E04-Gal4"
+    ],
+    [
+      null,
+      "CS hybrid, mAL > GCaMP",
+      "CS (wt) X w; UAS-GCaMP6s; R25E04-Gal4"
+    ],
+    [
+      "S3B",
+      "CO13N hybrid, Δppk23 mAL > GCaMP",
+      "ΔPpk23; UAS-GCaMP6s; R25E04-Gal4 X CO13N (wt ♂) "
+    ],
+    [
+      null,
+      "CS hybrid, Δppk23 mAL > GCaMP",
+      "ΔPpk23; UAS-GCaMP6s; R25E04-Gal4 X CS (wt ♂) "
+    ],
+    [
+      "S3C",
+      "CO13N hybrid, mAL > GCaMP",
+      "CO13N (wt) X w; R25E04-p65.AD; Fru-Gal4.DBD, UAS-GCaMP6s"
+    ],
+    [
+      null,
+      "CS hybrid, mAL > GCaMP",
+      "CS (wt) X w; R25E04-p65.AD; Fru-Gal4.DBD, UAS-GCaMP6s"
+    ],
+    [
+      "S3D-G",
+      "CO13N hybrid, mAL > Chrimson",
+      "CO13N (wt) X w; 25E04-p65.AD; Fru-Gal4.DBD, UAS-CsChrimson:mVenus"
+    ],
+    [
+      null,
+      "CS hybrid, mAL > Chrimson",
+      "CS (wt) X w; 25E04-p65.AD; Fru-Gal4.DBD, UAS-CsChrimson:mVenus"
+    ]
+  ],
+  "comparisons": {
+    "B": [
+      [
+        1,
+        1,
+        "Fig. 2A - CO13N hybrid max ΔF/F",
+        null
+      ],
+      [
+        1,
+        4,
+        "Fig. 2A - CS hybrid max ΔF/F",
+        null
+      ],
+      [
+        7,
+        1,
+        "    P value",
+        0.5155
+      ],
+      [
+        7,
+        4,
+        "    P value",
+        0.4867
+      ],
+      [
+        8,
+        1,
+        "    P value summary",
+        "ns"
+      ],
+      [
+        8,
+        4,
+        "    P value summary",
+        "ns"
+      ],
+      [
+        10,
+        1,
+        "    One- or two-tailed P value?",
+        "Two-tailed"
+      ],
+      [
+        10,
+        4,
+        "    One- or two-tailed P value?",
+        "Two-tailed"
+      ],
+      [
+        21,
+        1,
+        "Fig. 2C - CO13N hybrid EXPT",
+        null
+      ],
+      [
+        21,
+        4,
+        "Fig. 2C - CS hybrid EXPT",
+        null
+      ],
+      [
+        21,
+        7,
+        "Fig. 2C - CO13N hybrid CTRL",
+        null
+      ],
+      [
+        21,
+        10,
+        "Fig. 2C - CS hybrid CTRL",
+        null
+      ],
+      [
+        27,
+        1,
+        "    P value",
+        0.002
+      ],
+      [
+        27,
+        4,
+        "    P value",
+        0.2002
+      ],
+      [
+        27,
+        7,
+        "    P value",
+        0.3125
+      ],
+      [
+        27,
+        10,
+        "    P value",
+        0.5469
+      ],
+      [
+        28,
+        1,
+        "    Exact or approximate P value?",
+        "Exact"
+      ],
+      [
+        28,
+        4,
+        "    Exact or approximate P value?",
+        "Exact"
+      ],
+      [
+        28,
+        7,
+        "    Exact or approximate P value?",
+        "Exact"
+      ],
+      [
+        28,
+        10,
+        "    Exact or approximate P value?",
+        "Exact"
+      ],
+      [
+        29,
+        1,
+        "    P value summary",
+        "**"
+      ],
+      [
+        29,
+        4,
+        "    P value summary",
+        "ns"
+      ],
+      [
+        29,
+        7,
+        "    P value summary",
+        "ns"
+      ],
+      [
+        29,
+        10,
+        "    P value summary",
+        "ns"
+      ],
+      [
+        31,
+        1,
+        "    One- or two-tailed P value?",
+        "Two-tailed"
+      ],
+      [
+        31,
+        4,
+        "    One- or two-tailed P value?",
+        "Two-tailed"
+      ],
+      [
+        31,
+        7,
+        "    One- or two-tailed P value?",
+        "Two-tailed"
+      ],
+      [
+        31,
+        10,
+        "    One- or two-tailed P value?",
+        "Two-tailed"
+      ],
+      [
+        37,
+        1,
+        "Fig. 2F",
+        null
+      ],
+      [
+        44,
+        1,
+        "Fig. 2G - Pause length",
+        null
+      ],
+      [
+        44,
+        9,
+        "Fig. 2G - Facing angle CO13N EXPT",
+        null
+      ],
+      [
+        44,
+        12,
+        "Fig. 2G - Facing angle CO13N CTRL",
+        null
+      ],
+      [
+        46,
+        1,
+        "  P value",
+        "<0.0001"
+      ],
+      [
+        47,
+        1,
+        "  Exact or approximate P value?",
+        "Approximate"
+      ],
+      [
+        48,
+        1,
+        "  P value summary",
+        "****"
+      ],
+      [
+        50,
+        9,
+        "    P value",
+        "<0.0001"
+      ],
+      [
+        50,
+        12,
+        "    P value",
+        0.6387
+      ],
+      [
+        51,
+        9,
+        "    Exact or approximate P value?",
+        "Exact"
+      ],
+      [
+        51,
+        12,
+        "    Exact or approximate P value?",
+        "Exact"
+      ],
+      [
+        52,
+        9,
+        "    P value summary",
+        "****"
+      ],
+      [
+        52,
+        12,
+        "    P value summary",
+        "ns"
+      ],
+      [
+        54,
+        9,
+        "    One- or two-tailed P value?",
+        "Two-tailed"
+      ],
+      [
+        54,
+        12,
+        "    One- or two-tailed P value?",
+        "Two-tailed"
+      ],
+      [
+        57,
+        5,
+        "Adjusted P Value",
+        null
+      ],
+      [
+        61,
+        9,
+        "Fig. 2G - Facing angle CS EXPT",
+        null
+      ],
+      [
+        61,
+        12,
+        "Fig. 2G - Facing angle CS CTRL",
+        null
+      ],
+      [
+        68,
+        9,
+        "    P value",
+        0.001
+      ],
+      [
+        68,
+        12,
+        "    P value",
+        0.6788
+      ],
+      [
+        69,
+        9,
+        "    Exact or approximate P value?",
+        "Exact"
+      ],
+      [
+        69,
+        12,
+        "    Exact or approximate P value?",
+        "Exact"
+      ],
+      [
+        70,
+        9,
+        "    P value summary",
+        "**"
+      ],
+      [
+        70,
+        12,
+        "    P value summary",
+        "ns"
+      ],
+      [
+        72,
+        9,
+        "    One- or two-tailed P value?",
+        "Two-tailed"
+      ],
+      [
+        72,
+        12,
+        "    One- or two-tailed P value?",
+        "Two-tailed"
+      ]
+    ],
+    "C": [
+      [
+        1,
+        1,
+        "Fig. 3A - CO13N hybrid P1 > GCaMP",
+        null
+      ],
+      [
+        1,
+        6,
+        "Fig. 3A - CS hybrid P1 > GCaMP",
+        null
+      ],
+      [
+        7,
+        1,
+        "    P value",
+        0.002
+      ],
+      [
+        7,
+        6,
+        "    P value",
+        0.002
+      ],
+      [
+        8,
+        1,
+        "    Exact or approximate P value?",
+        "Exact"
+      ],
+      [
+        8,
+        6,
+        "    Exact or approximate P value?",
+        "Exact"
+      ],
+      [
+        9,
+        1,
+        "    P value summary",
+        "**"
+      ],
+      [
+        9,
+        6,
+        "    P value summary",
+        "**"
+      ],
+      [
+        11,
+        1,
+        "    One- or two-tailed P value?",
+        "Two-tailed"
+      ],
+      [
+        11,
+        6,
+        "    One- or two-tailed P value?",
+        "Two-tailed"
+      ],
+      [
+        17,
+        1,
+        "Fig. 3B - CO13N hybrid P1 > GCaMP",
+        null
+      ],
+      [
+        17,
+        6,
+        "Fig. 3B - CS hybrid P1 > GCaMP",
+        null
+      ],
+      [
+        23,
+        1,
+        "    P value",
+        0.0156
+      ],
+      [
+        23,
+        6,
+        "    P value",
+        0.6875
+      ],
+      [
+        24,
+        1,
+        "    Exact or approximate P value?",
+        "Exact"
+      ],
+      [
+        24,
+        6,
+        "    Exact or approximate P value?",
+        "Exact"
+      ],
+      [
+        25,
+        1,
+        "    P value summary",
+        "*"
+      ],
+      [
+        25,
+        6,
+        "    P value summary",
+        "ns"
+      ],
+      [
+        27,
+        1,
+        "    One- or two-tailed P value?",
+        "Two-tailed"
+      ],
+      [
+        27,
+        6,
+        "    One- or two-tailed P value?",
+        "Two-tailed"
+      ],
+      [
+        33,
+        1,
+        "Fig. 3C - Rdl-Knockdown P1 > GCaMP",
+        null
+      ],
+      [
+        33,
+        5,
+        "Fig. 3C - Control P1 > GCaMP",
+        null
+      ],
+      [
+        39,
+        1,
+        "    P value",
+        0.375
+      ],
+      [
+        39,
+        5,
+        "    P value",
+        0.0137
+      ],
+      [
+        40,
+        1,
+        "    Exact or approximate P value?",
+        "Exact"
+      ],
+      [
+        40,
+        5,
+        "    Exact or approximate P value?",
+        "Exact"
+      ],
+      [
+        41,
+        1,
+        "    P value summary",
+        "ns"
+      ],
+      [
+        41,
+        5,
+        "    P value summary",
+        "*"
+      ],
+      [
+        43,
+        1,
+        "    One- or two-tailed P value?",
+        "Two-tailed"
+      ],
+      [
+        43,
+        5,
+        "    One- or two-tailed P value?",
+        "Two-tailed"
+      ],
+      [
+        49,
+        1,
+        "Fig. 3D - D. sim female",
+        null
+      ],
+      [
+        49,
+        5,
+        "Fig. 3D - dot",
+        null
+      ],
+      [
+        55,
+        1,
+        "    P value",
+        0.0134
+      ],
+      [
+        55,
+        5,
+        "    P value",
+        0.4929
+      ],
+      [
+        56,
+        1,
+        "    Exact or approximate P value?",
+        "Exact"
+      ],
+      [
+        56,
+        5,
+        "    Exact or approximate P value?",
+        "Exact"
+      ],
+      [
+        57,
+        1,
+        "    P value summary",
+        "*"
+      ],
+      [
+        57,
+        5,
+        "    P value summary",
+        "ns"
+      ],
+      [
+        59,
+        1,
+        "    One- or two-tailed P value?",
+        "Two-tailed"
+      ],
+      [
+        59,
+        5,
+        "    One- or two-tailed P value?",
+        "Two-tailed"
+      ]
+    ],
+    "D": [
+      [
+        1,
+        1,
+        "Fig. 4B - CO13N hybrids mAL > GCaMP",
+        null
+      ],
+      [
+        1,
+        4,
+        "Fig. 4B - CS hybrids mAL > GCaMP",
+        null
+      ],
+      [
+        7,
+        1,
+        "    P value",
+        0.5614
+      ],
+      [
+        7,
+        4,
+        "    P value",
+        0.0039
+      ],
+      [
+        8,
+        1,
+        "    Exact or approximate P value?",
+        "Exact"
+      ],
+      [
+        8,
+        4,
+        "    Exact or approximate P value?",
+        "Exact"
+      ],
+      [
+        9,
+        1,
+        "    P value summary",
+        "ns"
+      ],
+      [
+        9,
+        4,
+        "    P value summary",
+        "**"
+      ],
+      [
+        11,
+        1,
+        "    One- or two-tailed P value?",
+        "Two-tailed"
+      ],
+      [
+        11,
+        4,
+        "    One- or two-tailed P value?",
+        "Two-tailed"
+      ],
+      [
+        17,
+        1,
+        "Fig. 4C - CS hybrids NaChBac",
+        null
+      ],
+      [
+        17,
+        5,
+        "Fig. 4C - CO13N hybrids Kir",
+        null
+      ],
+      [
+        23,
+        1,
+        "    P value",
+        0.0005
+      ],
+      [
+        23,
+        5,
+        "    P value",
+        0.0008
+      ],
+      [
+        24,
+        1,
+        "    Exact or approximate P value?",
+        "Exact"
+      ],
+      [
+        24,
+        5,
+        "    Exact or approximate P value?",
+        "Exact"
+      ],
+      [
+        25,
+        1,
+        "    P value summary",
+        "***"
+      ],
+      [
+        25,
+        5,
+        "    P value summary",
+        "***"
+      ],
+      [
+        27,
+        1,
+        "    One- or two-tailed P value?",
+        "Two-tailed"
+      ],
+      [
+        27,
+        5,
+        "    One- or two-tailed P value?",
+        "Two-tailed"
+      ],
+      [
+        37,
+        1,
+        "Fig. 4D - Facing angle CO13N hybrids",
+        null
+      ],
+      [
+        37,
+        5,
+        "Fig. 4D - Facing angle CO13N hybrids control",
+        null
+      ],
+      [
+        37,
+        9,
+        "Fig. 4D - Facing angle CS hybrids",
+        null
+      ],
+      [
+        37,
+        13,
+        "Fig. 4D - Facing angle CS hybrids control",
+        null
+      ],
+      [
+        37,
+        17,
+        "Fig. 4D - Pause length",
+        null
+      ],
+      [
+        39,
+        17,
+        "  P value",
+        "<0.0001"
+      ],
+      [
+        40,
+        17,
+        "  Exact or approximate P value?",
+        "Approximate"
+      ],
+      [
+        41,
+        17,
+        "  P value summary",
+        "****"
+      ],
+      [
+        43,
+        1,
+        "    P value",
+        "<0.0001"
+      ],
+      [
+        43,
+        5,
+        "    P value",
+        0.104
+      ],
+      [
+        43,
+        9,
+        "    P value",
+        "<0.0001"
+      ],
+      [
+        43,
+        13,
+        "    P value",
+        0.0771
+      ],
+      [
+        44,
+        1,
+        "    Exact or approximate P value?",
+        "Exact"
+      ],
+      [
+        44,
+        5,
+        "    Exact or approximate P value?",
+        "Exact"
+      ],
+      [
+        44,
+        9,
+        "    Exact or approximate P value?",
+        "Exact"
+      ],
+      [
+        44,
+        13,
+        "    Exact or approximate P value?",
+        "Exact"
+      ],
+      [
+        45,
+        1,
+        "    P value summary",
+        "****"
+      ],
+      [
+        45,
+        5,
+        "    P value summary",
+        "ns"
+      ],
+      [
+        45,
+        9,
+        "    P value summary",
+        "****"
+      ],
+      [
+        45,
+        13,
+        "    P value summary",
+        "ns"
+      ],
+      [
+        47,
+        1,
+        "    One- or two-tailed P value?",
+        "Two-tailed"
+      ],
+      [
+        47,
+        5,
+        "    One- or two-tailed P value?",
+        "Two-tailed"
+      ],
+      [
+        47,
+        9,
+        "    One- or two-tailed P value?",
+        "Two-tailed"
+      ],
+      [
+        47,
+        13,
+        "    One- or two-tailed P value?",
+        "Two-tailed"
+      ],
+      [
+        51,
+        21,
+        "Adjusted P Value",
+        null
+      ],
+      [
+        53,
+        1,
+        "Fig. 4F",
+        null
+      ],
+      [
+        57,
+        1,
+        "Fig. 4G",
+        null
+      ],
+      [
+        61,
+        1,
+        "Fig. 4I",
+        null
+      ],
+      [
+        65,
+        1,
+        "Fig. 4J - mAL > Chrimson closed loop preference",
+        null
+      ],
+      [
+        65,
+        5,
+        "Fig. 4J - mAL CTRL closed loop preference",
+        null
+      ],
+      [
+        75,
+        1,
+        "  P value (two tailed)",
+        0.001
+      ],
+      [
+        75,
+        5,
+        "  P value (two tailed)",
+        0.8311
+      ],
+      [
+        77,
+        1,
+        "  P value summary",
+        "***"
+      ],
+      [
+        77,
+        5,
+        "  P value summary",
+        "ns"
+      ]
+    ],
+    "G": [
+      [
+        1,
+        1,
+        "Fig. S3B - mAL responses in CO13N ppk23 mutants",
+        null
+      ],
+      [
+        1,
+        7,
+        "Fig. S3B - mAL responses in CS ppk23 mutants",
+        null
+      ],
+      [
+        3,
+        1,
+        "    P value",
+        0.125
+      ],
+      [
+        3,
+        7,
+        "    P value",
+        0.125
+      ],
+      [
+        4,
+        1,
+        "    Exact or approximate P value?",
+        "Exact"
+      ],
+      [
+        4,
+        7,
+        "    Exact or approximate P value?",
+        "Exact"
+      ],
+      [
+        5,
+        1,
+        "    P value summary",
+        "ns"
+      ],
+      [
+        5,
+        7,
+        "    P value summary",
+        "ns"
+      ],
+      [
+        7,
+        1,
+        "    One- or two-tailed P value?",
+        "Two-tailed"
+      ],
+      [
+        7,
+        7,
+        "    One- or two-tailed P value?",
+        "Two-tailed"
+      ],
+      [
+        18,
+        1,
+        "    P value (one tailed)",
+        0.475
+      ],
+      [
+        18,
+        7,
+        "    P value (one tailed)",
+        0.375
+      ],
+      [
+        19,
+        1,
+        "    P value summary",
+        "ns"
+      ],
+      [
+        19,
+        7,
+        "    P value summary",
+        "ns"
+      ],
+      [
+        22,
+        1,
+        "Fig. S3C - Mean baseline fluorescence from 25E04-p65.AD, Fru-Gal4.DBD > UAS-GCaMP6s",
+        null
+      ],
+      [
+        24,
+        1,
+        "    P value",
+        0.7209
+      ],
+      [
+        25,
+        1,
+        "    Exact or approximate P value?",
+        "Exact"
+      ],
+      [
+        26,
+        1,
+        "    P value summary",
+        "ns"
+      ],
+      [
+        28,
+        1,
+        "    One- or two-tailed P value?",
+        "Two-tailed"
+      ],
+      [
+        38,
+        1,
+        "Fig. S3D",
+        null
+      ],
+      [
+        42,
+        1,
+        "Fig. S3E - Total courtship index toward D. mel female in brief mAL activation experiments",
+        null
+      ],
+      [
+        44,
+        1,
+        "  P value",
+        0.6939
+      ],
+      [
+        45,
+        1,
+        "  Exact or approximate P value?",
+        "Approximate"
+      ],
+      [
+        46,
+        1,
+        "  P value summary",
+        "ns"
+      ],
+      [
+        59,
+        5,
+        "Adjusted P Value",
+        null
+      ],
+      [
+        81,
+        1,
+        "Fig. S3F",
+        null
+      ],
+      [
+        85,
+        1,
+        "Fig. S3G - mAL > Chrimson closed loop bout length",
+        null
+      ],
+      [
+        87,
+        1,
+        "  P value",
+        "<0.0001"
+      ],
+      [
+        88,
+        1,
+        "  Exact or approximate P value?",
+        "Approximate"
+      ],
+      [
+        89,
+        1,
+        "  P value summary",
+        "****"
+      ],
+      [
+        102,
+        5,
+        "Adjusted P Value",
+        null
+      ],
+      [
+        124,
+        1,
+        "Fig. S3H",
+        null
+      ]
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 # 从真实触碰到神经传递
 
-[三蝇接触 A](https://megagimen.github.io/Cyber-Fruitfly/?scene=contactA) · [B](https://megagimen.github.io/Cyber-Fruitfly/?scene=contactB) · [C](https://megagimen.github.io/Cyber-Fruitfly/?scene=contactC) · [D](https://megagimen.github.io/Cyber-Fruitfly/?scene=contactD) · [身份核对](IDENTITY.md) · [放电与投射干预](CIRCUITS.md) · [论文依据](../../../essay.md#identity)
+[三蝇接触 A](https://megagimen.github.io/Cyber-Fruitfly/antenna.html?scene=contactA) · [B](https://megagimen.github.io/Cyber-Fruitfly/antenna.html?scene=contactB) · [C](https://megagimen.github.io/Cyber-Fruitfly/antenna.html?scene=contactC) · [D](https://megagimen.github.io/Cyber-Fruitfly/antenna.html?scene=contactD) · [身份核对](IDENTITY.md) · [放电与投射干预](CIRCUITS.md) · [论文依据](../../../essay.md#identity)
 
 **足部接触引起的神经抑制已经在模型内复现。接触性扑击仍未跑通。** 四个新三蝇初态有两个出现 AN05B023a 放电和下游 PPN1 电位下降。切断相关投射后抑制消失。PPN1 在这些对照中没有放电，尚不能说明求偶或攻击的行为选择已经改变。未接入任何人工攻击决策。
 

@@ -104,7 +104,7 @@ left, right, both = metric(held, "contra", "spatial")
 passed = metric(held, "ipsi", "spatial")[-1]
 s = f"""# 同伴气味进入两侧触角叶
 
-[三蝇接触 A](https://megagimen.github.io/Cyber-Fruitfly/?scene=contactA) · [论文与假设](../../../essay.md#antenna) · [解剖与覆盖度](SITES.md) · [校准与时间响应](RATES.md) · [试验设计](../../../unified/antenna-plan.md) · [复算](../../../unified/ANTENNA.md)
+[三蝇接触 A](https://megagimen.github.io/Cyber-Fruitfly/antenna.html?scene=contactA) · [论文与假设](../../../essay.md#antenna) · [解剖与覆盖度](SITES.md) · [校准与时间响应](RATES.md) · [试验设计](../../../unified/antenna-plan.md) · [复算](../../../unified/ANTENNA.md)
 
 **局部抑制能传递，左右定位尚未复现。** 15 组新增镜像条件中，左、右 DA1 区的 il3LN6 分别有 {left} 和 {right} 组对侧响应更强。下一级 DA1_lPN 同时表现出左右同侧偏好的只有 {passed} 组。六组新同场条件里去除 cVA 改变神经活动，未观察到运动变化。
 

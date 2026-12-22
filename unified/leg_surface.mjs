@@ -27,6 +27,7 @@ const left = vector(locators.left),
 const rest = Object.fromEntries(spec.flatMap((b) => b.joints.map((j) => [j.key, j.rest])))
 function build() {
   const surfaces = [],
+    proximal = [],
     pads = []
   const transforms = spec.map((row) => {
     const shapes = row.shapes.map((s) => {
@@ -39,7 +40,15 @@ function build() {
         reach: s.kind === 3 ? s.size[0] + s.size[1] : hypot(...s.size),
       }
       surfaces.push(z)
+      const fore = /^tarsus([23]?)_T1_(left|right)$/.exec(row.name)
+      if (fore) {
+        z.axis = new Vector3()
+        z.leg = +(fore[2] === 'right')
+        z.segment = Number(fore[1] || 1)
+        proximal.push(z)
+      }
       if (row.leg != null) {
+        z.segment = row.name.startsWith('claw') ? 5 : 4
         z.axis = new Vector3()
         pads.push(z)
       }
@@ -53,6 +62,7 @@ function build() {
     abdomen: surfaces.find((s) => s.name === 'abdomen_7_collision'),
     surfaces,
     pads,
+    proximal,
     transforms,
     angles: {},
     temp: new Quaternion(),
@@ -145,7 +155,7 @@ function inside(u, s, rad) {
 const scratch = new Vector3()
 export function overlap(pad, s) {
   if (pad.center.distanceToSquared(s.center) > (pad.reach + s.reach) ** 2) return false
-  // Discretize a ~91 um capsule axis at <=4 um spacing. Conservative
+  // Discretize a tarsal capsule axis at <=4 um spacing. Conservative
   // surface samples, at most 2 um of centreline may go unobserved.
   const n = Math.ceil((2 * pad.size[1]) / 0.004)
   for (let i = 0; i <= n; i++) {
@@ -164,7 +174,7 @@ export function legContact(left, right, out, coating = 1, sites = null) {
     if (right.surfaces.some((s) => overlap(pad, s))) {
       out[pad.leg] = coating
       if (sites && !sites.some((s) => s.leg === pad.leg))
-        sites.push({ leg: pad.leg, x: pad.center.x, y: pad.center.y, z: pad.center.z })
+        sites.push({ leg: pad.leg, segment: pad.segment, x: pad.center.x, y: pad.center.y, z: pad.center.z })
     }
   }
 }

@@ -1,0 +1,24 @@
+{
+  "engine": "3.3.7",
+  "maxTransformError": 8.881784197001252e-15,
+  "rows": {
+    "live": {
+      "samples": 7920,
+      "allPairs": 2756160,
+      "closePairs": 4666,
+      "JS": 596,
+      "engine": 596,
+      "mismatch": 0,
+      "maxDiscrepancyMM": 0
+    },
+    "fixture": {
+      "samples": 120,
+      "allPairs": 41760,
+      "closePairs": 376,
+      "JS": 161,
+      "engine": 149,
+      "mismatch": 12,
+      "maxDiscrepancyMM": 3.0429693121318326e-31
+    }
+  }
+}

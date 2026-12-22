@@ -1,3 +1,4 @@
+import { archiveSkin } from './archive_skin.mjs'
 import './native_node.mjs'
 // Follow-up after all four new seed controls failed to engage within 3 s.
 // Keep those four, add a fixed distance / orientation grid with new noise.
@@ -27,7 +28,7 @@ function trial([seed, d, yaw], [h, noLKR]) {
   s.seed = seed
   Object.assign(s.flies[0], { x: -d, yaw })
   Object.assign(s.flies[1], { age: h * hour, ripe: 0 })
-  const w = new Community(s),
+  const w = archiveSkin(new Community(s)),
     [m, f] = w.flies
   f.maturation.intervention = { noLKR }
   let opening = 0,

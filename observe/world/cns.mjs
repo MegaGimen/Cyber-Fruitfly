@@ -227,13 +227,17 @@ export class NerveCord {
         const start = local ? 0 : ptr[src]
         const end = local ? local.length : ptr[src + 1]
         const row = local ?? links
+        // Optional target-specific terminal classes in isolated receptor
+        // experiments. The default and the original edge counts are unchanged.
+        const polarity = graph.terminalPolarity?.[src]
         events += end - start
         for (let z = start; z < end; z++) {
           const packed = row[z],
             id = packed & Mask
           this.settle(id, now)
           if (!refractory[id] && !silent[id]) {
-            g[id] += w * (packed >>> 18) * this.efficacy[id]
+            const release = polarity ? polarity[z - start] * w : w
+            g[id] += release * (packed >>> 18) * this.efficacy[id]
             this.activate(id)
           }
         }

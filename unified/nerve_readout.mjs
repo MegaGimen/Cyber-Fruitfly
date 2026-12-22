@@ -1,6 +1,20 @@
 // Output channels only. All labels refer to the mapped cells in the current
 // male connectome. No value from this file is sent back into the simulation.
 export const signals = [
+  ['ORN_DA1', 'Or67d / DA1', 204],
+  ['v2LN36', 'v2LN36', 2],
+  ['ORN_VA1v', 'Or47b / VA1v', 130],
+  ['VA1v_adPN', 'VA1v 投射', 8],
+  ['pC1cluster', '全图 pC1', 148],
+  ['F', '前足 F 组', 27],
+  ['M', '前足 M 组', 37],
+  ['AN09B017e', 'vAB3 e', 2],
+  ['AN09B017f', 'vAB3 f', 2],
+  ['AN09B017g', 'vAB3 g', 2],
+  ['mAL', 'mAL', 98],
+  ['pC1_3c', 'pC1 3c', 4],
+  ['pC1_4a', 'pC1 4a', 6],
+  ['pC1_4b', 'pC1 4b', 2],
   ['DA1_lPN', 'DA1 lPN', 13],
   ['DA1_lPN_L', 'lPN 左', 7],
   ['DA1_lPN_R', 'lPN 右', 6],

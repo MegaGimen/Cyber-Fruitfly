@@ -127,6 +127,7 @@ main {
 }
 #body {
   left: 18px;
+  max-height: calc(100% - 205px);
 }
 #neural {
   right: 18px;
@@ -381,7 +382,7 @@ body.minimal #mapbox {
     max-height: calc(100% - 48px);
   }
   #body {
-    max-height: calc(100% - 170px);
+    max-height: calc(100% - 182px);
   }
 }
 @media (max-width: 855px) {
@@ -499,6 +500,9 @@ body.minimal #mapbox {
   #brood {
     top: 52px;
   }
+  .mobileRead #body, .mobileRead #neural {
+    max-height: 35%;
+  }
   .mobileRead #brood {
     top: 46%;
   }
@@ -594,3 +598,13 @@ body.minimal #mapbox {
 @media (max-width:530px){#channel{font-size:10px; padding:2px;}}
 
 #history button[aria-current=time] {color:white; background:#116054}
+
+#relay {border-bottom:1px solid #d6dfdc;padding-bottom:7px;margin-bottom:9px}
+#coat summary {cursor:pointer;color:#33655c;font-size:11px}
+#coat {margin-top:7px}
+#amounts {padding-top:6px}
+#relay b, #amounts b {white-space:nowrap}
+#phys > div[hidden], #relay[hidden] {display:none}
+@media (max-width:530px) {
+ #coat summary, #relay span, #relay b, #amounts span, #amounts b {font-size:10px}
+}

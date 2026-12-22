@@ -42,6 +42,17 @@ pads = np.array(
     ]
 )
 assert len(pads) == 12
+integrated = "--integrated" in sys.argv
+proximal = integrated or "--proximal" in sys.argv
+if proximal:
+    pads = np.array(
+        [
+            i
+            for i, name in enumerate(glist)
+            if name.startswith(("tarsus_T1_", "tarsus2_T1_", "tarsus3_T1_"))
+        ]
+    )
+    assert len(pads) == 6
 
 
 def evaluate(q, offset):
@@ -73,7 +84,13 @@ def evaluate(q, offset):
 
 
 p = subprocess.Popen(
-    ["node", "--max-old-space-size=112", "unified/contact_samples.mjs"],
+    [
+        "node",
+        "--max-old-space-size=112",
+        "unified/contact_samples.mjs",
+        *(["--proximal"] if proximal else []),
+        *(["--integrated"] if integrated else []),
+    ],
     cwd=repo,
     stdout=subprocess.PIPE,
     text=True,
@@ -129,13 +146,21 @@ assert maxSmell < 1e-9
 assert error < 1e-9
 for s in stats.values():
     assert s["maxDiscrepancyMM"] < 0.002 and s["engine"] > 0
-out = repo / "results/unified/identity/legs.json"
+out = repo / (
+    "results/unified/contact/geometry.json"
+    if proximal
+    else "results/unified/identity/legs.json"
+)
+if integrated:
+    out = repo / "results/unified/contact/geometry_room.json"
 report = dict(engine=mj.__version__, maxTransformError=float(error), rows=stats)
 if "--check" in sys.argv:
     assert report == json.loads(out.read_text())
 else:
     out.write_text(json.dumps(report, indent=2) + "\n")
 
+if proximal:
+    sys.exit(0)
 p = repo / "results/unified/antenna/geometric.json"
 antenna = dict(
     measurements=2 * sum(row["samples"] for row in stats.values()),

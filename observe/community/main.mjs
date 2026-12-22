@@ -26,6 +26,7 @@ const ids = [
   '左触角 cVA',
   '右触角 cVA',
   '足部 7-T',
+  '足部 7,11-HD',
 ]
 const neurons = [
   '饥饿',
@@ -34,7 +35,7 @@ const neurons = [
   '咽泵',
   '飞行维持',
   '章鱼胺 OA',
-  '求偶 P1',
+  '局部 P1',
   '听觉',
   '接受 vpo',
   '产卵 ovi',
@@ -81,6 +82,47 @@ function meters(id, names) {
       }
     })
 }
+const chemicalLabels = ['体表 7-T', '体表 7,11-HD', '体表 cVA', '体内 cVA']
+const levels = chemicalLabels.map((name) => {
+  const r = document.createElement('div')
+  r.className = 'row'
+  r.innerHTML = '<span>' + name + '</span><b>—</b>'
+  $('amounts').append(r)
+  return r.querySelector('b')
+})
+const odorView = new Set([
+  'ORN_DA1',
+  'DA1_lPN',
+  'DA1_lPN_L',
+  'DA1_lPN_R',
+  'ORN_VA1v',
+  'VA1v_adPN',
+  'v2LN36',
+  'pC1cluster',
+  'il3LN6_L',
+  'il3LN6_R',
+  'M_lvPNm45',
+  'M_lvPNm43',
+  'pIP10',
+  'pMP2',
+  'dPR1',
+])
+const footView = new Set([
+  'LgAG1',
+  'F',
+  'M',
+  'AN05B023a',
+  'AN05B102a',
+  'AN09B017e',
+  'AN09B017f',
+  'AN09B017g',
+  'mAL',
+  'pC1cluster',
+  'pC1_3c',
+  'pC1_4a',
+  'pC1_4b',
+  'Tk',
+])
 const body = meters('phys', ids),
   brain = meters('signals', neurons)
 function when(ms) {
@@ -119,6 +161,7 @@ function map(frame, selected) {
     dot(v, 1.65, v.alive ? (v.sex === 'M' ? '#116054' : '#a23867') : '#666')
   })
 }
+let suggestedPanel = null
 let worker,
   stage,
   epoch = 0,
@@ -161,6 +204,7 @@ async function reset() {
   msg({ active: false })
   epoch++
   selected = 0
+  suggestedPanel = null
   series = null
   text('state', '准备中')
   text('badge', '')
@@ -252,13 +296,27 @@ function show() {
   })
   const canSee = !!a && !female && f.flies.length > 1
   $('channel').hidden = !canSee
-  const which = $('channel').value
+  const which = $('channel').value === 'auto' ? (suggestedPanel ?? 'auto') : $('channel').value
   const native =
     canSee && (which === 'auto' ? document.body.classList.contains('rivalSignals') : which !== 'basic')
   const showVoltage = native && which === 'voltage'
   $('signals').classList.toggle('voltage', showVoltage)
-  for (const [i, row] of Array.from($('signals').children).entries()) row.hidden = native ? i < 14 : i >= 14
-  $('phys').lastElementChild.hidden = !a
+  const subset = which === 'foot' ? footView : which === 'odor' || which === 'auto' ? odorView : null
+  for (const [i, row] of Array.from($('signals').children).entries()) {
+    row.hidden = native ? i < 14 || !!(subset && !subset.has(signals[i - 14][0])) : i >= 14
+  }
+  $('relay').hidden = !canSee
+  if (canSee) {
+    $('localP1').parentElement.hidden = !native
+    $('spikeP1').parentElement.hidden = native
+    text('spikeP1', (a.neural[14 + signals.findIndex((q) => q[0] === 'pC1cluster')] ?? 0) + ' 次')
+    text('pnHz', (a.relay?.mean ?? 0).toFixed(2) + ' Hz')
+    text('localP1', a.neural[6].toFixed(3))
+  }
+  $('coat').hidden = !a
+  for (const [j, el] of levels.entries()) el.textContent = a ? a.surface[j].toFixed(1) : '—'
+  for (const [j, row] of Array.from($('phys').children).entries())
+    if (j >= 8) row.hidden = !a || f.flies.length <= 1
   body(a?.body)
   brain(a?.neural, showVoltage ? (a?.voltage ?? signals.map(() => -52)) : null)
   text('ate', a ? fmt(a.food) : '—')
@@ -288,7 +346,12 @@ function show() {
     facts.push('日龄 ' + (a.age / day).toFixed(2))
     if (!a.alive) facts.push(cause[a.reason] ?? '死亡')
     else {
-      if (a.sites.length) facts.push(a.sites.map((x) => feet[x.leg]).join('、') + '接触 7-T')
+      if (a.sites.length)
+        facts.push(
+          [...new Set(a.sites.map((x) => feet[x.leg]))].join('、') +
+            '接触' +
+            (a.sites.some((x) => x.hd > 0) ? ' 7,11-HD' : ' 7-T'),
+        )
       if (a.asleep) facts.push('休息')
       if (a.flight) facts.push('飞行')
       if (a.contact > 0) facts.push('接合')
@@ -312,9 +375,13 @@ function fail(e) {
 async function init() {
   const trials = document.createElement('optgroup')
   trials.label = '接触复验'
+  const scents = document.createElement('optgroup')
+  scents.label = '同伴气味对照'
   for (const [id, name] of presets)
-    (id.startsWith('contact') ? trials : $('scene')).append(new Option(name, id))
-  $('scene').append(trials)
+    (id.startsWith('contact') ? trials : id.startsWith('scent') ? scents : $('scene')).append(
+      new Option(name, id),
+    )
+  $('scene').append(scents, trials)
   if (presets.some(([id]) => id === link.searchParams.get('scene')))
     $('scene').value = link.searchParams.get('scene')
   const [mesh, lod, src] = await Promise.all([assets.mesh, assets.lod, assets.worker].map(unpack))
@@ -333,10 +400,12 @@ async function init() {
   $('scene').disabled = false
   $('scene').onchange = reset
   $('channel').onchange = () => {
+    suggestedPanel = null
     show()
     $('channel').blur()
   }
   $('fly').onchange = () => {
+    suggestedPanel = null
     selected = Number($('fly').value)
     show()
     $('fly').blur()
@@ -397,7 +466,12 @@ function events() {
     if (item.index === series.cursor) b.setAttribute('aria-current', 'time')
     b.disabled = item.index < series.first
     b.onclick = () => {
-      if (item.subject != null) selected = item.subject
+      if (item.subject != null) {
+        selected = item.subject
+        if ($('channel').value === 'auto' && /接触 |AN05B|PPN1|前足 |mAL|vAB3|LgAG1/.test(item.label))
+          suggestedPanel = 'foot'
+        if ($('channel').value === 'auto' && /v2LN36|VA1v|il3LN6/.test(item.label)) suggestedPanel = 'odor'
+      }
       msg({ seek: item.index })
       $('log').close()
     }

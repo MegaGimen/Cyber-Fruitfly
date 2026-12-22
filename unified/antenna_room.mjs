@@ -1,3 +1,4 @@
+import { archiveSkin } from './archive_skin.mjs'
 import { pointCell } from './archive_odor.mjs'
 import './native_node.mjs'
 import { readout } from './rivals.mjs'
@@ -56,7 +57,7 @@ function room({ seed, arm, d, theta, yaw, x, y }) {
     if (['no7T', 'noCoat'].includes(arm)) a.tricosene = 0
     if (['noCoat', 'noOdor'].includes(arm)) a.cva = 0
   }
-  const w = new Community(config)
+  const w = archiveSkin(new Community(config))
   if (point) pointCell(w)
   for (const c of [w.cut, w.dark]) c[arm] = true
   const flies = w.flies.slice(0, 2).map(() => ({
