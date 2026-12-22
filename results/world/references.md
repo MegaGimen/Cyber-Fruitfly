@@ -235,7 +235,7 @@
 | 9.5 | 唇瓣机械感觉研究 | [Mechanosensory circuits coordinate two opposing motor actions in Drosophila feeding](https://doi.org/10.1126/sciadv.aaw5141) | Zhou Y · 2019 · Sci. Adv |
 | 9.5 | 足部糖味觉通路 | [Functional dissociation in sweet taste receptor neurons between and within taste organs of Drosophila](https://doi.org/10.1038/ncomms10678) | Thoma V · 2016 · Nature Communications |
 | 9.5 | 抑制性步行统计研究 | [Inhibitory control explains locomotor statistics in walking Drosophila](https://doi.org/10.1073/pnas.2407626122) | Gattuso HC · 2025 · PNAS |
-| 9.5 | 嵌套鸣唱网络 | [Activity of nested neural circuits drives different courtship songs in Drosophila](https://doi.org/10.1038/s41593-024-01738-9) | Shiozaki HM · 2024 · Nature Neuroscience |
+| 9.5、9.120 | 嵌套鸣唱网络 | [Activity of nested neural circuits drives different courtship songs in Drosophila](https://doi.org/10.1038/s41593-024-01738-9) | Shiozaki HM · 2024 · Nature Neuroscience |
 | 9.5 | 运动与求偶动作 | [Sequencing of distinct wing behaviors during Drosophila courtship](https://doi.org/10.1016/j.cub.2026.01.042) | Li X · 2026 · Current Biology |
 | 9.5 | 声强实验 | [Sensorimotor Transformations Underlying Variability in Song Intensity during Drosophila Courtship](https://doi.org/10.1016/j.neuron.2015.12.035) | Coen P · 2016 · Neuron |
 | 9.5、9.33 | 身体朝向实验 | [Visual recognition of the anteroposterior female body axis drives spatial elements of male courtship in Drosophila](https://doi.org/10.1093/g3journal/jkag037) | McKinney RM · 2026 · G3: Genes, Genomes, Genetics |
