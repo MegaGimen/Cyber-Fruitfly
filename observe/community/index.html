@@ -1,0 +1,38 @@
+<!doctype html><html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f7f8f4"><title>果蝇观察室 · Cyber-Fruitfly</title><link rel="icon" href="data:,"><style>/*CSS*/</style></head>
+<body>
+<header>
+<div class="brand"><svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#115b4b"/><g transform="rotate(35 18 18)" fill="#fafff7"><ellipse cx="18" cy="20" rx="3.1" ry="9"/><circle cx="18" cy="9" r="3.6"/><ellipse cx="11" cy="18" rx="3.8" ry="8" transform="rotate(30 11 18)" fill="#9fe1ce"/><ellipse cx="25" cy="18" rx="3.8" ry="8" transform="rotate(-30 25 18)" fill="#9fe1ce"/></g></svg><strong>果蝇观察室</strong></div>
+<label class="choose"><span>场景</span><select id="scene" aria-label="场景" disabled></select></label>
+<div class="links"><a href="life.html">实验记录</a><button id="events">事件</button><button id="help">说明</button></div>
+</header>
+<main>
+<canvas id="world" aria-label="实时观察室，可拖动旋转、滚轮或双指缩放"></canvas>
+<div id="top"><span class="dot"></span><span id="state" role="status">正在加载</span><span id="climate"></span></div>
+<section id="body" class="panel"><h2>身体与激素</h2><div id="phys"></div>
+<div class="read"><div>取食 <b id="ate">—</b></div><div>饮水 <b id="drank">—</b></div><div>离地 <b id="flights">—</b></div><div id="sexinfo"></div></div></section>
+<section id="neural" class="panel"><h2>神经活动</h2><div id="signals"></div><div class="read"><div>学习更新 <b id="writes">—</b></div><div>改变的连接 <b id="plastic">—</b></div></div></section>
+<section id="tools"><select id="fly" aria-label="观察个体"></select><button id="overview" title="切换跟随与全景">全景</button><button id="out" aria-label="缩小">−</button><button id="in" aria-label="放大">+</button></section>
+<section id="mapbox"><canvas id="map" width="312" height="192" aria-label="全场位置"></canvas><div id="key"><span>果汁</span><span>水</span><span>障碍</span></div></section>
+<div id="badge"></div>
+<div id="brood"></div>
+<div id="player">
+<div class="line"><output id="time">00:00.00</output><input id="position" aria-label="最近 1201 帧" type="range" min="0" max="0" value="0"><button id="live">最新</button></div>
+<div class="transport">
+<button id="reset" title="从初态重置" aria-label="重置">↺</button>
+<button id="prev" aria-label="上一帧">←</button>
+<button id="start" disabled>启动</button>
+<button id="next" aria-label="下一帧">→</button>
+<select id="speed" aria-label="计算速度"><option value=".1">0.1×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="5">5×</option><option value="0">尽快</option></select>
+<button id="panels">读数</button>
+</div></div>
+</main>
+<dialog id="log"><div class="heading"><h2>本次观察</h2><button id="back">关闭</button></div><p>最近 64 个事件，点击可回看缓存中的采样。灰色事件已超出 1,201 帧缓存。</p><div id="history"></div></dialog>
+<dialog id="notes"><div class="heading"><h2>如何观察</h2><button id="close">关闭</button></div>
+<p>选择场景后点「启动」。切换场景会从新初态开始。拖动画面旋转，滚轮或双指缩放。左右键每次移动一帧，空格播放或暂停。回看不改写已经发生的状态。</p>
+<p>果园前三项只改变雄蝇的初始能量或体水。食物、墙、同伴、发育和每个神经模块都在同一套程序里运行。读数是模型活动量。取食和饮水只记实际咽下的液体。学习更新统计可塑性更新步数，不等于学会了多少种气味。</p>
+<p>神经与身体每 10 ms 更新，振翅肌以 1 ms 积分。时间按实际计算进度推进。成虫使用简化接触和升力模型，外观展示运动读数，没有逐关节求解。求偶振翅、足部动作和发育阶段外形为示意。</p>
+<p>「产卵场」从已经交配并持有一枚受精卵的雌蝇开始。「发育后期」从临近下一阶段的个体开始。只有卵、幼虫或蛹时自动快进发育时钟，首只成虫羽化即恢复神经步长。成虫寿命按雌雄实验死亡分布抽样，缺水、能量耗尽或热伤可提前死亡。没有详细模拟器官衰老或幼虫觅食。</p>
+<p><a href="https://github.com/MegaGimen/Cyber-Fruitfly/blob/main/unified/README.md" target="_blank" rel="noopener">数据与限制 ↗</a>　<a href="classic.html">旧版观察室</a>　<a href="adult.html">独立生存试验</a>　<a href="cycle.html">繁殖实验</a></p>
+<details><summary>模型与软件许可</summary><pre>LICENSE_TEXT</pre></details></dialog>
+<script>window.assets=/*DATA*/</script><script>/*APP*/</script></body></html>

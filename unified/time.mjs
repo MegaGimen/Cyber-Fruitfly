@@ -10,7 +10,7 @@ export function clockFor(sex, age, draw) {
   for (const [d, n] of remaining) if ((k -= n) < 0) return d * day
   throw Error('invalid quantile')
 }
-// Flatt 2020, Fig 2, Kumar et al. BMC 2014, Genetics iyag288.
+// Flatt 2020, Fig 2, Yadav et al. BMC 2014, Genetics iyag288.
 // Log-normal, matched to published first two moments, not raw larval traces.
 function duration(stage, draw, elapsed = 0) {
   if (stage === 0 || stage === 4) {

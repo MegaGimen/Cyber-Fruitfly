@@ -1,5 +1,7 @@
 # Cyber-Fruitfly · 数字果蝇观察室
 
+**[打开统一观察室](https://megagimen.github.io/Cyber-Fruitfly/)**，选一个初态，按「启动」。11 个场景共用同一套身体与神经计算。前三项只改变雄蝇的能量或体水。可查看[操作与模型边界](unified/README.md)、[同场 75 分钟及对照实测](results/unified/README.md)和[发育与寿命依据](essay.md#community)。下面保留各阶段的独立实验和[旧版观察室](https://megagimen.github.io/Cyber-Fruitfly/classic.html)。
+
 [自主生存追踪清单](SURVIVAL.md) · [回路与论文依据](essay.md) · [实验记录](results/world/)
 
 [启动观察室](https://megagimen.github.io/Cyber-Fruitfly/) · [自选飞行冲击](https://megagimen.github.io/Cyber-Fruitfly/physics.html?trial=lab) · [身体物理回放](https://megagimen.github.io/Cyber-Fruitfly/physics.html) · [激素干预](https://megagimen.github.io/Cyber-Fruitfly/hormones.html) · [条件化实验](https://megagimen.github.io/Cyber-Fruitfly/learning.html)
@@ -58,21 +60,21 @@
 
 ## 昼夜与清洁
 
-[夜间唤醒](https://megagimen.github.io/Cyber-Fruitfly/?scene=night&mode=body&seed=97111&energy=85) · [清晨对照](https://megagimen.github.io/Cyber-Fruitfly/?scene=morning&mode=body&seed=97111&energy=85) · [分区清洁](https://megagimen.github.io/Cyber-Fruitfly/?scene=groom&mode=body&seed=17743) · [身体维护与检查点](results/life/README.md)
+[夜间唤醒](https://megagimen.github.io/Cyber-Fruitfly/classic.html?scene=night&mode=body&seed=97111&energy=85) · [清晨对照](https://megagimen.github.io/Cyber-Fruitfly/classic.html?scene=morning&mode=body&seed=97111&energy=85) · [分区清洁](https://megagimen.github.io/Cyber-Fruitfly/classic.html?scene=groom&mode=body&seed=17743) · [身体维护与检查点](results/life/README.md)
 
 夜间场景先让光照驯化回路。启动后到环境菜单按“振动 5 秒”，观察唤醒驱动和腿部运动。清洁场景可以在左侧读到各部位残留尘量。慢回路测试和短时关节试验分别记录，未把光照预适应时长当作个体存活时间。
 
 ## 水与食物 · 保持场景不变，只改体内状态
 
-[缺水](https://megagimen.github.io/Cyber-Fruitfly/?scene=vinegar&mode=body&energy=85&hydration=64&vision=static&seed=58963) · [饥饿](https://megagimen.github.io/Cyber-Fruitfly/?scene=vinegar&mode=body&energy=32&hydration=94&vision=static&seed=58963) · [全图与局部断路](results/world/decision.md) · [能量和营养](results/world/reserves.md)
+[缺水](https://megagimen.github.io/Cyber-Fruitfly/classic.html?scene=vinegar&mode=body&energy=85&hydration=64&vision=static&seed=58963) · [饥饿](https://megagimen.github.io/Cyber-Fruitfly/classic.html?scene=vinegar&mode=body&energy=32&hydration=94&vision=static&seed=58963) · [全图与局部断路](results/world/decision.md) · [能量和营养](results/world/reserves.md)
 
 在醋香场景，同一个种子可以分别观察纯水和果实的首次吞入。普通水果和醋香果实分开验证。普通水果也会释出水汽，缺水组在普通水果旁的独立复测为 0/6 喝到纯水。全部失败样本保留。
 
 ## 饮水实验 · 缺水后会去找水吗？
 
-[近水源](https://megagimen.github.io/Cyber-Fruitfly/?scene=water&seed=495) · [水足对照](https://megagimen.github.io/Cyber-Fruitfly/?scene=hydrated&seed=495) · [远水源](https://megagimen.github.io/Cyber-Fruitfly/?scene=seekWater&seed=495) · [水与果实](https://megagimen.github.io/Cyber-Fruitfly/?scene=choice&seed=36437) · [实验和缺口](results/world/water.md)
+[近水源](https://megagimen.github.io/Cyber-Fruitfly/classic.html?scene=water&seed=495) · [水足对照](https://megagimen.github.io/Cyber-Fruitfly/classic.html?scene=hydrated&seed=495) · [远水源](https://megagimen.github.io/Cyber-Fruitfly/classic.html?scene=seekWater&seed=495) · [水与果实](https://megagimen.github.io/Cyber-Fruitfly/classic.html?scene=choice&seed=36437) · [实验和缺口](results/world/water.md)
 
-蓝色圆片是无糖水。按启动后可以暂停，用左右箭头逐帧查看饮水量、吸收量和 ISN、BiT 候选活动。在环境菜单中可以分别调整能量和体水。近水源从前足可接触范围开始，远水源必须自己接近。在新种子的单水源左右互换试验中，完整组 6/6 喝到，关闭湿度感受后 0/6。自由活动 300 秒体水从 64% 回升到 82.71%，仍低于 94% 的参考水位。计算资源有限可用[局部回路与关节身体](https://megagimen.github.io/Cyber-Fruitfly/?mode=body&scene=water&seed=495)。
+蓝色圆片是无糖水。按启动后可以暂停，用左右箭头逐帧查看饮水量、吸收量和 ISN、BiT 候选活动。在环境菜单中可以分别调整能量和体水。近水源从前足可接触范围开始，远水源必须自己接近。在新种子的单水源左右互换试验中，完整组 6/6 喝到，关闭湿度感受后 0/6。自由活动 300 秒体水从 64% 回升到 82.71%，仍低于 94% 的参考水位。计算资源有限可用[局部回路与关节身体](https://megagimen.github.io/Cyber-Fruitfly/classic.html?mode=body&scene=water&seed=495)。
 
 ## 0.4 · 落地以后还会再飞吗？
 
@@ -80,9 +82,9 @@
 
 [另六个新初态的微风对照](results/world/extended-chamber.md)各运行 30 秒，六场都在落地后再次起飞，且都至少有一段连续 5 秒以上的飞行，期间胸部距所有表面至少 4 mm。使用同一标本的不同初态无法代表物种总体。
 
-**比较同一初态下的四种设置。** [打开飞行箱 3D 记录](https://megagimen.github.io/Cyber-Fruitfly/hall.html?event=flight)。种子 495 在 0.79 秒离地，到第 12 秒仍在飞。点“全景”看已飞过的轨迹，切换左上角四组对照，可以在同一时刻比较有没有碰到顶盖。这个试验同时启用了候选 PAM 慢调制、横纹场地和先限动力的机翼模型。两项候选机制都要显式打开，也可以[从同一个初态现场计算](https://megagimen.github.io/Cyber-Fruitfly/?scene=blank&seed=495&vision=l2&habitat=bands&limit=power&cut=slowPAM)。
+**比较同一初态下的四种设置。** [打开飞行箱 3D 记录](https://megagimen.github.io/Cyber-Fruitfly/hall.html?event=flight)。种子 495 在 0.79 秒离地，到第 12 秒仍在飞。点“全景”看已飞过的轨迹，切换左上角四组对照，可以在同一时刻比较有没有碰到顶盖。这个试验同时启用了候选 PAM 慢调制、横纹场地和先限动力的机翼模型。两项候选机制都要显式打开，也可以[从同一个初态现场计算](https://megagimen.github.io/Cyber-Fruitfly/classic.html?scene=blank&seed=495&vision=l2&habitat=bands&limit=power&cut=slowPAM)。
 
-打开[静风空场，种子 495](https://megagimen.github.io/Cyber-Fruitfly/?scene=blank&seed=495&jump=tdt&vision=l2)，按启动。场内没有食物、移动目标、同伴或外加暗影。使用默认的脉冲跳肌、负荷反馈和 L2 视觉适应，在 Node.js 的 12 秒记录里，果蝇在 **0.79、4.47、8.14 秒**离地，累计在空中 1.53 秒。换种子或运行环境，运动过程会变化。
+打开[静风空场，种子 495](https://megagimen.github.io/Cyber-Fruitfly/classic.html?scene=blank&seed=495&jump=tdt&vision=l2)，按启动。场内没有食物、移动目标、同伴或外加暗影。使用默认的脉冲跳肌、负荷反馈和 L2 视觉适应，在 Node.js 的 12 秒记录里，果蝇在 **0.79、4.47、8.14 秒**离地，累计在空中 1.53 秒。换种子或运行环境，运动过程会变化。
 
 在[六个未用于选模型的初态](results/world/contrast.md)中，各自在微风、静风下运行 75 秒。**12 场都在前、中、后三个 25 秒时段起飞过**。共有 158 段飞行，扣除各场的第一次，146 次复飞之间都核实了至少一整秒有支撑且未倒置的记录。这个模型仍以短飞行为主。12 场中，最长一段累计在空中 0.85 秒。
 
@@ -92,18 +94,18 @@
 
 ### 怎样与已有记录对照
 
-[持续响应](https://megagimen.github.io/Cyber-Fruitfly/?scene=blank&seed=495&jump=tdt&vision=static)保留前期的正面视觉输入。这一组 12 秒示例也在 0.79、4.47、8.14 秒离地，累计空中 1.60 秒，路径和落点不同。换一个初态，在[75 秒记录](results/world/long-tdt.svg)中离地 14 次，共在空中 8.27 秒。另有[渐变收缩对照](https://megagimen.github.io/Cyber-Fruitfly/?scene=blank&seed=495&jump=graded&vision=static)和[完整试验表](results/world/)。
+[持续响应](https://megagimen.github.io/Cyber-Fruitfly/classic.html?scene=blank&seed=495&jump=tdt&vision=static)保留前期的正面视觉输入。这一组 12 秒示例也在 0.79、4.47、8.14 秒离地，累计空中 1.60 秒，路径和落点不同。换一个初态，在[75 秒记录](results/world/long-tdt.svg)中离地 14 次，共在空中 8.27 秒。另有[渐变收缩对照](https://megagimen.github.io/Cyber-Fruitfly/classic.html?scene=blank&seed=495&jump=graded&vision=static)和[完整试验表](results/world/)。
 
 以下**空场、进食和翻身回放**均保留原先的持续响应，重算链接会带上相应参数。近壁视觉回放单独比较两种前视响应。
 
 **想先看结果**，可打开[持续响应组的 3D 记录](https://megagimen.github.io/Cyber-Fruitfly/flight.html)，或[慢看第二次起飞](https://megagimen.github.io/Cyber-Fruitfly/flight.html?bout=2)。点高度曲线定位，拖动旋转，滚轮或双指缩放。左上角可切换[脉冲收缩](results/world/scene-4-tdt.csv)和[渐变收缩](results/world/scene-4.csv)的关节记录。慢看模式另读 0.5 ms 数据，按 1/40 倍速播放。回放不需要下载全图。
 
-**想自己验证**，可打开[相同初态，关闭探索起飞支路](https://megagimen.github.io/Cyber-Fruitfly/?scene=blank&seed=495&cut=initiation&vision=static)。同一组 12 秒试验里，断开探索支路后起飞 0 次，[只断开全图的运动调制](https://megagimen.github.io/Cyber-Fruitfly/?scene=blank&seed=495&cut=cordOut&vision=static)仍能起飞 3 次，路径和时刻有变化。局部回路承担了主要招募。气温菜单里可以另外施加一次暗影，检验受惊起飞。读右侧“起飞”一栏时，依次观察唤醒代理、抬翼、跳肌与触地抑制。下方起飞次数可点，回到离地前 250 ms。
+**想自己验证**，可打开[相同初态，关闭探索起飞支路](https://megagimen.github.io/Cyber-Fruitfly/classic.html?scene=blank&seed=495&cut=initiation&vision=static)。同一组 12 秒试验里，断开探索支路后起飞 0 次，[只断开全图的运动调制](https://megagimen.github.io/Cyber-Fruitfly/classic.html?scene=blank&seed=495&cut=cordOut&vision=static)仍能起飞 3 次，路径和时刻有变化。局部回路承担了主要招募。气温菜单里可以另外施加一次暗影，检验受惊起飞。读右侧“起飞”一栏时，依次观察唤醒代理、抬翼、跳肌与触地抑制。下方起飞次数可点，回到离地前 250 ms。
 
 - 首页默认现场计算全图脉冲、局部回路和自由关节身体。首次需要约 49 MB 的连接图数据。CPU 即可，计算速度可能显著低于实速。气温按钮旁显示实际进度。
 - 顶部气温菜单可以改变温度、温差、相对湿度、气压、风和阵风，切换气味切片。空气密度和黏度由气体状态计算。更改中腿跳肌、前方视觉、初始能量或食量时会用相同种子重开。界面左边显示内在状态，右边显示神经活动。
 - 方向键每步 10 ms，回看最近 60 秒。Shift 加方向键可逐个查看最近 6 秒的 0.5 ms 关节姿态。神经与激素保留各自采样精度。说明面板可导出当前帧。
-- [省去全图](https://megagimen.github.io/Cyber-Fruitfly/?mode=body&vision=static)仍计算关节、平衡棒和空气动力。另有[旧版轻量模式](https://megagimen.github.io/Cyber-Fruitfly/?mode=fast&vision=static)。
+- [省去全图](https://megagimen.github.io/Cyber-Fruitfly/classic.html?mode=body&vision=static)仍计算关节、平衡棒和空气动力。另有[旧版轻量模式](https://megagimen.github.io/Cyber-Fruitfly/classic.html?mode=fast&vision=static)。
 
 该试验能检验模型是否会自主重复起飞。自发起飞上游的神经增益和若干连接的功能还需实验证实。真实果蝇的起飞频率受场地、状态和品系影响，不能从这 12 秒推断。见[证据和未解决问题](essay.md)、[按回路查论文](results/world/references.md)、[求解方法](observe/WORLD.md)和[全部试验](results/world/)。
 
@@ -113,14 +115,14 @@
 
 | 单侧果香 · 24 秒 | 首次吞咽 | 随后离地 |
 |---|---:|---|
-| [0.01 单位，喝完](https://megagimen.github.io/Cyber-Fruitfly/?scene=fruit&seed=495&portion=0.01&scent=1&vision=static) | 6.48 s | 8.29、12.32、18.64、21.81 s |
-| [0.10 单位，有剩余](https://megagimen.github.io/Cyber-Fruitfly/?scene=fruit&seed=495&portion=0.10&scent=1&vision=static) | 6.66 s | 观察结束前没有再次离地 |
+| [0.01 单位，喝完](https://megagimen.github.io/Cyber-Fruitfly/classic.html?scene=fruit&seed=495&portion=0.01&scent=1&vision=static) | 6.48 s | 8.29、12.32、18.64、21.81 s |
+| [0.10 单位，有剩余](https://megagimen.github.io/Cyber-Fruitfly/classic.html?scene=fruit&seed=495&portion=0.10&scent=1&vision=static) | 6.66 s | 观察结束前没有再次离地 |
 
 ![同一初态的两种食量与胸部高度变化](results/world/after-meal.svg)
 
 **继续观察到 75 秒，结论会变。** [看它自己离开的过程](https://megagimen.github.io/Cyber-Fruitfly/late.html?event=after)。同一只模拟果蝇在 0.10 单位条件下继续活动，52.10 s 吸尽余量，52.21 s 吞完，**53.02 s 再次起飞**。这次没有人工撤食。前 24 s 与短记录一致。整个 75 s 里，0.10 单位组飞了 3 次，0.01 单位组飞了 19 次。
 
-这是一个模型个例，食物量、感受器输入和体内状态都在变化。点左侧的吞咽次数能回看最近一次吞咽。想单独试试撤食，可以从[有剩余的初态](https://megagimen.github.io/Cyber-Fruitfly/?scene=fruit&seed=495&portion=0.10&scent=1&vision=static)开始，吞咽后打开气温菜单，点“撤走食源”。点“放回食源”会把原来的余量放回。另有[相同摄入量的撤食试验和六个新初态](results/world/replication.md)。
+这是一个模型个例，食物量、感受器输入和体内状态都在变化。点左侧的吞咽次数能回看最近一次吞咽。想单独试试撤食，可以从[有剩余的初态](https://megagimen.github.io/Cyber-Fruitfly/classic.html?scene=fruit&seed=495&portion=0.10&scent=1&vision=static)开始，吞咽后打开气温菜单，点“撤走食源”。点“放回食源”会把原来的余量放回。另有[相同摄入量的撤食试验和六个新初态](results/world/replication.md)。
 
 旧口器在原来那段间歇触液下没有吞咽。换用前视适应后，路线变化使它连续触液 1.08 秒，吞了 7 次。[零摄入的预测没有复现](results/world/oral-contact.md)。以上摄食回放仍保存原来的前视与口器设置。
 
@@ -142,23 +144,23 @@
 
 打开[近壁视觉的 3D 对照](https://megagimen.github.io/Cyber-Fruitfly/vision.html?event=after)，左上角切换两组。前 60 s 的关节记录相同。此时果蝇已经靠墙很久，正前方一直能感到墙。持续响应组直到第 75 秒也没再飞。另一组从第 60 秒开始让局部视觉响应逐渐适应，**68.81 s 再次离地**。点“60 秒”可以从两组分开前回看抑制量如何变化。
 
-这里的 60 秒由实验者选择，只切换感觉模型。之后不安排动作。视觉适应采用 R1–R6 到 L2 的 6,202 个真实突触接触和[钙信号时间尺度](results/world/contrast-reference.json)。从这一路到探索起飞群的作用属于假说。想从第 1 帧试，可以打开[持续响应](https://megagimen.github.io/Cyber-Fruitfly/?scene=blank&seed=4064653977&vision=static)或[L2 视觉适应](https://megagimen.github.io/Cyber-Fruitfly/?scene=blank&seed=4064653977&vision=l2)，观察右侧“前视”。[完整试验](results/world/contrast.md)另外保留了未参与选择模型的初态。
+这里的 60 秒由实验者选择，只切换感觉模型。之后不安排动作。视觉适应采用 R1–R6 到 L2 的 6,202 个真实突触接触和[钙信号时间尺度](results/world/contrast-reference.json)。从这一路到探索起飞群的作用属于假说。想从第 1 帧试，可以打开[持续响应](https://megagimen.github.io/Cyber-Fruitfly/classic.html?scene=blank&seed=4064653977&vision=static)或[L2 视觉适应](https://megagimen.github.io/Cyber-Fruitfly/classic.html?scene=blank&seed=4064653977&vision=l2)，观察右侧“前视”。[完整试验](results/world/contrast.md)另外保留了未参与选择模型的初态。
 
 ### 碰到边界后翻倒
 
 [碰壁与翻身的 3D 对照](https://megagimen.github.io/Cyber-Fruitfly/righting.html?event=impact)来自另一个种子。基础模型在第十次离地后撞到边界，50.39 s 倒地，最后 24.62 s 一直仰卧。接入[前后足负荷反馈](motor/traction.mjs)后，从同一初态重算，51.49 s 站稳，53.53 s 再次离地，之后还有四次飞行。把后足 15B 候选运动池对额外抓附的读出单独关掉，又未能翻正。三组都通过关节自行运动。
 
-这个失败参与过修正。额外反馈使用 15B 候选运动池和实际腿部感觉，招募阈值与肌肉协同仍需估计。对照、其他翻倒案例和另一批新初态见[实验报告](results/world/support.md)。现场重开可选择[基础抓附](https://megagimen.github.io/Cyber-Fruitfly/?scene=blank&seed=2901033527&grip=basic&vision=static)或[默认反馈](https://megagimen.github.io/Cyber-Fruitfly/?scene=blank&seed=2901033527&vision=static)。不同浏览器的长期接触轨迹会有差别。
+这个失败参与过修正。额外反馈使用 15B 候选运动池和实际腿部感觉，招募阈值与肌肉协同仍需估计。对照、其他翻倒案例和另一批新初态见[实验报告](results/world/support.md)。现场重开可选择[基础抓附](https://megagimen.github.io/Cyber-Fruitfly/classic.html?scene=blank&seed=2901033527&grip=basic&vision=static)或[默认反馈](https://megagimen.github.io/Cyber-Fruitfly/classic.html?scene=blank&seed=2901033527&vision=static)。不同浏览器的长期接触轨迹会有差别。
 
 ### 换一个更大的飞行空间
 
-可以打开[36 厘米飞行箱 · 素色墙](https://megagimen.github.io/Cyber-Fruitfly/?scene=blank&seed=495&habitat=cube)或[同一箱体 · 横纹墙](https://megagimen.github.io/Cyber-Fruitfly/?scene=blank&seed=495&habitat=bands)。空白对照和自由活动场景都能在气温菜单更换场地。横纹固定在墙上，果蝇上升时会接收到向下的视流。右侧“飞行”能看到 DNa10 和翼幅，[飞行箱实验](results/world/chamber.md)另算远离墙壁和顶盖的飞行时间。
+可以打开[36 厘米飞行箱 · 素色墙](https://megagimen.github.io/Cyber-Fruitfly/classic.html?scene=blank&seed=495&habitat=cube)或[同一箱体 · 横纹墙](https://megagimen.github.io/Cyber-Fruitfly/classic.html?scene=blank&seed=495&habitat=bands)。空白对照和自由活动场景都能在气温菜单更换场地。横纹固定在墙上，果蝇上升时会接收到向下的视流。右侧“飞行”能看到 DNa10 和翼幅，[飞行箱实验](results/world/chamber.md)另算远离墙壁和顶盖的飞行时间。
 
 ### 一段飞行能持续多久
 
 [开放地面对照](results/world/duration.md)保留地面、空气和重力，只移除侧壁和顶盖。单段时长中位数从 0.55 秒变为 0.83 秒，最长一段仍不到 1 秒。全图里的 PAM13、PAM14 和 MBON10 在这批试验中都没有发放。
 
-另有[候选 PAM 慢调制](https://megagimen.github.io/Cyber-Fruitfly/?scene=blank&seed=495&jump=tdt&vision=static&cut=slowPAM)。在右侧点“PAM”，可以查看上一个窗口的 OA 脉冲、PAM 占据代理、MBON10 去抑制以及传给起飞群的最大输入量。这项假说可能增加飞行时间或碰撞，默认关闭。[拍幅作用次序](results/world/transmission.md)和[断路、增益和新种子试验](results/world/maintenance.md)保留了所有结果。
+另有[候选 PAM 慢调制](https://megagimen.github.io/Cyber-Fruitfly/classic.html?scene=blank&seed=495&jump=tdt&vision=static&cut=slowPAM)。在右侧点“PAM”，可以查看上一个窗口的 OA 脉冲、PAM 占据代理、MBON10 去抑制以及传给起飞群的最大输入量。这项假说可能增加飞行时间或碰撞，默认关闭。[拍幅作用次序](results/world/transmission.md)和[断路、增益和新种子试验](results/world/maintenance.md)保留了所有结果。
 
 ## 飞行中的姿态控制实验
 
@@ -172,20 +174,20 @@
 
 | 实验 | 建议观察 |
 |---|---|
-| [温度梯度](https://megagimen.github.io/Cyber-Fruitfly/?scene=heat&seed=495) | 交换南北温差符号，再抑制温度感觉，比较左右触角和转向。 |
-| [低温空场](https://megagimen.github.io/Cyber-Fruitfly/?scene=blank&seed=8191&temperature=18) | 观察 8 秒，再用[同一初态的暗影](https://megagimen.github.io/Cyber-Fruitfly/?scene=loom&seed=8191&temperature=18)，区分主动起飞与受刺激起飞。 |
-| [低气压](https://megagimen.github.io/Cyber-Fruitfly/?scene=loom&pressure=85&seed=495) | 对比“关闭翼负荷补偿”，查看翼振荡和实际离地的区别。 |
-| [风中飞行](https://megagimen.github.io/Cyber-Fruitfly/?scene=gust&seed=495) | 比较机械侧风、阵风和关闭触角风感。 |
-| [单侧果香](https://megagimen.github.io/Cyber-Fruitfly/?scene=fruit&seed=495&scent=1) | 先看气味扩散，再用口器特写检查唇瓣接触和吞咽。 |
-| [头部落尘](https://megagimen.github.io/Cyber-Fruitfly/?scene=dust&seed=495) | 观察前足接触头部，比较关闭清洁回路。 |
-| [仰卧试验](https://megagimen.github.io/Cyber-Fruitfly/?scene=blank&mode=body&jump=tdt&seed=381&roll=180&grip=basic&cut=noRightingWing) | 关闭主动翻身展翅，比较[加强足端抓附](https://megagimen.github.io/Cyber-Fruitfly/?scene=blank&mode=body&jump=tdt&seed=381&roll=180&grip=firm&cut=noRightingWing)。气温菜单可改初态。足部增强是实验设置，仍保留被动翼面接触。 |
-| [双墙后水果](https://megagimen.github.io/Cyber-Fruitfly/?scene=8&seed=495&scent=1) | 比较完整回路与关闭下视野调节后的越障和吞咽。 |
-| [矮墙后水果](https://megagimen.github.io/Cyber-Fruitfly/?scene=wall&seed=495) | 切换右侧“完整回路”为“移除空气”或“阻断飞行肌”。同一种子下能起跳多久，能不能越过墙？ |
-| [移动暗点](https://megagimen.github.io/Cyber-Fruitfly/?scene=chase&seed=71) | 对比 AOTU019 和 AOTU025。目标距离中线远近不同时，哪条干预影响更大？ |
-| [仅靠触觉](https://megagimen.github.io/Cyber-Fruitfly/?scene=touch&seed=495) | 关闭 MDN，观察第一次碰壁后的反应。 |
-| [静风靠墙](https://megagimen.github.io/Cyber-Fruitfly/?scene=blank&seed=4064653977&vision=static) | 对比[同初态微风](https://megagimen.github.io/Cyber-Fruitfly/?scene=free&seed=4064653977&vision=static)。[延长试验](results/world/edge.md)单独考查正前方视觉、AVLP476 和一次暗影。 |
-| [逆风循香](https://megagimen.github.io/Cyber-Fruitfly/?scene=plume&seed=42) | 风从右向左吹。切换至“定向”查看 EPG、hΔC 和 FC2，试试抑制 EPG。 |
-| [双味学习](https://megagimen.github.io/Cyber-Fruitfly/?scene=memory&seed=495) | 等到实际进食并出现权重变化后，点“保留并对调”，再启动。只有突触系数延续，位置、能量和即时神经活动复位。 |
+| [温度梯度](https://megagimen.github.io/Cyber-Fruitfly/classic.html?scene=heat&seed=495) | 交换南北温差符号，再抑制温度感觉，比较左右触角和转向。 |
+| [低温空场](https://megagimen.github.io/Cyber-Fruitfly/classic.html?scene=blank&seed=8191&temperature=18) | 观察 8 秒，再用[同一初态的暗影](https://megagimen.github.io/Cyber-Fruitfly/classic.html?scene=loom&seed=8191&temperature=18)，区分主动起飞与受刺激起飞。 |
+| [低气压](https://megagimen.github.io/Cyber-Fruitfly/classic.html?scene=loom&pressure=85&seed=495) | 对比“关闭翼负荷补偿”，查看翼振荡和实际离地的区别。 |
+| [风中飞行](https://megagimen.github.io/Cyber-Fruitfly/classic.html?scene=gust&seed=495) | 比较机械侧风、阵风和关闭触角风感。 |
+| [单侧果香](https://megagimen.github.io/Cyber-Fruitfly/classic.html?scene=fruit&seed=495&scent=1) | 先看气味扩散，再用口器特写检查唇瓣接触和吞咽。 |
+| [头部落尘](https://megagimen.github.io/Cyber-Fruitfly/classic.html?scene=dust&seed=495) | 观察前足接触头部，比较关闭清洁回路。 |
+| [仰卧试验](https://megagimen.github.io/Cyber-Fruitfly/classic.html?scene=blank&mode=body&jump=tdt&seed=381&roll=180&grip=basic&cut=noRightingWing) | 关闭主动翻身展翅，比较[加强足端抓附](https://megagimen.github.io/Cyber-Fruitfly/classic.html?scene=blank&mode=body&jump=tdt&seed=381&roll=180&grip=firm&cut=noRightingWing)。气温菜单可改初态。足部增强是实验设置，仍保留被动翼面接触。 |
+| [双墙后水果](https://megagimen.github.io/Cyber-Fruitfly/classic.html?scene=8&seed=495&scent=1) | 比较完整回路与关闭下视野调节后的越障和吞咽。 |
+| [矮墙后水果](https://megagimen.github.io/Cyber-Fruitfly/classic.html?scene=wall&seed=495) | 切换右侧“完整回路”为“移除空气”或“阻断飞行肌”。同一种子下能起跳多久，能不能越过墙？ |
+| [移动暗点](https://megagimen.github.io/Cyber-Fruitfly/classic.html?scene=chase&seed=71) | 对比 AOTU019 和 AOTU025。目标距离中线远近不同时，哪条干预影响更大？ |
+| [仅靠触觉](https://megagimen.github.io/Cyber-Fruitfly/classic.html?scene=touch&seed=495) | 关闭 MDN，观察第一次碰壁后的反应。 |
+| [静风靠墙](https://megagimen.github.io/Cyber-Fruitfly/classic.html?scene=blank&seed=4064653977&vision=static) | 对比[同初态微风](https://megagimen.github.io/Cyber-Fruitfly/classic.html?scene=free&seed=4064653977&vision=static)。[延长试验](results/world/edge.md)单独考查正前方视觉、AVLP476 和一次暗影。 |
+| [逆风循香](https://megagimen.github.io/Cyber-Fruitfly/classic.html?scene=plume&seed=42) | 风从右向左吹。切换至“定向”查看 EPG、hΔC 和 FC2，试试抑制 EPG。 |
+| [双味学习](https://megagimen.github.io/Cyber-Fruitfly/classic.html?scene=memory&seed=495) | 等到实际进食并出现权重变化后，点“保留并对调”，再启动。只有突触系数延续，位置、能量和即时神经活动复位。 |
 | [唇瓣与咽泵](https://megagimen.github.io/Cyber-Fruitfly/physics.html?trial=odor) | 把进度拉到约 2.3 秒，比较移除前腿屈曲辅助、阻断 MN11 后的唇瓣高度与累计摄入。 |
 
 选择干预会回到同一个初态，常规重置会换随机种子。手动拖动目标会改变输入历史。“身体实验”的预计算记录每帧 0.5 ms，自选冲击的本机计算每帧 0.25 ms。专项实验有独立的初态和参数。
@@ -207,7 +209,7 @@
 python3 -m http.server 8866 --bind 0.0.0.0 --directory docs
 ```
 
-打开 [本机 8866](http://127.0.0.1:8866/)。上述命令监听全部网卡。完整模式要求浏览器支持 WebAssembly。直接打开 index.html 会进入轻量模式，单独下载 flight.html 或 meal.html 可离线看普通帧。要同时离线查看高速子帧，见[单文件打包命令](observe/WORLD.md)。
+打开 [本机 8866](http://127.0.0.1:8866/)。上述命令监听全部网卡。旧版观察室的完整模式要求浏览器支持 WebAssembly。直接打开 classic.html 会进入轻量模式，单独下载 flight.html 或 meal.html 可离线看普通帧。要同时离线查看高速子帧，见[单文件打包命令](observe/WORLD.md)。
 
 使用 `python3 native_fly/compare.py --recorded` 可直接核对仓库内 72 条物理试验结果和 12 份回放。另用 `python3 native_fly/verify_balance.py` 核对 311 条扰动及断路记录和 11 份平衡回放。两条命令都只用 Python 标准库。
 
@@ -235,7 +237,7 @@ python3 tools/literature.py --check
 python3 tools/contrast_reference.py --check
 ```
 
-**小内存 Linux 主机。** 浏览器端可选[局部回路与关节模式](https://megagimen.github.io/Cyber-Fruitfly/?mode=body)省去整图。需要在 Node.js 上同时重算全图试验时，可以让进程共享磁盘上的解码边表。可选步骤需要 C 编译器和 Node.js 头文件，缓存约 98 MiB。避免在有其他重任务的主机上同时启动多批长试验。
+**小内存 Linux 主机。** 浏览器端可选[局部回路与关节模式](https://megagimen.github.io/Cyber-Fruitfly/classic.html?mode=body)省去整图。需要在 Node.js 上同时重算全图试验时，可以让进程共享磁盘上的解码边表。可选步骤需要 C 编译器和 Node.js 头文件，缓存约 98 MiB。避免在有其他重任务的主机上同时启动多批长试验。
 
 ```bash
 npm run prepare:memory

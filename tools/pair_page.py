@@ -3,9 +3,9 @@ from pathlib import Path
 import json, subprocess, os, sys, gzip, base64
 
 repo = Path(__file__).resolve().parents[1]
-name = "adult" if "--adult" in sys.argv else "pair"
+name = "community" if "--community" in sys.argv else "adult" if "--adult" in sys.argv else "pair"
 src = repo / "observe" / name
-base = (repo / "docs/index.html").read_text()
+base = (repo / "docs/classic.html").read_text()
 marker = "<script>window.assets="
 assets = json.loads(base.split(marker, 1)[1].split("</script>", 1)[0])
 
@@ -49,7 +49,7 @@ page = (
     .replace("/*APP*/", code("main.mjs").decode())
     .replace("LICENSE_TEXT", license)
 )
-out = repo / "docs" / (name + ".html")
+out = repo / "docs" / ("index.html" if name=="community" else name + ".html")
 if "--check" in sys.argv:
     assert page == out.read_text()
 else:

@@ -31,7 +31,7 @@ def save(path, s):
 
 def assets():
     d = json.loads(
-        (web / "index.html")
+        (web / "classic.html")
         .read_text()
         .split("<script>window.assets=", 1)[1]
         .split("</script>", 1)[0]

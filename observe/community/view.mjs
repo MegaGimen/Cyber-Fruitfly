@@ -1,0 +1,316 @@
+import * as T from '../../node_modules/three/build/three.module.js'
+import { anatomy } from '../body.mjs'
+import { surface } from '../floor.mjs'
+const { sin, cos, PI, min, max, abs, hypot } = Math
+const clamp = (v, a, b) => min(b, max(a, v))
+const foodColor = (f) => (f.pure ? '#369ad3' : f.channel ? '#e4ab42' : '#db6537')
+const sexColor = (a) => (a.sex === 'M' ? '#097e75' : '#b04e7e')
+const shellColor = [
+  '#eedaab',
+  '#f1c57f',
+  '#dfaa53',
+  '#c58a44',
+  '#924628',
+  null,
+  '#98938b',
+  '#98938b',
+  '#98938b',
+]
+export function viewer(canvas, assets, mesh, lod) {
+  let gl
+  try {
+    gl = canvas.getContext('webgl2', { antialias: true, powerPreference: 'low-power' })
+  } catch {}
+  const ctx = gl ? null : canvas.getContext('2d'),
+    renderer = gl ? new T.WebGLRenderer({ canvas, context: gl, antialias: true }) : null
+  const scene = new T.Scene(),
+    cam = new T.OrthographicCamera(-1, 1, 1, -1, 0.01, 1000)
+  const sun = new T.DirectionalLight(0xfff8e5, 1.95),
+    sky = new T.HemisphereLight(0xf7fffc, 0xf7e3ca, 1.8)
+  const actors = { F: [], M: [] },
+    drops = [],
+    walls = [],
+    immature = []
+  const factory = gl ? anatomy(assets.body, mesh, lod) : null
+  function add(g, color, params = {}) {
+    const obj = new T.Mesh(g, new T.MeshStandardMaterial({ color, roughness: 0.65, ...params }))
+    scene.add(obj)
+    return obj
+  }
+  if (gl) {
+    renderer.setPixelRatio(min(devicePixelRatio, 1.5))
+    scene.background = new T.Color(0xe6ede6)
+    cam.up.set(0, 0, 1)
+    sun.position.set(-2, -3, 6)
+    scene.add(sky, sun)
+    surface(scene)
+  }
+  let frame,
+    index = 0,
+    angle = -0.25,
+    elevation = 0.82,
+    scale = 1,
+    wide = false,
+    req = 0,
+    width = 0,
+    height = 0,
+    prev = 0
+  const pointers = new Map()
+  function request() {
+    if (!req) req = requestAnimationFrame(paint)
+  }
+  function paint() {
+    req = 0
+    if (!frame || !width || !height) return
+    const chosen = frame.flies[index]?.pose
+    const mobile = width < 760
+    const radius = wide ? 116 : chosen ? 17 : 45
+    const k = scale * min(width / radius, height / (wide ? 85 : chosen ? 12 : 32))
+    const x = wide ? 0 : (chosen?.x ?? 0),
+      y = wide ? 0 : (chosen?.y ?? 0),
+      z = wide ? 6 : (chosen?.z ?? 0) + (chosen ? 1.3 : 0)
+    const fade = frame.light === 0
+    if (!gl) {
+      const c = ctx
+      c.fillStyle = fade ? '#172b3d' : '#dae6df'
+      c.fillRect(0, 0, width, height)
+      c.save()
+      c.translate(width / 2, height / 2)
+      c.scale(k, -k)
+      c.rotate(-angle)
+      c.translate(-x, -y)
+      c.lineWidth = 1 / k
+      c.strokeStyle = '#8ea69e'
+      c.strokeRect(-52, -32, 104, 64)
+      for (const box of frame.boxes) {
+        c.fillStyle = '#718981'
+        c.fillRect(box.left, box.bottom, box.right - box.left, box.top - box.bottom)
+      }
+      for (const f of frame.food) {
+        if (f.stock <= 0) continue
+        c.fillStyle = foodColor(f)
+        c.beginPath()
+        c.arc(f.x, f.y, f.r, 0, 2 * PI)
+        c.fill()
+      }
+      for (const egg of frame.brood) {
+        if (egg.stage === 5) continue
+        c.beginPath()
+        c.ellipse(egg.x, egg.y, max(4 / k, egg.stage === 0 ? 0.28 : 0.95), max(1.8 / k, 0.19), 0.3, 0, 2 * PI)
+        c.fillStyle = shellColor[egg.stage]
+        c.fill()
+        c.stroke()
+      }
+      for (const [i, { pose: a }] of frame.flies.entries()) {
+        c.save()
+        c.translate(a.x, a.y)
+        c.rotate(a.yaw)
+        c.strokeStyle = sexColor(a)
+        c.lineWidth = 1.6 / k
+        if (i === index || wide) {
+          c.beginPath()
+          c.arc(0, 0, max(1.75, 7 / k), 0, 2 * PI)
+          c.stroke()
+        }
+        c.strokeStyle = '#563927'
+        c.lineWidth = 0.035
+        const oval = (x, y, r, h, t, col) => {
+          c.beginPath()
+          c.ellipse(x, y, r, h, t, 0, 2 * PI)
+          c.fillStyle = col
+          c.fill()
+          c.stroke()
+        }
+        for (const sign of [-1, 1])
+          for (let n = 0; n < 3; n++) {
+            const u = 0.7 - n * 0.69,
+              v = sin(a.leg[n * 2 + (sign > 0 ? 0 : 1)]) * a.leg[6] * 0.48
+            c.beginPath()
+            c.moveTo(0.2, 0)
+            c.lineTo(u, sign * 0.69)
+            c.lineTo(u * 1.5 + v, sign * 1.1)
+            c.stroke()
+          }
+        oval(-0.55, 0, 0.94, 0.51, 0, '#b97a33')
+        for (let j = 0; j < 3; j++) {
+          c.beginPath()
+          c.moveTo(-0.55 - j * 0.26, -0.39)
+          c.lineTo(-0.55 - j * 0.26, 0.39)
+          c.lineWidth = 0.09
+          c.stroke()
+        }
+        c.lineWidth = 0.035
+        oval(0.35, 0, 0.64, 0.55, 0, '#79502c')
+        for (const sign of [-1, 1]) {
+          const opening = (sign > 0 ? a.wingL : a.wingR) + a.displays[sign > 0 ? 0 : 1]
+          oval(
+            -0.67 + 0.6 * opening,
+            sign * (0.3 + 0.86 * opening),
+            1.17,
+            0.29,
+            -sign * (0.15 + opening),
+            '#deefefb0',
+          )
+          oval(1, sign * 0.24, 0.32, 0.24, 0, '#a03925')
+        }
+        c.restore()
+      }
+      c.restore()
+      return
+    }
+    const began = performance.now(),
+      half = height / (2 * k)
+    cam.top = half
+    cam.bottom = -half
+    cam.left = -width / (2 * k)
+    cam.right = -cam.left
+    cam.position.set(
+      x + 260 * sin(angle) * cos(elevation),
+      y - 260 * cos(angle) * cos(elevation),
+      z + 260 * sin(elevation),
+    )
+    cam.lookAt(x, y, z)
+    cam.updateProjectionMatrix()
+    sky.color.setHex(fade ? 0x678acc : 0xf7fffc)
+    sun.intensity = fade ? 0.42 : 1.95
+    scene.background.setHex(fade ? 0x2e4754 : 0xe6ede6)
+    for (const p of [...drops, ...walls, ...immature]) p.visible = false
+    frame.food.forEach((f, i) => {
+      if (!drops[i]) {
+        const shape = new T.CylinderGeometry(1, 1, 0.105, 72)
+        const drop = add(shape, 'white', { transparent: true, roughness: 0.26 })
+        drop.rotation.x = PI / 2
+        const rim = new T.Mesh(new T.TorusGeometry(0.99, 0.012, 5, 72), new T.MeshBasicMaterial())
+        rim.rotation.x = PI / 2
+        drop.add(rim)
+        drops.push(drop)
+      }
+      const q = drops[i]
+      q.visible = true
+      q.position.set(f.x, f.y, 0.058)
+      q.scale.set(f.r, 1, f.r)
+      q.material.color.set(foodColor(f))
+      q.material.opacity = 0.06 + 0.6 * clamp(f.stock / f.initial, 0, 1)
+      q.children[0].material.color.copy(q.material.color)
+    })
+    frame.boxes.forEach((b, i) => {
+      if (!walls[i]) {
+        const q = add(new T.BoxGeometry(), 0x70978f, { transparent: true, opacity: 0.34, depthWrite: false })
+        q.add(
+          new T.LineSegments(
+            new T.EdgesGeometry(q.geometry),
+            new T.LineBasicMaterial({ color: 0x436d66, transparent: true, opacity: 0.5 }),
+          ),
+        )
+        walls.push(q)
+      }
+      const q = walls[i]
+      q.visible = true
+      q.position.set((b.left + b.right) / 2, (b.bottom + b.top) / 2, b.height / 2)
+      q.scale.set(b.right - b.left, b.top - b.bottom, b.height)
+      q.material.opacity = wide ? 0.64 : 0.18
+    })
+    let count = 0
+    for (const a of frame.brood) {
+      if (a.stage === 5) continue
+      if (!immature[count]) immature.push(add(new T.SphereGeometry(1, 18, 12), 0xeee1b4))
+      const q = immature[count++],
+        len = [0.25, 0.5, 1, 1.7, 1.35, 0, 0.25, 0.25, 1.35][a.stage],
+        r = len * 0.26
+      q.position.set(a.x, a.y, r + 0.11)
+      q.scale.set(len, r, r)
+      q.visible = true
+      q.rotation.z = 0.35
+      q.material.color.set(shellColor[a.stage])
+    }
+    for (const list of Object.values(actors))
+      for (const actor of list) {
+        actor.fly.hide()
+        actor.ring.visible = false
+      }
+    const used = { F: 0, M: 0 }
+    frame.flies.forEach(({ pose: a }, j) => {
+      const list = actors[a.sex],
+        n = used[a.sex]++
+      if (!list[n]) {
+        const ring = new T.Mesh(
+          new T.RingGeometry(0.965, 1, 56),
+          new T.MeshBasicMaterial({
+            color: sexColor(a),
+            transparent: true,
+            opacity: 0.8,
+            side: T.DoubleSide,
+            depthTest: false,
+          }),
+        )
+        ring.renderOrder = 9
+        scene.add(ring)
+        list.push({ ring, fly: factory(scene, a.sex) })
+      }
+      const { ring, fly } = list[n]
+      fly.pose(a, frame.ms * 0.001, k * 2.6, k < 27 || mobile || prev > 29 || frame.flies.length > 4)
+      ring.visible = j === index || wide
+      ring.position.set(a.x, a.y, a.z + 0.17)
+      ring.scale.setScalar(max(1.73, 8 / k))
+      ring.material.opacity = j === index ? 0.78 : 0.38
+    })
+    renderer.render(scene, cam)
+    prev = prev * 0.86 + (performance.now() - began) * 0.14
+  }
+  function resize() {
+    width = canvas.clientWidth
+    height = canvas.clientHeight
+    if (gl) renderer.setSize(width, height, false)
+    else {
+      canvas.width = width
+      canvas.height = height
+    }
+    request()
+  }
+  new ResizeObserver(resize).observe(canvas)
+  resize()
+  function zoom(f) {
+    scale = clamp(scale * f, 0.14, 8)
+    request()
+  }
+  canvas.onwheel = (e) => {
+    e.preventDefault()
+    zoom(Math.exp(-e.deltaY * 0.0015))
+  }
+  canvas.onpointerdown = (e) => {
+    pointers.set(e.pointerId, [e.clientX, e.clientY])
+    canvas.setPointerCapture(e.pointerId)
+  }
+  canvas.onlostpointercapture = (e) => pointers.delete(e.pointerId)
+  canvas.onpointermove = (e) => {
+    const old = pointers.get(e.pointerId)
+    if (!old) return
+    const curr = [e.clientX, e.clientY]
+    if (pointers.size === 2) {
+      const other = [...pointers.entries()].find(([k]) => k !== e.pointerId)[1]
+      const gap = (p) => max(1, hypot(p[0] - other[0], p[1] - other[1]))
+      zoom(gap(curr) / gap(old))
+    } else {
+      angle -= (curr[0] - old[0]) * 0.009
+      elevation = clamp(elevation + (curr[1] - old[1]) * 0.009, 0.12, 1.55)
+    }
+    pointers.set(e.pointerId, curr)
+    request()
+  }
+  return {
+    gl: !!gl,
+    zoom,
+    draw(f, i) {
+      frame = f
+      index = i
+      request()
+    },
+    reset(over = false) {
+      scale = 1
+      wide = over
+      angle = wide ? 0 : -0.25
+      elevation = wide ? 1.37 : 0.82
+      request()
+    },
+  }
+}

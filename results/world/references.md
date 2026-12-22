@@ -2,7 +2,7 @@
 
 [实验记录](../../essay.md) · [运行方式](../../observe/WORLD.md) · [全部结果](README.md) · [书目数据](references.json)
 
-按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 272 条，包括 261 份期刊条目、6 份预印本、1 份经评议的预印本、1 份学位论文、3 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
+按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 277 条，包括 265 份期刊条目、6 份预印本、1 份经评议的预印本、1 份学位论文、4 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
 
 题录在 2026 年 12 月按原链接核对，使用了 [PubMed](https://pubmed.ncbi.nlm.nih.gov/)、[Crossref](https://www.crossref.org/)、[DataCite](https://datacite.org/)及学位论文首页。同一论文的网上首发年和卷期年份可能不同。预印本按所引用的版本标注。网站、代码仓库和另列的补充文件可从正文直接打开。此表限于本项目实际引用的资料。
 
@@ -608,3 +608,18 @@
 |---|---|---|---|
 | 9.104 | 干燥失水综述 | [Eco‐genetics of desiccation resistance in Drosophila](https://doi.org/10.1111/brv.12709) | Wang Y · 2021 · Biological Reviews |
 | 9.104、9.110 | 营养选择研究 | [Geometry of compensatory feeding and water consumption in Drosophila melanogaster](https://doi.org/10.1242/jeb.066860) | Fanson BG · 2012 · Journal of Experimental Biology |
+
+## 9.112　从受精卵到羽化的时间
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.112 | Yadav 等 | [Interaction of light regimes and circadian clocks modulate timing of pre-adult developmental events in Drosophila](https://doi.org/10.1186/1471-213x-14-19) | Yadav P · 2014 · BMC Developmental Biology |
+| 9.112、9.113 | Flatt 综述图 2 | [Life-History Evolution and the Genetics of Fitness Components in Drosophila melanogaster](https://doi.org/10.1534/genetics.119.300160) | Flatt T · 2020 · Genetics |
+| 9.112 | Sobrido-Cameán 等图 1 | [A high-throughput assay quantifies thermal scaling of Drosophila development with minute-scale precision](https://doi.org/10.1093/genetics/iyag288) | Sobrido-Cameán D · 2026 · GENETICS |
+
+## 9.113　成虫成熟与寿命
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.113 | Lin 等 | [Comparisons of lifespan and stress resistance between sexes in Drosophila melanogaster](https://doi.org/10.1016/j.heliyon.2023.e18178) | Lin Y · 2023 · Heliyon |
+| 9.113 | 原始数据 V1 | [Comparisons of lifespan and stress resistance between sexes in Drosophila melanogaster](https://doi.org/10.17632/csm8zkywy7.1) | Lin Y-C · 2023 · Mendeley Data, V1 · 数据集 |

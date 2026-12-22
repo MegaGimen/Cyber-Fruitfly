@@ -1,0 +1,299 @@
+import { viewer } from './view.mjs'
+import { presets } from '../../unified/scenes.mjs'
+import { stages, day } from '../../unified/time.mjs'
+const $ = (k) => document.getElementById(k)
+const text = (k, v) => {
+  if ($(k).textContent !== v) $(k).textContent = v
+}
+const unpack = async (s) =>
+  new Response(
+    new Blob([Uint8Array.from(atob(s), (x) => x.charCodeAt(0))])
+      .stream()
+      .pipeThrough(new DecompressionStream('gzip')),
+  ).arrayBuffer()
+const link = new URL(location.href)
+const ids = ['储备能量', '体水', '胰岛素样信号', 'AKH', '酪胺', 'ITP', '睡眠压力']
+const neurons = [
+  '饥饿',
+  '口渴',
+  '口器驱动',
+  '咽泵',
+  '飞行维持',
+  '章鱼胺 OA',
+  '求偶 P1',
+  '听觉',
+  '接受 vpo',
+  '产卵 ovi',
+  '倒退 MDN',
+  '奖赏 PAM',
+]
+function meters(id, names) {
+  const rows = names.map((name) => {
+    const row = document.createElement('div')
+    row.innerHTML = '<div class="row"><span>' + name + '</span><b>—</b></div><div class="meter"><i></i></div>'
+    $(id).append(row)
+    return [row.querySelector('b'), row.querySelector('i')]
+  })
+  return (values) =>
+    rows.forEach(([el, bar], i) => {
+      const x = values?.[i]
+      const title = x == null ? '—' : id === 'phys' && i < 2 ? (100 * x).toFixed(1) + '%' : x.toFixed(3)
+      if (el.textContent !== title) {
+        el.textContent = title
+        bar.style.transform = 'scaleX(' + Math.max(0, Math.min(1, x ?? 0)) + ')'
+      }
+    })
+}
+const body = meters('phys', ids),
+  brain = meters('signals', neurons)
+function when(ms) {
+  const s = Math.floor(ms / 1000),
+    pad = (n) => String(n).padStart(2, '0')
+  return (
+    (s >= day ? Math.floor(s / day) + '天 ' : '') +
+    (s >= 3600 ? pad(Math.floor(s / 3600) % 24) + ':' : '') +
+    pad(Math.floor(s / 60) % 60) +
+    ':' +
+    pad(s % 60) +
+    '.' +
+    pad(Math.floor((ms % 1000) / 10))
+  )
+}
+const colors = ['#de6735', '#eca637', '#339adb']
+function map(frame, selected) {
+  const c = $('map').getContext('2d')
+  c.setTransform(3, 0, 0, -3, 156, 96)
+  c.fillStyle = '#e1ebe6'
+  c.fillRect(-52, -32, 104, 64)
+  for (const b of frame.boxes) {
+    c.fillStyle = '#75978f'
+    c.fillRect(b.left, b.bottom, b.right - b.left, b.top - b.bottom)
+  }
+  const dot = (v, r, color) => {
+    c.fillStyle = color
+    c.beginPath()
+    c.arc(v.x, v.y, r, 0, Math.PI * 2)
+    c.fill()
+  }
+  for (const f of frame.food) if (f.stock > 0) dot(f, f.r, colors[f.pure ? 2 : f.channel])
+  for (const q of frame.brood) if (q.stage !== 5) dot(q, 1, '#986133')
+  frame.flies.forEach(({ pose: v }, i) => {
+    if (i === selected) dot(v, 2.6, 'white')
+    dot(v, 1.65, v.alive ? (v.sex === 'M' ? '#116054' : '#a23867') : '#666')
+  })
+}
+let worker,
+  stage,
+  epoch = 0,
+  selected = 0,
+  series = null,
+  wide = false
+const msg = (m) => worker?.postMessage({ epoch, ...m })
+function setCamera(all) {
+  wide = all
+  stage?.reset(wide)
+  text('overview', wide ? '跟随' : '全景')
+}
+function reset() {
+  epoch++
+  selected = 0
+  series = null
+  text('state', '准备中')
+  text('badge', '')
+  text('brood', '')
+  $('start').disabled = true
+  setCamera(false)
+  link.searchParams.set('scene', $('scene').value)
+  if (location.protocol !== 'file:') history.replaceState(null, '', link)
+  msg({ reset: $('scene').value, rate: Number($('speed').value), visible: !document.hidden })
+}
+const fmt = (x) => x.toFixed(2) + ' nL'
+const cause = { energy: '能量耗尽', water: '失水', heat: '热损伤', age: '寿命终点' }
+function show() {
+  if (!series) return
+  const { frame: f, active, cursor, end, first } = series
+  selected = Math.min(selected, Math.max(0, f.flies.length - 1))
+  const a = f.flies[selected]
+  if (
+    $('fly').options.length !== f.flies.length ||
+    $('fly').dataset.scene !== f.flies.map((z) => z.pose.sex).join('')
+  ) {
+    $('fly').replaceChildren(
+      ...f.flies.map((z, i) => new Option((z.pose.sex === 'M' ? '雄' : '雌') + '蝇 ' + z.id, i)),
+    )
+    $('fly').dataset.scene = f.flies.map((z) => z.pose.sex).join('')
+  }
+  $('fly').hidden = !a
+  $('fly').value = selected
+  document.body.classList.toggle('running', active)
+  text(
+    'state',
+    f.done
+      ? '已结束'
+      : active
+        ? cursor < end
+          ? '回放'
+          : f.live
+            ? '运行中'
+            : '发育快进'
+        : !cursor
+          ? '待启动'
+          : '已暂停',
+  )
+  text(
+    'climate',
+    (f.light ? '明期' : '暗期') +
+      ' · ' +
+      f.temperature.toFixed(1) +
+      ' °C · ' +
+      f.humidity.toFixed(0) +
+      '% RH',
+  )
+  text('time', when(f.ms))
+  text('start', active ? '暂停' : f.done ? '重新开始' : cursor ? '继续' : '启动')
+  $('position').min = first
+  $('position').max = end
+  $('position').value = cursor
+  $('start').disabled = false
+  $('prev').disabled = cursor <= first
+  $('next').disabled = f.done
+  $('live').disabled = cursor === end
+  body(a?.body)
+  brain(a?.neural)
+  text('ate', a ? fmt(a.food) : '—')
+  text('drank', a ? fmt(a.water) : '—')
+  text('flights', a ? String(a.air) : '—')
+  text('writes', a ? String(a.written) : '—')
+  text('plastic', a ? String(a.changed) : '—')
+  const brood = f.brood.reduce((acc, x) => {
+    acc[x.stage] = (acc[x.stage] ?? 0) + 1
+    return acc
+  }, {})
+  text(
+    'brood',
+    Object.entries(brood)
+      .map(([k, v]) => stages[k] + ' × ' + v)
+      .join('　'),
+  )
+  const label = a?.pose.sex === 'M' ? '转出精子' : '产卵'
+  const val = a?.pose.sex === 'M' ? a.received : a?.laid
+  if ($('sexinfo').dataset.label !== label) {
+    $('sexinfo').innerHTML = '<span>' + label + '</span><b id="repro"></b>'
+    $('sexinfo').dataset.label = label
+  }
+  text('repro', a ? String(val) : '—')
+  let facts = []
+  if (a) {
+    facts.push('日龄 ' + (a.age / day).toFixed(2))
+    if (!a.alive) facts.push(cause[a.reason] ?? '死亡')
+    else {
+      if (a.asleep) facts.push('休息')
+      if (a.flight) facts.push('飞行')
+      if (a.contact > 0) facts.push('接合')
+      if (a.pose.song > 0.2) facts.push('振翅鸣唱')
+      if (a.pose.sex === 'F') facts.push('储精 ' + a.sperm, '子宫卵 ' + a.uterus)
+      facts.push('高度 ' + a.pose.z.toFixed(1) + ' mm')
+    }
+  } else facts.push('无活成虫时仅推进发育时钟')
+  if (!stage.gl) facts.push('俯视')
+  text('badge', facts.join(' · '))
+  if ($('log').open) events()
+  stage.draw(f, selected)
+  map(f, selected)
+}
+function fail(e) {
+  text('state', '计算暂停')
+  text('badge', e.message ?? String(e))
+  $('start').disabled = true
+  console.error(e)
+}
+async function init() {
+  for (const [id, name] of presets) $('scene').append(new Option(name, id))
+  if (presets.some(([id]) => id === link.searchParams.get('scene')))
+    $('scene').value = link.searchParams.get('scene')
+  const [mesh, lod, src] = await Promise.all([assets.mesh, assets.lod, assets.worker].map(unpack))
+  stage = viewer($('world'), assets, mesh, lod)
+  const script = URL.createObjectURL(new Blob([src], { type: 'text/javascript' }))
+  worker = new Worker(script)
+  worker.onerror = fail
+  worker.onmessage = ({ data: m }) => {
+    if (m.epoch !== epoch) return
+    if (m.error) return fail(m.error)
+    URL.revokeObjectURL(script)
+    series = m
+    show()
+    if (m.ticket) requestAnimationFrame(() => msg({ ack: m.ticket }))
+  }
+  $('scene').disabled = false
+  $('scene').onchange = reset
+  $('fly').onchange = () => {
+    selected = Number($('fly').value)
+    show()
+  }
+  $('reset').onclick = reset
+  $('start').onclick = () => {
+    if (!series) return
+    if (series.frame.done) {
+      reset()
+      msg({ active: true })
+      return
+    }
+    msg({ active: !series.active })
+  }
+  $('prev').onclick = () => msg({ step: -1 })
+  $('next').onclick = () => msg({ step: 1 })
+  $('position').oninput = () => msg({ seek: Number($('position').value) })
+  $('live').onclick = () => msg({ seek: series.end })
+  $('speed').onchange = () => msg({ rate: Number($('speed').value) })
+  $('in').onclick = () => stage.zoom(1.35)
+  $('out').onclick = () => stage.zoom(1 / 1.35)
+  $('overview').onclick = () => setCamera(!wide)
+  $('panels').onclick = () => {
+    if (innerWidth <= 530) document.body.classList.toggle('mobileRead')
+    else document.body.classList.toggle('minimal')
+  }
+  document.addEventListener('visibilitychange', () => msg({ visible: !document.hidden }))
+  document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'SELECT' || $('notes').open || $('log').open) return
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault()
+      $(e.key === 'ArrowLeft' ? 'prev' : 'next').click()
+    }
+    if (e.key === ' ') {
+      e.preventDefault()
+      $('start').click()
+    }
+  })
+  reset()
+}
+$('help').onclick = () => {
+  msg({ active: false })
+  $('notes').showModal()
+}
+$('close').onclick = () => $('notes').close()
+init().catch(fail)
+
+function events() {
+  const list = $('history')
+  list.replaceChildren()
+  if (!series?.log.length) {
+    list.textContent = '还没有记录到事件。'
+    return
+  }
+  for (const item of series.log) {
+    const b = document.createElement('button')
+    b.textContent = when(item.ms) + '　' + item.label
+    b.disabled = item.index < series.first
+    b.onclick = () => {
+      msg({ seek: item.index })
+      $('log').close()
+    }
+    list.append(b)
+  }
+}
+$('events').onclick = () => {
+  msg({ active: false })
+  events()
+  $('log').showModal()
+}
+$('back').onclick = () => $('log').close()

@@ -102,7 +102,7 @@ html = (
     .replace("/*DATA*/", json.dumps(data, separators=(",", ":")))
     .replace("LICENSE_TEXT", licenses)
 )
-(R / "docs/index.html").write_text(html)
+(R / "docs/classic.html").write_text(html)
 
 
 html = (
@@ -278,3 +278,5 @@ subprocess.run([sys.executable, R / "tools/pair_page.py"], check=True)
 subprocess.run([sys.executable, R / "tools/pair_page.py", "--adult"], check=True)
 subprocess.run([sys.executable, R / "tools/cycle_page.py"], check=True)
 subprocess.run([sys.executable, R / "tools/obstacle_page.py"], check=True)
+
+subprocess.run([sys.executable, R / "tools/pair_page.py", "--community"], check=True)

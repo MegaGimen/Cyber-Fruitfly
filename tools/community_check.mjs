@@ -1,0 +1,177 @@
+// Exercise the exact compressed worker served by Pages. No source records
+// are imported into the browser engine.
+import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
+import { runInThisContext } from 'node:vm'
+import { gunzipSync } from 'node:zlib'
+import { Community } from '../unified/world.mjs'
+import { presets, setup } from '../unified/scenes.mjs'
+import { Record } from '../unified/record.mjs'
+const get = (p) => readFile(new URL('../' + p, import.meta.url), 'utf8')
+const doc = await get('docs/index.html')
+const assets = JSON.parse(doc.split('<script>window.assets=')[1].split('</script>', 1)[0])
+const js = gunzipSync(Buffer.from(assets.worker, 'base64')).toString()
+for (const forbidden of [
+  'competition.json',
+  'results/unified',
+  'setTimeout(',
+  'fetch(',
+  'XMLHttpRequest',
+  'Math.random()',
+])
+  assert.ok(!js.includes(forbidden), forbidden)
+const read = async (file) => JSON.parse(await get('results/unified/' + file + '.json'))
+const reference = (await read('competition')).rows
+const controls = ['orchard', 'hungry', 'thirst'].map(setup)
+for (const q of controls.slice(1)) {
+  for (const key of ['boxes', 'food', 'substrates']) assert.deepEqual(q[key], controls[0][key])
+  assert.deepEqual(q.flies[1], controls[0].flies[1])
+  const diff = Object.keys(q.flies[0]).filter((k) => q.flies[0][k] !== controls[0].flies[0][k])
+  assert.deepEqual(diff, [q === controls[1] ? 'energy' : 'water'])
+}
+const keys = new Set(['flies', 'boxes', 'food', 'substrates', 'brood'])
+for (const [id, label, config] of presets) {
+  assert.ok(Object.keys(config).every((k) => keys.has(k)))
+  const x = setup(id),
+    y = setup(id)
+  x.flies.push({ sex: 'F' })
+  assert.deepEqual(y, config)
+  assert.equal(label.length > 0, true)
+}
+const one = new Community(setup('orchard'))
+const two = new Community({
+  ...setup('orchard'),
+  scene: 'thirst',
+  id: 'screen',
+  preset: 'feed',
+  action: 'test',
+})
+for (let k = 0; k < 130; k++) {
+  one.step()
+  two.step()
+}
+for (let i = 0; i < one.flies.length; i++) {
+  const a = one.flies[i],
+    b = two.flies[i]
+  assert.deepEqual(
+    [a.x, a.y, a.z, a.e, a.socialPressure, a.brain.P1],
+    [b.x, b.y, b.z, b.e, b.socialPressure, b.brain.P1],
+  )
+  assert.ok(
+    a.memory &&
+      a.brain.memory &&
+      a.brain.searchMap &&
+      a.clean &&
+      a.demand &&
+      a.sleep &&
+      a.arousal &&
+      a.reproductive &&
+      a.thorax.airflow,
+  )
+  assert.ok(a.brain.environment.flight.constructor.name === 'HalfInput')
+}
+const rec = new Record('fruit')
+for (let j = 0; j < 1250; j++) rec.next()
+assert.equal(rec.first, 50)
+const saved = rec.frame
+rec.seek(0)
+assert.equal(rec.frame.ms, 500)
+for (let j = 0; j < 1200; j++) rec.next()
+assert.deepEqual(rec.frame, saved)
+assert.equal(rec.w.ms, 12500)
+let message = null,
+  epoch = 0,
+  pump
+globalThis.self = globalThis
+globalThis.postMessage = (x) => {
+  message = x
+}
+globalThis.setInterval = (fn) => {
+  pump = fn
+}
+runInThisContext(js)
+const send = (data) => {
+  message = null
+  self.onmessage({ data: { epoch, ...data } })
+  assert.ok(message && !message.error, message?.error)
+  return message.frame
+}
+const live = process.argv.includes('--deep')
+for (const [id] of presets) {
+  epoch++
+  let f = send({ reset: id })
+  assert.equal(f.ms, 0)
+  assert.equal(message.active, false)
+  assert.equal(message.end, 0)
+  const model = new Record(id)
+  const steps =
+    id === 'nursery'
+      ? 305
+      : live
+        ? 1200
+        : ({
+            orchard: 120,
+            hungry: 150,
+            thirst: 130,
+            fruit: 215,
+            pool: 105,
+            screen: 210,
+            brood: 65,
+            lay: 780,
+            open: 230,
+          }[id] ?? 12)
+  for (let j = 1; j <= steps && !f.done; j++) {
+    f = send({ step: 1 })
+    model.next()
+    if (j % 23 === 0 || j === steps || j === 1) {
+      assert.deepEqual(f, model.frame)
+      for (const a of f.flies)
+        assert.ok(
+          [...a.body, ...a.neural, a.food, a.water, a.pose.x, a.pose.beat, ...a.pose.displays].every(
+            Number.isFinite,
+          ),
+          id,
+        )
+    }
+    if (f.ms % 1000 === 0 && ['orchard', 'hungry', 'thirst'].includes(id)) {
+      const archived = reference.find((r) => r.seed === 4119 && r.id === id).history[f.ms / 1000]
+      for (const [i, a] of f.flies.entries()) {
+        const b = archived.flies[i]
+        assert.deepEqual(
+          [a.pose.x, a.pose.y, a.pose.z, a.food, a.water, a.neural[6]],
+          [b.x, b.y, b.z, b.foodNL, b.waterNL, b.P1],
+        )
+      }
+    }
+  }
+  const cur = message.end
+  send({ seek: Math.max(0, cur - 2) })
+  assert.equal(message.end, cur)
+  assert.deepEqual(send({ seek: cur }), f)
+  assert.ok(f.error < 1e-5)
+  if (id === 'nursery' || id === 'brood') assert.ok(f.flies.length > 0)
+  console.log(
+    id,
+    cur,
+    f.ms,
+    f.flies.length,
+    f.brood.map((a) => a.stage),
+  )
+}
+send({ reset: 'fruit', rate: 0 })
+send({ active: true })
+self.onmessage({ data: { epoch, ack: message.ticket } })
+pump()
+assert.ok(message.end > 0)
+send({ visible: false })
+const at = message.end
+pump()
+assert.equal(message.end, at)
+send({ visible: true, active: false })
+pump()
+assert.equal(message.end, at)
+console.log(
+  'One engine verified for all',
+  presets.length,
+  'scenes, worker replay, births and suspended ticks',
+)
