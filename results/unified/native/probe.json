@@ -1,0 +1,481 @@
+[
+  {
+    "drive": 0,
+    "silence": [],
+    "stats": {
+      "DA1": {
+        "spikes": 0,
+        "peak": -52,
+        "responders": []
+      },
+      "DL3": {
+        "spikes": 0,
+        "peak": -52,
+        "responders": []
+      },
+      "toAIP": {
+        "spikes": 0,
+        "peak": -52,
+        "responders": []
+      },
+      "toTk": {
+        "spikes": 0,
+        "peak": -52,
+        "responders": []
+      },
+      "Tk": {
+        "spikes": 0,
+        "peak": -52,
+        "responders": []
+      },
+      "AIP": {
+        "spikes": 0,
+        "peak": -52,
+        "responders": []
+      },
+      "DNpe050": {
+        "spikes": 0,
+        "peak": -52,
+        "responders": []
+      },
+      "DNp60": {
+        "spikes": 0,
+        "peak": -52,
+        "responders": []
+      },
+      "wing": {
+        "spikes": 0,
+        "peak": -52,
+        "responders": []
+      }
+    }
+  },
+  {
+    "drive": 10,
+    "silence": [],
+    "stats": {
+      "DA1": {
+        "spikes": 160,
+        "peak": -45.0024,
+        "responders": [
+          10075,
+          11564,
+          11721,
+          11780,
+          11816,
+          11996,
+          12122,
+          12314,
+          12340,
+          12653,
+          13064,
+          13483,
+          13583
+        ]
+      },
+      "DL3": {
+        "spikes": 0,
+        "peak": -51.1341,
+        "responders": []
+      },
+      "toAIP": {
+        "spikes": 2,
+        "peak": -45.038,
+        "responders": [
+          19109,
+          33318
+        ]
+      },
+      "toTk": {
+        "spikes": 7,
+        "peak": -45.0053,
+        "responders": [
+          19109,
+          26657,
+          27072,
+          517338
+        ]
+      },
+      "Tk": {
+        "spikes": 0,
+        "peak": -51.974,
+        "responders": []
+      },
+      "AIP": {
+        "spikes": 0,
+        "peak": -52,
+        "responders": []
+      },
+      "DNpe050": {
+        "spikes": 0,
+        "peak": -52,
+        "responders": []
+      },
+      "DNp60": {
+        "spikes": 0,
+        "peak": -52,
+        "responders": []
+      },
+      "wing": {
+        "spikes": 0,
+        "peak": -51.9569,
+        "responders": []
+      }
+    }
+  },
+  {
+    "drive": 16,
+    "silence": [],
+    "stats": {
+      "DA1": {
+        "spikes": 218,
+        "peak": -45.0016,
+        "responders": [
+          10075,
+          11564,
+          11721,
+          11780,
+          11816,
+          11996,
+          12122,
+          12314,
+          12340,
+          12653,
+          13064,
+          13483,
+          13583
+        ]
+      },
+      "DL3": {
+        "spikes": 0,
+        "peak": -51.0355,
+        "responders": []
+      },
+      "toAIP": {
+        "spikes": 4,
+        "peak": -45.006,
+        "responders": [
+          19109,
+          33318
+        ]
+      },
+      "toTk": {
+        "spikes": 15,
+        "peak": -45.0079,
+        "responders": [
+          18349,
+          19109,
+          23737,
+          26657,
+          27072,
+          517338
+        ]
+      },
+      "Tk": {
+        "spikes": 0,
+        "peak": -51.975,
+        "responders": []
+      },
+      "AIP": {
+        "spikes": 0,
+        "peak": -52,
+        "responders": []
+      },
+      "DNpe050": {
+        "spikes": 0,
+        "peak": -52,
+        "responders": []
+      },
+      "DNp60": {
+        "spikes": 0,
+        "peak": -52,
+        "responders": []
+      },
+      "wing": {
+        "spikes": 0,
+        "peak": -51.957,
+        "responders": []
+      }
+    }
+  },
+  {
+    "drive": 25,
+    "silence": [],
+    "stats": {
+      "DA1": {
+        "spikes": 255,
+        "peak": -45.0076,
+        "responders": [
+          10075,
+          11564,
+          11721,
+          11780,
+          11816,
+          11996,
+          12122,
+          12314,
+          12340,
+          12653,
+          13064,
+          13483,
+          13583
+        ]
+      },
+      "DL3": {
+        "spikes": 0,
+        "peak": -51.0355,
+        "responders": []
+      },
+      "toAIP": {
+        "spikes": 5,
+        "peak": -45.0842,
+        "responders": [
+          19109,
+          19212,
+          33318
+        ]
+      },
+      "toTk": {
+        "spikes": 17,
+        "peak": -45.0025,
+        "responders": [
+          18349,
+          19109,
+          23737,
+          26657,
+          27072,
+          517338
+        ]
+      },
+      "Tk": {
+        "spikes": 0,
+        "peak": -51.9757,
+        "responders": []
+      },
+      "AIP": {
+        "spikes": 0,
+        "peak": -52,
+        "responders": []
+      },
+      "DNpe050": {
+        "spikes": 0,
+        "peak": -52,
+        "responders": []
+      },
+      "DNp60": {
+        "spikes": 0,
+        "peak": -52,
+        "responders": []
+      },
+      "wing": {
+        "spikes": 0,
+        "peak": -51.957,
+        "responders": []
+      }
+    }
+  },
+  {
+    "drive": 35,
+    "silence": [],
+    "stats": {
+      "DA1": {
+        "spikes": 277,
+        "peak": -45.0016,
+        "responders": [
+          10075,
+          11564,
+          11721,
+          11780,
+          11816,
+          11996,
+          12122,
+          12314,
+          12340,
+          12653,
+          13064,
+          13483,
+          13583
+        ]
+      },
+      "DL3": {
+        "spikes": 0,
+        "peak": -51.0175,
+        "responders": []
+      },
+      "toAIP": {
+        "spikes": 8,
+        "peak": -45.0021,
+        "responders": [
+          19109,
+          19212,
+          33318,
+          33519,
+          34635,
+          515347
+        ]
+      },
+      "toTk": {
+        "spikes": 20,
+        "peak": -45.0012,
+        "responders": [
+          18349,
+          19109,
+          23737,
+          26657,
+          27072,
+          33519,
+          36288,
+          517338
+        ]
+      },
+      "Tk": {
+        "spikes": 0,
+        "peak": -51.9616,
+        "responders": []
+      },
+      "AIP": {
+        "spikes": 0,
+        "peak": -51.9859,
+        "responders": []
+      },
+      "DNpe050": {
+        "spikes": 0,
+        "peak": -52,
+        "responders": []
+      },
+      "DNp60": {
+        "spikes": 0,
+        "peak": -52,
+        "responders": []
+      },
+      "wing": {
+        "spikes": 0,
+        "peak": -51.9569,
+        "responders": []
+      }
+    }
+  },
+  {
+    "drive": 25,
+    "silence": [
+      "DA1"
+    ],
+    "stats": {
+      "DA1": {
+        "spikes": 0,
+        "peak": -52,
+        "responders": []
+      },
+      "DL3": {
+        "spikes": 0,
+        "peak": -51.2083,
+        "responders": []
+      },
+      "toAIP": {
+        "spikes": 0,
+        "peak": -47.2265,
+        "responders": []
+      },
+      "toTk": {
+        "spikes": 5,
+        "peak": -45.0148,
+        "responders": [
+          26657
+        ]
+      },
+      "Tk": {
+        "spikes": 0,
+        "peak": -51.9662,
+        "responders": []
+      },
+      "AIP": {
+        "spikes": 0,
+        "peak": -52,
+        "responders": []
+      },
+      "DNpe050": {
+        "spikes": 0,
+        "peak": -52,
+        "responders": []
+      },
+      "DNp60": {
+        "spikes": 0,
+        "peak": -52,
+        "responders": []
+      },
+      "wing": {
+        "spikes": 0,
+        "peak": -51.957,
+        "responders": []
+      }
+    }
+  },
+  {
+    "drive": 25,
+    "silence": [
+      "toTk",
+      "toAIP"
+    ],
+    "stats": {
+      "DA1": {
+        "spikes": 254,
+        "peak": -45.0026,
+        "responders": [
+          10075,
+          11564,
+          11721,
+          11780,
+          11816,
+          11996,
+          12122,
+          12314,
+          12340,
+          12653,
+          13064,
+          13483,
+          13583
+        ]
+      },
+      "DL3": {
+        "spikes": 0,
+        "peak": -51.0355,
+        "responders": []
+      },
+      "toAIP": {
+        "spikes": 0,
+        "peak": -52,
+        "responders": []
+      },
+      "toTk": {
+        "spikes": 0,
+        "peak": -52,
+        "responders": []
+      },
+      "Tk": {
+        "spikes": 0,
+        "peak": -52,
+        "responders": []
+      },
+      "AIP": {
+        "spikes": 0,
+        "peak": -52,
+        "responders": []
+      },
+      "DNpe050": {
+        "spikes": 0,
+        "peak": -52,
+        "responders": []
+      },
+      "DNp60": {
+        "spikes": 0,
+        "peak": -52,
+        "responders": []
+      },
+      "wing": {
+        "spikes": 0,
+        "peak": -51.957,
+        "responders": []
+      }
+    }
+  }
+]

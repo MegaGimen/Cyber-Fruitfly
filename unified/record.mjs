@@ -27,10 +27,9 @@ function snapshot(a) {
     age: a.age,
     alive: a.alive,
     reason: a.vital.cause,
-    strikes: a.rival.strikes,
-    contacts: a.rival.contacts,
+    nativeSpikes: { ...a.rival.sum },
     pose: {
-      thrust: a.rival.force,
+      unfold: [a.rival.left, a.rival.right],
       x: a.x,
       y: a.y,
       z: a.z,
@@ -52,7 +51,7 @@ function snapshot(a) {
       bolus: b.feeding.fill,
       groom: b.grooming,
       song: a.muscle.song,
-      displays: r.song ? [r.song.left, r.song.right] : [0, 0],
+      displays: r.song ? [max(r.song.left, a.rival.left), max(r.song.right, a.rival.right)] : [0, 0],
       flexion: t ? r.sensor.angle : r.engagement.curl,
     },
     body: [
@@ -65,7 +64,7 @@ function snapshot(a) {
       a.sleep.pressure,
       a.maturation.jh ?? a.maturation.e20,
       a.stimulus.cva ?? 0,
-      a.rival.exposure,
+      a.stimulus.tricosene ?? 0,
     ],
     neural: [
       b.hunger,
@@ -82,10 +81,9 @@ function snapshot(a) {
       a.memory.mb.pam ?? 0,
       t ? a.maturation.lk : b.dopamine,
       t ? mean(b.banc.pC1) : b.pCd,
-      a.rival.da1,
-      a.rival.gr,
-      a.rival.cap,
-      a.rival.map,
+      ...['DA1_lPN', 'DL3_lPN', 'Tk', 'AIP', 'DNpe050', 'DNp60', 'left', 'right'].map(
+        (k) => a.rival.counts[k] ?? 0,
+      ),
     ],
     food: a.stats.foodNL,
     water: a.stats.waterNL,
@@ -202,7 +200,8 @@ export class Record {
         continue
       }
       if (!a.alive && b.alive) event(name + ' 生命结束')
-      if (a.strikes > b.strikes) event(name + ' 前扑发力')
+      for (const key of ['Tk', 'AIP', 'DNpe050', 'DNp60'])
+        if (a.nativeSpikes[key] && !b.nativeSpikes[key]) event(name + ' ' + key + ' 首次放电')
       if (a.air > b.air) event(name + ' 离地')
       if (a.alive && b.flight && !a.flight) event(name + ' 落地')
       if (a.food > 0 && !b.food) event(name + ' 首次吞下食物')

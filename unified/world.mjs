@@ -1,4 +1,4 @@
-import { initializeRival, sampleRival, rivalry, recruit } from './rivals.mjs'
+import { initializeRival, sampleRival, rivalry } from './rivals.mjs'
 import { radius } from '../habitat/mechanics.mjs'
 import { initialize, physiology, modulate } from './maturation.mjs'
 // One 10 ms neural clock, one muscular integration and one resource ledger.
@@ -172,7 +172,7 @@ function decide(w, a) {
   a.mouthSource = sense(w.staticField, a, w.env, dt)
   s.panorama = verticalImage(0, a.panorama, (2 * PI * a.z) / (14 * w.cfg.stripes))
   social(w, a, s)
-  rivalry(a, s, dt, cut)
+  rivalry(a, s, dt, cut, w.light, w.flies.length > 1)
   a.clean.sense(s, cut, dt)
   s.groomReflex = a.clean.drive
   a.demand.step(s, a.h, dt, cut)
@@ -238,7 +238,6 @@ function decide(w, a) {
   a.lateral +=
     -Math.expm1(-dt / 0.12) *
     (Math.tanh(2 * (s.waterPads[0] + s.tarsal[0] - s.waterPads[1] - s.tarsal[1])) - a.lateral)
-  recruit(a, dt, cut)
   a.thorax.activate(a, a.drive, dt, cut)
 }
 export class Community extends Habitat {
@@ -324,7 +323,6 @@ export class Community extends Habitat {
       if (a.alive) {
         a.muscle.song = a.nextSong ?? 0
         a.mech.integrate(a, a.drive, this.env, this.limits, this.boxes, dt)
-        a.body.legWork = max(a.body.legWork, a.rival.force)
         a.thorax.observe(this, a, dt)
         a.stats.flights = a.thorax.air.total
         a.physical.travel = a.speed
@@ -377,7 +375,6 @@ export class Community extends Habitat {
         if (a.sleep.quiet >= 300) r.wasAsleep = true
       }
     if (live.length > 1) contact(this, dt)
-    for (const a of live) if (a.alive && a.rival.force > 0.32 && a.mech.otherContact) a.rival.contacts++
     const reserved = new Set()
     for (const a of live) {
       a.socialPressure = 0

@@ -1,3 +1,4 @@
+import { connectome } from '../world/cns.mjs'
 import { viewer } from './view.mjs'
 import { presets } from '../../unified/scenes.mjs'
 import { stages, day } from '../../unified/time.mjs'
@@ -7,7 +8,7 @@ const text = (k, v) => {
 }
 const unpack = async (s) =>
   new Response(
-    new Blob([Uint8Array.from(atob(s), (x) => x.charCodeAt(0))])
+    new Blob([typeof s === 'string' ? Uint8Array.from(atob(s), (x) => x.charCodeAt(0)) : s])
       .stream()
       .pipeThrough(new DecompressionStream('gzip')),
   ).arrayBuffer()
@@ -22,7 +23,7 @@ const ids = [
   '睡眠压力',
   'JHB3',
   '触角 cVA',
-  '慢性暴露',
+  '足部 7-T',
 ]
 const neurons = [
   '饥饿',
@@ -39,10 +40,14 @@ const neurons = [
   '奖赏 PAM',
   '多巴胺',
   'pCd',
-  'DA1',
-  'Gr32a',
-  '接近 CAP',
-  '攻击 MAP',
+  'DA1 lPN',
+  'DL3 lPN',
+  'Tk-FruM',
+  'AIP',
+  'DNpe050',
+  'DNp60',
+  '左翅 MN',
+  '右翅 MN',
 ]
 function meters(id, names) {
   const rows = names.map((name) => {
@@ -54,10 +59,21 @@ function meters(id, names) {
   return (values) =>
     rows.forEach(([el, bar], i) => {
       const x = values?.[i]
-      const title = x == null ? '—' : id === 'phys' && i < 2 ? (100 * x).toFixed(1) + '%' : x.toFixed(3)
+      const spikes = id === 'signals' && i >= 14
+      const title =
+        x != null && spikes
+          ? x + ' 脉冲'
+          : x == null
+            ? '—'
+            : id === 'phys' && i < 2
+              ? (100 * x).toFixed(1) + '%'
+              : x.toFixed(3)
       if (el.textContent !== title) {
         el.textContent = title
-        bar.style.transform = 'scaleX(' + Math.max(0, Math.min(1, x ?? 0)) + ')'
+        bar.style.transform =
+          'scaleX(' +
+          Math.max(0, Math.min(1, (x ?? 0) / (spikes ? [13, 11, 5, 10, 2, 2, 9, 9][i - 14] : 1))) +
+          ')'
       }
     })
 }
@@ -111,7 +127,34 @@ function setCamera(all) {
   stage?.reset(wide)
   text('overview', wide ? '跟随' : '全景')
 }
-function reset() {
+let loading,
+  loaded = false
+async function transferGraph() {
+  const index = await fetch(new URL('cns/index.json', location.href))
+  if (!index.ok) throw Error('无法读取 MaleCNS 索引')
+  const graph = await connectome(
+    await index.json(),
+    async (name) => {
+      const res = await fetch(new URL('cns/' + name, location.href))
+      if (!res.ok) throw Error('无法读取 MaleCNS 连接表')
+      const bytes = await res.arrayBuffer()
+      return new Uint8Array(bytes)[0] === 31 ? unpack(bytes) : bytes
+    },
+    (f) => {
+      if (!series) text('state', '载入神经连接 ' + Math.round(100 * f) + '%')
+    },
+  )
+  worker.postMessage({ graph }, [
+    ...new Set(
+      Object.values(graph)
+        .filter(ArrayBuffer.isView)
+        .map((a) => a.buffer),
+    ),
+  ])
+  loaded = true
+}
+async function reset() {
+  msg({ active: false })
   epoch++
   selected = 0
   series = null
@@ -122,6 +165,19 @@ function reset() {
   setCamera(false)
   link.searchParams.set('scene', $('scene').value)
   if (location.protocol !== 'file:') history.replaceState(null, '', link)
+  const startEpoch = epoch
+  const cfg = presets.find(([id]) => id === $('scene').value)[2]
+  if (!loaded && cfg.flies.length + (cfg.brood?.length ?? 0) > 1) {
+    text('state', '载入神经连接')
+    try {
+      await (loading ??= transferGraph())
+    } catch (e) {
+      loading = null
+      if (epoch === startEpoch) fail(e)
+      return
+    }
+    if (epoch !== startEpoch) return
+  }
   msg({ reset: $('scene').value, rate: Number($('speed').value), visible: !document.hidden })
 }
 const fmt = (x) => x.toFixed(2) + ' nL'
@@ -190,7 +246,8 @@ function show() {
     const span = el.querySelector('span')
     if (span.textContent !== labels[i]) span.textContent = labels[i]
   })
-  for (const row of Array.from($('signals').children).slice(14)) row.hidden = female || !a
+  for (const row of Array.from($('signals').children).slice(14))
+    row.hidden = female || !a || f.flies.length < 2
   $('phys').lastElementChild.hidden = female || !a
   body(a?.body)
   brain(a?.neural)
@@ -221,7 +278,6 @@ function show() {
     facts.push('日龄 ' + (a.age / day).toFixed(2))
     if (!a.alive) facts.push(cause[a.reason] ?? '死亡')
     else {
-      if (a.strikes) facts.push((a.pose.thrust > 0.32 ? '前扑中' : '前扑') + ' × ' + a.strikes)
       if (a.asleep) facts.push('休息')
       if (a.flight) facts.push('飞行')
       if (a.contact > 0) facts.push('接合')

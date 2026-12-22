@@ -1,3 +1,4 @@
+import './native_node.mjs'
 import { Community } from './world.mjs'
 import { setup } from './scenes.mjs'
 import { hour } from './time.mjs'

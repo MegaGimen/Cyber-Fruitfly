@@ -1,3 +1,4 @@
+import './native_node.mjs'
 // Closed-loop parents. Follow a copy of each laid egg separately, as in
 // transferring the substrate to a nursery. Never advance living adults by a jump.
 import { Community } from './world.mjs'

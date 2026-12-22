@@ -245,16 +245,10 @@ export function viewer(canvas, assets, mesh, lod) {
         )
         ring.renderOrder = 9
         scene.add(ring)
-        const rig = new T.Group()
-        scene.add(rig)
-        const fly = factory(rig, a.sex)
-        list.push({ ring, fly, model: rig.children[0] })
+        list.push({ ring, fly: factory(scene, a.sex) })
       }
-      const { ring, fly, model } = list[n]
+      const { ring, fly } = list[n]
       fly.pose(a, frame.ms * 0.001, k * 2.6, k < 27 || mobile || prev > 29 || frame.flies.length > 4)
-      // Body pose follows muscle activation. The contact solver uses the physical body.
-      model.rotateY(-0.42 * a.thrust)
-      model.position.z += 0.32 * a.thrust
       ring.visible = j === index || wide
       ring.position.set(a.x, a.y, a.z + 0.17)
       ring.scale.setScalar(max(1.73, 8 / k))

@@ -1,6 +1,8 @@
 # Cyber-Fruitfly · 数字果蝇观察室
 
-[果园子代分养](https://megagimen.github.io/Cyber-Fruitfly/?scene=founders) · [双雄](https://megagimen.github.io/Cyber-Fruitfly/?scene=rivals) · [既往气味暴露](https://megagimen.github.io/Cyber-Fruitfly/?scene=familiar) · [两雄一雌](https://megagimen.github.io/Cyber-Fruitfly/?scene=trio) · [本轮实验与失败记录](results/unified/social/README.md)
+**[雄性社交全图复验](results/unified/native/README.md)** 已撤下人工扑击模型。多只同场首次加载约 48 MiB 连接数据，须通过 HTTP 提供完整 docs 目录。可以在[双雄观察室](https://megagimen.github.io/Cyber-Fruitfly/?scene=rivals)查看放电。尚未复现自主扑击。其他行为仍含局部功能模型。
+
+[果园子代分养](https://megagimen.github.io/Cyber-Fruitfly/?scene=founders) · [双雄](https://megagimen.github.io/Cyber-Fruitfly/?scene=rivals) · [历史暴露对照（暂无慢适应）](https://megagimen.github.io/Cyber-Fruitfly/?scene=familiar) · [两雄一雌](https://megagimen.github.io/Cyber-Fruitfly/?scene=trio) · [旧版生活史与失败记录](results/unified/social/README.md)
 
 「果园子代」从本轮长时实验中亲代实际产下的受精卵开始，按启动后现场计算发育。卵期、幼虫和蛹使用统计模型，首只成虫羽化后恢复 10 ms 神经步长。分养不等同于亲代和子代连续共同生活。主果园的长期复飞和多需求补水仍待解决。
 

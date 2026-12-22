@@ -1,3 +1,4 @@
+import { installGraph } from '../../unified/rivals.mjs'
 import { Record } from '../../unified/record.mjs'
 let history,
   epoch,
@@ -18,6 +19,10 @@ const fail = (e) => {
 }
 self.onmessage = ({ data: m }) => {
   try {
+    if (m.graph) {
+      installGraph(m.graph)
+      return
+    }
     if (m.reset) {
       epoch = m.epoch
       active = false

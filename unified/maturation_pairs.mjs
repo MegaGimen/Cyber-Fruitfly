@@ -1,3 +1,4 @@
+import './native_node.mjs'
 // Follow-up after all four new seed controls failed to engage within 3 s.
 // Keep those four, add a fixed distance / orientation grid with new noise.
 import { Community } from './world.mjs'

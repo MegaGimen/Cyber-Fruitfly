@@ -1,3 +1,4 @@
+import './native_node.mjs'
 // Matched sensory perturbations to isolate the drinking regression.
 // No target, heading, end state or action enters the intact simulation.
 import { Community } from './world.mjs'

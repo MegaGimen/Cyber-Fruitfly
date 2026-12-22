@@ -2,7 +2,7 @@
 
 [实验记录](../../essay.md) · [运行方式](../../observe/WORLD.md) · [全部结果](README.md) · [书目数据](references.json)
 
-按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 289 条，包括 277 份期刊条目、6 份预印本、1 份经评议的预印本、1 份学位论文、4 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
+按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 290 条，包括 278 份期刊条目、6 份预印本、1 份经评议的预印本、1 份学位论文、4 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
 
 题录在 2026 年 12 月按原链接核对，使用了 [PubMed](https://pubmed.ncbi.nlm.nih.gov/)、[Crossref](https://www.crossref.org/)、[DataCite](https://datacite.org/)及学位论文首页。同一论文的网上首发年和卷期年份可能不同。预印本按所引用的版本标注。网站、代码仓库和另列的补充文件可从正文直接打开。此表限于本项目实际引用的资料。
 
@@ -13,7 +13,7 @@
 | 1、9.51 | FlyWire FAFB v783 | [Neuronal wiring diagram of an adult brain](https://doi.org/10.1038/s41586-024-07558-y) | Dorkenwald S · 2024 · Nature |
 | 1 | 注释 | [Whole-brain annotation and multi-connectome cell typing of Drosophila](https://doi.org/10.1038/s41586-024-07686-5) | Schlegel P · 2024 · Nature |
 | 1 | DoOR 2.0 | [DoOR 2.0 - Comprehensive Mapping of Drosophila melanogaster Odorant Responses](https://doi.org/10.1038/srep21841) | Münch D · 2016 · Sci Rep |
-| 1、9.32 | Berg 等的完整雄性中枢连接组研究 | [Sexual dimorphism in the complete Drosophila male central nervous system connectome](https://doi.org/10.1016/j.cell.2026.08.015) | Berg S · 2026 · Cell |
+| 1、9.32、9.118 | Berg 等的完整雄性中枢连接组研究 | [Sexual dimorphism in the complete Drosophila male central nervous system connectome](https://doi.org/10.1016/j.cell.2026.08.015) | Berg S · 2026 · Cell |
 
 ## 2　六足怎样产生步行、转弯和后退
 
@@ -632,7 +632,7 @@
 | 9.114 | Chen 等，2025 | [A hormone-to-neuropeptide pathway inhibits sexual receptivity in immature Drosophila females](https://doi.org/10.1073/pnas.2418481122) | Chen J · 2025 · Proceedings of the National Academy of Sciences |
 | 9.114 | Kim 等，2024 | [Long-term neuropeptide modulation of female sexual drive via the TRP channel in Drosophila melanogaster](https://doi.org/10.1073/pnas.2310841121) | Kim DH · 2024 · Proceedings of the National Academy of Sciences |
 
-## 9.115　雄性同伴的气味、接触和攻击
+## 9.115　雄性同伴的气味、接触和攻击（历史版本）
 
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
@@ -640,7 +640,7 @@
 | 9.115 | Wang 等 | [Hierarchical chemosensory regulation of male-male social interactions in Drosophila](https://doi.org/10.1038/nn.2800) | Wang L · 2011 · Nat Neurosci |
 | 9.115 | Lebreton 等 | [Love makes smell blind: mating suppresses pheromone attraction in Drosophila females via Or65a olfactory neurons](https://doi.org/10.1038/srep07119) | Lebreton S · 2014 · Sci Rep |
 | 9.115 | Liu 等 | [Social regulation of aggression by pheromonal activation of Or65a olfactory neurons in Drosophila](https://doi.org/10.1038/nn.2836) | Liu W · 2011 · Nat Neurosci |
-| 9.115 | Chiu 等 | [A circuit logic for sexually shared and dimorphic aggressive behaviors in Drosophila](https://doi.org/10.1016/j.cell.2020.11.048) | Chiu H · 2021 · Cell |
+| 9.115、9.118 | Chiu 等 | [A circuit logic for sexually shared and dimorphic aggressive behaviors in Drosophila](https://doi.org/10.1016/j.cell.2020.11.048) | Chiu H · 2021 · Cell |
 | 9.115 | 扑击测量 | [Quantifying influence of human choice on the automated detection of Drosophila behavior by a supervised machine learning algorithm](https://doi.org/10.1371/journal.pone.0241696) | Leng X · 2020 · PLoS One |
 | 9.115 | Asahina 等 | [Tachykinin-expressing neurons control male-specific aggressive arousal in Drosophila](https://doi.org/10.1016/j.cell.2013.11.045) | Asahina K · 2014 · Cell |
 
@@ -655,3 +655,9 @@
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
 | 9.117 | Sehgal 等 | [Ontogeny of a biological clock in Drosophila melanogaster](https://doi.org/10.1073/pnas.89.4.1423) | Sehgal A · 1992 · Proceedings of the National Academy of Sciences |
+
+## 9.118　雄性攻击的解剖核查与放电复验
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.118 | Cao 与 Anderson | [Neural coordination of wing and leg movements during a terrestrial threat display](https://doi.org/10.1016/j.cub.2026.09.056) | Cao S · 2026 · Current Biology |

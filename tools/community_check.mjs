@@ -1,3 +1,4 @@
+import { graph } from '../unified/native_node.mjs'
 // Exercise the exact compressed worker served by Pages. No source records
 // are imported into the browser engine.
 import assert from 'node:assert/strict'
@@ -22,7 +23,7 @@ for (const forbidden of [
   assert.ok(!js.includes(forbidden), forbidden)
 const read = async (file) => JSON.parse(await get('results/unified/' + file + '.json'))
 const reference = (await read('social/competition')).rows
-const matched = (await read('social/rivals'))[0]
+const matched = (await read('native/rivals')).rows
 const controls = ['orchard', 'hungry', 'thirst'].map(setup)
 for (const q of controls.slice(1)) {
   for (const key of ['boxes', 'food', 'substrates']) assert.deepEqual(q[key], controls[0][key])
@@ -99,6 +100,7 @@ globalThis.setInterval = (fn) => {
   pump = fn
 }
 runInThisContext(js)
+self.onmessage({ data: { graph } })
 const send = (data) => {
   message = null
   self.onmessage({ data: { epoch, ...data } })
@@ -169,13 +171,14 @@ for (const [id] of presets) {
     const at = Math.min(3000, f.ms)
     const sample = model.frames[at / 10]
     assert.deepEqual(
-      sample.flies.map((a) => a.strikes),
-      test.stats.map((q) => q.swings.filter((s) => s.start <= at).length),
-    )
-    assert.deepEqual(
-      sample.flies.map((a) => [a.pose.x, a.pose.y, a.pose.z, a.pose.thrust].map((z) => +z.toFixed(6))),
+      sample.flies.map((a) => [a.pose.x, a.pose.y, a.pose.z, ...a.pose.unfold].map((z) => +z.toFixed(6))),
       test.trace[at / 50 - 1],
     )
+    for (const a of sample.flies)
+      if (a.pose.sex === 'M') {
+        assert.ok(a.nativeSpikes.DA1_lPN > 0)
+        assert.ok(!('strikes' in a) && !('thrust' in a.pose))
+      }
   }
   const cur = message.end
   send({ seek: Math.max(0, cur - 2) })

@@ -1,3 +1,4 @@
+import './native_node.mjs'
 // Offline paired perturbations, never imported by the room.
 import assert from 'node:assert/strict'
 import { writeFile } from 'node:fs/promises'

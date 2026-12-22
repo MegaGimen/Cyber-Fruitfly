@@ -1,23 +1,13 @@
 import { Community } from './world.mjs'
 import { setup } from './scenes.mjs'
-import { adapt } from './rivals.mjs'
+import { graph } from './native_node.mjs'
+import { groups } from './rivals.mjs'
+import { NerveCord } from '../observe/world/cns.mjs'
 import { readFile, writeFile } from 'node:fs/promises'
 import assert from 'node:assert/strict'
-const file = new URL('../results/unified/social/rivals.json', import.meta.url)
+const file = new URL('../results/unified/native/rivals.json', import.meta.url)
 const seeds = [4119, 127723, 237733, 357713, 487717, 612311, 728389, 818713, 978031]
-const arms = [
-  'rivals',
-  'familiar',
-  'priorOr65aOff',
-  'Or67d',
-  'Gr32a',
-  'CAP',
-  'MAP',
-  'strikeMuscle',
-  'noCoat',
-  'trio',
-  'Tk',
-]
+const arms = ['rivals', 'familiar', 'trio', 'Or67d', 'Or65a', 'Tk', 'AIP', 'bristle', 'blind', 'noCoat']
 function run(seed, arm) {
   const config = setup(
     ['familiar', 'priorOr65aOff'].includes(arm) ? 'familiar' : arm === 'trio' ? 'trio' : 'rivals',
@@ -37,60 +27,68 @@ function run(seed, arm) {
       )
   const w = new Community({ ...config, seed })
   for (const c of [w.cut, w.dark]) c[arm] = true
-  if (arm === 'priorOr65aOff')
-    for (const a of w.flies) a.rival.exposure = adapt(0, 0.65, 86400, { Or65a: true })
+
   const trace = []
-  const stats = w.flies.map((a) => ({ peak: [0, 0, 0, 0, 0], swings: [], previous: false }))
   for (let j = 0; j < 300; j++) {
     w.step()
-    for (const [i, a] of w.flies.entries()) {
-      const r = a.rival,
-        t = stats[i]
-      const firing = r.force > 0.32
-      if (firing && !t.previous) t.swings.push({ start: w.ms, ms: 0, touch: false })
-      if (firing) {
-        const s = t.swings.at(-1)
-        s.ms += 10
-        s.touch ||= !!a.mech.otherContact
-      }
-      t.previous = firing
-      const state = [r.da1, r.gr, r.cap, r.map, r.force]
-      t.peak = t.peak.map((x, k) => Math.max(x, state[k]))
-      assert.ok(state.every(Number.isFinite) && a.alive && w.maxError < 1e-5)
-    }
-    if (j % 5 === 4) trace.push(w.flies.map((a) => [a.x, a.y, a.z, a.rival.force].map((x) => +x.toFixed(6))))
+    assert.ok(w.maxError < 1e-5)
+    if (j % 5 === 4)
+      trace.push(w.flies.map((a) => [a.x, a.y, a.z, a.rival.left, a.rival.right].map((x) => +x.toFixed(6))))
   }
-  return { seed, arm, d, theta, trace, stats, error: w.maxError }
+  assert.notEqual(w.flies[0].rival.core, w.flies[1].rival.core)
+  return { seed, arm, d, theta, trace, stats: w.flies.map((a) => a.rival.sum), error: w.maxError }
+}
+// Offline stimulation controls are intentionally outside the worker.
+function stimulus(target, off, raw = false) {
+  const n = new NerveCord(graph, 0.275, raw ? Infinity : 2000, raw ? 0 : 0.15)
+  const counts = {}
+  for (const k of off) for (const i of groups[k]) n.silent[i] = 1
+  for (const k of target) for (const i of groups[k]) n.inject(i, 25)
+  for (let j = 0; j < 30; j++) {
+    n.advance()
+    for (const [k, ids] of Object.entries(groups))
+      counts[k] = (counts[k] ?? 0) + ids.reduce((s, i) => s + n.spikes[i], 0)
+  }
+  return { target, off, raw, counts }
 }
 const check = process.argv.includes('--check')
-const results = check ? JSON.parse(await readFile(file)) : seeds.map((s) => arms.map((a) => run(s, a)))
-if (check)
-  assert.deepEqual(
-    results[0],
-    arms.map((arm) => run(4119, arm)),
-  )
-for (let i = 0; i < arms.length; i++) {
-  const rows = results.map((r) => r[i])
-  assert.deepEqual(
-    rows.map((r) => r.seed),
-    seeds,
-  )
-  const pulses = rows.flatMap((r) => r.stats.flatMap((s) => s.swings))
-  console.log(
-    arms[i],
-    rows.map((r) => r.stats.reduce((n, s) => n + s.swings.length, 0)),
-    pulses.filter((p) => p.touch).length,
-    pulses.map((p) => p.ms).sort((a, b) => a - b)[pulses.length >> 1],
-  )
-  if (['Gr32a', 'CAP', 'MAP', 'strikeMuscle', 'noCoat'].includes(arms[i])) assert.equal(pulses.length, 0)
+const controls = [
+  stimulus([], []),
+  stimulus(['ORN_DA1', 'ORN_DL3'], []),
+  stimulus(['Tk'], []),
+  stimulus(['AIP'], []),
+  stimulus(['AIP'], ['DNpe050', 'DNp60']),
+  stimulus(['AIP'], [], true),
+]
+assert.ok(Object.values(controls[0].counts).every((x) => x === 0))
+assert.ok(controls[3].counts.DNpe050 > 0 && controls[4].counts.DNpe050 === 0)
+console.log(
+  'controls',
+  controls.map((c) => [
+    c.counts.Tk,
+    c.counts.AIP,
+    c.counts.DNpe050,
+    c.counts.DNp60,
+    c.counts.left + c.counts.right,
+  ]),
+)
+const plan = seeds.flatMap((s, i) => (i ? arms.slice(0, 3) : arms).map((a) => [s, a]))
+const report = check ? JSON.parse(await readFile(file)) : { controls, plan, rows: [] }
+assert.deepEqual(report.controls, controls)
+assert.deepEqual(report.plan, plan)
+for (const [i, [seed, arm]] of plan.entries()) {
+  if (check && i >= arms.length) continue
+  const row = run(seed, arm)
+  if (check) assert.deepEqual(row, report.rows[i])
+  else report.rows.push(row)
+  const a = row.stats[0]
+  console.log(seed, arm, a.DA1_lPN, a.Tk, a.AIP, a.DNpe050, a.left + a.right)
 }
-for (const row of results) {
-  const [base, exposed, recovered, odor, taste, cap, map, muscle] = row
-  assert.equal(odor.stats[0].peak[0], 0)
-  assert.equal(taste.stats[0].peak[1], 0)
-  assert.equal(cap.stats[0].peak[2], 0)
-  assert.equal(map.stats[0].peak[3], 0)
-  assert.deepEqual(base.trace, recovered.trace)
-  if (base.stats[0].swings.length) assert.notDeepEqual(base.trace, muscle.trace)
+assert.equal(report.rows.length, plan.length)
+for (const { arm, stats, seed, trace } of report.rows) {
+  if (arm === 'familiar')
+    assert.deepEqual(trace, report.rows.find((r) => r.seed === seed && r.arm === 'rivals').trace)
+  if (arm === 'noCoat') assert.ok(stats.every((a) => !a.ORN_DA1 && !a.ORN_DL3))
+  if (arm === 'rivals') assert.ok(stats.every((a) => a.ORN_DA1 && a.DA1_lPN))
 }
-if (!check) await writeFile(file, JSON.stringify(results) + '\n')
+if (!check) await writeFile(file, JSON.stringify(report) + '\n')

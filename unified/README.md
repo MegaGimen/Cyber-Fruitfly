@@ -30,6 +30,7 @@ node unified/life_test.mjs
 node unified/maturation_test.mjs
 node unified/maturation_pairs.mjs
 node unified/sight_test.mjs
+node unified/path_probe.mjs
 node unified/dispersion.mjs
 node unified/open_test.mjs
 node --max-old-space-size=112 --max-semi-space-size=4 unified/rival_test.mjs
@@ -38,12 +39,15 @@ node unified/competition_probe.mjs
 node --max-old-space-size=110 --max-semi-space-size=3 unified/lineage.mjs
 python3 tools/transfer_eggs.py
 python3 tools/social_report.py
+python3 tools/native_report.py
 python3 tools/pair_page.py --community
 ```
 
 
 ## 同伴与子代
 
-[两只雄蝇](https://megagimen.github.io/Cyber-Fruitfly/?scene=rivals)和[既往气味暴露](https://megagimen.github.io/Cyber-Fruitfly/?scene=familiar)只改变初始暴露史。选 0.1× 或从「事件」回看前扑。体表 7-T 需要足够靠近，cVA 可以在较远处起作用。[两雄一雌](https://megagimen.github.io/Cyber-Fruitfly/?scene=trio)让求偶、攻击和觅食同时运行。真实的嗅小球接触计数可用 `python3 tools/social_contacts.py --check` 复核，需已重建的 MaleCNS 图与 NumPy。攻击调节及肌肉输出是功能模型。
+[双雄](https://megagimen.github.io/Cyber-Fruitfly/?scene=rivals)和[两雄一雌](https://megagimen.github.io/Cyber-Fruitfly/?scene=trio)按每 10 毫秒的群体脉冲总数显示雄性社交分支。每只雄蝇单独运行全图状态。旧版既往暴露条件保留为阴性对照，未接入长期适应。首次运行多只同场时会从 docs/cns 载入约 48 MiB 压缩数据。图只载入一次。载入失败会提示并停止，不能只复制 index.html。命令行自定义实验须先导入 unified/native_node.mjs。
 
-[本轮结果](../results/unified/social/README.md)对应视觉和竞争回路更新。历史长窗、干预和成熟数据分别保存在原目录。例行检查会重新计算部分条件，完整复算按上面的命令运行。室内真实产下的卵会在原世界继续发育。活成虫存在时不会加速发育时钟，多日混养的 CPU 成本很高。独立分养实验只导入卵的初始状态，不导入动作、孵化或羽化结果。分养入口从独立培养开始时的时钟和随机状态恢复。普通场景用种子 4119，分养试验使用预先登记的 340171 加卵序号。
+[本轮复验](../results/unified/native/README.md)与[旧版记录](../results/unified/social/README.md)分开。重建编号和候选中继时执行 `python3 tools/native_rivals.py --check`，需要 MaleCNS 原始注释和已重建的本地图。放电实验使用预置的压缩全图。验证阈下电位时执行 `node unified/path_probe.mjs`。旧版前扑已停用，历史干预请使用提交 2c4f0d5 复算。
+
+室内实际产下的卵会在原世界发育。独立分养只载入卵、时钟和随机流的初态。普通场景用种子 4119，分养试验用 340171 加卵序号。

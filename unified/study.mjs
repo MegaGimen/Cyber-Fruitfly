@@ -1,3 +1,4 @@
+import './native_node.mjs'
 import { Community } from './world.mjs'
 import { presets, setup } from './scenes.mjs'
 import { writeFile, rename, readFile } from 'node:fs/promises'
@@ -6,7 +7,9 @@ import { createHash } from 'node:crypto'
 const h = createHash('sha256')
 for (const name of [
   'world.mjs',
-  'antennal.json',
+  'native_ids.json',
+  '../docs/cns/index.json',
+  '../observe/world/cns.mjs',
   'rivals.mjs',
   'social-plan.md',
   'maturation.mjs',

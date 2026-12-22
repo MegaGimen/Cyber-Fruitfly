@@ -1,3 +1,4 @@
+import './native_node.mjs'
 // Diagnostic release, not a continuation of the 75 min trace. No motor interventions.
 import { Community } from './world.mjs'
 import { setup } from './scenes.mjs'

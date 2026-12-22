@@ -27,7 +27,7 @@ export const presets = [
   ['rivals', '两只雄蝇 · 食物斑块', { flies: rivals, food: patch, substrates: [soil] }],
   [
     'familiar',
-    '两只雄蝇 · 既往气味暴露',
+    '两只雄蝇 · 暴露史未接入',
     {
       flies: rivals.map((v) => ({ ...v, background: 0.65, exposureHours: 24 })),
       food: patch,
