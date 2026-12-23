@@ -45,7 +45,7 @@ export function train(cells, seed, duration, kind) {
 export function excite(graph, params) {
   const { source, seed, groups, kind, duration, tail = 0, load, dep, save = false } = params
   const current = kind.endsWith('Current')
-  const input = train(source, seed, duration, kind)
+  const input = params.train ?? train(source, seed, duration, kind)
   const n = new NerveCord(graph, 0.275, load ? 2000 : Infinity, dep ? 0.15 : 0)
   if (params.precise) {
     n.g = new Float64Array(graph.n)
@@ -61,6 +61,20 @@ export function excite(graph, params) {
     // A separate control eliminates input to *stimulated* receptors
     // only. Never use this switch in an intact chamber.
     if (params.blockReturn) n.efficacy[i] = 0
+  }
+  if (params.train) {
+    let previous = -1
+    for (const [t, i] of input) {
+      assert.ok(
+        selected[i] &&
+          Number.isInteger(t) &&
+          t >= 0 &&
+          t >= previous &&
+          t < duration &&
+          (!current || t % 10 === 0),
+      )
+      previous = t
+    }
   }
   for (const [k, ids] of Object.entries(groups)) {
     stats[k] = { events: 0, first: null, post: 0, final: 0, max: 0 }
@@ -88,6 +102,7 @@ export function excite(graph, params) {
       }
     }
     n.advance(width)
+    params.afterStep?.(n, width)
     total += n.fired
     visits += n.visited
     if (t >= duration) post += n.fired

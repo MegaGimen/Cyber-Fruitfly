@@ -233,8 +233,10 @@ export class Record {
       }
       if (a.air > b.air) event(name + ' 离地')
       if (a.alive && b.flight && !a.flight) event(name + ' 落地')
-      if (a.food > 0 && !b.food) event(name + ' 首次吞下食物')
-      if (a.water > 0 && !b.water) event(name + ' 首次吞下独立水源的水')
+      // Earlier saved chambers didn't select an eater from the event list.
+      const eater = w.checkInlet ? i : undefined
+      if (a.food > 0 && !b.food) event(name + ' 首次吞下食物', eater)
+      if (a.water > 0 && !b.water) event(name + ' 首次吞下独立水源的水', eater)
       if (a.asleep && !b.asleep) event(name + ' 连续静息达到 5 分钟')
       if (a.written && !b.written) event(name + ' 首次更新气味记忆')
       if (a.pose.song > 0.2 && b.pose.song <= 0.2 && this.log.every((e) => e.label !== name + ' 鸣唱'))

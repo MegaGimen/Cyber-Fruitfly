@@ -45,6 +45,7 @@ export function skinPose(a) {
     displays: r.song ? [max(r.song.left, a.rival.left), max(r.song.right, a.rival.right)] : [0, 0],
     flexion: t ? r.sensor.angle : r.engagement.curl,
   }
+  a.jaw?.orient(pose, a)
   m.stance?.constrain(pose, a)
   return pose
 }

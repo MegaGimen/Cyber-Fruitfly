@@ -34,6 +34,7 @@ const state = (_s) => ({
   points: _s.points.map((v) => v.map(() => new Vector3())),
   surfaces: _s.surfaces.map((s) => ({
     ...s,
+    size: s.size.slice(),
     center: new Vector3(),
     inverse: new Quaternion(),
     rotation: new Quaternion(),
@@ -63,10 +64,20 @@ export function wingFrame(p, rig, prev) {
       r.angles[j.key] = v
       a.q.multiply(r.tmp.setFromAxisAngle(j.axis, v))
     }
-    for (let i = 0; i < m.points.length; i++)
-      for (let k = 0; k < 3; k++) a.points[i][k].copy(m.points[i][k]).applyQuaternion(a.q).add(a.x)
-    for (const s of a.surfaces) {
-      s.center.copy(s.pos).applyQuaternion(a.q).add(a.x)
+    const ratio = p.ratio ?? 1
+    if (!(ratio > 0 && ratio <= 1)) throw Error('翅长比例超出范围')
+    for (let i = 0; i < m.points.length; i++) {
+      for (let k = 0; k < 3; k++) {
+        const pt = m.points[i][k]
+        a.points[i][k].set(pt.x * ratio, pt.y * ratio, pt.z * ratio).applyQuaternion(a.q).add(a.x)
+      }
+    }
+    for (let i = 0; i < a.surfaces.length; i++) {
+      const s = a.surfaces[i],
+        u = m.surfaces[i]
+      s.reach = u.reach * ratio
+      for (let k = 0; k < 3; k++) s.size[k] = u.size[k] * ratio
+      s.center.set(s.pos.x * ratio, s.pos.y * ratio, s.pos.z * ratio).applyQuaternion(a.q).add(a.x)
       s.rotation.multiplyQuaternions(a.q, s.rot)
       s.inverse.copy(s.rotation).conjugate()
     }

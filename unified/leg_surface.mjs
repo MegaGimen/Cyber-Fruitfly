@@ -102,7 +102,7 @@ function angles(p, t, a, air) {
     }
   }
   for (let j = 1; j <= 7; j++) a[j === 1 ? 'abdomen' : 'abdomen_' + j] = -0.13 * p.flexion
-  a.head = -0.47 * p.pump
+  a.head = p.oralAngles?.head ?? -0.47 * p.pump
   a.head_abduct = 0.018 * p.turn
 }
 export function place(p, t, rig = build()) {
@@ -111,8 +111,8 @@ export function place(p, t, rig = build()) {
   for (const [i, row] of spec.entries()) {
     const seg = rig.transforms[i]
     if (row.parent < 0) {
-      seg.x.set(p.x, p.y, 1.31 + p.z)
-      seg.q.fromZYX(-p.turn * 0.023 * air, -(0.48 + p.pitch) * air, p.yaw)
+      seg.x.set(p.x, p.y, 1.31 + p.z + (p.settle ?? 0))
+      seg.q.fromZYX(-p.turn * 0.023 * air, -(0.48 + p.pitch) * air + (p.nod ?? 0), p.yaw)
     } else {
       const b = rig.transforms[row.parent]
       seg.x.copy(row.pos).applyQuaternion(b.q).add(b.x)

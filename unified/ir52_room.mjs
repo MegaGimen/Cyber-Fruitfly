@@ -47,6 +47,7 @@ export class IrRoom extends LensRoom {
           const { body: p, reproductive: r, rival: q } = a
           const pose = {
             beat: p.beats,
+            ratio: a.deployment?.r,
             wingL: p.left,
             wingR: p.right,
             displays: r.song ? [Math.max(r.song.left, q.left), Math.max(r.song.right, q.right)] : [0, 0],

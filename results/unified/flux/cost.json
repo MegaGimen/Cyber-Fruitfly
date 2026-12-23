@@ -1,0 +1,186 @@
+{
+  "test": "steady 218 Hz, paired at constant power, no translation or heat drift before sampling",
+  "rest": [
+    30.1,
+    9.3
+  ],
+  "tests": [
+    {
+      "t": 23,
+      "restHypothesis": 38.91970385,
+      "restDifference": 8.81970385,
+      "data": [
+        {
+          "trial": "Minimum",
+          "referenceUW": 162.28333,
+          "stroke": 0.99366983,
+          "grossNLh": [
+            89.2,
+            27.1
+          ],
+          "metabolicNLh": 18.19271963,
+          "netTarget": 71.00728,
+          "modelExtra": 69.61200377,
+          "heldOutExtra": 61.78474268,
+          "modelError": -1.39527623,
+          "heldOutError": -9.22253732
+        },
+        {
+          "trial": "Hover",
+          "referenceUW": 211.02778,
+          "stroke": 1.08458604,
+          "grossNLh": [
+            104,
+            23.4
+          ],
+          "metabolicNLh": 23.65720025,
+          "netTarget": 80.3428,
+          "modelExtra": 75.98118133,
+          "heldOutExtra": 77.6512115,
+          "modelError": -4.36161867,
+          "heldOutError": -2.6915885
+        },
+        {
+          "trial": "Maximum",
+          "referenceUW": 225.88889,
+          "stroke": 1.10947049,
+          "grossNLh": [
+            105,
+            23
+          ],
+          "metabolicNLh": 25.32320012,
+          "netTarget": 79.6768,
+          "modelExtra": 77.72447346,
+          "heldOutExtra": 78.67679988,
+          "modelError": -1.95232654,
+          "heldOutError": -1.00000012
+        }
+      ],
+      "oldMAE": 2.56974048,
+      "candidateMAE": 4.30470865
+    },
+    {
+      "t": 24,
+      "restHypothesis": 41.33867352,
+      "restDifference": 11.23867352,
+      "data": [
+        {
+          "trial": "Minimum",
+          "referenceUW": 162.28333,
+          "stroke": 0.97097438,
+          "grossNLh": [
+            89.2,
+            27.1
+          ],
+          "metabolicNLh": 18.19271963,
+          "netTarget": 71.00728,
+          "modelExtra": 72.24982702,
+          "heldOutExtra": 61.78474268,
+          "modelError": 1.24254702,
+          "heldOutError": -9.22253732
+        },
+        {
+          "trial": "Hover",
+          "referenceUW": 211.02778,
+          "stroke": 1.05981406,
+          "grossNLh": [
+            104,
+            23.4
+          ],
+          "metabolicNLh": 23.65720025,
+          "netTarget": 80.3428,
+          "modelExtra": 78.86035325,
+          "heldOutExtra": 77.6512115,
+          "modelError": -1.48244675,
+          "heldOutError": -2.6915885
+        },
+        {
+          "trial": "Maximum",
+          "referenceUW": 225.88889,
+          "stroke": 1.08413015,
+          "grossNLh": [
+            105,
+            23
+          ],
+          "metabolicNLh": 25.32320012,
+          "netTarget": 79.6768,
+          "modelExtra": 80.66970434,
+          "heldOutExtra": 78.67679988,
+          "modelError": 0.99290434,
+          "heldOutError": -1.00000012
+        }
+      ],
+      "oldMAE": 1.23929937,
+      "candidateMAE": 4.30470865
+    },
+    {
+      "t": 25,
+      "restHypothesis": 43.88789861,
+      "restDifference": 13.78789861,
+      "data": [
+        {
+          "trial": "Minimum",
+          "referenceUW": 162.28333,
+          "stroke": 0.94879729,
+          "grossNLh": [
+            89.2,
+            27.1
+          ],
+          "metabolicNLh": 18.19271963,
+          "netTarget": 71.00728,
+          "modelExtra": 74.95329486,
+          "heldOutExtra": 61.78474268,
+          "modelError": 3.94601486,
+          "heldOutError": -9.22253732
+        },
+        {
+          "trial": "Hover",
+          "referenceUW": 211.02778,
+          "stroke": 1.03560787,
+          "grossNLh": [
+            104,
+            23.4
+          ],
+          "metabolicNLh": 23.65720025,
+          "netTarget": 80.3428,
+          "modelExtra": 81.81117594,
+          "heldOutExtra": 77.6512115,
+          "modelError": 1.46837594,
+          "heldOutError": -2.6915885
+        },
+        {
+          "trial": "Maximum",
+          "referenceUW": 225.88889,
+          "stroke": 1.05936859,
+          "grossNLh": [
+            105,
+            23
+          ],
+          "metabolicNLh": 25.32320012,
+          "netTarget": 79.6768,
+          "modelExtra": 83.68822992,
+          "heldOutExtra": 78.67679988,
+          "modelError": 4.01142992,
+          "heldOutError": -1.00000012
+        }
+      ],
+      "oldMAE": 3.14194024,
+      "candidateMAE": 4.30470865
+    }
+  ],
+  "diagnostic": {
+    "id": "1-01-noFood",
+    "signature": "b24d800c644098a7f48f633bf3d9e3b24d71717f15c7cdc07432d927ac265ed8",
+    "sex": "M",
+    "initialNL": 491.61194392,
+    "finalNL": 305.49988234,
+    "absorbedNL": 166.84621626,
+    "overflowNL": 0,
+    "lossNL": 352.95827784,
+    "strokeJ": 0.58058371,
+    "remainingJ": 0.23935313,
+    "carbohydrateJ": 0.70972373,
+    "lipidJ": 1.97933487,
+    "assumedGlycogenWaterNL": 18.07948532
+  }
+}

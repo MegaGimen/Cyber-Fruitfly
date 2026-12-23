@@ -45,7 +45,7 @@ function unpack(a, photo) {
     local: true,
   }
 }
-function instrument(w, frame) {
+export function instrument(w, frame) {
   const sensed = frame.dt === 10 ? max(0, w.t - 0.01) : w.t
   frame.sensedMs = round(1000 * sensed)
   frame.rails = w.objects(sensed)

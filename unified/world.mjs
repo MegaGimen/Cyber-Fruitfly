@@ -181,6 +181,7 @@ function decide(w, a) {
   // Habitat rays classify nearby bodies as walls. Here the retina already
   // receives body silhouettes, looming and contact on separate channels.
   a.mouthSource = sense(w.staticField, a, w.env, dt)
+  if (a.jaw) a.mouthSource = a.jaw.sample(w, a, s)
   s.panorama = verticalImage(0, a.panorama, (2 * PI * a.z) / (14 * w.cfg.stripes))
   social(w, a, s)
   rivalry(a, s, dt, cut, w.light, w.flies.length > 1)
@@ -197,7 +198,8 @@ function decide(w, a) {
   a.thermal.relativeDensity = w.env.rho / 1.28
   probe(w, a, s, { noLeg: true })
   a.thorax.feedback(a, s, cut)
-  collision(w, a, dt, cut)
+  if (a.deployment) a.deployment.sweep(collision, w, a, dt, cut)
+  else collision(w, a, dt, cut)
   a.oral.input(s, cut)
   b.environment.flight.maintenance.seconds = dt
   // The shared pursuit and feeding competition in Brain.update also calls
@@ -330,7 +332,8 @@ export class Community extends Habitat {
           this.events[0].note = '寿命终点'
           continue
         }
-        heat(a, this.env, this.cut, dt, this.food)
+        const thermalStep = this.exchangeHeat ?? heat
+        thermalStep(a, this.env, this.cut, dt, this.food)
         guard(this, a, dt)
         if (!a.alive) continue
         a.endocrine.secrete(a, this.cut, dt)
@@ -340,7 +343,8 @@ export class Community extends Habitat {
     for (const a of live)
       if (a.alive) {
         a.muscle.song = a.nextSong ?? 0
-        a.mech.integrate(a, a.drive, this.env, this.limits, this.boxes, dt)
+        if (a.deployment) a.deployment.integrate(a, this, dt)
+        else a.mech.integrate(a, a.drive, this.env, this.limits, this.boxes, dt)
         a.thorax.observe(this, a, dt)
         a.stats.flights = a.thorax.air.total
         a.physical.travel = a.speed
@@ -355,7 +359,7 @@ export class Community extends Habitat {
           pre = f.pure,
           total = a.foodIntake * mealNL
         if (!a.vital.coma && a.brain.feeding.batch) {
-          const q = a.mouthSource
+          const q = this.checkInlet ? a.jaw.inlet(this, a, a.mouthSource) : a.mouthSource
           if (q && a.stimulus.lipTouch[0] + a.stimulus.lipTouch[1] === 0) throw Error('dry transfer')
           const available = q?.amount
           ingest(a, q)

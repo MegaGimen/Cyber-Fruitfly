@@ -1,3 +1,4 @@
+import { decode as mouthAngles, rootPose } from '../labella/motion.mjs'
 import * as T from '../node_modules/three/build/three.module.js'
 import {createFlyAppearance} from '../fly-brain/src/fly-appearance.js'
 const {min,max,cos,sin,PI}=Math
@@ -78,7 +79,7 @@ export function anatomy(data,buffer,lod){
   function pose(a,t,pixels,cheap,raw=a.qpos){
     if(old!==cheap){
       for(const m of meshes){
-        m.geometry=cheap?lite.get(m.name):m.userData.high
+        m.geometry=cheap&&!m.name.startsWith('labrum_')?lite.get(m.name):m.userData.high
         m.material=cheap?short.get(m.name):m.userData.full
       }
       old=cheap
@@ -156,18 +157,20 @@ export function anatomy(data,buffer,lod){
       const j=joints[i===1?'abdomen':'abdomen_'+i]
       if(j)j.angle=-.13*a.flexion
     }
-    joints.head.angle=-.47*a.pump
-    joints.rostrum.angle=-1.19*a.pump
-    joints.labrum_left.angle=.82*a.labL
-    joints.labrum_right.angle=.82*a.labR
-    joints.haustellum.angle=-1.48*a.hinge-.11*a.bolus+.085*a.gulp
-    joints.head_abduct.angle=.018*a.turn
+    const mouth=mouthAngles(a)
+    joints.head.angle=mouth.head
+    joints.rostrum.angle=mouth.rostrum
+    joints.labrum_left.angle=mouth.labrum_left
+    joints.labrum_right.angle=mouth.labrum_right
+    joints.haustellum.angle=mouth.haustellum
+    joints.head_abduct.angle=mouth.head_abduct
     for(const {obj,q,degrees} of bones){
       obj.quaternion.copy(q)
       for(const j of degrees)obj.quaternion.multiply(axisQ.setFromAxisAngle(j.axis,max(j.range[0],min(j.range[1],j.angle))))
     }
-    group.rotation.set(a.alive?-a.turn*.023*air:PI,-(.48+a.pitch)*air,a.yaw,'ZYX')
-    group.position.set(a.x,a.y,1.31+a.z)
+    const root=rootPose(a)
+    group.rotation.set(root.roll,root.pitch,a.yaw,'ZYX')
+    group.position.set(a.x,a.y,root.z)
     shade.rotation.z=a.yaw;shade.position.set(a.x-.25,a.y+.16,.011)
     shade.material.opacity=.5/(1+a.z)
   }

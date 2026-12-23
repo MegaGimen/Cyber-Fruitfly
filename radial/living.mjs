@@ -1,6 +1,7 @@
 // Full current through the calibrated motion and luminance afferents. All scene modifications are
 // pre-release body states / object lists. No behaviour labels feed back.
 import '../unified/native_node.mjs'
+import { SensesRoom } from '../perception/room.mjs'
 import { LensRoom } from './active.mjs'
 import { FreeMuscleRoom } from './stance.mjs'
 import { CompoundRoom } from './room.mjs'
@@ -12,11 +13,29 @@ const pairs = ['orchard', 'hungry', 'thirst']
 const seeds = [4119, 105821, 271723, 891211]
 const scenarios = [...pairs, ...pairs.map((k) => k + 'Solo'), 'fruit', 'pool', 'screen', 'open', 'openFed']
 const schedule = seeds.flatMap((seed) => scenarios.map((id) => ({ seed, id })))
-const active = process.argv.includes('--active')
+const measured = process.argv.includes('--lips')
+const IntakeLedger = measured ? (await import('../labella/ledger.mjs')).IntakeLedger : null
+const sensory = measured || process.argv.includes('--senses')
+const contactRoom = measured ? (await import('../labella/room.mjs')).ContactRoom : null
+const active = sensory || process.argv.includes('--active')
 const free = active || process.argv.includes('--free')
-const Room = active ? LensRoom : free ? FreeMuscleRoom : CompoundRoom
+const Room = measured
+  ? contactRoom
+  : sensory
+    ? SensesRoom
+    : active
+      ? LensRoom
+      : free
+        ? FreeMuscleRoom
+        : CompoundRoom
 const destination = active ? 'active' : free ? 'free' : 'resources'
-const target = new URL('../results/unified/radial/' + destination + '.json', import.meta.url).pathname
+const target = new URL(
+  '../results/unified/' +
+    (measured ? 'labella/' : sensory ? 'perception/' : 'radial/') +
+    destination +
+    '.json',
+  import.meta.url,
+).pathname
 const partial = process.env.CYBER_COMPOUND_PROGRESS ?? target + '.partial'
 const check = process.argv.includes('--check')
 const round = (x) => +x.toFixed(8)
@@ -53,10 +72,12 @@ function run({ seed, id }, until = 60000) {
     dlm: 0,
     dvm: 0,
   }
+  const balance = measured ? new IntakeLedger(w) : null
   let distance = 0
   while (w.ms < until) {
     const { x, y } = m
     w.step()
+    balance?.tick(w)
     for (const [key, value] of Object.entries({
       lc4: Math.max(...m.optics.velocity.max),
       lplc: Math.max(...m.optics.max),
@@ -166,6 +187,7 @@ function run({ seed, id }, until = 60000) {
     maxHeight: round(t.altitude),
     memory: m.memory.writes,
     ...(free ? { geometry } : {}),
+    ...(balance ? { ledger: balance.finish() } : {}),
     error: w.maxError,
   }
 }

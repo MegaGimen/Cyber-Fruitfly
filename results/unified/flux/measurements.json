@@ -1,0 +1,421 @@
+{
+  "sources": {
+    "Plume.pdf": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10005904.1/PMC10005904.1.pdf",
+      "sha": "80e1c682b8b384d29c1052c3e4f28e4cd30586f50057bfd05573cf8cb53985e5"
+    },
+    "L.pdf": {
+      "url": "https://authors.library.caltech.edu/13628/1/LEHjeb00.pdf",
+      "sha": "3b28466639b2ecb21467ac91e02b71aff658d8163eed35e3ca6699bca2b1388c"
+    }
+  },
+  "plume": {
+    "figure2": [
+      {
+        "axis": [
+          163.706,
+          369.198,
+          164.758,
+          426.863
+        ],
+        "perPt": 0.010405,
+        "bars": [
+          {
+            "x": 168.494,
+            "y": 421.018,
+            "median": 0.06082,
+            "group": "WT",
+            "stimulus": "water",
+            "nutrition": "FH"
+          },
+          {
+            "x": 176.781,
+            "y": 406.284,
+            "median": 0.21412,
+            "group": "WT",
+            "stimulus": "ACV",
+            "nutrition": "FH"
+          }
+        ]
+      },
+      {
+        "axis": [
+          346.793,
+          369.168,
+          347.845,
+          426.833
+        ],
+        "perPt": 0.010405,
+        "bars": [
+          {
+            "x": 351.633,
+            "y": 403.6005,
+            "median": 0.24173,
+            "group": "WT",
+            "stimulus": "water",
+            "nutrition": "SD"
+          },
+          {
+            "x": 359.103,
+            "y": 406.2565,
+            "median": 0.2141,
+            "group": "WT",
+            "stimulus": "ACV",
+            "nutrition": "SD"
+          }
+        ]
+      },
+      {
+        "axis": [
+          521.458,
+          368.874,
+          522.51,
+          426.538
+        ],
+        "perPt": 0.010405,
+        "bars": [
+          {
+            "x": 527.225,
+            "y": 421.2295,
+            "median": 0.05524,
+            "group": "WT",
+            "stimulus": "water",
+            "nutrition": "SH"
+          },
+          {
+            "x": 534.755,
+            "y": 409.798,
+            "median": 0.17418,
+            "group": "WT",
+            "stimulus": "ACV",
+            "nutrition": "SH"
+          }
+        ]
+      }
+    ],
+    "figure4": [
+      {
+        "axis": [
+          154.01,
+          361.871,
+          155.503,
+          460.954
+        ],
+        "perPt": 0.006056,
+        "bars": [
+          {
+            "x": 166.196,
+            "y": 450.077,
+            "median": 0.06587,
+            "group": "WT",
+            "stimulus": "water",
+            "nutrition": "FH"
+          },
+          {
+            "x": 179.004,
+            "y": 421.253,
+            "median": 0.24041,
+            "group": "WT",
+            "stimulus": "water",
+            "nutrition": "SD"
+          },
+          {
+            "x": 197.778,
+            "y": 454.777,
+            "median": 0.03741,
+            "group": "Orco",
+            "stimulus": "water",
+            "nutrition": "FH"
+          },
+          {
+            "x": 210.531,
+            "y": 444.033,
+            "median": 0.10247,
+            "group": "Orco",
+            "stimulus": "water",
+            "nutrition": "SD"
+          },
+          {
+            "x": 231.155,
+            "y": 456.607,
+            "median": 0.02632,
+            "group": "Orco filter",
+            "stimulus": "water",
+            "nutrition": "FH"
+          },
+          {
+            "x": 245.61,
+            "y": 446.973,
+            "median": 0.08466,
+            "group": "Orco filter",
+            "stimulus": "water",
+            "nutrition": "SD"
+          },
+          {
+            "x": 268.902,
+            "y": 453.013,
+            "median": 0.04809,
+            "group": "antenna covered",
+            "stimulus": "water",
+            "nutrition": "FH"
+          },
+          {
+            "x": 282.338,
+            "y": 456.077,
+            "median": 0.02953,
+            "group": "antenna covered",
+            "stimulus": "water",
+            "nutrition": "SD"
+          }
+        ]
+      },
+      {
+        "axis": [
+          341.112,
+          361.434,
+          342.605,
+          460.516
+        ],
+        "perPt": 0.006056,
+        "bars": [
+          {
+            "x": 348.846,
+            "y": 425.727,
+            "median": 0.21067,
+            "group": "WT",
+            "stimulus": "ACV",
+            "nutrition": "FH"
+          },
+          {
+            "x": 363.543,
+            "y": 425.883,
+            "median": 0.20972,
+            "group": "WT",
+            "stimulus": "ACV",
+            "nutrition": "SD"
+          },
+          {
+            "x": 381.49,
+            "y": 457.589,
+            "median": 0.01772,
+            "group": "Orco",
+            "stimulus": "ACV",
+            "nutrition": "FH"
+          },
+          {
+            "x": 393.287,
+            "y": 450.454,
+            "median": 0.06093,
+            "group": "Orco",
+            "stimulus": "ACV",
+            "nutrition": "SD"
+          },
+          {
+            "x": 414.267,
+            "y": 455.294,
+            "median": 0.03162,
+            "group": "Orco filter",
+            "stimulus": "ACV",
+            "nutrition": "FH"
+          },
+          {
+            "x": 428.063,
+            "y": 453.44,
+            "median": 0.04285,
+            "group": "Orco filter",
+            "stimulus": "ACV",
+            "nutrition": "SD"
+          },
+          {
+            "x": 455.464,
+            "y": 449.382,
+            "median": 0.06742,
+            "group": "antenna covered",
+            "stimulus": "ACV",
+            "nutrition": "FH"
+          },
+          {
+            "x": 468.737,
+            "y": 450.774,
+            "median": 0.05899,
+            "group": "antenna covered",
+            "stimulus": "ACV",
+            "nutrition": "SD"
+          }
+        ]
+      }
+    ],
+    "figure5": [
+      {
+        "axis": [
+          177.235,
+          568.803,
+          177.235,
+          668.259
+        ],
+        "perPt": 0.006033,
+        "bars": [
+          {
+            "x": 189.685,
+            "y": 660.605,
+            "median": 0.04618,
+            "group": "Ir68a Kir",
+            "stimulus": "water",
+            "nutrition": "FH"
+          },
+          {
+            "x": 203.94,
+            "y": 654.549,
+            "median": 0.08271,
+            "group": "Ir68a Kir",
+            "stimulus": "water",
+            "nutrition": "SD"
+          },
+          {
+            "x": 222.997,
+            "y": 660.913,
+            "median": 0.04432,
+            "group": "Empty Kir",
+            "stimulus": "water",
+            "nutrition": "FH"
+          },
+          {
+            "x": 235.813,
+            "y": 623.413,
+            "median": 0.27055,
+            "group": "Empty Kir",
+            "stimulus": "water",
+            "nutrition": "SD"
+          },
+          {
+            "x": 255.591,
+            "y": 636.01,
+            "median": 0.19455,
+            "group": "Ir68a Kir",
+            "stimulus": "ACV",
+            "nutrition": "FH"
+          },
+          {
+            "x": 268.54,
+            "y": 632.09,
+            "median": 0.2182,
+            "group": "Ir68a Kir",
+            "stimulus": "ACV",
+            "nutrition": "SD"
+          },
+          {
+            "x": 293.052,
+            "y": 626.132,
+            "median": 0.25414,
+            "group": "Empty Kir",
+            "stimulus": "ACV",
+            "nutrition": "FH"
+          },
+          {
+            "x": 306.057,
+            "y": 626.759,
+            "median": 0.25036,
+            "group": "Empty Kir",
+            "stimulus": "ACV",
+            "nutrition": "SD"
+          }
+        ]
+      }
+    ]
+  },
+  "gas": [
+    {
+      "trial": "rest",
+      "massMG": [
+        0.95,
+        0.25
+      ],
+      "waterN": 10,
+      "carbonN": 27,
+      "waterNLh": [
+        30.1,
+        9.3
+      ],
+      "co2ULh": [
+        4.44,
+        0.84
+      ],
+      "glycogenEquivalentNLh": 2.95882,
+      "powerUW": 26.39333
+    },
+    {
+      "trial": "Minimum",
+      "massMG": [
+        1.06,
+        0.12
+      ],
+      "waterN": 25,
+      "carbonN": 25,
+      "waterNLh": [
+        89.2,
+        27.1
+      ],
+      "co2ULh": [
+        27.3,
+        5.0
+      ],
+      "forceToWeight": [
+        0.39,
+        0.13
+      ],
+      "flightOverRest": 3.0,
+      "glycogenEquivalentNLh": 18.19272,
+      "powerUW": 162.28333,
+      "netIncrementNLh": 71.00728
+    },
+    {
+      "trial": "Hover",
+      "massMG": [
+        1.06,
+        0.12
+      ],
+      "waterN": 25,
+      "carbonN": 25,
+      "waterNLh": [
+        104.0,
+        23.4
+      ],
+      "co2ULh": [
+        35.5,
+        5.9
+      ],
+      "forceToWeight": [
+        1.0
+      ],
+      "flightOverRest": 3.5,
+      "glycogenEquivalentNLh": 23.6572,
+      "powerUW": 211.02778,
+      "netIncrementNLh": 80.3428
+    },
+    {
+      "trial": "Maximum",
+      "massMG": [
+        1.06,
+        0.12
+      ],
+      "waterN": 25,
+      "carbonN": 25,
+      "waterNLh": [
+        105.0,
+        23.0
+      ],
+      "co2ULh": [
+        38.0,
+        6.2
+      ],
+      "forceToWeight": [
+        1.35,
+        0.21
+      ],
+      "flightOverRest": 3.5,
+      "glycogenEquivalentNLh": 25.3232,
+      "powerUW": 225.88889,
+      "netIncrementNLh": 79.6768
+    }
+  ]
+}
