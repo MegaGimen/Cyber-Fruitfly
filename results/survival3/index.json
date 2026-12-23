@@ -12,10 +12,10 @@
     "daylight": false
   },
   "stats": {
-    "hours": 168.8410638888889,
-    "cpu": 6449.602430000001,
-    "seconds": 16105.739165230001,
-    "steps": 17720782,
+    "hours": 239.89704999999998,
+    "cpu": 10311.29012,
+    "seconds": 26357.898751592,
+    "steps": 28048782,
     "peakKiB": 145864,
     "maxError": 1.5661498764529824e-9
   },
@@ -263,6 +263,156 @@
       ]
     },
     {
+      "id": "1-01-noWater",
+      "sha256": "8a9f2c426544f8867a72b95e40b0f10d8fba547b80d3bc3651bdb49396059db7",
+      "status": "finished",
+      "hours": 48,
+      "cpu": 2068.748987,
+      "seconds": 5471.094731082999,
+      "steps": 5778888,
+      "peakKiB": 138536,
+      "maxError": 6.752998160663992e-10,
+      "first": "2026-12-23T02:33:33.830Z",
+      "terminal": "2026-12-23T04:04:44.946Z",
+      "restores": [],
+      "individuals": [
+        {
+          "id": "1-01-noWater",
+          "index": 0,
+          "control": "noWater",
+          "layout": 1,
+          "seed": 1567981807,
+          "success": false,
+          "errors": [
+            "waterSessions"
+          ],
+          "terminal": null,
+          "elapsed": 48,
+          "meals": 8,
+          "drinks": 0,
+          "foodNL": 1181.8337545036525,
+          "waterNL": 0,
+          "flights": 78,
+          "air": 109.44,
+          "repeat": 77,
+          "landings": 78,
+          "longest": 16.42999999999977,
+          "slowed": 74,
+          "walls": 33.77000000000185,
+          "roof": 0,
+          "sleep": 15.015138888888888,
+          "wake": 22392.760000000002,
+          "quiet": 3479.52,
+          "maxHold": 0.8200000000000002,
+          "stuck": 0.09999999999999999,
+          "minWater": 0.6050961347991917,
+          "energy": 0.5943489045939669,
+          "water": 0.825428797741735,
+          "spent": 1.7479315045716595,
+          "stroke": 0.06567021091555061,
+          "entry": 7200.07,
+          "events": [
+            {
+              "at": 0.16666666666666666,
+              "kind": "dust",
+              "motion": true,
+              "food": false,
+              "water": false,
+              "contrast": 0,
+              "latency": null
+            },
+            {
+              "at": 2,
+              "kind": "shadow",
+              "motion": true,
+              "food": true,
+              "water": false,
+              "contrast": 0.8663854430477042,
+              "latency": 20618.21
+            },
+            {
+              "at": 9,
+              "kind": "move",
+              "motion": true,
+              "food": true,
+              "water": false,
+              "contrast": 0,
+              "latency": 5746.959999999999
+            },
+            {
+              "at": 14,
+              "kind": "remove",
+              "motion": true,
+              "food": true,
+              "water": false,
+              "contrast": 0,
+              "latency": 25960.92
+            },
+            {
+              "at": 26,
+              "kind": "move",
+              "motion": true,
+              "food": true,
+              "water": false,
+              "contrast": 0,
+              "latency": 1122.3099999999977
+            },
+            {
+              "at": 30.033333333333335,
+              "kind": "dust",
+              "motion": true,
+              "food": true,
+              "water": false,
+              "contrast": 0,
+              "latency": 9342.100000000006
+            },
+            {
+              "at": 33,
+              "kind": "shadow",
+              "motion": true,
+              "food": true,
+              "water": false,
+              "contrast": 0.6731025575779204,
+              "latency": 10523.089999999997
+            },
+            {
+              "at": 39,
+              "kind": "move",
+              "motion": true,
+              "food": true,
+              "water": false,
+              "contrast": 0,
+              "latency": 16669.51999999999
+            }
+          ],
+          "dark": {
+            "hours": 24,
+            "starts": 0,
+            "touch": 1,
+            "extend": 1,
+            "safe": 0,
+            "recent": 0,
+            "reflight": 0,
+            "cycle": 0,
+            "worst": 8.943759858954545,
+            "fast": 0
+          },
+          "light": {
+            "hours": 24,
+            "starts": 78,
+            "touch": 77,
+            "extend": 77,
+            "safe": 74,
+            "recent": 46,
+            "reflight": 73,
+            "cycle": 4,
+            "worst": 5.537542721986234,
+            "fast": 0
+          }
+        }
+      ]
+    },
+    {
       "id": "1-01-sweetOnly",
       "sha256": "c8146e7e10367d737f952949f985cd73a2f8589b987ec1101037d161b98dd6c1",
       "status": "finished",
@@ -365,6 +515,123 @@
             "reflight": 768,
             "cycle": 356,
             "worst": 16.066493881057884,
+            "fast": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "2-01-noWater",
+      "sha256": "3de2daf4663d2e50290f81ddbe2995e97c31c9fe55530e3f33e26d604b6610af",
+      "status": "finished",
+      "hours": 23.05598611111111,
+      "cpu": 1792.938703,
+      "seconds": 4781.064855279,
+      "steps": 4549112,
+      "peakKiB": 145864,
+      "maxError": 5.331912689143792e-10,
+      "first": "2026-12-23T02:41:54.689Z",
+      "terminal": "2026-12-23T04:01:35.782Z",
+      "restores": [],
+      "individuals": [
+        {
+          "id": "2-01-noWater",
+          "index": 0,
+          "control": "noWater",
+          "layout": 2,
+          "seed": 2528419423,
+          "success": false,
+          "errors": [
+            "water",
+            "short",
+            "waterSessions",
+            "replenishment"
+          ],
+          "terminal": "water",
+          "elapsed": 23.05598611111111,
+          "meals": 4,
+          "drinks": 0,
+          "foodNL": 360.6839462651657,
+          "waterNL": 0,
+          "flights": 50,
+          "air": 26.98,
+          "repeat": 49,
+          "landings": 50,
+          "longest": 0.6100000000000003,
+          "slowed": 49,
+          "walls": 60.20999999999659,
+          "roof": 0,
+          "sleep": 4.995277777777778,
+          "wake": 41357.48,
+          "quiet": 4487.639999999999,
+          "maxHold": 1.2000000000000004,
+          "stuck": 0.12,
+          "minWater": 0.47000000390267044,
+          "energy": 0.23964366289766081,
+          "water": 0.4699999663718101,
+          "spent": 0.8991534327501725,
+          "stroke": 0.06662414566501214,
+          "entry": 7200.07,
+          "events": [
+            {
+              "at": 0.16666666666666666,
+              "kind": "dust",
+              "motion": true,
+              "food": false,
+              "water": false,
+              "contrast": 0,
+              "latency": null
+            },
+            {
+              "at": 2,
+              "kind": "shadow",
+              "motion": true,
+              "food": true,
+              "water": false,
+              "contrast": 0.6075876869090462,
+              "latency": 10436.18
+            },
+            {
+              "at": 9,
+              "kind": "move",
+              "motion": true,
+              "food": true,
+              "water": false,
+              "contrast": 0,
+              "latency": 1728.4100000000035
+            },
+            {
+              "at": 14,
+              "kind": "remove",
+              "motion": true,
+              "food": false,
+              "water": false,
+              "contrast": 0,
+              "latency": null
+            }
+          ],
+          "dark": {
+            "hours": 11.05598611111111,
+            "starts": 0,
+            "touch": 0,
+            "extend": 0,
+            "safe": 0,
+            "recent": 0,
+            "reflight": 0,
+            "cycle": 0,
+            "worst": 0,
+            "fast": 0
+          },
+          "light": {
+            "hours": 12,
+            "starts": 50,
+            "touch": 50,
+            "extend": 50,
+            "safe": 49,
+            "recent": 27,
+            "reflight": 48,
+            "cycle": 0,
+            "worst": 6.259130029624638,
             "fast": 0
           }
         }
