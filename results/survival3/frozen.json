@@ -1,0 +1,6905 @@
+{
+  "sources": {
+    "survival3/PLAN.md": "8296763d02f4d0641842d8fb00c1ce16f9fc6651fcd787a6edc82ba9bb066273",
+    "survival3/trial.mjs": "1b05e11a1acddf6d53351f753978479496760ffa6c14a0d985665a14bd348ba0",
+    "survival3/layout.mjs": "872104a8782d0a4f904a6fafc178536a97b9f65c01c6d481e355dad50b5fab64",
+    "wake/registration.json": "29e75915b0e96bb9cf4313c944e45cab7e9189cea92e279b90cef2de021914e9",
+    "dimming/half.mjs": "b6f438b354f2f80c7533aaf185bbfc80e681f75f6fa79acd9971f646ee31533f",
+    "night/extended.mjs": "3e53b0bf5d434aad421e6a1e9e146396e20d4ed84cca1cd806936c577a37ef22",
+    "survival3/install.mjs": "e5ce34233c63302f05c78830e13ac718526d05065a8dfcfabb44bdc9fd6dc2bd",
+    "habitat/world.mjs": "530aaec59eeae84c76ab2fc6e15443520e0afad3b45118ef1d4f202e953550b0",
+    "habitat/contact.mjs": "47071dd3c85df84df306751260837ce2028c8544a0a2bd96a261078c3f6d5418",
+    "habitat/mechanics.mjs": "f7c661146248a6e27f4f3e11e9a20d12a639258acc87d8ab8b7963d595554856",
+    "motor/jump.mjs": "20b9df39a5ae1ddf7eabe72075a5ef1732ab8074cd2224a46a7e41ea113171c2",
+    "motor/jump-map.json": "3569de3d3a45f018094315827c404cf68b3936987a6e0b6de2c41235b382b662",
+    "motor/subgraph.mjs": "7d8b3b53f5165aa0282efc37acba6ba1481b7df4068d61a8ec564184225c3e9d",
+    "motor/connect.mjs": "18cbd4e6b8caf5f436e6c109916a125da49e5e336b860418bc0b27141614e5a7",
+    "motor/projections.json": "2e7c5b18bc072d918de4941d9ce4c071df5c9a3c5e2fe02eca55e5f64696b089",
+    "habitat/gait.json": "9e3d47d68b92814e1f26344a32efa5332292365b84f7a9d550e5ae2937eb680a",
+    "habitat/wing.json": "3bc6c23d835c0f83440a25d9b58e169be20200b4b6e4f147903515f2fc9484d6",
+    "motor/reorient.mjs": "37daf15760e5f462c649bf5da328664471044d41e0f2690485523fd745e8bcdb",
+    "motor/compass.json": "360be5bafa7a813b21dc471e0a32b6c93585069573aaee3589b9ac06f3160995",
+    "motor/thirst.mjs": "c5fff5fc17755c69cd7e0e54360e81098e2ffc11df95da06afe45d14cd6aed9a",
+    "motor/thirst.json": "a626043058c4158ee630f9fc2c48661ea7523d24c602d59a8ec025f4bf0be16a",
+    "habitat/wing-contact.mjs": "53a791caed463ce5c8ab5eb92e6d70cd8043a2b7b520adf0f2faf7357dc30f3e",
+    "habitat/envelope.json": "be8495cd96c3fe417b32d3f0f05a1e8eeb7c7a0859c9cc17eab2b64814940d9c",
+    "observe/barriers.mjs": "303c999cb628f84a5fce22f2f172fb2af7371be964bc7c37923937a91c1cd158",
+    "endocrine/life.mjs": "fa28b74dbf92034f78d2f7b692c8b540c315090e64aea8f5847e259ced3d95de",
+    "motor/plume.mjs": "c758a479d6bfb835d602c05e1709e3ff767d31e97b6453e05c2cf09c3ad97175",
+    "motor/retina.mjs": "1996f393c7f8ebf0da964379a631574af0c330123381f163d78f18106362c0f3",
+    "motor/retina.json": "3a07d224489de599efca737879c3fc674e4d733abe155e7033275e795af6ca3d",
+    "endocrine/feeding.mjs": "39dae173a55a1b611337f247da80427b6fb40a86c9cfe0d18d8993e61c150d7a",
+    "endocrine/reserves.mjs": "f495a7c1e24210b5637b205e5df714878b02b05ffab998919d81412c79e0d5e9",
+    "endocrine/hydration.mjs": "4f7187bd7911299eaa4de4751e0c3fee9505f0f79f890824a94f04cff49985df",
+    "endocrine/feeding.json": "c19dc4091acc81938cd2ce1c1824d972560ab137a283488edc79b3e5aa546545",
+    "physiology/vital.mjs": "b956731ebb20ba8feca1653cc05f06a8c86f3a65d2fa0e3f624f60dc3786aeb9",
+    "motor/body.mjs": "2e2906d5c5ccd316ad9343b8bef9d29b3cbc52156e50988fc9069ab0d9a16dd6",
+    "motor/flight.mjs": "0ba63f50e7e5dbb65fface8ed7e09e4a3bf38fdd3b968545758422053cbcb17a",
+    "motor/dlm.mjs": "5d7821989d1676227e73efe9a8d1fb2803d4a08ef6e3423542d09034790f3efc",
+    "endocrine/brain.mjs": "6a14825e198536b1390b5e03c248b62fcd9478e1c841d6a1319758634df078dd",
+    "motor/dm5.mjs": "b7b8251f9184ee785e2a27f77a6535147ca84414fcbaffbde4dc232c109dd4c4",
+    "motor/dm5.json": "0a8ca0838252e7768515601d66f61774659396042d5bdee2abe976334435aeb2",
+    "motor/water.mjs": "ee08a665cda0897484cb1d21218758e7a9d79dd00a55f4d3f0c2a71609e8fa3c",
+    "motor/water.json": "5740394b494c7d4864e60b12dcbfabc411f725792d428d9a6b1efcb73abb08aa",
+    "motor/odor-history.mjs": "ea584a71780f2b15cf29756dd7dfb3ee47aeb1ce0dbb89df9fd0eb350330025c",
+    "motor/compass.mjs": "cd59de7a5a357ed39df768ad455796ba8d00a34e4559d36ac196f2f3278783af",
+    "motor/proboscis.mjs": "14239f412605dbf339e4a6fc9c0a1c1b441757e8b511c8ebe1850d1884440b81",
+    "motor/legs.mjs": "37246a33551f06bd57129c9309d512c76643c377143d6c367ef4c0c264f832a3",
+    "motor/pursuit.mjs": "d1e742b33b951cee305c459328eb446c5999b40e1b0dd2f50491568120ae9beb",
+    "ecology/circuits.json": "752c90f85484e62e877daa3f1c94f04ab1f1c7c070c4ec4c14319d9b7abfd0f7",
+    "endocrine/extra.json": "31cc49029b08c661d78afa2ac09c01d2f771f09ef75a56d6fbc0acec5c29e898",
+    "motor/water-halt.json": "d9720d81dcf875140fa8bdba0ea42b03bf6949730cf5ef80e3d9f4655620c0e9",
+    "observe/catalog.mjs": "be662205f375f40d30b5856b0f4038607cb1c01244093e0c6a4378c78981344f",
+    "habitat/cleaning.mjs": "a22a9c87f0b7699a348b98496d3452a3d18fd4ae04cbabe9774d3ab27701f570",
+    "habitat/surfaces.json": "1f9343f11de7f29a69f9ff8f7c2e39cdbbb973b7c1802a073f6a25af7eb45426",
+    "motor/grooming.mjs": "78df42e491973344448132f23ae79c409586c802ba83a67323813ccaf53aa368",
+    "motor/grooming.json": "0af7361ee2f261aaf2e994538294463884658e3733c04314b9924f4c7c1441c4",
+    "motor/notum.mjs": "cd633b176af7b773e6d4f64a78696dc2bd80c4d335d07fd69c2f169170163965",
+    "motor/thoracic-groom.json": "7205cf987467c2f2ee0097b2fb9fcca07faccfa795d51ad02731b93bc9bedcf6",
+    "habitat/monitor.mjs": "94a20d52b912f9c9505765652ef8f15eea6e36a639cb50383987fc1af83d1697",
+    "motor/maintenance.mjs": "c89246de702a37362191758c3593b5211dcf302680d6bb3ff2448a347fe2f777",
+    "motor/initiation.json": "3a0c9dc2741ac3493864fdd4f5d45e65db2da0d098cb691cb08d16137fed2fb2",
+    "results/world/flight-pools.json": "0af7ff055d9ee347b780126f80c4d02c712754cc4f369487f1ab966951068a07",
+    "habitat/modulation.json": "089abf734e60725320cf5eab7749551308ef8113f1a65e2627cb089649f104b9",
+    "habitat/thorax.mjs": "73173609dfb929979ebd8d375e6297a79e60bc1773b6138e5a51735a97ab364a",
+    "observe/world/flights.mjs": "bfda2c472459d156fc2aa0399a99f137fc4f0e5856165b3dc092212eae394588",
+    "motor/local-search.mjs": "dbdc113ef008ab6637fe1162750a4fb9201fba333f1ca235a5777503e120173f",
+    "motor/vector.json": "c7d3fadede583b3a22407b83f2294e0c62be817e03540a01dd10d27b6eaa7d4f",
+    "learning/forager.mjs": "58417bf48343373972863c3fe8c7faf2f72879844d9c65e15c6853f65650edd8",
+    "learning/memory.mjs": "3eaf962df04bb3cdedc9a9969b6040b64c7157e2092c54c682bbf83c88f957ba",
+    "learning/mushroom.json": "24b8d6f762c6ea51b61d5208dc85cc9e106292e6e02ceb662b57fd6a11e8c41f",
+    "learning/experience.mjs": "0f3174b4e91efabf1038c1940311bcee362a5f887440f133827e34f4dc02b483",
+    "motor/oral.mjs": "07f89183fb6c0d98dfccb58307f8d40d92cc3481e4f83a7e6bada7666f32fb65",
+    "motor/oral.json": "655d2248d9135138cd49bcce98eada32cd134d5c84335bc204c1b34886b9ebf1",
+    "motor/periphery.mjs": "641a76c6aff9d3bd7fc5920727ea484045f0433ef7c84f2139afcf82ff34179a",
+    "motor/hygro.mjs": "07d263a88532c3c9b6c3e230042661f73a20510dab860ad01e758e84b4159439",
+    "motor/dp1m.json": "92d81a967b90c1165ceb6cbecdbddbcdb88dd818bd33ac752af6781cf90f274e",
+    "motor/thermal.mjs": "1fa291c31756a35d9b0eff30796397da9398afe1099d290c792df73e61ee2f82",
+    "motor/thermal.json": "567422a3b6810ca2b87c31d8fe3d23ca64050ba8b4096bf63cd7b65486566e68",
+    "results/world/literature.json": "89889c914035be0bd1607f7fd8df4918e94888274f7a94511448930d5a097cf4",
+    "motor/periphery.json": "0fba43afecad8702dfaaeee984ab8f67066d52dc690b57cabd502aa332e7277a",
+    "motor/initiation.mjs": "f41bf48b4c40724037072927ccb81c8b26cab98fe9ed29ee84b1f4e1da7ffa9d",
+    "observe/world/weather.mjs": "ef802681474e7a4b8aa9220eb9ca7703a35e0d475b0c2e5028fc12e1880dc211",
+    "physiology/embodiment.mjs": "1630f28dee45e02b9740b9812b04b581c931c4597f5f6158a1bacab845bcf4c6",
+    "physiology/arousal.mjs": "19928a2e14659c582892bd9620098db258d837a2e20807deab33add230f096e3",
+    "physiology/ppl.json": "2fe41d13f8ed624abde19d9e47804880e2cb59fa38a4ae5cfca372574bd2b3d6",
+    "physiology/sleep.mjs": "d4979abca689fd8808d4292ceeecffbea26b7b6a762defa212291f6913982d24",
+    "physiology/sleep.json": "71cad401766a072bb17975526489ee59dc8e485400a5438a0bd28d63306f4145",
+    "habitat/controller.mjs": "5fc8be28f2ad7fb483daf22ff551e796bcaf599caf5292b455fc876a3f88bca0",
+    "habitat/sense.mjs": "8d812987b07712e336121bbb13b87e0e4f275a00f46e8a321b87830d327fa2be",
+    "wake/field.mjs": "f51830ce2a7dbb517ec799dd4a4d8952e4f884bd6d8fa575a253e3b1f5932408",
+    "wake/geometry.json": "a59d017e79d995eed436cad366a2e16b11dfbc8956ff0f14db95b0208c2503aa",
+    "night/model/opponent.mjs": "49db5b743aecc631c428bac9638cbf6d1eac9365b80c6f04fce057d1c84ef678",
+    "night/coupled.mjs": "7bb854cb50eebc5414ad21c1c0db44fa15ba31cc8e40ce1330063a3319983b5c",
+    "night/model/blank.mjs": "e2a9c2501dd54ebf5f7d7c6e6e2900bd41f643ec4cfa3ab571e69c9873f95c43",
+    "night/vision.mjs": "4839a24448b968b346863f6c4d7d1c0e30564e1ef6ca8563d5530d40d9f6f0c6",
+    "night/columns.json": "a48588ca7dfeba07b5e39f66c55f3c3b72fc817d021cd98c4d712bfe14484861",
+    "night/model/impact.mjs": "aeaac43348466b29b4be131d546ade1ab0797ab4b608e195573131db0bbadca8",
+    "night/impulse.json": "e2ad3bb8151f112aa0e89e1ae9edaaca11e623e2b88af68b8ee41099d34a44c7",
+    "night/model/wind.mjs": "f88c2e7c4bc446f57a45ebcf622800afc898703b62a4c277b06b1241fa02cfe5",
+    "night/arista.json": "4289912a1fad7e6768068f120e7dce1686b2372d61164fcc83da93a089f17d8c",
+    "results/night/currents.json": "7b5fa7b6b39f14c7395361a799cf7f50928ef905b6a0e9609b1b0abe3453e230",
+    "night/model/strain.mjs": "b2fe0030ea2c55a8fd3be83d0b3d5a65de1783bfa2ce95e83355cd15b356125e",
+    "night/power.json": "b773e6f7ac46eacb6156ffd6c0f8e5a0074d5a3359d276740bd7c7e453f09f9b",
+    "night/model/power.mjs": "89fd07dc7867bb007b52969ea7c9df266addaa1ad7904e1efa8b02344097197d",
+    "results/night/pressure.json": "846b477b8ecaacb65adcc8774c9011ec6f79b501630ecf6bf45004f040fcd62b",
+    "visceral/path.mjs": "611ad07a023a0b8cdf7533641e48a325ec0741f136a53e225d9aa06bc4191b52",
+    "visceral/female.json": "dbccda89053942ce4528c1e570ee981f3a8e17c044af8ba1bbe0fa7fcc8ddb34",
+    "moisture/response.mjs": "74d5c9d1d52487b62b05fa12c2d8166b0bc6005bdfd965a5c797a1c2d5ef4e8f",
+    "moisture/channels.json": "a74f123bf4e61c9383147f0b7076e1b6da18300dc0ec9751ee3957e534f27ed2",
+    "habitat/layout.mjs": "6348344f7640233b5d3c6cc17b6bedec89d133f1385ca3121ab10bdacca55bee",
+    "habitat/facility.mjs": "86d1af7786fe5d274f288b37b04a0ba050f86db52eda3ab57f50ca6fbce25a83",
+    "habitat/daily.mjs": "33a808188d8760a305125093adcec6074ef6578ace7ef0f440cb0fdcecf9ab3e",
+    "habitat/grades.mjs": "3a71e3501afe34531376f2ca4e5e934fad09d32e0307a724e5e4eb90b36831eb",
+    "observe/world/checkpoint.mjs": "ea0c5a2d9009cb8e3176700149b2c37baa6303beb3be157dd276e6735dfd2ed9",
+    "survival3/lock.mjs": "95f23bb423ba865b3f368a650c5835c5f58bc63945af56066acb649ff64abf14",
+    "night/validation.mjs": "2ef38ce58b2ca6fe1c95e166e257f7632652282fb8cae0fa42946a74c16e9c2a",
+    "night/assay.mjs": "0526ceaf2df3bb96b3a5a0215238e602215aa2d7a8f02696798dc47dfa4c7cd0",
+    "habitat/checkpoint.mjs": "bd458088a7ef0f49ce334503ee26ad142b6482583e833ff070946c014aa7ab91",
+    "night/freeze.json": "613b0f2510753270812753dbd2f66f1d16bba5893d6540f7e1e2b63059567389",
+    "survival3/registration.json": "f1703b3ef84ebb9d4a197d0cf2d5f68358b5bc1df9173982ed93e6c643d3700f",
+    "survival2/layout.mjs": "069abd02e56e2245e7a5c2862f7fbca4496e805c6fe7e8af4e2882cddcbfd97d",
+    "tools/verify_life.mjs": "8ab3e0bba5fcfa9ce3c584d6d656ed4051bfec2fbad84f5ce5d61a9ce0a4152a",
+    "survival2/report.mjs": "72d68301804c79154582ababcc8bb6152d3c8d336113961d05ef161fda0e74c2",
+    "survival2/trial.mjs": "9b32f23631c0952bbc965d30e88d47c3bb0d7c5052fcda584d5295941244516a",
+    "wake/validate.mjs": "c458d9c30b53fb639b51eac07bdf315e006ecdb597ccc520abdffb8452c231b4",
+    "survival2/PLAN.md": "1efdefea08f377584bae5fc54ccb42b24d25c0d232ceba57db69bb749efad399",
+    "moisture/PLAN.md": "ee5a5ff55cc382f8652f6a9703b4e2805f879f83f7cf8b5eb5d6dcd0beb619ca",
+    "visceral/PLAN.md": "d60f57244ca3503b3becde83b8eb02b936ea7658d2dc967c09295eeb69fa2c17",
+    "results/homeostasis/PLAN.md": "8828652878f86cd9ff7fd3b8db15b8a7b46df4719e9ca453d1129c7161ae9727",
+    "habitat/PROTOCOL.md": "2ee0ec67d985605e9ee61037d322cbdf8c262a0697265b5bb59a6bfe15c62e55",
+    "results/survival2/frozen.json": "94dd9ceafd34b6e5855315181ee9d462ae6c47049cdddc8043c150fef7852225",
+    "results/cohort/frozen.json": "349ff38cc173e64526dc6ada4b7b54f85cac349969da97d5f013b2b4db087cb8"
+  },
+  "tag": "cyber-adult-survival-V3",
+  "dependency": {
+    "revision": "c37615210baa0a7b21c2727b3d99a3ce421b7ad690c400d0bffde8bb4ceaf104",
+    "assay.mjs": "0526ceaf2df3bb96b3a5a0215238e602215aa2d7a8f02696798dc47dfa4c7cd0",
+    "model/blank.mjs": "e2a9c2501dd54ebf5f7d7c6e6e2900bd41f643ec4cfa3ab571e69c9873f95c43",
+    "columns.json": "a48588ca7dfeba07b5e39f66c55f3c3b72fc817d021cd98c4d712bfe14484861",
+    "coupled.mjs": "7bb854cb50eebc5414ad21c1c0db44fa15ba31cc8e40ce1330063a3319983b5c",
+    "model/impact.mjs": "aeaac43348466b29b4be131d546ade1ab0797ab4b608e195573131db0bbadca8",
+    "impulse.json": "e2ad3bb8151f112aa0e89e1ae9edaaca11e623e2b88af68b8ee41099d34a44c7",
+    "model/opponent.mjs": "49db5b743aecc631c428bac9638cbf6d1eac9365b80c6f04fce057d1c84ef678",
+    "power.json": "b773e6f7ac46eacb6156ffd6c0f8e5a0074d5a3359d276740bd7c7e453f09f9b",
+    "model/power.mjs": "89fd07dc7867bb007b52969ea7c9df266addaa1ad7904e1efa8b02344097197d",
+    "model/strain.mjs": "b2fe0030ea2c55a8fd3be83d0b3d5a65de1783bfa2ce95e83355cd15b356125e",
+    "model/wind.mjs": "f88c2e7c4bc446f57a45ebcf622800afc898703b62a4c277b06b1241fa02cfe5",
+    "vision.mjs": "4839a24448b968b346863f6c4d7d1c0e30564e1ef6ca8563d5530d40d9f6f0c6",
+    "arista.json": "4289912a1fad7e6768068f120e7dce1686b2372d61164fcc83da93a089f17d8c",
+    "validation.mjs": "2ef38ce58b2ca6fe1c95e166e257f7632652282fb8cae0fa42946a74c16e9c2a",
+    "../results/night/currents.json": "7b5fa7b6b39f14c7395361a799cf7f50928ef905b6a0e9609b1b0abe3453e230",
+    "../results/night/pressure.json": "846b477b8ecaacb65adcc8774c9011ec6f79b501630ecf6bf45004f040fcd62b",
+    "../wake/field.mjs": "f51830ce2a7dbb517ec799dd4a4d8952e4f884bd6d8fa575a253e3b1f5932408",
+    "../wake/geometry.json": "a59d017e79d995eed436cad366a2e16b11dfbc8956ff0f14db95b0208c2503aa",
+    "../wake/validate.mjs": "c458d9c30b53fb639b51eac07bdf315e006ecdb597ccc520abdffb8452c231b4",
+    "../wake/VALIDATION.md": "4aac038da86ae857f48057bc6e7d9811575f9c022899bdf9f0ea53031856f098"
+  },
+  "node": "v24.22.1",
+  "cases": [
+    {
+      "id": "1-01-noFood",
+      "cfg": {
+        "seed": 1567981807,
+        "layout": 1,
+        "control": "noFood",
+        "env": {
+          "temperature": 24,
+          "humidity": 42
+        },
+        "flies": [
+          {
+            "x": 18.10023678163998,
+            "y": -2.0546450088731945,
+            "energy": 0.7142467619106173,
+            "water": 0.756326067566406,
+            "yaw": -2.096296690600072
+          }
+        ],
+        "boxes": [
+          {
+            "left": 4,
+            "right": 6,
+            "bottom": -4,
+            "top": 19,
+            "height": 10
+          },
+          {
+            "left": -10,
+            "right": -8,
+            "bottom": -20,
+            "top": -3,
+            "height": 21
+          }
+        ],
+        "food": [
+          {
+            "x": 30,
+            "y": 11,
+            "r": 5.8,
+            "initial": 0,
+            "amount": 0,
+            "protein": 0,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 0,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": -23,
+            "y": -13,
+            "r": 5.8,
+            "initial": 0,
+            "amount": 0,
+            "protein": 0.7,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 1,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": 16,
+            "y": -19,
+            "r": 5.8,
+            "initial": 20,
+            "amount": 20,
+            "protein": 0,
+            "nutrition": 0,
+            "sweetness": 0,
+            "channel": 0,
+            "aroma": 0,
+            "acv": 0,
+            "waterFraction": 1,
+            "pure": true,
+            "aqueous": 1
+          }
+        ],
+        "events": [
+          {
+            "at": 600,
+            "type": "dust",
+            "load": [
+              0.85,
+              0,
+              0.65
+            ]
+          },
+          {
+            "at": 7200,
+            "type": "shadow",
+            "x": 0,
+            "y": 5
+          },
+          {
+            "at": 32400,
+            "type": "move",
+            "index": 2,
+            "x": -31,
+            "y": 18
+          },
+          {
+            "at": 50400,
+            "type": "remove",
+            "index": 0
+          },
+          {
+            "at": 93600,
+            "type": "move",
+            "index": 1,
+            "x": 26,
+            "y": -9
+          },
+          {
+            "at": 108120,
+            "type": "dust",
+            "load": [
+              0,
+              0.82,
+              0
+            ]
+          },
+          {
+            "at": 118800,
+            "type": "shadow",
+            "x": -13,
+            "y": 5
+          },
+          {
+            "at": 140400,
+            "type": "move",
+            "index": 2,
+            "x": -12,
+            "y": 17
+          }
+        ],
+        "integrated": true,
+        "osmotic": true,
+        "arousal": true,
+        "localVapour": true,
+        "fluctuation": true,
+        "restingContact": true,
+        "blackout": true,
+        "modulation": 0.75,
+        "sweepFeedback": 0.08,
+        "stripes": 16,
+        "history": true,
+        "groom": true,
+        "memory": true,
+        "spatial": true
+      },
+      "hours": 48
+    },
+    {
+      "id": "1-01-noWater",
+      "cfg": {
+        "seed": 1567981807,
+        "layout": 1,
+        "control": "noWater",
+        "env": {
+          "temperature": 24,
+          "humidity": 42
+        },
+        "flies": [
+          {
+            "x": 18.10023678163998,
+            "y": -2.0546450088731945,
+            "energy": 0.7142467619106173,
+            "water": 0.756326067566406,
+            "yaw": -2.096296690600072
+          }
+        ],
+        "boxes": [
+          {
+            "left": 4,
+            "right": 6,
+            "bottom": -4,
+            "top": 19,
+            "height": 10
+          },
+          {
+            "left": -10,
+            "right": -8,
+            "bottom": -20,
+            "top": -3,
+            "height": 21
+          }
+        ],
+        "food": [
+          {
+            "x": 30,
+            "y": 11,
+            "r": 5.8,
+            "initial": 2.2,
+            "amount": 2.2,
+            "protein": 0,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 0,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": -23,
+            "y": -13,
+            "r": 5.8,
+            "initial": 15,
+            "amount": 15,
+            "protein": 0.7,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 1,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": 16,
+            "y": -19,
+            "r": 5.8,
+            "initial": 0,
+            "amount": 0,
+            "protein": 0,
+            "nutrition": 0,
+            "sweetness": 0,
+            "channel": 0,
+            "aroma": 0,
+            "acv": 0,
+            "waterFraction": 1,
+            "pure": true,
+            "aqueous": 1
+          }
+        ],
+        "events": [
+          {
+            "at": 600,
+            "type": "dust",
+            "load": [
+              0.85,
+              0,
+              0.65
+            ]
+          },
+          {
+            "at": 7200,
+            "type": "shadow",
+            "x": 0,
+            "y": 5
+          },
+          {
+            "at": 32400,
+            "type": "move",
+            "index": 2,
+            "x": -31,
+            "y": 18
+          },
+          {
+            "at": 50400,
+            "type": "remove",
+            "index": 0
+          },
+          {
+            "at": 93600,
+            "type": "move",
+            "index": 1,
+            "x": 26,
+            "y": -9
+          },
+          {
+            "at": 108120,
+            "type": "dust",
+            "load": [
+              0,
+              0.82,
+              0
+            ]
+          },
+          {
+            "at": 118800,
+            "type": "shadow",
+            "x": -13,
+            "y": 5
+          },
+          {
+            "at": 140400,
+            "type": "move",
+            "index": 2,
+            "x": -12,
+            "y": 17
+          }
+        ],
+        "integrated": true,
+        "osmotic": true,
+        "arousal": true,
+        "localVapour": true,
+        "fluctuation": true,
+        "restingContact": true,
+        "blackout": true,
+        "modulation": 0.75,
+        "sweepFeedback": 0.08,
+        "stripes": 16,
+        "history": true,
+        "groom": true,
+        "memory": true,
+        "spatial": true
+      },
+      "hours": 48
+    },
+    {
+      "id": "1-01-sweetOnly",
+      "cfg": {
+        "seed": 1567981807,
+        "layout": 1,
+        "control": "sweetOnly",
+        "env": {
+          "temperature": 24,
+          "humidity": 42
+        },
+        "flies": [
+          {
+            "x": 18.10023678163998,
+            "y": -2.0546450088731945,
+            "energy": 0.7142467619106173,
+            "water": 0.756326067566406,
+            "yaw": -2.096296690600072
+          }
+        ],
+        "boxes": [
+          {
+            "left": 4,
+            "right": 6,
+            "bottom": -4,
+            "top": 19,
+            "height": 10
+          },
+          {
+            "left": -10,
+            "right": -8,
+            "bottom": -20,
+            "top": -3,
+            "height": 21
+          }
+        ],
+        "food": [
+          {
+            "x": 30,
+            "y": 11,
+            "r": 5.8,
+            "initial": 2.2,
+            "amount": 2.2,
+            "protein": 0,
+            "nutrition": 0,
+            "sweetness": 1,
+            "channel": 0,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": -23,
+            "y": -13,
+            "r": 5.8,
+            "initial": 15,
+            "amount": 15,
+            "protein": 0,
+            "nutrition": 0,
+            "sweetness": 1,
+            "channel": 1,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": 16,
+            "y": -19,
+            "r": 5.8,
+            "initial": 20,
+            "amount": 20,
+            "protein": 0,
+            "nutrition": 0,
+            "sweetness": 0,
+            "channel": 0,
+            "aroma": 0,
+            "acv": 0,
+            "waterFraction": 1,
+            "pure": true,
+            "aqueous": 1
+          }
+        ],
+        "events": [
+          {
+            "at": 600,
+            "type": "dust",
+            "load": [
+              0.85,
+              0,
+              0.65
+            ]
+          },
+          {
+            "at": 7200,
+            "type": "shadow",
+            "x": 0,
+            "y": 5
+          },
+          {
+            "at": 32400,
+            "type": "move",
+            "index": 2,
+            "x": -31,
+            "y": 18
+          },
+          {
+            "at": 50400,
+            "type": "remove",
+            "index": 0
+          },
+          {
+            "at": 93600,
+            "type": "move",
+            "index": 1,
+            "x": 26,
+            "y": -9
+          },
+          {
+            "at": 108120,
+            "type": "dust",
+            "load": [
+              0,
+              0.82,
+              0
+            ]
+          },
+          {
+            "at": 118800,
+            "type": "shadow",
+            "x": -13,
+            "y": 5
+          },
+          {
+            "at": 140400,
+            "type": "move",
+            "index": 2,
+            "x": -12,
+            "y": 17
+          }
+        ],
+        "integrated": true,
+        "osmotic": true,
+        "arousal": true,
+        "localVapour": true,
+        "fluctuation": true,
+        "restingContact": true,
+        "blackout": true,
+        "modulation": 0.75,
+        "sweepFeedback": 0.08,
+        "stripes": 16,
+        "history": true,
+        "groom": true,
+        "memory": true,
+        "spatial": true
+      },
+      "hours": 48
+    },
+    {
+      "id": "2-01-noFood",
+      "cfg": {
+        "seed": 2528419423,
+        "layout": 2,
+        "control": "noFood",
+        "env": {
+          "temperature": 24,
+          "humidity": 42
+        },
+        "flies": [
+          {
+            "x": 4.810760992113501,
+            "y": -4.958410158753395,
+            "energy": 0.6419373653293587,
+            "water": 0.681992222534027,
+            "yaw": 0.40170497801902627
+          }
+        ],
+        "boxes": [
+          {
+            "left": -10,
+            "right": -8,
+            "bottom": -5,
+            "top": 22,
+            "height": 19
+          },
+          {
+            "left": 16,
+            "right": 18,
+            "bottom": -19,
+            "top": -1,
+            "height": 5
+          }
+        ],
+        "food": [
+          {
+            "x": 26,
+            "y": -13,
+            "r": 5.8,
+            "initial": 0,
+            "amount": 0,
+            "protein": 0,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 0,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": -24,
+            "y": 14,
+            "r": 5.8,
+            "initial": 0,
+            "amount": 0,
+            "protein": 0.7,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 1,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": 20,
+            "y": 18,
+            "r": 5.8,
+            "initial": 20,
+            "amount": 20,
+            "protein": 0,
+            "nutrition": 0,
+            "sweetness": 0,
+            "channel": 0,
+            "aroma": 0,
+            "acv": 0,
+            "waterFraction": 1,
+            "pure": true,
+            "aqueous": 1
+          }
+        ],
+        "events": [
+          {
+            "at": 600,
+            "type": "dust",
+            "load": [
+              0.85,
+              0,
+              0.65
+            ]
+          },
+          {
+            "at": 7200,
+            "type": "shadow",
+            "x": 0,
+            "y": -5
+          },
+          {
+            "at": 32400,
+            "type": "move",
+            "index": 2,
+            "x": -14,
+            "y": -19
+          },
+          {
+            "at": 50400,
+            "type": "remove",
+            "index": 0
+          },
+          {
+            "at": 93600,
+            "type": "move",
+            "index": 1,
+            "x": -34,
+            "y": -9
+          },
+          {
+            "at": 108120,
+            "type": "dust",
+            "load": [
+              0,
+              0.82,
+              0
+            ]
+          },
+          {
+            "at": 118800,
+            "type": "shadow",
+            "x": 13,
+            "y": -5
+          },
+          {
+            "at": 140400,
+            "type": "move",
+            "index": 2,
+            "x": -32,
+            "y": 18
+          }
+        ],
+        "integrated": true,
+        "osmotic": true,
+        "arousal": true,
+        "localVapour": true,
+        "fluctuation": true,
+        "restingContact": true,
+        "blackout": true,
+        "modulation": 0.75,
+        "sweepFeedback": 0.08,
+        "stripes": 16,
+        "history": true,
+        "groom": true,
+        "memory": true,
+        "spatial": true
+      },
+      "hours": 48
+    },
+    {
+      "id": "2-01-noWater",
+      "cfg": {
+        "seed": 2528419423,
+        "layout": 2,
+        "control": "noWater",
+        "env": {
+          "temperature": 24,
+          "humidity": 42
+        },
+        "flies": [
+          {
+            "x": 4.810760992113501,
+            "y": -4.958410158753395,
+            "energy": 0.6419373653293587,
+            "water": 0.681992222534027,
+            "yaw": 0.40170497801902627
+          }
+        ],
+        "boxes": [
+          {
+            "left": -10,
+            "right": -8,
+            "bottom": -5,
+            "top": 22,
+            "height": 19
+          },
+          {
+            "left": 16,
+            "right": 18,
+            "bottom": -19,
+            "top": -1,
+            "height": 5
+          }
+        ],
+        "food": [
+          {
+            "x": 26,
+            "y": -13,
+            "r": 5.8,
+            "initial": 2.2,
+            "amount": 2.2,
+            "protein": 0,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 0,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": -24,
+            "y": 14,
+            "r": 5.8,
+            "initial": 15,
+            "amount": 15,
+            "protein": 0.7,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 1,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": 20,
+            "y": 18,
+            "r": 5.8,
+            "initial": 0,
+            "amount": 0,
+            "protein": 0,
+            "nutrition": 0,
+            "sweetness": 0,
+            "channel": 0,
+            "aroma": 0,
+            "acv": 0,
+            "waterFraction": 1,
+            "pure": true,
+            "aqueous": 1
+          }
+        ],
+        "events": [
+          {
+            "at": 600,
+            "type": "dust",
+            "load": [
+              0.85,
+              0,
+              0.65
+            ]
+          },
+          {
+            "at": 7200,
+            "type": "shadow",
+            "x": 0,
+            "y": -5
+          },
+          {
+            "at": 32400,
+            "type": "move",
+            "index": 2,
+            "x": -14,
+            "y": -19
+          },
+          {
+            "at": 50400,
+            "type": "remove",
+            "index": 0
+          },
+          {
+            "at": 93600,
+            "type": "move",
+            "index": 1,
+            "x": -34,
+            "y": -9
+          },
+          {
+            "at": 108120,
+            "type": "dust",
+            "load": [
+              0,
+              0.82,
+              0
+            ]
+          },
+          {
+            "at": 118800,
+            "type": "shadow",
+            "x": 13,
+            "y": -5
+          },
+          {
+            "at": 140400,
+            "type": "move",
+            "index": 2,
+            "x": -32,
+            "y": 18
+          }
+        ],
+        "integrated": true,
+        "osmotic": true,
+        "arousal": true,
+        "localVapour": true,
+        "fluctuation": true,
+        "restingContact": true,
+        "blackout": true,
+        "modulation": 0.75,
+        "sweepFeedback": 0.08,
+        "stripes": 16,
+        "history": true,
+        "groom": true,
+        "memory": true,
+        "spatial": true
+      },
+      "hours": 48
+    },
+    {
+      "id": "2-01-sweetOnly",
+      "cfg": {
+        "seed": 2528419423,
+        "layout": 2,
+        "control": "sweetOnly",
+        "env": {
+          "temperature": 24,
+          "humidity": 42
+        },
+        "flies": [
+          {
+            "x": 4.810760992113501,
+            "y": -4.958410158753395,
+            "energy": 0.6419373653293587,
+            "water": 0.681992222534027,
+            "yaw": 0.40170497801902627
+          }
+        ],
+        "boxes": [
+          {
+            "left": -10,
+            "right": -8,
+            "bottom": -5,
+            "top": 22,
+            "height": 19
+          },
+          {
+            "left": 16,
+            "right": 18,
+            "bottom": -19,
+            "top": -1,
+            "height": 5
+          }
+        ],
+        "food": [
+          {
+            "x": 26,
+            "y": -13,
+            "r": 5.8,
+            "initial": 2.2,
+            "amount": 2.2,
+            "protein": 0,
+            "nutrition": 0,
+            "sweetness": 1,
+            "channel": 0,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": -24,
+            "y": 14,
+            "r": 5.8,
+            "initial": 15,
+            "amount": 15,
+            "protein": 0,
+            "nutrition": 0,
+            "sweetness": 1,
+            "channel": 1,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": 20,
+            "y": 18,
+            "r": 5.8,
+            "initial": 20,
+            "amount": 20,
+            "protein": 0,
+            "nutrition": 0,
+            "sweetness": 0,
+            "channel": 0,
+            "aroma": 0,
+            "acv": 0,
+            "waterFraction": 1,
+            "pure": true,
+            "aqueous": 1
+          }
+        ],
+        "events": [
+          {
+            "at": 600,
+            "type": "dust",
+            "load": [
+              0.85,
+              0,
+              0.65
+            ]
+          },
+          {
+            "at": 7200,
+            "type": "shadow",
+            "x": 0,
+            "y": -5
+          },
+          {
+            "at": 32400,
+            "type": "move",
+            "index": 2,
+            "x": -14,
+            "y": -19
+          },
+          {
+            "at": 50400,
+            "type": "remove",
+            "index": 0
+          },
+          {
+            "at": 93600,
+            "type": "move",
+            "index": 1,
+            "x": -34,
+            "y": -9
+          },
+          {
+            "at": 108120,
+            "type": "dust",
+            "load": [
+              0,
+              0.82,
+              0
+            ]
+          },
+          {
+            "at": 118800,
+            "type": "shadow",
+            "x": 13,
+            "y": -5
+          },
+          {
+            "at": 140400,
+            "type": "move",
+            "index": 2,
+            "x": -32,
+            "y": 18
+          }
+        ],
+        "integrated": true,
+        "osmotic": true,
+        "arousal": true,
+        "localVapour": true,
+        "fluctuation": true,
+        "restingContact": true,
+        "blackout": true,
+        "modulation": 0.75,
+        "sweepFeedback": 0.08,
+        "stripes": 16,
+        "history": true,
+        "groom": true,
+        "memory": true,
+        "spatial": true
+      },
+      "hours": 48
+    },
+    {
+      "id": "3-01-noFood",
+      "cfg": {
+        "seed": 2022316758,
+        "layout": 3,
+        "control": "noFood",
+        "env": {
+          "temperature": 24,
+          "humidity": 42
+        },
+        "flies": [
+          {
+            "x": 2.3942796054761857,
+            "y": 0.44386580935679376,
+            "energy": 0.6781807713164016,
+            "water": 0.7591500656097196,
+            "yaw": 0.7106550440122281
+          }
+        ],
+        "boxes": [
+          {
+            "left": 10,
+            "right": 12,
+            "bottom": -19,
+            "top": 5,
+            "height": 9
+          },
+          {
+            "left": -16,
+            "right": -14,
+            "bottom": -8,
+            "top": 16,
+            "height": 23
+          }
+        ],
+        "food": [
+          {
+            "x": 22,
+            "y": 16,
+            "r": 5.8,
+            "initial": 0,
+            "amount": 0,
+            "protein": 0,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 0,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": -30,
+            "y": -9,
+            "r": 5.8,
+            "initial": 0,
+            "amount": 0,
+            "protein": 0.7,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 1,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": 35,
+            "y": -14,
+            "r": 5.8,
+            "initial": 20,
+            "amount": 20,
+            "protein": 0,
+            "nutrition": 0,
+            "sweetness": 0,
+            "channel": 0,
+            "aroma": 0,
+            "acv": 0,
+            "waterFraction": 1,
+            "pure": true,
+            "aqueous": 1
+          }
+        ],
+        "events": [
+          {
+            "at": 600,
+            "type": "dust",
+            "load": [
+              0.85,
+              0,
+              0.65
+            ]
+          },
+          {
+            "at": 7200,
+            "type": "shadow",
+            "x": 0,
+            "y": -5
+          },
+          {
+            "at": 32400,
+            "type": "move",
+            "index": 2,
+            "x": -5,
+            "y": 21
+          },
+          {
+            "at": 50400,
+            "type": "remove",
+            "index": 0
+          },
+          {
+            "at": 93600,
+            "type": "move",
+            "index": 1,
+            "x": 19,
+            "y": -17
+          },
+          {
+            "at": 108120,
+            "type": "dust",
+            "load": [
+              0,
+              0.82,
+              0
+            ]
+          },
+          {
+            "at": 118800,
+            "type": "shadow",
+            "x": -13,
+            "y": -5
+          },
+          {
+            "at": 140400,
+            "type": "move",
+            "index": 2,
+            "x": -32,
+            "y": 13
+          }
+        ],
+        "integrated": true,
+        "osmotic": true,
+        "arousal": true,
+        "localVapour": true,
+        "fluctuation": true,
+        "restingContact": true,
+        "blackout": true,
+        "modulation": 0.75,
+        "sweepFeedback": 0.08,
+        "stripes": 16,
+        "history": true,
+        "groom": true,
+        "memory": true,
+        "spatial": true
+      },
+      "hours": 48
+    },
+    {
+      "id": "3-01-noWater",
+      "cfg": {
+        "seed": 2022316758,
+        "layout": 3,
+        "control": "noWater",
+        "env": {
+          "temperature": 24,
+          "humidity": 42
+        },
+        "flies": [
+          {
+            "x": 2.3942796054761857,
+            "y": 0.44386580935679376,
+            "energy": 0.6781807713164016,
+            "water": 0.7591500656097196,
+            "yaw": 0.7106550440122281
+          }
+        ],
+        "boxes": [
+          {
+            "left": 10,
+            "right": 12,
+            "bottom": -19,
+            "top": 5,
+            "height": 9
+          },
+          {
+            "left": -16,
+            "right": -14,
+            "bottom": -8,
+            "top": 16,
+            "height": 23
+          }
+        ],
+        "food": [
+          {
+            "x": 22,
+            "y": 16,
+            "r": 5.8,
+            "initial": 2.2,
+            "amount": 2.2,
+            "protein": 0,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 0,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": -30,
+            "y": -9,
+            "r": 5.8,
+            "initial": 15,
+            "amount": 15,
+            "protein": 0.7,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 1,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": 35,
+            "y": -14,
+            "r": 5.8,
+            "initial": 0,
+            "amount": 0,
+            "protein": 0,
+            "nutrition": 0,
+            "sweetness": 0,
+            "channel": 0,
+            "aroma": 0,
+            "acv": 0,
+            "waterFraction": 1,
+            "pure": true,
+            "aqueous": 1
+          }
+        ],
+        "events": [
+          {
+            "at": 600,
+            "type": "dust",
+            "load": [
+              0.85,
+              0,
+              0.65
+            ]
+          },
+          {
+            "at": 7200,
+            "type": "shadow",
+            "x": 0,
+            "y": -5
+          },
+          {
+            "at": 32400,
+            "type": "move",
+            "index": 2,
+            "x": -5,
+            "y": 21
+          },
+          {
+            "at": 50400,
+            "type": "remove",
+            "index": 0
+          },
+          {
+            "at": 93600,
+            "type": "move",
+            "index": 1,
+            "x": 19,
+            "y": -17
+          },
+          {
+            "at": 108120,
+            "type": "dust",
+            "load": [
+              0,
+              0.82,
+              0
+            ]
+          },
+          {
+            "at": 118800,
+            "type": "shadow",
+            "x": -13,
+            "y": -5
+          },
+          {
+            "at": 140400,
+            "type": "move",
+            "index": 2,
+            "x": -32,
+            "y": 13
+          }
+        ],
+        "integrated": true,
+        "osmotic": true,
+        "arousal": true,
+        "localVapour": true,
+        "fluctuation": true,
+        "restingContact": true,
+        "blackout": true,
+        "modulation": 0.75,
+        "sweepFeedback": 0.08,
+        "stripes": 16,
+        "history": true,
+        "groom": true,
+        "memory": true,
+        "spatial": true
+      },
+      "hours": 48
+    },
+    {
+      "id": "3-01-sweetOnly",
+      "cfg": {
+        "seed": 2022316758,
+        "layout": 3,
+        "control": "sweetOnly",
+        "env": {
+          "temperature": 24,
+          "humidity": 42
+        },
+        "flies": [
+          {
+            "x": 2.3942796054761857,
+            "y": 0.44386580935679376,
+            "energy": 0.6781807713164016,
+            "water": 0.7591500656097196,
+            "yaw": 0.7106550440122281
+          }
+        ],
+        "boxes": [
+          {
+            "left": 10,
+            "right": 12,
+            "bottom": -19,
+            "top": 5,
+            "height": 9
+          },
+          {
+            "left": -16,
+            "right": -14,
+            "bottom": -8,
+            "top": 16,
+            "height": 23
+          }
+        ],
+        "food": [
+          {
+            "x": 22,
+            "y": 16,
+            "r": 5.8,
+            "initial": 2.2,
+            "amount": 2.2,
+            "protein": 0,
+            "nutrition": 0,
+            "sweetness": 1,
+            "channel": 0,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": -30,
+            "y": -9,
+            "r": 5.8,
+            "initial": 15,
+            "amount": 15,
+            "protein": 0,
+            "nutrition": 0,
+            "sweetness": 1,
+            "channel": 1,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": 35,
+            "y": -14,
+            "r": 5.8,
+            "initial": 20,
+            "amount": 20,
+            "protein": 0,
+            "nutrition": 0,
+            "sweetness": 0,
+            "channel": 0,
+            "aroma": 0,
+            "acv": 0,
+            "waterFraction": 1,
+            "pure": true,
+            "aqueous": 1
+          }
+        ],
+        "events": [
+          {
+            "at": 600,
+            "type": "dust",
+            "load": [
+              0.85,
+              0,
+              0.65
+            ]
+          },
+          {
+            "at": 7200,
+            "type": "shadow",
+            "x": 0,
+            "y": -5
+          },
+          {
+            "at": 32400,
+            "type": "move",
+            "index": 2,
+            "x": -5,
+            "y": 21
+          },
+          {
+            "at": 50400,
+            "type": "remove",
+            "index": 0
+          },
+          {
+            "at": 93600,
+            "type": "move",
+            "index": 1,
+            "x": 19,
+            "y": -17
+          },
+          {
+            "at": 108120,
+            "type": "dust",
+            "load": [
+              0,
+              0.82,
+              0
+            ]
+          },
+          {
+            "at": 118800,
+            "type": "shadow",
+            "x": -13,
+            "y": -5
+          },
+          {
+            "at": 140400,
+            "type": "move",
+            "index": 2,
+            "x": -32,
+            "y": 13
+          }
+        ],
+        "integrated": true,
+        "osmotic": true,
+        "arousal": true,
+        "localVapour": true,
+        "fluctuation": true,
+        "restingContact": true,
+        "blackout": true,
+        "modulation": 0.75,
+        "sweepFeedback": 0.08,
+        "stripes": 16,
+        "history": true,
+        "groom": true,
+        "memory": true,
+        "spatial": true
+      },
+      "hours": 48
+    },
+    {
+      "id": "1-01-normal",
+      "cfg": {
+        "seed": 1567981807,
+        "layout": 1,
+        "control": "normal",
+        "env": {
+          "temperature": 24,
+          "humidity": 42
+        },
+        "flies": [
+          {
+            "x": 18.10023678163998,
+            "y": -2.0546450088731945,
+            "energy": 0.7142467619106173,
+            "water": 0.756326067566406,
+            "yaw": -2.096296690600072
+          }
+        ],
+        "boxes": [
+          {
+            "left": 4,
+            "right": 6,
+            "bottom": -4,
+            "top": 19,
+            "height": 10
+          },
+          {
+            "left": -10,
+            "right": -8,
+            "bottom": -20,
+            "top": -3,
+            "height": 21
+          }
+        ],
+        "food": [
+          {
+            "x": 30,
+            "y": 11,
+            "r": 5.8,
+            "initial": 2.2,
+            "amount": 2.2,
+            "protein": 0,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 0,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": -23,
+            "y": -13,
+            "r": 5.8,
+            "initial": 15,
+            "amount": 15,
+            "protein": 0.7,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 1,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": 16,
+            "y": -19,
+            "r": 5.8,
+            "initial": 20,
+            "amount": 20,
+            "protein": 0,
+            "nutrition": 0,
+            "sweetness": 0,
+            "channel": 0,
+            "aroma": 0,
+            "acv": 0,
+            "waterFraction": 1,
+            "pure": true,
+            "aqueous": 1
+          }
+        ],
+        "events": [
+          {
+            "at": 600,
+            "type": "dust",
+            "load": [
+              0.85,
+              0,
+              0.65
+            ]
+          },
+          {
+            "at": 7200,
+            "type": "shadow",
+            "x": 0,
+            "y": 5
+          },
+          {
+            "at": 32400,
+            "type": "move",
+            "index": 2,
+            "x": -31,
+            "y": 18
+          },
+          {
+            "at": 50400,
+            "type": "remove",
+            "index": 0
+          },
+          {
+            "at": 93600,
+            "type": "move",
+            "index": 1,
+            "x": 26,
+            "y": -9
+          },
+          {
+            "at": 108120,
+            "type": "dust",
+            "load": [
+              0,
+              0.82,
+              0
+            ]
+          },
+          {
+            "at": 118800,
+            "type": "shadow",
+            "x": -13,
+            "y": 5
+          },
+          {
+            "at": 140400,
+            "type": "move",
+            "index": 2,
+            "x": -12,
+            "y": 17
+          }
+        ],
+        "integrated": true,
+        "osmotic": true,
+        "arousal": true,
+        "localVapour": true,
+        "fluctuation": true,
+        "restingContact": true,
+        "blackout": true,
+        "modulation": 0.75,
+        "sweepFeedback": 0.08,
+        "stripes": 16,
+        "history": true,
+        "groom": true,
+        "memory": true,
+        "spatial": true
+      },
+      "hours": 48
+    },
+    {
+      "id": "2-01-normal",
+      "cfg": {
+        "seed": 2528419423,
+        "layout": 2,
+        "control": "normal",
+        "env": {
+          "temperature": 24,
+          "humidity": 42
+        },
+        "flies": [
+          {
+            "x": 4.810760992113501,
+            "y": -4.958410158753395,
+            "energy": 0.6419373653293587,
+            "water": 0.681992222534027,
+            "yaw": 0.40170497801902627
+          }
+        ],
+        "boxes": [
+          {
+            "left": -10,
+            "right": -8,
+            "bottom": -5,
+            "top": 22,
+            "height": 19
+          },
+          {
+            "left": 16,
+            "right": 18,
+            "bottom": -19,
+            "top": -1,
+            "height": 5
+          }
+        ],
+        "food": [
+          {
+            "x": 26,
+            "y": -13,
+            "r": 5.8,
+            "initial": 2.2,
+            "amount": 2.2,
+            "protein": 0,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 0,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": -24,
+            "y": 14,
+            "r": 5.8,
+            "initial": 15,
+            "amount": 15,
+            "protein": 0.7,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 1,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": 20,
+            "y": 18,
+            "r": 5.8,
+            "initial": 20,
+            "amount": 20,
+            "protein": 0,
+            "nutrition": 0,
+            "sweetness": 0,
+            "channel": 0,
+            "aroma": 0,
+            "acv": 0,
+            "waterFraction": 1,
+            "pure": true,
+            "aqueous": 1
+          }
+        ],
+        "events": [
+          {
+            "at": 600,
+            "type": "dust",
+            "load": [
+              0.85,
+              0,
+              0.65
+            ]
+          },
+          {
+            "at": 7200,
+            "type": "shadow",
+            "x": 0,
+            "y": -5
+          },
+          {
+            "at": 32400,
+            "type": "move",
+            "index": 2,
+            "x": -14,
+            "y": -19
+          },
+          {
+            "at": 50400,
+            "type": "remove",
+            "index": 0
+          },
+          {
+            "at": 93600,
+            "type": "move",
+            "index": 1,
+            "x": -34,
+            "y": -9
+          },
+          {
+            "at": 108120,
+            "type": "dust",
+            "load": [
+              0,
+              0.82,
+              0
+            ]
+          },
+          {
+            "at": 118800,
+            "type": "shadow",
+            "x": 13,
+            "y": -5
+          },
+          {
+            "at": 140400,
+            "type": "move",
+            "index": 2,
+            "x": -32,
+            "y": 18
+          }
+        ],
+        "integrated": true,
+        "osmotic": true,
+        "arousal": true,
+        "localVapour": true,
+        "fluctuation": true,
+        "restingContact": true,
+        "blackout": true,
+        "modulation": 0.75,
+        "sweepFeedback": 0.08,
+        "stripes": 16,
+        "history": true,
+        "groom": true,
+        "memory": true,
+        "spatial": true
+      },
+      "hours": 48
+    },
+    {
+      "id": "3-01-normal",
+      "cfg": {
+        "seed": 2022316758,
+        "layout": 3,
+        "control": "normal",
+        "env": {
+          "temperature": 24,
+          "humidity": 42
+        },
+        "flies": [
+          {
+            "x": 2.3942796054761857,
+            "y": 0.44386580935679376,
+            "energy": 0.6781807713164016,
+            "water": 0.7591500656097196,
+            "yaw": 0.7106550440122281
+          }
+        ],
+        "boxes": [
+          {
+            "left": 10,
+            "right": 12,
+            "bottom": -19,
+            "top": 5,
+            "height": 9
+          },
+          {
+            "left": -16,
+            "right": -14,
+            "bottom": -8,
+            "top": 16,
+            "height": 23
+          }
+        ],
+        "food": [
+          {
+            "x": 22,
+            "y": 16,
+            "r": 5.8,
+            "initial": 2.2,
+            "amount": 2.2,
+            "protein": 0,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 0,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": -30,
+            "y": -9,
+            "r": 5.8,
+            "initial": 15,
+            "amount": 15,
+            "protein": 0.7,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 1,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": 35,
+            "y": -14,
+            "r": 5.8,
+            "initial": 20,
+            "amount": 20,
+            "protein": 0,
+            "nutrition": 0,
+            "sweetness": 0,
+            "channel": 0,
+            "aroma": 0,
+            "acv": 0,
+            "waterFraction": 1,
+            "pure": true,
+            "aqueous": 1
+          }
+        ],
+        "events": [
+          {
+            "at": 600,
+            "type": "dust",
+            "load": [
+              0.85,
+              0,
+              0.65
+            ]
+          },
+          {
+            "at": 7200,
+            "type": "shadow",
+            "x": 0,
+            "y": -5
+          },
+          {
+            "at": 32400,
+            "type": "move",
+            "index": 2,
+            "x": -5,
+            "y": 21
+          },
+          {
+            "at": 50400,
+            "type": "remove",
+            "index": 0
+          },
+          {
+            "at": 93600,
+            "type": "move",
+            "index": 1,
+            "x": 19,
+            "y": -17
+          },
+          {
+            "at": 108120,
+            "type": "dust",
+            "load": [
+              0,
+              0.82,
+              0
+            ]
+          },
+          {
+            "at": 118800,
+            "type": "shadow",
+            "x": -13,
+            "y": -5
+          },
+          {
+            "at": 140400,
+            "type": "move",
+            "index": 2,
+            "x": -32,
+            "y": 13
+          }
+        ],
+        "integrated": true,
+        "osmotic": true,
+        "arousal": true,
+        "localVapour": true,
+        "fluctuation": true,
+        "restingContact": true,
+        "blackout": true,
+        "modulation": 0.75,
+        "sweepFeedback": 0.08,
+        "stripes": 16,
+        "history": true,
+        "groom": true,
+        "memory": true,
+        "spatial": true
+      },
+      "hours": 48
+    },
+    {
+      "id": "1-02-normal",
+      "cfg": {
+        "seed": 2658104675,
+        "layout": 1,
+        "control": "normal",
+        "env": {
+          "temperature": 24,
+          "humidity": 42
+        },
+        "flies": [
+          {
+            "x": 16.643250533612445,
+            "y": -1.5237786006182432,
+            "energy": 0.6497773145348764,
+            "water": 0.7062786364764907,
+            "yaw": -2.6363971289798145
+          }
+        ],
+        "boxes": [
+          {
+            "left": 4,
+            "right": 6,
+            "bottom": -4,
+            "top": 19,
+            "height": 10
+          },
+          {
+            "left": -10,
+            "right": -8,
+            "bottom": -20,
+            "top": -3,
+            "height": 21
+          }
+        ],
+        "food": [
+          {
+            "x": 30,
+            "y": 11,
+            "r": 5.8,
+            "initial": 2.2,
+            "amount": 2.2,
+            "protein": 0,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 0,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": -23,
+            "y": -13,
+            "r": 5.8,
+            "initial": 15,
+            "amount": 15,
+            "protein": 0.7,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 1,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": 16,
+            "y": -19,
+            "r": 5.8,
+            "initial": 20,
+            "amount": 20,
+            "protein": 0,
+            "nutrition": 0,
+            "sweetness": 0,
+            "channel": 0,
+            "aroma": 0,
+            "acv": 0,
+            "waterFraction": 1,
+            "pure": true,
+            "aqueous": 1
+          }
+        ],
+        "events": [
+          {
+            "at": 600,
+            "type": "dust",
+            "load": [
+              0.85,
+              0,
+              0.65
+            ]
+          },
+          {
+            "at": 7200,
+            "type": "shadow",
+            "x": 0,
+            "y": 5
+          },
+          {
+            "at": 32400,
+            "type": "move",
+            "index": 2,
+            "x": -31,
+            "y": 18
+          },
+          {
+            "at": 50400,
+            "type": "remove",
+            "index": 0
+          },
+          {
+            "at": 93600,
+            "type": "move",
+            "index": 1,
+            "x": 26,
+            "y": -9
+          },
+          {
+            "at": 108120,
+            "type": "dust",
+            "load": [
+              0,
+              0.82,
+              0
+            ]
+          },
+          {
+            "at": 118800,
+            "type": "shadow",
+            "x": -13,
+            "y": 5
+          },
+          {
+            "at": 140400,
+            "type": "move",
+            "index": 2,
+            "x": -12,
+            "y": 17
+          }
+        ],
+        "integrated": true,
+        "osmotic": true,
+        "arousal": true,
+        "localVapour": true,
+        "fluctuation": true,
+        "restingContact": true,
+        "blackout": true,
+        "modulation": 0.75,
+        "sweepFeedback": 0.08,
+        "stripes": 16,
+        "history": true,
+        "groom": true,
+        "memory": true,
+        "spatial": true
+      },
+      "hours": 48
+    },
+    {
+      "id": "2-02-normal",
+      "cfg": {
+        "seed": 1789916927,
+        "layout": 2,
+        "control": "normal",
+        "env": {
+          "temperature": 24,
+          "humidity": 42
+        },
+        "flies": [
+          {
+            "x": 3.293735356768593,
+            "y": -6.0590181953739375,
+            "energy": 0.6058943418995477,
+            "water": 0.7111653376370669,
+            "yaw": 0.5659963295732684
+          }
+        ],
+        "boxes": [
+          {
+            "left": -10,
+            "right": -8,
+            "bottom": -5,
+            "top": 22,
+            "height": 19
+          },
+          {
+            "left": 16,
+            "right": 18,
+            "bottom": -19,
+            "top": -1,
+            "height": 5
+          }
+        ],
+        "food": [
+          {
+            "x": 26,
+            "y": -13,
+            "r": 5.8,
+            "initial": 2.2,
+            "amount": 2.2,
+            "protein": 0,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 0,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": -24,
+            "y": 14,
+            "r": 5.8,
+            "initial": 15,
+            "amount": 15,
+            "protein": 0.7,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 1,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": 20,
+            "y": 18,
+            "r": 5.8,
+            "initial": 20,
+            "amount": 20,
+            "protein": 0,
+            "nutrition": 0,
+            "sweetness": 0,
+            "channel": 0,
+            "aroma": 0,
+            "acv": 0,
+            "waterFraction": 1,
+            "pure": true,
+            "aqueous": 1
+          }
+        ],
+        "events": [
+          {
+            "at": 600,
+            "type": "dust",
+            "load": [
+              0.85,
+              0,
+              0.65
+            ]
+          },
+          {
+            "at": 7200,
+            "type": "shadow",
+            "x": 0,
+            "y": -5
+          },
+          {
+            "at": 32400,
+            "type": "move",
+            "index": 2,
+            "x": -14,
+            "y": -19
+          },
+          {
+            "at": 50400,
+            "type": "remove",
+            "index": 0
+          },
+          {
+            "at": 93600,
+            "type": "move",
+            "index": 1,
+            "x": -34,
+            "y": -9
+          },
+          {
+            "at": 108120,
+            "type": "dust",
+            "load": [
+              0,
+              0.82,
+              0
+            ]
+          },
+          {
+            "at": 118800,
+            "type": "shadow",
+            "x": 13,
+            "y": -5
+          },
+          {
+            "at": 140400,
+            "type": "move",
+            "index": 2,
+            "x": -32,
+            "y": 18
+          }
+        ],
+        "integrated": true,
+        "osmotic": true,
+        "arousal": true,
+        "localVapour": true,
+        "fluctuation": true,
+        "restingContact": true,
+        "blackout": true,
+        "modulation": 0.75,
+        "sweepFeedback": 0.08,
+        "stripes": 16,
+        "history": true,
+        "groom": true,
+        "memory": true,
+        "spatial": true
+      },
+      "hours": 48
+    },
+    {
+      "id": "3-02-normal",
+      "cfg": {
+        "seed": 3782292903,
+        "layout": 3,
+        "control": "normal",
+        "env": {
+          "temperature": 24,
+          "humidity": 42
+        },
+        "flies": [
+          {
+            "x": 0.4991398563142866,
+            "y": 0.1720315853599459,
+            "energy": 0.6135950483917259,
+            "water": 0.6841439107013867,
+            "yaw": -0.2289278926113365
+          }
+        ],
+        "boxes": [
+          {
+            "left": 10,
+            "right": 12,
+            "bottom": -19,
+            "top": 5,
+            "height": 9
+          },
+          {
+            "left": -16,
+            "right": -14,
+            "bottom": -8,
+            "top": 16,
+            "height": 23
+          }
+        ],
+        "food": [
+          {
+            "x": 22,
+            "y": 16,
+            "r": 5.8,
+            "initial": 2.2,
+            "amount": 2.2,
+            "protein": 0,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 0,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": -30,
+            "y": -9,
+            "r": 5.8,
+            "initial": 15,
+            "amount": 15,
+            "protein": 0.7,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 1,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": 35,
+            "y": -14,
+            "r": 5.8,
+            "initial": 20,
+            "amount": 20,
+            "protein": 0,
+            "nutrition": 0,
+            "sweetness": 0,
+            "channel": 0,
+            "aroma": 0,
+            "acv": 0,
+            "waterFraction": 1,
+            "pure": true,
+            "aqueous": 1
+          }
+        ],
+        "events": [
+          {
+            "at": 600,
+            "type": "dust",
+            "load": [
+              0.85,
+              0,
+              0.65
+            ]
+          },
+          {
+            "at": 7200,
+            "type": "shadow",
+            "x": 0,
+            "y": -5
+          },
+          {
+            "at": 32400,
+            "type": "move",
+            "index": 2,
+            "x": -5,
+            "y": 21
+          },
+          {
+            "at": 50400,
+            "type": "remove",
+            "index": 0
+          },
+          {
+            "at": 93600,
+            "type": "move",
+            "index": 1,
+            "x": 19,
+            "y": -17
+          },
+          {
+            "at": 108120,
+            "type": "dust",
+            "load": [
+              0,
+              0.82,
+              0
+            ]
+          },
+          {
+            "at": 118800,
+            "type": "shadow",
+            "x": -13,
+            "y": -5
+          },
+          {
+            "at": 140400,
+            "type": "move",
+            "index": 2,
+            "x": -32,
+            "y": 13
+          }
+        ],
+        "integrated": true,
+        "osmotic": true,
+        "arousal": true,
+        "localVapour": true,
+        "fluctuation": true,
+        "restingContact": true,
+        "blackout": true,
+        "modulation": 0.75,
+        "sweepFeedback": 0.08,
+        "stripes": 16,
+        "history": true,
+        "groom": true,
+        "memory": true,
+        "spatial": true
+      },
+      "hours": 48
+    },
+    {
+      "id": "1-03-normal",
+      "cfg": {
+        "seed": 3228917175,
+        "layout": 1,
+        "control": "normal",
+        "env": {
+          "temperature": 24,
+          "humidity": 42
+        },
+        "flies": [
+          {
+            "x": 18.626156490296125,
+            "y": -1.0410285759717226,
+            "energy": 0.6442918896535411,
+            "water": 0.7282796822115779,
+            "yaw": -1.462621045454509
+          }
+        ],
+        "boxes": [
+          {
+            "left": 4,
+            "right": 6,
+            "bottom": -4,
+            "top": 19,
+            "height": 10
+          },
+          {
+            "left": -10,
+            "right": -8,
+            "bottom": -20,
+            "top": -3,
+            "height": 21
+          }
+        ],
+        "food": [
+          {
+            "x": 30,
+            "y": 11,
+            "r": 5.8,
+            "initial": 2.2,
+            "amount": 2.2,
+            "protein": 0,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 0,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": -23,
+            "y": -13,
+            "r": 5.8,
+            "initial": 15,
+            "amount": 15,
+            "protein": 0.7,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 1,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": 16,
+            "y": -19,
+            "r": 5.8,
+            "initial": 20,
+            "amount": 20,
+            "protein": 0,
+            "nutrition": 0,
+            "sweetness": 0,
+            "channel": 0,
+            "aroma": 0,
+            "acv": 0,
+            "waterFraction": 1,
+            "pure": true,
+            "aqueous": 1
+          }
+        ],
+        "events": [
+          {
+            "at": 600,
+            "type": "dust",
+            "load": [
+              0.85,
+              0,
+              0.65
+            ]
+          },
+          {
+            "at": 7200,
+            "type": "shadow",
+            "x": 0,
+            "y": 5
+          },
+          {
+            "at": 32400,
+            "type": "move",
+            "index": 2,
+            "x": -31,
+            "y": 18
+          },
+          {
+            "at": 50400,
+            "type": "remove",
+            "index": 0
+          },
+          {
+            "at": 93600,
+            "type": "move",
+            "index": 1,
+            "x": 26,
+            "y": -9
+          },
+          {
+            "at": 108120,
+            "type": "dust",
+            "load": [
+              0,
+              0.82,
+              0
+            ]
+          },
+          {
+            "at": 118800,
+            "type": "shadow",
+            "x": -13,
+            "y": 5
+          },
+          {
+            "at": 140400,
+            "type": "move",
+            "index": 2,
+            "x": -12,
+            "y": 17
+          }
+        ],
+        "integrated": true,
+        "osmotic": true,
+        "arousal": true,
+        "localVapour": true,
+        "fluctuation": true,
+        "restingContact": true,
+        "blackout": true,
+        "modulation": 0.75,
+        "sweepFeedback": 0.08,
+        "stripes": 16,
+        "history": true,
+        "groom": true,
+        "memory": true,
+        "spatial": true
+      },
+      "hours": 48
+    },
+    {
+      "id": "2-03-normal",
+      "cfg": {
+        "seed": 3703939379,
+        "layout": 2,
+        "control": "normal",
+        "env": {
+          "temperature": 24,
+          "humidity": 42
+        },
+        "flies": [
+          {
+            "x": 3.253405352588743,
+            "y": -5.4206986397039145,
+            "energy": 0.7151881774421781,
+            "water": 0.7525715933414177,
+            "yaw": -1.608816940083194
+          }
+        ],
+        "boxes": [
+          {
+            "left": -10,
+            "right": -8,
+            "bottom": -5,
+            "top": 22,
+            "height": 19
+          },
+          {
+            "left": 16,
+            "right": 18,
+            "bottom": -19,
+            "top": -1,
+            "height": 5
+          }
+        ],
+        "food": [
+          {
+            "x": 26,
+            "y": -13,
+            "r": 5.8,
+            "initial": 2.2,
+            "amount": 2.2,
+            "protein": 0,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 0,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": -24,
+            "y": 14,
+            "r": 5.8,
+            "initial": 15,
+            "amount": 15,
+            "protein": 0.7,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 1,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": 20,
+            "y": 18,
+            "r": 5.8,
+            "initial": 20,
+            "amount": 20,
+            "protein": 0,
+            "nutrition": 0,
+            "sweetness": 0,
+            "channel": 0,
+            "aroma": 0,
+            "acv": 0,
+            "waterFraction": 1,
+            "pure": true,
+            "aqueous": 1
+          }
+        ],
+        "events": [
+          {
+            "at": 600,
+            "type": "dust",
+            "load": [
+              0.85,
+              0,
+              0.65
+            ]
+          },
+          {
+            "at": 7200,
+            "type": "shadow",
+            "x": 0,
+            "y": -5
+          },
+          {
+            "at": 32400,
+            "type": "move",
+            "index": 2,
+            "x": -14,
+            "y": -19
+          },
+          {
+            "at": 50400,
+            "type": "remove",
+            "index": 0
+          },
+          {
+            "at": 93600,
+            "type": "move",
+            "index": 1,
+            "x": -34,
+            "y": -9
+          },
+          {
+            "at": 108120,
+            "type": "dust",
+            "load": [
+              0,
+              0.82,
+              0
+            ]
+          },
+          {
+            "at": 118800,
+            "type": "shadow",
+            "x": 13,
+            "y": -5
+          },
+          {
+            "at": 140400,
+            "type": "move",
+            "index": 2,
+            "x": -32,
+            "y": 18
+          }
+        ],
+        "integrated": true,
+        "osmotic": true,
+        "arousal": true,
+        "localVapour": true,
+        "fluctuation": true,
+        "restingContact": true,
+        "blackout": true,
+        "modulation": 0.75,
+        "sweepFeedback": 0.08,
+        "stripes": 16,
+        "history": true,
+        "groom": true,
+        "memory": true,
+        "spatial": true
+      },
+      "hours": 48
+    },
+    {
+      "id": "3-03-normal",
+      "cfg": {
+        "seed": 1406396232,
+        "layout": 3,
+        "control": "normal",
+        "env": {
+          "temperature": 24,
+          "humidity": 42
+        },
+        "flies": [
+          {
+            "x": 1.5834933745209128,
+            "y": 0.502616933779791,
+            "energy": 0.6341990068880841,
+            "water": 0.7537255059578456,
+            "yaw": 0.5904577023162001
+          }
+        ],
+        "boxes": [
+          {
+            "left": 10,
+            "right": 12,
+            "bottom": -19,
+            "top": 5,
+            "height": 9
+          },
+          {
+            "left": -16,
+            "right": -14,
+            "bottom": -8,
+            "top": 16,
+            "height": 23
+          }
+        ],
+        "food": [
+          {
+            "x": 22,
+            "y": 16,
+            "r": 5.8,
+            "initial": 2.2,
+            "amount": 2.2,
+            "protein": 0,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 0,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": -30,
+            "y": -9,
+            "r": 5.8,
+            "initial": 15,
+            "amount": 15,
+            "protein": 0.7,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 1,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": 35,
+            "y": -14,
+            "r": 5.8,
+            "initial": 20,
+            "amount": 20,
+            "protein": 0,
+            "nutrition": 0,
+            "sweetness": 0,
+            "channel": 0,
+            "aroma": 0,
+            "acv": 0,
+            "waterFraction": 1,
+            "pure": true,
+            "aqueous": 1
+          }
+        ],
+        "events": [
+          {
+            "at": 600,
+            "type": "dust",
+            "load": [
+              0.85,
+              0,
+              0.65
+            ]
+          },
+          {
+            "at": 7200,
+            "type": "shadow",
+            "x": 0,
+            "y": -5
+          },
+          {
+            "at": 32400,
+            "type": "move",
+            "index": 2,
+            "x": -5,
+            "y": 21
+          },
+          {
+            "at": 50400,
+            "type": "remove",
+            "index": 0
+          },
+          {
+            "at": 93600,
+            "type": "move",
+            "index": 1,
+            "x": 19,
+            "y": -17
+          },
+          {
+            "at": 108120,
+            "type": "dust",
+            "load": [
+              0,
+              0.82,
+              0
+            ]
+          },
+          {
+            "at": 118800,
+            "type": "shadow",
+            "x": -13,
+            "y": -5
+          },
+          {
+            "at": 140400,
+            "type": "move",
+            "index": 2,
+            "x": -32,
+            "y": 13
+          }
+        ],
+        "integrated": true,
+        "osmotic": true,
+        "arousal": true,
+        "localVapour": true,
+        "fluctuation": true,
+        "restingContact": true,
+        "blackout": true,
+        "modulation": 0.75,
+        "sweepFeedback": 0.08,
+        "stripes": 16,
+        "history": true,
+        "groom": true,
+        "memory": true,
+        "spatial": true
+      },
+      "hours": 48
+    },
+    {
+      "id": "1-04-normal",
+      "cfg": {
+        "seed": 371737501,
+        "layout": 1,
+        "control": "normal",
+        "env": {
+          "temperature": 24,
+          "humidity": 42
+        },
+        "flies": [
+          {
+            "x": 16.191048128064722,
+            "y": -2.194247596897185,
+            "energy": 0.6329547166242264,
+            "water": 0.6734614098654129,
+            "yaw": -1.4195826963002292
+          }
+        ],
+        "boxes": [
+          {
+            "left": 4,
+            "right": 6,
+            "bottom": -4,
+            "top": 19,
+            "height": 10
+          },
+          {
+            "left": -10,
+            "right": -8,
+            "bottom": -20,
+            "top": -3,
+            "height": 21
+          }
+        ],
+        "food": [
+          {
+            "x": 30,
+            "y": 11,
+            "r": 5.8,
+            "initial": 2.2,
+            "amount": 2.2,
+            "protein": 0,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 0,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": -23,
+            "y": -13,
+            "r": 5.8,
+            "initial": 15,
+            "amount": 15,
+            "protein": 0.7,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 1,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": 16,
+            "y": -19,
+            "r": 5.8,
+            "initial": 20,
+            "amount": 20,
+            "protein": 0,
+            "nutrition": 0,
+            "sweetness": 0,
+            "channel": 0,
+            "aroma": 0,
+            "acv": 0,
+            "waterFraction": 1,
+            "pure": true,
+            "aqueous": 1
+          }
+        ],
+        "events": [
+          {
+            "at": 600,
+            "type": "dust",
+            "load": [
+              0.85,
+              0,
+              0.65
+            ]
+          },
+          {
+            "at": 7200,
+            "type": "shadow",
+            "x": 0,
+            "y": 5
+          },
+          {
+            "at": 32400,
+            "type": "move",
+            "index": 2,
+            "x": -31,
+            "y": 18
+          },
+          {
+            "at": 50400,
+            "type": "remove",
+            "index": 0
+          },
+          {
+            "at": 93600,
+            "type": "move",
+            "index": 1,
+            "x": 26,
+            "y": -9
+          },
+          {
+            "at": 108120,
+            "type": "dust",
+            "load": [
+              0,
+              0.82,
+              0
+            ]
+          },
+          {
+            "at": 118800,
+            "type": "shadow",
+            "x": -13,
+            "y": 5
+          },
+          {
+            "at": 140400,
+            "type": "move",
+            "index": 2,
+            "x": -12,
+            "y": 17
+          }
+        ],
+        "integrated": true,
+        "osmotic": true,
+        "arousal": true,
+        "localVapour": true,
+        "fluctuation": true,
+        "restingContact": true,
+        "blackout": true,
+        "modulation": 0.75,
+        "sweepFeedback": 0.08,
+        "stripes": 16,
+        "history": true,
+        "groom": true,
+        "memory": true,
+        "spatial": true
+      },
+      "hours": 48
+    },
+    {
+      "id": "2-04-normal",
+      "cfg": {
+        "seed": 708471869,
+        "layout": 2,
+        "control": "normal",
+        "env": {
+          "temperature": 24,
+          "humidity": 42
+        },
+        "flies": [
+          {
+            "x": 3.130193722900003,
+            "y": -5.961438186001033,
+            "energy": 0.6048494812357239,
+            "water": 0.7502054451080039,
+            "yaw": 2.193534938906277
+          }
+        ],
+        "boxes": [
+          {
+            "left": -10,
+            "right": -8,
+            "bottom": -5,
+            "top": 22,
+            "height": 19
+          },
+          {
+            "left": 16,
+            "right": 18,
+            "bottom": -19,
+            "top": -1,
+            "height": 5
+          }
+        ],
+        "food": [
+          {
+            "x": 26,
+            "y": -13,
+            "r": 5.8,
+            "initial": 2.2,
+            "amount": 2.2,
+            "protein": 0,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 0,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": -24,
+            "y": 14,
+            "r": 5.8,
+            "initial": 15,
+            "amount": 15,
+            "protein": 0.7,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 1,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": 20,
+            "y": 18,
+            "r": 5.8,
+            "initial": 20,
+            "amount": 20,
+            "protein": 0,
+            "nutrition": 0,
+            "sweetness": 0,
+            "channel": 0,
+            "aroma": 0,
+            "acv": 0,
+            "waterFraction": 1,
+            "pure": true,
+            "aqueous": 1
+          }
+        ],
+        "events": [
+          {
+            "at": 600,
+            "type": "dust",
+            "load": [
+              0.85,
+              0,
+              0.65
+            ]
+          },
+          {
+            "at": 7200,
+            "type": "shadow",
+            "x": 0,
+            "y": -5
+          },
+          {
+            "at": 32400,
+            "type": "move",
+            "index": 2,
+            "x": -14,
+            "y": -19
+          },
+          {
+            "at": 50400,
+            "type": "remove",
+            "index": 0
+          },
+          {
+            "at": 93600,
+            "type": "move",
+            "index": 1,
+            "x": -34,
+            "y": -9
+          },
+          {
+            "at": 108120,
+            "type": "dust",
+            "load": [
+              0,
+              0.82,
+              0
+            ]
+          },
+          {
+            "at": 118800,
+            "type": "shadow",
+            "x": 13,
+            "y": -5
+          },
+          {
+            "at": 140400,
+            "type": "move",
+            "index": 2,
+            "x": -32,
+            "y": 18
+          }
+        ],
+        "integrated": true,
+        "osmotic": true,
+        "arousal": true,
+        "localVapour": true,
+        "fluctuation": true,
+        "restingContact": true,
+        "blackout": true,
+        "modulation": 0.75,
+        "sweepFeedback": 0.08,
+        "stripes": 16,
+        "history": true,
+        "groom": true,
+        "memory": true,
+        "spatial": true
+      },
+      "hours": 48
+    },
+    {
+      "id": "3-04-normal",
+      "cfg": {
+        "seed": 135163121,
+        "layout": 3,
+        "control": "normal",
+        "env": {
+          "temperature": 24,
+          "humidity": 42
+        },
+        "flies": [
+          {
+            "x": 2.3592240689322352,
+            "y": 1.3865468027070165,
+            "energy": 0.6486942899390123,
+            "water": 0.6852037466177717,
+            "yaw": 1.5614956583332944
+          }
+        ],
+        "boxes": [
+          {
+            "left": 10,
+            "right": 12,
+            "bottom": -19,
+            "top": 5,
+            "height": 9
+          },
+          {
+            "left": -16,
+            "right": -14,
+            "bottom": -8,
+            "top": 16,
+            "height": 23
+          }
+        ],
+        "food": [
+          {
+            "x": 22,
+            "y": 16,
+            "r": 5.8,
+            "initial": 2.2,
+            "amount": 2.2,
+            "protein": 0,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 0,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": -30,
+            "y": -9,
+            "r": 5.8,
+            "initial": 15,
+            "amount": 15,
+            "protein": 0.7,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 1,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": 35,
+            "y": -14,
+            "r": 5.8,
+            "initial": 20,
+            "amount": 20,
+            "protein": 0,
+            "nutrition": 0,
+            "sweetness": 0,
+            "channel": 0,
+            "aroma": 0,
+            "acv": 0,
+            "waterFraction": 1,
+            "pure": true,
+            "aqueous": 1
+          }
+        ],
+        "events": [
+          {
+            "at": 600,
+            "type": "dust",
+            "load": [
+              0.85,
+              0,
+              0.65
+            ]
+          },
+          {
+            "at": 7200,
+            "type": "shadow",
+            "x": 0,
+            "y": -5
+          },
+          {
+            "at": 32400,
+            "type": "move",
+            "index": 2,
+            "x": -5,
+            "y": 21
+          },
+          {
+            "at": 50400,
+            "type": "remove",
+            "index": 0
+          },
+          {
+            "at": 93600,
+            "type": "move",
+            "index": 1,
+            "x": 19,
+            "y": -17
+          },
+          {
+            "at": 108120,
+            "type": "dust",
+            "load": [
+              0,
+              0.82,
+              0
+            ]
+          },
+          {
+            "at": 118800,
+            "type": "shadow",
+            "x": -13,
+            "y": -5
+          },
+          {
+            "at": 140400,
+            "type": "move",
+            "index": 2,
+            "x": -32,
+            "y": 13
+          }
+        ],
+        "integrated": true,
+        "osmotic": true,
+        "arousal": true,
+        "localVapour": true,
+        "fluctuation": true,
+        "restingContact": true,
+        "blackout": true,
+        "modulation": 0.75,
+        "sweepFeedback": 0.08,
+        "stripes": 16,
+        "history": true,
+        "groom": true,
+        "memory": true,
+        "spatial": true
+      },
+      "hours": 48
+    },
+    {
+      "id": "1-05-normal",
+      "cfg": {
+        "seed": 20266523,
+        "layout": 1,
+        "control": "normal",
+        "env": {
+          "temperature": 24,
+          "humidity": 42
+        },
+        "flies": [
+          {
+            "x": 17.869900749064982,
+            "y": -0.7154244997072965,
+            "energy": 0.6181179825076834,
+            "water": 0.7295692230528221,
+            "yaw": -2.85568468110656
+          }
+        ],
+        "boxes": [
+          {
+            "left": 4,
+            "right": 6,
+            "bottom": -4,
+            "top": 19,
+            "height": 10
+          },
+          {
+            "left": -10,
+            "right": -8,
+            "bottom": -20,
+            "top": -3,
+            "height": 21
+          }
+        ],
+        "food": [
+          {
+            "x": 30,
+            "y": 11,
+            "r": 5.8,
+            "initial": 2.2,
+            "amount": 2.2,
+            "protein": 0,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 0,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": -23,
+            "y": -13,
+            "r": 5.8,
+            "initial": 15,
+            "amount": 15,
+            "protein": 0.7,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 1,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": 16,
+            "y": -19,
+            "r": 5.8,
+            "initial": 20,
+            "amount": 20,
+            "protein": 0,
+            "nutrition": 0,
+            "sweetness": 0,
+            "channel": 0,
+            "aroma": 0,
+            "acv": 0,
+            "waterFraction": 1,
+            "pure": true,
+            "aqueous": 1
+          }
+        ],
+        "events": [
+          {
+            "at": 600,
+            "type": "dust",
+            "load": [
+              0.85,
+              0,
+              0.65
+            ]
+          },
+          {
+            "at": 7200,
+            "type": "shadow",
+            "x": 0,
+            "y": 5
+          },
+          {
+            "at": 32400,
+            "type": "move",
+            "index": 2,
+            "x": -31,
+            "y": 18
+          },
+          {
+            "at": 50400,
+            "type": "remove",
+            "index": 0
+          },
+          {
+            "at": 93600,
+            "type": "move",
+            "index": 1,
+            "x": 26,
+            "y": -9
+          },
+          {
+            "at": 108120,
+            "type": "dust",
+            "load": [
+              0,
+              0.82,
+              0
+            ]
+          },
+          {
+            "at": 118800,
+            "type": "shadow",
+            "x": -13,
+            "y": 5
+          },
+          {
+            "at": 140400,
+            "type": "move",
+            "index": 2,
+            "x": -12,
+            "y": 17
+          }
+        ],
+        "integrated": true,
+        "osmotic": true,
+        "arousal": true,
+        "localVapour": true,
+        "fluctuation": true,
+        "restingContact": true,
+        "blackout": true,
+        "modulation": 0.75,
+        "sweepFeedback": 0.08,
+        "stripes": 16,
+        "history": true,
+        "groom": true,
+        "memory": true,
+        "spatial": true
+      },
+      "hours": 48
+    },
+    {
+      "id": "2-05-normal",
+      "cfg": {
+        "seed": 2651001917,
+        "layout": 2,
+        "control": "normal",
+        "env": {
+          "temperature": 24,
+          "humidity": 42
+        },
+        "flies": [
+          {
+            "x": 3.4937786129303277,
+            "y": -5.110432932153344,
+            "energy": 0.6033060567267239,
+            "water": 0.7529237744258717,
+            "yaw": -1.4135110201219738
+          }
+        ],
+        "boxes": [
+          {
+            "left": -10,
+            "right": -8,
+            "bottom": -5,
+            "top": 22,
+            "height": 19
+          },
+          {
+            "left": 16,
+            "right": 18,
+            "bottom": -19,
+            "top": -1,
+            "height": 5
+          }
+        ],
+        "food": [
+          {
+            "x": 26,
+            "y": -13,
+            "r": 5.8,
+            "initial": 2.2,
+            "amount": 2.2,
+            "protein": 0,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 0,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": -24,
+            "y": 14,
+            "r": 5.8,
+            "initial": 15,
+            "amount": 15,
+            "protein": 0.7,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 1,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": 20,
+            "y": 18,
+            "r": 5.8,
+            "initial": 20,
+            "amount": 20,
+            "protein": 0,
+            "nutrition": 0,
+            "sweetness": 0,
+            "channel": 0,
+            "aroma": 0,
+            "acv": 0,
+            "waterFraction": 1,
+            "pure": true,
+            "aqueous": 1
+          }
+        ],
+        "events": [
+          {
+            "at": 600,
+            "type": "dust",
+            "load": [
+              0.85,
+              0,
+              0.65
+            ]
+          },
+          {
+            "at": 7200,
+            "type": "shadow",
+            "x": 0,
+            "y": -5
+          },
+          {
+            "at": 32400,
+            "type": "move",
+            "index": 2,
+            "x": -14,
+            "y": -19
+          },
+          {
+            "at": 50400,
+            "type": "remove",
+            "index": 0
+          },
+          {
+            "at": 93600,
+            "type": "move",
+            "index": 1,
+            "x": -34,
+            "y": -9
+          },
+          {
+            "at": 108120,
+            "type": "dust",
+            "load": [
+              0,
+              0.82,
+              0
+            ]
+          },
+          {
+            "at": 118800,
+            "type": "shadow",
+            "x": 13,
+            "y": -5
+          },
+          {
+            "at": 140400,
+            "type": "move",
+            "index": 2,
+            "x": -32,
+            "y": 18
+          }
+        ],
+        "integrated": true,
+        "osmotic": true,
+        "arousal": true,
+        "localVapour": true,
+        "fluctuation": true,
+        "restingContact": true,
+        "blackout": true,
+        "modulation": 0.75,
+        "sweepFeedback": 0.08,
+        "stripes": 16,
+        "history": true,
+        "groom": true,
+        "memory": true,
+        "spatial": true
+      },
+      "hours": 48
+    },
+    {
+      "id": "3-05-normal",
+      "cfg": {
+        "seed": 1161571524,
+        "layout": 3,
+        "control": "normal",
+        "env": {
+          "temperature": 24,
+          "humidity": 42
+        },
+        "flies": [
+          {
+            "x": 2.148485529469326,
+            "y": -0.1185092213563621,
+            "energy": 0.6009453503484837,
+            "water": 0.7147084488254041,
+            "yaw": -1.3142649035857126
+          }
+        ],
+        "boxes": [
+          {
+            "left": 10,
+            "right": 12,
+            "bottom": -19,
+            "top": 5,
+            "height": 9
+          },
+          {
+            "left": -16,
+            "right": -14,
+            "bottom": -8,
+            "top": 16,
+            "height": 23
+          }
+        ],
+        "food": [
+          {
+            "x": 22,
+            "y": 16,
+            "r": 5.8,
+            "initial": 2.2,
+            "amount": 2.2,
+            "protein": 0,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 0,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": -30,
+            "y": -9,
+            "r": 5.8,
+            "initial": 15,
+            "amount": 15,
+            "protein": 0.7,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 1,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": 35,
+            "y": -14,
+            "r": 5.8,
+            "initial": 20,
+            "amount": 20,
+            "protein": 0,
+            "nutrition": 0,
+            "sweetness": 0,
+            "channel": 0,
+            "aroma": 0,
+            "acv": 0,
+            "waterFraction": 1,
+            "pure": true,
+            "aqueous": 1
+          }
+        ],
+        "events": [
+          {
+            "at": 600,
+            "type": "dust",
+            "load": [
+              0.85,
+              0,
+              0.65
+            ]
+          },
+          {
+            "at": 7200,
+            "type": "shadow",
+            "x": 0,
+            "y": -5
+          },
+          {
+            "at": 32400,
+            "type": "move",
+            "index": 2,
+            "x": -5,
+            "y": 21
+          },
+          {
+            "at": 50400,
+            "type": "remove",
+            "index": 0
+          },
+          {
+            "at": 93600,
+            "type": "move",
+            "index": 1,
+            "x": 19,
+            "y": -17
+          },
+          {
+            "at": 108120,
+            "type": "dust",
+            "load": [
+              0,
+              0.82,
+              0
+            ]
+          },
+          {
+            "at": 118800,
+            "type": "shadow",
+            "x": -13,
+            "y": -5
+          },
+          {
+            "at": 140400,
+            "type": "move",
+            "index": 2,
+            "x": -32,
+            "y": 13
+          }
+        ],
+        "integrated": true,
+        "osmotic": true,
+        "arousal": true,
+        "localVapour": true,
+        "fluctuation": true,
+        "restingContact": true,
+        "blackout": true,
+        "modulation": 0.75,
+        "sweepFeedback": 0.08,
+        "stripes": 16,
+        "history": true,
+        "groom": true,
+        "memory": true,
+        "spatial": true
+      },
+      "hours": 48
+    },
+    {
+      "id": "1-06-normal",
+      "cfg": {
+        "seed": 1933674313,
+        "layout": 1,
+        "control": "normal",
+        "env": {
+          "temperature": 24,
+          "humidity": 42
+        },
+        "flies": [
+          {
+            "x": 18.868594551458955,
+            "y": -1.7130980205256492,
+            "energy": 0.6964170323172584,
+            "water": 0.7451196984527633,
+            "yaw": 1.7168154321624565
+          }
+        ],
+        "boxes": [
+          {
+            "left": 4,
+            "right": 6,
+            "bottom": -4,
+            "top": 19,
+            "height": 10
+          },
+          {
+            "left": -10,
+            "right": -8,
+            "bottom": -20,
+            "top": -3,
+            "height": 21
+          }
+        ],
+        "food": [
+          {
+            "x": 30,
+            "y": 11,
+            "r": 5.8,
+            "initial": 2.2,
+            "amount": 2.2,
+            "protein": 0,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 0,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": -23,
+            "y": -13,
+            "r": 5.8,
+            "initial": 15,
+            "amount": 15,
+            "protein": 0.7,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 1,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": 16,
+            "y": -19,
+            "r": 5.8,
+            "initial": 20,
+            "amount": 20,
+            "protein": 0,
+            "nutrition": 0,
+            "sweetness": 0,
+            "channel": 0,
+            "aroma": 0,
+            "acv": 0,
+            "waterFraction": 1,
+            "pure": true,
+            "aqueous": 1
+          }
+        ],
+        "events": [
+          {
+            "at": 600,
+            "type": "dust",
+            "load": [
+              0.85,
+              0,
+              0.65
+            ]
+          },
+          {
+            "at": 7200,
+            "type": "shadow",
+            "x": 0,
+            "y": 5
+          },
+          {
+            "at": 32400,
+            "type": "move",
+            "index": 2,
+            "x": -31,
+            "y": 18
+          },
+          {
+            "at": 50400,
+            "type": "remove",
+            "index": 0
+          },
+          {
+            "at": 93600,
+            "type": "move",
+            "index": 1,
+            "x": 26,
+            "y": -9
+          },
+          {
+            "at": 108120,
+            "type": "dust",
+            "load": [
+              0,
+              0.82,
+              0
+            ]
+          },
+          {
+            "at": 118800,
+            "type": "shadow",
+            "x": -13,
+            "y": 5
+          },
+          {
+            "at": 140400,
+            "type": "move",
+            "index": 2,
+            "x": -12,
+            "y": 17
+          }
+        ],
+        "integrated": true,
+        "osmotic": true,
+        "arousal": true,
+        "localVapour": true,
+        "fluctuation": true,
+        "restingContact": true,
+        "blackout": true,
+        "modulation": 0.75,
+        "sweepFeedback": 0.08,
+        "stripes": 16,
+        "history": true,
+        "groom": true,
+        "memory": true,
+        "spatial": true
+      },
+      "hours": 48
+    },
+    {
+      "id": "2-06-normal",
+      "cfg": {
+        "seed": 2447902154,
+        "layout": 2,
+        "control": "normal",
+        "env": {
+          "temperature": 24,
+          "humidity": 42
+        },
+        "flies": [
+          {
+            "x": 4.859824690036476,
+            "y": -3.773424613289535,
+            "energy": 0.6547058675996958,
+            "water": 0.741744163678959,
+            "yaw": -1.831615978363147
+          }
+        ],
+        "boxes": [
+          {
+            "left": -10,
+            "right": -8,
+            "bottom": -5,
+            "top": 22,
+            "height": 19
+          },
+          {
+            "left": 16,
+            "right": 18,
+            "bottom": -19,
+            "top": -1,
+            "height": 5
+          }
+        ],
+        "food": [
+          {
+            "x": 26,
+            "y": -13,
+            "r": 5.8,
+            "initial": 2.2,
+            "amount": 2.2,
+            "protein": 0,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 0,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": -24,
+            "y": 14,
+            "r": 5.8,
+            "initial": 15,
+            "amount": 15,
+            "protein": 0.7,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 1,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": 20,
+            "y": 18,
+            "r": 5.8,
+            "initial": 20,
+            "amount": 20,
+            "protein": 0,
+            "nutrition": 0,
+            "sweetness": 0,
+            "channel": 0,
+            "aroma": 0,
+            "acv": 0,
+            "waterFraction": 1,
+            "pure": true,
+            "aqueous": 1
+          }
+        ],
+        "events": [
+          {
+            "at": 600,
+            "type": "dust",
+            "load": [
+              0.85,
+              0,
+              0.65
+            ]
+          },
+          {
+            "at": 7200,
+            "type": "shadow",
+            "x": 0,
+            "y": -5
+          },
+          {
+            "at": 32400,
+            "type": "move",
+            "index": 2,
+            "x": -14,
+            "y": -19
+          },
+          {
+            "at": 50400,
+            "type": "remove",
+            "index": 0
+          },
+          {
+            "at": 93600,
+            "type": "move",
+            "index": 1,
+            "x": -34,
+            "y": -9
+          },
+          {
+            "at": 108120,
+            "type": "dust",
+            "load": [
+              0,
+              0.82,
+              0
+            ]
+          },
+          {
+            "at": 118800,
+            "type": "shadow",
+            "x": 13,
+            "y": -5
+          },
+          {
+            "at": 140400,
+            "type": "move",
+            "index": 2,
+            "x": -32,
+            "y": 18
+          }
+        ],
+        "integrated": true,
+        "osmotic": true,
+        "arousal": true,
+        "localVapour": true,
+        "fluctuation": true,
+        "restingContact": true,
+        "blackout": true,
+        "modulation": 0.75,
+        "sweepFeedback": 0.08,
+        "stripes": 16,
+        "history": true,
+        "groom": true,
+        "memory": true,
+        "spatial": true
+      },
+      "hours": 48
+    },
+    {
+      "id": "3-06-normal",
+      "cfg": {
+        "seed": 1382862778,
+        "layout": 3,
+        "control": "normal",
+        "env": {
+          "temperature": 24,
+          "humidity": 42
+        },
+        "flies": [
+          {
+            "x": 2.91479804366827,
+            "y": 0.6606510272249579,
+            "energy": 0.7166531043569557,
+            "water": 0.7197798503353261,
+            "yaw": -0.3557156509961015
+          }
+        ],
+        "boxes": [
+          {
+            "left": 10,
+            "right": 12,
+            "bottom": -19,
+            "top": 5,
+            "height": 9
+          },
+          {
+            "left": -16,
+            "right": -14,
+            "bottom": -8,
+            "top": 16,
+            "height": 23
+          }
+        ],
+        "food": [
+          {
+            "x": 22,
+            "y": 16,
+            "r": 5.8,
+            "initial": 2.2,
+            "amount": 2.2,
+            "protein": 0,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 0,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": -30,
+            "y": -9,
+            "r": 5.8,
+            "initial": 15,
+            "amount": 15,
+            "protein": 0.7,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 1,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": 35,
+            "y": -14,
+            "r": 5.8,
+            "initial": 20,
+            "amount": 20,
+            "protein": 0,
+            "nutrition": 0,
+            "sweetness": 0,
+            "channel": 0,
+            "aroma": 0,
+            "acv": 0,
+            "waterFraction": 1,
+            "pure": true,
+            "aqueous": 1
+          }
+        ],
+        "events": [
+          {
+            "at": 600,
+            "type": "dust",
+            "load": [
+              0.85,
+              0,
+              0.65
+            ]
+          },
+          {
+            "at": 7200,
+            "type": "shadow",
+            "x": 0,
+            "y": -5
+          },
+          {
+            "at": 32400,
+            "type": "move",
+            "index": 2,
+            "x": -5,
+            "y": 21
+          },
+          {
+            "at": 50400,
+            "type": "remove",
+            "index": 0
+          },
+          {
+            "at": 93600,
+            "type": "move",
+            "index": 1,
+            "x": 19,
+            "y": -17
+          },
+          {
+            "at": 108120,
+            "type": "dust",
+            "load": [
+              0,
+              0.82,
+              0
+            ]
+          },
+          {
+            "at": 118800,
+            "type": "shadow",
+            "x": -13,
+            "y": -5
+          },
+          {
+            "at": 140400,
+            "type": "move",
+            "index": 2,
+            "x": -32,
+            "y": 13
+          }
+        ],
+        "integrated": true,
+        "osmotic": true,
+        "arousal": true,
+        "localVapour": true,
+        "fluctuation": true,
+        "restingContact": true,
+        "blackout": true,
+        "modulation": 0.75,
+        "sweepFeedback": 0.08,
+        "stripes": 16,
+        "history": true,
+        "groom": true,
+        "memory": true,
+        "spatial": true
+      },
+      "hours": 48
+    },
+    {
+      "id": "1-07-normal",
+      "cfg": {
+        "seed": 1805680479,
+        "layout": 1,
+        "control": "normal",
+        "env": {
+          "temperature": 24,
+          "humidity": 42
+        },
+        "flies": [
+          {
+            "x": 17.22169060842134,
+            "y": -2.235098590143025,
+            "energy": 0.6995999033353291,
+            "water": 0.7596054419199936,
+            "yaw": -2.977583747629115
+          }
+        ],
+        "boxes": [
+          {
+            "left": 4,
+            "right": 6,
+            "bottom": -4,
+            "top": 19,
+            "height": 10
+          },
+          {
+            "left": -10,
+            "right": -8,
+            "bottom": -20,
+            "top": -3,
+            "height": 21
+          }
+        ],
+        "food": [
+          {
+            "x": 30,
+            "y": 11,
+            "r": 5.8,
+            "initial": 2.2,
+            "amount": 2.2,
+            "protein": 0,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 0,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": -23,
+            "y": -13,
+            "r": 5.8,
+            "initial": 15,
+            "amount": 15,
+            "protein": 0.7,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 1,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": 16,
+            "y": -19,
+            "r": 5.8,
+            "initial": 20,
+            "amount": 20,
+            "protein": 0,
+            "nutrition": 0,
+            "sweetness": 0,
+            "channel": 0,
+            "aroma": 0,
+            "acv": 0,
+            "waterFraction": 1,
+            "pure": true,
+            "aqueous": 1
+          }
+        ],
+        "events": [
+          {
+            "at": 600,
+            "type": "dust",
+            "load": [
+              0.85,
+              0,
+              0.65
+            ]
+          },
+          {
+            "at": 7200,
+            "type": "shadow",
+            "x": 0,
+            "y": 5
+          },
+          {
+            "at": 32400,
+            "type": "move",
+            "index": 2,
+            "x": -31,
+            "y": 18
+          },
+          {
+            "at": 50400,
+            "type": "remove",
+            "index": 0
+          },
+          {
+            "at": 93600,
+            "type": "move",
+            "index": 1,
+            "x": 26,
+            "y": -9
+          },
+          {
+            "at": 108120,
+            "type": "dust",
+            "load": [
+              0,
+              0.82,
+              0
+            ]
+          },
+          {
+            "at": 118800,
+            "type": "shadow",
+            "x": -13,
+            "y": 5
+          },
+          {
+            "at": 140400,
+            "type": "move",
+            "index": 2,
+            "x": -12,
+            "y": 17
+          }
+        ],
+        "integrated": true,
+        "osmotic": true,
+        "arousal": true,
+        "localVapour": true,
+        "fluctuation": true,
+        "restingContact": true,
+        "blackout": true,
+        "modulation": 0.75,
+        "sweepFeedback": 0.08,
+        "stripes": 16,
+        "history": true,
+        "groom": true,
+        "memory": true,
+        "spatial": true
+      },
+      "hours": 48
+    },
+    {
+      "id": "2-07-normal",
+      "cfg": {
+        "seed": 1542879236,
+        "layout": 2,
+        "control": "normal",
+        "env": {
+          "temperature": 24,
+          "humidity": 42
+        },
+        "flies": [
+          {
+            "x": 4.210501468973234,
+            "y": -5.703910608543083,
+            "energy": 0.7113637692155316,
+            "water": 0.6915979027631693,
+            "yaw": -0.20133383733388843
+          }
+        ],
+        "boxes": [
+          {
+            "left": -10,
+            "right": -8,
+            "bottom": -5,
+            "top": 22,
+            "height": 19
+          },
+          {
+            "left": 16,
+            "right": 18,
+            "bottom": -19,
+            "top": -1,
+            "height": 5
+          }
+        ],
+        "food": [
+          {
+            "x": 26,
+            "y": -13,
+            "r": 5.8,
+            "initial": 2.2,
+            "amount": 2.2,
+            "protein": 0,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 0,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": -24,
+            "y": 14,
+            "r": 5.8,
+            "initial": 15,
+            "amount": 15,
+            "protein": 0.7,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 1,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": 20,
+            "y": 18,
+            "r": 5.8,
+            "initial": 20,
+            "amount": 20,
+            "protein": 0,
+            "nutrition": 0,
+            "sweetness": 0,
+            "channel": 0,
+            "aroma": 0,
+            "acv": 0,
+            "waterFraction": 1,
+            "pure": true,
+            "aqueous": 1
+          }
+        ],
+        "events": [
+          {
+            "at": 600,
+            "type": "dust",
+            "load": [
+              0.85,
+              0,
+              0.65
+            ]
+          },
+          {
+            "at": 7200,
+            "type": "shadow",
+            "x": 0,
+            "y": -5
+          },
+          {
+            "at": 32400,
+            "type": "move",
+            "index": 2,
+            "x": -14,
+            "y": -19
+          },
+          {
+            "at": 50400,
+            "type": "remove",
+            "index": 0
+          },
+          {
+            "at": 93600,
+            "type": "move",
+            "index": 1,
+            "x": -34,
+            "y": -9
+          },
+          {
+            "at": 108120,
+            "type": "dust",
+            "load": [
+              0,
+              0.82,
+              0
+            ]
+          },
+          {
+            "at": 118800,
+            "type": "shadow",
+            "x": 13,
+            "y": -5
+          },
+          {
+            "at": 140400,
+            "type": "move",
+            "index": 2,
+            "x": -32,
+            "y": 18
+          }
+        ],
+        "integrated": true,
+        "osmotic": true,
+        "arousal": true,
+        "localVapour": true,
+        "fluctuation": true,
+        "restingContact": true,
+        "blackout": true,
+        "modulation": 0.75,
+        "sweepFeedback": 0.08,
+        "stripes": 16,
+        "history": true,
+        "groom": true,
+        "memory": true,
+        "spatial": true
+      },
+      "hours": 48
+    },
+    {
+      "id": "3-07-normal",
+      "cfg": {
+        "seed": 502839279,
+        "layout": 3,
+        "control": "normal",
+        "env": {
+          "temperature": 24,
+          "humidity": 42
+        },
+        "flies": [
+          {
+            "x": 2.015385418664664,
+            "y": -1.1470583123154938,
+            "energy": 0.6773253279668279,
+            "water": 0.7411728089023382,
+            "yaw": -2.8738913212690598
+          }
+        ],
+        "boxes": [
+          {
+            "left": 10,
+            "right": 12,
+            "bottom": -19,
+            "top": 5,
+            "height": 9
+          },
+          {
+            "left": -16,
+            "right": -14,
+            "bottom": -8,
+            "top": 16,
+            "height": 23
+          }
+        ],
+        "food": [
+          {
+            "x": 22,
+            "y": 16,
+            "r": 5.8,
+            "initial": 2.2,
+            "amount": 2.2,
+            "protein": 0,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 0,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": -30,
+            "y": -9,
+            "r": 5.8,
+            "initial": 15,
+            "amount": 15,
+            "protein": 0.7,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 1,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": 35,
+            "y": -14,
+            "r": 5.8,
+            "initial": 20,
+            "amount": 20,
+            "protein": 0,
+            "nutrition": 0,
+            "sweetness": 0,
+            "channel": 0,
+            "aroma": 0,
+            "acv": 0,
+            "waterFraction": 1,
+            "pure": true,
+            "aqueous": 1
+          }
+        ],
+        "events": [
+          {
+            "at": 600,
+            "type": "dust",
+            "load": [
+              0.85,
+              0,
+              0.65
+            ]
+          },
+          {
+            "at": 7200,
+            "type": "shadow",
+            "x": 0,
+            "y": -5
+          },
+          {
+            "at": 32400,
+            "type": "move",
+            "index": 2,
+            "x": -5,
+            "y": 21
+          },
+          {
+            "at": 50400,
+            "type": "remove",
+            "index": 0
+          },
+          {
+            "at": 93600,
+            "type": "move",
+            "index": 1,
+            "x": 19,
+            "y": -17
+          },
+          {
+            "at": 108120,
+            "type": "dust",
+            "load": [
+              0,
+              0.82,
+              0
+            ]
+          },
+          {
+            "at": 118800,
+            "type": "shadow",
+            "x": -13,
+            "y": -5
+          },
+          {
+            "at": 140400,
+            "type": "move",
+            "index": 2,
+            "x": -32,
+            "y": 13
+          }
+        ],
+        "integrated": true,
+        "osmotic": true,
+        "arousal": true,
+        "localVapour": true,
+        "fluctuation": true,
+        "restingContact": true,
+        "blackout": true,
+        "modulation": 0.75,
+        "sweepFeedback": 0.08,
+        "stripes": 16,
+        "history": true,
+        "groom": true,
+        "memory": true,
+        "spatial": true
+      },
+      "hours": 48
+    },
+    {
+      "id": "1-08-normal",
+      "cfg": {
+        "seed": 1256133821,
+        "layout": 1,
+        "control": "normal",
+        "env": {
+          "temperature": 24,
+          "humidity": 42
+        },
+        "flies": [
+          {
+            "x": 17.052619968773797,
+            "y": -1.3199995825998485,
+            "energy": 0.6213330375635996,
+            "water": 0.6869725796021522,
+            "yaw": 1.7781998858484869
+          }
+        ],
+        "boxes": [
+          {
+            "left": 4,
+            "right": 6,
+            "bottom": -4,
+            "top": 19,
+            "height": 10
+          },
+          {
+            "left": -10,
+            "right": -8,
+            "bottom": -20,
+            "top": -3,
+            "height": 21
+          }
+        ],
+        "food": [
+          {
+            "x": 30,
+            "y": 11,
+            "r": 5.8,
+            "initial": 2.2,
+            "amount": 2.2,
+            "protein": 0,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 0,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": -23,
+            "y": -13,
+            "r": 5.8,
+            "initial": 15,
+            "amount": 15,
+            "protein": 0.7,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 1,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": 16,
+            "y": -19,
+            "r": 5.8,
+            "initial": 20,
+            "amount": 20,
+            "protein": 0,
+            "nutrition": 0,
+            "sweetness": 0,
+            "channel": 0,
+            "aroma": 0,
+            "acv": 0,
+            "waterFraction": 1,
+            "pure": true,
+            "aqueous": 1
+          }
+        ],
+        "events": [
+          {
+            "at": 600,
+            "type": "dust",
+            "load": [
+              0.85,
+              0,
+              0.65
+            ]
+          },
+          {
+            "at": 7200,
+            "type": "shadow",
+            "x": 0,
+            "y": 5
+          },
+          {
+            "at": 32400,
+            "type": "move",
+            "index": 2,
+            "x": -31,
+            "y": 18
+          },
+          {
+            "at": 50400,
+            "type": "remove",
+            "index": 0
+          },
+          {
+            "at": 93600,
+            "type": "move",
+            "index": 1,
+            "x": 26,
+            "y": -9
+          },
+          {
+            "at": 108120,
+            "type": "dust",
+            "load": [
+              0,
+              0.82,
+              0
+            ]
+          },
+          {
+            "at": 118800,
+            "type": "shadow",
+            "x": -13,
+            "y": 5
+          },
+          {
+            "at": 140400,
+            "type": "move",
+            "index": 2,
+            "x": -12,
+            "y": 17
+          }
+        ],
+        "integrated": true,
+        "osmotic": true,
+        "arousal": true,
+        "localVapour": true,
+        "fluctuation": true,
+        "restingContact": true,
+        "blackout": true,
+        "modulation": 0.75,
+        "sweepFeedback": 0.08,
+        "stripes": 16,
+        "history": true,
+        "groom": true,
+        "memory": true,
+        "spatial": true
+      },
+      "hours": 48
+    },
+    {
+      "id": "2-08-normal",
+      "cfg": {
+        "seed": 2782839537,
+        "layout": 2,
+        "control": "normal",
+        "env": {
+          "temperature": 24,
+          "humidity": 42
+        },
+        "flies": [
+          {
+            "x": 3.038072200259194,
+            "y": -4.363869107328355,
+            "energy": 0.7035252772620879,
+            "water": 0.7230738201597706,
+            "yaw": 0.062478453084068075
+          }
+        ],
+        "boxes": [
+          {
+            "left": -10,
+            "right": -8,
+            "bottom": -5,
+            "top": 22,
+            "height": 19
+          },
+          {
+            "left": 16,
+            "right": 18,
+            "bottom": -19,
+            "top": -1,
+            "height": 5
+          }
+        ],
+        "food": [
+          {
+            "x": 26,
+            "y": -13,
+            "r": 5.8,
+            "initial": 2.2,
+            "amount": 2.2,
+            "protein": 0,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 0,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": -24,
+            "y": 14,
+            "r": 5.8,
+            "initial": 15,
+            "amount": 15,
+            "protein": 0.7,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 1,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": 20,
+            "y": 18,
+            "r": 5.8,
+            "initial": 20,
+            "amount": 20,
+            "protein": 0,
+            "nutrition": 0,
+            "sweetness": 0,
+            "channel": 0,
+            "aroma": 0,
+            "acv": 0,
+            "waterFraction": 1,
+            "pure": true,
+            "aqueous": 1
+          }
+        ],
+        "events": [
+          {
+            "at": 600,
+            "type": "dust",
+            "load": [
+              0.85,
+              0,
+              0.65
+            ]
+          },
+          {
+            "at": 7200,
+            "type": "shadow",
+            "x": 0,
+            "y": -5
+          },
+          {
+            "at": 32400,
+            "type": "move",
+            "index": 2,
+            "x": -14,
+            "y": -19
+          },
+          {
+            "at": 50400,
+            "type": "remove",
+            "index": 0
+          },
+          {
+            "at": 93600,
+            "type": "move",
+            "index": 1,
+            "x": -34,
+            "y": -9
+          },
+          {
+            "at": 108120,
+            "type": "dust",
+            "load": [
+              0,
+              0.82,
+              0
+            ]
+          },
+          {
+            "at": 118800,
+            "type": "shadow",
+            "x": 13,
+            "y": -5
+          },
+          {
+            "at": 140400,
+            "type": "move",
+            "index": 2,
+            "x": -32,
+            "y": 18
+          }
+        ],
+        "integrated": true,
+        "osmotic": true,
+        "arousal": true,
+        "localVapour": true,
+        "fluctuation": true,
+        "restingContact": true,
+        "blackout": true,
+        "modulation": 0.75,
+        "sweepFeedback": 0.08,
+        "stripes": 16,
+        "history": true,
+        "groom": true,
+        "memory": true,
+        "spatial": true
+      },
+      "hours": 48
+    },
+    {
+      "id": "3-08-normal",
+      "cfg": {
+        "seed": 703389426,
+        "layout": 3,
+        "control": "normal",
+        "env": {
+          "temperature": 24,
+          "humidity": 42
+        },
+        "flies": [
+          {
+            "x": 1.0525122173130512,
+            "y": -0.10031116520985961,
+            "energy": 0.6452723535476252,
+            "water": 0.6771914511779323,
+            "yaw": -2.674745610005119
+          }
+        ],
+        "boxes": [
+          {
+            "left": 10,
+            "right": 12,
+            "bottom": -19,
+            "top": 5,
+            "height": 9
+          },
+          {
+            "left": -16,
+            "right": -14,
+            "bottom": -8,
+            "top": 16,
+            "height": 23
+          }
+        ],
+        "food": [
+          {
+            "x": 22,
+            "y": 16,
+            "r": 5.8,
+            "initial": 2.2,
+            "amount": 2.2,
+            "protein": 0,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 0,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": -30,
+            "y": -9,
+            "r": 5.8,
+            "initial": 15,
+            "amount": 15,
+            "protein": 0.7,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 1,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": 35,
+            "y": -14,
+            "r": 5.8,
+            "initial": 20,
+            "amount": 20,
+            "protein": 0,
+            "nutrition": 0,
+            "sweetness": 0,
+            "channel": 0,
+            "aroma": 0,
+            "acv": 0,
+            "waterFraction": 1,
+            "pure": true,
+            "aqueous": 1
+          }
+        ],
+        "events": [
+          {
+            "at": 600,
+            "type": "dust",
+            "load": [
+              0.85,
+              0,
+              0.65
+            ]
+          },
+          {
+            "at": 7200,
+            "type": "shadow",
+            "x": 0,
+            "y": -5
+          },
+          {
+            "at": 32400,
+            "type": "move",
+            "index": 2,
+            "x": -5,
+            "y": 21
+          },
+          {
+            "at": 50400,
+            "type": "remove",
+            "index": 0
+          },
+          {
+            "at": 93600,
+            "type": "move",
+            "index": 1,
+            "x": 19,
+            "y": -17
+          },
+          {
+            "at": 108120,
+            "type": "dust",
+            "load": [
+              0,
+              0.82,
+              0
+            ]
+          },
+          {
+            "at": 118800,
+            "type": "shadow",
+            "x": -13,
+            "y": -5
+          },
+          {
+            "at": 140400,
+            "type": "move",
+            "index": 2,
+            "x": -32,
+            "y": 13
+          }
+        ],
+        "integrated": true,
+        "osmotic": true,
+        "arousal": true,
+        "localVapour": true,
+        "fluctuation": true,
+        "restingContact": true,
+        "blackout": true,
+        "modulation": 0.75,
+        "sweepFeedback": 0.08,
+        "stripes": 16,
+        "history": true,
+        "groom": true,
+        "memory": true,
+        "spatial": true
+      },
+      "hours": 48
+    },
+    {
+      "id": "1-09-normal",
+      "cfg": {
+        "seed": 3455914185,
+        "layout": 1,
+        "control": "normal",
+        "env": {
+          "temperature": 24,
+          "humidity": 42
+        },
+        "flies": [
+          {
+            "x": 18.978278915397823,
+            "y": -2.9605236519128084,
+            "energy": 0.66103299516486,
+            "water": 0.7276895713550039,
+            "yaw": 1.1014446635913338
+          }
+        ],
+        "boxes": [
+          {
+            "left": 4,
+            "right": 6,
+            "bottom": -4,
+            "top": 19,
+            "height": 10
+          },
+          {
+            "left": -10,
+            "right": -8,
+            "bottom": -20,
+            "top": -3,
+            "height": 21
+          }
+        ],
+        "food": [
+          {
+            "x": 30,
+            "y": 11,
+            "r": 5.8,
+            "initial": 2.2,
+            "amount": 2.2,
+            "protein": 0,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 0,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": -23,
+            "y": -13,
+            "r": 5.8,
+            "initial": 15,
+            "amount": 15,
+            "protein": 0.7,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 1,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": 16,
+            "y": -19,
+            "r": 5.8,
+            "initial": 20,
+            "amount": 20,
+            "protein": 0,
+            "nutrition": 0,
+            "sweetness": 0,
+            "channel": 0,
+            "aroma": 0,
+            "acv": 0,
+            "waterFraction": 1,
+            "pure": true,
+            "aqueous": 1
+          }
+        ],
+        "events": [
+          {
+            "at": 600,
+            "type": "dust",
+            "load": [
+              0.85,
+              0,
+              0.65
+            ]
+          },
+          {
+            "at": 7200,
+            "type": "shadow",
+            "x": 0,
+            "y": 5
+          },
+          {
+            "at": 32400,
+            "type": "move",
+            "index": 2,
+            "x": -31,
+            "y": 18
+          },
+          {
+            "at": 50400,
+            "type": "remove",
+            "index": 0
+          },
+          {
+            "at": 93600,
+            "type": "move",
+            "index": 1,
+            "x": 26,
+            "y": -9
+          },
+          {
+            "at": 108120,
+            "type": "dust",
+            "load": [
+              0,
+              0.82,
+              0
+            ]
+          },
+          {
+            "at": 118800,
+            "type": "shadow",
+            "x": -13,
+            "y": 5
+          },
+          {
+            "at": 140400,
+            "type": "move",
+            "index": 2,
+            "x": -12,
+            "y": 17
+          }
+        ],
+        "integrated": true,
+        "osmotic": true,
+        "arousal": true,
+        "localVapour": true,
+        "fluctuation": true,
+        "restingContact": true,
+        "blackout": true,
+        "modulation": 0.75,
+        "sweepFeedback": 0.08,
+        "stripes": 16,
+        "history": true,
+        "groom": true,
+        "memory": true,
+        "spatial": true
+      },
+      "hours": 48
+    },
+    {
+      "id": "2-09-normal",
+      "cfg": {
+        "seed": 3584952636,
+        "layout": 2,
+        "control": "normal",
+        "env": {
+          "temperature": 24,
+          "humidity": 42
+        },
+        "flies": [
+          {
+            "x": 3.5525719723664224,
+            "y": -4.760985617293045,
+            "energy": 0.6486230690102093,
+            "water": 0.7100336457393133,
+            "yaw": 2.6721576874420423
+          }
+        ],
+        "boxes": [
+          {
+            "left": -10,
+            "right": -8,
+            "bottom": -5,
+            "top": 22,
+            "height": 19
+          },
+          {
+            "left": 16,
+            "right": 18,
+            "bottom": -19,
+            "top": -1,
+            "height": 5
+          }
+        ],
+        "food": [
+          {
+            "x": 26,
+            "y": -13,
+            "r": 5.8,
+            "initial": 2.2,
+            "amount": 2.2,
+            "protein": 0,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 0,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": -24,
+            "y": 14,
+            "r": 5.8,
+            "initial": 15,
+            "amount": 15,
+            "protein": 0.7,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 1,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": 20,
+            "y": 18,
+            "r": 5.8,
+            "initial": 20,
+            "amount": 20,
+            "protein": 0,
+            "nutrition": 0,
+            "sweetness": 0,
+            "channel": 0,
+            "aroma": 0,
+            "acv": 0,
+            "waterFraction": 1,
+            "pure": true,
+            "aqueous": 1
+          }
+        ],
+        "events": [
+          {
+            "at": 600,
+            "type": "dust",
+            "load": [
+              0.85,
+              0,
+              0.65
+            ]
+          },
+          {
+            "at": 7200,
+            "type": "shadow",
+            "x": 0,
+            "y": -5
+          },
+          {
+            "at": 32400,
+            "type": "move",
+            "index": 2,
+            "x": -14,
+            "y": -19
+          },
+          {
+            "at": 50400,
+            "type": "remove",
+            "index": 0
+          },
+          {
+            "at": 93600,
+            "type": "move",
+            "index": 1,
+            "x": -34,
+            "y": -9
+          },
+          {
+            "at": 108120,
+            "type": "dust",
+            "load": [
+              0,
+              0.82,
+              0
+            ]
+          },
+          {
+            "at": 118800,
+            "type": "shadow",
+            "x": 13,
+            "y": -5
+          },
+          {
+            "at": 140400,
+            "type": "move",
+            "index": 2,
+            "x": -32,
+            "y": 18
+          }
+        ],
+        "integrated": true,
+        "osmotic": true,
+        "arousal": true,
+        "localVapour": true,
+        "fluctuation": true,
+        "restingContact": true,
+        "blackout": true,
+        "modulation": 0.75,
+        "sweepFeedback": 0.08,
+        "stripes": 16,
+        "history": true,
+        "groom": true,
+        "memory": true,
+        "spatial": true
+      },
+      "hours": 48
+    },
+    {
+      "id": "3-09-normal",
+      "cfg": {
+        "seed": 4222517308,
+        "layout": 3,
+        "control": "normal",
+        "env": {
+          "temperature": 24,
+          "humidity": 42
+        },
+        "flies": [
+          {
+            "x": 0.010367712238803506,
+            "y": 0.1492200514767319,
+            "energy": 0.7023087139241397,
+            "water": 0.699725921691861,
+            "yaw": -2.1375364112342545
+          }
+        ],
+        "boxes": [
+          {
+            "left": 10,
+            "right": 12,
+            "bottom": -19,
+            "top": 5,
+            "height": 9
+          },
+          {
+            "left": -16,
+            "right": -14,
+            "bottom": -8,
+            "top": 16,
+            "height": 23
+          }
+        ],
+        "food": [
+          {
+            "x": 22,
+            "y": 16,
+            "r": 5.8,
+            "initial": 2.2,
+            "amount": 2.2,
+            "protein": 0,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 0,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": -30,
+            "y": -9,
+            "r": 5.8,
+            "initial": 15,
+            "amount": 15,
+            "protein": 0.7,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 1,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": 35,
+            "y": -14,
+            "r": 5.8,
+            "initial": 20,
+            "amount": 20,
+            "protein": 0,
+            "nutrition": 0,
+            "sweetness": 0,
+            "channel": 0,
+            "aroma": 0,
+            "acv": 0,
+            "waterFraction": 1,
+            "pure": true,
+            "aqueous": 1
+          }
+        ],
+        "events": [
+          {
+            "at": 600,
+            "type": "dust",
+            "load": [
+              0.85,
+              0,
+              0.65
+            ]
+          },
+          {
+            "at": 7200,
+            "type": "shadow",
+            "x": 0,
+            "y": -5
+          },
+          {
+            "at": 32400,
+            "type": "move",
+            "index": 2,
+            "x": -5,
+            "y": 21
+          },
+          {
+            "at": 50400,
+            "type": "remove",
+            "index": 0
+          },
+          {
+            "at": 93600,
+            "type": "move",
+            "index": 1,
+            "x": 19,
+            "y": -17
+          },
+          {
+            "at": 108120,
+            "type": "dust",
+            "load": [
+              0,
+              0.82,
+              0
+            ]
+          },
+          {
+            "at": 118800,
+            "type": "shadow",
+            "x": -13,
+            "y": -5
+          },
+          {
+            "at": 140400,
+            "type": "move",
+            "index": 2,
+            "x": -32,
+            "y": 13
+          }
+        ],
+        "integrated": true,
+        "osmotic": true,
+        "arousal": true,
+        "localVapour": true,
+        "fluctuation": true,
+        "restingContact": true,
+        "blackout": true,
+        "modulation": 0.75,
+        "sweepFeedback": 0.08,
+        "stripes": 16,
+        "history": true,
+        "groom": true,
+        "memory": true,
+        "spatial": true
+      },
+      "hours": 48
+    },
+    {
+      "id": "1-10-normal",
+      "cfg": {
+        "seed": 1076574592,
+        "layout": 1,
+        "control": "normal",
+        "env": {
+          "temperature": 24,
+          "humidity": 42
+        },
+        "flies": [
+          {
+            "x": 17.82975133229047,
+            "y": -1.5067630340345204,
+            "energy": 0.6256535912235267,
+            "water": 0.6914549013972283,
+            "yaw": -0.7653152371715315
+          }
+        ],
+        "boxes": [
+          {
+            "left": 4,
+            "right": 6,
+            "bottom": -4,
+            "top": 19,
+            "height": 10
+          },
+          {
+            "left": -10,
+            "right": -8,
+            "bottom": -20,
+            "top": -3,
+            "height": 21
+          }
+        ],
+        "food": [
+          {
+            "x": 30,
+            "y": 11,
+            "r": 5.8,
+            "initial": 2.2,
+            "amount": 2.2,
+            "protein": 0,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 0,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": -23,
+            "y": -13,
+            "r": 5.8,
+            "initial": 15,
+            "amount": 15,
+            "protein": 0.7,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 1,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": 16,
+            "y": -19,
+            "r": 5.8,
+            "initial": 20,
+            "amount": 20,
+            "protein": 0,
+            "nutrition": 0,
+            "sweetness": 0,
+            "channel": 0,
+            "aroma": 0,
+            "acv": 0,
+            "waterFraction": 1,
+            "pure": true,
+            "aqueous": 1
+          }
+        ],
+        "events": [
+          {
+            "at": 600,
+            "type": "dust",
+            "load": [
+              0.85,
+              0,
+              0.65
+            ]
+          },
+          {
+            "at": 7200,
+            "type": "shadow",
+            "x": 0,
+            "y": 5
+          },
+          {
+            "at": 32400,
+            "type": "move",
+            "index": 2,
+            "x": -31,
+            "y": 18
+          },
+          {
+            "at": 50400,
+            "type": "remove",
+            "index": 0
+          },
+          {
+            "at": 93600,
+            "type": "move",
+            "index": 1,
+            "x": 26,
+            "y": -9
+          },
+          {
+            "at": 108120,
+            "type": "dust",
+            "load": [
+              0,
+              0.82,
+              0
+            ]
+          },
+          {
+            "at": 118800,
+            "type": "shadow",
+            "x": -13,
+            "y": 5
+          },
+          {
+            "at": 140400,
+            "type": "move",
+            "index": 2,
+            "x": -12,
+            "y": 17
+          }
+        ],
+        "integrated": true,
+        "osmotic": true,
+        "arousal": true,
+        "localVapour": true,
+        "fluctuation": true,
+        "restingContact": true,
+        "blackout": true,
+        "modulation": 0.75,
+        "sweepFeedback": 0.08,
+        "stripes": 16,
+        "history": true,
+        "groom": true,
+        "memory": true,
+        "spatial": true
+      },
+      "hours": 48
+    },
+    {
+      "id": "2-10-normal",
+      "cfg": {
+        "seed": 258850550,
+        "layout": 2,
+        "control": "normal",
+        "env": {
+          "temperature": 24,
+          "humidity": 42
+        },
+        "flies": [
+          {
+            "x": 4.518469196744263,
+            "y": -4.426004997920245,
+            "energy": 0.6431972644291818,
+            "water": 0.683803426688537,
+            "yaw": -2.8688000371966424
+          }
+        ],
+        "boxes": [
+          {
+            "left": -10,
+            "right": -8,
+            "bottom": -5,
+            "top": 22,
+            "height": 19
+          },
+          {
+            "left": 16,
+            "right": 18,
+            "bottom": -19,
+            "top": -1,
+            "height": 5
+          }
+        ],
+        "food": [
+          {
+            "x": 26,
+            "y": -13,
+            "r": 5.8,
+            "initial": 2.2,
+            "amount": 2.2,
+            "protein": 0,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 0,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": -24,
+            "y": 14,
+            "r": 5.8,
+            "initial": 15,
+            "amount": 15,
+            "protein": 0.7,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 1,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": 20,
+            "y": 18,
+            "r": 5.8,
+            "initial": 20,
+            "amount": 20,
+            "protein": 0,
+            "nutrition": 0,
+            "sweetness": 0,
+            "channel": 0,
+            "aroma": 0,
+            "acv": 0,
+            "waterFraction": 1,
+            "pure": true,
+            "aqueous": 1
+          }
+        ],
+        "events": [
+          {
+            "at": 600,
+            "type": "dust",
+            "load": [
+              0.85,
+              0,
+              0.65
+            ]
+          },
+          {
+            "at": 7200,
+            "type": "shadow",
+            "x": 0,
+            "y": -5
+          },
+          {
+            "at": 32400,
+            "type": "move",
+            "index": 2,
+            "x": -14,
+            "y": -19
+          },
+          {
+            "at": 50400,
+            "type": "remove",
+            "index": 0
+          },
+          {
+            "at": 93600,
+            "type": "move",
+            "index": 1,
+            "x": -34,
+            "y": -9
+          },
+          {
+            "at": 108120,
+            "type": "dust",
+            "load": [
+              0,
+              0.82,
+              0
+            ]
+          },
+          {
+            "at": 118800,
+            "type": "shadow",
+            "x": 13,
+            "y": -5
+          },
+          {
+            "at": 140400,
+            "type": "move",
+            "index": 2,
+            "x": -32,
+            "y": 18
+          }
+        ],
+        "integrated": true,
+        "osmotic": true,
+        "arousal": true,
+        "localVapour": true,
+        "fluctuation": true,
+        "restingContact": true,
+        "blackout": true,
+        "modulation": 0.75,
+        "sweepFeedback": 0.08,
+        "stripes": 16,
+        "history": true,
+        "groom": true,
+        "memory": true,
+        "spatial": true
+      },
+      "hours": 48
+    },
+    {
+      "id": "3-10-normal",
+      "cfg": {
+        "seed": 2389425252,
+        "layout": 3,
+        "control": "normal",
+        "env": {
+          "temperature": 24,
+          "humidity": 42
+        },
+        "flies": [
+          {
+            "x": 2.7802848229184747,
+            "y": 1.2043465508613735,
+            "energy": 0.6252006890228949,
+            "water": 0.676580565313343,
+            "yaw": 0.6814683405431619
+          }
+        ],
+        "boxes": [
+          {
+            "left": 10,
+            "right": 12,
+            "bottom": -19,
+            "top": 5,
+            "height": 9
+          },
+          {
+            "left": -16,
+            "right": -14,
+            "bottom": -8,
+            "top": 16,
+            "height": 23
+          }
+        ],
+        "food": [
+          {
+            "x": 22,
+            "y": 16,
+            "r": 5.8,
+            "initial": 2.2,
+            "amount": 2.2,
+            "protein": 0,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 0,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": -30,
+            "y": -9,
+            "r": 5.8,
+            "initial": 15,
+            "amount": 15,
+            "protein": 0.7,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 1,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": 35,
+            "y": -14,
+            "r": 5.8,
+            "initial": 20,
+            "amount": 20,
+            "protein": 0,
+            "nutrition": 0,
+            "sweetness": 0,
+            "channel": 0,
+            "aroma": 0,
+            "acv": 0,
+            "waterFraction": 1,
+            "pure": true,
+            "aqueous": 1
+          }
+        ],
+        "events": [
+          {
+            "at": 600,
+            "type": "dust",
+            "load": [
+              0.85,
+              0,
+              0.65
+            ]
+          },
+          {
+            "at": 7200,
+            "type": "shadow",
+            "x": 0,
+            "y": -5
+          },
+          {
+            "at": 32400,
+            "type": "move",
+            "index": 2,
+            "x": -5,
+            "y": 21
+          },
+          {
+            "at": 50400,
+            "type": "remove",
+            "index": 0
+          },
+          {
+            "at": 93600,
+            "type": "move",
+            "index": 1,
+            "x": 19,
+            "y": -17
+          },
+          {
+            "at": 108120,
+            "type": "dust",
+            "load": [
+              0,
+              0.82,
+              0
+            ]
+          },
+          {
+            "at": 118800,
+            "type": "shadow",
+            "x": -13,
+            "y": -5
+          },
+          {
+            "at": 140400,
+            "type": "move",
+            "index": 2,
+            "x": -32,
+            "y": 13
+          }
+        ],
+        "integrated": true,
+        "osmotic": true,
+        "arousal": true,
+        "localVapour": true,
+        "fluctuation": true,
+        "restingContact": true,
+        "blackout": true,
+        "modulation": 0.75,
+        "sweepFeedback": 0.08,
+        "stripes": 16,
+        "history": true,
+        "groom": true,
+        "memory": true,
+        "spatial": true
+      },
+      "hours": 48
+    },
+    {
+      "id": "1-11-shared",
+      "cfg": {
+        "seed": 3606610776,
+        "layout": 1,
+        "control": "shared",
+        "env": {
+          "temperature": 24,
+          "humidity": 42
+        },
+        "flies": [
+          {
+            "x": 18.03671021386981,
+            "y": -1.8546570837497711,
+            "energy": 0.6374330038297921,
+            "water": 0.7287759027816355,
+            "yaw": -2.1155877860830605
+          },
+          {
+            "x": 11.458999315975234,
+            "y": 2.182595835532993,
+            "energy": 0.6553335638646968,
+            "water": 0.7548201547469944,
+            "yaw": 0.9488138355961304
+          }
+        ],
+        "boxes": [
+          {
+            "left": 4,
+            "right": 6,
+            "bottom": -4,
+            "top": 19,
+            "height": 10
+          },
+          {
+            "left": -10,
+            "right": -8,
+            "bottom": -20,
+            "top": -3,
+            "height": 21
+          }
+        ],
+        "food": [
+          {
+            "x": 30,
+            "y": 11,
+            "r": 5.8,
+            "initial": 2.2,
+            "amount": 2.2,
+            "protein": 0,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 0,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": -23,
+            "y": -13,
+            "r": 5.8,
+            "initial": 15,
+            "amount": 15,
+            "protein": 0.7,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 1,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": 16,
+            "y": -19,
+            "r": 5.8,
+            "initial": 20,
+            "amount": 20,
+            "protein": 0,
+            "nutrition": 0,
+            "sweetness": 0,
+            "channel": 0,
+            "aroma": 0,
+            "acv": 0,
+            "waterFraction": 1,
+            "pure": true,
+            "aqueous": 1
+          }
+        ],
+        "events": [
+          {
+            "at": 600,
+            "type": "dust",
+            "load": [
+              0.85,
+              0,
+              0.65
+            ]
+          },
+          {
+            "at": 7200,
+            "type": "shadow",
+            "x": 0,
+            "y": 5
+          },
+          {
+            "at": 32400,
+            "type": "move",
+            "index": 2,
+            "x": -31,
+            "y": 18
+          },
+          {
+            "at": 50400,
+            "type": "remove",
+            "index": 0
+          },
+          {
+            "at": 93600,
+            "type": "move",
+            "index": 1,
+            "x": 26,
+            "y": -9
+          },
+          {
+            "at": 108120,
+            "type": "dust",
+            "load": [
+              0,
+              0.82,
+              0
+            ]
+          },
+          {
+            "at": 118800,
+            "type": "shadow",
+            "x": -13,
+            "y": 5
+          },
+          {
+            "at": 140400,
+            "type": "move",
+            "index": 2,
+            "x": -12,
+            "y": 17
+          }
+        ],
+        "integrated": true,
+        "osmotic": true,
+        "arousal": true,
+        "localVapour": true,
+        "fluctuation": true,
+        "restingContact": true,
+        "blackout": true,
+        "modulation": 0.75,
+        "sweepFeedback": 0.08,
+        "stripes": 16,
+        "history": true,
+        "groom": true,
+        "memory": true,
+        "spatial": true
+      },
+      "hours": 48
+    },
+    {
+      "id": "2-11-shared",
+      "cfg": {
+        "seed": 105428341,
+        "layout": 2,
+        "control": "shared",
+        "env": {
+          "temperature": 24,
+          "humidity": 42
+        },
+        "flies": [
+          {
+            "x": 4.146830898011103,
+            "y": -4.857756786281243,
+            "energy": 0.6975296656601131,
+            "water": 0.6952815484604798,
+            "yaw": -2.0479044050614235
+          },
+          {
+            "x": 10.08373049320653,
+            "y": -10.871802020119503,
+            "energy": 0.6507132343994453,
+            "water": 0.7010897838626988,
+            "yaw": -2.779221148116351
+          }
+        ],
+        "boxes": [
+          {
+            "left": -10,
+            "right": -8,
+            "bottom": -5,
+            "top": 22,
+            "height": 19
+          },
+          {
+            "left": 16,
+            "right": 18,
+            "bottom": -19,
+            "top": -1,
+            "height": 5
+          }
+        ],
+        "food": [
+          {
+            "x": 26,
+            "y": -13,
+            "r": 5.8,
+            "initial": 2.2,
+            "amount": 2.2,
+            "protein": 0,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 0,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": -24,
+            "y": 14,
+            "r": 5.8,
+            "initial": 15,
+            "amount": 15,
+            "protein": 0.7,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 1,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": 20,
+            "y": 18,
+            "r": 5.8,
+            "initial": 20,
+            "amount": 20,
+            "protein": 0,
+            "nutrition": 0,
+            "sweetness": 0,
+            "channel": 0,
+            "aroma": 0,
+            "acv": 0,
+            "waterFraction": 1,
+            "pure": true,
+            "aqueous": 1
+          }
+        ],
+        "events": [
+          {
+            "at": 600,
+            "type": "dust",
+            "load": [
+              0.85,
+              0,
+              0.65
+            ]
+          },
+          {
+            "at": 7200,
+            "type": "shadow",
+            "x": 0,
+            "y": -5
+          },
+          {
+            "at": 32400,
+            "type": "move",
+            "index": 2,
+            "x": -14,
+            "y": -19
+          },
+          {
+            "at": 50400,
+            "type": "remove",
+            "index": 0
+          },
+          {
+            "at": 93600,
+            "type": "move",
+            "index": 1,
+            "x": -34,
+            "y": -9
+          },
+          {
+            "at": 108120,
+            "type": "dust",
+            "load": [
+              0,
+              0.82,
+              0
+            ]
+          },
+          {
+            "at": 118800,
+            "type": "shadow",
+            "x": 13,
+            "y": -5
+          },
+          {
+            "at": 140400,
+            "type": "move",
+            "index": 2,
+            "x": -32,
+            "y": 18
+          }
+        ],
+        "integrated": true,
+        "osmotic": true,
+        "arousal": true,
+        "localVapour": true,
+        "fluctuation": true,
+        "restingContact": true,
+        "blackout": true,
+        "modulation": 0.75,
+        "sweepFeedback": 0.08,
+        "stripes": 16,
+        "history": true,
+        "groom": true,
+        "memory": true,
+        "spatial": true
+      },
+      "hours": 48
+    },
+    {
+      "id": "3-11-shared",
+      "cfg": {
+        "seed": 1251745169,
+        "layout": 3,
+        "control": "shared",
+        "env": {
+          "temperature": 24,
+          "humidity": 42
+        },
+        "flies": [
+          {
+            "x": 1.5561614299658686,
+            "y": 0.09949027723632753,
+            "energy": 0.6003618130134418,
+            "water": 0.6947866334975697,
+            "yaw": -0.8994286236695404
+          },
+          {
+            "x": -4.285743115935475,
+            "y": -3.3879118664190173,
+            "energy": 0.7072215499752201,
+            "water": 0.7453181012230925,
+            "yaw": 0.4110858743710133
+          }
+        ],
+        "boxes": [
+          {
+            "left": 10,
+            "right": 12,
+            "bottom": -19,
+            "top": 5,
+            "height": 9
+          },
+          {
+            "left": -16,
+            "right": -14,
+            "bottom": -8,
+            "top": 16,
+            "height": 23
+          }
+        ],
+        "food": [
+          {
+            "x": 22,
+            "y": 16,
+            "r": 5.8,
+            "initial": 2.2,
+            "amount": 2.2,
+            "protein": 0,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 0,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": -30,
+            "y": -9,
+            "r": 5.8,
+            "initial": 15,
+            "amount": 15,
+            "protein": 0.7,
+            "nutrition": 4.919817073170733,
+            "sweetness": 1,
+            "channel": 1,
+            "aroma": 1,
+            "acv": 1,
+            "waterFraction": 0.787774,
+            "pure": false,
+            "aqueous": 0
+          },
+          {
+            "x": 35,
+            "y": -14,
+            "r": 5.8,
+            "initial": 20,
+            "amount": 20,
+            "protein": 0,
+            "nutrition": 0,
+            "sweetness": 0,
+            "channel": 0,
+            "aroma": 0,
+            "acv": 0,
+            "waterFraction": 1,
+            "pure": true,
+            "aqueous": 1
+          }
+        ],
+        "events": [
+          {
+            "at": 600,
+            "type": "dust",
+            "load": [
+              0.85,
+              0,
+              0.65
+            ]
+          },
+          {
+            "at": 7200,
+            "type": "shadow",
+            "x": 0,
+            "y": -5
+          },
+          {
+            "at": 32400,
+            "type": "move",
+            "index": 2,
+            "x": -5,
+            "y": 21
+          },
+          {
+            "at": 50400,
+            "type": "remove",
+            "index": 0
+          },
+          {
+            "at": 93600,
+            "type": "move",
+            "index": 1,
+            "x": 19,
+            "y": -17
+          },
+          {
+            "at": 108120,
+            "type": "dust",
+            "load": [
+              0,
+              0.82,
+              0
+            ]
+          },
+          {
+            "at": 118800,
+            "type": "shadow",
+            "x": -13,
+            "y": -5
+          },
+          {
+            "at": 140400,
+            "type": "move",
+            "index": 2,
+            "x": -32,
+            "y": 13
+          }
+        ],
+        "integrated": true,
+        "osmotic": true,
+        "arousal": true,
+        "localVapour": true,
+        "fluctuation": true,
+        "restingContact": true,
+        "blackout": true,
+        "modulation": 0.75,
+        "sweepFeedback": 0.08,
+        "stripes": 16,
+        "history": true,
+        "groom": true,
+        "memory": true,
+        "spatial": true
+      },
+      "hours": 48
+    }
+  ],
+  "revision": "1b186dcdc16da488902f8eb3d3d1a4c879fe41f125258c320764bb1116c24097",
+  "commit": "0eb15add7a7cfcba3fee6d1e497d129e452ef81b",
+  "created": "2026-12-23T00:22:24.858Z"
+}
