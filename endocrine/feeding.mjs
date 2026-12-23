@@ -42,6 +42,9 @@ export class Feeding {
   }
   advance(s, extension, cut, relax) {
     const oral = s.oral
+    // Optional pharyngeal inputs are expressed in fractions of the
+    // recipient's complete synaptic input. No material flows here.
+    const wet = this.aqueous?.sample(cut)
     // The pharynx responds to contact and distension, even if the
     // rostrum is still extended by persistent sweetness at the feet.
     const dilation = oral ? extension * oral.gate : extension
@@ -66,13 +69,13 @@ export class Feeding {
         dot(counts['stn6>in1'][i], stn6) +
         dot(counts['pharynx>in1'][i], this.pharynx) -
         dot(counts['in1>in1'][i], oldIn1)
-      in1[i] = cut.IN1 ? 0 : relax(in1[i], positive(tanh(dep / 36)), 0.056)
+      in1[i] = cut.IN1 ? 0 : relax(in1[i], positive(tanh(dep / 36 + (wet?.[i] ?? 0))), 0.056)
     }
     for (let i = 0; i < cem.length; i++) {
       // IN1 glutamatergic inhibition has functional support. The weak
       // parallel afferent term is a hypothesis (sign is not known).
       const dep = 0.84 + 0.0012 * dot(counts['stn6>cem'][i], stn6) - 0.0057 * dot(counts['in1>cem'][i], in1)
-      cem[i] = cut.CEM ? 0 : relax(cem[i], clip(dep), 0.047)
+      cem[i] = cut.CEM ? 0 : relax(cem[i], clip(dep + (wet?.[in1.length+i] ?? 0)), 0.047)
     }
     this.entry = 1 - mean(cem)
     // Delayed pressure feedback, not a timer. MN12 dilates, MN11 empties.

@@ -116,6 +116,7 @@ export class EnvironmentCircuit {
       this.rate[4 + i] = cut.dry || cut.hygro ? 0 : clip((55 - h) / 36) * 0.19
       this.rate[6 + i] = cut.moist || cut.hygro ? 0 : clip((h - 40) / 58) * (0.06 + 0.6 * s.thirst)
     }
+    if (this.moisture && s.waterLips) this.moisture.sense(s, cut, this.rate, this.ir8a)
     this.hot = 0.5 * (this.rate[0] + this.rate[1])
     this.cool = 0.5 * (this.rate[2] + this.rate[3])
     this.dry = 0.5 * (this.rate[4] + this.rate[5])
@@ -130,7 +131,7 @@ export class EnvironmentCircuit {
     this.avoid = raw - baseline + k * dynamic
     let opponent = 0
     if (s.waterLips) {
-      const contrast = humidityOpponent(s,cut,this.rate,this.ir8a)
+      const contrast = this.moisture ? this.moisture.contrast : humidityOpponent(s,cut,this.rate,this.ir8a)
       if (!cut.hygroOpponent) opponent = contrast
       // Janu-like population, no assigned anatomical path to the flight pool.
       const gain=s.waterValue??0
