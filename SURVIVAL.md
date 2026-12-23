@@ -1,6 +1,6 @@
 # 数字果蝇自主生存追踪清单
 
-**第三批跨昼夜试验已开始，G2 尚未通过。** [42 场冻结初态](results/survival3/frozen.json)保留第二批每个场地的相对几何并更换释放初态，执行[原生活与飞行条件](survival3/PLAN.md)。在关掉新增的湿度增益和咽部水味传入后，[七场跨版本对照](results/survival3/prior.json)的前 60 秒合计 34,874 步及末态与第二批原程序相同。[短时饮水试验](results/survival3/transfer.json)和中途续算不作为两昼夜成绩。正式结果见[逐场统计](results/survival3/)。
+**第三批跨昼夜试验已开始，G2 尚未通过。** [42 场冻结初态](results/survival3/frozen.json)保留第二批每个场地的相对几何并更换释放初态，执行[原生活与飞行条件](survival3/PLAN.md)。在关掉新增的湿度增益和咽部水味传入后，[七场跨版本对照](results/survival3/prior.json)的前 60 秒合计 34,874 步及末态与第二批原程序相同。[短时饮水试验](results/survival3/transfer.json)和中途续算不作为两昼夜成绩。正式结果见[逐场统计](results/survival3/)。另列[单体补给、靠墙与持续净空](results/survival3/BALANCE.md)。第一场地 01 号两天只从独立水源喝了一轮，食物带来的水足以出现两日体水回升，原生活判据仍未通过。
 
 **39 场景的复眼与中足版已逐帧核对。** [44 场一分钟的同体复验](results/unified/radial/LIVING.md)中，低储能开阔地复飞 4/4，饱足开阔地 0/4 起飞。墙后取食 4/4，都是步行。缺水独处实吞从 4/4 降至 3/4，有雌蝇时为 1/4。[动态对照](results/unified/radial/BODY.md)只有 2/39 出现短飞。[跨眼反应](results/unified/radial/DESCENDING.md)、[LC4 瞬时闪光](results/unified/radial/LC4.md)和此前 LC10a 尺寸响应仍不匹配。旧版的局部结果不能替代当前版 G2 联合条件。
 

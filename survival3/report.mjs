@@ -196,7 +196,7 @@ const list = (cells) => '| ' + cells.join(' | ') + ' |'
 const lines = [
   '# 第三批两昼夜整合试验',
   '',
-  '[事前条件](../../survival3/PLAN.md) · [冻结的 42 场初态](frozen.json) · [逐场评分与时间](index.json) · [旧版对照](prior.json) · [短时复验](transfer.json) · [第一批](../cohort/) · [第二批](../survival2/)',
+  '[事前条件](../../survival3/PLAN.md) · [冻结的 42 场初态](frozen.json) · [逐场评分与时间](index.json) · [补给和起落复核](BALANCE.md) · [旧版对照](prior.json) · [短时复验](transfer.json) · [第一批](../cohort/) · [第二批](../survival2/)',
   '',
   '版本 [' +
     commit.slice(0, 7) +
