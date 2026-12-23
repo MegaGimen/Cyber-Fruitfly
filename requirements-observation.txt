@@ -1,0 +1,9 @@
+-r requirements.txt
+mmh3==5.2.0
+requests==2.34.2
+rdata==1.0.0
+h5py==3.9.0
+av==16.1.0
+zstandard==0.25.0
+xarray==2023.6.0
+pillow==12.2.0
