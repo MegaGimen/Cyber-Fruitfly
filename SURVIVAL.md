@@ -4,7 +4,7 @@
 
 **三个场地的缺食与无热量对照均已结束。** 三只无热量个体耗尽能量。三只缺食个体只有[第二场地](https://megagimen.github.io/Cyber-Fruitfly/life.html?run=v3-2-01-noFood)先耗尽能量，第一和[第三场地](https://megagimen.github.io/Cyber-Fruitfly/life.html?run=v3-3-01-noFood)先失水。原对照要求 6/6，实际 4/6。三只无热量个体都吞完 2,580 nL 甜液，拍翅消耗占能量的 45.5%–53.2%。不能用条件下存在其他死因改写原判据。
 
-[第一场地无独立水源](https://megagimen.github.io/Cyber-Fruitfly/life.html?run=v3-1-01-noWater)从食物吞入 931.02 nL 水，取食 8 轮，活满 48 小时。[第二场地无独立水源](https://megagimen.github.io/Cyber-Fruitfly/life.html?run=v3-2-01-noWater)取食 4 轮，吞入 284.14 nL 水，蒸发 421.93 nL，23.06 小时死于失水。二者都没有独立饮水。这些对照沿用事先冻结的感觉与口器版本，不能代替新观察室的长程复验。
+[第一场地无独立水源](https://megagimen.github.io/Cyber-Fruitfly/life.html?run=v3-1-01-noWater)从食物吞入 931.02 nL 水，取食 8 轮，活满 48 小时。[第二场地无独立水源](https://megagimen.github.io/Cyber-Fruitfly/life.html?run=v3-2-01-noWater)取食 4 轮，吞入 284.14 nL 水，蒸发 421.93 nL，23.06 小时死于失水。[第三场地](https://megagimen.github.io/Cyber-Fruitfly/life.html?run=v3-3-01-noWater)取食 8 轮，从食物吞入 972.59 nL 水，蒸发 897.85 nL，活满 48 小时。三者都没有独立饮水。这些对照沿用事先冻结的感觉与口器版本，不能代替新观察室的长程复验。
 
 [42 场冻结初态](results/survival3/frozen.json)保留第二批每个场地的相对几何并更换释放初态，执行[原生活与飞行条件](survival3/PLAN.md)。在关掉新增的湿度增益和咽部水味传入后，[七场跨版本对照](results/survival3/prior.json)的前 60 秒合计 34,874 步及末态与第二批原程序相同。[短时饮水试验](results/survival3/transfer.json)和中途续算不作为两昼夜成绩。正式结果见[逐场统计](results/survival3/)。另列[单体补给、靠墙与持续净空](results/survival3/BALANCE.md)。第一场地 01 号两天只从独立水源喝了一轮，食物带来的水足以出现两日体水回升，原生活判据仍未通过。[逐步核对触水](results/survival3/CONTACT.md)发现 24.0–26.5 小时内前足接触 40.35 秒，没有触唇。可以从[正常](https://megagimen.github.io/Cyber-Fruitfly/life.html?run=v3-1-01-normal&s=94500)、[缺食](https://megagimen.github.io/Cyber-Fruitfly/life.html?run=v3-1-01-noFood)或[无热量](https://megagimen.github.io/Cyber-Fruitfly/life.html?run=v3-1-01-sweetOnly)三个相同释放状态检查摄入与飞行。
 
