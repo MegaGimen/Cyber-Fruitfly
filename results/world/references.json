@@ -802,7 +802,8 @@
   },
   {
     "links": [
-      "https://www.nature.com/articles/s41586-024-07763-9"
+      "https://www.nature.com/articles/s41586-024-07763-9",
+      "https://doi.org/10.1038/s41586-024-07763-9"
     ],
     "doi": "10.1038/s41586-024-07763-9",
     "year": 2024,
@@ -1502,7 +1503,8 @@
   {
     "links": [
       "https://elifesciences.org/articles/54978",
-      "https://doi.org/10.7554/eLife.54978"
+      "https://doi.org/10.7554/eLife.54978",
+      "https://doi.org/10.7554/elife.54978"
     ],
     "doi": "10.7554/elife.54978",
     "year": 2020,
@@ -1568,7 +1570,8 @@
   },
   {
     "links": [
-      "https://pubmed.ncbi.nlm.nih.gov/35791902/"
+      "https://pubmed.ncbi.nlm.nih.gov/35791902/",
+      "https://doi.org/10.7554/eLife.79887"
     ],
     "title": "Taste quality and hunger interactions in a feeding sensorimotor circuit",
     "journal": "eLife",
@@ -4236,5 +4239,76 @@
     "author": "Jeong YT",
     "journal": "Nat Commun",
     "type": "paper"
+  },
+  {
+    "links": [
+      "https://doi.org/10.1038/s41467-026-76608-y"
+    ],
+    "doi": "10.1038/s41467-026-76608-y",
+    "PMID": "42811007",
+    "year": 2026,
+    "title": "Hunger states modulate aggression via opposing dopamine pathways",
+    "author": "Wang J",
+    "journal": "Nat Commun",
+    "type": "paper"
+  },
+  {
+    "links": [
+      "https://doi.org/10.1371/journal.pone.0056361"
+    ],
+    "doi": "10.1371/journal.pone.0056361",
+    "PMID": "23457557",
+    "year": 2013,
+    "title": "Interactions of carbon dioxide and food odours in Drosophila: olfactory hedonics and sensory neuron properties",
+    "author": "Faucher CP",
+    "journal": "PLoS One",
+    "type": "paper"
+  },
+  {
+    "links": [
+      "https://doi.org/10.1523/jneurosci.0627-10.2010"
+    ],
+    "doi": "10.1523/jneurosci.0627-10.2010",
+    "PMID": "20445050",
+    "year": 2010,
+    "title": "The amiloride-sensitive epithelial Na+ channel PPK28 is essential for drosophila gustatory water reception",
+    "author": "Chen Z",
+    "journal": "J Neurosci",
+    "type": "paper"
+  },
+  {
+    "links": [
+      "https://doi.org/10.1038/s41598-017-16849-6"
+    ],
+    "doi": "10.1038/s41598-017-16849-6",
+    "PMID": "29196744",
+    "year": 2017,
+    "title": "A simple high throughput assay to evaluate water consumption in the fruit fly",
+    "author": "Lau MT",
+    "journal": "Sci Rep",
+    "type": "paper"
+  },
+  {
+    "links": [
+      "https://doi.org/10.7554/elife.19892"
+    ],
+    "doi": "10.7554/elife.19892",
+    "PMID": "28211791",
+    "year": 2017,
+    "title": "Motor control of Drosophila feeding behavior",
+    "author": "Schwarz O",
+    "journal": "Elife",
+    "type": "paper"
+  },
+  {
+    "links": [
+      "https://doi.org/10.5281/zenodo.23025559"
+    ],
+    "doi": "10.5281/zenodo.23025559",
+    "title": "Benchmarking a whole-brain connectome model of Drosophila against experimental data: diagnosing knockout-prediction failures and a candidate excitatory role for the water-taste neuron Usnea",
+    "year": 2026,
+    "author": "Fugsukjit V",
+    "journal": "Zenodo",
+    "type": "preprint"
   }
 ]

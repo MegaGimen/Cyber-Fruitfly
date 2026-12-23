@@ -14,7 +14,7 @@ class TasteUnit {
   constructor(a, w, settings) {
     this.world = w
     this.fly = a
-    this.primary = new SweetAfferents(settings)
+    this.primary = new (settings.receptors ?? SweetAfferents)(settings)
     this.legs = new Float64Array(10)
     this.lips = [0, 0]
     this.waterTone = 0
@@ -39,7 +39,7 @@ class TasteUnit {
             if (solute(food) > 0 && onLiquid(part, food)) this.legs[idx] = max(this.legs[idx], solute(food))
         }
     }
-    this.primary.sample(this.legs, this.lips, a.h.insulin, cut)
+    this.primary.sample(this.legs, this.lips, a.h.insulin, cut, s.waterLips)
     const u = this.commands,
       m = this.primary.muscle
     u.base = u.distal = u.left = u.right = 0
@@ -57,19 +57,23 @@ class TasteUnit {
     b.water ??= new WaterTaste()
     const d = s.thirst * s.biT,
       accept = (d * d) / (d * d + 0.24 ** 2)
-    const water = b.water.sample(s, cut) * accept * (1 - stretch) * (1 - b.alarm)
+    const spikingWater = this.primary.drivesWater
+    const water = spikingWater ? 0 : b.water.sample(s, cut) * accept * (1 - stretch) * (1 - b.alarm)
     this.waterTone = mix(this.waterTone, cut.MN9 ? 0 : clip(water), 0.035)
     // Preserve the water system on its own current. Neither s.tarsal nor
     // the old merged sweet signal may start the sugar motion in this arm.
-    m.update(0, this.waterTone, cut, s.oral, b.water.input)
+    m.update(0, this.waterTone, cut, s.oral, spikingWater ? null : b.water.input)
     const u = this.commands
     b.rawMN9 = clip(u.base)
     b.mn = mix(b.mn, cut.MN9 ? 0 : clip(water + b.rawMN9), 0.035)
     m.pump = clip(m.pump + b.rawMN9)
     m.hinge = clip(m.hinge + b.rawMN9 * tanh(u.distal * 1.15))
-    const factor = b.rawMN9 * (s.oral?.gate ?? 1)
-    m.lab[0] = clip(m.lab[0] + factor * tanh(u.left * 0.76))
-    m.lab[1] = clip(m.lab[1] + factor * tanh(u.right * 0.76))
+    if (this.lobes) this.lobes.output(s.oral, m, cut)
+    else {
+      const factor = b.rawMN9 * (s.oral?.gate ?? 1)
+      m.lab[0] = clip(m.lab[0] + factor * tanh(u.left * 0.76))
+      m.lab[1] = clip(m.lab[1] + factor * tanh(u.right * 0.76))
+    }
     m.open = clip(1.4 * max(0, m.hinge * (m.lab[0] + m.lab[1]) * 0.5))
     b.feeding.update(s, m.pump, cut)
   }
@@ -80,7 +84,8 @@ function attach(w, a, options) {
   a.palate = channel
   const base = a.brain.oral.bind(a.brain)
   a.brain.oral = (s, stretch, cut = {}) => {
-    channel.sample(s, cut)
+    if (!channel.shared) channel.sample(s, cut)
+    else if (channel.sampledAt !== w.ms) throw Error('口器收到过期的感觉信号')
     if (channel.observation) base(s, stretch, cut)
     else channel.act(s, stretch, cut)
   }

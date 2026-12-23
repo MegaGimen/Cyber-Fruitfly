@@ -22,6 +22,10 @@ export function assay(
     offset,
     yaw,
   )
+  if (params.sucroseMM !== undefined) {
+    assert.ok(kind === 'sugar' && params.sucroseMM > 0 && params.sucroseMM <= 1000)
+    cfg.food[0].molarity = params.sucroseMM / 1000
+  }
   if (cut === 'flat') delete cfg.food[0].profile
   const w = new DropRoom(cfg, {
     map: seed % 8,

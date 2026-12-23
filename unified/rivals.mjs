@@ -149,7 +149,8 @@ export function rivalry(a, s, dt, cut, light, peers) {
       n.v[id] = input * (1 - exp((-((id * 0.61803398875) % 1) * (1000 / hz - 2.1)) / 20))
     n.inject(id, input)
   }
-  n.advance(Math.round(dt * 10000))
+  if (r.sensoryStep) r.sensoryStep(n, s, cut, dt)
+  else n.advance(Math.round(dt * 10000))
   r.steps++
   for (const name of measured) {
     let count = 0
@@ -177,4 +178,11 @@ export function rivalry(a, s, dt, cut, light, peers) {
     const drive = clip(r.counts[side] / groups[side].length)
     r[side] += (drive - r[side]) * -Math.expm1(-dt / 0.022)
   }
+}
+
+// The optional combined preparation shares exactly this anatomical view.
+// Mutable neural state, including terminal strength, is allocated per fly.
+export function preparedGraph() {
+  if (!graph) throw Error('须先载入 MaleCNS 连接组')
+  return graph
 }

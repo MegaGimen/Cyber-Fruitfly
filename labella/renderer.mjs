@@ -9,7 +9,12 @@ import { build, placeMouth, ends } from './placement.mjs'
 import { sensorLevel, contacts } from './wet.mjs'
 import { Observation } from './record.mjs'
 import { mechanical } from './room.mjs'
-const path = new URL('../results/unified/labella/geometry.json', import.meta.url)
+const pitched = process.argv.includes('--pitch')
+const bend = pitched ? JSON.parse(readFileSync(new URL('../bristle/angle.json', import.meta.url))) : null
+const path = new URL(
+  '../results/unified/' + (pitched ? 'bristle' : 'labella') + '/geometry.json',
+  import.meta.url,
+)
 const ui = readFileSync(
   new URL(
     '../docs/' +
@@ -102,6 +107,7 @@ for (const sex of order) {
       nod: load * mechanical(f, 1),
       groom: 0,
     }
+    if (pitched) q.lipPitch = [i / 31, ((19 * i) % 32) / 31].map((t) => bend.rest + t * bend.change)
     for (const low of [false, true]) check(unit, parts, q, low)
   }
   if (sex === 'M') {

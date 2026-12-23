@@ -2,7 +2,7 @@
 
 [实验记录](../../essay.md) · [运行方式](../../observe/WORLD.md) · [全部结果](README.md) · [书目数据](references.json)
 
-按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 377 条，包括 361 份期刊条目、9 份预印本、1 份经评议的预印本、2 份学位论文、4 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
+按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 383 条，包括 366 份期刊条目、10 份预印本、1 份经评议的预印本、2 份学位论文、4 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
 
 题录在 2026 年 12 月按原链接核对，使用了 [PubMed](https://pubmed.ncbi.nlm.nih.gov/)、[Crossref](https://www.crossref.org/)、[DataCite](https://datacite.org/)及学位论文首页。同一论文的网上首发年和卷期年份可能不同。预印本按所引用的版本标注。网站、代码仓库和另列的补充文件可从正文直接打开。此表限于本项目实际引用的资料。
 
@@ -13,7 +13,7 @@
 | 1、9.51 | FlyWire FAFB v783 | [Neuronal wiring diagram of an adult brain](https://doi.org/10.1038/s41586-024-07558-y) | Dorkenwald S · 2024 · Nature |
 | 1 | 注释 | [Whole-brain annotation and multi-connectome cell typing of Drosophila](https://doi.org/10.1038/s41586-024-07686-5) | Schlegel P · 2024 · Nature |
 | 1 | DoOR 2.0 | [DoOR 2.0 - Comprehensive Mapping of Drosophila melanogaster Odorant Responses](https://doi.org/10.1038/srep21841) | Münch D · 2016 · Sci Rep |
-| 1、9.32、9.118、9.143 | Berg 等的完整雄性中枢连接组研究 | [Sexual dimorphism in the complete Drosophila male central nervous system connectome](https://doi.org/10.1016/j.cell.2026.08.015) | Berg S · 2026 · Cell |
+| 1、9.32、9.118、9.143、9.173 | Berg 等的完整雄性中枢连接组研究 | [Sexual dimorphism in the complete Drosophila male central nervous system connectome](https://doi.org/10.1016/j.cell.2026.08.015) | Berg S · 2026 · Cell |
 
 ## 2　六足怎样产生步行、转弯和后退
 
@@ -95,8 +95,8 @@
 
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
-| 5.1、9.154 | 进食启动研究 | [Taste quality and hunger interactions in a feeding sensorimotor circuit](https://doi.org/10.7554/eLife.79887) | Shiu PK · 2022 · eLife |
-| 5.1、9.5、9.10、9.20、9.156、9.162 | 口器运动研究 | [Controlling motor neurons of every muscle for fly proboscis reaching](https://doi.org/10.7554/elife.54978) | McKellar CE · 2020 · eLife |
+| 5.1、9.154、9.171 | 进食启动研究 | [Taste quality and hunger interactions in a feeding sensorimotor circuit](https://doi.org/10.7554/eLife.79887) | Shiu PK · 2022 · eLife |
+| 5.1、9.5、9.10、9.20、9.156、9.162、9.173 | 口器运动研究 | [Controlling motor neurons of every muscle for fly proboscis reaching](https://doi.org/10.7554/elife.54978) | McKellar CE · 2020 · eLife |
 | 5.1、9.10 | 咽泵实验 | [Motor neurons controlling fluid ingestion in Drosophila](https://doi.org/10.1073/pnas.1120305109) | Manzo A · 2012 · PNAS |
 | 5.1、9.10 | 机械感受研究 | [Pharyngeal mechanosensory neurons control food swallow in Drosophila melanogaster](https://doi.org/10.7554/eLife.88614) | Qin J · 2024 · eLife |
 | 5.1、9.147 | Cui 等的补充表 4 | [A gut–brain sensory-motor circuit regulates sugar ingestion in Drosophila](https://doi.org/10.1038/s41586-026-11315-8) | Cui X · 2026 · Nature |
@@ -198,7 +198,7 @@
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
 | 9.3、9.32 | 分布式运动控制研究 | [Distributed control circuits across a brain-and-cord connectome](https://doi.org/10.1038/s41586-026-10735-w) | Bates AS · 2026 · Nature |
-| 9.3、9.10、9.155 | 全脑积分发放模型 | [A Drosophila computational brain model reveals sensorimotor processing](https://doi.org/10.1038/s41586-024-07763-9) | Shiu PK · 2024 · Nature |
+| 9.3、9.10、9.155、9.171 | 全脑积分发放模型 | [A Drosophila computational brain model reveals sensorimotor processing](https://doi.org/10.1038/s41586-024-07763-9) | Shiu PK · 2024 · Nature |
 | 9.3 | 果蝇嗅觉增益控制 | [Lateral presynaptic inhibition mediates gain control in an olfactory circuit](https://doi.org/10.1038/nature06864) | Olsen SR · 2008 · Nature |
 | 9.3 | 适应研究 | [Slow presynaptic mechanisms that mediate adaptation in the olfactory pathway of Drosophila](https://doi.org/10.7554/eLife.43735) | Martelli C · 2019 · eLife |
 | 9.3 | 运动神经元记录 | [A size principle for recruitment of Drosophila leg motor neurons](https://doi.org/10.7554/elife.56754) | Azevedo AW · 2020 · eLife |
@@ -232,7 +232,7 @@
 
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
-| 9.5 | 唇瓣机械感觉研究 | [Mechanosensory circuits coordinate two opposing motor actions in Drosophila feeding](https://doi.org/10.1126/sciadv.aaw5141) | Zhou Y · 2019 · Sci. Adv |
+| 9.5、9.173 | 唇瓣机械感觉研究 | [Mechanosensory circuits coordinate two opposing motor actions in Drosophila feeding](https://doi.org/10.1126/sciadv.aaw5141) | Zhou Y · 2019 · Sci. Adv |
 | 9.5、9.154 | 足部糖味觉通路 | [Functional dissociation in sweet taste receptor neurons between and within taste organs of Drosophila](https://doi.org/10.1038/ncomms10678) | Thoma V · 2016 · Nature Communications |
 | 9.5 | 抑制性步行统计研究 | [Inhibitory control explains locomotor statistics in walking Drosophila](https://doi.org/10.1073/pnas.2407626122) | Gattuso HC · 2025 · PNAS |
 | 9.5、9.120 | 嵌套鸣唱网络 | [Activity of nested neural circuits drives different courtship songs in Drosophila](https://doi.org/10.1038/s41593-024-01738-9) | Shiozaki HM · 2024 · Nature Neuroscience |
@@ -276,7 +276,7 @@
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
 | 9.10 | Jourjine 等，图 6 | [Coupled Sensing of Hunger and Thirst Signals Balances Sugar and Water Consumption](https://doi.org/10.1016/j.cell.2016.06.046) | Jourjine N · 2016 · Cell |
-| 9.10、9.109 | 水味受体实验 | [The molecular basis for water taste in Drosophila](https://doi.org/10.1038/nature09011) | Cameron P · 2010 · Nature |
+| 9.10、9.109、9.170 | 水味受体实验 | [The molecular basis for water taste in Drosophila](https://doi.org/10.1038/nature09011) | Cameron P · 2010 · Nature |
 | 9.10、9.122、9.128、9.145、9.147、9.154 | 成虫味觉连接组 | [The complete gustatory connectome of adult Drosophila reveals how taste guides feeding, foraging, and social behavior](https://doi.org/10.1016/j.cell.2026.08.016) | Tastekin I · 2026 · Cell |
 | 9.10、9.147 | 前足水刺激实验 | [Function of desiccate in gustatory sensilla of drosophila melanogaster](https://doi.org/10.1038/srep17195) | Kawano T · 2015 · Sci Rep |
 | 9.10 | 伸吻与运动互抑 | [A pair of interneurons influences the choice between feeding and locomotion in Drosophila](https://doi.org/10.1016/j.neuron.2013.06.018) | Mann K · 2013 · Neuron |
@@ -734,7 +734,7 @@
 
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
-| 9.130 | Liu 等 | [Connectomic features underlying diverse synaptic connection strengths and subcellular computation](https://doi.org/10.1016/j.cub.2021.11.056) | Liu TX · 2022 · Curr Biol |
+| 9.130、9.172 | Liu 等 | [Connectomic features underlying diverse synaptic connection strengths and subcellular computation](https://doi.org/10.1016/j.cub.2021.11.056) | Liu TX · 2022 · Curr Biol |
 
 ## 9.131　共有气味、局部抑制与实际行为
 
@@ -913,3 +913,34 @@
 | 9.165 | 另一项糖液觅食实验 | [Tracking Sugar-Elicited Local Searching Behavior in Drosophila](https://doi.org/10.3791/65955) | Shakeel M · 2023 · J Vis Exp |
 | 9.165 | 触足刺激论文 | [Temperature and Sweet Taste Integration in Drosophila](https://doi.org/10.1016/j.cub.2020.03.066) | Li Q · 2020 · Curr Biol |
 | 9.165 | 球冠模型 | [Evaporation-driven liquid flow in sessile droplets](https://doi.org/10.1039/d2sm00931e) | Gelderblom H · 2022 · Soft Matter |
+
+## 9.167　蘑菇体怎样把饥饿和雄性竞争接在一起
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.167 | Wang 等 | [Hunger states modulate aggression via opposing dopamine pathways](https://doi.org/10.1038/s41467-026-76608-y) | Wang J · 2026 · Nat Commun |
+
+## 9.168　气味进入同一张图后，活动传了多远
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.168 | Faucher 等图 2C | [Interactions of carbon dioxide and food odours in Drosophila: olfactory hedonics and sensory neuron properties](https://doi.org/10.1371/journal.pone.0056361) | Faucher CP · 2013 · PLoS One |
+
+## 9.170　水味的输入不能由希望看到的伸吻强度倒推
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.170 | Chen 等图 3D | [The amiloride-sensitive epithelial Na+ channel PPK28 is essential for drosophila gustatory water reception](https://doi.org/10.1523/jneurosci.0627-10.2010) | Chen Z · 2010 · J Neurosci |
+| 9.170 | Lau 等补图 3 | [A simple high throughput assay to evaluate water consumption in the fruit fly](https://doi.org/10.1038/s41598-017-16849-6) | Lau MT · 2017 · Sci Rep |
+
+## 9.171　Usnea 的标记、调制和需要性
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.171 | Fugsukjit 预印本 | [Benchmarking a whole-brain connectome model of Drosophila against experimental data: diagnosing knockout-prediction failures and a candidate excitatory role for the water-taste neuron Usnea](https://doi.org/10.5281/zenodo.23025559) | Fugsukjit V · 2026 · Zenodo · 预印本 |
+
+## 9.173　唇瓣的两种运动和刚毛反馈
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.173 | Schwarz 等 | [Motor control of Drosophila feeding behavior](https://doi.org/10.7554/elife.19892) | Schwarz O · 2017 · Elife |

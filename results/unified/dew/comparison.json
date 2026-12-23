@@ -1,0 +1,2619 @@
+{
+  "source": [
+    [
+      "9292995",
+      "elife-79887-fig3-data1.xlsx",
+      "8258ac1e7bd49ff9dae01dca796d85dadbb595940a9a030abf20fe7d11ccc987"
+    ],
+    [
+      "9292995",
+      "elife-79887-fig3-figsupp1-data1.xlsx",
+      "6070a93d2b56ff9ebc0c474dbae6d8e2095b25ec4ed63f38ebc48940b2ed4084"
+    ],
+    [
+      "11446845",
+      "41586_2024_7763_MOESM2_ESM.xlsx",
+      "6922e16825aa0c92a28e2a634b073dcad7641e9c9283c4b9d8ee1e34e6d9b8d9"
+    ]
+  ],
+  "calcium": {
+    "main-Usnea": {
+      "title": "Responses of Usnea (SS37122) to taste detection in food-deprived animals",
+      "source": 0,
+      "interval": 1.2,
+      "on": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "sample": [
+        {
+          "column": "D",
+          "name": "20210322_Fly1_water",
+          "condition": "water",
+          "missing": 0,
+          "pre": 0.060103899162750614,
+          "during": 0.15983659929031588,
+          "difference": 0.09973270012756527
+        },
+        {
+          "column": "E",
+          "name": "20210322_Fly1_sugar",
+          "condition": "sugar",
+          "missing": 0,
+          "pre": -0.0018636073670923689,
+          "during": 0.02506232418691564,
+          "difference": 0.02692593155400801
+        },
+        {
+          "column": "F",
+          "name": "20210322_Fly1_bitter",
+          "condition": "bitter",
+          "missing": 0,
+          "pre": -0.006359868948675941,
+          "during": 0.04921656963871295,
+          "difference": 0.05557643858738889
+        },
+        {
+          "column": "G",
+          "name": "20210322_Fly2_water",
+          "condition": "water",
+          "missing": 0,
+          "pre": 0.07086848214089528,
+          "during": 0.5544282914209968,
+          "difference": 0.48355980928010156
+        },
+        {
+          "column": "H",
+          "name": "20210322_Fly2_sugar",
+          "condition": "sugar",
+          "missing": 0,
+          "pre": -0.0013128318137465103,
+          "during": -0.0424139145101762,
+          "difference": -0.04110108269642969
+        },
+        {
+          "column": "I",
+          "name": "20210322_Fly2_bitter",
+          "condition": "bitter",
+          "missing": 0,
+          "pre": 0.014182830522606436,
+          "during": 0.07998255028293554,
+          "difference": 0.0657997197603291
+        },
+        {
+          "column": "J",
+          "name": "20210322_Fly3_water",
+          "condition": "water",
+          "missing": 0,
+          "pre": 0.06478356822296606,
+          "during": 0.4414931703238508,
+          "difference": 0.3767096021008848
+        },
+        {
+          "column": "K",
+          "name": "20210322_Fly3_sugar",
+          "condition": "sugar",
+          "missing": 0,
+          "pre": -0.0009101731786321498,
+          "during": -0.010839331229930948,
+          "difference": -0.009929158051298799
+        },
+        {
+          "column": "L",
+          "name": "20210322_Fly3_bitter",
+          "condition": "bitter",
+          "missing": 0,
+          "pre": -0.006414233975445079,
+          "during": -0.025376438908888316,
+          "difference": -0.018962204933443236
+        },
+        {
+          "column": "M",
+          "name": "20210322_Fly4_water",
+          "condition": "water",
+          "missing": 0,
+          "pre": 0.0032703141650329446,
+          "during": 1.0264636387172916,
+          "difference": 1.0231933245522586
+        },
+        {
+          "column": "N",
+          "name": "20210322_Fly4_sugar",
+          "condition": "sugar",
+          "missing": 0,
+          "pre": -0.010059133863702715,
+          "during": -0.05748558790254096,
+          "difference": -0.047426454038838245
+        },
+        {
+          "column": "O",
+          "name": "20210322_Fly4_bitter",
+          "condition": "bitter",
+          "missing": 0,
+          "pre": 0.0012709360858353831,
+          "during": -0.07276383523250178,
+          "difference": -0.07403477131833716
+        },
+        {
+          "column": "P",
+          "name": "20210322_Fly5_water",
+          "condition": "water",
+          "missing": 0,
+          "pre": 0.025719180962185083,
+          "during": 0.15121408442520476,
+          "difference": 0.12549490346301967
+        },
+        {
+          "column": "Q",
+          "name": "20210322_Fly5_sugar",
+          "condition": "sugar",
+          "missing": 0,
+          "pre": 0.0005294380936817591,
+          "during": -0.001253377666313978,
+          "difference": -0.001782815759995737
+        },
+        {
+          "column": "R",
+          "name": "20210322_Fly5_bitter",
+          "condition": "bitter",
+          "missing": 0,
+          "pre": -0.0047798101036646435,
+          "during": -0.01990791870121104,
+          "difference": -0.015128108597546397
+        },
+        {
+          "column": "S",
+          "name": "20211116_Fly6_water",
+          "condition": "water",
+          "missing": 0,
+          "pre": 0.11615800083517484,
+          "during": 0.6199187293458287,
+          "difference": 0.5037607285106539
+        },
+        {
+          "column": "T",
+          "name": "20211116_Fly6_sugar",
+          "condition": "sugar",
+          "missing": 0,
+          "pre": 0.03496165681973454,
+          "during": 0.09463265895343066,
+          "difference": 0.059671002133696124
+        },
+        {
+          "column": "U",
+          "name": "20211116_Fly6_bitter",
+          "condition": "bitter",
+          "missing": 0,
+          "pre": -0.002293901052736293,
+          "during": 0.0004170167548068343,
+          "difference": 0.002710917807543127
+        },
+        {
+          "column": "V",
+          "name": "20211116_Fly7_water",
+          "condition": "water",
+          "missing": 0,
+          "pre": 0.05645838107241056,
+          "during": 0.03742624312557292,
+          "difference": -0.01903213794683764
+        },
+        {
+          "column": "W",
+          "name": "20211116_Fly7_sugar",
+          "condition": "sugar",
+          "missing": 0,
+          "pre": 0.007645571316992175,
+          "during": -0.008871285801561048,
+          "difference": -0.016516857118553222
+        },
+        {
+          "column": "X",
+          "name": "20211116_Fly7_bitter",
+          "condition": "bitter",
+          "missing": 0,
+          "pre": -0.020140033273672094,
+          "during": -0.05158733287601782,
+          "difference": -0.03144729960234573
+        }
+      ],
+      "summary": {
+        "bitter": {
+          "n": 7,
+          "mean": -0.002212186899487343,
+          "median": -0.015128108597546397,
+          "above": 3
+        },
+        "sugar": {
+          "n": 7,
+          "mean": -0.004308490568201651,
+          "median": -0.009929158051298799,
+          "above": 2
+        },
+        "water": {
+          "n": 7,
+          "mean": 0.37048841858394943,
+          "median": 0.3767096021008848,
+          "above": 6
+        }
+      }
+    },
+    "main-Phantom": {
+      "title": "Responses of Phantom (SS68204) to taste detection in food-deprived animals",
+      "source": 0,
+      "interval": 1.2,
+      "on": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "sample": [
+        {
+          "column": "D",
+          "name": "20201028_Fly1_water",
+          "condition": "water",
+          "missing": 10,
+          "pre": 0.005505731146211777,
+          "during": 0.3325888832588819,
+          "difference": 0.32708315211267014
+        },
+        {
+          "column": "E",
+          "name": "20201028_Fly1_sugar",
+          "condition": "sugar",
+          "missing": 10,
+          "pre": 0.008409321285023018,
+          "during": 0.17437805417729418,
+          "difference": 0.16596873289227115
+        },
+        {
+          "column": "F",
+          "name": "20201028_Fly1_bitter",
+          "condition": "bitter",
+          "missing": 10,
+          "pre": -0.01044003352887167,
+          "during": -0.03541671427636484,
+          "difference": -0.024976680747493173
+        },
+        {
+          "column": "G",
+          "name": "20201028_Fly2_water",
+          "condition": "water",
+          "missing": 10,
+          "pre": 0.008669290415145633,
+          "during": 0.12868464894025242,
+          "difference": 0.12001535852510678
+        },
+        {
+          "column": "H",
+          "name": "20201028_Fly2_sugar",
+          "condition": "sugar",
+          "missing": 10,
+          "pre": -0.006057374336695123,
+          "during": 0.1627980195726357,
+          "difference": 0.16885539390933083
+        },
+        {
+          "column": "I",
+          "name": "20201028_Fly2_bitter",
+          "condition": "bitter",
+          "missing": 10,
+          "pre": -0.004669170019806988,
+          "during": 0.031200581538840363,
+          "difference": 0.03586975155864735
+        },
+        {
+          "column": "J",
+          "name": "20201125_Fly3_water",
+          "condition": "water",
+          "missing": 0,
+          "pre": 0.0038176009765541097,
+          "during": 0.07567867911302827,
+          "difference": 0.07186107813647416
+        },
+        {
+          "column": "K",
+          "name": "20201125_Fly3_sugar",
+          "condition": "sugar",
+          "missing": 0,
+          "pre": -0.000905297727536279,
+          "during": 0.17317103019478916,
+          "difference": 0.17407632792232544
+        },
+        {
+          "column": "L",
+          "name": "20201125_Fly3_bitter",
+          "condition": "bitter",
+          "missing": 0,
+          "pre": -0.0003057203236254437,
+          "during": 0.04377682167825965,
+          "difference": 0.04408254200188509
+        },
+        {
+          "column": "M",
+          "name": "20201125_Fly4_water",
+          "condition": "water",
+          "missing": 0,
+          "pre": 0.01586567145002029,
+          "during": 0.256617140989754,
+          "difference": 0.24075146953973373
+        },
+        {
+          "column": "N",
+          "name": "20201125_Fly4_sugar",
+          "condition": "sugar",
+          "missing": 0,
+          "pre": 0.02595075831169418,
+          "during": 0.2611605587623942,
+          "difference": 0.2352098004507
+        },
+        {
+          "column": "O",
+          "name": "20201125_Fly4_bitter",
+          "condition": "bitter",
+          "missing": 0,
+          "pre": -0.0010824074426329438,
+          "during": -0.033669490263649314,
+          "difference": -0.03258708282101637
+        },
+        {
+          "column": "P",
+          "name": "20201125_Fly5_water",
+          "condition": "water",
+          "missing": 0,
+          "pre": 0.015685534832527097,
+          "during": 0.15982152303530592,
+          "difference": 0.14413598820277881
+        },
+        {
+          "column": "Q",
+          "name": "20201125_Fly5_sugar",
+          "condition": "sugar",
+          "missing": 0,
+          "pre": 0.013818989146845416,
+          "during": 0.13345448469427676,
+          "difference": 0.11963549554743134
+        },
+        {
+          "column": "R",
+          "name": "20201125_Fly5_bitter",
+          "condition": "bitter",
+          "missing": 0,
+          "pre": -0.002509829509510252,
+          "during": 0.013961267332406074,
+          "difference": 0.016471096841916326
+        }
+      ],
+      "summary": {
+        "bitter": {
+          "n": 5,
+          "mean": 0.007771925366787845,
+          "median": 0.016471096841916326,
+          "above": 3
+        },
+        "sugar": {
+          "n": 5,
+          "mean": 0.17274915014441175,
+          "median": 0.16885539390933083,
+          "above": 5
+        },
+        "water": {
+          "n": 5,
+          "mean": 0.18076940930335272,
+          "median": 0.14413598820277881,
+          "above": 5
+        }
+      }
+    },
+    "supp-ppk28_D": {
+      "title": "Taste responses of ppk28-GAL4",
+      "source": 1,
+      "interval": 1.2,
+      "on": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "sample": [
+        {
+          "column": "E",
+          "name": "Fly1_fed_water",
+          "condition": "fed",
+          "missing": 0,
+          "pre": 0.004185578941810316,
+          "during": 0.14043970116049317,
+          "difference": 0.13625412221868285
+        },
+        {
+          "column": "F",
+          "name": "Fly2_fed_water",
+          "condition": "fed",
+          "missing": 0,
+          "pre": 0.005051672908399867,
+          "during": 0.5676223931073291,
+          "difference": 0.5625707201989292
+        },
+        {
+          "column": "G",
+          "name": "Fly3_fed_water",
+          "condition": "fed",
+          "missing": 0,
+          "pre": 0.04678651330886695,
+          "during": 0.5142886891150942,
+          "difference": 0.4675021758062272
+        },
+        {
+          "column": "H",
+          "name": "Fly4_fed_water",
+          "condition": "fed",
+          "missing": 0,
+          "pre": 0.004812147091458021,
+          "during": 0.7879297691532563,
+          "difference": 0.7831176220617982
+        },
+        {
+          "column": "I",
+          "name": "Fly5_fed_water",
+          "condition": "fed",
+          "missing": 0,
+          "pre": -0.001058473786714507,
+          "during": 0.6393170927623794,
+          "difference": 0.6403755665490939
+        },
+        {
+          "column": "J",
+          "name": "Fly6_fed_water",
+          "condition": "fed",
+          "missing": 0,
+          "pre": -0.01442536137607297,
+          "during": 0.192376288760893,
+          "difference": 0.20680165013696597
+        },
+        {
+          "column": "K",
+          "name": "Fly7_fed_water",
+          "condition": "fed",
+          "missing": 0,
+          "pre": 0.019459751606090998,
+          "during": 0.23394026699537784,
+          "difference": 0.21448051538928684
+        },
+        {
+          "column": "L",
+          "name": "Fly8_fed_water",
+          "condition": "fed",
+          "missing": 0,
+          "pre": 0.009336432998187162,
+          "during": 0.11207819998033867,
+          "difference": 0.10274176698215151
+        },
+        {
+          "column": "N",
+          "name": "Fly1_2hrdess_water",
+          "condition": "dry",
+          "missing": 0,
+          "pre": 0.021395371295780962,
+          "during": 0.36172922292466503,
+          "difference": 0.3403338516288841
+        },
+        {
+          "column": "O",
+          "name": "Fly2_2hrdess_water",
+          "condition": "dry",
+          "missing": 0,
+          "pre": -0.008746709142813091,
+          "during": 0.27357580827480726,
+          "difference": 0.2823225174176204
+        },
+        {
+          "column": "P",
+          "name": "Fly3_2hrdesss_water",
+          "condition": "dry",
+          "missing": 0,
+          "pre": -0.00151921040320426,
+          "during": 0.17490578313017005,
+          "difference": 0.17642499353337432
+        },
+        {
+          "column": "Q",
+          "name": "Fly4_2hrdess_water",
+          "condition": "dry",
+          "missing": 0,
+          "pre": -0.00615262154455866,
+          "during": 0.9920276902084775,
+          "difference": 0.9981803117530361
+        },
+        {
+          "column": "R",
+          "name": "Fly5_2hrdess_water",
+          "condition": "dry",
+          "missing": 0,
+          "pre": 0.005611882216320113,
+          "during": 0.1637625989574937,
+          "difference": 0.1581507167411736
+        }
+      ],
+      "summary": {
+        "dry": {
+          "n": 5,
+          "mean": 0.3910824782148177,
+          "median": 0.2823225174176204,
+          "above": 5
+        },
+        "fed": {
+          "n": 8,
+          "mean": 0.38923051741789194,
+          "median": 0.340991345597757,
+          "above": 8
+        }
+      }
+    },
+    "supp-ppk28_P": {
+      "title": "Water taste responses of ppk28-GAL4",
+      "source": 1,
+      "interval": 1.2,
+      "on": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "sample": [
+        {
+          "column": "E",
+          "name": "Fly1_1hrregAHL_water",
+          "condition": "fed",
+          "missing": 0,
+          "pre": 0.0488169331338945,
+          "during": 0.34700017193185184,
+          "difference": 0.29818323879795733
+        },
+        {
+          "column": "F",
+          "name": "Fly2_1hrregAHL_water",
+          "condition": "fed",
+          "missing": 0,
+          "pre": -0.004836443487568729,
+          "during": 0.24084021010567092,
+          "difference": 0.24567665359323965
+        },
+        {
+          "column": "G",
+          "name": "Fly3_1hrregAHL_water",
+          "condition": "fed",
+          "missing": 0,
+          "pre": 0.02324682156128507,
+          "during": 0.732280851795668,
+          "difference": 0.7090340302343829
+        },
+        {
+          "column": "H",
+          "name": "Fly4_1hrregAHL_water",
+          "condition": "fed",
+          "missing": 0,
+          "pre": -0.015445596212301585,
+          "during": 0.4755801454382783,
+          "difference": 0.4910257416505799
+        },
+        {
+          "column": "I",
+          "name": "Fly5_1hrregAHL_water",
+          "condition": "fed",
+          "missing": 0,
+          "pre": 0.05903920881737065,
+          "during": 0.7546148654571303,
+          "difference": 0.6955756566397596
+        },
+        {
+          "column": "J",
+          "name": "Fly6_1hrregAHL_water",
+          "condition": "fed",
+          "missing": 0,
+          "pre": 0.012962742102561417,
+          "during": 0.6403475162633867,
+          "difference": 0.6273847741608253
+        },
+        {
+          "column": "K",
+          "name": "Fly7_1hrregAHL_water",
+          "condition": "fed",
+          "missing": 0,
+          "pre": -4.954431699145572e-05,
+          "during": 0.8030402422507072,
+          "difference": 0.8030897865676987
+        },
+        {
+          "column": "L",
+          "name": "Fly8_1hrregAHL_water",
+          "condition": "fed",
+          "missing": 0,
+          "pre": 0.026671812390683204,
+          "during": 0.2681513752762812,
+          "difference": 0.241479562885598
+        },
+        {
+          "column": "M",
+          "name": "Fly9_1hrregAHL_water",
+          "condition": "fed",
+          "missing": 0,
+          "pre": -0.0002712723593196886,
+          "during": 0.49137158794204117,
+          "difference": 0.49164286030136084
+        },
+        {
+          "column": "N",
+          "name": "Fly10_1hrregAHL_water",
+          "condition": "osmotic",
+          "missing": 0,
+          "pre": 0.0001973319255659222,
+          "during": 0.1790959711408555,
+          "difference": 0.17889863921528956
+        },
+        {
+          "column": "P",
+          "name": "Fly1_pseudodess_water",
+          "condition": "osmotic",
+          "missing": 0,
+          "pre": 0.16785786823566026,
+          "during": 1.5675812121254156,
+          "difference": 1.3997233438897554
+        },
+        {
+          "column": "Q",
+          "name": "Fly2_pseudodess_water",
+          "condition": "osmotic",
+          "missing": 0,
+          "pre": -0.004680312529146188,
+          "during": 1.0009581876195988,
+          "difference": 1.005638500148745
+        },
+        {
+          "column": "R",
+          "name": "Fly3_pseudodess_water",
+          "condition": "osmotic",
+          "missing": 0,
+          "pre": 0.030572666376819137,
+          "during": 1.9683646458156117,
+          "difference": 1.9377919794387926
+        },
+        {
+          "column": "S",
+          "name": "Fly4_pseudodess_water",
+          "condition": "osmotic",
+          "missing": 0,
+          "pre": 0.0026648811631761696,
+          "during": 1.720242210940025,
+          "difference": 1.7175773297768488
+        },
+        {
+          "column": "T",
+          "name": "Fly5_pseudodess_water",
+          "condition": "osmotic",
+          "missing": 0,
+          "pre": -0.006485351200734539,
+          "during": 0.33408990609950484,
+          "difference": 0.34057525730023935
+        },
+        {
+          "column": "U",
+          "name": "Fly6_pseudodess_water",
+          "condition": "osmotic",
+          "missing": 0,
+          "pre": 0.003930944413683753,
+          "during": 1.6753126579840583,
+          "difference": 1.6713817135703746
+        },
+        {
+          "column": "V",
+          "name": "Fly7_pseudodess_water",
+          "condition": "osmotic",
+          "missing": 0,
+          "pre": 0.003833535675764769,
+          "during": 0.6016665297800406,
+          "difference": 0.5978329941042759
+        },
+        {
+          "column": "W",
+          "name": "Fly8_pseudodess_water",
+          "condition": "osmotic",
+          "missing": 0,
+          "pre": 0.043208829743807776,
+          "during": 1.533632271371005,
+          "difference": 1.4904234416271973
+        },
+        {
+          "column": "X",
+          "name": "Fly9_pseudodess_water",
+          "condition": "osmotic",
+          "missing": 0,
+          "pre": -0.004881427210340105,
+          "during": 0.43259444044894785,
+          "difference": 0.437475867659288
+        },
+        {
+          "column": "Y",
+          "name": "Fly10_pseudodess_water",
+          "condition": "osmotic",
+          "missing": 0,
+          "pre": 0.013061550246425753,
+          "during": 0.7018233011265104,
+          "difference": 0.6887617508800846
+        }
+      ],
+      "summary": {
+        "fed": {
+          "n": 9,
+          "mean": 0.5114547005368225,
+          "median": 0.49164286030136084,
+          "above": 9
+        },
+        "osmotic": {
+          "n": 11,
+          "mean": 1.042370983419172,
+          "median": 1.005638500148745,
+          "above": 11
+        }
+      }
+    },
+    "supp-Usnea": {
+      "title": "Taste responses of Usnea (SS37122) in pseudodessicated animals",
+      "source": 1,
+      "interval": 1.2,
+      "on": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "sample": [
+        {
+          "column": "D",
+          "name": "20211116_Fly1_water",
+          "condition": "water",
+          "missing": 0,
+          "pre": 0.023100451676129504,
+          "during": 0.4072577519320285,
+          "difference": 0.384157300255899
+        },
+        {
+          "column": "E",
+          "name": "20211116_Fly1_sugar",
+          "condition": "sugar",
+          "missing": 0,
+          "pre": -0.008443077403109307,
+          "during": 0.015771270077612205,
+          "difference": 0.024214347480721512
+        },
+        {
+          "column": "F",
+          "name": "20211116_Fly1_bitter",
+          "condition": "bitter",
+          "missing": 0,
+          "pre": -0.002400749920529033,
+          "during": -0.024206062844451967,
+          "difference": -0.021805312923922935
+        },
+        {
+          "column": "G",
+          "name": "20211116_Fly2_water",
+          "condition": "water",
+          "missing": 0,
+          "pre": 0.04386349674801119,
+          "during": 0.22725851725494203,
+          "difference": 0.18339502050693085
+        },
+        {
+          "column": "H",
+          "name": "20211116_Fly2_sugar",
+          "condition": "sugar",
+          "missing": 0,
+          "pre": -0.0007657549435195443,
+          "during": -0.018997761320786784,
+          "difference": -0.01823200637726724
+        },
+        {
+          "column": "I",
+          "name": "20211116_Fly2_bitter",
+          "condition": "bitter",
+          "missing": 0,
+          "pre": 0.0009757408041456878,
+          "during": -0.022095633914269976,
+          "difference": -0.023071374718415662
+        },
+        {
+          "column": "J",
+          "name": "20211116_Fly3_water",
+          "condition": "water",
+          "missing": 0,
+          "pre": -0.004309368135142253,
+          "during": 0.7725299731324123,
+          "difference": 0.7768393412675546
+        },
+        {
+          "column": "K",
+          "name": "20211116_Fly3_sugar",
+          "condition": "sugar",
+          "missing": 0,
+          "pre": -0.00464919652091342,
+          "during": -0.030232468151640234,
+          "difference": -0.025583271630726816
+        },
+        {
+          "column": "L",
+          "name": "20211116_Fly3_bitter",
+          "condition": "bitter",
+          "missing": 0,
+          "pre": 0.0014025018253230246,
+          "during": 0.010472873778660751,
+          "difference": 0.009070371953337727
+        },
+        {
+          "column": "M",
+          "name": "20211117_Fly4_water",
+          "condition": "water",
+          "missing": 0,
+          "pre": 0.12816978103653193,
+          "during": 0.9490019330695683,
+          "difference": 0.8208321520330364
+        },
+        {
+          "column": "N",
+          "name": "20211117_Fly4_sugar",
+          "condition": "sugar",
+          "missing": 0,
+          "pre": 0.0041334307185706565,
+          "during": 0.010691819681627343,
+          "difference": 0.0065583889630566865
+        },
+        {
+          "column": "O",
+          "name": "20211117_Fly4_bitter",
+          "condition": "bitter",
+          "missing": 0,
+          "pre": -0.006443128990356338,
+          "during": -0.012431778086723902,
+          "difference": -0.005988649096367564
+        },
+        {
+          "column": "P",
+          "name": "20211117_Fly5_water",
+          "condition": "water",
+          "missing": 0,
+          "pre": 0.07984999612323367,
+          "during": 0.7067975090404959,
+          "difference": 0.6269475129172623
+        },
+        {
+          "column": "Q",
+          "name": "20211117_Fly5_sugar",
+          "condition": "sugar",
+          "missing": 0,
+          "pre": -0.00036112351691340296,
+          "during": 0.006397484097030229,
+          "difference": 0.006758607613943632
+        },
+        {
+          "column": "R",
+          "name": "20211117_Fly5_bitter",
+          "condition": "bitter",
+          "missing": 0,
+          "pre": 0.001849292525426473,
+          "during": -0.0030232156287280615,
+          "difference": -0.004872508154154534
+        },
+        {
+          "column": "S",
+          "name": "20211117_Fly6_water",
+          "condition": "water",
+          "missing": 0,
+          "pre": 0.04034691705108014,
+          "during": 0.2651194750088684,
+          "difference": 0.22477255795778825
+        },
+        {
+          "column": "T",
+          "name": "20211117_Fly6_sugar",
+          "condition": "sugar",
+          "missing": 0,
+          "pre": 0.005446484904952778,
+          "during": 0.02851211559731261,
+          "difference": 0.023065630692359833
+        },
+        {
+          "column": "U",
+          "name": "20211117_Fly6_bitter",
+          "condition": "bitter",
+          "missing": 0,
+          "pre": -0.0008911126948672422,
+          "during": -0.002313948478181361,
+          "difference": -0.0014228357833141188
+        },
+        {
+          "column": "V",
+          "name": "20211117_Fly7_water",
+          "condition": "water",
+          "missing": 0,
+          "pre": 0.05459134587019183,
+          "during": 0.8084903814109285,
+          "difference": 0.7538990355407367
+        },
+        {
+          "column": "W",
+          "name": "20211117_Fly7_sugar",
+          "condition": "sugar",
+          "missing": 0,
+          "pre": -0.004904206320595375,
+          "during": -0.0205498305458053,
+          "difference": -0.015645624225209924
+        },
+        {
+          "column": "X",
+          "name": "20211117_Fly7_bitter",
+          "condition": "bitter",
+          "missing": 0,
+          "pre": -0.004187470720818841,
+          "during": -0.024342852617760726,
+          "difference": -0.020155381896941885
+        }
+      ],
+      "summary": {
+        "bitter": {
+          "n": 7,
+          "mean": -0.00974938437425414,
+          "median": -0.005988649096367564,
+          "above": 1
+        },
+        "sugar": {
+          "n": 7,
+          "mean": 0.00016229607383966903,
+          "median": 0.0065583889630566865,
+          "above": 4
+        },
+        "water": {
+          "n": 7,
+          "mean": 0.538691845782744,
+          "median": 0.6269475129172623,
+          "above": 7
+        }
+      }
+    }
+  },
+  "behavior": [
+    {
+      "line": "Bract (SEZ-129)",
+      "entry": 2,
+      "pairs": [
+        {
+          "names": [
+            "Empty Split > Acr1 Light off",
+            "Empty Split > Acr1 Light On"
+          ],
+          "counts": [
+            30,
+            40,
+            31,
+            40
+          ]
+        },
+        {
+          "names": [
+            "129/+ Off",
+            "129/+ On"
+          ],
+          "counts": [
+            35,
+            40,
+            34,
+            40
+          ]
+        },
+        {
+          "names": [
+            "129>Acr1 Off",
+            "129>Acr1 On"
+          ],
+          "counts": [
+            30,
+            40,
+            19,
+            40
+          ]
+        }
+      ]
+    },
+    {
+      "line": "Clavicle (SEZ-501)",
+      "entry": 6,
+      "pairs": [
+        {
+          "names": [
+            "Empty Split > Acr1 Light off",
+            "Empty Split > Acr1 Light On"
+          ],
+          "counts": [
+            37,
+            50,
+            32,
+            50
+          ]
+        },
+        {
+          "names": [
+            "501/+ Off",
+            "501/+ On"
+          ],
+          "counts": [
+            35,
+            50,
+            36,
+            50
+          ]
+        },
+        {
+          "names": [
+            "501 Acr1 Off",
+            "501 Acr1 On"
+          ],
+          "counts": [
+            32,
+            50,
+            11,
+            50
+          ]
+        }
+      ]
+    },
+    {
+      "line": "Fudog (SEZ-195)",
+      "entry": 10,
+      "pairs": [
+        {
+          "names": [
+            "Empty Split > Acr1 Light off",
+            "Empty Split > Acr1 Light On"
+          ],
+          "counts": [
+            37,
+            50,
+            32,
+            50
+          ]
+        },
+        {
+          "names": [
+            "195/+ Off",
+            "195/+ On"
+          ],
+          "counts": [
+            22,
+            30,
+            22,
+            30
+          ]
+        },
+        {
+          "names": [
+            "195>Acr1 Off",
+            "195>Acr1 On"
+          ],
+          "counts": [
+            20,
+            30,
+            19,
+            30
+          ]
+        }
+      ]
+    },
+    {
+      "line": "G2N-1 (SEZ-041)",
+      "entry": 14,
+      "pairs": [
+        {
+          "names": [
+            "Empty Split > Acr1 Light off",
+            "Empty Split > Acr1 Light On"
+          ],
+          "counts": [
+            37,
+            50,
+            32,
+            50
+          ]
+        },
+        {
+          "names": [
+            "41/+ Off",
+            "41/+ On"
+          ],
+          "counts": [
+            44,
+            50,
+            46,
+            50
+          ]
+        },
+        {
+          "names": [
+            "41>Acr1 Off",
+            "41> Acr1 On"
+          ],
+          "counts": [
+            44,
+            50,
+            37,
+            50
+          ]
+        }
+      ]
+    },
+    {
+      "line": "Phantom (SEZ-389)",
+      "entry": 18,
+      "pairs": [
+        {
+          "names": [
+            "Empty Split > Acr1 Light off",
+            "Empty Split > Acr1 Light On"
+          ],
+          "counts": [
+            37,
+            50,
+            32,
+            50
+          ]
+        },
+        {
+          "names": [
+            "389/+ Off",
+            "389/+ On"
+          ],
+          "counts": [
+            32,
+            37,
+            26,
+            37
+          ]
+        },
+        {
+          "names": [
+            "389>Acr1 Off",
+            "389>Acr1 On"
+          ],
+          "counts": [
+            24,
+            40,
+            25,
+            40
+          ]
+        }
+      ]
+    },
+    {
+      "line": "Rattle (SEZ-513)",
+      "entry": 22,
+      "pairs": [
+        {
+          "names": [
+            "Empty Split > Acr1 Light off",
+            "Empty Split > Acr1 Light On"
+          ],
+          "counts": [
+            30,
+            40,
+            31,
+            40
+          ]
+        },
+        {
+          "names": [
+            "513/+ Off",
+            "513/+ On"
+          ],
+          "counts": [
+            36,
+            40,
+            37,
+            40
+          ]
+        },
+        {
+          "names": [
+            "513>Acr1 Off",
+            "513>Acr1 On"
+          ],
+          "counts": [
+            33,
+            40,
+            14,
+            40
+          ]
+        }
+      ]
+    },
+    {
+      "line": "Roundup (SEZ-494)",
+      "entry": 26,
+      "pairs": [
+        {
+          "names": [
+            "Empty Split > Acr1 Light off",
+            "Empty Split > Acr1 Light On"
+          ],
+          "counts": [
+            29,
+            37,
+            29,
+            37
+          ]
+        },
+        {
+          "names": [
+            "494/+ Off",
+            "494/+ On"
+          ],
+          "counts": [
+            32,
+            40,
+            33,
+            40
+          ]
+        },
+        {
+          "names": [
+            "494>Acr1 Off",
+            "494>Acr1 On"
+          ],
+          "counts": [
+            29,
+            41,
+            11,
+            41
+          ]
+        }
+      ]
+    },
+    {
+      "line": "Tophat",
+      "entry": 30,
+      "pairs": [
+        {
+          "names": [
+            "Empty Split > Acr1 Light off",
+            "Empty Split > Acr1 Light On"
+          ],
+          "counts": [
+            32,
+            40,
+            32,
+            40
+          ]
+        },
+        {
+          "names": [
+            "406/+ Off",
+            "406/+ On"
+          ],
+          "counts": [
+            28,
+            40,
+            29,
+            40
+          ]
+        },
+        {
+          "names": [
+            "406 Acr1 Off",
+            "406 Acr1 On"
+          ],
+          "counts": [
+            24,
+            40,
+            27,
+            40
+          ]
+        }
+      ]
+    },
+    {
+      "line": "Tulip",
+      "entry": 34,
+      "pairs": [
+        {
+          "names": [
+            "Empty Split > Acr1 Light off",
+            "Empty Split > Acr1 Light On"
+          ],
+          "counts": [
+            32,
+            40,
+            32,
+            40
+          ]
+        },
+        {
+          "names": [
+            "396/+ Off",
+            "396/+  On"
+          ],
+          "counts": [
+            38,
+            43,
+            38,
+            43
+          ]
+        },
+        {
+          "names": [
+            "396 Acr1 Off",
+            "396 Acr1 On"
+          ],
+          "counts": [
+            31,
+            38,
+            34,
+            38
+          ]
+        }
+      ]
+    },
+    {
+      "line": "Usnea (SEZ-218)",
+      "entry": 38,
+      "pairs": [
+        {
+          "names": [
+            "Empty Split > Acr1 Light off",
+            "Empty Split > Acr1 Light On"
+          ],
+          "counts": [
+            30,
+            40,
+            32,
+            40
+          ]
+        },
+        {
+          "names": [
+            "218/+ Off",
+            "218/+  On"
+          ],
+          "counts": [
+            33,
+            40,
+            36,
+            40
+          ]
+        },
+        {
+          "names": [
+            "218 Acr1 Off",
+            "218 Acr1 On"
+          ],
+          "counts": [
+            31,
+            40,
+            4,
+            40
+          ]
+        }
+      ]
+    },
+    {
+      "line": "Zorro (SEZ-583)",
+      "entry": 42,
+      "pairs": [
+        {
+          "names": [
+            "Empty Split > Acr1 Light off",
+            "Empty Split > Acr1 Light On"
+          ],
+          "counts": [
+            37,
+            50,
+            32,
+            50
+          ]
+        },
+        {
+          "names": [
+            "583/+ Off",
+            "583/+ On"
+          ],
+          "counts": [
+            26,
+            40,
+            25,
+            40
+          ]
+        },
+        {
+          "names": [
+            "583 Acr1 Off",
+            "583 Acr1 On"
+          ],
+          "counts": [
+            23,
+            40,
+            9,
+            40
+          ]
+        }
+      ]
+    }
+  ],
+  "responses": [
+    {
+      "A": "Neuron Name",
+      "B": "Responds to water in pseudodessicated flies?",
+      "C": "Predicted to respond to water?",
+      "D": "Sufficient for proboscis extension?",
+      "E": "MN9 frequency due to 200 Hz Activation",
+      "F": "Required for proboscis extension to water?",
+      "G": "Change to MN9 as a result of silencing, at 160 Hz water GRN activation"
+    },
+    {
+      "A": "Clavicle",
+      "B": "Yes (Shiu, Sterne et al., 2022)",
+      "C": "Yes",
+      "D": "Yes (Shiu, Sterne et al., 2022)",
+      "E": "77.566666666666606",
+      "F": "Yes (This paper)",
+      "G": "9.9667774089689964E-2"
+    },
+    {
+      "A": "G2N-1",
+      "B": "No significant response (Shiu, Sterne et al., 2022)",
+      "C": "Yes",
+      "D": "Yes (Shiu, Sterne et al., 2022)",
+      "E": "80.2",
+      "F": "No (This paper)",
+      "G": "0.8205980066717804"
+    },
+    {
+      "A": "Phantom",
+      "B": "Responds to water in starved flies, not tested in pseudodessicated flies(Shiu, Sterne et al., 2022)",
+      "C": "Yes",
+      "D": "Yes (Shiu, Sterne et al., 2022)",
+      "E": "0",
+      "F": "No (This paper)",
+      "G": "2.7973421927839581"
+    },
+    {
+      "A": "Rattle",
+      "B": "Yes (Shiu, Sterne et al., 2022)",
+      "C": "Yes",
+      "D": "Yes (Shiu, Sterne et al., 2022)",
+      "E": "39.6",
+      "F": "Yes (This paper)",
+      "G": "0.53488372094800218"
+    },
+    {
+      "A": "Roundup",
+      "B": "No significant response (Shiu, Sterne et al., 2022)",
+      "C": "Yes",
+      "D": "Yes (Shiu, Sterne et al., 2022)",
+      "E": "154.69999999999999",
+      "F": "Yes (This paper)",
+      "G": "0"
+    },
+    {
+      "A": "Usnea",
+      "B": "Yes (Shiu, Sterne et al., 2022)",
+      "C": "Yes",
+      "D": "Yes (Shiu, Sterne et al., 2022)",
+      "E": "0",
+      "F": "Yes (This paper)",
+      "G": "1.8870431894314601"
+    },
+    {
+      "A": "Zorro",
+      "B": "Yes, this paper, Supplemental Figure 4A",
+      "C": "Yes",
+      "D": "Yes (Shiu, Sterne et al., 2022)",
+      "E": "3.5333333333333301",
+      "F": "Yes (This paper)",
+      "G": "0.38538205981346718"
+    }
+  ],
+  "groups": {
+    "water": [
+      15123,
+      98671,
+      2764,
+      13922,
+      54895,
+      24948,
+      127228,
+      52810,
+      17261,
+      89146,
+      68977,
+      17811,
+      31018,
+      123235,
+      66257,
+      92660,
+      108302,
+      107292
+    ],
+    "sugar": [
+      65153,
+      90982,
+      113421,
+      114820,
+      27680,
+      93880,
+      102632,
+      48902,
+      47685,
+      119716,
+      117163,
+      27293,
+      116889,
+      44337,
+      31392,
+      100853,
+      103321,
+      14231,
+      84634,
+      86214,
+      11916
+    ],
+    "MN9": [
+      127193
+    ],
+    "usnea": [
+      120371,
+      101737
+    ],
+    "phantom": [
+      113844,
+      24660
+    ],
+    "G2N_1": [
+      59156,
+      44190
+    ],
+    "roundup": [
+      4346,
+      56488
+    ],
+    "rattle": [
+      92209,
+      114540
+    ]
+  },
+  "ids": {
+    "water": [
+      "720575940612950568",
+      "720575940631898285",
+      "720575940606002609",
+      "720575940612579053",
+      "720575940622902535",
+      "720575940616177458",
+      "720575940660292225",
+      "720575940622486922",
+      "720575940613786774",
+      "720575940629852866",
+      "720575940625861168",
+      "720575940613996959",
+      "720575940617857694",
+      "720575940644965399",
+      "720575940625203504",
+      "720575940630553415",
+      "720575940635172191",
+      "720575940634796536"
+    ],
+    "sugar": [
+      "720575940624963786",
+      "720575940630233916",
+      "720575940637568838",
+      "720575940638202345",
+      "720575940617000768",
+      "720575940630797113",
+      "720575940632889389",
+      "720575940621754367",
+      "720575940621502051",
+      "720575940640649691",
+      "720575940639332736",
+      "720575940616885538",
+      "720575940639198653",
+      "720575940620900446",
+      "720575940617937543",
+      "720575940632425919",
+      "720575940633143833",
+      "720575940612670570",
+      "720575940628853239",
+      "720575940629176663",
+      "720575940611875570"
+    ],
+    "MN9": [
+      "720575940660219265"
+    ],
+    "usnea": [
+      "720575940641366517",
+      "720575940632648612"
+    ],
+    "phantom": [
+      "720575940637763135",
+      "720575940616103218"
+    ],
+    "G2N_1": [
+      "720575940623718380",
+      "720575940620874757"
+    ],
+    "roundup": [
+      "720575940607272649",
+      "720575940623211725"
+    ],
+    "rattle": [
+      "720575940630461660",
+      "720575940638103349"
+    ]
+  },
+  "aliases": {
+    "720575940632648612": [
+      "CB0008",
+      "left",
+      "gaba",
+      "0.4994584544145822",
+      "",
+      ""
+    ],
+    "720575940660219265": [
+      "CB0701",
+      "right",
+      "acetylcholine",
+      "0.4390765645416484",
+      "",
+      ""
+    ],
+    "720575940637763135": [
+      "CB0062",
+      "right",
+      "gaba",
+      "0.7072447402580054",
+      "",
+      ""
+    ],
+    "720575940616103218": [
+      "CB0062",
+      "left",
+      "gaba",
+      "0.751675538977829",
+      "",
+      ""
+    ],
+    "720575940638103349": [
+      "CB0499",
+      "left",
+      "acetylcholine",
+      "0.8022434128551338",
+      "",
+      ""
+    ],
+    "720575940630461660": [
+      "CB0499",
+      "right",
+      "acetylcholine",
+      "0.799417576657455",
+      "",
+      ""
+    ],
+    "720575940641366517": [
+      "CB0008",
+      "right",
+      "gaba",
+      "0.49470921698553555",
+      "",
+      ""
+    ],
+    "720575940623211725": [
+      "CB0553",
+      "left",
+      "acetylcholine",
+      "0.8975732606078811",
+      "",
+      ""
+    ],
+    "720575940607272649": [
+      "CB0553",
+      "right",
+      "acetylcholine",
+      "0.9324764788547699",
+      "",
+      ""
+    ],
+    "720575940617937543": [
+      "LB3b",
+      "left",
+      "acetylcholine",
+      "0.49850219658931033",
+      "",
+      ""
+    ],
+    "720575940612670570": [
+      "LB3c",
+      "left",
+      "acetylcholine",
+      "0.5788147610546769",
+      "",
+      ""
+    ],
+    "720575940629176663": [
+      "LB3b",
+      "left",
+      "acetylcholine",
+      "0.5856328416590961",
+      "",
+      ""
+    ],
+    "720575940632425919": [
+      "LB3d",
+      "left",
+      "acetylcholine",
+      "0.7122366039656187",
+      "",
+      ""
+    ],
+    "720575940630233916": [
+      "LB4b",
+      "left",
+      "acetylcholine",
+      "0.5531984663840286",
+      "",
+      ""
+    ],
+    "720575940621502051": [
+      "LB3c",
+      "left",
+      "acetylcholine",
+      "0.3885039877940543",
+      "",
+      ""
+    ],
+    "720575940620874757": [
+      "CB0616",
+      "left",
+      "acetylcholine",
+      "0.8648426847694114",
+      "",
+      ""
+    ],
+    "720575940633143833": [
+      "LB3d",
+      "left",
+      "acetylcholine",
+      "0.6150619325405469",
+      "",
+      ""
+    ],
+    "720575940616885538": [
+      "LB3c",
+      "left",
+      "acetylcholine",
+      "0.5174281997479576",
+      "",
+      ""
+    ],
+    "720575940612950568": [
+      "LB3c",
+      "left",
+      "acetylcholine",
+      "0.3848493521207581",
+      "",
+      ""
+    ],
+    "720575940623718380": [
+      "CB0616",
+      "right",
+      "acetylcholine",
+      "0.8777252402651047",
+      "",
+      ""
+    ],
+    "720575940639198653": [
+      "LB3c",
+      "left",
+      "acetylcholine",
+      "0.7043013325030385",
+      "",
+      ""
+    ],
+    "720575940624963786": [
+      "LB4b",
+      "left",
+      "acetylcholine",
+      "0.5624935110305522",
+      "",
+      ""
+    ],
+    "720575940628853239": [
+      "LB3c",
+      "left",
+      "acetylcholine",
+      "0.6925751770628855",
+      "",
+      ""
+    ],
+    "720575940638202345": [
+      "LB4b",
+      "left",
+      "acetylcholine",
+      "0.5505346525991083",
+      "",
+      ""
+    ],
+    "720575940660292225": [
+      "LB3a",
+      "left",
+      "acetylcholine",
+      "0.6725045236693434",
+      "",
+      ""
+    ],
+    "720575940622486922": [
+      "LB3c",
+      "left",
+      "acetylcholine",
+      "0.39094331382205555",
+      "",
+      ""
+    ],
+    "720575940635172191": [
+      "LB3c",
+      "left",
+      "acetylcholine",
+      "0.45161914792792696",
+      "",
+      ""
+    ],
+    "720575940632889389": [
+      "LB3d",
+      "left",
+      "acetylcholine",
+      "0.5014574001850858",
+      "",
+      ""
+    ],
+    "720575940644965399": [
+      "LB3a",
+      "left",
+      "acetylcholine",
+      "0.5353309794961997",
+      "",
+      ""
+    ],
+    "720575940617857694": [
+      "LB3a",
+      "left",
+      "acetylcholine",
+      "0.5975452519831047",
+      "",
+      ""
+    ],
+    "720575940639332736": [
+      "LB3c",
+      "left",
+      "acetylcholine",
+      "0.3361322075901598",
+      "",
+      ""
+    ],
+    "720575940625861168": [
+      "LB3c",
+      "left",
+      "acetylcholine",
+      "0.57281109586106",
+      "",
+      ""
+    ],
+    "720575940613996959": [
+      "LB3a",
+      "left",
+      "acetylcholine",
+      "0.4424536283835921",
+      "",
+      ""
+    ],
+    "720575940622902535": [
+      "LB3a",
+      "left",
+      "acetylcholine",
+      "0.5114544067494995",
+      "",
+      ""
+    ],
+    "720575940640649691": [
+      "LB3c",
+      "left",
+      "acetylcholine",
+      "0.43774481466981935",
+      "",
+      ""
+    ],
+    "720575940621754367": [
+      "LB3c",
+      "left",
+      "acetylcholine",
+      "0.34517470000003353",
+      "",
+      ""
+    ],
+    "720575940616177458": [
+      "LB3a",
+      "left",
+      "acetylcholine",
+      "0.4322836121527712",
+      "",
+      ""
+    ],
+    "720575940630797113": [
+      "LB3d",
+      "left",
+      "acetylcholine",
+      "0.33939217229453217",
+      "",
+      ""
+    ],
+    "720575940631898285": [
+      "LB3a",
+      "left",
+      "acetylcholine",
+      "0.5684691874592578",
+      "",
+      ""
+    ],
+    "720575940625203504": [
+      "LB3a",
+      "left",
+      "acetylcholine",
+      "0.5050044252247358",
+      "",
+      ""
+    ],
+    "720575940629852866": [
+      "LB3c",
+      "left",
+      "acetylcholine",
+      "0.4670001114086823",
+      "",
+      ""
+    ],
+    "720575940611875570": [
+      "LB3d",
+      "left",
+      "acetylcholine",
+      "0.6204716141343772",
+      "",
+      ""
+    ],
+    "720575940634796536": [
+      "LB3a",
+      "left",
+      "acetylcholine",
+      "0.37514103731972936",
+      "",
+      ""
+    ],
+    "720575940612579053": [
+      "LB3c",
+      "left",
+      "acetylcholine",
+      "0.4489946468045461",
+      "",
+      ""
+    ],
+    "720575940613786774": [
+      "LB3a",
+      "left",
+      "acetylcholine",
+      "0.49156155823008146",
+      "",
+      ""
+    ],
+    "720575940606002609": [
+      "LB3c",
+      "left",
+      "acetylcholine",
+      "0.5538469674246277",
+      "",
+      ""
+    ],
+    "720575940630553415": [
+      "LB3a",
+      "left",
+      "acetylcholine",
+      "0.5732836282887136",
+      "",
+      ""
+    ],
+    "720575940617000768": [
+      "LB3c",
+      "left",
+      "acetylcholine",
+      "0.43337288414758784",
+      "",
+      ""
+    ],
+    "720575940637568838": [
+      "LB4b",
+      "left",
+      "acetylcholine",
+      "0.48338731477409547",
+      "",
+      ""
+    ]
+  },
+  "doses": [
+    20,
+    40,
+    60,
+    80,
+    100,
+    120,
+    140,
+    160,
+    180,
+    200,
+    220,
+    240,
+    260
+  ],
+  "curves": {
+    "720575940635172191": {
+      "name": "water_l_17",
+      "hz": [
+        20.6333333333333,
+        38.8666666666666,
+        58.0,
+        80.0666666666666,
+        97.2666666666666,
+        117.7,
+        139.566666666666,
+        160.133333333333,
+        174.933333333333,
+        193.7,
+        212.833333333333,
+        234.433333333333,
+        260.266666666666
+      ]
+    },
+    "720575940631898285": {
+      "name": "water_l_7",
+      "hz": [
+        20.4666666666666,
+        40.9,
+        60.2666666666666,
+        80.4333333333333,
+        97.9,
+        115.5,
+        138.233333333333,
+        157.133333333333,
+        174.5,
+        195.666666666666,
+        215.566666666666,
+        238.8,
+        257.033333333333
+      ]
+    },
+    "720575940612950568": {
+      "name": "water_l_14",
+      "hz": [
+        18.3666666666666,
+        38.1333333333333,
+        57.1666666666666,
+        79.0,
+        99.5333333333333,
+        116.233333333333,
+        139.133333333333,
+        157.766666666666,
+        178.533333333333,
+        199.133333333333,
+        217.3,
+        231.733333333333,
+        256.6
+      ]
+    },
+    "720575940644965399": {
+      "name": "water_l_2",
+      "hz": [
+        20.5333333333333,
+        39.9,
+        59.6,
+        81.5,
+        95.2,
+        119.533333333333,
+        136.633333333333,
+        158.3,
+        178.666666666666,
+        202.233333333333,
+        217.666666666666,
+        231.833333333333,
+        256.4
+      ]
+    },
+    "720575940625861168": {
+      "name": "water_l_5",
+      "hz": [
+        22.1666666666666,
+        40.8666666666666,
+        62.4333333333333,
+        80.1666666666666,
+        99.5,
+        120.5,
+        138.833333333333,
+        155.033333333333,
+        180.266666666666,
+        196.333333333333,
+        215.166666666666,
+        233.7,
+        255.9
+      ]
+    },
+    "720575940660292225": {
+      "name": "water_l_10",
+      "hz": [
+        20.1666666666666,
+        38.5666666666666,
+        60.8,
+        75.5666666666666,
+        101.366666666666,
+        121.466666666666,
+        139.333333333333,
+        155.333333333333,
+        174.833333333333,
+        194.933333333333,
+        216.8,
+        234.666666666666,
+        255.1
+      ]
+    },
+    "720575940634796536": {
+      "name": "water_l_15",
+      "hz": [
+        19.6,
+        39.9,
+        60.2333333333333,
+        79.7666666666666,
+        98.1666666666666,
+        120.033333333333,
+        142.5,
+        153.766666666666,
+        175.0,
+        204.6,
+        215.033333333333,
+        237.233333333333,
+        254.933333333333
+      ]
+    },
+    "720575940617857694": {
+      "name": "water_l_9",
+      "hz": [
+        21.4666666666666,
+        40.3666666666666,
+        59.7666666666666,
+        79.5333333333333,
+        98.8,
+        117.966666666666,
+        137.266666666666,
+        157.7,
+        179.933333333333,
+        197.0,
+        215.5,
+        233.166666666666,
+        254.766666666666
+      ]
+    },
+    "720575940616177458": {
+      "name": "water_l_3",
+      "hz": [
+        18.1333333333333,
+        40.0333333333333,
+        60.2666666666666,
+        80.0333333333333,
+        100.333333333333,
+        119.3,
+        136.0,
+        163.1,
+        175.4,
+        197.966666666666,
+        214.566666666666,
+        234.0,
+        254.333333333333
+      ]
+    },
+    "720575940622486922": {
+      "name": "water_l_12",
+      "hz": [
+        21.0,
+        39.1,
+        59.9,
+        77.8666666666666,
+        99.3333333333333,
+        120.066666666666,
+        140.133333333333,
+        159.7,
+        178.5,
+        194.0,
+        217.0,
+        238.566666666666,
+        254.266666666666
+      ]
+    },
+    "720575940613786774": {
+      "name": "water_l_8",
+      "hz": [
+        19.2,
+        39.0,
+        60.0333333333333,
+        81.6666666666666,
+        96.8666666666666,
+        118.8,
+        137.733333333333,
+        153.466666666666,
+        174.566666666666,
+        199.966666666666,
+        215.733333333333,
+        229.833333333333,
+        253.2
+      ]
+    },
+    "720575940625203504": {
+      "name": "water_l_11",
+      "hz": [
+        21.2,
+        38.3333333333333,
+        59.6,
+        78.9,
+        99.6,
+        117.4,
+        139.6,
+        162.866666666666,
+        178.133333333333,
+        197.266666666666,
+        212.3,
+        236.9,
+        252.866666666666
+      ]
+    },
+    "720575940613996959": {
+      "name": "water_l_6",
+      "hz": [
+        20.1666666666666,
+        41.5333333333333,
+        59.3,
+        80.9333333333333,
+        99.0,
+        117.966666666666,
+        140.833333333333,
+        158.166666666666,
+        177.466666666666,
+        194.433333333333,
+        210.966666666666,
+        231.933333333333,
+        252.833333333333
+      ]
+    },
+    "720575940612579053": {
+      "name": "water_l_13",
+      "hz": [
+        20.7,
+        40.7,
+        58.5,
+        78.0666666666666,
+        97.6333333333333,
+        114.133333333333,
+        138.7,
+        157.8,
+        176.1,
+        195.9,
+        210.533333333333,
+        233.766666666666,
+        252.233333333333
+      ]
+    },
+    "720575940606002609": {
+      "name": "water_l_4",
+      "hz": [
+        20.3,
+        40.5333333333333,
+        60.1,
+        80.0333333333333,
+        99.6,
+        116.133333333333,
+        137.7,
+        153.333333333333,
+        179.366666666666,
+        197.266666666666,
+        213.833333333333,
+        234.966666666666,
+        251.8
+      ]
+    },
+    "720575940629852866": {
+      "name": "water_l_16",
+      "hz": [
+        19.6333333333333,
+        40.0666666666666,
+        62.1666666666666,
+        80.0333333333333,
+        98.0,
+        121.266666666666,
+        140.1,
+        153.633333333333,
+        175.733333333333,
+        196.266666666666,
+        216.9,
+        232.633333333333,
+        250.133333333333
+      ]
+    },
+    "720575940622902535": {
+      "name": "water_l_1",
+      "hz": [
+        20.3666666666666,
+        38.2,
+        59.9333333333333,
+        79.6666666666666,
+        95.7666666666666,
+        119.2,
+        139.5,
+        155.1,
+        179.6,
+        193.8,
+        216.9,
+        233.566666666666,
+        249.8
+      ]
+    },
+    "720575940630553415": {
+      "name": "water_l_0",
+      "hz": [
+        21.4666666666666,
+        39.1,
+        59.6333333333333,
+        80.8333333333333,
+        98.4333333333333,
+        118.4,
+        136.2,
+        159.2,
+        175.4,
+        198.666666666666,
+        208.1,
+        235.533333333333,
+        247.566666666666
+      ]
+    },
+    "720575940616103218": {
+      "name": "phantom_l",
+      "hz": [
+        17.7,
+        46.9666666666666,
+        67.5,
+        82.6666666666666,
+        94.0333333333333,
+        104.1,
+        112.8,
+        120.466666666666,
+        127.033333333333,
+        133.166666666666,
+        138.3,
+        143.6,
+        148.166666666666
+      ]
+    },
+    "720575940632648612": {
+      "name": "usnea_l",
+      "hz": [
+        2.96666666666666,
+        29.1,
+        49.9333333333333,
+        64.0333333333333,
+        74.5,
+        83.6333333333333,
+        91.6,
+        98.5333333333333,
+        104.433333333333,
+        110.0,
+        114.4,
+        119.1,
+        123.566666666666
+      ]
+    },
+    "720575940641366517": {
+      "name": "usnea_r",
+      "hz": [
+        1.73333333333333,
+        24.6,
+        43.2666666666666,
+        56.6,
+        66.7666666666666,
+        75.5666666666666,
+        83.1,
+        89.8333333333333,
+        95.8,
+        101.3,
+        105.4,
+        110.133333333333,
+        114.366666666666
+      ]
+    },
+    "720575940637763135": {
+      "name": "phantom_r",
+      "hz": [
+        0.0,
+        0.0,
+        4.26666666666666,
+        15.6333333333333,
+        24.2666666666666,
+        31.5,
+        37.5333333333333,
+        42.7333333333333,
+        46.6,
+        50.5333333333333,
+        53.6666666666666,
+        57.0,
+        60.1
+      ]
+    },
+    "720575940660219265": {
+      "name": "MN9_r",
+      "hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0333333333333333,
+        0.1,
+        3.43333333333333,
+        10.0333333333333,
+        20.7666666666666,
+        30.7333333333333,
+        38.3666666666666,
+        47.7666666666666,
+        50.3
+      ]
+    },
+    "720575940638103349": {
+      "name": "rattle_l",
+      "hz": [
+        0.0,
+        0.0,
+        0.0333333333333333,
+        1.26666666666666,
+        6.26666666666666,
+        13.4,
+        20.5,
+        25.8,
+        29.9,
+        33.6666666666666,
+        36.7333333333333,
+        39.2,
+        42.1333333333333
+      ]
+    },
+    "720575940620874757": {
+      "name": "G2N_1_l",
+      "hz": [
+        0.0,
+        0.0,
+        0.166666666666666,
+        1.66666666666666,
+        5.23333333333333,
+        9.56666666666666,
+        15.5,
+        19.7,
+        24.1333333333333,
+        27.8333333333333,
+        31.5,
+        34.8333333333333,
+        38.7666666666666
+      ]
+    },
+    "720575940623211725": {
+      "name": "roundup_l",
+      "hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0333333333333333,
+        0.1,
+        3.0,
+        8.63333333333333,
+        16.5333333333333,
+        23.6333333333333,
+        29.0666666666666,
+        34.7333333333333,
+        38.6666666666666
+      ]
+    },
+    "720575940607272649": {
+      "name": "roundup_r",
+      "hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.233333333333333,
+        1.13333333333333,
+        3.43333333333333,
+        6.53333333333333,
+        9.26666666666666,
+        13.6666666666666,
+        16.7
+      ]
+    },
+    "720575940639198653": {
+      "name": "sugar_l_12",
+      "hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.133333333333333,
+        1.33333333333333,
+        3.06666666666666,
+        5.3,
+        7.4,
+        9.03333333333333,
+        10.8333333333333,
+        12.7666666666666,
+        14.0666666666666,
+        15.8666666666666
+      ]
+    },
+    "720575940620900446": {
+      "name": "sugar_l_13",
+      "hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.2,
+        0.1,
+        0.3,
+        0.5,
+        1.0,
+        1.86666666666666,
+        3.0
+      ]
+    },
+    "720575940628853239": {
+      "name": "sugar_l_18",
+      "hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0333333333333333,
+        0.0,
+        0.0333333333333333,
+        0.0333333333333333,
+        0.166666666666666
+      ]
+    }
+  }
+}

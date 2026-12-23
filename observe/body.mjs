@@ -3,6 +3,7 @@ import * as T from '../node_modules/three/build/three.module.js'
 import {createFlyAppearance} from '../fly-brain/src/fly-appearance.js'
 const {min,max,cos,sin,PI}=Math
 const axisQ=new T.Quaternion()
+const transverse=new T.Vector3(1,0,0)
 const mix=(a,b,t)=>a+(b-a)*t
 export function anatomy(data,buffer,lod){
  const skin=createFlyAppearance(data,buffer)
@@ -41,7 +42,8 @@ export function anatomy(data,buffer,lod){
     obj.position.fromArray(pos)
     const q=new T.Quaternion(quat[1],quat[2],quat[3],quat[0])
     const degrees=axes.map(([id,vector,range,adr,rest])=>joints[id]={angle:0,axis:new T.Vector3(...vector),physical:new T.Vector3(...data.physicsAxes[id]),adr,range,rest})
-    bones.push({obj,q,degrees})
+    const lobe=name==='labrum_left'?0:name==='labrum_right'?1:-1
+    bones.push({obj,q,degrees,lobe})
   }
   const gait=data.gait,stroke=data.stroke
   const fold=[1.5,.7,-1]
@@ -164,8 +166,9 @@ export function anatomy(data,buffer,lod){
     joints.labrum_right.angle=mouth.labrum_right
     joints.haustellum.angle=mouth.haustellum
     joints.head_abduct.angle=mouth.head_abduct
-    for(const {obj,q,degrees} of bones){
+    for(const {obj,q,degrees,lobe} of bones){
       obj.quaternion.copy(q)
+      if(a.lipPitch&&lobe>=0)obj.quaternion.premultiply(axisQ.setFromAxisAngle(transverse,a.lipPitch[lobe]))
       for(const j of degrees)obj.quaternion.multiply(axisQ.setFromAxisAngle(j.axis,max(j.range[0],min(j.range[1],j.angle))))
     }
     const root=rootPose(a)

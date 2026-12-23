@@ -5,11 +5,13 @@ const { max, min, atan2, sin, cos } = Math
 const V = (p) => new Vector3(...p)
 const bones = Object.entries(tissue.joints).map(([name, [parent, pos, [w, x, y, z], channels]]) => ({
   name,
+  lobe: name === 'labrum_left' ? 0 : name === 'labrum_right' ? 1 : -1,
   parent,
   delta: V(pos.map((v) => 10 * v)),
   rot: new Quaternion(x, y, z, w),
   channels: channels.map(([key, id, [lo, hi]]) => ({ key, axis: V(id), lo, hi })),
 }))
+const axis = new Vector3(1, 0, 0)
 export const ends = tissue.ends.map((v) => ({ ...v, points: v.points.map(V) }))
 import { decode, rootPose } from './motion.mjs'
 export const parameters = decode
@@ -30,7 +32,10 @@ export function placeMouth(p, rig = build(), angles = parameters(p)) {
     const a = rig[v.name],
       b = rig[v.parent]
     a.x.copy(v.delta).applyQuaternion(b.q).add(b.x)
-    a.q.multiplyQuaternions(b.q, v.rot)
+    if (p.lipPitch && v.lobe >= 0) {
+      rig.temp.setFromAxisAngle(axis, p.lipPitch[v.lobe])
+      a.q.multiplyQuaternions(b.q, rig.temp).multiply(v.rot)
+    } else a.q.multiplyQuaternions(b.q, v.rot)
     for (const { key, axis, lo, hi } of v.channels) {
       const r = max(lo, min(hi, angles[key] ?? 0))
       a.q.multiply(rig.temp.setFromAxisAngle(axis, r))

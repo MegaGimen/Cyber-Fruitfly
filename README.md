@@ -10,6 +10,8 @@
 
 [复眼果园的 75 分钟](results/unified/radial/LIFE.md)从同一对成虫开始。第 4 分 1.27 秒接合，25 分 55.48 秒分离，63 分 3.54 秒排出一枚受精卵。观察结束时双亲仍存活。雄蝇在第 70 至 80 秒之间起落一次，雌蝇没有起飞，两只都没有吞水或进食。求偶仍有局部神经模型参与。
 
+**神经回路复核**　[同样的感觉输入，换一张图还会吞咽吗](results/unified/meniscus/RECRUITMENT.md) · [真实饮水实验和模型为什么不同](results/unified/dew/README.md) · [唇瓣关节的动作测量](results/unified/bristle/README.md) · [饥饿和雄性攻击的共同入口](results/unified/mushroom/README.md)。这些实验证据与[历史生存成绩](SURVIVAL.md)分开记录。
+
 ### 早期版本的对应实验
 
 [27 场景版留存的受精卵](https://megagimen.github.io/Cyber-Fruitfly/contact.html?scene=deposited) · [开阔地，饱足](https://megagimen.github.io/Cyber-Fruitfly/contact.html?scene=openFed) · [双亲和子代记录](results/unified/contact/LIFE.md)
