@@ -1,0 +1,962 @@
+[
+  {
+    "angle": 0.4,
+    "initial": 0.64,
+    "arm": "prior",
+    "seed": 32653,
+    "near": true,
+    "firstFoot": 10,
+    "firstLip": 90,
+    "firstDrink": 170,
+    "pharynx": 0,
+    "waterNL": 14.000586111381715,
+    "end": [
+      0.9943075477155041,
+      0.3843750977285939,
+      0
+    ],
+    "distance": 1.0660699950624792,
+    "restored": false,
+    "hash": "427914dc5cd3ca6403ca76986a29be20fb263cab671d32456cf6e64e35cdfcc5"
+  },
+  {
+    "angle": 0.4,
+    "initial": 0.64,
+    "arm": "current",
+    "seed": 32653,
+    "near": true,
+    "firstFoot": 10,
+    "firstLip": 90,
+    "firstDrink": 170,
+    "pharynx": 0.7643324320886042,
+    "waterNL": 14.004161840540506,
+    "end": [
+      0.9983734339196451,
+      0.3855347382525581,
+      0
+    ],
+    "distance": 1.0702845224589002,
+    "restored": true,
+    "hash": "12c24beb0b9c1924073520af21c8a771da0a2d2f554ba244c1ac18fef95854fd"
+  },
+  {
+    "angle": 0.4,
+    "initial": 0.64,
+    "arm": "antennae",
+    "seed": 32653,
+    "near": true,
+    "firstFoot": 10,
+    "firstLip": 90,
+    "firstDrink": 170,
+    "pharynx": 0,
+    "waterNL": 14.000586110062454,
+    "end": [
+      0.9983734339196451,
+      0.3855347382525581,
+      0
+    ],
+    "distance": 1.0702845224589002,
+    "restored": false,
+    "hash": "3e2a782e894563208b27531e8597295cc255ae7efc5b535b452c28cac89e7e4e"
+  },
+  {
+    "angle": 0.4,
+    "initial": 0.64,
+    "arm": "pump",
+    "seed": 32653,
+    "near": true,
+    "firstFoot": 10,
+    "firstLip": 90,
+    "firstDrink": 170,
+    "pharynx": 0.7643324321353302,
+    "waterNL": 14.004161841860714,
+    "end": [
+      0.9943075477155041,
+      0.3843750977285939,
+      0
+    ],
+    "distance": 1.0660699950624792,
+    "restored": false,
+    "hash": "8bc7f09e6f42a2777be1b113f959a82e8e9cfd91fba0b2cecfbe79774e403b1d"
+  },
+  {
+    "angle": 0.4,
+    "initial": 0.64,
+    "arm": "noIR",
+    "seed": 32653,
+    "near": true,
+    "firstFoot": 10,
+    "firstLip": 90,
+    "firstDrink": 170,
+    "pharynx": 0.7643324325064977,
+    "waterNL": 14.004161855389523,
+    "end": [
+      0.957783426486208,
+      0.373563408259844,
+      0
+    ],
+    "distance": 1.0280878917784961,
+    "restored": false,
+    "hash": "2521e8c3b673a6fbe7a647190c553c40133463f199e029081ab5250c6e631025"
+  },
+  {
+    "angle": 0.4,
+    "initial": 0.64,
+    "arm": "noWaterTaste",
+    "seed": 32653,
+    "near": true,
+    "firstFoot": 10,
+    "firstLip": 90,
+    "firstDrink": null,
+    "pharynx": 0,
+    "waterNL": 0,
+    "end": [
+      1.04981016452136,
+      0.40455173536981864,
+      0
+    ],
+    "distance": 1.1251236586695021,
+    "restored": false,
+    "hash": "bb29f5b7039fa046c4bb60e18587c9fe16984d185af5a611f7d7ca49dc2f2a47"
+  },
+  {
+    "angle": -0.4,
+    "initial": 0.64,
+    "arm": "prior",
+    "seed": 58619,
+    "near": true,
+    "firstFoot": 10,
+    "firstLip": 90,
+    "firstDrink": 170,
+    "pharynx": 0,
+    "waterNL": 14.000586998698163,
+    "end": [
+      0.9789844395486468,
+      -0.44819811439650864,
+      0
+    ],
+    "distance": 1.0767641185273,
+    "restored": false,
+    "hash": "0d103a71e034f4668b2bac8332060c503e4b9902b957b88644b9266b829522df"
+  },
+  {
+    "angle": -0.4,
+    "initial": 0.64,
+    "arm": "current",
+    "seed": 58619,
+    "near": true,
+    "firstFoot": 10,
+    "firstLip": 90,
+    "firstDrink": 170,
+    "pharynx": 0.7643324453191453,
+    "waterNL": 14.004162729877214,
+    "end": [
+      0.9791072004871875,
+      -0.44816259380126333,
+      0
+    ],
+    "distance": 1.0768604826968011,
+    "restored": true,
+    "hash": "2419462ecf08c2794b2862ef50b7c0128d0549a57e1b481fe90669b9955847d4"
+  },
+  {
+    "angle": -0.4,
+    "initial": 0.64,
+    "arm": "antennae",
+    "seed": 58619,
+    "near": true,
+    "firstFoot": 10,
+    "firstLip": 90,
+    "firstDrink": 170,
+    "pharynx": 0,
+    "waterNL": 14.000586998792333,
+    "end": [
+      0.9791072004871875,
+      -0.44816259380126333,
+      0
+    ],
+    "distance": 1.0768604826968011,
+    "restored": false,
+    "hash": "c040a54a6f994a8fadae5c456858fa26f5228acf0ec30599a5d8acdd96ac5ab6"
+  },
+  {
+    "angle": -0.4,
+    "initial": 0.64,
+    "arm": "pump",
+    "seed": 58619,
+    "near": true,
+    "firstFoot": 10,
+    "firstLip": 90,
+    "firstDrink": 170,
+    "pharynx": 0.76433244532613,
+    "waterNL": 14.004162729783003,
+    "end": [
+      0.9789844395486468,
+      -0.44819811439650864,
+      0
+    ],
+    "distance": 1.0767641185273,
+    "restored": false,
+    "hash": "d5c650249e7b93a3dd05c17792e45ec45defdb3d40617ad5fccdf929bf2fc44c"
+  },
+  {
+    "angle": -0.4,
+    "initial": 0.64,
+    "arm": "noIR",
+    "seed": 58619,
+    "near": true,
+    "firstFoot": 10,
+    "firstLip": 90,
+    "firstDrink": 170,
+    "pharynx": 0.7643324453566585,
+    "waterNL": 14.004162729220088,
+    "end": [
+      0.9779987904268197,
+      -0.4481696687855287,
+      0
+    ],
+    "distance": 1.075858376501463,
+    "restored": false,
+    "hash": "ce4b7bf525ef19858583b57323d840cfae64df9a6dfdd2d3a3c968fcb1dbe364"
+  },
+  {
+    "angle": -0.4,
+    "initial": 0.64,
+    "arm": "noWaterTaste",
+    "seed": 58619,
+    "near": true,
+    "firstFoot": 10,
+    "firstLip": 90,
+    "firstDrink": null,
+    "pharynx": 0,
+    "waterNL": 0,
+    "end": [
+      1.028938145855756,
+      -0.4723755235278148,
+      0
+    ],
+    "distance": 1.1322595444192083,
+    "restored": false,
+    "hash": "15c701128f0b8c14ab21fa7d57e6c15954bb0ba88fcb63be49f64cdaaca1bc57"
+  },
+  {
+    "angle": 0.4,
+    "initial": 0.94,
+    "arm": "prior",
+    "seed": 32653,
+    "near": true,
+    "firstFoot": 10,
+    "firstLip": null,
+    "firstDrink": null,
+    "pharynx": 0,
+    "waterNL": 0,
+    "end": [
+      1.0965985846252264,
+      20.879735517674277,
+      0
+    ],
+    "distance": 26.835453149274535,
+    "restored": false,
+    "hash": "a93c87bf07cd81f2ec343ea6811620766efc5419478e4d3d4069c67ec1af49a4"
+  },
+  {
+    "angle": 0.4,
+    "initial": 0.94,
+    "arm": "current",
+    "seed": 32653,
+    "near": true,
+    "firstFoot": 10,
+    "firstLip": null,
+    "firstDrink": null,
+    "pharynx": 0,
+    "waterNL": 0,
+    "end": [
+      -3.2849845925837418,
+      17.014554420538417,
+      0
+    ],
+    "distance": 26.452818610980394,
+    "restored": false,
+    "hash": "de0ded4b36e170a12a3a85fa51177ae5f44d1c8287a460058a32761e0fdba0d5"
+  },
+  {
+    "angle": 0.4,
+    "initial": 0.94,
+    "arm": "antennae",
+    "seed": 32653,
+    "near": true,
+    "firstFoot": 10,
+    "firstLip": null,
+    "firstDrink": null,
+    "pharynx": 0,
+    "waterNL": 0,
+    "end": [
+      -3.2849845925837418,
+      17.014554420538417,
+      0
+    ],
+    "distance": 26.452818610980394,
+    "restored": false,
+    "hash": "de0ded4b36e170a12a3a85fa51177ae5f44d1c8287a460058a32761e0fdba0d5"
+  },
+  {
+    "angle": 0.4,
+    "initial": 0.94,
+    "arm": "pump",
+    "seed": 32653,
+    "near": true,
+    "firstFoot": 10,
+    "firstLip": null,
+    "firstDrink": null,
+    "pharynx": 0,
+    "waterNL": 0,
+    "end": [
+      1.0965985846252264,
+      20.879735517674277,
+      0
+    ],
+    "distance": 26.835453149274535,
+    "restored": false,
+    "hash": "a93c87bf07cd81f2ec343ea6811620766efc5419478e4d3d4069c67ec1af49a4"
+  },
+  {
+    "angle": 0.4,
+    "initial": 0.94,
+    "arm": "noIR",
+    "seed": 32653,
+    "near": true,
+    "firstFoot": 10,
+    "firstLip": null,
+    "firstDrink": null,
+    "pharynx": 0,
+    "waterNL": 0,
+    "end": [
+      -4.08076668066598,
+      15.859729627376861,
+      0
+    ],
+    "distance": 26.381859542876672,
+    "restored": false,
+    "hash": "a2416a120029ecabf3772eefbab30d31c5a35d5d59169ae14344687066df63f6"
+  },
+  {
+    "angle": 0.4,
+    "initial": 0.94,
+    "arm": "noWaterTaste",
+    "seed": 32653,
+    "near": true,
+    "firstFoot": 10,
+    "firstLip": null,
+    "firstDrink": null,
+    "pharynx": 0,
+    "waterNL": 0,
+    "end": [
+      -3.2849845925837418,
+      17.014554420538417,
+      0
+    ],
+    "distance": 26.452818610980394,
+    "restored": false,
+    "hash": "de0ded4b36e170a12a3a85fa51177ae5f44d1c8287a460058a32761e0fdba0d5"
+  },
+  {
+    "angle": -0.4,
+    "initial": 0.94,
+    "arm": "prior",
+    "seed": 58619,
+    "near": true,
+    "firstFoot": 10,
+    "firstLip": null,
+    "firstDrink": null,
+    "pharynx": 0,
+    "waterNL": 0,
+    "end": [
+      21.075554388489905,
+      -5.716206924716197,
+      0
+    ],
+    "distance": 23.51821761621001,
+    "restored": false,
+    "hash": "efb76d3bda8fd496a83f91adb6385d914f13d356f61ec13c41f4b458369a1856"
+  },
+  {
+    "angle": -0.4,
+    "initial": 0.94,
+    "arm": "current",
+    "seed": 58619,
+    "near": true,
+    "firstFoot": 10,
+    "firstLip": null,
+    "firstDrink": null,
+    "pharynx": 0,
+    "waterNL": 0,
+    "end": [
+      21.797673534065876,
+      -4.2587855214251045,
+      0
+    ],
+    "distance": 23.99256174402813,
+    "restored": false,
+    "hash": "d9cb61803ac287223e95c5e0ed62b32ba4ff8d3a8531c39ab35b6146175fc15e"
+  },
+  {
+    "angle": -0.4,
+    "initial": 0.94,
+    "arm": "antennae",
+    "seed": 58619,
+    "near": true,
+    "firstFoot": 10,
+    "firstLip": null,
+    "firstDrink": null,
+    "pharynx": 0,
+    "waterNL": 0,
+    "end": [
+      21.797673534065876,
+      -4.2587855214251045,
+      0
+    ],
+    "distance": 23.99256174402813,
+    "restored": false,
+    "hash": "d9cb61803ac287223e95c5e0ed62b32ba4ff8d3a8531c39ab35b6146175fc15e"
+  },
+  {
+    "angle": -0.4,
+    "initial": 0.94,
+    "arm": "pump",
+    "seed": 58619,
+    "near": true,
+    "firstFoot": 10,
+    "firstLip": null,
+    "firstDrink": null,
+    "pharynx": 0,
+    "waterNL": 0,
+    "end": [
+      21.075554388489905,
+      -5.716206924716197,
+      0
+    ],
+    "distance": 23.51821761621001,
+    "restored": false,
+    "hash": "efb76d3bda8fd496a83f91adb6385d914f13d356f61ec13c41f4b458369a1856"
+  },
+  {
+    "angle": -0.4,
+    "initial": 0.94,
+    "arm": "noIR",
+    "seed": 58619,
+    "near": true,
+    "firstFoot": 10,
+    "firstLip": null,
+    "firstDrink": null,
+    "pharynx": 0,
+    "waterNL": 0,
+    "end": [
+      21.792608045269827,
+      -4.08311196262208,
+      0
+    ],
+    "distance": 23.97423471493115,
+    "restored": false,
+    "hash": "0060765284f208dea887ea4e104d775d61dd983c0d2b4e76034f6f2191e83cf6"
+  },
+  {
+    "angle": -0.4,
+    "initial": 0.94,
+    "arm": "noWaterTaste",
+    "seed": 58619,
+    "near": true,
+    "firstFoot": 10,
+    "firstLip": null,
+    "firstDrink": null,
+    "pharynx": 0,
+    "waterNL": 0,
+    "end": [
+      21.797673534065876,
+      -4.2587855214251045,
+      0
+    ],
+    "distance": 23.99256174402813,
+    "restored": false,
+    "hash": "d9cb61803ac287223e95c5e0ed62b32ba4ff8d3a8531c39ab35b6146175fc15e"
+  },
+  {
+    "angle": 0.4,
+    "initial": 0.64,
+    "arm": "prior",
+    "seed": 32653,
+    "near": false,
+    "firstFoot": 1160,
+    "firstLip": 1280,
+    "firstDrink": 1360,
+    "pharynx": 0,
+    "waterNL": 49.65769309587069,
+    "end": [
+      10.179022569418022,
+      1.7760205520144634,
+      0
+    ],
+    "distance": 11.59632954481781,
+    "restored": false,
+    "hash": "12e35d0f8f4a88f20158dc9d75bc0be69629df6c5f36449e7b07c8aff823b9d7"
+  },
+  {
+    "angle": 0.4,
+    "initial": 0.64,
+    "arm": "current",
+    "seed": 32653,
+    "near": false,
+    "firstFoot": 1070,
+    "firstLip": 1200,
+    "firstDrink": 1280,
+    "pharynx": 0.7643303231974865,
+    "waterNL": 49.7913812428775,
+    "end": [
+      9.817272476734995,
+      1.2858532638430367,
+      0
+    ],
+    "distance": 10.828865374193107,
+    "restored": false,
+    "hash": "7d9eb5737288d486dfd7fcce845d4e5cbaa26ef80107828ddba08477b111c231"
+  },
+  {
+    "angle": 0.4,
+    "initial": 0.64,
+    "arm": "antennae",
+    "seed": 32653,
+    "near": false,
+    "firstFoot": 1070,
+    "firstLip": 1200,
+    "firstDrink": 1280,
+    "pharynx": 0,
+    "waterNL": 49.77881864155122,
+    "end": [
+      9.817272476734995,
+      1.2858532638430367,
+      0
+    ],
+    "distance": 10.828865374193107,
+    "restored": false,
+    "hash": "05d435d4cfacef90b9d9824b8e64bda46b9923c489d2af3d8c9c1f6934084392"
+  },
+  {
+    "angle": 0.4,
+    "initial": 0.64,
+    "arm": "pump",
+    "seed": 32653,
+    "near": false,
+    "firstFoot": 1160,
+    "firstLip": 1280,
+    "firstDrink": 1360,
+    "pharynx": 0.7654692446181934,
+    "waterNL": 49.67026294820669,
+    "end": [
+      10.179022569418022,
+      1.7760205520144634,
+      0
+    ],
+    "distance": 11.59632954481781,
+    "restored": false,
+    "hash": "b5fc802bc35cb18f61acdf44aa4d9e91e84cff6b15e50c017a9f9c8b777a168a"
+  },
+  {
+    "angle": 0.4,
+    "initial": 0.64,
+    "arm": "noIR",
+    "seed": 32653,
+    "near": false,
+    "firstFoot": null,
+    "firstLip": null,
+    "firstDrink": null,
+    "pharynx": 0,
+    "waterNL": 0,
+    "end": [
+      -7.628655808520276,
+      16.526778640012896,
+      2.959056183523892
+    ],
+    "distance": 236.63864122004,
+    "restored": false,
+    "hash": "896f492a9cac2a8677aac7549dfa3dd317d1d94d8f226dca01ded3156565bcbb"
+  },
+  {
+    "angle": 0.4,
+    "initial": 0.64,
+    "arm": "noWaterTaste",
+    "seed": 32653,
+    "near": false,
+    "firstFoot": 1070,
+    "firstLip": 1200,
+    "firstDrink": null,
+    "pharynx": 0,
+    "waterNL": 0,
+    "end": [
+      9.87730855528231,
+      1.263304911394928,
+      0
+    ],
+    "distance": 10.89295790423391,
+    "restored": false,
+    "hash": "62286fa017fab6c9861833ec93382b36d50e0c9ef56783129a1e4695594f036b"
+  },
+  {
+    "angle": -0.4,
+    "initial": 0.64,
+    "arm": "prior",
+    "seed": 58619,
+    "near": false,
+    "firstFoot": 1010,
+    "firstLip": 1110,
+    "firstDrink": 1190,
+    "pharynx": 0,
+    "waterNL": 50.27251674482197,
+    "end": [
+      10.030738101534004,
+      -1.4176948513124874,
+      0
+    ],
+    "distance": 10.674431059719918,
+    "restored": false,
+    "hash": "a3304fbc443768061e48c5b742e231989c68c853b4ee82b8cfde0bb88a8fa95c"
+  },
+  {
+    "angle": -0.4,
+    "initial": 0.64,
+    "arm": "current",
+    "seed": 58619,
+    "near": false,
+    "firstFoot": 1000,
+    "firstLip": 1080,
+    "firstDrink": 1160,
+    "pharynx": 0.7644380543715945,
+    "waterNL": 50.39004209680191,
+    "end": [
+      9.895486255613214,
+      -1.070327187129266,
+      0
+    ],
+    "distance": 10.415572005192555,
+    "restored": false,
+    "hash": "e5f5c424608b7181184577b1297438d2eff8f51e0c7023685a7eb8e5159f0c5f"
+  },
+  {
+    "angle": -0.4,
+    "initial": 0.64,
+    "arm": "antennae",
+    "seed": 58619,
+    "near": false,
+    "firstFoot": 1000,
+    "firstLip": 1080,
+    "firstDrink": 1160,
+    "pharynx": 0,
+    "waterNL": 50.37733603747371,
+    "end": [
+      9.895486255613214,
+      -1.070327187129266,
+      0
+    ],
+    "distance": 10.415572005192555,
+    "restored": false,
+    "hash": "02f3a7ce09665fb2e78dfc427390716bcce2d7f5c4837527c2f1f6ef2e2b7791"
+  },
+  {
+    "angle": -0.4,
+    "initial": 0.64,
+    "arm": "pump",
+    "seed": 58619,
+    "near": false,
+    "firstFoot": 1010,
+    "firstLip": 1110,
+    "firstDrink": 1190,
+    "pharynx": 0.7654692728980249,
+    "waterNL": 50.28523256041233,
+    "end": [
+      10.030738101534004,
+      -1.4176948513124874,
+      0
+    ],
+    "distance": 10.674431059719918,
+    "restored": false,
+    "hash": "7a04ddc6d5dc44fadd265d4575dbbd317ec2882dc1ae17592a5f978921e26a5b"
+  },
+  {
+    "angle": -0.4,
+    "initial": 0.64,
+    "arm": "noIR",
+    "seed": 58619,
+    "near": false,
+    "firstFoot": null,
+    "firstLip": null,
+    "firstDrink": null,
+    "pharynx": 0,
+    "waterNL": 0,
+    "end": [
+      32.24830029234126,
+      7.112538036553533,
+      0
+    ],
+    "distance": 52.3408416441691,
+    "restored": false,
+    "hash": "7d641f51187da2f76461cb9e2b71db49a679e5bcf5be0c90cfe619e407af2645"
+  },
+  {
+    "angle": -0.4,
+    "initial": 0.64,
+    "arm": "noWaterTaste",
+    "seed": 58619,
+    "near": false,
+    "firstFoot": 1000,
+    "firstLip": 1080,
+    "firstDrink": null,
+    "pharynx": 0,
+    "waterNL": 0,
+    "end": [
+      9.95902360127674,
+      -1.0589183758081255,
+      0
+    ],
+    "distance": 10.480096725833326,
+    "restored": false,
+    "hash": "417b94a4af4adde2542ee2550a847667f055f0ad4ccfd9936270f063edcc8f43"
+  },
+  {
+    "angle": 0.4,
+    "initial": 0.94,
+    "arm": "prior",
+    "seed": 32653,
+    "near": false,
+    "firstFoot": 14440,
+    "firstLip": null,
+    "firstDrink": null,
+    "pharynx": 0,
+    "waterNL": 0,
+    "end": [
+      21.558601550675498,
+      0.79141446989304,
+      0
+    ],
+    "distance": 70.63538419723714,
+    "restored": false,
+    "hash": "78d0ef36b6241d5e593a4fa8a99a7c951906eb7f62a61c7b31d34b3890b8539b"
+  },
+  {
+    "angle": 0.4,
+    "initial": 0.94,
+    "arm": "current",
+    "seed": 32653,
+    "near": false,
+    "firstFoot": 9520,
+    "firstLip": null,
+    "firstDrink": null,
+    "pharynx": 0,
+    "waterNL": 0,
+    "end": [
+      21.22193864235025,
+      2.04068981880784,
+      0
+    ],
+    "distance": 62.13562065934555,
+    "restored": false,
+    "hash": "38dce8cd538e02ec4d52ecf6cf17fffeb6996b85ace4cbeea1d0727a599edb0e"
+  },
+  {
+    "angle": 0.4,
+    "initial": 0.94,
+    "arm": "antennae",
+    "seed": 32653,
+    "near": false,
+    "firstFoot": 9520,
+    "firstLip": null,
+    "firstDrink": null,
+    "pharynx": 0,
+    "waterNL": 0,
+    "end": [
+      21.22193864235025,
+      2.04068981880784,
+      0
+    ],
+    "distance": 62.13562065934555,
+    "restored": false,
+    "hash": "38dce8cd538e02ec4d52ecf6cf17fffeb6996b85ace4cbeea1d0727a599edb0e"
+  },
+  {
+    "angle": 0.4,
+    "initial": 0.94,
+    "arm": "pump",
+    "seed": 32653,
+    "near": false,
+    "firstFoot": 14440,
+    "firstLip": null,
+    "firstDrink": null,
+    "pharynx": 0,
+    "waterNL": 0,
+    "end": [
+      21.558601550675498,
+      0.79141446989304,
+      0
+    ],
+    "distance": 70.63538419723714,
+    "restored": false,
+    "hash": "78d0ef36b6241d5e593a4fa8a99a7c951906eb7f62a61c7b31d34b3890b8539b"
+  },
+  {
+    "angle": 0.4,
+    "initial": 0.94,
+    "arm": "noIR",
+    "seed": 32653,
+    "near": false,
+    "firstFoot": 12860,
+    "firstLip": null,
+    "firstDrink": null,
+    "pharynx": 0,
+    "waterNL": 0,
+    "end": [
+      15.236713467192958,
+      4.853926635611476,
+      0
+    ],
+    "distance": 62.19136106395847,
+    "restored": false,
+    "hash": "8854063ffabb1a7ed73a83051e005c3e1693051ff921910be56e11cd7a7af2e3"
+  },
+  {
+    "angle": 0.4,
+    "initial": 0.94,
+    "arm": "noWaterTaste",
+    "seed": 32653,
+    "near": false,
+    "firstFoot": 9520,
+    "firstLip": null,
+    "firstDrink": null,
+    "pharynx": 0,
+    "waterNL": 0,
+    "end": [
+      21.22193864235025,
+      2.04068981880784,
+      0
+    ],
+    "distance": 62.13562065934555,
+    "restored": false,
+    "hash": "38dce8cd538e02ec4d52ecf6cf17fffeb6996b85ace4cbeea1d0727a599edb0e"
+  },
+  {
+    "angle": -0.4,
+    "initial": 0.94,
+    "arm": "prior",
+    "seed": 58619,
+    "near": false,
+    "firstFoot": null,
+    "firstLip": null,
+    "firstDrink": null,
+    "pharynx": 0,
+    "waterNL": 0,
+    "end": [
+      43.58554731064578,
+      -15.044276231479733,
+      0
+    ],
+    "distance": 82.18328443854924,
+    "restored": false,
+    "hash": "b063bb405411a0075c488784029f4a00d47d1558e972644011bc08f8298620c6"
+  },
+  {
+    "angle": -0.4,
+    "initial": 0.94,
+    "arm": "current",
+    "seed": 58619,
+    "near": false,
+    "firstFoot": null,
+    "firstLip": null,
+    "firstDrink": null,
+    "pharynx": 0,
+    "waterNL": 0,
+    "end": [
+      33.9400800843051,
+      -18.759760289335627,
+      0
+    ],
+    "distance": 72.94875797382592,
+    "restored": false,
+    "hash": "df7b23505e534f63eaa1d813d3054c75d814c058c7028019b8501e637da38e77"
+  },
+  {
+    "angle": -0.4,
+    "initial": 0.94,
+    "arm": "antennae",
+    "seed": 58619,
+    "near": false,
+    "firstFoot": null,
+    "firstLip": null,
+    "firstDrink": null,
+    "pharynx": 0,
+    "waterNL": 0,
+    "end": [
+      33.9400800843051,
+      -18.759760289335627,
+      0
+    ],
+    "distance": 72.94875797382592,
+    "restored": false,
+    "hash": "df7b23505e534f63eaa1d813d3054c75d814c058c7028019b8501e637da38e77"
+  },
+  {
+    "angle": -0.4,
+    "initial": 0.94,
+    "arm": "pump",
+    "seed": 58619,
+    "near": false,
+    "firstFoot": null,
+    "firstLip": null,
+    "firstDrink": null,
+    "pharynx": 0,
+    "waterNL": 0,
+    "end": [
+      43.58554731064578,
+      -15.044276231479733,
+      0
+    ],
+    "distance": 82.18328443854924,
+    "restored": false,
+    "hash": "b063bb405411a0075c488784029f4a00d47d1558e972644011bc08f8298620c6"
+  },
+  {
+    "angle": -0.4,
+    "initial": 0.94,
+    "arm": "noIR",
+    "seed": 58619,
+    "near": false,
+    "firstFoot": null,
+    "firstLip": null,
+    "firstDrink": null,
+    "pharynx": 0,
+    "waterNL": 0,
+    "end": [
+      34.496525596419865,
+      -10.27516876053746,
+      0
+    ],
+    "distance": 68.33084805139559,
+    "restored": false,
+    "hash": "2be91bd869755fbad05a2383bca532b134bac97845edf73945934d0b99d3bf04"
+  },
+  {
+    "angle": -0.4,
+    "initial": 0.94,
+    "arm": "noWaterTaste",
+    "seed": 58619,
+    "near": false,
+    "firstFoot": null,
+    "firstLip": null,
+    "firstDrink": null,
+    "pharynx": 0,
+    "waterNL": 0,
+    "end": [
+      33.9400800843051,
+      -18.759760289335627,
+      0
+    ],
+    "distance": 72.94875797382592,
+    "restored": false,
+    "hash": "df7b23505e534f63eaa1d813d3054c75d814c058c7028019b8501e637da38e77"
+  }
+]
