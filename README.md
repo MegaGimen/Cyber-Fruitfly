@@ -2,6 +2,8 @@
 
 [进入观察室](https://megagimen.github.io/Cyber-Fruitfly/) · [复眼与起跳](https://megagimen.github.io/Cyber-Fruitfly/?scene=loomLeft) · [口渴独处](https://megagimen.github.io/Cyber-Fruitfly/?scene=thirstSolo) · [有同伴的缺水雄蝇](https://megagimen.github.io/Cyber-Fruitfly/?scene=thirst)
 
+**[液滴观察室 · 49 个初态](https://megagimen.github.io/Cyber-Fruitfly/droplet.html?scene=dropHalf)**　点「口器」再点「启动」，在「事件」里跳到首次取液或首次吞咽。暂停后按左右键每次移动 10 ms。对比 [0.5 µL 水滴](https://megagimen.github.io/Cyber-Fruitfly/droplet.html?scene=dropTaste)和 [0.6 µL 水滴](https://megagimen.github.io/Cyber-Fruitfly/droplet.html?scene=dropSip)。这个版本用 549 颗细胞的局部甜味图和独立的连续水味投射，保留较早的合并口器动作。[读数与范围](results/unified/meniscus/VIEW.md)
+
 **[口器近景预览](https://megagimen.github.io/Cyber-Fruitfly/labella.html?scene=pool)**　点“口器”和“启动”，再从“事件”选择首次取液或首次吞下。暂停后按左右方向键逐帧看唇瓣。左侧显示身体和激素，右侧显示本步取液、口腔存量、实际吞咽和神经读数。另有[果汁](https://megagimen.github.io/Cyber-Fruitfly/labella.html?scene=fruit)、[墙后食物](https://megagimen.github.io/Cyber-Fruitfly/labella.html?scene=screen)和[刚羽化的翅膀](https://megagimen.github.io/Cyber-Fruitfly/labella.html?scene=unfold)。这份预览正在进行全部场景的复核。
 
 选择场景后点「启动」。39 个初态共用一套计算程序，左右方向键每次走 10 ms。右栏选「复眼与起跳」，可同时看左右眼亮度、局部神经活动、足部支撑和翼力。雄蝇有同伴时才额外运行社会支路的 MaleCNS 全图。运动和生理仍是实测接触与局部模型的组合。CPU 可运行。
