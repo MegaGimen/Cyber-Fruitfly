@@ -151,7 +151,7 @@ export class Brain{
  }
  update(s,h,cut={}){
   const lp=(key,x,period)=>this[key]=mix(this[key],x,period)
-  const {pC,stretch}=this.chemistry(s,h,cut)
+  const {pC,stretch,chemicalProjection}=this.chemistry(s,h,cut)
   const {lc,v}=this
   const peak=this.pursuit.update(this,s,cut)
   this.retina=peak
@@ -167,7 +167,9 @@ export class Brain{
   this.visual=tanh(40*(v[6]-v[7]))
   const inter=song.map(row=>tanh(.006*sparseDot(row,lc)))
   const visualSong=clamp(sum(net.song[1].w.map(w=>dot(w,inter)))/16)
-  const socialPN=mean(songDrive(pC))
+  // An independent assay can measure other converging afferents at
+  // these same two pIP10 neurons. Use one projection per update.
+  const socialPN=chemicalProjection??mean(songDrive(pC))
   // Persistent motivational drive and multimodal courtship input.
   lp('pCd',this.male*fire(.56*this.pCd+.48+.36*h.tyramine-1.55*h.satiety,.5,8),.62)
   lp('dopamine',live(cut,'dopamine')*this.pCd*fire(.78-h.satiety,.21,10),.12)
