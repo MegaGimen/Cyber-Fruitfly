@@ -1,6 +1,6 @@
 # 数字果蝇自主生存追踪清单
 
-**第三批到 19 场时，十只正常供给个体都存活并满足每日恢复条件，四只仅独立饮水一轮。** 第一场地的 [01](https://megagimen.github.io/Cyber-Fruitfly/life.html?run=v3-1-01-normal)、[02](https://megagimen.github.io/Cyber-Fruitfly/life.html?run=v3-1-02-normal)、[03](https://megagimen.github.io/Cyber-Fruitfly/life.html?run=v3-1-03-normal) 号正常个体都活满了 48 小时。原先要求同场十只至少八只通过，余下七只全部通过也不够。第三场地的 [02 号](https://megagimen.github.io/Cyber-Fruitfly/life.html?run=v3-3-02-normal)独立饮水两轮，[03 号](https://megagimen.github.io/Cyber-Fruitfly/life.html?run=v3-3-03-normal)一轮。[实际水分与能量收支](results/survival3/BALANCE.md)和[原生活判据](results/survival3/)继续分开统计。这批试验采用既定神经与身体版本，不能将其存活率外推到后来实验的液滴、全图味觉或代谢修订。
+**第三批到 21 场时，12 只正常供给个体都存活并满足每日恢复条件，5 只仅独立饮水一轮。** 第一场地的 [01](https://megagimen.github.io/Cyber-Fruitfly/life.html?run=v3-1-01-normal)、[02](https://megagimen.github.io/Cyber-Fruitfly/life.html?run=v3-1-02-normal)、[03](https://megagimen.github.io/Cyber-Fruitfly/life.html?run=v3-1-03-normal) 号正常个体都活满了 48 小时。原先要求同场十只至少八只通过，第一场地已有四只未达标。第三场地的 [02 号](https://megagimen.github.io/Cyber-Fruitfly/life.html?run=v3-3-02-normal)独立饮水两轮，[03 号](https://megagimen.github.io/Cyber-Fruitfly/life.html?run=v3-3-03-normal)一轮。[实际水分与能量收支](results/survival3/BALANCE.md)和[原生活判据](results/survival3/)继续分开统计。这批试验采用既定神经与身体版本，不能将其存活率外推到后来实验的液滴、全图味觉或代谢修订。
 
 **第三批已出现不能通过 G2 的反例，其余记录继续完成。** [第一场地的 01 号缺食对照](results/survival3/1-01-noFood.json)饮水 11 轮共 166.85 nL，水源在第 9 小时按计划换位后再无摄入。14.66 小时时体水先到 47% 的失水界限，储能仍有 5.84%。[逐步复算](survival3/DEPRIVATION.md)核查移位后的感受、摄入及实际损失。原要求为缺食和无热量甜液的六只都应先耗尽能量，不改判。
 
@@ -283,4 +283,5 @@
 | 2026-12-23 | [第三批 15/42，累计 478.14 仿真小时](results/survival3/) | 32ef628，固定的三个场地。前 6 只正常个体都活过两天，6/6 恢复体水和能量，3/6 达到原生活要求。| 第一场地已有三只独立饮水仅一轮。6 只缺食或无热量对照中，两只因失水先死。G2 未通过。|
 | 2026-12-23 | [第三批到 17/42，累计 574.14 仿真小时](results/survival3/BALANCE.md) | 32ef628。新增第三场地两个 48 小时的正常个体，分别离地 115 和 67 次。 | 都活满两天，每日储备恢复。独立饮水一轮的 03 号未达生活条件，已结束的正常组共 4/8 达到原判据。|
 | 2026-12-23 | [第三批到 19/42，累计 670.14 仿真小时](results/survival3/BALANCE.md) | 32ef628。第二场地新个体 [03](https://megagimen.github.io/Cyber-Fruitfly/life.html?run=v3-2-03-normal)、[04](https://megagimen.github.io/Cyber-Fruitfly/life.html?run=v3-2-04-normal) 分别从独立水源喝了 3、4 轮，离地 128、119 次。 | 两只均存活并通过生活条件。正常供给组截至这里共 6/10 通过，10/10 满足另列的每日恢复判据。|
+| 2026-12-23 | [第三批到 21/42，累计 766.14 仿真小时](results/survival3/BALANCE.md) | 第一场地 [04](https://megagimen.github.io/Cyber-Fruitfly/life.html?run=v3-1-04-normal) 从食物和独立水源分别摄得 1011.81、139.43 nL 水，独立饮水一轮。[05](https://megagimen.github.io/Cyber-Fruitfly/life.html?run=v3-1-05-normal) 独立饮水两轮。两只离地 119、88 次。 | 12 只正常供给个体中 7 只通过原判据，12 只通过每日恢复等条件。第一场地独立饮水不足仍集中出现。|
 | 2026-12-23 | [液滴观察室的逐帧核对](results/unified/meniscus/VIEW.md) | 同一浏览器计算程序在 49 个初态的 9,470 帧与独立源码匹配。 | 局部图能在半微升糖滴触唇后取液和吞咽。水味仍用连续读出，不能外推到全图或跨昼夜。 |

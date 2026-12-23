@@ -4,12 +4,12 @@
   "groups": [
     {
       "layout": 1,
-      "n": 3,
-      "alive": 3,
-      "primary": 0,
-      "secondary": 3,
-      "weak": 3,
-      "secondaryOnly": 3
+      "n": 5,
+      "alive": 5,
+      "primary": 1,
+      "secondary": 5,
+      "weak": 4,
+      "secondaryOnly": 4
     },
     {
       "layout": 2,
@@ -1290,6 +1290,64 @@
     },
     {
       "batch": "survival3",
+      "id": "1-04-normal",
+      "fly": 1,
+      "layout": 1,
+      "control": "normal",
+      "alive": true,
+      "drinks": 1,
+      "old": false,
+      "originalErrors": [
+        "waterSessions"
+      ],
+      "pass": true,
+      "errors": [],
+      "minWater": 0.6734533742627038,
+      "water": 0.8917735025033379,
+      "energy": 0.6425108054221442,
+      "demand": {
+        "basal": 1.6336893323391515,
+        "startingEnergy": 0.6329547166242264,
+        "evaporated": 978.1990152177053,
+        "usableWater": 132.24991641251842
+      },
+      "daily": [
+        {
+          "water": 6,
+          "energy": 6,
+          "foodWater": 515.5644698727083,
+          "pure": 139.4263679742095,
+          "firstWater": 300,
+          "firstEnergy": 300
+        },
+        {
+          "water": 6,
+          "energy": 6,
+          "foodWater": 496.2459712934971,
+          "pure": 0,
+          "firstWater": 97800,
+          "firstEnergy": 97800
+        }
+      ],
+      "initialWater": 0.6734614098654129,
+      "pure": 139.4263679742095,
+      "foodWater": 1011.8104411662055,
+      "absorbed": 1151.2368091396172,
+      "overflow": 31.13493370711251,
+      "waterTimes": [
+        [
+          0.00038611111111111116,
+          0.02754166666666667,
+          139.4263679742095
+        ]
+      ],
+      "calories": 1.769312314589343,
+      "foodCount": 9,
+      "spent": 1.7597562257900716,
+      "flightCost": 0.09733255897659472
+    },
+    {
+      "batch": "survival3",
       "id": "2-04-normal",
       "fly": 1,
       "layout": 2,
@@ -1358,6 +1416,67 @@
       "foodCount": 11,
       "spent": 1.7742045882544772,
       "flightCost": 0.1156761178430065
+    },
+    {
+      "batch": "survival3",
+      "id": "1-05-normal",
+      "fly": 1,
+      "layout": 1,
+      "control": "normal",
+      "alive": true,
+      "drinks": 2,
+      "old": true,
+      "originalErrors": [],
+      "pass": true,
+      "errors": [],
+      "minWater": 0.7295301112256467,
+      "water": 0.9301547506677866,
+      "energy": 0.6973523005975621,
+      "demand": {
+        "basal": 1.6260251347251955,
+        "startingEnergy": 0.6181179825076834,
+        "evaporated": 982.8552487938928,
+        "usableWater": 168.7199949843344
+      },
+      "daily": [
+        {
+          "water": 6,
+          "energy": 6,
+          "foodWater": 502.63180398279314,
+          "pure": 110.50694421611733,
+          "firstWater": 300,
+          "firstEnergy": 300
+        },
+        {
+          "water": 7,
+          "energy": 6,
+          "foodWater": 546.658816879048,
+          "pure": 6.64591338234618,
+          "firstWater": 92700,
+          "firstEnergy": 93000
+        }
+      ],
+      "initialWater": 0.7295692230528221,
+      "pure": 117.15285759846351,
+      "foodWater": 1049.290620861841,
+      "absorbed": 1166.4434784597506,
+      "overflow": 53.20763671576515,
+      "waterTimes": [
+        [
+          0.0017055555555555556,
+          0.012633333333333335,
+          110.50694421611733
+        ],
+        [
+          25.727847222222223,
+          25.72976111111111,
+          6.64591338234618
+        ]
+      ],
+      "calories": 1.8348524007462934,
+      "foodCount": 10,
+      "spent": 1.7556180826548744,
+      "flightCost": 0.10093542300711063
     }
   ]
 }
