@@ -1,0 +1,462 @@
+{
+  "physiology": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4028494/",
+  "tableSHA": "45a1810f8e1d310e4e7b4ca6030c971236734b6e2152a574b4575d7eea0e5ebc",
+  "animal": "Canton-S female, 5-7 d",
+  "mM": 100,
+  "ms": [
+    200,
+    700
+  ],
+  "control": "30 mM TCC",
+  "fields": [
+    "mean_Hz",
+    "sem_Hz"
+  ],
+  "sensilla": [
+    {
+      "table": "T2",
+      "leg": "fore",
+      "site": "f5s",
+      "control": [
+        2.8,
+        0.6
+      ],
+      "sucrose": [
+        51.7,
+        3.0
+      ],
+      "net": 48.9
+    },
+    {
+      "table": "T2",
+      "leg": "fore",
+      "site": "f5b",
+      "control": [
+        0.7,
+        0.4
+      ],
+      "sucrose": [
+        50.2,
+        4.4
+      ],
+      "net": 49.5
+    },
+    {
+      "table": "T2",
+      "leg": "fore",
+      "site": "f5a",
+      "control": [
+        0.2,
+        0.2
+      ],
+      "sucrose": [
+        0.3,
+        0.3
+      ],
+      "net": 0.1
+    },
+    {
+      "table": "T2",
+      "leg": "fore",
+      "site": "f4s",
+      "control": [
+        0.1,
+        0.1
+      ],
+      "sucrose": [
+        54.5,
+        3.2
+      ],
+      "net": 54.4
+    },
+    {
+      "table": "T2",
+      "leg": "fore",
+      "site": "f4b",
+      "control": [
+        0.0,
+        0.0
+      ],
+      "sucrose": [
+        13.9,
+        3.7
+      ],
+      "net": 13.9
+    },
+    {
+      "table": "T2",
+      "leg": "fore",
+      "site": "f3b",
+      "control": [
+        0.2,
+        0.2
+      ],
+      "sucrose": [
+        21.4,
+        2.6
+      ],
+      "net": 21.2
+    },
+    {
+      "table": "T2",
+      "leg": "fore",
+      "site": "f3a",
+      "control": [
+        1.2,
+        0.9
+      ],
+      "sucrose": [
+        0.0,
+        0.0
+      ],
+      "net": -1.2
+    },
+    {
+      "table": "T2",
+      "leg": "fore",
+      "site": "f2b",
+      "control": [
+        0.0,
+        0.0
+      ],
+      "sucrose": [
+        18.7,
+        2.2
+      ],
+      "net": 18.7
+    },
+    {
+      "table": "T2",
+      "leg": "fore",
+      "site": "f2a",
+      "control": [
+        1.9,
+        1.4
+      ],
+      "sucrose": [
+        0.0,
+        0.0
+      ],
+      "net": -1.9
+    },
+    {
+      "table": "T2",
+      "leg": "fore",
+      "site": "f1d",
+      "control": [
+        1.8,
+        1.2
+      ],
+      "sucrose": [
+        1.0,
+        0.7
+      ],
+      "net": -0.8
+    },
+    {
+      "table": "T2",
+      "leg": "fore",
+      "site": "f1c",
+      "control": [
+        1.9,
+        1.0
+      ],
+      "sucrose": [
+        3.0,
+        1.7
+      ],
+      "net": 1.1
+    },
+    {
+      "table": "T2",
+      "leg": "fore",
+      "site": "f1a",
+      "control": [
+        3.2,
+        2.3
+      ],
+      "sucrose": [
+        2.7,
+        2.7
+      ],
+      "net": -0.5
+    },
+    {
+      "table": "T3",
+      "leg": "mid",
+      "site": "f5v",
+      "control": [
+        0.3,
+        0.3
+      ],
+      "sucrose": [
+        49.5,
+        3.7
+      ],
+      "net": 49.2
+    },
+    {
+      "table": "T3",
+      "leg": "mid",
+      "site": "f5b",
+      "control": [
+        0.0,
+        0.0
+      ],
+      "sucrose": [
+        42.5,
+        4.7
+      ],
+      "net": 42.5
+    },
+    {
+      "table": "T3",
+      "leg": "mid",
+      "site": "f5a",
+      "control": [
+        0.5,
+        0.5
+      ],
+      "sucrose": [
+        0.0,
+        0.0
+      ],
+      "net": -0.5
+    },
+    {
+      "table": "T3",
+      "leg": "mid",
+      "site": "f4s",
+      "control": [
+        0.0,
+        0.0
+      ],
+      "sucrose": [
+        39.8,
+        3.1
+      ],
+      "net": 39.8
+    },
+    {
+      "table": "T3",
+      "leg": "mid",
+      "site": "f4b",
+      "control": [
+        0.0,
+        0.0
+      ],
+      "sucrose": [
+        0.7,
+        0.7
+      ],
+      "net": 0.7
+    },
+    {
+      "table": "T3",
+      "leg": "mid",
+      "site": "f3a",
+      "control": [
+        0.0,
+        0.0
+      ],
+      "sucrose": [
+        0.0,
+        0.0
+      ],
+      "net": 0.0
+    },
+    {
+      "table": "T3",
+      "leg": "mid",
+      "site": "f2b",
+      "control": [
+        0.0,
+        0.0
+      ],
+      "sucrose": [
+        0.0,
+        0.0
+      ],
+      "net": 0.0
+    },
+    {
+      "table": "T3",
+      "leg": "mid",
+      "site": "f2a",
+      "control": [
+        0.0,
+        0.0
+      ],
+      "sucrose": [
+        1.2,
+        0.8
+      ],
+      "net": 1.2
+    },
+    {
+      "table": "T3",
+      "leg": "mid",
+      "site": "f1d",
+      "control": [
+        0.0,
+        0.0
+      ],
+      "sucrose": [
+        0.0,
+        0.0
+      ],
+      "net": 0.0
+    },
+    {
+      "table": "T3",
+      "leg": "mid",
+      "site": "f1c",
+      "control": [
+        0.0,
+        0.0
+      ],
+      "sucrose": [
+        0.5,
+        0.5
+      ],
+      "net": 0.5
+    },
+    {
+      "table": "T3",
+      "leg": "mid",
+      "site": "f1a",
+      "control": [
+        0.0,
+        0.0
+      ],
+      "sucrose": [
+        0.0,
+        0.0
+      ],
+      "net": 0.0
+    },
+    {
+      "table": "T3",
+      "leg": "fore",
+      "site": "f5v",
+      "control": [
+        0.0,
+        0.0
+      ],
+      "sucrose": [
+        91.8,
+        6.3
+      ],
+      "net": 91.8
+    },
+    {
+      "table": "T3",
+      "leg": "fore",
+      "site": "f4c",
+      "control": [
+        0.0,
+        0.0
+      ],
+      "sucrose": [
+        6.9,
+        3.7
+      ],
+      "net": 6.9
+    }
+  ],
+  "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11446846.1/41586_2024_7854_MOESM4_ESM.xlsx",
+  "sha256": "41c0f799193faf13477a7b537fa3d37d72d88c8cc048ad56f229536169c04d04",
+  "match": {
+    "FG": {
+      "tableName": "Foxglove",
+      "tableType": "CB0890",
+      "flyWire": [
+        [
+          "720575940628755815",
+          [
+            "CB0890",
+            "gaba",
+            "gaba",
+            "left"
+          ]
+        ],
+        [
+          "720575940611160930",
+          [
+            "CB0890",
+            "gaba",
+            "gaba",
+            "right"
+          ]
+        ]
+      ]
+    },
+    "BB": {
+      "tableName": "Bluebell",
+      "tableType": "DNg60",
+      "flyWire": [
+        [
+          "720575940631168057",
+          [
+            "DNg60",
+            "gaba",
+            "gaba",
+            "left"
+          ]
+        ],
+        [
+          "720575940635166571",
+          [
+            "DNg60",
+            "gaba",
+            "gaba",
+            "right"
+          ]
+        ]
+      ]
+    },
+    "BDN2": {
+      "tableName": "BDN2",
+      "tableType": "DNg100",
+      "flyWire": [
+        [
+          "720575940612364530",
+          null
+        ],
+        [
+          "720575940647228468",
+          [
+            "DNg100",
+            "",
+            "acetylcholine",
+            "right"
+          ]
+        ]
+      ]
+    },
+    "oDN1": {
+      "tableName": "P9-oDN1",
+      "tableType": "DNg97",
+      "flyWire": [
+        [
+          "720575940626730883",
+          [
+            "DNg97",
+            "",
+            "acetylcholine",
+            "left"
+          ]
+        ],
+        [
+          "720575940620300308",
+          [
+            "DNg97",
+            "",
+            "acetylcholine",
+            "right"
+          ]
+        ]
+      ]
+    }
+  }
+}

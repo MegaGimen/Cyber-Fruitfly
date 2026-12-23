@@ -1,0 +1,264 @@
+[
+  {
+    "spec": {
+      "seed": 0,
+      "load": false,
+      "dep": false,
+      "hz": 100
+    },
+    "blockReturn": false,
+    "input": "0a274a8aa6ecc3b95a111c6676f908a8cc9af5d6a9bce6b6ed000e2eae74a2d5",
+    "sensory": "7a600708f85d3fe8f855d47bea69bb2f1c42217bbf601823eaf395ab6d232d00",
+    "count": 2111,
+    "missing": [],
+    "extra": [],
+    "events": 9918,
+    "mn": 63
+  },
+  {
+    "spec": {
+      "seed": 0,
+      "load": true,
+      "dep": false,
+      "hz": 100
+    },
+    "blockReturn": false,
+    "input": "0a274a8aa6ecc3b95a111c6676f908a8cc9af5d6a9bce6b6ed000e2eae74a2d5",
+    "sensory": "7a600708f85d3fe8f855d47bea69bb2f1c42217bbf601823eaf395ab6d232d00",
+    "count": 2111,
+    "missing": [],
+    "extra": [],
+    "events": 3128,
+    "mn": 0
+  },
+  {
+    "spec": {
+      "seed": 0,
+      "load": false,
+      "dep": true,
+      "hz": 100
+    },
+    "blockReturn": false,
+    "input": "0a274a8aa6ecc3b95a111c6676f908a8cc9af5d6a9bce6b6ed000e2eae74a2d5",
+    "sensory": "7a600708f85d3fe8f855d47bea69bb2f1c42217bbf601823eaf395ab6d232d00",
+    "count": 2111,
+    "missing": [],
+    "extra": [],
+    "events": 2704,
+    "mn": 1
+  },
+  {
+    "spec": {
+      "seed": 0,
+      "load": true,
+      "dep": true,
+      "hz": 100
+    },
+    "blockReturn": false,
+    "input": "0a274a8aa6ecc3b95a111c6676f908a8cc9af5d6a9bce6b6ed000e2eae74a2d5",
+    "sensory": "7a600708f85d3fe8f855d47bea69bb2f1c42217bbf601823eaf395ab6d232d00",
+    "count": 2111,
+    "missing": [],
+    "extra": [],
+    "events": 2265,
+    "mn": 0
+  },
+  {
+    "spec": {
+      "seed": 0,
+      "load": false,
+      "dep": false,
+      "hz": 100
+    },
+    "blockReturn": true,
+    "input": "0a274a8aa6ecc3b95a111c6676f908a8cc9af5d6a9bce6b6ed000e2eae74a2d5",
+    "sensory": "7a600708f85d3fe8f855d47bea69bb2f1c42217bbf601823eaf395ab6d232d00",
+    "count": 2111,
+    "missing": [],
+    "extra": [],
+    "events": 9918,
+    "mn": 63
+  },
+  {
+    "spec": {
+      "seed": 0,
+      "load": true,
+      "dep": false,
+      "hz": 100
+    },
+    "blockReturn": true,
+    "input": "0a274a8aa6ecc3b95a111c6676f908a8cc9af5d6a9bce6b6ed000e2eae74a2d5",
+    "sensory": "7a600708f85d3fe8f855d47bea69bb2f1c42217bbf601823eaf395ab6d232d00",
+    "count": 2111,
+    "missing": [],
+    "extra": [],
+    "events": 3128,
+    "mn": 0
+  },
+  {
+    "spec": {
+      "seed": 0,
+      "load": false,
+      "dep": true,
+      "hz": 100
+    },
+    "blockReturn": true,
+    "input": "0a274a8aa6ecc3b95a111c6676f908a8cc9af5d6a9bce6b6ed000e2eae74a2d5",
+    "sensory": "7a600708f85d3fe8f855d47bea69bb2f1c42217bbf601823eaf395ab6d232d00",
+    "count": 2111,
+    "missing": [],
+    "extra": [],
+    "events": 2704,
+    "mn": 1
+  },
+  {
+    "spec": {
+      "seed": 0,
+      "load": true,
+      "dep": true,
+      "hz": 100
+    },
+    "blockReturn": true,
+    "input": "0a274a8aa6ecc3b95a111c6676f908a8cc9af5d6a9bce6b6ed000e2eae74a2d5",
+    "sensory": "7a600708f85d3fe8f855d47bea69bb2f1c42217bbf601823eaf395ab6d232d00",
+    "count": 2111,
+    "missing": [],
+    "extra": [],
+    "events": 2265,
+    "mn": 0
+  },
+  {
+    "spec": {
+      "seed": 1,
+      "load": false,
+      "dep": false,
+      "hz": 100
+    },
+    "blockReturn": false,
+    "input": "cc1ad3351a5abeaaf5a4386126c403548cf7a69acaf3d0566d8dcf547340090a",
+    "sensory": "596159b5f1418652e62ceff6b7e42a36f1f5a9e65906b1c43b37745b8006a5da",
+    "count": 2087,
+    "missing": [],
+    "extra": [],
+    "events": 9723,
+    "mn": 69
+  },
+  {
+    "spec": {
+      "seed": 1,
+      "load": true,
+      "dep": false,
+      "hz": 100
+    },
+    "blockReturn": false,
+    "input": "cc1ad3351a5abeaaf5a4386126c403548cf7a69acaf3d0566d8dcf547340090a",
+    "sensory": "855a75068416d069d5869b11f9bf1ae4b1892ba75e448bcdbf61e35157462028",
+    "count": 2088,
+    "missing": [],
+    "extra": [
+      [
+        5950,
+        113421,
+        1
+      ]
+    ],
+    "events": 3100,
+    "mn": 0
+  },
+  {
+    "spec": {
+      "seed": 1,
+      "load": false,
+      "dep": true,
+      "hz": 100
+    },
+    "blockReturn": false,
+    "input": "cc1ad3351a5abeaaf5a4386126c403548cf7a69acaf3d0566d8dcf547340090a",
+    "sensory": "596159b5f1418652e62ceff6b7e42a36f1f5a9e65906b1c43b37745b8006a5da",
+    "count": 2087,
+    "missing": [],
+    "extra": [],
+    "events": 2645,
+    "mn": 1
+  },
+  {
+    "spec": {
+      "seed": 1,
+      "load": true,
+      "dep": true,
+      "hz": 100
+    },
+    "blockReturn": false,
+    "input": "cc1ad3351a5abeaaf5a4386126c403548cf7a69acaf3d0566d8dcf547340090a",
+    "sensory": "596159b5f1418652e62ceff6b7e42a36f1f5a9e65906b1c43b37745b8006a5da",
+    "count": 2087,
+    "missing": [],
+    "extra": [],
+    "events": 2243,
+    "mn": 0
+  },
+  {
+    "spec": {
+      "seed": 1,
+      "load": false,
+      "dep": false,
+      "hz": 100
+    },
+    "blockReturn": true,
+    "input": "cc1ad3351a5abeaaf5a4386126c403548cf7a69acaf3d0566d8dcf547340090a",
+    "sensory": "596159b5f1418652e62ceff6b7e42a36f1f5a9e65906b1c43b37745b8006a5da",
+    "count": 2087,
+    "missing": [],
+    "extra": [],
+    "events": 9723,
+    "mn": 69
+  },
+  {
+    "spec": {
+      "seed": 1,
+      "load": true,
+      "dep": false,
+      "hz": 100
+    },
+    "blockReturn": true,
+    "input": "cc1ad3351a5abeaaf5a4386126c403548cf7a69acaf3d0566d8dcf547340090a",
+    "sensory": "596159b5f1418652e62ceff6b7e42a36f1f5a9e65906b1c43b37745b8006a5da",
+    "count": 2087,
+    "missing": [],
+    "extra": [],
+    "events": 3096,
+    "mn": 0
+  },
+  {
+    "spec": {
+      "seed": 1,
+      "load": false,
+      "dep": true,
+      "hz": 100
+    },
+    "blockReturn": true,
+    "input": "cc1ad3351a5abeaaf5a4386126c403548cf7a69acaf3d0566d8dcf547340090a",
+    "sensory": "596159b5f1418652e62ceff6b7e42a36f1f5a9e65906b1c43b37745b8006a5da",
+    "count": 2087,
+    "missing": [],
+    "extra": [],
+    "events": 2645,
+    "mn": 1
+  },
+  {
+    "spec": {
+      "seed": 1,
+      "load": true,
+      "dep": true,
+      "hz": 100
+    },
+    "blockReturn": true,
+    "input": "cc1ad3351a5abeaaf5a4386126c403548cf7a69acaf3d0566d8dcf547340090a",
+    "sensory": "596159b5f1418652e62ceff6b7e42a36f1f5a9e65906b1c43b37745b8006a5da",
+    "count": 2087,
+    "missing": [],
+    "extra": [],
+    "events": 2243,
+    "mn": 0
+  }
+]
