@@ -1,8 +1,8 @@
 # 数字果蝇自主生存追踪清单
 
-**第三批到 21 场时，12 只正常供给个体都存活并满足每日恢复条件，5 只仅独立饮水一轮。** 第一场地的 [01](https://megagimen.github.io/Cyber-Fruitfly/life.html?run=v3-1-01-normal)、[02](https://megagimen.github.io/Cyber-Fruitfly/life.html?run=v3-1-02-normal)、[03](https://megagimen.github.io/Cyber-Fruitfly/life.html?run=v3-1-03-normal) 号正常个体都活满了 48 小时。原先要求同场十只至少八只通过，第一场地已有四只未达标。第三场地的 [02 号](https://megagimen.github.io/Cyber-Fruitfly/life.html?run=v3-3-02-normal)独立饮水两轮，[03 号](https://megagimen.github.io/Cyber-Fruitfly/life.html?run=v3-3-03-normal)一轮。[实际水分与能量收支](results/survival3/BALANCE.md)和[原生活判据](results/survival3/)继续分开统计。这批试验采用既定神经与身体版本，不能将其存活率外推到后来实验的液滴、全图味觉或代谢修订。
+**第三批 42 场全部结束，联合验收未通过。** 30 只供给正常的单体都活满 48 小时，原生活判据第一场地 1/10、第二场地 10/10、第三场地 3/10，要求每场至少 8/10。未通过的 16 只唯一失败项都是独立水源饮水只有一轮（`waterSessions`），不是渴死，食物中的水不替代这一项。三场双体 6 只全部存活并通过，单独统计。缺食与无热量甜液对照 4/6 先耗尽能量，原要求 6/6。飞行四项（暗期起飞率、暗期落地、复飞、明期完整循环）通过，暗期完整循环三个场地均为 0。[逐场统计](results/survival3/)和[水分与能量收支](results/survival3/BALANCE.md)见 `node survival3/report.mjs --complete --check`、`node survival3/balance.mjs --complete --check`。同场地第二批（未镜像、初态不同）原生活通过为 3/10、10/10、9/10，第三场地本批降到 3/10，独立饮水多为一轮。镜像、初态和本批新增的湿度增益与咽部水味传入同时改变，尚不能归因。这批采用冻结的跨昼夜身体，不能把成绩归于后来的多感官全图版。
 
-**第三批已出现不能通过 G2 的反例，其余记录继续完成。** [第一场地的 01 号缺食对照](results/survival3/1-01-noFood.json)饮水 11 轮共 166.85 nL，水源在第 9 小时按计划换位后再无摄入。14.66 小时时体水先到 47% 的失水界限，储能仍有 5.84%。[逐步复算](survival3/DEPRIVATION.md)核查移位后的感受、摄入及实际损失。原要求为缺食和无热量甜液的六只都应先耗尽能量，不改判。
+**第三批缺食对照的反例。** [第一场地的 01 号缺食对照](results/survival3/1-01-noFood.json)饮水 11 轮共 166.85 nL，水源在第 9 小时按计划换位后再无摄入。14.66 小时时体水先到 47% 的失水界限，储能仍有 5.84%。[逐步复算](survival3/DEPRIVATION.md)核查移位后的感受、摄入及实际损失。原要求为缺食和无热量甜液的六只都应先耗尽能量，不改判。
 
 **三个场地的缺食与无热量对照均已结束。** 三只无热量个体耗尽能量。三只缺食个体只有[第二场地](https://megagimen.github.io/Cyber-Fruitfly/life.html?run=v3-2-01-noFood)先耗尽能量，第一和[第三场地](https://megagimen.github.io/Cyber-Fruitfly/life.html?run=v3-3-01-noFood)先失水。原对照要求 6/6，实际 4/6。三只无热量个体都吞完 2,580 nL 甜液，拍翅消耗占能量的 45.5%–53.2%。不能用条件下存在其他死因改写原判据。
 
