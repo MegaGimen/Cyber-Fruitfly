@@ -1,5 +1,7 @@
 # 数字果蝇自主生存追踪清单
 
+**第三批已有三只满足每日恢复条件，但各自只独立饮水一轮。** 第一场地的 [01](https://megagimen.github.io/Cyber-Fruitfly/life.html?run=v3-1-01-normal)、[02](https://megagimen.github.io/Cyber-Fruitfly/life.html?run=v3-1-02-normal)、[03](https://megagimen.github.io/Cyber-Fruitfly/life.html?run=v3-1-03-normal) 号正常个体都活满了 48 小时。原先要求同场十只至少八只通过，余下七只全部通过也不够。[实际水分与能量收支](results/survival3/BALANCE.md)和[原生活判据](results/survival3/)继续分开统计。这批试验采用既定神经与身体版本，不能将其存活率外推到后来实验的液滴、全图味觉或代谢修订。
+
 **第三批已出现不能通过 G2 的反例，其余记录继续完成。** [第一场地的 01 号缺食对照](results/survival3/1-01-noFood.json)饮水 11 轮共 166.85 nL，水源在第 9 小时按计划换位后再无摄入。14.66 小时时体水先到 47% 的失水界限，储能仍有 5.84%。[逐步复算](survival3/DEPRIVATION.md)核查移位后的感受、摄入及实际损失。原要求为缺食和无热量甜液的六只都应先耗尽能量，不改判。
 
 **三个场地的缺食与无热量对照均已结束。** 三只无热量个体耗尽能量。三只缺食个体只有[第二场地](https://megagimen.github.io/Cyber-Fruitfly/life.html?run=v3-2-01-noFood)先耗尽能量，第一和[第三场地](https://megagimen.github.io/Cyber-Fruitfly/life.html?run=v3-3-01-noFood)先失水。原对照要求 6/6，实际 4/6。三只无热量个体都吞完 2,580 nL 甜液，拍翅消耗占能量的 45.5%–53.2%。不能用条件下存在其他死因改写原判据。
@@ -110,7 +112,7 @@
 | 编号 | 状态 | 达到基本完成还要证明什么 |
 |---|---|---|
 | G1 长时运行 | ☑ **基本完成（长时模式，24.25 小时）** · [活动续算](results/habitat/restart-active.json)跨进程 42,585 步一致，另有[开销与失水死亡](results/habitat/)、[关节短窗](results/life/checkpoint.json) | 连续运行跨昼夜，记录仿真时间、真实耗时、内存、异常值、能量和水分误差。断点恢复保留神经、身体、记忆、激素与随机状态，并与连续运行比对。 |
-| G2 无人干预生存 | ☐ **未达到联合条件（两批已完成）** · 第一批的生活判据各 10/10，但暗期着陆未通过。第二批生活判据为 3/10、10/10、9/10。第一布局 7 只独立饮水各只有一轮，第三布局 1 只死亡。[第二批联合检验](results/survival2/) · [冻结参数](results/cohort/frozen.json)和[逐场结果](results/cohort/README.md)、[交互时间轴](https://megagimen.github.io/Cyber-Fruitfly/life.html)、[按原初态重跑](https://megagimen.github.io/Cyber-Fruitfly/adult.html) | 执行下方同一套整合实验并公开完整结果。所有关键行为必须在同一配置中共存，不能为每项切换到最有利的控制器。 |
+| G2 无人干预生存 | ☐ **未达到联合条件（前两批完成，第三批已出现反例）** · 第一批的生活判据各 10/10，但暗期着陆未通过。第二批生活判据为 3/10、10/10、9/10。第一布局 7 只独立饮水各只有一轮，第三布局 1 只死亡。[第二批联合检验](results/survival2/) · [冻结参数](results/cohort/frozen.json)和[逐场结果](results/cohort/README.md)、[交互时间轴](https://megagimen.github.io/Cyber-Fruitfly/life.html)、[按原初态重跑](https://megagimen.github.io/Cyber-Fruitfly/adult.html) | 执行下方同一套整合实验并公开完整结果。所有关键行为必须在同一配置中共存，不能为每项切换到最有利的控制器。 |
 
 ## 跨昼夜整合试验
 
@@ -266,3 +268,4 @@
 | 2026-12-22 | [独立饮水逐步复算](results/survival2/water.md) | 4 只各重算 28 小时。移水后 01 号实吞 14.09 nL。02、04、06 号虽有 29 至 50 秒足端水输入，均未触唇、取液或吞咽 | 需要可比条件下的实际足触、口器伸展和摄入联合观测，避免按目标轮数设定饮水动作 |
 | 2026-12-22 | [两批共 84 场的体水与能量复核](results/homeostasis/) | 第二批原生活判据 22/30，按实际摄入和每天储备回升复核为 29/30。没有改变身体、行为或原始成绩 | 看过结果后提出的标准，尚未独立验证。不能证明食物供水不足时必能主动找到水 |
 | 2026-12-23 | [第三批联合验收开始](survival3/PLAN.md) | 42 场均在开始前固定，评分与第二批一致。更新湿度相对响应和已有口器中的咽部水味反馈 | 受器到转向仍有群体近似，足端水感受到伸吻还缺确定的神经中继。不能用未完成的记录宣布通过 |
+| 2026-12-23 | [第三批 15/42，累计 478.14 仿真小时](results/survival3/) | 32ef628，固定的三个场地。前 6 只正常个体都活过两天，6/6 恢复体水和能量，3/6 达到原生活要求。| 第一场地已有三只独立饮水仅一轮。6 只缺食或无热量对照中，两只因失水先死。G2 未通过。|
