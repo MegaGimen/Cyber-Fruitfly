@@ -24,6 +24,7 @@ article_domains = {
     "elifesciences.org",
     "www.eneuro.org",
     "thesis.library.caltech.edu",
+    "escholarship.org",
     "www.ocf.berkeley.edu",
     "academic.oup.com",
     "www.sciencedirect.com",

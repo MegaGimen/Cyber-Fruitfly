@@ -2,7 +2,7 @@
 
 [实验记录](../../essay.md) · [运行方式](../../observe/WORLD.md) · [全部结果](README.md) · [书目数据](references.json)
 
-按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 339 条，包括 326 份期刊条目、7 份预印本、1 份经评议的预印本、1 份学位论文、4 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
+按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 351 条，包括 336 份期刊条目、8 份预印本、1 份经评议的预印本、2 份学位论文、4 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
 
 题录在 2026 年 12 月按原链接核对，使用了 [PubMed](https://pubmed.ncbi.nlm.nih.gov/)、[Crossref](https://www.crossref.org/)、[DataCite](https://datacite.org/)及学位论文首页。同一论文的网上首发年和卷期年份可能不同。预印本按所引用的版本标注。网站、代码仓库和另列的补充文件可从正文直接打开。此表限于本项目实际引用的资料。
 
@@ -13,14 +13,14 @@
 | 1、9.51 | FlyWire FAFB v783 | [Neuronal wiring diagram of an adult brain](https://doi.org/10.1038/s41586-024-07558-y) | Dorkenwald S · 2024 · Nature |
 | 1 | 注释 | [Whole-brain annotation and multi-connectome cell typing of Drosophila](https://doi.org/10.1038/s41586-024-07686-5) | Schlegel P · 2024 · Nature |
 | 1 | DoOR 2.0 | [DoOR 2.0 - Comprehensive Mapping of Drosophila melanogaster Odorant Responses](https://doi.org/10.1038/srep21841) | Münch D · 2016 · Sci Rep |
-| 1、9.32、9.118 | Berg 等的完整雄性中枢连接组研究 | [Sexual dimorphism in the complete Drosophila male central nervous system connectome](https://doi.org/10.1016/j.cell.2026.08.015) | Berg S · 2026 · Cell |
+| 1、9.32、9.118、9.143 | Berg 等的完整雄性中枢连接组研究 | [Sexual dimorphism in the complete Drosophila male central nervous system connectome](https://doi.org/10.1016/j.cell.2026.08.015) | Berg S · 2026 · Cell |
 
 ## 2　六足怎样产生步行、转弯和后退
 
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
 | 2 | Pugliese 等，2026 | [Connectome simulations identify a central pattern generator for fly walking](https://doi.org/10.1038/s41586-026-11195-y) | Pugliese SM · 2026 · Nature |
-| 2 | 单侧下行神经元实验 | [Fine-grained descending control of steering in walking Drosophila](https://doi.org/10.1016/j.cell.2024.08.033) | Yang HH · 2024 · Cell |
+| 2、9.146 | 单侧下行神经元实验 | [Fine-grained descending control of steering in walking Drosophila](https://doi.org/10.1016/j.cell.2024.08.033) | Yang HH · 2024 · Cell |
 | 2、9.5 | TwoLumps 研究 | [TwoLumps Ascending Neurons Mediate Touch-Evoked Reversal of Walking Direction in Drosophila](https://doi.org/10.1016/j.cub.2019.11.004) | Sen R · 2019 · Current Biology |
 | 2、9.5、9.48 | 后退运动回路 | [Distributed control of motor circuits for backward walking in Drosophila](https://doi.org/10.1038/s41467-020-19936-x) | Feng K · 2020 · Nature Communications |
 | 2、9.7、9.74 | 触角输入研究 | [Control of walking direction by descending and dopaminergic neurons in Drosophila](https://doi.org/10.1016/j.cub.2026.06.045) | Liessem S · 2026 · Current Biology |
@@ -99,7 +99,7 @@
 | 5.1、9.5、9.10、9.20 | 口器运动研究 | [Controlling motor neurons of every muscle for fly proboscis reaching](https://doi.org/10.7554/elife.54978) | McKellar CE · 2020 · eLife |
 | 5.1、9.10 | 咽泵实验 | [Motor neurons controlling fluid ingestion in Drosophila](https://doi.org/10.1073/pnas.1120305109) | Manzo A · 2012 · PNAS |
 | 5.1、9.10 | 机械感受研究 | [Pharyngeal mechanosensory neurons control food swallow in Drosophila melanogaster](https://doi.org/10.7554/eLife.88614) | Qin J · 2024 · eLife |
-| 5.1 | Cui 等的补充表 4 | [A gut–brain sensory-motor circuit regulates sugar ingestion in Drosophila](https://doi.org/10.1038/s41586-026-11315-8) | Cui X · 2026 · Nature |
+| 5.1、9.147 | Cui 等的补充表 4 | [A gut–brain sensory-motor circuit regulates sugar ingestion in Drosophila](https://doi.org/10.1038/s41586-026-11315-8) | Cui X · 2026 · Nature |
 | 5.1、9.5 | Giakoumas 等 | [Connectomic mapping of pharyngeal and gut sensory circuits in adult Drosophila](https://doi.org/10.1016/j.isci.2026.117359) | Giakoumas DS · 2026 · iScience |
 
 ## 5.2　神经元怎样读身体变量
@@ -212,7 +212,7 @@
 | 9.4 | 热偏好研究 | [Evolution of temperature preference in flies of the genus Drosophila](https://doi.org/10.1038/s41586-025-08682-z) | Capek M · 2025 · Nature |
 | 9.4 | 温湿感觉连接图 | [Connectomics Analysis Reveals First-, Second-, and Third-Order Thermosensory and Hygrosensory Neurons in the Adult Drosophila Brain](https://doi.org/10.1016/j.cub.2020.06.028) | Marin EC · 2020 · Current Biology |
 | 9.4 | 干湿感受器研究 | [Ionotropic Receptor-dependent moist and dry cells control hygrosensation in Drosophila](https://doi.org/10.7554/elife.26654) | Knecht ZA · 2017 · eLife |
-| 9.4、9.10、9.132 | 缺水状态依赖的感受调制 | [Thirst-driven hygrosensory suppression promotes water seeking in Drosophila](https://doi.org/10.1073/pnas.2404454121) | Chu LA · 2024 · PNAS |
+| 9.4、9.10、9.132、9.146 | 缺水状态依赖的感受调制 | [Thirst-driven hygrosensory suppression promotes water seeking in Drosophila](https://doi.org/10.1073/pnas.2404454121) | Chu LA · 2024 · PNAS |
 | 9.4 | 成虫热趋避实验 | [Robustness and plasticity in Drosophila heat avoidance](https://doi.org/10.1038/s41467-021-22322-w) | Simões JM · 2021 · Nature Communications |
 | 9.4 | 快速温变实验 | [Rapid threat assessment in the Drosophila thermosensory system](https://doi.org/10.1038/s41467-023-42864-5) | Jouandet GC · 2023 · Nature Communications |
 | 9.4 | 2026 年的成虫群体分析 | [A quantitative framework dissects collective heat avoidance in Drosophila melanogaster](https://doi.org/10.7554/eLife.108515) | Moradi Z · 2026 · eLife |
@@ -277,8 +277,8 @@
 |---|---|---|---|
 | 9.10 | Jourjine 等，图 6 | [Coupled Sensing of Hunger and Thirst Signals Balances Sugar and Water Consumption](https://doi.org/10.1016/j.cell.2016.06.046) | Jourjine N · 2016 · Cell |
 | 9.10、9.109 | 水味受体实验 | [The molecular basis for water taste in Drosophila](https://doi.org/10.1038/nature09011) | Cameron P · 2010 · Nature |
-| 9.10、9.122、9.128 | 成虫味觉连接组 | [The complete gustatory connectome of adult Drosophila reveals how taste guides feeding, foraging, and social behavior](https://doi.org/10.1016/j.cell.2026.08.016) | Tastekin I · 2026 · Cell |
-| 9.10 | 前足水刺激实验 | [Function of desiccate in gustatory sensilla of drosophila melanogaster](https://doi.org/10.1038/srep17195) | Kawano T · 2015 · Sci Rep |
+| 9.10、9.122、9.128、9.145、9.147 | 成虫味觉连接组 | [The complete gustatory connectome of adult Drosophila reveals how taste guides feeding, foraging, and social behavior](https://doi.org/10.1016/j.cell.2026.08.016) | Tastekin I · 2026 · Cell |
+| 9.10、9.147 | 前足水刺激实验 | [Function of desiccate in gustatory sensilla of drosophila melanogaster](https://doi.org/10.1038/srep17195) | Kawano T · 2015 · Sci Rep |
 | 9.10 | 伸吻与运动互抑 | [A pair of interneurons influences the choice between feeding and locomotion in Drosophila](https://doi.org/10.1016/j.neuron.2013.06.018) | Mann K · 2013 · Neuron |
 | 9.10 | Pool 等的对照餐 | [Four GABAergic interneurons impose feeding restraint in Drosophila](https://doi.org/10.1016/j.neuron.2014.05.006) | Pool AH · 2014 · Neuron |
 | 9.10 | 消化道转运实验 | [Defective gut function in drop-dead mutant Drosophila](https://doi.org/10.1016/j.jinsphys.2009.05.011) | Peller CR · 2009 · J Insect Physiol |
@@ -294,7 +294,7 @@
 
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
-| 9.12、9.132 | Landayan 等，图 1 | [Thirst interneurons that promote water seeking and limit feeding behavior in Drosophila](https://doi.org/10.7554/elife.66286) | Landayan D · 2021 · Elife |
+| 9.12、9.132、9.142 | Landayan 等，图 1 | [Thirst interneurons that promote water seeking and limit feeding behavior in Drosophila](https://doi.org/10.7554/elife.66286) | Landayan D · 2021 · Elife |
 | 9.12、9.24 | 水奖赏实验 | [Neural correlates of water reward in thirsty Drosophila](https://doi.org/10.1038/nn.3827) | Lin S · 2014 · Nat Neurosci |
 | 9.12 | 行为优先级随情境改变 | [Behavior choices amongst grooming, feeding and courting in Drosophila show contextual flexibility, not an absolute hierarchy of needs](https://doi.org/10.1242/jeb.250826) | Ladd CE · 2025 · J Exp Biol |
 
@@ -398,7 +398,7 @@
 |---|---|---|---|
 | 9.24 | 离子转运肽 ITP | [The thirsty fly: Ion transport peptide (ITP) is a novel endocrine regulator of water homeostasis in Drosophila](https://doi.org/10.1371/journal.pgen.1007618) | Gáliková M · 2018 · PLoS Genet |
 | 9.24、9.104、9.110 | 高糖和饮水实验 | [Sugar-Induced Obesity and Insulin Resistance Are Uncoupled from Shortened Survival in Drosophila](https://doi.org/10.1016/j.cmet.2020.02.016) | van Dam E · 2020 · Cell Metab |
-| 9.24 | NPFR 和雄性觅水研究 | [A Single NPFR Neuropeptide F Receptor Neuron That Regulates Thirst Behaviors in Drosophila](https://doi.org/10.1523/eneuro.0259-25.2025) | Orozco Ramirez D · 2025 · eNeuro |
+| 9.24、9.142 | NPFR 和雄性觅水研究 | [A Single NPFR Neuropeptide F Receptor Neuron That Regulates Thirst Behaviors in Drosophila](https://doi.org/10.1523/eneuro.0259-25.2025) | Orozco Ramirez D · 2025 · eNeuro |
 
 ## 9.26　分区清洁的长时近似
 
@@ -725,7 +725,7 @@
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
 | 9.129 | Ryba 等 | [Strain variation identifies a neural substrate for behavioral evolution in Drosophila](https://doi.org/10.1016/j.cub.2026.01.071) | Ryba A · 2026 · Curr Biol |
-| 9.129 | Clowney 等 | [Multimodal Chemosensory Circuits Controlling Male Courtship in Drosophila](https://doi.org/10.1016/j.neuron.2015.07.025) | Clowney EJ · 2015 · Neuron |
+| 9.129、9.143 | Clowney 等 | [Multimodal Chemosensory Circuits Controlling Male Courtship in Drosophila](https://doi.org/10.1016/j.neuron.2015.07.025) | Clowney EJ · 2015 · Neuron |
 | 9.129 | Seeholzer 等 | [Evolution of a central neural circuit underlies Drosophila mate preferences](https://doi.org/10.1038/s41586-018-0322-9) | Seeholzer LF · 2018 · Nature |
 | 9.129 | Zhang 等 | [Motivation, Perception, and Chance Converge to Make a Binary Decision](https://doi.org/10.1016/j.neuron.2018.06.014) | Zhang SX · 2018 · Neuron |
 | 9.129 | Crocker 等 | [Transcriptional profiling of Drosophila male-specific P1 neurons](https://doi.org/10.1038/s41598-026-60767-5) | Crocker A · 2026 · Sci Rep |
@@ -790,3 +790,40 @@
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
 | 9.141 | 成对肌纤维记录 | [Role of calcium in the regulation of mechanical power in insect flight](https://doi.org/10.1073/pnas.0510109103) | Gordon S · 2006 · Proc Natl Acad Sci U S A |
+
+## 9.142　雄蝇缺水时，同伴信号怎样参与竞争
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.142 | Liu 等 | [Neuropeptide F regulates courtship in Drosophila through a male-specific neuronal circuit](https://doi.org/10.7554/elife.49574) | Liu W · 2019 · Elife |
+| 9.142 | Wang 的博士论文 | [Unexpected Sexual Dimorphism in Thirsty Water Seeking](https://escholarship.org/content/qt2pr415gs/qt2pr415gs.pdf) | Wang BP · 2025 · UC Merced · 学位论文 |
+| 9.142 | Wang 等后续预印本 | [A male-specific neural circuit for appetitive thirst in Drosophila](https://doi.org/10.64898/2026.10.08.757749) | Wang BP · 2026 · bioRxiv · 预印本 |
+| 9.142 | Sterne 等 | [Classification and genetic targeting of cell types in the primary taste and premotor center of the adult Drosophila brain](https://doi.org/10.7554/elife.71679) | Sterne GR · 2021 · Elife |
+
+## 9.143　求偶动作与脑中的脉冲如何对表
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.143 | Brand 等 | [Ecological and social cues orchestrate concerted courtship in Drosophila](https://doi.org/10.1038/s41586-026-11209-9) | Brand P · 2026 · Nature |
+
+## 9.144　用同一颗记录神经元的形态和发放检验模型
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.144 | Kohl 等 | [A bidirectional circuit switch reroutes pheromone signals in male and female brains](https://doi.org/10.1016/j.cell.2013.11.025) | Kohl J · 2013 · Cell |
+| 9.144 | Cachero 等 | [Sexual dimorphism in the fly brain](https://doi.org/10.1016/j.cub.2010.07.045) | Cachero S · 2010 · Curr Biol |
+| 9.144 | Bogovic 等 | [An unbiased template of the Drosophila brain and ventral nerve cord](https://doi.org/10.1371/journal.pone.0236495) | Bogovic JA · 2020 · PLoS One |
+| 9.144 | Ng 等 | [Electrophysiological Recording from Drosophila Trichoid Sensilla in Response to Odorants of Low Volatility](https://doi.org/10.3791/56147) | Ng R · 2017 · J Vis Exp |
+
+## 9.145　翅膀怎样把接触送回嗅觉回路
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.145 | He 等 | [Chemosensory sensilla of the Drosophila wing express a candidate ionotropic pheromone receptor](https://doi.org/10.1371/journal.pbio.2006619) | He Z · 2019 · PLoS Biol |
+| 9.145 | Luo 等 | [Function and evolution of Ir52 receptors in mate detection in Drosophila](https://doi.org/10.1016/j.cub.2024.10.001) | Luo Y · 2024 · Curr Biol |
+
+## 9.147　咽部水味与嗉囊入口
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.147 | Yapici 等图 6 | [A Taste Circuit that Regulates Ingestion by Integrating Food and Hunger Signals](https://doi.org/10.1016/j.cell.2016.02.061) | Yapici N · 2016 · Cell |
