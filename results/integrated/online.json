@@ -1,0 +1,65 @@
+{
+  "revision": "2e59e5f",
+  "url": "https://megagimen.github.io/Cyber-Fruitfly/",
+  "assets": {
+    "index.html": "077f4107406d9be8c9d6d97fabc84659e18248287fd04164a4af411ad3b05240",
+    "life.html": "a0d559a1dd4c0d24251f57105cc3eec26b7352508ac1724b4e2ebd6688466916",
+    "central.html": "d4c27edb887cd2be219644e1e7992dc5baebb9c483c5c0603d7106c3fbfde768",
+    "cns/atlas-8ea3e7f325cc.gz": "8ea3e7f325cced95a5da16403b6e57da9ad4e03b9420e20b3e99f3f5f71215a4",
+    "cns/index.json": "783e5ef4da380566cc49325d0e8b8439eca74900eb7b96003b4424dab96e8a30",
+    "cns/nodes-2b85e3c9a4af.gz": "2b85e3c9a4af1f5fff607e9fe11f600a7cb5d561228468891adac772c5d9730a",
+    "cns/part00-d1adee8500a9.gz": "d1adee8500a9bff15c03a37e19e2cf852798f2930dd7eb37f4072b8b97d175c1",
+    "cns/part01-ae3574798415.gz": "ae35747984152657a5bdd29e14a9aca062694609168f3be98e837d192c4a29b0",
+    "cns/part02-bf134f3ceee7.gz": "bf134f3ceee79d426e933dc9f2cf6691790614609356a6d0cf6d55e1afd9ec26",
+    "cns/part03-46ab8ece2bf6.gz": "46ab8ece2bf631194312967f98ea6009e06c837633d0c012789d87d54844f6c7",
+    "cns/part04-588438ffc0d9.gz": "588438ffc0d9580477a140d7cc234166a41d88e14a94d548cb513924e8c5504e",
+    "cns/part05-d2a2556c9835.gz": "d2a2556c9835027cc2d51e86fc8cefc66ef3bdb616178beff0e3e311535d53bd",
+    "cns/part06-6db349bd221f.gz": "6db349bd221fecf984ac7278c83f089e3f6353648251afe2c4a4962d6439b2c6",
+    "cns/part07-840d41c78368.gz": "840d41c78368fb15a7d626993a2851f68d5e28f05796c5c1172e0f4adbae1ffc",
+    "cns/part08-0ca61c671579.gz": "0ca61c671579ba038b6b7c4e5a689d19bac53785433ecfda937948ae07d54daa",
+    "cns/part09-ac37e85b3547.gz": "ac37e85b3547e3f0f15ded9dd2f24136e5133edd3362b86ec781a0797edbbef4",
+    "cns/part10-6b18cc2ad20e.gz": "6b18cc2ad20e6f5ae07d827bbac6ee7070fa073e019968158a0d3b8640076552",
+    "cns/part11-58218e85e0de.gz": "58218e85e0deb4c66462aff66fa7e8cdded5bbf04b2cc512b738680e66936797",
+    "cns/part12-a0152360a12f.gz": "a0152360a12f57bb9f96bad60f056be1facd896c7b3d706017b9ad34f5847a5d",
+    "cns/part13-64c19b5f2d26.gz": "64c19b5f2d2637a3853523a891160d66fcfa5d8ca80ebb760cef29f20521a42a",
+    "cns/part14-741b6fedf8e1.gz": "741b6fedf8e15dbaf0a3bd204d3b1850d8d9fe381c91d5473804daf590c2982c"
+  },
+  "browser": {
+    "first": {
+      "pos": 151,
+      "scene": "screen",
+      "food": "0.00 nL",
+      "water": "0.00 nL",
+      "activity": "运动整合 LPLC1\n0.000\n减速 PLP219\n0.000\n视觉制动\n0.002\n逼近 LC16\n0.005\n视觉后退\n0.038\n后退 MDN\n0.025\n左转驱动\n0.000\n右转驱动\n2.453\n前进驱动\n0.951\n甜味连续输入\n0.000\n甜味脉冲驱动\n0.000\n综合伸吻驱动\n0.000\n口器伸出\n0.000\n泵活动\n0.000",
+      "phys": "储备能量\n32.0%\n体水\n94.0%\n胰岛素样信号\n0.207\nAKH\n1.000\n酪胺\n0.000\nITP\n0.000\n睡眠压力\n0.140\nJHB3\n0.000",
+      "overflow": 0
+    },
+    "fruit": {
+      "pos": 502,
+      "scene": "dropHalf",
+      "food": "2.19 nL",
+      "water": "0.00 nL",
+      "activity": "运动整合 LPLC10.000减速 PLP2190.000视觉制动0.002逼近 LC160.005视觉后退0.038后退 MDN0.025左转驱动0.000右转驱动2.453前进驱动0.951甜味连续输入0.000甜味脉冲驱动0.000综合伸吻驱动0.000口器伸出0.000泵活动0.000",
+      "phys": "储备能量\n32.0%\n体水\n94.0%\n胰岛素样信号\n0.207\nAKH\n1.000\n酪胺\n0.000\nITP\n0.000\n睡眠压力\n0.140\nJHB3\n0.000",
+      "overflow": 0
+    },
+    "water": {
+      "pos": 236,
+      "scene": "dropWater",
+      "food": "0.00 nL",
+      "water": "0.27 nL",
+      "activity": "运动整合 LPLC10.000减速 PLP2190.000视觉制动0.002逼近 LC160.005视觉后退0.038后退 MDN0.025左转驱动0.000右转驱动2.453前进驱动0.951甜味连续输入0.000甜味脉冲驱动0.000综合伸吻驱动0.000口器伸出0.000泵活动0.000",
+      "phys": "储备能量\n89.0%\n体水\n60.0%\n胰岛素样信号\n0.489\nAKH\n0.000\n酪胺\n1.000\nITP\n0.000\n睡眠压力\n0.140\nJHB3\n0.000",
+      "overflow": 0
+    },
+    "phone": {
+      "pos": 36,
+      "scene": "screenPair",
+      "food": "0.00 nL",
+      "water": "0.00 nL",
+      "activity": "运动整合 LPLC1\n0.000\n减速 PLP219\n0.000\n视觉制动\n0.002\n逼近 LC16\n0.003\n视觉后退\n0.001\n后退 MDN\n0.003\n左转驱动\n0.082\n右转驱动\n0.012\n前进驱动\n0.587\n甜味连续输入\n0.000\n甜味脉冲驱动\n0.000\n综合伸吻驱动\n0.000\n口器伸出\n0.000\n泵活动\n0.000",
+      "phys": "储备能量\n86.0%\n体水\n94.0%\n胰岛素样信号\n0.877\nAKH\n0.000\n酪胺\n1.000\nITP\n0.000\n睡眠压力\n0.140\n20E 合成\n1.000\n左触角 cVA\n1.40 Hz\n右触角 cVA\n1.40 Hz\n足部 7-T\n0.000\n足部 7,11-HD\n0.000",
+      "overflow": 0
+    }
+  }
+}

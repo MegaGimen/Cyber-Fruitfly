@@ -1,4 +1,4 @@
-;async (page) => {
+async (page) => {
   const errors = []
   page.on('pageerror', (e) => errors.push(e.message))
   page.on('console', (m) => {
