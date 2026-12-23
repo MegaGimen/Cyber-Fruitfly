@@ -56,11 +56,15 @@ const order = [
   'development',
 ]
 const core = order.slice(0, 5)
-for (const group of core) labels['v2-' + group] = '第二批 · ' + labels[group]
+for (const group of core) {
+  labels['v2-' + group] = '第二批 · ' + labels[group]
+  labels['v3-' + group] = '第三批 · ' + labels[group]
+}
 order.splice(5, 0, ...core.map((k) => 'v2-' + k))
+order.unshift(...core.map((k) => 'v3-' + k))
 const trialName = (r) => {
   if (r.group === 'follow') return r.id === 'follow-0' ? '从零时加入' : '第 41 小时加入'
-  if (r.group.startsWith('v2-')) return trialName({ ...r, id: r.id.slice(3), group: r.group.slice(3) })
+  if (/^v[23]-/.test(r.group)) return trialName({ ...r, id: r.id.slice(3), group: r.group.slice(3) })
   if (['pressure', 'room', 'antenna', 'half', 'follow'].includes(r.group))
     return '场地 ' + r.layout + ' · 第 12 只'
   if (r.group === 'development')
@@ -94,7 +98,16 @@ for (const group of order) {
   $('run').append(section)
 }
 $('run').value = chosen.id
-text('cohort', '第一批 ' + manifest.count + '/42 · 第二批 ' + manifest.second.count + '/42')
+text(
+  'cohort',
+  '第一批 ' +
+    manifest.count +
+    '/42 · 第二批 ' +
+    manifest.second.count +
+    '/42 · 第三批 ' +
+    manifest.third.count +
+    '/42',
+)
 function matrix(title, groups) {
   const head = document.createElement('h3')
   head.textContent = title
@@ -122,6 +135,10 @@ matrix('第一批 · 原始身体', manifest.groups)
 matrix(
   '第二批 · 新布局和近地力',
   manifest.second.groups.map((g) => ({ ...g, total: 10, pass: g.pass_count })),
+)
+matrix(
+  '第三批 · 镜像布局和感受器复验',
+  manifest.third.groups.map((g) => ({ ...g, total: 10, pass: g.pass_count })),
 )
 const drawSpec = [
   ['mainplot', 'values', ['e', 'w']],
@@ -458,13 +475,19 @@ function render(index, seconds) {
   const badge = $('endpoint')
   badge.className =
     'pill' +
-    (terminal ? ' lost' : !['normal', 'v2-normal'].includes(trial.group) || !current.passed ? ' neutral' : '')
+    (terminal
+      ? ' lost'
+      : !['normal', 'v2-normal', 'v3-normal'].includes(trial.group) || !current.passed
+        ? ' neutral'
+        : '')
   const outcome = terminal
     ? (death[terminal] ?? '终止')
     : [
           'normal',
           'v2-normal',
           'v2-shared',
+          'v3-normal',
+          'v3-shared',
           'shared',
           'pressure',
           'room',
@@ -489,21 +512,33 @@ function render(index, seconds) {
   }
   const denied = current.errors.map((k) => reasons[k]).filter(Boolean)
   $('detail').hidden =
-    !['normal', 'v2-normal', 'v2-shared', 'shared', 'pressure', 'room', 'antenna', 'half', 'follow'].includes(
-      trial.group,
-    ) || !denied.length
+    ![
+      'normal',
+      'v2-normal',
+      'v2-shared',
+      'v3-normal',
+      'v3-shared',
+      'shared',
+      'pressure',
+      'room',
+      'antenna',
+      'half',
+      'follow',
+    ].includes(trial.group) || !denied.length
   text('detail', '整合判据未满足 · ' + denied.join('、'))
   text('endpoint', '终点 · ' + outcome + ' · ' + ((current.at ?? end) / 3600).toFixed(2) + ' h')
   $('source').href = 'https://github.com/MegaGimen/Cyber-Fruitfly/blob/main/' + trial.source
   text(
     'scope',
-    trial.id.startsWith('v2-')
-      ? '第二批 · ' + manifest.second.revision
-      : ['pressure', 'room', 'antenna', 'half', 'follow'].includes(trial.group)
-        ? labels[trial.group] + ' · 不计入正式成绩'
-        : trial.group === 'development'
-          ? '开发预试 · 不计入正式成绩'
-          : '冻结版本 ' + manifest.revision,
+    trial.id.startsWith('v3-')
+      ? '第三批 · ' + manifest.third.revision
+      : trial.id.startsWith('v2-')
+        ? '第二批 · ' + manifest.second.revision
+        : ['pressure', 'room', 'antenna', 'half', 'follow'].includes(trial.group)
+          ? labels[trial.group] + ' · 不计入正式成绩'
+          : trial.group === 'development'
+            ? '开发预试 · 不计入正式成绩'
+            : '冻结版本 ' + manifest.revision,
   )
   text(
     'resource',
@@ -580,8 +615,18 @@ window.addEventListener('resize', () => {
   frame = requestAnimationFrame(redraw)
 })
 const offset = url.searchParams.get('s')
-openRun(
-  chosen,
-  Number(url.searchParams.get('fly')),
-  offset != null && Number.isFinite(Number(offset)) ? Number(offset) : null,
-)
+const requested = url.searchParams.get('run')
+if (requested && !byID.has(requested)) {
+  $('run').selectedIndex = -1
+  $('workspace').hidden = true
+  $('message').hidden = false
+  if (/^v3-[123]-(?:0[1-9]|1[01])-(?:noFood|noWater|normal|sweetOnly|shared)$/.test(requested)) {
+    text('message', '此场尚无已核对的终点记录。可以选择已有记录，或从初态重跑。')
+    $('live').href = 'adult.html?run=' + encodeURIComponent(requested)
+  } else text('message', '没有找到此场记录，请选择其他实验。')
+} else
+  openRun(
+    chosen,
+    Number(url.searchParams.get('fly')),
+    offset != null && Number.isFinite(Number(offset)) ? Number(offset) : null,
+  )

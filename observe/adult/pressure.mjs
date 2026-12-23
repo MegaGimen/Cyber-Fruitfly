@@ -65,7 +65,10 @@ export const spanning = first.crossing.map(({ id, cfg }) => ({
   events: cfg.events,
   hours: 48,
 }))
+import third from '../../results/survival3/frozen.json' with { type: 'json' }
+import { preparation } from '../../survival3/install.mjs'
 export function living(item) {
+  if (item.batch === 'third') return preparation(third.cases.find((z) => z.id === item.record).cfg)
   const cfg = (item.batch === 'second' ? registered.cases : first.crossing).find(
     (z) => z.id === item.record,
   ).cfg
@@ -106,6 +109,20 @@ export const paired = [
     batch: 'second',
     variant: '第二批 ' + registered.revision.slice(0, 10),
     label: '第二批 ' + cfg.layout + ' · ' + treatment[cfg.control] + ' ' + id.split('-')[1],
+    layout: cfg.layout,
+    seed: cfg.seed,
+    flies: cfg.flies.length,
+    boxes: cfg.boxes,
+    events: cfg.events,
+    hours,
+  })),
+  ...third.cases.map(({ id, cfg, hours }) => ({
+    id: 'v3-' + id,
+    record: id,
+    control: 'pressureLife',
+    batch: 'third',
+    variant: '第三批 ' + third.revision.slice(0, 10),
+    label: '第三批 ' + cfg.layout + ' · ' + treatment[cfg.control] + ' ' + id.split('-')[1],
     layout: cfg.layout,
     seed: cfg.seed,
     flies: cfg.flies.length,

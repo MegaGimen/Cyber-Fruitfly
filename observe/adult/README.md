@@ -1,3 +1,11 @@
+# 第三批跨昼夜重跑
+
+[第三批 1-01 正常初态](https://megagimen.github.io/Cyber-Fruitfly/adult.html?run=v3-1-01-normal) · [实际测量时间轴](https://megagimen.github.io/Cyber-Fruitfly/life.html?run=v3-1-01-normal&s=94500) · [42 份登记初态](../../results/survival3/frozen.json) · [评分](../../results/survival3/)
+
+重跑入口使用 `v3-` 加登记场次编号。新加入的 42 份初态共用第三批的湿度、咽部输入、动力学和天气程序。实时页面只有初态与外界事件，不读取已完成的轨迹或终点。时间轴另外读取完成后的五分钟样本，无中间轨迹插值。没有相应记录时显示缺失提示。
+
+用 `python3 tools/pair_page.py --adult --check`、`node tools/check-pressure-worker.mjs` 和 `python3 tools/life_page.py --check` 复核。对第三批所有 42 场逐场比较网页程序与源程序的前 450 步，包括双体和剥夺对照。每步核对位置、近地气流对身体的支持力、食液和饮水量。完整两昼夜由独立的批量程序核对。
+
 # 在观察室复测
 
 [持续暗处](https://megagimen.github.io/Cyber-Fruitfly/adult.html?run=floor-dark) · [暗处去掉近地力](https://megagimen.github.io/Cyber-Fruitfly/adult.html?run=floor-noGround) · [暗处断开振翅维持调制](https://megagimen.github.io/Cyber-Fruitfly/adult.html?run=floor-noCoupling) · [第 4 秒关灯](https://megagimen.github.io/Cyber-Fruitfly/adult.html?run=floor-transition)

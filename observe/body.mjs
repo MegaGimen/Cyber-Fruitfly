@@ -90,6 +90,10 @@ export function anatomy(data,buffer,lod){
       f.count=Math.round(f.userData.maxCount*min(1,max(0,v)))
       f.visible=f.count>0&&pixels>28
     }
+    // The local wing frame is rooted at its hinge. Reset even on reused
+    // models, for example when moving through history across eclosion.
+    bodies.wing_left.scale.setScalar(a.wingRatio??1)
+    bodies.wing_right.scale.setScalar(a.wingRatio??1)
     const air=min(1,max(a.wingL,a.wingR))
     for(const h of hairs)h.visible=!cheap&&pixels>155&&h.userData.longSetae
     for(const h of sexComb)h.visible=!cheap&&sex==='M'&&pixels>155

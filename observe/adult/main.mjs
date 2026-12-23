@@ -315,6 +315,7 @@ async function init() {
       for (const p of m.flights) group.append(new Option(p.label, p.id))
       $('scene').prepend(group)
       for (const [label, items] of [
+        ['第三批 · 湿度和咽部水味', m.paired.filter((p) => p.batch === 'third')],
         ['第二批 · 生存与飞行', m.paired.filter((p) => p.batch === 'second')],
         ['起飞处 AKHR 加项减半', m.paired.filter((p) => p.batch === 'probe')],
         ['近地力 · 两昼夜', m.spanning],

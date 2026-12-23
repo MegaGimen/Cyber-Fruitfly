@@ -30,11 +30,11 @@ def make_record(path, expected=None, supplement=None, series="floor"):
     if expected:
         assert sha256(data).hexdigest() == expected
     d = json.loads(data)
-    if series == "v2":
+    if series in {"v2", "v3"}:
         assert d["status"] == "finished"
         d["state"] = d["final"]
         d["meta"] = {k: d[k] for k in ("seconds", "peakKiB")}
-        d["id"] = "v2-" + d["id"]
+        d["id"] = series + "-" + d["id"]
     elif series == "follow":
         ref = json.loads((path.parent / "3-01-normal.json").read_bytes())
         assert ref["signature"] == d["signature"] and d["from"] in [0, 41]
@@ -66,8 +66,8 @@ def make_record(path, expected=None, supplement=None, series="floor"):
         group = "pressure" if series == "floor" else series
     if series == "follow":
         group = "follow"
-    if series == "v2":
-        group = "v2-" + group
+    if series in {"v2", "v3"}:
+        group = series + "-" + group
     animals = []
     for j, a in enumerate(d["state"]["flies"]):
         samples = []
@@ -181,12 +181,28 @@ def build():
                 additional += 1
     assert len(records) == len(cache["runs"]) + 3 + additional
     v2 = base / "results/survival2"
-    more = json.loads((v2 / "index.json").read_bytes())
-    for v in more["runs"]:
-        if v["status"] == "finished":
-            records.append(
-                make_record(v2 / (v["id"] + ".json"), v["sha256"], series="v2")
-            )
+    revisions = {}
+    for series, directory in [("v2", v2), ("v3", base / "results/survival3")]:
+        source = json.loads((directory / "index.json").read_bytes())
+        frozen = json.loads((directory / "frozen.json").read_bytes())
+        assert source["revision"] == frozen["revision"]
+        done = 0
+        for v in source["runs"]:
+            if v["status"] == "finished":
+                records.append(
+                    make_record(
+                        directory / (v["id"] + ".json"), v["sha256"], series=series
+                    )
+                )
+                done += 1
+        revisions[series] = dict(
+            count=done,
+            revision=source["revision"][:10],
+            groups=[
+                dict(layout=a["layout"], pass_count=a["pass"], records=a["records"])
+                for a in source["groups"]
+            ],
+        )
     for cut in [41, 0]:
         records.append(make_record(v2 / f"follow-{cut}.json", series="follow"))
         additional += 1
@@ -200,14 +216,8 @@ def build():
         records=records,
         default=default,
         groups=cache["groups"],
-        second=dict(
-            count=len(more["runs"]),
-            revision=more["revision"][:10],
-            groups=[
-                dict(layout=a["layout"], pass_count=a["pass"], records=a["records"])
-                for a in more["groups"]
-            ],
-        ),
+        second=revisions["v2"],
+        third=revisions["v3"],
         complete=cache["complete"],
         passed=cache["passed"],
         count=len(cache["runs"]),
@@ -228,8 +238,10 @@ def build():
         "life histories:",
         len(cache["runs"]),
         "first series,",
-        len(more["runs"]),
-        "second series, three development records and",
+        revisions["v2"]["count"],
+        "second series,",
+        revisions["v3"]["count"],
+        "third series, three development records and",
         additional,
         "supplementary runs",
     )
