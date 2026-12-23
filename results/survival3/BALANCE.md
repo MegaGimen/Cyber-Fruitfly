@@ -21,7 +21,11 @@
 | [1-01-noFood](1-01-noFood.json) | 0.00 | 166.85 | 166.85 | 352.96 | 0.00 | 11 | 7 / 0 | 0 / 0 | 47.00% | 47.00% | water、short、food、replenishment |
 | [1-01-noWater](1-01-noWater.json) | 931.02 | 0.00 | 931.02 | 884.34 | 1.76 | 0 | 6 / 6 | 6 / 6 | 60.51% | 82.54% | waterSessions |
 | [1-01-sweetOnly](1-01-sweetOnly.json) | 2032.46 | 126.95 | 2159.41 | 258.88 | 1952.79 | 1 | 3 / 0 | 0 / 0 | 67.59% | 67.59% | energy、short、waterSessions、replenishment |
+| [2-01-noFood](2-01-noFood.json) | 0.00 | 306.56 | 306.48 | 275.64 | 0.00 | 7 | 5 / 0 | 0 / 0 | 63.20% | 72.94% | energy、short、food、replenishment |
 | [2-01-noWater](2-01-noWater.json) | 284.14 | 0.00 | 284.14 | 421.93 | 0.00 | 0 | 5 / 0 | 5 / 0 | 47.00% | 47.00% | water、short、waterSessions、replenishment |
+| [2-01-sweetOnly](2-01-sweetOnly.json) | 2032.46 | 201.50 | 2233.96 | 253.15 | 1942.85 | 2 | 3 / 0 | 0 / 0 | 68.16% | 74.04% | energy、short、sleepWake、replenishment |
+| [3-01-noFood](3-01-noFood.json) | 0.00 | 154.46 | 154.46 | 342.41 | 0.00 | 9 | 4 / 0 | 0 / 0 | 47.00% | 47.00% | water、short、food、replenishment |
+| [3-01-sweetOnly](3-01-sweetOnly.json) | 2032.46 | 118.95 | 2151.41 | 271.23 | 1965.10 | 2 | 4 / 0 | 0 / 0 | 62.85% | 62.85% | energy、short、sleepWake、replenishment |
 | [1-01-normal](1-01-normal.json) | 951.23 | 126.95 | 1078.18 | 976.59 | 36.48 | 1 | 8 / 5 | 7 / 5 | 72.31% | 85.65% | waterSessions |
 | [2-01-normal](2-01-normal.json) | 995.31 | 202.54 | 1197.84 | 995.18 | 113.48 | 2 | 8 / 4 | 6 / 4 | 68.16% | 81.92% | — |
 | [3-01-normal](3-01-normal.json) | 983.54 | 117.55 | 1101.09 | 1003.88 | 28.54 | 2 | 8 / 6 | 7 / 6 | 72.21% | 86.48% | — |
