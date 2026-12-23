@@ -2,7 +2,7 @@
 
 [实验记录](../../essay.md) · [运行方式](../../observe/WORLD.md) · [全部结果](README.md) · [书目数据](references.json)
 
-按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 383 条，包括 366 份期刊条目、10 份预印本、1 份经评议的预印本、2 份学位论文、4 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
+按[正文](../../essay.md)首次引用的章节分组，合并同一出版物的 DOI、PMC 和 PubMed 链接。共 384 条，包括 367 份期刊条目、10 份预印本、1 份经评议的预印本、2 份学位论文、4 份数据集。同一篇后续引用的章节也列在首列。书目列第一作者、发表年份和来源。论文中的实验结论、连接图中的候选投射及本项目的估计参数，请分别对照正文。
 
 题录在 2026 年 12 月按原链接核对，使用了 [PubMed](https://pubmed.ncbi.nlm.nih.gov/)、[Crossref](https://www.crossref.org/)、[DataCite](https://datacite.org/)及学位论文首页。同一论文的网上首发年和卷期年份可能不同。预印本按所引用的版本标注。网站、代码仓库和另列的补充文件可从正文直接打开。此表限于本项目实际引用的资料。
 
@@ -944,3 +944,9 @@
 | 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
 |---|---|---|---|
 | 9.173 | Schwarz 等 | [Motor control of Drosophila feeding behavior](https://doi.org/10.7554/elife.19892) | Schwarz O · 2017 · Elife |
+
+## 9.174　唇瓣附近一对传入能否直接驱动口器
+
+| 正文节号 | 文中用途 | 题名 | 第一作者 · 年份 · 来源 |
+|---|---|---|---|
+| 9.174 | Yu 等 | [A dedicate sensorimotor circuit enables fine texture discrimination by active touch](https://doi.org/10.1371/journal.pgen.1010562) | Yu J · 2023 · PLOS Genetics |
