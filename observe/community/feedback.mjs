@@ -157,7 +157,38 @@ const drawCentral = central
   ? indicators.map(([name, read]) => [line(shared, name, '每个身体步为 10 毫秒，按实际放电计数'), read])
   : []
 if (central) $('moisture').before(shared)
+const circuit = document.createElement('div')
+circuit.id = 'circuit'
+circuit.className = 'read'
+circuit.hidden = true
+const localNames = [
+  '运动整合 LPLC1',
+  '减速 PLP219',
+  '视觉制动',
+  '逼近 LC16',
+  '视觉后退',
+  '后退 MDN',
+  '左转驱动',
+  '右转驱动',
+  '前进驱动',
+  '甜味连续输入',
+  '甜味脉冲驱动',
+  '综合伸吻驱动',
+  '口器伸出',
+  '泵活动',
+]
+const writeCircuit = window.assets.integrated
+  ? localNames.map((label) => line(circuit, label, '模型活动量，非放电频率'))
+  : []
+if (window.assets.integrated) $('moisture').before(circuit)
 export function updateFeedback(which, a) {
+  const showCircuit = which === 'circuit' && !!a?.circuit
+  circuit.hidden = !showCircuit
+  if (showCircuit) {
+    $('moisture').hidden = $('margin').hidden = shared.hidden = true
+    writeCircuit.forEach((write, i) => write(a.circuit[i].toFixed(3)))
+    return true
+  }
   const panel = central && which === 'common' && !!a
   shared.hidden = !panel
   if (panel) {

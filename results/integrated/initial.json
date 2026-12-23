@@ -1,0 +1,3089 @@
+[
+  {
+    "key": "dropHalf",
+    "ticks": 450,
+    "ms": 4500,
+    "original": "2c8d47c6f56cebac178dd81cfa63dcf8125a06824009b7c66d0c4dda14162e23",
+    "frames": "e26ae460dddb0b0931db64889f7e841b903d362404380d7493796b686de1dac2",
+    "log": "c8f9be4459b46e772086d2c2c60ad6735946772770ad695ff7932871b5859769",
+    "rows": [
+      {
+        "sex": "M",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 2.1858210931661115,
+        "water": 0,
+        "peakSlow": 0,
+        "peakMDN": 0,
+        "mn9": 46,
+        "local": 45,
+        "events": [],
+        "writes": 83,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      }
+    ],
+    "ledger": {
+      "subjects": [
+        {
+          "frames": 450,
+          "flow": 22,
+          "touch": 29,
+          "lastContact": 2890,
+          "initial": 270,
+          "later": 2.137382251497414,
+          "drawn": 2.185821093166185,
+          "sugar": 2.185821093166185,
+          "water": 0,
+          "swallowed": 2.1858210931661115,
+          "after": 1.410649849339377,
+          "maxGap": -0.17767214766142414,
+          "first": {
+            "at": 270,
+            "source": 0,
+            "low": [
+              0.46772617102435177,
+              0.41920029299730277
+            ],
+            "amount": 0.00044366179843269293,
+            "opening": [
+              0.37671311182896305,
+              0.36169288276205647
+            ]
+          }
+        }
+      ],
+      "maxError": 1.780797731498751e-13
+    }
+  },
+  {
+    "key": "dropSip",
+    "ticks": 450,
+    "ms": 4500,
+    "original": "1838704fb6e834d7d76bbfca411e304af9af4f328229a2f72c448a8719e0379c",
+    "frames": "830908fcd23260ba1f99241944ce90c832b91343ecdc614489dfe897cf1011fb",
+    "log": "a50e702dde0c015f7a4ccf4cb68a8a04b71c560d1e559f904eb5c40416ad5396",
+    "rows": [
+      {
+        "sex": "M",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0.02848886587459371,
+        "peakSlow": 0,
+        "peakMDN": 0,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      }
+    ],
+    "ledger": {
+      "subjects": [
+        {
+          "frames": 450,
+          "flow": 9,
+          "touch": 11,
+          "lastContact": 380,
+          "initial": 280,
+          "later": 0.02848886587459371,
+          "drawn": 0.028488865874498615,
+          "sugar": 0,
+          "water": 0.028488865874498615,
+          "swallowed": 0.02848886587459371,
+          "after": 0.02848886587459371,
+          "maxGap": -0.09028882812938643,
+          "first": {
+            "at": 290,
+            "source": 0,
+            "low": [
+              0.5955492257581032,
+              0.562835345270247
+            ],
+            "amount": 0.000007980253058370579,
+            "opening": [
+              0.13378928364529993,
+              0.12911275415108797
+            ]
+          }
+        }
+      ],
+      "maxError": 3.0761330982453927e-13
+    }
+  },
+  {
+    "key": "dropTaste",
+    "ticks": 12,
+    "ms": 120,
+    "original": "b64f83a8bff61da296aa07f0166488b5e2e547a20a635a64aeb59b1c35537867",
+    "frames": "50258ad423120a39466d96495c314d1208a63918cad7406332cee819ad5b78f3",
+    "log": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "rows": [
+      {
+        "sex": "M",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0,
+        "peakMDN": 0,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      }
+    ],
+    "ledger": {
+      "subjects": [
+        {
+          "frames": 12,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        }
+      ],
+      "maxError": 0
+    }
+  },
+  {
+    "key": "dropFruit",
+    "ticks": 450,
+    "ms": 4500,
+    "original": "436001593f6b924f4f4c4ef3da6e49dc9a95e704ed3f3a83a3d940e356bfd108",
+    "frames": "98b6dc3c48789a47ea75bcd152a52ed7dc6539609bcc9ee3c97b36f9b03d9e46",
+    "log": "0d07c661e303278e48490f562cd40c8f171df1f5926b020ae7e3021e658e7402",
+    "rows": [
+      {
+        "sex": "M",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 2.2673594888326067,
+        "water": 0,
+        "peakSlow": 0,
+        "peakMDN": 0,
+        "mn9": 77,
+        "local": 64,
+        "events": [],
+        "writes": 84,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      }
+    ],
+    "ledger": {
+      "subjects": [
+        {
+          "frames": 450,
+          "flow": 24,
+          "touch": 42,
+          "lastContact": 2870,
+          "initial": 240,
+          "later": 2.259825218479252,
+          "drawn": 2.2673594888306337,
+          "sugar": 2.2673594888306337,
+          "water": 0,
+          "swallowed": 2.2673594888326067,
+          "after": 0.9224191119958836,
+          "maxGap": -0.2934146917540926,
+          "first": {
+            "at": 240,
+            "source": 0,
+            "low": [
+              0.5197362355248764,
+              0.44127719680467076
+            ],
+            "amount": 0.0006152625097399778,
+            "opening": [
+              0.4017000196656405,
+              0.38574783205670216
+            ]
+          }
+        }
+      ],
+      "maxError": 2.0745627438145675e-12
+    }
+  },
+  {
+    "key": "dropWater",
+    "ticks": 450,
+    "ms": 4500,
+    "original": "87deebabd6e8da84d29a0b44fc3647fe8c69f06601e727af180295219b74578c",
+    "frames": "c3a1e0ab813d1610a8d8fb7a0ed0e0af50457a1505888490d70bee19c4afacc4",
+    "log": "43154168809d5b9f402fd33e69f5ac36c964c45fc2117065a3a505db82f0e8a5",
+    "rows": [
+      {
+        "sex": "M",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0.27408965218594666,
+        "peakSlow": 0,
+        "peakMDN": 0,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      }
+    ],
+    "ledger": {
+      "subjects": [
+        {
+          "frames": 450,
+          "flow": 16,
+          "touch": 17,
+          "lastContact": 400,
+          "initial": 240,
+          "later": 0.27408965218594666,
+          "drawn": 0.27408965218627124,
+          "sugar": 0,
+          "water": 0.27408965218627124,
+          "swallowed": 0.27408965218594666,
+          "after": 0.27408965218594666,
+          "maxGap": -0.28983013658016454,
+          "first": {
+            "at": 240,
+            "source": 0,
+            "low": [
+              0.5233207906988044,
+              0.4884482024211236
+            ],
+            "amount": 0.000039554986619450005,
+            "opening": [
+              0.19485005949261852,
+              0.1803560614528515
+            ]
+          }
+        }
+      ],
+      "maxError": 5.485334408916742e-13
+    }
+  },
+  {
+    "key": "dropFar",
+    "ticks": 12,
+    "ms": 120,
+    "original": "08a64f66bd84694ef17b891396f6b5130543f78e818b5c4f60db21bb8d06e750",
+    "frames": "30b39f2f3b414986aa9ab838638083e47282e0c2d40d38b156c4dfcc76e207d6",
+    "log": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "rows": [
+      {
+        "sex": "M",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0,
+        "peakMDN": 0,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      }
+    ],
+    "ledger": {
+      "subjects": [
+        {
+          "frames": 12,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        }
+      ],
+      "maxError": 0
+    }
+  },
+  {
+    "key": "dropSmall",
+    "ticks": 12,
+    "ms": 120,
+    "original": "4bfb530695f68d4efedf3a94384d405cecd0f11017407a05b6321a01bff383ca",
+    "frames": "e513d3e91007e3f299e15c4f2d849a29bc7eb41fcd0c1702626156073e86e347",
+    "log": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "rows": [
+      {
+        "sex": "M",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0,
+        "peakMDN": 0,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      }
+    ],
+    "ledger": {
+      "subjects": [
+        {
+          "frames": 12,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        }
+      ],
+      "maxError": 0
+    }
+  },
+  {
+    "key": "dropDry",
+    "ticks": 12,
+    "ms": 120,
+    "original": "d002e24060a549f036d55578f5806dd4c3763001a9428f780ec524b0de2ca20d",
+    "frames": "0061834a90bd5cfd6df1e8c2d603981ee5d08034bb24b85de45c3a9d676749d0",
+    "log": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "rows": [
+      {
+        "sex": "M",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0,
+        "peakMDN": 0,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      }
+    ],
+    "ledger": {
+      "subjects": [
+        {
+          "frames": 12,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        }
+      ],
+      "maxError": 0
+    }
+  },
+  {
+    "key": "orchard",
+    "ticks": 160,
+    "ms": 1600,
+    "original": "b5a57a340fd012644376d0a06e6ce90c86e249fe02ac30872ce76256e6db0784",
+    "frames": "a1b35f830f425f5afd6f99883abae64a03c919fada3390dae616289a5b14792a",
+    "log": "521a193f4950d5d4211953d8aa067936a86acf3fc53429e6b1e5a7c515a34711",
+    "rows": [
+      {
+        "sex": "M",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0.1702271482912273,
+        "peakMDN": 0.25024623086466885,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 99,
+        "contact": 0,
+        "eggs": 0
+      },
+      {
+        "sex": "F",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0.5087826764948368,
+        "peakMDN": 0.2926736954055359,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      }
+    ],
+    "ledger": {
+      "subjects": [
+        {
+          "frames": 160,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        },
+        {
+          "frames": 160,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        }
+      ],
+      "maxError": 0
+    }
+  },
+  {
+    "key": "hungry",
+    "ticks": 12,
+    "ms": 120,
+    "original": "9c64ca935fa3eeb94c87a754210f7366a38e181a43715cde9702e82a97063b06",
+    "frames": "74cd592c5055b30c357a153f723b95d6b1485787766446ff98363909842ec190",
+    "log": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "rows": [
+      {
+        "sex": "M",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0.0009657785179289841,
+        "peakMDN": 0.09470572291790208,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      },
+      {
+        "sex": "F",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0.02273491625478103,
+        "peakMDN": 0.26041186572475133,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      }
+    ],
+    "ledger": {
+      "subjects": [
+        {
+          "frames": 12,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        },
+        {
+          "frames": 12,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        }
+      ],
+      "maxError": 0
+    }
+  },
+  {
+    "key": "thirst",
+    "ticks": 12,
+    "ms": 120,
+    "original": "37cab622e17a560106054c5afb7a5ef73c382b0bf11753056d5d3ccd32b1e166",
+    "frames": "a46f9aeb0e5eed088f578879eeb8d8f651010b96326acf0bbd307455247d1d75",
+    "log": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "rows": [
+      {
+        "sex": "M",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0.0010932356473655478,
+        "peakMDN": 0.10262493382218602,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      },
+      {
+        "sex": "F",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0.023408621959554204,
+        "peakMDN": 0.2547511485660232,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      }
+    ],
+    "ledger": {
+      "subjects": [
+        {
+          "frames": 12,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        },
+        {
+          "frames": 12,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        }
+      ],
+      "maxError": 0
+    }
+  },
+  {
+    "key": "youngM",
+    "ticks": 12,
+    "ms": 120,
+    "original": "40f054bf95d099ccae1c29e0e373e48fe71723320fe6637cc3a5c199ace12a6c",
+    "frames": "bfaecedaf387868ea60e19c679c21f5d32bfd21a12b92572129bfb36bb1fe565",
+    "log": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "rows": [
+      {
+        "sex": "M",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0.0011283393249930953,
+        "peakMDN": 0.0973145676239848,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      },
+      {
+        "sex": "F",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0.02331663390645248,
+        "peakMDN": 0.2547511592458832,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      }
+    ],
+    "ledger": {
+      "subjects": [
+        {
+          "frames": 12,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        },
+        {
+          "frames": 12,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        }
+      ],
+      "maxError": 0
+    }
+  },
+  {
+    "key": "youngF",
+    "ticks": 12,
+    "ms": 120,
+    "original": "f92c5e49c459beb2c61960689dbcdf498f90dac1773332b9935ad22642a18f8c",
+    "frames": "64875c4e0152cb4f8a4c6880c1edd280df0534aba58b3e0faa1ec105d6cc9159",
+    "log": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "rows": [
+      {
+        "sex": "M",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0.001128318978933504,
+        "peakMDN": 0.0973141004923838,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      },
+      {
+        "sex": "F",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0.02331659850837333,
+        "peakMDN": 0.2547511602707227,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      }
+    ],
+    "ledger": {
+      "subjects": [
+        {
+          "frames": 12,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        },
+        {
+          "frames": 12,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        }
+      ],
+      "maxError": 0
+    }
+  },
+  {
+    "key": "rivals",
+    "ticks": 160,
+    "ms": 1600,
+    "original": "5a36bc85865e27ffd386cb9679b861c6bb930f0574424a2f4da185bcffaa7749",
+    "frames": "727307b97616cd8b180e803616c78a95685d805f418de0d3adef93bda91b071d",
+    "log": "d697ed7d092919b179ead1b739cff82251788ede310932ec10f55af5c1c9cf5f",
+    "rows": [
+      {
+        "sex": "M",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0.11024907119458376,
+        "peakMDN": 0.13959865816880995,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      },
+      {
+        "sex": "M",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0.11386513533468498,
+        "peakMDN": 0.13962378689796412,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      }
+    ],
+    "ledger": {
+      "subjects": [
+        {
+          "frames": 160,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        },
+        {
+          "frames": 160,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        }
+      ],
+      "maxError": 0
+    }
+  },
+  {
+    "key": "familiar",
+    "ticks": 12,
+    "ms": 120,
+    "original": "5a36bc85865e27ffd386cb9679b861c6bb930f0574424a2f4da185bcffaa7749",
+    "frames": "8e4f45efe52d2c3871f040bffa11cc8de0ce34d09dbeb055415c22161ea27640",
+    "log": "9b3ac6d25f2a5dd47018307eb8849616589283d2f1c59c813c8ef8ee4dd45a51",
+    "rows": [
+      {
+        "sex": "M",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0.05305933178664239,
+        "peakMDN": 0.04111720458057815,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      },
+      {
+        "sex": "M",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0.05376413885033493,
+        "peakMDN": 0.046254210790506456,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      }
+    ],
+    "ledger": {
+      "subjects": [
+        {
+          "frames": 12,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        },
+        {
+          "frames": 12,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        }
+      ],
+      "maxError": 0
+    }
+  },
+  {
+    "key": "trio",
+    "ticks": 12,
+    "ms": 120,
+    "original": "8233759311520f8d4ea23f73976d93e8bd91948100260979367e5f0f56cf646a",
+    "frames": "9fca34d8e54a99ca798567b44182bcc96b7a3435fd5cf39fe222393f45e4699c",
+    "log": "9032e5e7f64357d939689e2b89a2e8f3ba12556f7120a7463d9f65c90ba08ddc",
+    "rows": [
+      {
+        "sex": "M",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0.02848793995888561,
+        "peakMDN": 0.16396309867869593,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      },
+      {
+        "sex": "M",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0.08651574259604469,
+        "peakMDN": 0.04392144223563869,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      },
+      {
+        "sex": "F",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0.09654761751342522,
+        "peakMDN": 0.0774260023040032,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      }
+    ],
+    "ledger": {
+      "subjects": [
+        {
+          "frames": 12,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        },
+        {
+          "frames": 12,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        },
+        {
+          "frames": 12,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        }
+      ],
+      "maxError": 0
+    }
+  },
+  {
+    "key": "court",
+    "ticks": 160,
+    "ms": 1600,
+    "original": "1355c92d918752c6f175c68746cda681763cd831ccb42a6bef378b09ed5528b8",
+    "frames": "f9d282f898d358d76e92715f50148b7a7a4ab8de899d5d09b3f03400171fc740",
+    "log": "d07d7441b78dbd5de73396b4c85d23dbb220b61b75149eca05809e3a415ada98",
+    "rows": [
+      {
+        "sex": "M",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0.12774558093540891,
+        "peakMDN": 0.0308897277100948,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      },
+      {
+        "sex": "F",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0.21800661159141232,
+        "peakMDN": 0.006214812430843354,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      }
+    ],
+    "ledger": {
+      "subjects": [
+        {
+          "frames": 160,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        },
+        {
+          "frames": 160,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        }
+      ],
+      "maxError": 0
+    }
+  },
+  {
+    "key": "fruit",
+    "ticks": 600,
+    "ms": 6000,
+    "original": "a7ffe352b3dd2d7843c997abe9844c95945ad44e6b7c98d385383db55cc803a2",
+    "frames": "8c2f0d9a5c8374311bc8b96efac8ce77e7af6ba5e32cc8eaecdb3e639591a795",
+    "log": "a88e04eb608b2747cd3a38c1828a1180b0920eee0bbf7ed8381afbf2e0e6a884",
+    "rows": [
+      {
+        "sex": "M",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 32.82892245798829,
+        "water": 0,
+        "peakSlow": 0,
+        "peakMDN": 0,
+        "mn9": 757,
+        "local": 383,
+        "events": [],
+        "writes": 104,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      }
+    ],
+    "ledger": {
+      "subjects": [
+        {
+          "frames": 600,
+          "flow": 341,
+          "touch": 527,
+          "lastContact": 6000,
+          "initial": 740,
+          "later": 30.560312768002166,
+          "drawn": 33.1345316634252,
+          "sugar": 33.1345316634252,
+          "water": 0,
+          "swallowed": 32.82892245798829,
+          "after": 0,
+          "maxGap": -0.01488760165684816,
+          "first": {
+            "at": 740,
+            "source": 0,
+            "low": [
+              0.23511239834315184,
+              0.22247635192666043
+            ],
+            "amount": 0.003667697203812992,
+            "opening": [
+              0.6082998054733062,
+              0.5923824652114186
+            ]
+          }
+        }
+      ],
+      "maxError": 8.08242361927114e-12
+    }
+  },
+  {
+    "key": "pool",
+    "ticks": 600,
+    "ms": 6000,
+    "original": "7893a71d92db9e007e0c922054722771742d03d76c18a71cf8030f26cdb28945",
+    "frames": "1e0b471ae47c3eb5cec2c40fbc63883d645f353760faec64f5c240921469bacb",
+    "log": "cb6d73cd5fff00005fbaf59904d11eb90665473111dca7fd716e48351e7ceabd",
+    "rows": [
+      {
+        "sex": "M",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 20.452043799909685,
+        "peakSlow": 0,
+        "peakMDN": 0,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      }
+    ],
+    "ledger": {
+      "subjects": [
+        {
+          "frames": 600,
+          "flow": 315,
+          "touch": 593,
+          "lastContact": 6000,
+          "initial": 80,
+          "later": 19.515285661755712,
+          "drawn": 21.5411060208079,
+          "sugar": 0,
+          "water": 21.5411060208079,
+          "swallowed": 20.452043799909685,
+          "after": 0,
+          "maxGap": -0.0025570976128957146,
+          "first": {
+            "at": 80,
+            "source": 0,
+            "low": [
+              0.24744290238710429,
+              0.21174132200632878
+            ],
+            "amount": 0.0046609155002208524,
+            "opening": [
+              0.552265243791028,
+              0.5111847771913149
+            ]
+          }
+        }
+      ],
+      "maxError": 1.0398792937849066e-11
+    }
+  },
+  {
+    "key": "screen",
+    "ticks": 650,
+    "ms": 6500,
+    "original": "0f01cc626d4999f2a39c69a32ece0bda5bf553f05584475fdca618cd027aa017",
+    "frames": "f69d59631606ca053528836930dc29400cee7374cbbeaabc72d43edadb242151",
+    "log": "65ddf1c02df71496de1b1b0756758771bf3139043a3239a5baf5e14adb5bfe93",
+    "rows": [
+      {
+        "sex": "M",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 13.832898754360606,
+        "water": 0,
+        "peakSlow": 0.015638323652995133,
+        "peakMDN": 0.15935505225592062,
+        "mn9": 401,
+        "local": 211,
+        "events": [],
+        "writes": 66,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      }
+    ],
+    "ledger": {
+      "subjects": [
+        {
+          "frames": 650,
+          "flow": 154,
+          "touch": 244,
+          "lastContact": 6500,
+          "initial": 3130,
+          "later": 12.852746953319551,
+          "drawn": 14.627516924580775,
+          "sugar": 14.627516924580775,
+          "water": 0,
+          "swallowed": 13.832898754360606,
+          "after": 0.04332519607805807,
+          "maxGap": -0.00471675768013427,
+          "first": {
+            "at": 3130,
+            "source": 0,
+            "low": [
+              0.24014230856806015,
+              0.2152870590985957
+            ],
+            "amount": 0.005848861392809823,
+            "opening": [
+              0.677674361350688,
+              0.6636775828022673
+            ]
+          }
+        }
+      ],
+      "maxError": 5.81401593535702e-12
+    }
+  },
+  {
+    "key": "open",
+    "ticks": 2000,
+    "ms": 20000,
+    "original": "2e31cead0315c8f0a3136ab195427fdb6404c41e29d30b6a38d9cdc99e702da9",
+    "frames": "a7f1250e99c4872f42947cc3e236d26e69bd7c62b7843ab042faa1187de890ff",
+    "log": "31a8a724caffe3ee25204a6e1172052e674177b0665e4bd65f9ae58a69abcdf0",
+    "rows": [
+      {
+        "sex": "M",
+        "air": 2,
+        "landed": 1,
+        "repeat": 1,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0,
+        "peakMDN": 0,
+        "mn9": 0,
+        "local": 0,
+        "events": [
+          [
+            "air",
+            650
+          ],
+          [
+            "land",
+            10530
+          ],
+          [
+            "air",
+            18490
+          ]
+        ],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      }
+    ],
+    "ledger": {
+      "subjects": [
+        {
+          "frames": 2000,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        }
+      ],
+      "maxError": 0
+    }
+  },
+  {
+    "key": "openFed",
+    "ticks": 2000,
+    "ms": 20000,
+    "original": "ab38afdaff4de11ca27ff69193956befce292aa9e43818d55c556151c482e24c",
+    "frames": "c748013ff65d8e833f7b2ebaaf9664676f5920515fd4ea1e7cad8e8afe298160",
+    "log": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "rows": [
+      {
+        "sex": "M",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0,
+        "peakMDN": 0,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      }
+    ],
+    "ledger": {
+      "subjects": [
+        {
+          "frames": 2000,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        }
+      ],
+      "maxError": 0
+    }
+  },
+  {
+    "key": "deposited",
+    "ticks": 12,
+    "ms": 46886050,
+    "original": "bddbeb654e1817eb30b9b0843da83679d333eac8a68d7a8c99a4c6ed60749b86",
+    "frames": "313f9a2cb4b31c73c5157ab907d003e40ba72a66fbeb766be3f4f45d492952d0",
+    "log": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "rows": [],
+    "ledger": {
+      "subjects": [],
+      "maxError": 0
+    }
+  },
+  {
+    "key": "lay",
+    "ticks": 200,
+    "ms": 2000,
+    "original": "56c0ed4501c696a9e54fdd85ca29453cffde7436f982f3f0e433d11bcb97fd84",
+    "frames": "fb85238c4206694bc27bd935b46fe6958c50cfdba34d0d676753951ade2800d6",
+    "log": "7eee64b28c52db2a9bfb455ed3e71c3b3836bc9d1faab07c4393e4c872518941",
+    "rows": [
+      {
+        "sex": "F",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0,
+        "peakMDN": 0,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      }
+    ],
+    "ledger": {
+      "subjects": [
+        {
+          "frames": 200,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        }
+      ],
+      "maxError": 0
+    }
+  },
+  {
+    "key": "brood",
+    "ticks": 12,
+    "ms": 1796,
+    "original": "0a0594523f5bebe1c57bcdec3b721d9ec2ca0462203942f4b0637b11442c75ac",
+    "frames": "48d382afe391dd90dd6e656ca1f8d68f93183427d0cb0c46c2b527f632596f1b",
+    "log": "c1a2c64c9cc74f6d7071b7a931acebc90c06954eef14ad1507f3898c11486ca2",
+    "rows": [
+      {
+        "sex": "F",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0,
+        "peakMDN": 0,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      }
+    ],
+    "ledger": null
+  },
+  {
+    "key": "nursery",
+    "ticks": 12,
+    "ms": 43200000,
+    "original": "17799374c4a8205b1343f60cf5ae2680c37869ce02dc961fa2e9561bbd758b3d",
+    "frames": "a72520dc2cc4716020b6405f105ec6911173e0015f59b6b2714bc31ced5d29f2",
+    "log": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "rows": [],
+    "ledger": {
+      "subjects": [],
+      "maxError": 0
+    }
+  },
+  {
+    "key": "founders",
+    "ticks": 12,
+    "ms": 46882700,
+    "original": "d69cae619fe4d6e70dcb3c65e0bed36c93d5efdeccaa035af662023917258806",
+    "frames": "5636e28bc72322cee8a66bc53e71ec896e1faf58426861807ad2a152aaa3b07b",
+    "log": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "rows": [],
+    "ledger": {
+      "subjects": [],
+      "maxError": 0
+    }
+  },
+  {
+    "key": "contactA",
+    "ticks": 12,
+    "ms": 120,
+    "original": "d4a0f32725d27e25399df8e58c8f4b89ef2033b333b488daf7d51e35536943d9",
+    "frames": "ceb35f1939c3a148de8068449862d7b6c056f12074e527e58dbaf6220289aa17",
+    "log": "41d4de7b027fef04e3bdfa088378d5bf22390bd86f26fa37114007c563377eab",
+    "rows": [
+      {
+        "sex": "M",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0.025784807932342686,
+        "peakMDN": 0.2452795069262309,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      },
+      {
+        "sex": "M",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0.1085964104273378,
+        "peakMDN": 0.07013705270223801,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      },
+      {
+        "sex": "F",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0.10187955842254644,
+        "peakMDN": 0.08428901577454274,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      }
+    ],
+    "ledger": {
+      "subjects": [
+        {
+          "frames": 12,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        },
+        {
+          "frames": 12,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        },
+        {
+          "frames": 12,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        }
+      ],
+      "maxError": 0
+    }
+  },
+  {
+    "key": "contactB",
+    "ticks": 12,
+    "ms": 120,
+    "original": "7bf7055802916395359d49fec0967d733c1bfde0e0f0c13652b5a90b0b44bacb",
+    "frames": "1093246ba69d4fb55df0f430d2943874a0d886ee1c306b09abd5fc8759b59cb4",
+    "log": "eb54d0f4f000acbd3f84d3fd967872d2998b6122572651d891e664293e9c7ac7",
+    "rows": [
+      {
+        "sex": "M",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0.027746684555940544,
+        "peakMDN": 0.190188515758291,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      },
+      {
+        "sex": "M",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0.07327435066956156,
+        "peakMDN": 0.026527384056617673,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      },
+      {
+        "sex": "F",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0.12003573636450986,
+        "peakMDN": 0.0756395617101585,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      }
+    ],
+    "ledger": {
+      "subjects": [
+        {
+          "frames": 12,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        },
+        {
+          "frames": 12,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        },
+        {
+          "frames": 12,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        }
+      ],
+      "maxError": 0
+    }
+  },
+  {
+    "key": "contactC",
+    "ticks": 12,
+    "ms": 120,
+    "original": "337d1a0ad19b751a5b98cfec7ffdeb22ef9b785b7920521cad68461191e4ca71",
+    "frames": "f111d6e2a739f3c15da04471be7ff326fcb969e87a4e7aa2b1325b3ea49ac1f8",
+    "log": "f4ad7cc7510fcd6f5e3e8c3fc41e06c310208ce72ad39a3c90e1568f2148b6b9",
+    "rows": [
+      {
+        "sex": "M",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0.0355187026198711,
+        "peakMDN": 0.15696210606155983,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      },
+      {
+        "sex": "M",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0.08008910062711566,
+        "peakMDN": 0.00936783416531342,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      },
+      {
+        "sex": "F",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0.05614402923621707,
+        "peakMDN": 0.0989745955716763,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      }
+    ],
+    "ledger": {
+      "subjects": [
+        {
+          "frames": 12,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        },
+        {
+          "frames": 12,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        },
+        {
+          "frames": 12,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        }
+      ],
+      "maxError": 0
+    }
+  },
+  {
+    "key": "contactD",
+    "ticks": 12,
+    "ms": 120,
+    "original": "65375028137771514b1c71321000f814274cdc6cf740af881049ac6521b58ff0",
+    "frames": "2a26aa785402a8faa11eecadd81498e5e9b19ab87e26f9223820a797a0167898",
+    "log": "f90d9416ebd5647347f60968e336f4bffe8f6c5b21f01928933b8ad085ef6d4d",
+    "rows": [
+      {
+        "sex": "M",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0.013501319136486205,
+        "peakMDN": 0.12864694791974113,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      },
+      {
+        "sex": "M",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0.1156115558630916,
+        "peakMDN": 0.012141604250238084,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      },
+      {
+        "sex": "F",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0.05145983791080536,
+        "peakMDN": 0.0700031327591292,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      }
+    ],
+    "ledger": {
+      "subjects": [
+        {
+          "frames": 12,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        },
+        {
+          "frames": 12,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        },
+        {
+          "frames": 12,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        }
+      ],
+      "maxError": 0
+    }
+  },
+  {
+    "key": "scentMM",
+    "ticks": 12,
+    "ms": 120,
+    "original": "d3230c526e65b50f88af94845ebbbc03f2a4efc15267b49e516e0b1bedf590e1",
+    "frames": "6fd1b8813d3d2fd4072526a1851cf264f4c86f14c2e9b13b42ae06a5a015708f",
+    "log": "258dcc1c3ecddae726fca401e439ca633768ddfe97440b41d6ef85e1ecf32093",
+    "rows": [
+      {
+        "sex": "M",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0.05675608237126311,
+        "peakMDN": 0.03823553144837746,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      },
+      {
+        "sex": "M",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0.06032940150432903,
+        "peakMDN": 0.038883160668324014,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      }
+    ],
+    "ledger": {
+      "subjects": [
+        {
+          "frames": 12,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        },
+        {
+          "frames": 12,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        }
+      ],
+      "maxError": 0
+    }
+  },
+  {
+    "key": "scentBare",
+    "ticks": 12,
+    "ms": 120,
+    "original": "14f62ed8db91e791172b552aed765aa879bd7eebda51aeceaaf5ac49fac1c021",
+    "frames": "5878d0f57a4739fb62e47542a87996c150c909a0d16ba738a1e7509d7eca300e",
+    "log": "dc0ee9fbbc7c9083aa7eb6e3ebbd93a1ff4618e3d696a50f18876a2c7744b819",
+    "rows": [
+      {
+        "sex": "M",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0.05675608237126311,
+        "peakMDN": 0.03823553144837746,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      },
+      {
+        "sex": "M",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0.06032940150432903,
+        "peakMDN": 0.038883160668324014,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      }
+    ],
+    "ledger": {
+      "subjects": [
+        {
+          "frames": 12,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        },
+        {
+          "frames": 12,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        }
+      ],
+      "maxError": 0
+    }
+  },
+  {
+    "key": "scentMF",
+    "ticks": 12,
+    "ms": 120,
+    "original": "62f4dd8d3d4dd25937db892e9e216f66b2d462bfc65fdcd516e05ece74f5587a",
+    "frames": "0a08ee12e3ba60ab490c9bb8dfd5de377fa2667e8686b93a7ec6a6e5602b74a4",
+    "log": "b429a11bfc903d28045707d25f64ec15fbaf7a7c8961709432a8906eff92387b",
+    "rows": [
+      {
+        "sex": "M",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0.056755779865837935,
+        "peakMDN": 0.038235593974229445,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      },
+      {
+        "sex": "F",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0.060322813367662154,
+        "peakMDN": 0.038881430028338396,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      }
+    ],
+    "ledger": {
+      "subjects": [
+        {
+          "frames": 12,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        },
+        {
+          "frames": 12,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        }
+      ],
+      "maxError": 0
+    }
+  },
+  {
+    "key": "scentAdded",
+    "ticks": 12,
+    "ms": 120,
+    "original": "d564fdc3f62f5671f96d6f4a917e6cb9a45291ee18e496d8a070c4e6af22c826",
+    "frames": "241409d95bf7b2b0521b66f398ef84c80e3e4b15e21a919e81a6db3bb4b87c07",
+    "log": "5f50ec3748c89eb6dd6c9edc88a4aa5fac8809ed82c3f5c7dc399847413088b0",
+    "rows": [
+      {
+        "sex": "M",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0.056755779865837935,
+        "peakMDN": 0.038235593974229445,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      },
+      {
+        "sex": "F",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0.060322813367662154,
+        "peakMDN": 0.038881430028338396,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      }
+    ],
+    "ledger": {
+      "subjects": [
+        {
+          "frames": 12,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        },
+        {
+          "frames": 12,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        }
+      ],
+      "maxError": 0
+    }
+  },
+  {
+    "key": "orchardSolo",
+    "ticks": 12,
+    "ms": 120,
+    "original": "c91d5a389ec85d9ae1dae86df2de982005fb022498ac0f824259c480a44e0dab",
+    "frames": "33c72a6670ec4b6504f7e4b10c880b8a3a06fbd31b512c08e1ea8e0bbe47a767",
+    "log": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "rows": [
+      {
+        "sex": "M",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0.0011760037162313968,
+        "peakMDN": 0.14932542138454197,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      }
+    ],
+    "ledger": {
+      "subjects": [
+        {
+          "frames": 12,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        }
+      ],
+      "maxError": 0
+    }
+  },
+  {
+    "key": "hungrySolo",
+    "ticks": 12,
+    "ms": 120,
+    "original": "8b6e10c74d48a716a9a5e03f919ee408e0731f8af77c3d68add4328c6f26d5f5",
+    "frames": "b6b2c65e8b169fe89958f522784d4b945348b0a6e21fd3d0b2f10f43bfda066f",
+    "log": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "rows": [
+      {
+        "sex": "M",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0.001181087090252048,
+        "peakMDN": 0.1494229357649336,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      }
+    ],
+    "ledger": {
+      "subjects": [
+        {
+          "frames": 12,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        }
+      ],
+      "maxError": 0
+    }
+  },
+  {
+    "key": "thirstSolo",
+    "ticks": 12,
+    "ms": 120,
+    "original": "ed654c9ceae2dee922d1a4baa37d42a4cfed7928449a8c9a090bada7347dbd92",
+    "frames": "066e828937d218748b337efa69e30a036b8ab8b2847f180b4671db7442e1a612",
+    "log": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "rows": [
+      {
+        "sex": "M",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0.0011644095004029857,
+        "peakMDN": 0.14921510025610613,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      }
+    ],
+    "ledger": {
+      "subjects": [
+        {
+          "frames": 12,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        }
+      ],
+      "maxError": 0
+    }
+  },
+  {
+    "key": "ball",
+    "ticks": 12,
+    "ms": 120,
+    "original": "c8e87ecaa44191e5d686c0c7b0aff4fa16ba8a6acc8f8ecb072d966e6aeb3946",
+    "frames": "99c138714cac2fc938918e6d1fe114a0f823ac089e4fd11e616efaa1cd5f3e86",
+    "log": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "rows": [
+      {
+        "sex": "M",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0,
+        "peakMDN": 0,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      }
+    ],
+    "ledger": {
+      "subjects": [
+        {
+          "frames": 12,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        }
+      ],
+      "maxError": 0
+    }
+  },
+  {
+    "key": "ballStill",
+    "ticks": 12,
+    "ms": 120,
+    "original": "c8e87ecaa44191e5d686c0c7b0aff4fa16ba8a6acc8f8ecb072d966e6aeb3946",
+    "frames": "8d1fca6390aecdb15833ce3bbf5adcb6de9804b5ffccf748df4739d1c8cb20fa",
+    "log": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "rows": [
+      {
+        "sex": "M",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0,
+        "peakMDN": 0,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      }
+    ],
+    "ledger": {
+      "subjects": [
+        {
+          "frames": 12,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        }
+      ],
+      "maxError": 0
+    }
+  },
+  {
+    "key": "ballShield",
+    "ticks": 12,
+    "ms": 120,
+    "original": "ee34f88184c3a59c198b27f655e153d1519994f430568f93e59656d93586fa4e",
+    "frames": "1a92070b77a2a42a211753f7af786fe5436c7386267a9e55525453bdb73ea7c6",
+    "log": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "rows": [
+      {
+        "sex": "M",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0.012653806996232775,
+        "peakMDN": 0.26139540814523815,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      }
+    ],
+    "ledger": {
+      "subjects": [
+        {
+          "frames": 12,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        }
+      ],
+      "maxError": 0
+    }
+  },
+  {
+    "key": "ballCross",
+    "ticks": 12,
+    "ms": 120,
+    "original": "addaa2881b9c8d6d038a8da9972b0754f7e2b717460e731b5f26e5b9fa419fd4",
+    "frames": "0e2fa1427427dde6198caf7a945218c598599a71564d2101b824756ac0d94214",
+    "log": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "rows": [
+      {
+        "sex": "M",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0,
+        "peakMDN": 0,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      }
+    ],
+    "ledger": {
+      "subjects": [
+        {
+          "frames": 12,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        }
+      ],
+      "maxError": 0
+    }
+  },
+  {
+    "key": "loom",
+    "ticks": 12,
+    "ms": 120,
+    "original": "8069f2f98e8644391d91a7e96781542bc634d63cea63f7009aed36c3e704a1cd",
+    "frames": "0e16c74bc60471dca75efecd256ac893537420dd86eafc522899673a42a93e4d",
+    "log": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "rows": [
+      {
+        "sex": "M",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0,
+        "peakMDN": 0,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      }
+    ],
+    "ledger": {
+      "subjects": [
+        {
+          "frames": 12,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        }
+      ],
+      "maxError": 0
+    }
+  },
+  {
+    "key": "loomLeft",
+    "ticks": 12,
+    "ms": 120,
+    "original": "5ae5f3d2236d33292a8dcf8e43e3700cbebff38b4f82108378891651d629e9b8",
+    "frames": "d4a8ddad39139e713e93ad240ea4e49204856400d69eebd4601443c75c7b3997",
+    "log": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "rows": [
+      {
+        "sex": "M",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0,
+        "peakMDN": 0,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      }
+    ],
+    "ledger": {
+      "subjects": [
+        {
+          "frames": 12,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        }
+      ],
+      "maxError": 0
+    }
+  },
+  {
+    "key": "loomRight",
+    "ticks": 12,
+    "ms": 120,
+    "original": "7123ccaf4f7e2941ef76bcccbf569af9b67f9d529f8e8de6aa2a1c78ecfd8052",
+    "frames": "75159c1e9cc6b94e53a9fc5acb11ae1bfe2cf6b59672952f9ec9d6ad9224d7d8",
+    "log": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "rows": [
+      {
+        "sex": "M",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0,
+        "peakMDN": 0,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      }
+    ],
+    "ledger": {
+      "subjects": [
+        {
+          "frames": 12,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        }
+      ],
+      "maxError": 0
+    }
+  },
+  {
+    "key": "loomStill",
+    "ticks": 12,
+    "ms": 120,
+    "original": "8069f2f98e8644391d91a7e96781542bc634d63cea63f7009aed36c3e704a1cd",
+    "frames": "7e27888a96b47a49200b0197c867318ee137330b11ef5e285f7aed82a8f6dc20",
+    "log": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "rows": [
+      {
+        "sex": "M",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0,
+        "peakMDN": 0,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      }
+    ],
+    "ledger": {
+      "subjects": [
+        {
+          "frames": 12,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        }
+      ],
+      "maxError": 0
+    }
+  },
+  {
+    "key": "loomBack",
+    "ticks": 12,
+    "ms": 120,
+    "original": "72fb7f4d19d309fd603a040c3f68d01de3433ab3b5a0178ae09d48687a651c66",
+    "frames": "4fc871bc18c3af0a965efcebf02f8e14ece8966ca5d4c77359c9b155660b0c6e",
+    "log": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "rows": [
+      {
+        "sex": "M",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0,
+        "peakMDN": 0,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      }
+    ],
+    "ledger": {
+      "subjects": [
+        {
+          "frames": 12,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        }
+      ],
+      "maxError": 0
+    }
+  },
+  {
+    "key": "orchardEgg",
+    "ticks": 12,
+    "ms": 46983540,
+    "original": "dabe5bafcd54a84b54d5e0a7285cf4526a224696b6d75b00a57ebf0ee927f8ec",
+    "frames": "0cbc444d37d7d6f8e3a8bf5d3d7ddb050afbbf6de16c8e3d33426d5cd6e3e480",
+    "log": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "rows": [],
+    "ledger": {
+      "subjects": [],
+      "maxError": 0
+    }
+  },
+  {
+    "key": "unfold",
+    "ticks": 12,
+    "ms": 120,
+    "original": "4a98d3e2d949180f8a7f1279cc9512c65a88437bffaa72be010f965a3178f67d",
+    "frames": "ae70ff7af04cf099d0bbc2654c6c8219277af1c2b5c961aebf44be83c01e4f63",
+    "log": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "rows": [
+      {
+        "sex": "M",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0,
+        "peakMDN": 0,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      }
+    ],
+    "ledger": {
+      "subjects": [
+        {
+          "frames": 12,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        }
+      ],
+      "maxError": 0
+    }
+  },
+  {
+    "key": "screenPair",
+    "ticks": 650,
+    "ms": 6500,
+    "original": "50ead7b0d1ac1cb05585fb5d75dbac3c1c8aa882362d64e916a503126881f0c7",
+    "frames": "bb4c04ddb1fadf3508b886a50a31c31af2b1d8c7d51d236e2b77de71baa43dd2",
+    "log": "953d988f72c32e4a025d126d5ecaff72001f469453fac89207d63408a8884f12",
+    "rows": [
+      {
+        "sex": "M",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0.18116063512586672,
+        "peakMDN": 0.19786959978519553,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      },
+      {
+        "sex": "F",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 0,
+        "water": 0,
+        "peakSlow": 0.16129494298894387,
+        "peakMDN": 0.1407495239224884,
+        "mn9": 0,
+        "local": 0,
+        "events": [],
+        "writes": 0,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      }
+    ],
+    "ledger": {
+      "subjects": [
+        {
+          "frames": 650,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        },
+        {
+          "frames": 650,
+          "flow": 0,
+          "touch": 0,
+          "lastContact": null,
+          "initial": null,
+          "later": 0,
+          "drawn": 0,
+          "sugar": 0,
+          "water": 0,
+          "swallowed": 0,
+          "after": 0,
+          "maxGap": null,
+          "first": null
+        }
+      ],
+      "maxError": 0
+    }
+  },
+  {
+    "key": "screenMirror",
+    "ticks": 650,
+    "ms": 6500,
+    "original": "578bec3bd02c0234baba018b58a17d7cb5c51dfab2a414a0d70b56869b2b449d",
+    "frames": "ae00159b71999c31869cc3a3e1e7cbb254c1dc704e2469ca157ac47e31a9b104",
+    "log": "43a04e1102c86867a14e82770c83d852d975683e965c9ef8fa1d2720f9054e0e",
+    "rows": [
+      {
+        "sex": "M",
+        "air": 0,
+        "landed": 0,
+        "repeat": 0,
+        "food": 23.315823146974907,
+        "water": 0,
+        "peakSlow": 0.013519558858947572,
+        "peakMDN": 0.1526722810524206,
+        "mn9": 591,
+        "local": 322,
+        "events": [],
+        "writes": 75,
+        "song": 0,
+        "contact": 0,
+        "eggs": 0
+      }
+    ],
+    "ledger": {
+      "subjects": [
+        {
+          "frames": 650,
+          "flow": 246,
+          "touch": 382,
+          "lastContact": 6500,
+          "initial": 2690,
+          "later": 21.78927133549932,
+          "drawn": 24.284050902820375,
+          "sugar": 24.284050902820375,
+          "water": 0,
+          "swallowed": 23.315823146974907,
+          "after": 0,
+          "maxGap": -0.01575501880451924,
+          "first": {
+            "at": 2690,
+            "source": 0,
+            "low": [
+              0.23424498119548076,
+              0.22070366552182208
+            ],
+            "amount": 0.003688872770979401,
+            "opening": [
+              0.6091094681629168,
+              0.5931954583504747
+            ]
+          }
+        }
+      ],
+      "maxError": 5.739408948102209e-12
+    }
+  }
+]

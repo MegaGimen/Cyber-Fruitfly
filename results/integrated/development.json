@@ -1,0 +1,118 @@
+{
+  "until": 9570,
+  "laid": 1,
+  "brood": [
+    {
+      "x": 21.28918291894759,
+      "y": 6.560374766328014,
+      "mother": 1,
+      "stage": 0,
+      "elapsed": 0.01,
+      "span": 78218.58230894431,
+      "age": 0.01,
+      "history": []
+    }
+  ],
+  "examples": [
+    {
+      "key": "deposited",
+      "before": 877735341,
+      "after": 877736341,
+      "stages": [
+        5
+      ],
+      "adults": [
+        [
+          1,
+          "M",
+          100
+        ]
+      ]
+    },
+    {
+      "key": "orchardEgg",
+      "before": 877832831,
+      "after": 877833831,
+      "stages": [
+        5
+      ],
+      "adults": [
+        [
+          1,
+          "M",
+          100
+        ]
+      ]
+    },
+    {
+      "key": "founders",
+      "before": 877731991,
+      "after": 877732991,
+      "stages": [
+        5
+      ],
+      "adults": [
+        [
+          1,
+          "M",
+          100
+        ]
+      ]
+    },
+    {
+      "key": "nursery",
+      "before": 824444740,
+      "after": 824445740,
+      "stages": [
+        4,
+        4,
+        5,
+        4,
+        4
+      ],
+      "adults": [
+        [
+          1,
+          "F",
+          100
+        ]
+      ]
+    },
+    {
+      "key": "brood",
+      "before": 1696,
+      "after": 2696,
+      "stages": [
+        4,
+        4,
+        5,
+        5,
+        8,
+        4,
+        0
+      ],
+      "adults": [
+        [
+          1,
+          "F",
+          100
+        ]
+      ]
+    },
+    {
+      "key": "separated",
+      "before": 921566245,
+      "after": 921567245,
+      "stages": [
+        5
+      ],
+      "adults": [
+        [
+          1,
+          "F",
+          100
+        ]
+      ]
+    }
+  ]
+}

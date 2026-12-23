@@ -4,8 +4,8 @@ import { DropRoom, gap } from './room.mjs'
 import { shape } from './cap.mjs'
 import { prepare } from './scenes.mjs'
 export class Observation extends Base {
-  constructor(id) {
-    super(id, DropRoom, prepare)
+  constructor(id, Room = DropRoom, initial = prepare) {
+    super(id, Room, initial)
     this.annotate(null)
   }
   annotate(previous) {

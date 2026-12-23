@@ -7,7 +7,8 @@ import { connectome } from '../world/cns.mjs'
 import { viewer } from './view.mjs'
 import { presets as normal } from '../../perception/scenes.mjs'
 import { presets as withDrops } from '../../meniscus/scenes.mjs'
-const presets = window.assets.drops ? withDrops : normal
+import { presets as combined } from '../../integrated/scenes.mjs'
+const presets = window.assets.integrated ? combined : window.assets.drops ? withDrops : normal
 import { vision } from './optic.mjs'
 import { stages, day } from '../../unified/time.mjs'
 const $ = (k) => document.getElementById(k)
@@ -206,7 +207,7 @@ async function graphMessage(m) {
   }
 }
 async function transferGraph() {
-  if (assets.central) {
+  if (assets.central || assets.integrated) {
     return new Promise((resolve, reject) => {
       connection = { resolve, reject }
       worker.postMessage({ cns: 'begin' })
@@ -336,16 +337,29 @@ function show() {
   $('channel').hidden = !a
   const channel = $('channel')
   for (const item of channel.options) {
-    const local = ['auto', 'basic', 'optic', 'drinking', 'margin', 'taste', 'common', 'atlas'].includes(
-      item.value,
-    )
+    const local = [
+      'auto',
+      'basic',
+      'optic',
+      'drinking',
+      'margin',
+      'taste',
+      'common',
+      'atlas',
+      'circuit',
+    ].includes(item.value)
     item.disabled = item.hidden = !local && !canSee
   }
   if (channel.selectedOptions[0]?.disabled) channel.value = 'auto'
   if (closeUp && channel.value === 'auto') suggestedPanel = assets.drops ? 'taste' : 'drinking'
   if (!suggestedPanel && assets.drops && f.food.some((q) => q.cap)) suggestedPanel = 'taste'
   const probe = f.rails.length > 0 || f.disks.length > 0
-  const which = channel.value === 'auto' ? (suggestedPanel ?? (probe ? 'optic' : 'auto')) : channel.value
+  const which =
+    assets.integrated && channel.value === 'auto' && !suggestedPanel && !probe
+      ? 'circuit'
+      : channel.value === 'auto'
+        ? (suggestedPanel ?? (probe ? 'optic' : 'auto'))
+        : channel.value
   const optics = !!a && which === 'optic'
   const mapShown = updateAtlas(which, a, series.spatial?.[selected])
   const detail = updateFeedback(which, a) || mapShown
@@ -453,10 +467,19 @@ function fail(e) {
 async function init() {
   if (assets.drops) {
     $('channel').add(new Option('味觉与口器', 'taste'), 1)
-    const roomTitle = assets.central ? '多感官观察室' : '液滴观察室'
+    const roomTitle = assets.integrated ? '统一果蝇观察室' : assets.central ? '多感官观察室' : '液滴观察室'
     document.querySelector('.brand strong').textContent = roomTitle
     document.title = roomTitle + ' · Cyber-Fruitfly'
     $('notes').classList.add('hasDrops')
+    if (assets.integrated) {
+      $('channel').add(new Option('感觉与运动', 'circuit'), 1)
+      $('channel').add(new Option('甜味神经空间图', 'atlas'), 2)
+      document.querySelector('.dropsHelp p').textContent =
+        '51 个初态共享同一套身体和局部神经模型。感觉与运动显示相对活动。甜味神经空间图只标出 549 颗子图中本帧发放的细胞，位置为骨架几何中心。可旋转、缩放和点选。足部水味可帮助伸吻，只有同侧唇瓣持续接触并打开才会取液。甜味脉冲和连续通路取较大驱动，二者共用口器。'
+      document.querySelector('.links a').href =
+        'https://github.com/MegaGimen/Cyber-Fruitfly/blob/main/results/integrated/README.md'
+      if (!link.searchParams.has('scene')) link.searchParams.set('scene', 'screen')
+    }
     if (assets.central) {
       $('notes').classList.add('merged')
       $('channel').add(new Option('中枢空间图', 'atlas'), 1)

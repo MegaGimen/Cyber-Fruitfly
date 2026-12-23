@@ -2,13 +2,21 @@
 
 [进入观察室](https://megagimen.github.io/Cyber-Fruitfly/) · [复眼与起跳](https://megagimen.github.io/Cyber-Fruitfly/?scene=loomLeft) · [口渴独处](https://megagimen.github.io/Cyber-Fruitfly/?scene=thirstSolo) · [有同伴的缺水雄蝇](https://megagimen.github.io/Cyber-Fruitfly/?scene=thirst)
 
+**新版首页使用统一控制器。** 默认打开「墙后的果实」。选好场景按「启动」，左边看激素和身体，右边选「感觉与运动」比较减速、后退、左右转向和伸吻。切到「甜味神经空间图」可点选当前放电细胞。左右键按 10 ms 查看成虫活动。首个多体场景按需加载社交回路，计算速度随机器而变。
+
+[验收范围](ACCEPTANCE.md) · [同版本测试](results/integrated/) · [墙后双体](https://megagimen.github.io/Cyber-Fruitfly/?scene=screenPair) · [水盘](https://megagimen.github.io/Cyber-Fruitfly/?scene=pool) · [开阔地](https://megagimen.github.io/Cyber-Fruitfly/?scene=open) · [已交配雌蝇](https://megagimen.github.io/Cyber-Fruitfly/?scene=lay)
+
+### 历史版本
+
+[独立的全图实验页](https://megagimen.github.io/Cyber-Fruitfly/central.html)保留用于比较神经传播。历史成绩仅代表各自的身体与参数。
+
 **[液滴观察室 · 49 个初态](https://megagimen.github.io/Cyber-Fruitfly/droplet.html?scene=dropHalf)**　点「口器」再点「启动」，在「事件」里跳到首次取液或首次吞咽。暂停后按左右键每次移动 10 ms。对比 [0.5 µL 水滴](https://megagimen.github.io/Cyber-Fruitfly/droplet.html?scene=dropTaste)和 [0.6 µL 水滴](https://megagimen.github.io/Cyber-Fruitfly/droplet.html?scene=dropSip)。这个版本用 549 颗细胞的局部甜味图和独立的连续水味投射，保留较早的合并口器动作。[读数与范围](results/unified/meniscus/VIEW.md)
 
 **[口器近景预览](https://megagimen.github.io/Cyber-Fruitfly/labella.html?scene=pool)**　点“口器”和“启动”，再从“事件”选择首次取液或首次吞下。暂停后按左右方向键逐帧看唇瓣。左侧显示身体和激素，右侧显示本步取液、口腔存量、实际吞咽和神经读数。另有[果汁](https://megagimen.github.io/Cyber-Fruitfly/labella.html?scene=fruit)、[墙后食物](https://megagimen.github.io/Cyber-Fruitfly/labella.html?scene=screen)和[刚羽化的翅膀](https://megagimen.github.io/Cyber-Fruitfly/labella.html?scene=unfold)。这份预览正在进行全部场景的复核。
 
-选择场景后点「启动」。39 个初态共用一套计算程序，左右方向键每次走 10 ms。右栏选「复眼与起跳」，可同时看左右眼亮度、局部神经活动、足部支撑和翼力。雄蝇有同伴时才额外运行社会支路的 MaleCNS 全图。运动和生理仍是实测接触与局部模型的组合。CPU 可运行。
+[复眼版](https://megagimen.github.io/Cyber-Fruitfly/optic.html)的 39 个初态共用一套计算程序，左右方向键每次走 10 ms。右栏选「复眼与起跳」，可同时看左右眼亮度、局部神经活动、足部支撑和翼力。雄蝇有同伴时才额外运行社会支路的 MaleCNS 全图。运动和生理仍是实测接触与局部模型的组合。CPU 可运行。
 
-[当前版 44 场一分钟复测](results/unified/radial/LIVING.md)里，56 只次均存活。墙后取食 4/4，均走过去。低储能开阔地复飞 4/4，饱足开阔地起飞 0/4。口渴独处时 3/4 喝到水，有同伴时 1/4。[动态物体](results/unified/radial/BODY.md)仅 2/39 有短暂飞行，仍未复现实蝇快速逃逸。另有[视觉测量、断路与论文](results/unified/radial/)和[重做说明](radial/README.md)。
+[复眼版 44 场一分钟复测](results/unified/radial/LIVING.md)里，56 只次均存活。墙后取食 4/4，均走过去。低储能开阔地复飞 4/4，饱足开阔地起飞 0/4。口渴独处时 3/4 喝到水，有同伴时 1/4。[动态物体](results/unified/radial/BODY.md)仅 2/39 有短暂飞行，仍未复现实蝇快速逃逸。另有[视觉测量、断路与论文](results/unified/radial/)和[重做说明](radial/README.md)。
 
 [复眼果园的 75 分钟](results/unified/radial/LIFE.md)从同一对成虫开始。第 4 分 1.27 秒接合，25 分 55.48 秒分离，63 分 3.54 秒排出一枚受精卵。观察结束时双亲仍存活。雄蝇在第 70 至 80 秒之间起落一次，雌蝇没有起飞，两只都没有吞水或进食。求偶仍有局部神经模型参与。
 

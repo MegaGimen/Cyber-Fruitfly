@@ -226,8 +226,8 @@ function create() {
     if (who !== a.id) pick = null
     who = a.id
     dots = data
-    const t = a.central
-    const hint = t.shared ? '多感官' : '味觉代理'
+    const t = a.local ?? a.central
+    const hint = a.local ? '甜味子图' : t.shared ? '多感官' : '味觉代理'
     $('atlasType').textContent = hint
     $('atlasSize').textContent = !data
       ? '—'
@@ -242,8 +242,8 @@ function create() {
   }
 }
 export function updateAtlas(which, a, data) {
-  const show = !!a?.central && which === 'atlas'
+  const show = !!(a?.central || a?.local) && which === 'atlas'
   $('atlas').hidden = !show
-  if (show) (owner ??= create())(a, data)
+  if (show) (owner ??= create())(a, a.local?.dots ?? data)
   return show
 }

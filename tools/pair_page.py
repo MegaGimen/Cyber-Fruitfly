@@ -11,12 +11,18 @@ name = (
     else "pair"
 )
 central = name == "community" and "--central" in sys.argv
-droplets = name == "community" and (central or "--drops" in sys.argv)
+integrated = name == "community" and (
+    "--integrated" in sys.argv
+    or not any(k in sys.argv for k in ("--central", "--drops", "--labella", "--preview"))
+)
+if integrated and (central or "--drops" in sys.argv):
+    raise ValueError("Choose one worker")
+droplets = name == "community" and (integrated or central or "--drops" in sys.argv)
 src = repo / "observe" / name
 
 
 def code(path):
-    if central or "--compact" in sys.argv:
+    if integrated or central or "--compact" in sys.argv:
         return subprocess.check_output(
             ["node", str(repo / "tools/chamber_bundle.mjs"), path],
             cwd=src,
@@ -38,7 +44,7 @@ def code(path):
 worker = base64.b64encode(
     gzip.compress(
         code(
-            "central-worker.mjs"
+            "integrated-worker.mjs" if integrated else "central-worker.mjs"
             if central
             else "drop-worker.mjs"
             if droplets
@@ -57,6 +63,8 @@ if droplets:
     view["drops"] = True
 if central:
     view["central"] = True
+if integrated:
+    view["integrated"] = True
 view["worker"] = worker
 del base, assets
 license = "\n".join(
@@ -83,12 +91,14 @@ page = (
 out = repo / "docs" / ("index.html" if name == "community" else name + ".html")
 if central:
     out = repo / "docs" / "central.html"
-elif droplets:
+elif droplets and not integrated:
     out = repo / "docs" / "droplet.html"
+elif name == "community" and "--labella" in sys.argv:
+    out = repo / "docs" / "labella.html"
 elif name == "community" and "--preview" in sys.argv:
     out = repo / "docs" / "optic-preview.html"
 if "--check" in sys.argv:
-    assert page == out.read_text()
+    assert page == out.read_text(), out
 else:
     out.write_text(page)
 print(name, "bundle", len(page.encode()), "bytes")
