@@ -1,11 +1,12 @@
 # 复眼、中足和振翅的同场观察
 
-[直接观察](https://megagimen.github.io/Cyber-Fruitfly/?scene=loomLeft) · [单只缺水](https://megagimen.github.io/Cyber-Fruitfly/?scene=thirstSolo) · [有同伴的缺水雄蝇](https://megagimen.github.io/Cyber-Fruitfly/?scene=thirst) · [论文与假设](../../../essay.md#radial) · [计算方法](../../../radial/README.md)
+[直接观察](https://megagimen.github.io/Cyber-Fruitfly/optic.html?scene=loomLeft) · [单只缺水](https://megagimen.github.io/Cyber-Fruitfly/optic.html?scene=thirstSolo) · [有同伴的缺水雄蝇](https://megagimen.github.io/Cyber-Fruitfly/optic.html?scene=thirst) · [论文与假设](../../../essay.md#radial) · [计算方法](../../../radial/README.md)
 
 选择场景，点「启动」。在「暗盘 · 左前上方」用 0.1× 或右方向键走到第 13 帧。右边的复眼图显示上一步采样时的亮度。下方的左跳肌脉冲计数增加，但左中足悬空，所以当帧地面冲量为零。生命活动与身体运动同时计算，暂停或回退不重新抽取感觉噪声。
 
 | 要检查的问题 | 现有证据 | 未满足的地方 |
 |---|---|---|
+| [果园里的双亲和受精卵](LIFE.md) | 4119 号起点持续 75 分钟，双亲存活，1 枚受精卵在 63 分 3.54 秒排出，分养后羽化 | 双亲零摄入，雄蝇起落一次。148 个 pC1_ 细胞全程没有放电。未复现自然种群周转 |
 | [补给、绕墙与复飞](LIVING.md) | 当前版 44 场，各 60 秒，56 只次均存活。低储能开阔地 4/4 再起飞，墙后取食 4/4 | 饱足开阔地 0/4 起飞。墙后都是走过去。缺水独处饮水从前版的 4/4 降为 3/4，同伴在场 1/4 |
 | [扩张方向](MOTION.md) | 原始视柱及分层突触决定方位，14 个位置的局部暗扩张反应都强于缩小与同步变暗 | 弱刺激、部分速度和窄臂响应不吻合 |
 | [LC4 的亮度适应](LC4.md) | 持续固定暗画面三秒后的静态残留降到接近零 | 突变闪光仍有明显反应，30 种刺激排序与实测的相关性下降 |

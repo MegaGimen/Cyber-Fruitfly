@@ -475,12 +475,12 @@
 | 9.35 | 胚胎能量测量 | [Energy budget of Drosophila embryogenesis](https://doi.org/10.1016/j.cub.2019.05.025) | Song Y · 2019 · Curr Biol |
 | 9.35 | 年龄和交配研究 | [Distinct biological epochs in the reproductive life of female Drosophila melanogaster](https://doi.org/10.1016/j.mad.2007.06.004) | Rogina B · 2007 · Mech Ageing Dev |
 | 9.35 | 另一品系的排卵研究表 2 | [Ovulation in Drosophila is controlled by secretory cells of the female reproductive tract](https://doi.org/10.7554/elife.00415) | Sun J · 2013 · Elife |
-| 9.35 | ovulin 对章鱼胺的影响 | [Drosophila seminal protein ovulin mediates ovulation through female octopamine neuronal signaling](https://doi.org/10.1073/pnas.1220018110) | Rubinstein CD · 2013 · Proc Natl Acad Sci U S A |
+| 9.35、9.149 | ovulin 对章鱼胺的影响 | [Drosophila seminal protein ovulin mediates ovulation through female octopamine neuronal signaling](https://doi.org/10.1073/pnas.1220018110) | Rubinstein CD · 2013 · Proc Natl Acad Sci U S A |
 | 9.35 | 雌性受体研究 | [Female membrane proteins regulate postmating ovulation in Drosophila melanogaster by ovulin-dependent and -independent pathways](https://doi.org/10.1073/pnas.2508783122) | Yang M · 2025 · Proc Natl Acad Sci U S A |
-| 9.35 | 卵泡 Dilp8 研究 | [Dilp8 relaxin signaling from ovarian follicle cells to Lgr3-positive neurons promotes spontaneous ovulation and oocyte quality in Drosophila](https://doi.org/10.1242/dev.204955) | Volonté Y · 2026 · Development |
+| 9.35、9.149 | 卵泡 Dilp8 研究 | [Dilp8 relaxin signaling from ovarian follicle cells to Lgr3-positive neurons promotes spontaneous ovulation and oocyte quality in Drosophila](https://doi.org/10.1242/dev.204955) | Volonté Y · 2026 · Development |
 | 9.35 | 相对底物价值和积累 | [A rise-to-threshold process for a relative-value decision](https://doi.org/10.1038/s41586-023-06271-6) | Vijayan V · 2023 · Nature |
 | 9.35 | 机械感受研究 | [Parallel Mechanosensory Pathways Direct Oviposition Decision-Making in Drosophila](https://doi.org/10.1016/j.cub.2020.05.076) | Zhang L · 2020 · Curr Biol |
-| 9.35、9.38、9.39 | 运动阶段和 CMU 记录 | [Flexible neural control of transition points within the egg-laying behavioral sequence in Drosophila](https://doi.org/10.1038/s41593-023-01332-5) | Cury KM · 2023 · Nat Neurosci |
+| 9.35、9.38、9.39、9.149 | 运动阶段和 CMU 记录 | [Flexible neural control of transition points within the egg-laying behavioral sequence in Drosophila](https://doi.org/10.1038/s41593-023-01332-5) | Cury KM · 2023 · Nat Neurosci |
 
 ## 9.37　移动目标会让它停步还是后退
 
