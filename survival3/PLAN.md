@@ -19,3 +19,7 @@
 ## 复核
 
 先运行 `node survival3/trial.mjs --check`。冻结时保留试验源代码、递归静态依赖、原评分器和 42 个完整初态。使用 `node survival3/trial.mjs --run 1-01-normal` 按编号运行，按小时在临时工作区存档。用 `node survival3/report.mjs --complete --check` 核对完整的 42 份原始试验。另有[同版的断路和重启实验](../moisture/PLAN.md)。所有条件均为只读评分，不向神经或身体发送结果。
+
+## 执行前修正
+
+[第一次登记](../results/survival3/initial-negative-zero.json)未进入任何一次仿真。镜像变换把阴影的零坐标变成负零，JSON 序列化时丢失了符号，两个计算进程都在初态严格比较时报错。保留文件，改为生成时将负零归为正零。新旧 42 个场次在序列化后必须逐字段相同，原来的严格校验保持启用。

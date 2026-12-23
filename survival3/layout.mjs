@@ -15,7 +15,7 @@ export function scene(i, slot, arm = 'normal') {
   const [x, y] = origins[i - 1]
   const dx = i === 2 ? 1 : -1,
     dy = i === 1 ? 1 : -1
-  const mirror = (p) => ({ ...p, x: p.x * dx, y: p.y * dy })
+  const mirror = (p) => ({ ...p, x: p.x * dx + 0, y: p.y * dy + 0 })
   const buf = draw(i, slot)
   q.seed = buf.readUInt32BE(0)
   q.flies = q.flies.map((_, j) => {

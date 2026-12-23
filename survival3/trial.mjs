@@ -73,6 +73,7 @@ export async function manifest() {
   const sources = {}
   for (const f of [
     'survival3/PLAN.md',
+    'results/survival3/initial-negative-zero.json',
     'survival3/trial.mjs',
     'survival3/layout.mjs',
     'wake/registration.json',
@@ -120,6 +121,7 @@ export async function manifest() {
     assert.ok(sources[key], key)
   const cases = conditions()
   audit(cases)
+  assert.deepEqual(cases, (await read(join(dest, 'initial-negative-zero.json'))).cases)
   const base = await read(join(root, 'results/cohort/frozen.json'))
   const second = await read(join(root, 'results/survival2/frozen.json'))
   const ids = new Set([...base.cases, ...second.cases].map((q) => q.cfg.seed))
