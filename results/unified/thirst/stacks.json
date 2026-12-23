@@ -1,0 +1,240 @@
+[
+  {
+    "key": "SEZ 2021/SS45730/SS45730-20180104_32_B1-f-20x-brain-Split_GAL4-JRC2018_Unisex_20x_HR-aligned_stack.h5j",
+    "bytes": 14274422,
+    "sha256": "78754b24bab50a4a10b95a1d4388be65ee442c2736d7db1a3fdbc1f6bfe51f83",
+    "sample": "2491000690822873186",
+    "slide": "20180104_32_B1",
+    "sex": "f",
+    "power": "20x",
+    "channels": [
+      0,
+      1
+    ]
+  },
+  {
+    "key": "SEZ 2021/SS45730/SS45730-20180104_32_B2-f-20x-brain-Split_GAL4-JRC2018_Unisex_20x_HR-aligned_stack.h5j",
+    "bytes": 13677829,
+    "sha256": "db23fc876e9a586a2a72e0cfb132b5040927778c59db6a81776d077f1cea75e5",
+    "sample": "2491000690881593442",
+    "slide": "20180104_32_B2",
+    "sex": "f",
+    "power": "20x",
+    "channels": [
+      0,
+      1
+    ]
+  },
+  {
+    "key": "SEZ 2021/SS45730/SS45730-20180104_32_B4-f-20x-brain-Split_GAL4-JRC2018_Unisex_20x_HR-aligned_stack.h5j",
+    "bytes": 16744097,
+    "sha256": "c1eac788868543780bfb8252f52550f24570d55da133b9a55b9860df729f2455",
+    "sample": "2491000690994839650",
+    "slide": "20180104_32_B4",
+    "sex": "f",
+    "power": "20x",
+    "channels": [
+      0,
+      1
+    ]
+  },
+  {
+    "key": "SEZ 2021/SS45730/SS45730-20180104_32_B6-f-20x-brain-Split_GAL4-JRC2018_Unisex_20x_HR-aligned_stack.h5j",
+    "bytes": 15131864,
+    "sha256": "1b995257e57620fedfb44ae9bd9a19de7fdb6355204e4d35c76a9db3bcea2a3e",
+    "sample": "2491000691082920034",
+    "slide": "20180104_32_B6",
+    "sex": "f",
+    "power": "20x",
+    "channels": [
+      0,
+      1
+    ]
+  },
+  {
+    "key": "Split-GAL4 Omnibus Broad/SS45730/SS45730-20170906_34_A1-f-20x-brain-Split_GAL4-JRC2018_Unisex_20x_HR-aligned_stack.h5j",
+    "bytes": 10038086,
+    "sha256": "254e8ae985ee8a3583c4b7c8930f526654c8395c6445f32d761196410eaf024d",
+    "sample": "2450482653145596002",
+    "slide": "20170906_34_A1",
+    "sex": "f",
+    "power": "20x",
+    "channels": [
+      0
+    ]
+  },
+  {
+    "key": "Split-GAL4 Omnibus Broad/SS45730/SS45730-20170906_34_A1-f-63x-brain-Split_GAL4-JRC2018_Unisex_20x_HR-aligned_stack.h5j",
+    "bytes": 9670900,
+    "sha256": "860e84ad2fe68a255c2945aaacca928af5006be10838c7d6773932de2e7b959d",
+    "sample": "2450482653145596002",
+    "slide": "20170906_34_A1",
+    "sex": "f",
+    "power": "63x",
+    "channels": [
+      0,
+      1
+    ]
+  },
+  {
+    "key": "Split-GAL4 Omnibus Broad/SS45730/SS45730-20170906_34_A2-f-20x-brain-Split_GAL4-JRC2018_Unisex_20x_HR-aligned_stack.h5j",
+    "bytes": 6557719,
+    "sha256": "5b06581567f21284e5be2ae2ce58de2cc2f47e193b8900996cbaddf9e1f0ae12",
+    "sample": "2450482653208510562",
+    "slide": "20170906_34_A2",
+    "sex": "f",
+    "power": "20x",
+    "channels": [
+      0
+    ]
+  },
+  {
+    "key": "Split-GAL4 Omnibus Broad/SS45730/SS45730-20170906_34_A3-f-20x-brain-Split_GAL4-JRC2018_Unisex_20x_HR-aligned_stack.h5j",
+    "bytes": 8604007,
+    "sha256": "ded5a0a095e7d9f0cc0673014588c89643f9da397fb53acb24699634c3a429f6",
+    "sample": "2450482653271425122",
+    "slide": "20170906_34_A3",
+    "sex": "f",
+    "power": "20x",
+    "channels": [
+      0
+    ]
+  },
+  {
+    "key": "Split-GAL4 Omnibus Broad/SS45730/SS45730-20170906_34_A3-f-63x-brain-Split_GAL4-JRC2018_Unisex_20x_HR-aligned_stack.h5j",
+    "bytes": 9166335,
+    "sha256": "8c95c66313a1735a34b6f2ad64c7d8d5f0b7b78ef820c0ab09e4b93d58ae5a6f",
+    "sample": "2450482653271425122",
+    "slide": "20170906_34_A3",
+    "sex": "f",
+    "power": "63x",
+    "channels": [
+      0,
+      1
+    ]
+  },
+  {
+    "key": "Split-GAL4 Omnibus Broad/SS45730/SS45730-20170906_34_A4-f-20x-brain-Split_GAL4-JRC2018_Unisex_20x_HR-aligned_stack.h5j",
+    "bytes": 5247865,
+    "sha256": "1a039d535a86615975f6a86ac1bb79bea80016fa6d13d95b89c1c34d9244ec15",
+    "sample": "2450482653330145378",
+    "slide": "20170906_34_A4",
+    "sex": "f",
+    "power": "20x",
+    "channels": [
+      0
+    ]
+  },
+  {
+    "key": "Split-GAL4 Omnibus Broad/SS45730/SS45730-20170906_34_A5-f-20x-brain-Split_GAL4-JRC2018_Unisex_20x_HR-aligned_stack.h5j",
+    "bytes": 12974353,
+    "sha256": "7132440c982c1b10dc8292706c1dc95a9cfcae988fa8650bdd5dfa7377c4c1e0",
+    "sample": "2450482653388865634",
+    "slide": "20170906_34_A5",
+    "sex": "f",
+    "power": "20x",
+    "channels": [
+      0
+    ]
+  },
+  {
+    "key": "Split-GAL4 Omnibus Broad/SS45730/SS45730-20170906_34_A5-f-63x-brain-Split_GAL4-JRC2018_Unisex_20x_HR-aligned_stack.h5j",
+    "bytes": 7439446,
+    "sha256": "0bcbfba8fb8ea286d8e21db52130c6947e4ba993823f9f5692561963f557e7eb",
+    "sample": "2450482653388865634",
+    "slide": "20170906_34_A5",
+    "sex": "f",
+    "power": "63x",
+    "channels": [
+      0,
+      1
+    ]
+  },
+  {
+    "key": "Split-GAL4 Omnibus Broad/SS45730/SS45730-20170906_34_A6-f-20x-brain-Split_GAL4-JRC2018_Unisex_20x_HR-aligned_stack.h5j",
+    "bytes": 12532309,
+    "sha256": "5756bf703213b2c8e127f35611f09f1087a7781923ef05506d2a2d2d86fa670c",
+    "sample": "2450482653435002978",
+    "slide": "20170906_34_A6",
+    "sex": "f",
+    "power": "20x",
+    "channels": [
+      0
+    ]
+  },
+  {
+    "key": "Split-GAL4 Omnibus Broad/SS45730/SS45730-20170906_34_B1-f-20x-brain-Split_GAL4-JRC2018_Unisex_20x_HR-aligned_stack.h5j",
+    "bytes": 12822928,
+    "sha256": "14cecb0a9b09ca5f3d1be1914c77bec446680605bc154ff0634a31d770d47d7e",
+    "sample": "2450482653485334626",
+    "slide": "20170906_34_B1",
+    "sex": "f",
+    "power": "20x",
+    "channels": [
+      0
+    ]
+  },
+  {
+    "key": "Split-GAL4 Omnibus Broad/SS45730/SS45730-20180104_32_B3-f-20x-brain-Split_GAL4-JRC2018_Unisex_20x_HR-aligned_stack.h5j",
+    "bytes": 15666279,
+    "sha256": "d07d10ef6ca010464c17315c305db53a8bcf47768dfe34e2c66b13fb87744870",
+    "sample": "2491000690940313698",
+    "slide": "20180104_32_B3",
+    "sex": "f",
+    "power": "20x",
+    "channels": [
+      0,
+      1
+    ]
+  },
+  {
+    "key": "Split-GAL4 Omnibus Broad/SS45730/SS45730-20180104_32_B3-f-63x-brain-Split_GAL4-JRC2018_Unisex_20x_HR-aligned_stack.h5j",
+    "bytes": 5921658,
+    "sha256": "1ab941617a71b4557dbe66ead2aba4312e6cd627dcb94c1cc475c3e52c1a6d01",
+    "sample": "2491000690940313698",
+    "slide": "20180104_32_B3",
+    "sex": "f",
+    "power": "63x",
+    "channels": [
+      0,
+      1
+    ]
+  },
+  {
+    "key": "Split-GAL4 Omnibus Broad/SS45730/SS45730-20180104_32_B5-f-20x-brain-Split_GAL4-JRC2018_Unisex_20x_HR-aligned_stack.h5j",
+    "bytes": 16742017,
+    "sha256": "8b0b5b4ae3c8b0d29b3246b1b71e77c99162cc2904648387441aee7ef36fa29d",
+    "sample": "2491000691040976994",
+    "slide": "20180104_32_B5",
+    "sex": "f",
+    "power": "20x",
+    "channels": [
+      0,
+      1
+    ]
+  },
+  {
+    "key": "Split-GAL4 Omnibus Rescreen/SS45730/SS45730-20220311_45_E4-f-20x-brain-Split_GAL4-JRC2018_Unisex_20x_HR-aligned_stack.h5j",
+    "bytes": 10876084,
+    "sha256": "30c4b95fa03a16857b427cb0b8758e3c254b86c48a2dd7498848e436676ae017",
+    "sample": "3049463437554876514",
+    "slide": "20220311_45_E4",
+    "sex": "f",
+    "power": "20x",
+    "channels": [
+      0
+    ]
+  },
+  {
+    "key": "Split-GAL4 Omnibus Rescreen/SS45730/SS45730-20220311_45_J3-m-20x-brain-Split_GAL4-JRC2018_Unisex_20x_HR-aligned_stack.h5j",
+    "bytes": 7679269,
+    "sha256": "fe14f1c10acdd69efff317e3ac2de09e19bcd8a2aa031acd7348c7ce7e871956",
+    "sample": "3049456257137115234",
+    "slide": "20220311_45_J3",
+    "sex": "m",
+    "power": "20x",
+    "channels": [
+      0
+    ]
+  }
+]

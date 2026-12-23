@@ -1,0 +1,8504 @@
+{
+  "pC1Count": 156,
+  "both": [
+    {
+      "index": 51,
+      "body": 10063,
+      "name": "DNp27_R",
+      "type": "DNp27",
+      "className": "descending_neuron",
+      "side": "R",
+      "fru": null,
+      "category": null,
+      "into5": 220,
+      "out5": 230,
+      "up5": 0,
+      "synapses": {
+        "oviIN": 9,
+        "5thsLNv_LNd6": 5,
+        "NPFL1-I": 0,
+        "AstA1": 2,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 13,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 0,
+        "SMP709m": 1,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 2,
+        "SMP715m": 0,
+        "aIPg_m2": 28,
+        "aIPg_m4": 3,
+        "pC1_16b": 0
+      }
+    },
+    {
+      "index": 67,
+      "body": 10080,
+      "name": "OA-VUMa3_M",
+      "type": "OA-VUMa3",
+      "className": "cb_intrinsic",
+      "side": "M",
+      "fru": null,
+      "category": null,
+      "into5": 263,
+      "out5": 624,
+      "up5": 9,
+      "synapses": {
+        "oviIN": 27,
+        "5thsLNv_LNd6": 3,
+        "NPFL1-I": 0,
+        "AstA1": 13,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 2,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 0,
+        "SMP709m": 0,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 2,
+        "SMP715m": 1,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 0
+      }
+    },
+    {
+      "index": 158,
+      "body": 10175,
+      "name": "OA-VUMa6(OA-VUMa7)_M",
+      "type": "OA-VUMa6",
+      "className": "cb_intrinsic",
+      "side": "M",
+      "fru": null,
+      "category": null,
+      "into5": 427,
+      "out5": 836,
+      "up5": 9,
+      "synapses": {
+        "oviIN": 226,
+        "5thsLNv_LNd6": 1,
+        "NPFL1-I": 3,
+        "AstA1": 4,
+        "SIP128m": 0,
+        "AOTU102m": 2,
+        "AVLP703m": 0,
+        "AVLP708m": 3,
+        "ICL010m": 2,
+        "SIP102m": 1,
+        "SMP705m": 0,
+        "SMP709m": 8,
+        "SMP712m": 0,
+        "SMP713m": 3,
+        "SMP714m": 13,
+        "SMP715m": 8,
+        "aIPg_m2": 0,
+        "aIPg_m4": 1,
+        "pC1_16b": 0
+      }
+    },
+    {
+      "index": 264,
+      "body": 10286,
+      "name": "DNpe053(SMP454)_L",
+      "type": "DNpe053",
+      "className": "descending_neuron",
+      "side": "L",
+      "fru": null,
+      "category": null,
+      "into5": 730,
+      "out5": 813,
+      "up5": 49,
+      "synapses": {
+        "oviIN": 3,
+        "5thsLNv_LNd6": 2,
+        "NPFL1-I": 0,
+        "AstA1": 1348,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 11,
+        "ICL010m": 0,
+        "SIP102m": 5,
+        "SMP705m": 0,
+        "SMP709m": 1,
+        "SMP712m": 0,
+        "SMP713m": 1,
+        "SMP714m": 1,
+        "SMP715m": 1,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 0
+      }
+    },
+    {
+      "index": 396,
+      "body": 10432,
+      "name": "LoVCLo3_L",
+      "type": "LoVCLo3",
+      "className": "visual_centrifugal",
+      "side": "L",
+      "fru": null,
+      "category": null,
+      "into5": 523,
+      "out5": 737,
+      "up5": 11,
+      "synapses": {
+        "oviIN": 2,
+        "5thsLNv_LNd6": 1,
+        "NPFL1-I": 0,
+        "AstA1": 0,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 2,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 0,
+        "SMP709m": 0,
+        "SMP712m": 0,
+        "SMP713m": 1,
+        "SMP714m": 0,
+        "SMP715m": 0,
+        "aIPg_m2": 4,
+        "aIPg_m4": 3,
+        "pC1_16b": 0
+      }
+    },
+    {
+      "index": 644,
+      "body": 10692,
+      "name": "AN05B101_R",
+      "type": "AN05B101",
+      "className": "ascending_neuron",
+      "side": "R",
+      "fru": null,
+      "category": null,
+      "into5": 274,
+      "out5": 342,
+      "up5": 78,
+      "synapses": {
+        "oviIN": 7,
+        "5thsLNv_LNd6": 1,
+        "NPFL1-I": 0,
+        "AstA1": 157,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 2,
+        "SMP705m": 1,
+        "SMP709m": 1,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 0,
+        "SMP715m": 1,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 2
+      }
+    },
+    {
+      "index": 647,
+      "body": 10695,
+      "name": "GNG323(hb487286529,hb517242832)_M",
+      "type": "GNG323",
+      "className": "cb_intrinsic",
+      "side": "M",
+      "fru": null,
+      "category": null,
+      "into5": 264,
+      "out5": 233,
+      "up5": 43,
+      "synapses": {
+        "oviIN": 453,
+        "5thsLNv_LNd6": 1,
+        "NPFL1-I": 3,
+        "AstA1": 4,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 3,
+        "AVLP708m": 0,
+        "ICL010m": 1,
+        "SIP102m": 4,
+        "SMP705m": 0,
+        "SMP709m": 5,
+        "SMP712m": 7,
+        "SMP713m": 8,
+        "SMP714m": 18,
+        "SMP715m": 13,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 2
+      }
+    },
+    {
+      "index": 822,
+      "body": 10887,
+      "name": "IB114_R",
+      "type": "IB114",
+      "className": "cb_intrinsic",
+      "side": "R",
+      "fru": null,
+      "category": null,
+      "into5": 324,
+      "out5": 101,
+      "up5": 12,
+      "synapses": {
+        "oviIN": 1,
+        "5thsLNv_LNd6": 1,
+        "NPFL1-I": 0,
+        "AstA1": 1,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 0,
+        "SMP709m": 0,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 0,
+        "SMP715m": 0,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 0
+      }
+    },
+    {
+      "index": 844,
+      "body": 10914,
+      "name": "LoVC18_R",
+      "type": "LoVC18",
+      "className": "visual_centrifugal",
+      "side": "R",
+      "fru": null,
+      "category": null,
+      "into5": 330,
+      "out5": 212,
+      "up5": 11,
+      "synapses": {
+        "oviIN": 1,
+        "5thsLNv_LNd6": 1,
+        "NPFL1-I": 0,
+        "AstA1": 1,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 1,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 0,
+        "SMP709m": 0,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 0,
+        "SMP715m": 0,
+        "aIPg_m2": 1,
+        "aIPg_m4": 0,
+        "pC1_16b": 0
+      }
+    },
+    {
+      "index": 1407,
+      "body": 11507,
+      "name": "PLP211_R",
+      "type": "PLP211",
+      "className": "cb_intrinsic",
+      "side": "R",
+      "fru": null,
+      "category": null,
+      "into5": 236,
+      "out5": 472,
+      "up5": 3,
+      "synapses": {
+        "oviIN": 1,
+        "5thsLNv_LNd6": 1,
+        "NPFL1-I": 0,
+        "AstA1": 1,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 1,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 0,
+        "SMP709m": 0,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 0,
+        "SMP715m": 0,
+        "aIPg_m2": 1,
+        "aIPg_m4": 0,
+        "pC1_16b": 0
+      }
+    },
+    {
+      "index": 1772,
+      "body": 11898,
+      "name": "GNG324(hb357599074)_R",
+      "type": "GNG324",
+      "className": "cb_intrinsic",
+      "side": "R",
+      "fru": null,
+      "category": null,
+      "into5": 83,
+      "out5": 177,
+      "up5": 32,
+      "synapses": {
+        "oviIN": 4,
+        "5thsLNv_LNd6": 4,
+        "NPFL1-I": 0,
+        "AstA1": 43,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 2,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 1,
+        "SMP709m": 6,
+        "SMP712m": 0,
+        "SMP713m": 13,
+        "SMP714m": 0,
+        "SMP715m": 15,
+        "aIPg_m2": 1,
+        "aIPg_m4": 0,
+        "pC1_16b": 16
+      }
+    },
+    {
+      "index": 1846,
+      "body": 11974,
+      "name": "SMP368_L",
+      "type": "SMP368",
+      "className": "cb_intrinsic",
+      "side": "L",
+      "fru": null,
+      "category": null,
+      "into5": 128,
+      "out5": 114,
+      "up5": 0,
+      "synapses": {
+        "oviIN": 1,
+        "5thsLNv_LNd6": 1,
+        "NPFL1-I": 0,
+        "AstA1": 2,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 0,
+        "SMP709m": 0,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 0,
+        "SMP715m": 0,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 0
+      }
+    },
+    {
+      "index": 2115,
+      "body": 12261,
+      "name": "SMP285_L",
+      "type": "SMP285",
+      "className": "cb_intrinsic",
+      "side": "L",
+      "fru": "coexpress_high",
+      "category": null,
+      "into5": 237,
+      "out5": 184,
+      "up5": 8,
+      "synapses": {
+        "oviIN": 1,
+        "5thsLNv_LNd6": 1,
+        "NPFL1-I": 1,
+        "AstA1": 3,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 0,
+        "SMP709m": 4,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 0,
+        "SMP715m": 0,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 0
+      }
+    },
+    {
+      "index": 2448,
+      "body": 12618,
+      "name": "PRW058_R",
+      "type": "PRW058",
+      "className": "cb_intrinsic",
+      "side": "R",
+      "fru": null,
+      "category": null,
+      "into5": 73,
+      "out5": 121,
+      "up5": 15,
+      "synapses": {
+        "oviIN": 12,
+        "5thsLNv_LNd6": 1,
+        "NPFL1-I": 10,
+        "AstA1": 14,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 2,
+        "SMP709m": 0,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 0,
+        "SMP715m": 0,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 0
+      }
+    },
+    {
+      "index": 3080,
+      "body": 13290,
+      "name": "LNd_b_L",
+      "type": "LNd_b",
+      "className": "cb_intrinsic",
+      "side": "L",
+      "fru": "fru_high",
+      "category": null,
+      "into5": 78,
+      "out5": 129,
+      "up5": 0,
+      "synapses": {
+        "oviIN": 6,
+        "5thsLNv_LNd6": 2,
+        "NPFL1-I": 0,
+        "AstA1": 2,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 0,
+        "SMP709m": 0,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 0,
+        "SMP715m": 0,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 0
+      }
+    },
+    {
+      "index": 3449,
+      "body": 13698,
+      "name": "PAL01_R",
+      "type": "PAL01",
+      "className": "cb_intrinsic",
+      "side": "R",
+      "fru": null,
+      "category": null,
+      "into5": 174,
+      "out5": 74,
+      "up5": 5,
+      "synapses": {
+        "oviIN": 1,
+        "5thsLNv_LNd6": 2,
+        "NPFL1-I": 11,
+        "AstA1": 20,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 1,
+        "ICL010m": 0,
+        "SIP102m": 1,
+        "SMP705m": 6,
+        "SMP709m": 0,
+        "SMP712m": 2,
+        "SMP713m": 0,
+        "SMP714m": 0,
+        "SMP715m": 0,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 6
+      }
+    },
+    {
+      "index": 3847,
+      "body": 14134,
+      "name": "GNG101_L",
+      "type": "GNG101",
+      "className": "cb_intrinsic",
+      "side": "L",
+      "fru": null,
+      "category": null,
+      "into5": 74,
+      "out5": 95,
+      "up5": 42,
+      "synapses": {
+        "oviIN": 79,
+        "5thsLNv_LNd6": 1,
+        "NPFL1-I": 0,
+        "AstA1": 5,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 0,
+        "SMP709m": 0,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 0,
+        "SMP715m": 0,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 0
+      }
+    },
+    {
+      "index": 3981,
+      "body": 14287,
+      "name": "LNd_b_R",
+      "type": "LNd_b",
+      "className": "cb_intrinsic",
+      "side": "R",
+      "fru": "fru_high",
+      "category": null,
+      "into5": 86,
+      "out5": 113,
+      "up5": 0,
+      "synapses": {
+        "oviIN": 5,
+        "5thsLNv_LNd6": 2,
+        "NPFL1-I": 0,
+        "AstA1": 1,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 0,
+        "SMP709m": 0,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 0,
+        "SMP715m": 0,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 0
+      }
+    },
+    {
+      "index": 4342,
+      "body": 14694,
+      "name": "5-HTPMPV01_L",
+      "type": "5-HTPMPV01",
+      "className": "cb_intrinsic",
+      "side": "L",
+      "fru": null,
+      "category": null,
+      "into5": 206,
+      "out5": 235,
+      "up5": 4,
+      "synapses": {
+        "oviIN": 2,
+        "5thsLNv_LNd6": 3,
+        "NPFL1-I": 0,
+        "AstA1": 1,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 0,
+        "SMP709m": 0,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 0,
+        "SMP715m": 0,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 0
+      }
+    },
+    {
+      "index": 4358,
+      "body": 14711,
+      "name": "LPN_a_L",
+      "type": "LPN_a",
+      "className": "cb_intrinsic",
+      "side": "L",
+      "fru": null,
+      "category": null,
+      "into5": 59,
+      "out5": 45,
+      "up5": 1,
+      "synapses": {
+        "oviIN": 6,
+        "5thsLNv_LNd6": 6,
+        "NPFL1-I": 0,
+        "AstA1": 0,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 0,
+        "SMP709m": 0,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 0,
+        "SMP715m": 0,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 0
+      }
+    },
+    {
+      "index": 4696,
+      "body": 15084,
+      "name": "CL251_L",
+      "type": "CL251",
+      "className": "cb_intrinsic",
+      "side": "L",
+      "fru": null,
+      "category": null,
+      "into5": 118,
+      "out5": 132,
+      "up5": 0,
+      "synapses": {
+        "oviIN": 40,
+        "5thsLNv_LNd6": 1,
+        "NPFL1-I": 0,
+        "AstA1": 8,
+        "SIP128m": 2,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 0,
+        "SMP709m": 3,
+        "SMP712m": 0,
+        "SMP713m": 2,
+        "SMP714m": 0,
+        "SMP715m": 46,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 0
+      }
+    },
+    {
+      "index": 5541,
+      "body": 16031,
+      "name": "LNd_b_R",
+      "type": "LNd_b",
+      "className": "cb_intrinsic",
+      "side": "R",
+      "fru": "fru_high",
+      "category": null,
+      "into5": 95,
+      "out5": 121,
+      "up5": 0,
+      "synapses": {
+        "oviIN": 6,
+        "5thsLNv_LNd6": 2,
+        "NPFL1-I": 1,
+        "AstA1": 3,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 0,
+        "SMP709m": 0,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 0,
+        "SMP715m": 0,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 0
+      }
+    },
+    {
+      "index": 5839,
+      "body": 16367,
+      "name": "MeVPLo2_R",
+      "type": "MeVPLo2",
+      "className": "visual_projection",
+      "side": "R",
+      "fru": null,
+      "category": null,
+      "into5": 80,
+      "out5": 67,
+      "up5": 0,
+      "synapses": {
+        "oviIN": 1,
+        "5thsLNv_LNd6": 23,
+        "NPFL1-I": 0,
+        "AstA1": 0,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 0,
+        "SMP709m": 0,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 0,
+        "SMP715m": 0,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 0
+      }
+    },
+    {
+      "index": 6672,
+      "body": 17296,
+      "name": "SMP339_L",
+      "type": "SMP339",
+      "className": "cb_intrinsic",
+      "side": "L",
+      "fru": null,
+      "category": null,
+      "into5": 97,
+      "out5": 134,
+      "up5": 0,
+      "synapses": {
+        "oviIN": 73,
+        "5thsLNv_LNd6": 1,
+        "NPFL1-I": 0,
+        "AstA1": 2,
+        "SIP128m": 0,
+        "AOTU102m": 8,
+        "AVLP703m": 0,
+        "AVLP708m": 5,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 0,
+        "SMP709m": 1,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 0,
+        "SMP715m": 0,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 0
+      }
+    },
+    {
+      "index": 6965,
+      "body": 17620,
+      "name": "LPN_a_R",
+      "type": "LPN_a",
+      "className": "cb_intrinsic",
+      "side": "R",
+      "fru": null,
+      "category": null,
+      "into5": 45,
+      "out5": 36,
+      "up5": 0,
+      "synapses": {
+        "oviIN": 4,
+        "5thsLNv_LNd6": 4,
+        "NPFL1-I": 0,
+        "AstA1": 0,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 0,
+        "SMP709m": 0,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 0,
+        "SMP715m": 0,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 0
+      }
+    },
+    {
+      "index": 7851,
+      "body": 18617,
+      "name": "SMP184_L",
+      "type": "SMP184",
+      "className": "cb_intrinsic",
+      "side": "L",
+      "fru": null,
+      "category": null,
+      "into5": 86,
+      "out5": 118,
+      "up5": 1,
+      "synapses": {
+        "oviIN": 3,
+        "5thsLNv_LNd6": 1,
+        "NPFL1-I": 0,
+        "AstA1": 0,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 0,
+        "SMP709m": 0,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 0,
+        "SMP715m": 0,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 0
+      }
+    },
+    {
+      "index": 8016,
+      "body": 18793,
+      "name": "SMP319_R",
+      "type": "SMP319",
+      "className": "cb_intrinsic",
+      "side": "R",
+      "fru": null,
+      "category": null,
+      "into5": 40,
+      "out5": 45,
+      "up5": 0,
+      "synapses": {
+        "oviIN": 6,
+        "5thsLNv_LNd6": 1,
+        "NPFL1-I": 1,
+        "AstA1": 1,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 0,
+        "SMP709m": 0,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 0,
+        "SMP715m": 0,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 0
+      }
+    },
+    {
+      "index": 8618,
+      "body": 19469,
+      "name": "LNd_b_L",
+      "type": "LNd_b",
+      "className": "cb_intrinsic",
+      "side": "L",
+      "fru": "fru_high",
+      "category": null,
+      "into5": 72,
+      "out5": 118,
+      "up5": 0,
+      "synapses": {
+        "oviIN": 5,
+        "5thsLNv_LNd6": 2,
+        "NPFL1-I": 0,
+        "AstA1": 4,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 0,
+        "SMP709m": 0,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 0,
+        "SMP715m": 0,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 0
+      }
+    },
+    {
+      "index": 10496,
+      "body": 21580,
+      "name": "SMP741_L",
+      "type": "SMP741",
+      "className": "cb_intrinsic",
+      "side": "L",
+      "fru": null,
+      "category": null,
+      "into5": 17,
+      "out5": 4,
+      "up5": 1,
+      "synapses": {
+        "oviIN": 2,
+        "5thsLNv_LNd6": 13,
+        "NPFL1-I": 0,
+        "AstA1": 1,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 5,
+        "SMP709m": 0,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 0,
+        "SMP715m": 1,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 0
+      }
+    },
+    {
+      "index": 12554,
+      "body": 23863,
+      "name": "SMP508_L",
+      "type": "SMP508",
+      "className": "cb_intrinsic",
+      "side": "L",
+      "fru": null,
+      "category": null,
+      "into5": 28,
+      "out5": 65,
+      "up5": 1,
+      "synapses": {
+        "oviIN": 7,
+        "5thsLNv_LNd6": 2,
+        "NPFL1-I": 0,
+        "AstA1": 1,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 0,
+        "SMP709m": 0,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 0,
+        "SMP715m": 0,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 0
+      }
+    },
+    {
+      "index": 12704,
+      "body": 24031,
+      "name": "SMP501(SMP502)_L",
+      "type": "SMP501",
+      "className": "cb_intrinsic",
+      "side": "L",
+      "fru": null,
+      "category": null,
+      "into5": 96,
+      "out5": 128,
+      "up5": 3,
+      "synapses": {
+        "oviIN": 1,
+        "5thsLNv_LNd6": 2,
+        "NPFL1-I": 0,
+        "AstA1": 7,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 0,
+        "SMP709m": 1,
+        "SMP712m": 0,
+        "SMP713m": 1,
+        "SMP714m": 2,
+        "SMP715m": 4,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 0
+      }
+    },
+    {
+      "index": 15285,
+      "body": 26933,
+      "name": "CL160_L",
+      "type": "CL160",
+      "className": "cb_intrinsic",
+      "side": "L",
+      "fru": null,
+      "category": null,
+      "into5": 56,
+      "out5": 37,
+      "up5": 3,
+      "synapses": {
+        "oviIN": 1,
+        "5thsLNv_LNd6": 1,
+        "NPFL1-I": 0,
+        "AstA1": 37,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 0,
+        "SMP709m": 0,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 0,
+        "SMP715m": 0,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 0
+      }
+    },
+    {
+      "index": 17457,
+      "body": 29373,
+      "name": "SMP512_R",
+      "type": "SMP512",
+      "className": "cb_intrinsic",
+      "side": "R",
+      "fru": null,
+      "category": null,
+      "into5": 89,
+      "out5": 105,
+      "up5": 1,
+      "synapses": {
+        "oviIN": 26,
+        "5thsLNv_LNd6": 1,
+        "NPFL1-I": 0,
+        "AstA1": 1,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 0,
+        "SMP709m": 0,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 0,
+        "SMP715m": 0,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 0
+      }
+    },
+    {
+      "index": 21046,
+      "body": 33451,
+      "name": "PLP_TBD1_R",
+      "type": "PLP_TBD1",
+      "className": "cb_intrinsic",
+      "side": "R",
+      "fru": null,
+      "category": null,
+      "into5": 65,
+      "out5": 71,
+      "up5": 0,
+      "synapses": {
+        "oviIN": 1,
+        "5thsLNv_LNd6": 2,
+        "NPFL1-I": 0,
+        "AstA1": 0,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 0,
+        "SMP709m": 0,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 0,
+        "SMP715m": 0,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 0
+      }
+    },
+    {
+      "index": 24951,
+      "body": 37872,
+      "name": "SMP514_R",
+      "type": "SMP514",
+      "className": "cb_intrinsic",
+      "side": "R",
+      "fru": null,
+      "category": null,
+      "into5": 51,
+      "out5": 88,
+      "up5": 2,
+      "synapses": {
+        "oviIN": 23,
+        "5thsLNv_LNd6": 1,
+        "NPFL1-I": 0,
+        "AstA1": 0,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 0,
+        "SMP709m": 0,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 0,
+        "SMP715m": 0,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 0
+      }
+    },
+    {
+      "index": 25441,
+      "body": 38425,
+      "name": "SMP082_L",
+      "type": "SMP082",
+      "className": "cb_intrinsic",
+      "side": "L",
+      "fru": null,
+      "category": null,
+      "into5": 292,
+      "out5": 378,
+      "up5": 0,
+      "synapses": {
+        "oviIN": 2,
+        "5thsLNv_LNd6": 4,
+        "NPFL1-I": 2,
+        "AstA1": 4,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 0,
+        "SMP709m": 26,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 0,
+        "SMP715m": 0,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 7
+      }
+    },
+    {
+      "index": 26175,
+      "body": 39262,
+      "name": "SMP082_L",
+      "type": "SMP082",
+      "className": "cb_intrinsic",
+      "side": "L",
+      "fru": null,
+      "category": null,
+      "into5": 301,
+      "out5": 390,
+      "up5": 0,
+      "synapses": {
+        "oviIN": 1,
+        "5thsLNv_LNd6": 1,
+        "NPFL1-I": 3,
+        "AstA1": 1,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 1,
+        "SMP709m": 9,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 0,
+        "SMP715m": 0,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 0
+      }
+    },
+    {
+      "index": 26948,
+      "body": 40128,
+      "name": "SMP424_L",
+      "type": "SMP424",
+      "className": "cb_intrinsic",
+      "side": "L",
+      "fru": null,
+      "category": null,
+      "into5": 59,
+      "out5": 40,
+      "up5": 0,
+      "synapses": {
+        "oviIN": 9,
+        "5thsLNv_LNd6": 1,
+        "NPFL1-I": 0,
+        "AstA1": 0,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 0,
+        "SMP709m": 0,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 0,
+        "SMP715m": 0,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 0
+      }
+    },
+    {
+      "index": 27026,
+      "body": 40216,
+      "name": "SMP201_R",
+      "type": "SMP201",
+      "className": "cb_intrinsic",
+      "side": "R",
+      "fru": null,
+      "category": null,
+      "into5": 156,
+      "out5": 83,
+      "up5": 1,
+      "synapses": {
+        "oviIN": 6,
+        "5thsLNv_LNd6": 1,
+        "NPFL1-I": 2,
+        "AstA1": 2,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 0,
+        "SMP709m": 0,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 0,
+        "SMP715m": 0,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 0
+      }
+    },
+    {
+      "index": 28860,
+      "body": 42287,
+      "name": "SMP337_R",
+      "type": "SMP337",
+      "className": "cb_intrinsic",
+      "side": "R",
+      "fru": null,
+      "category": null,
+      "into5": 87,
+      "out5": 68,
+      "up5": 1,
+      "synapses": {
+        "oviIN": 6,
+        "5thsLNv_LNd6": 3,
+        "NPFL1-I": 0,
+        "AstA1": 2,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 0,
+        "SMP709m": 0,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 0,
+        "SMP715m": 0,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 0
+      }
+    },
+    {
+      "index": 30196,
+      "body": 43810,
+      "name": "SMP734_R",
+      "type": "SMP734",
+      "className": "cb_intrinsic",
+      "side": "R",
+      "fru": null,
+      "category": null,
+      "into5": 44,
+      "out5": 35,
+      "up5": 0,
+      "synapses": {
+        "oviIN": 1,
+        "5thsLNv_LNd6": 3,
+        "NPFL1-I": 0,
+        "AstA1": 0,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 0,
+        "SMP709m": 0,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 0,
+        "SMP715m": 0,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 0
+      }
+    },
+    {
+      "index": 35949,
+      "body": 50434,
+      "name": "SMP710m_L",
+      "type": "SMP710m",
+      "className": "cb_intrinsic",
+      "side": "L",
+      "fru": "coexpress_high",
+      "category": "male-specific",
+      "into5": 38,
+      "out5": 38,
+      "up5": 0,
+      "synapses": {
+        "oviIN": 4,
+        "5thsLNv_LNd6": 1,
+        "NPFL1-I": 1,
+        "AstA1": 4,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 3,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 0,
+        "SMP709m": 0,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 2,
+        "SMP715m": 0,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 0
+      }
+    },
+    {
+      "index": 37742,
+      "body": 52531,
+      "name": "SMP427_R",
+      "type": "SMP427",
+      "className": "cb_intrinsic",
+      "side": "R",
+      "fru": null,
+      "category": null,
+      "into5": 22,
+      "out5": 31,
+      "up5": 2,
+      "synapses": {
+        "oviIN": 2,
+        "5thsLNv_LNd6": 1,
+        "NPFL1-I": 0,
+        "AstA1": 9,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 0,
+        "SMP709m": 0,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 0,
+        "SMP715m": 0,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 0
+      }
+    },
+    {
+      "index": 40600,
+      "body": 55855,
+      "name": "SMP734_R",
+      "type": "SMP734",
+      "className": "cb_intrinsic",
+      "side": "R",
+      "fru": null,
+      "category": null,
+      "into5": 43,
+      "out5": 25,
+      "up5": 0,
+      "synapses": {
+        "oviIN": 2,
+        "5thsLNv_LNd6": 1,
+        "NPFL1-I": 0,
+        "AstA1": 1,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 0,
+        "SMP709m": 0,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 0,
+        "SMP715m": 0,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 0
+      }
+    },
+    {
+      "index": 41450,
+      "body": 56877,
+      "name": "LAL151_R",
+      "type": "LAL151",
+      "className": "cb_intrinsic",
+      "side": "R",
+      "fru": null,
+      "category": null,
+      "into5": 38,
+      "out5": 23,
+      "up5": 0,
+      "synapses": {
+        "oviIN": 6,
+        "5thsLNv_LNd6": 2,
+        "NPFL1-I": 0,
+        "AstA1": 0,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 0,
+        "SMP709m": 0,
+        "SMP712m": 0,
+        "SMP713m": 1,
+        "SMP714m": 0,
+        "SMP715m": 0,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 0
+      }
+    },
+    {
+      "index": 42897,
+      "body": 58558,
+      "name": "CB0937_R",
+      "type": "CB0937",
+      "className": "cb_intrinsic",
+      "side": "R",
+      "fru": null,
+      "category": null,
+      "into5": 8,
+      "out5": 24,
+      "up5": 0,
+      "synapses": {
+        "oviIN": 1,
+        "5thsLNv_LNd6": 4,
+        "NPFL1-I": 0,
+        "AstA1": 0,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 0,
+        "SMP709m": 0,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 0,
+        "SMP715m": 0,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 0
+      }
+    },
+    {
+      "index": 59087,
+      "body": 78333,
+      "name": "SMP427_R",
+      "type": "SMP427",
+      "className": "cb_intrinsic",
+      "side": "R",
+      "fru": null,
+      "category": null,
+      "into5": 19,
+      "out5": 20,
+      "up5": 6,
+      "synapses": {
+        "oviIN": 10,
+        "5thsLNv_LNd6": 1,
+        "NPFL1-I": 0,
+        "AstA1": 3,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 0,
+        "SMP709m": 0,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 0,
+        "SMP715m": 0,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 0
+      }
+    },
+    {
+      "index": 59164,
+      "body": 78428,
+      "name": "CB1072_L",
+      "type": "CB1072",
+      "className": "cb_intrinsic",
+      "side": "L",
+      "fru": null,
+      "category": null,
+      "into5": 52,
+      "out5": 58,
+      "up5": 6,
+      "synapses": {
+        "oviIN": 3,
+        "5thsLNv_LNd6": 1,
+        "NPFL1-I": 0,
+        "AstA1": 0,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 0,
+        "SMP709m": 0,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 0,
+        "SMP715m": 0,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 0
+      }
+    },
+    {
+      "index": 60626,
+      "body": 80263,
+      "name": "SMP734_L",
+      "type": "SMP734",
+      "className": "cb_intrinsic",
+      "side": "L",
+      "fru": null,
+      "category": null,
+      "into5": 49,
+      "out5": 37,
+      "up5": 0,
+      "synapses": {
+        "oviIN": 1,
+        "5thsLNv_LNd6": 2,
+        "NPFL1-I": 0,
+        "AstA1": 0,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 0,
+        "SMP709m": 0,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 0,
+        "SMP715m": 0,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 0
+      }
+    },
+    {
+      "index": 67878,
+      "body": 89546,
+      "name": "SMP525_R",
+      "type": "SMP525",
+      "className": "cb_intrinsic",
+      "side": "R",
+      "fru": null,
+      "category": null,
+      "into5": 23,
+      "out5": 50,
+      "up5": 0,
+      "synapses": {
+        "oviIN": 2,
+        "5thsLNv_LNd6": 1,
+        "NPFL1-I": 1,
+        "AstA1": 1,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 0,
+        "SMP709m": 1,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 0,
+        "SMP715m": 0,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 0
+      }
+    },
+    {
+      "index": 112288,
+      "body": 167913,
+      "name": "SMP581_R",
+      "type": "SMP581",
+      "className": "cb_intrinsic",
+      "side": "R",
+      "fru": null,
+      "category": null,
+      "into5": 11,
+      "out5": 37,
+      "up5": 0,
+      "synapses": {
+        "oviIN": 8,
+        "5thsLNv_LNd6": 2,
+        "NPFL1-I": 0,
+        "AstA1": 0,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 0,
+        "SMP709m": 0,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 0,
+        "SMP715m": 0,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 0
+      }
+    },
+    {
+      "index": 122176,
+      "body": 261132,
+      "name": "SMP427_R",
+      "type": "SMP427",
+      "className": "cb_intrinsic",
+      "side": "R",
+      "fru": null,
+      "category": null,
+      "into5": 14,
+      "out5": 24,
+      "up5": 3,
+      "synapses": {
+        "oviIN": 1,
+        "5thsLNv_LNd6": 1,
+        "NPFL1-I": 0,
+        "AstA1": 22,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 0,
+        "SMP709m": 0,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 0,
+        "SMP715m": 0,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 0
+      }
+    },
+    {
+      "index": 124557,
+      "body": 512273,
+      "name": "PAL01_L",
+      "type": "PAL01",
+      "className": "cb_intrinsic",
+      "side": "L",
+      "fru": null,
+      "category": null,
+      "into5": 205,
+      "out5": 101,
+      "up5": 6,
+      "synapses": {
+        "oviIN": 2,
+        "5thsLNv_LNd6": 1,
+        "NPFL1-I": 12,
+        "AstA1": 20,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 2,
+        "SMP705m": 6,
+        "SMP709m": 0,
+        "SMP712m": 1,
+        "SMP713m": 0,
+        "SMP714m": 0,
+        "SMP715m": 1,
+        "aIPg_m2": 0,
+        "aIPg_m4": 1,
+        "pC1_16b": 2
+      }
+    },
+    {
+      "index": 124851,
+      "body": 512816,
+      "name": "SMP529_L",
+      "type": "SMP529",
+      "className": "cb_intrinsic",
+      "side": "L",
+      "fru": null,
+      "category": null,
+      "into5": 61,
+      "out5": 83,
+      "up5": 0,
+      "synapses": {
+        "oviIN": 1,
+        "5thsLNv_LNd6": 2,
+        "NPFL1-I": 0,
+        "AstA1": 30,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 0,
+        "SMP709m": 0,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 0,
+        "SMP715m": 1,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 0
+      }
+    },
+    {
+      "index": 125195,
+      "body": 513430,
+      "name": "SMP337_L",
+      "type": "SMP337",
+      "className": "cb_intrinsic",
+      "side": "L",
+      "fru": null,
+      "category": null,
+      "into5": 98,
+      "out5": 68,
+      "up5": 1,
+      "synapses": {
+        "oviIN": 10,
+        "5thsLNv_LNd6": 1,
+        "NPFL1-I": 0,
+        "AstA1": 0,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 0,
+        "SMP709m": 1,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 0,
+        "SMP715m": 0,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 0
+      }
+    },
+    {
+      "index": 127251,
+      "body": 516968,
+      "name": "SMP427_R",
+      "type": "SMP427",
+      "className": "cb_intrinsic",
+      "side": "R",
+      "fru": null,
+      "category": null,
+      "into5": 18,
+      "out5": 25,
+      "up5": 3,
+      "synapses": {
+        "oviIN": 2,
+        "5thsLNv_LNd6": 1,
+        "NPFL1-I": 0,
+        "AstA1": 2,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 0,
+        "SMP709m": 0,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 0,
+        "SMP715m": 0,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 0
+      }
+    },
+    {
+      "index": 127959,
+      "body": 518178,
+      "name": "SMP427_L",
+      "type": "SMP427",
+      "className": "cb_intrinsic",
+      "side": "L",
+      "fru": null,
+      "category": null,
+      "into5": 24,
+      "out5": 24,
+      "up5": 5,
+      "synapses": {
+        "oviIN": 6,
+        "5thsLNv_LNd6": 1,
+        "NPFL1-I": 0,
+        "AstA1": 8,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 2,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 0,
+        "SMP709m": 0,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 0,
+        "SMP715m": 0,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 0
+      }
+    },
+    {
+      "index": 129084,
+      "body": 520084,
+      "name": "SMP291_L",
+      "type": "SMP291",
+      "className": "cb_intrinsic",
+      "side": "L",
+      "fru": null,
+      "category": null,
+      "into5": 141,
+      "out5": 114,
+      "up5": 2,
+      "synapses": {
+        "oviIN": 2,
+        "5thsLNv_LNd6": 1,
+        "NPFL1-I": 0,
+        "AstA1": 2,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 0,
+        "SMP709m": 0,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 0,
+        "SMP715m": 0,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 0
+      }
+    },
+    {
+      "index": 129948,
+      "body": 521776,
+      "name": "DNpe048(SMP367)_L",
+      "type": "DNpe048",
+      "className": "descending_neuron",
+      "side": "L",
+      "fru": null,
+      "category": null,
+      "into5": 122,
+      "out5": 124,
+      "up5": 0,
+      "synapses": {
+        "oviIN": 4,
+        "5thsLNv_LNd6": 1,
+        "NPFL1-I": 0,
+        "AstA1": 7,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 0,
+        "SMP709m": 0,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 0,
+        "SMP715m": 0,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 0
+      }
+    },
+    {
+      "index": 133205,
+      "body": 530796,
+      "name": "SMP490_R",
+      "type": "SMP490",
+      "className": "cb_intrinsic",
+      "side": "R",
+      "fru": null,
+      "category": null,
+      "into5": 55,
+      "out5": 36,
+      "up5": 0,
+      "synapses": {
+        "oviIN": 1,
+        "5thsLNv_LNd6": 1,
+        "NPFL1-I": 0,
+        "AstA1": 1,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 0,
+        "SMP709m": 0,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 0,
+        "SMP715m": 0,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 0
+      }
+    },
+    {
+      "index": 135657,
+      "body": 536048,
+      "name": "DNp27_L",
+      "type": "DNp27",
+      "className": "descending_neuron",
+      "side": "L",
+      "fru": null,
+      "category": null,
+      "into5": 241,
+      "out5": 289,
+      "up5": 1,
+      "synapses": {
+        "oviIN": 6,
+        "5thsLNv_LNd6": 2,
+        "NPFL1-I": 1,
+        "AstA1": 0,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 14,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 0,
+        "SMP709m": 0,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 4,
+        "SMP715m": 1,
+        "aIPg_m2": 31,
+        "aIPg_m4": 3,
+        "pC1_16b": 0
+      }
+    }
+  ],
+  "screen": {
+    "majority": {
+      "n": 8,
+      "first": [
+        {
+          "index": 132850,
+          "body": 530095,
+          "name": "GNG331_L",
+          "type": "GNG331",
+          "className": "cb_intrinsic",
+          "side": "L",
+          "fru": null,
+          "category": null,
+          "into5": 38,
+          "out5": 52,
+          "up5": 22,
+          "synapses": {
+            "oviIN": 1,
+            "5thsLNv_LNd6": 0,
+            "NPFL1-I": 0,
+            "AstA1": 0,
+            "SIP128m": 0,
+            "AOTU102m": 0,
+            "AVLP703m": 0,
+            "AVLP708m": 0,
+            "ICL010m": 0,
+            "SIP102m": 0,
+            "SMP705m": 0,
+            "SMP709m": 0,
+            "SMP712m": 0,
+            "SMP713m": 0,
+            "SMP714m": 0,
+            "SMP715m": 0,
+            "aIPg_m2": 0,
+            "aIPg_m4": 0,
+            "pC1_16b": 0
+          },
+          "deviation": 0.880435
+        },
+        {
+          "index": 38317,
+          "body": 53197,
+          "name": "CB4081_R",
+          "type": "CB4081",
+          "className": "cb_intrinsic",
+          "side": "R",
+          "fru": null,
+          "category": null,
+          "into5": 14,
+          "out5": 22,
+          "up5": 10,
+          "synapses": {
+            "oviIN": 39,
+            "5thsLNv_LNd6": 0,
+            "NPFL1-I": 0,
+            "AstA1": 0,
+            "SIP128m": 0,
+            "AOTU102m": 0,
+            "AVLP703m": 0,
+            "AVLP708m": 0,
+            "ICL010m": 0,
+            "SIP102m": 0,
+            "SMP705m": 0,
+            "SMP709m": 0,
+            "SMP712m": 0,
+            "SMP713m": 3,
+            "SMP714m": 4,
+            "SMP715m": 0,
+            "aIPg_m2": 0,
+            "aIPg_m4": 0,
+            "pC1_16b": 0
+          },
+          "deviation": 1.124365
+        },
+        {
+          "index": 12901,
+          "body": 24254,
+          "name": "GNG466_R",
+          "type": "GNG466",
+          "className": "cb_intrinsic",
+          "side": "R",
+          "fru": null,
+          "category": null,
+          "into5": 43,
+          "out5": 82,
+          "up5": 23,
+          "synapses": {
+            "oviIN": 1,
+            "5thsLNv_LNd6": 0,
+            "NPFL1-I": 0,
+            "AstA1": 0,
+            "SIP128m": 0,
+            "AOTU102m": 0,
+            "AVLP703m": 0,
+            "AVLP708m": 0,
+            "ICL010m": 0,
+            "SIP102m": 0,
+            "SMP705m": 0,
+            "SMP709m": 0,
+            "SMP712m": 0,
+            "SMP713m": 0,
+            "SMP714m": 0,
+            "SMP715m": 0,
+            "aIPg_m2": 0,
+            "aIPg_m4": 0,
+            "pC1_16b": 0
+          },
+          "deviation": 1.235121
+        },
+        {
+          "index": 3847,
+          "body": 14134,
+          "name": "GNG101_L",
+          "type": "GNG101",
+          "className": "cb_intrinsic",
+          "side": "L",
+          "fru": null,
+          "category": null,
+          "into5": 74,
+          "out5": 95,
+          "up5": 42,
+          "synapses": {
+            "oviIN": 79,
+            "5thsLNv_LNd6": 1,
+            "NPFL1-I": 0,
+            "AstA1": 5,
+            "SIP128m": 0,
+            "AOTU102m": 0,
+            "AVLP703m": 0,
+            "AVLP708m": 0,
+            "ICL010m": 0,
+            "SIP102m": 0,
+            "SMP705m": 0,
+            "SMP709m": 0,
+            "SMP712m": 0,
+            "SMP713m": 0,
+            "SMP714m": 0,
+            "SMP715m": 0,
+            "aIPg_m2": 0,
+            "aIPg_m4": 0,
+            "pC1_16b": 0
+          },
+          "deviation": 1.913927
+        },
+        {
+          "index": 130727,
+          "body": 524224,
+          "name": "GNG101_R",
+          "type": "GNG101",
+          "className": "cb_intrinsic",
+          "side": "R",
+          "fru": null,
+          "category": null,
+          "into5": 82,
+          "out5": 98,
+          "up5": 45,
+          "synapses": {
+            "oviIN": 84,
+            "5thsLNv_LNd6": 0,
+            "NPFL1-I": 0,
+            "AstA1": 3,
+            "SIP128m": 0,
+            "AOTU102m": 0,
+            "AVLP703m": 0,
+            "AVLP708m": 0,
+            "ICL010m": 0,
+            "SIP102m": 0,
+            "SMP705m": 0,
+            "SMP709m": 0,
+            "SMP712m": 0,
+            "SMP713m": 0,
+            "SMP714m": 0,
+            "SMP715m": 1,
+            "aIPg_m2": 0,
+            "aIPg_m4": 0,
+            "pC1_16b": 0
+          },
+          "deviation": 2.046051
+        },
+        {
+          "index": 124658,
+          "body": 512456,
+          "name": "GNG555_R",
+          "type": "GNG555",
+          "className": "cb_intrinsic",
+          "side": "R",
+          "fru": null,
+          "category": null,
+          "into5": 79,
+          "out5": 105,
+          "up5": 44,
+          "synapses": {
+            "oviIN": 1,
+            "5thsLNv_LNd6": 0,
+            "NPFL1-I": 0,
+            "AstA1": 0,
+            "SIP128m": 0,
+            "AOTU102m": 0,
+            "AVLP703m": 0,
+            "AVLP708m": 0,
+            "ICL010m": 0,
+            "SIP102m": 0,
+            "SMP705m": 0,
+            "SMP709m": 0,
+            "SMP712m": 0,
+            "SMP713m": 0,
+            "SMP714m": 0,
+            "SMP715m": 0,
+            "aIPg_m2": 0,
+            "aIPg_m4": 0,
+            "pC1_16b": 0
+          },
+          "deviation": 2.077557
+        },
+        {
+          "index": 870,
+          "body": 10941,
+          "name": "GNG121(hb828282250)_L",
+          "type": "GNG121",
+          "className": "cb_intrinsic",
+          "side": "L",
+          "fru": null,
+          "category": null,
+          "into5": 150,
+          "out5": 316,
+          "up5": 87,
+          "synapses": {
+            "oviIN": 1,
+            "5thsLNv_LNd6": 0,
+            "NPFL1-I": 0,
+            "AstA1": 2,
+            "SIP128m": 0,
+            "AOTU102m": 0,
+            "AVLP703m": 27,
+            "AVLP708m": 58,
+            "ICL010m": 4,
+            "SIP102m": 0,
+            "SMP705m": 10,
+            "SMP709m": 0,
+            "SMP712m": 0,
+            "SMP713m": 0,
+            "SMP714m": 0,
+            "SMP715m": 2,
+            "aIPg_m2": 0,
+            "aIPg_m4": 0,
+            "pC1_16b": 8
+          },
+          "deviation": 3.808272
+        },
+        {
+          "index": 1263,
+          "body": 11357,
+          "name": "GNG121_R",
+          "type": "GNG121",
+          "className": "cb_intrinsic",
+          "side": "R",
+          "fru": null,
+          "category": null,
+          "into5": 144,
+          "out5": 353,
+          "up5": 88,
+          "synapses": {
+            "oviIN": 2,
+            "5thsLNv_LNd6": 0,
+            "NPFL1-I": 0,
+            "AstA1": 7,
+            "SIP128m": 0,
+            "AOTU102m": 0,
+            "AVLP703m": 44,
+            "AVLP708m": 57,
+            "ICL010m": 1,
+            "SIP102m": 2,
+            "SMP705m": 15,
+            "SMP709m": 2,
+            "SMP712m": 0,
+            "SMP713m": 0,
+            "SMP714m": 0,
+            "SMP715m": 1,
+            "aIPg_m2": 0,
+            "aIPg_m4": 0,
+            "pC1_16b": 14
+          },
+          "deviation": 3.878121
+        }
+      ]
+    },
+    "noClock": {
+      "n": 561,
+      "first": [
+        {
+          "index": 108043,
+          "body": 154070,
+          "name": "SMP008_L",
+          "type": "SMP008",
+          "className": "cb_intrinsic",
+          "side": "L",
+          "fru": null,
+          "category": null,
+          "into5": 21,
+          "out5": 59,
+          "up5": 1,
+          "synapses": {
+            "oviIN": 18,
+            "5thsLNv_LNd6": 0,
+            "NPFL1-I": 0,
+            "AstA1": 0,
+            "SIP128m": 0,
+            "AOTU102m": 0,
+            "AVLP703m": 0,
+            "AVLP708m": 0,
+            "ICL010m": 0,
+            "SIP102m": 0,
+            "SMP705m": 0,
+            "SMP709m": 0,
+            "SMP712m": 0,
+            "SMP713m": 0,
+            "SMP714m": 0,
+            "SMP715m": 0,
+            "aIPg_m2": 0,
+            "aIPg_m4": 0,
+            "pC1_16b": 0
+          },
+          "deviation": 0.217478
+        },
+        {
+          "index": 32705,
+          "body": 46668,
+          "name": "SMP020_L",
+          "type": "SMP020",
+          "className": "cb_intrinsic",
+          "side": "L",
+          "fru": "fru_low",
+          "category": null,
+          "into5": 17,
+          "out5": 38,
+          "up5": 3,
+          "synapses": {
+            "oviIN": 5,
+            "5thsLNv_LNd6": 0,
+            "NPFL1-I": 0,
+            "AstA1": 0,
+            "SIP128m": 0,
+            "AOTU102m": 0,
+            "AVLP703m": 0,
+            "AVLP708m": 1,
+            "ICL010m": 0,
+            "SIP102m": 0,
+            "SMP705m": 0,
+            "SMP709m": 0,
+            "SMP712m": 0,
+            "SMP713m": 0,
+            "SMP714m": 0,
+            "SMP715m": 0,
+            "aIPg_m2": 0,
+            "aIPg_m4": 0,
+            "pC1_16b": 0
+          },
+          "deviation": 0.413976
+        },
+        {
+          "index": 94242,
+          "body": 126650,
+          "name": "SLP330_L",
+          "type": "SLP330",
+          "className": "cb_intrinsic",
+          "side": "L",
+          "fru": null,
+          "category": null,
+          "into5": 19,
+          "out5": 40,
+          "up5": 1,
+          "synapses": {
+            "oviIN": 8,
+            "5thsLNv_LNd6": 0,
+            "NPFL1-I": 0,
+            "AstA1": 0,
+            "SIP128m": 0,
+            "AOTU102m": 0,
+            "AVLP703m": 0,
+            "AVLP708m": 0,
+            "ICL010m": 0,
+            "SIP102m": 0,
+            "SMP705m": 0,
+            "SMP709m": 0,
+            "SMP712m": 0,
+            "SMP713m": 0,
+            "SMP714m": 0,
+            "SMP715m": 0,
+            "aIPg_m2": 0,
+            "aIPg_m4": 0,
+            "pC1_16b": 0
+          },
+          "deviation": 0.469326
+        },
+        {
+          "index": 94463,
+          "body": 127028,
+          "name": "SMP021_L",
+          "type": "SMP021",
+          "className": "cb_intrinsic",
+          "side": "L",
+          "fru": null,
+          "category": null,
+          "into5": 16,
+          "out5": 38,
+          "up5": 2,
+          "synapses": {
+            "oviIN": 13,
+            "5thsLNv_LNd6": 0,
+            "NPFL1-I": 0,
+            "AstA1": 0,
+            "SIP128m": 0,
+            "AOTU102m": 1,
+            "AVLP703m": 0,
+            "AVLP708m": 0,
+            "ICL010m": 0,
+            "SIP102m": 0,
+            "SMP705m": 0,
+            "SMP709m": 0,
+            "SMP712m": 0,
+            "SMP713m": 0,
+            "SMP714m": 0,
+            "SMP715m": 0,
+            "aIPg_m2": 0,
+            "aIPg_m4": 1,
+            "pC1_16b": 0
+          },
+          "deviation": 0.471134
+        },
+        {
+          "index": 9535,
+          "body": 20506,
+          "name": "PRW044_L",
+          "type": "PRW044",
+          "className": "cb_intrinsic",
+          "side": "L",
+          "fru": null,
+          "category": null,
+          "into5": 28,
+          "out5": 64,
+          "up5": 2,
+          "synapses": {
+            "oviIN": 5,
+            "5thsLNv_LNd6": 0,
+            "NPFL1-I": 0,
+            "AstA1": 3,
+            "SIP128m": 0,
+            "AOTU102m": 0,
+            "AVLP703m": 0,
+            "AVLP708m": 0,
+            "ICL010m": 0,
+            "SIP102m": 0,
+            "SMP705m": 0,
+            "SMP709m": 0,
+            "SMP712m": 0,
+            "SMP713m": 0,
+            "SMP714m": 0,
+            "SMP715m": 0,
+            "aIPg_m2": 0,
+            "aIPg_m4": 0,
+            "pC1_16b": 0
+          },
+          "deviation": 0.573774
+        },
+        {
+          "index": 42331,
+          "body": 57907,
+          "name": "GNG595_L",
+          "type": "GNG595",
+          "className": "cb_intrinsic",
+          "side": "L",
+          "fru": null,
+          "category": null,
+          "into5": 17,
+          "out5": 32,
+          "up5": 1,
+          "synapses": {
+            "oviIN": 22,
+            "5thsLNv_LNd6": 0,
+            "NPFL1-I": 0,
+            "AstA1": 7,
+            "SIP128m": 20,
+            "AOTU102m": 0,
+            "AVLP703m": 0,
+            "AVLP708m": 0,
+            "ICL010m": 0,
+            "SIP102m": 1,
+            "SMP705m": 0,
+            "SMP709m": 1,
+            "SMP712m": 0,
+            "SMP713m": 0,
+            "SMP714m": 0,
+            "SMP715m": 0,
+            "aIPg_m2": 0,
+            "aIPg_m4": 0,
+            "pC1_16b": 0
+          },
+          "deviation": 0.58103
+        },
+        {
+          "index": 58667,
+          "body": 77799,
+          "name": "CB4243_L",
+          "type": "CB4243",
+          "className": "cb_intrinsic",
+          "side": "L",
+          "fru": null,
+          "category": null,
+          "into5": 17,
+          "out5": 32,
+          "up5": 2,
+          "synapses": {
+            "oviIN": 5,
+            "5thsLNv_LNd6": 0,
+            "NPFL1-I": 0,
+            "AstA1": 0,
+            "SIP128m": 0,
+            "AOTU102m": 0,
+            "AVLP703m": 0,
+            "AVLP708m": 0,
+            "ICL010m": 0,
+            "SIP102m": 0,
+            "SMP705m": 0,
+            "SMP709m": 0,
+            "SMP712m": 0,
+            "SMP713m": 0,
+            "SMP714m": 0,
+            "SMP715m": 0,
+            "aIPg_m2": 0,
+            "aIPg_m4": 0,
+            "pC1_16b": 0
+          },
+          "deviation": 0.58103
+        },
+        {
+          "index": 78693,
+          "body": 104115,
+          "name": "SMP732_L",
+          "type": "SMP732",
+          "className": "cb_intrinsic",
+          "side": "L",
+          "fru": null,
+          "category": null,
+          "into5": 22,
+          "out5": 41,
+          "up5": 2,
+          "synapses": {
+            "oviIN": 34,
+            "5thsLNv_LNd6": 0,
+            "NPFL1-I": 0,
+            "AstA1": 0,
+            "SIP128m": 0,
+            "AOTU102m": 0,
+            "AVLP703m": 0,
+            "AVLP708m": 0,
+            "ICL010m": 0,
+            "SIP102m": 0,
+            "SMP705m": 0,
+            "SMP709m": 1,
+            "SMP712m": 0,
+            "SMP713m": 0,
+            "SMP714m": 0,
+            "SMP715m": 0,
+            "aIPg_m2": 0,
+            "aIPg_m4": 0,
+            "pC1_16b": 1
+          },
+          "deviation": 0.58499
+        },
+        {
+          "index": 12554,
+          "body": 23863,
+          "name": "SMP508_L",
+          "type": "SMP508",
+          "className": "cb_intrinsic",
+          "side": "L",
+          "fru": null,
+          "category": null,
+          "into5": 28,
+          "out5": 65,
+          "up5": 1,
+          "synapses": {
+            "oviIN": 7,
+            "5thsLNv_LNd6": 2,
+            "NPFL1-I": 0,
+            "AstA1": 1,
+            "SIP128m": 0,
+            "AOTU102m": 0,
+            "AVLP703m": 0,
+            "AVLP708m": 0,
+            "ICL010m": 0,
+            "SIP102m": 0,
+            "SMP705m": 0,
+            "SMP709m": 0,
+            "SMP712m": 0,
+            "SMP713m": 0,
+            "SMP714m": 0,
+            "SMP715m": 0,
+            "aIPg_m2": 0,
+            "aIPg_m4": 0,
+            "pC1_16b": 0
+          },
+          "deviation": 0.589041
+        },
+        {
+          "index": 33093,
+          "body": 47123,
+          "name": "CB1731_R",
+          "type": "CB1731",
+          "className": "cb_intrinsic",
+          "side": "R",
+          "fru": null,
+          "category": null,
+          "into5": 21,
+          "out5": 39,
+          "up5": 2,
+          "synapses": {
+            "oviIN": 11,
+            "5thsLNv_LNd6": 0,
+            "NPFL1-I": 0,
+            "AstA1": 6,
+            "SIP128m": 0,
+            "AOTU102m": 0,
+            "AVLP703m": 1,
+            "AVLP708m": 0,
+            "ICL010m": 0,
+            "SIP102m": 0,
+            "SMP705m": 0,
+            "SMP709m": 0,
+            "SMP712m": 0,
+            "SMP713m": 0,
+            "SMP714m": 1,
+            "SMP715m": 3,
+            "aIPg_m2": 0,
+            "aIPg_m4": 0,
+            "pC1_16b": 0
+          },
+          "deviation": 0.589329
+        },
+        {
+          "index": 53809,
+          "body": 71802,
+          "name": "CB4225_L",
+          "type": "CB4225",
+          "className": "cb_intrinsic",
+          "side": "L",
+          "fru": null,
+          "category": null,
+          "into5": 15,
+          "out5": 35,
+          "up5": 1,
+          "synapses": {
+            "oviIN": 66,
+            "5thsLNv_LNd6": 0,
+            "NPFL1-I": 0,
+            "AstA1": 0,
+            "SIP128m": 0,
+            "AOTU102m": 0,
+            "AVLP703m": 0,
+            "AVLP708m": 0,
+            "ICL010m": 0,
+            "SIP102m": 0,
+            "SMP705m": 0,
+            "SMP709m": 0,
+            "SMP712m": 0,
+            "SMP713m": 0,
+            "SMP714m": 2,
+            "SMP715m": 1,
+            "aIPg_m2": 0,
+            "aIPg_m4": 0,
+            "pC1_16b": 0
+          },
+          "deviation": 0.611802
+        },
+        {
+          "index": 109565,
+          "body": 158481,
+          "name": "SMP581_R",
+          "type": "SMP581",
+          "className": "cb_intrinsic",
+          "side": "R",
+          "fru": null,
+          "category": null,
+          "into5": 21,
+          "out5": 38,
+          "up5": 2,
+          "synapses": {
+            "oviIN": 5,
+            "5thsLNv_LNd6": 0,
+            "NPFL1-I": 0,
+            "AstA1": 1,
+            "SIP128m": 0,
+            "AOTU102m": 0,
+            "AVLP703m": 0,
+            "AVLP708m": 0,
+            "ICL010m": 0,
+            "SIP102m": 0,
+            "SMP705m": 0,
+            "SMP709m": 0,
+            "SMP712m": 0,
+            "SMP713m": 0,
+            "SMP714m": 0,
+            "SMP715m": 0,
+            "aIPg_m2": 0,
+            "aIPg_m4": 0,
+            "pC1_16b": 0
+          },
+          "deviation": 0.614646
+        },
+        {
+          "index": 23600,
+          "body": 36330,
+          "name": "CL167_L",
+          "type": "CL167",
+          "className": "cb_intrinsic",
+          "side": "L",
+          "fru": null,
+          "category": null,
+          "into5": 18,
+          "out5": 32,
+          "up5": 2,
+          "synapses": {
+            "oviIN": 33,
+            "5thsLNv_LNd6": 0,
+            "NPFL1-I": 0,
+            "AstA1": 3,
+            "SIP128m": 0,
+            "AOTU102m": 0,
+            "AVLP703m": 0,
+            "AVLP708m": 0,
+            "ICL010m": 0,
+            "SIP102m": 0,
+            "SMP705m": 0,
+            "SMP709m": 0,
+            "SMP712m": 0,
+            "SMP713m": 0,
+            "SMP714m": 0,
+            "SMP715m": 0,
+            "aIPg_m2": 0,
+            "aIPg_m4": 0,
+            "pC1_16b": 0
+          },
+          "deviation": 0.635097
+        },
+        {
+          "index": 91108,
+          "body": 121817,
+          "name": "CB1478_R",
+          "type": "CB1478",
+          "className": "cb_intrinsic",
+          "side": "R",
+          "fru": null,
+          "category": null,
+          "into5": 24,
+          "out5": 42,
+          "up5": 1,
+          "synapses": {
+            "oviIN": 15,
+            "5thsLNv_LNd6": 0,
+            "NPFL1-I": 0,
+            "AstA1": 3,
+            "SIP128m": 0,
+            "AOTU102m": 0,
+            "AVLP703m": 0,
+            "AVLP708m": 0,
+            "ICL010m": 5,
+            "SIP102m": 2,
+            "SMP705m": 0,
+            "SMP709m": 0,
+            "SMP712m": 1,
+            "SMP713m": 0,
+            "SMP714m": 2,
+            "SMP715m": 1,
+            "aIPg_m2": 0,
+            "aIPg_m4": 0,
+            "pC1_16b": 0
+          },
+          "deviation": 0.644841
+        },
+        {
+          "index": 23692,
+          "body": 36439,
+          "name": "GNG596_L",
+          "type": "GNG596",
+          "className": "cb_intrinsic",
+          "side": "L",
+          "fru": null,
+          "category": null,
+          "into5": 18,
+          "out5": 31,
+          "up5": 1,
+          "synapses": {
+            "oviIN": 103,
+            "5thsLNv_LNd6": 0,
+            "NPFL1-I": 0,
+            "AstA1": 0,
+            "SIP128m": 0,
+            "AOTU102m": 0,
+            "AVLP703m": 0,
+            "AVLP708m": 0,
+            "ICL010m": 0,
+            "SIP102m": 0,
+            "SMP705m": 0,
+            "SMP709m": 2,
+            "SMP712m": 0,
+            "SMP713m": 0,
+            "SMP714m": 1,
+            "SMP715m": 0,
+            "aIPg_m2": 0,
+            "aIPg_m4": 0,
+            "pC1_16b": 0
+          },
+          "deviation": 0.665869
+        },
+        {
+          "index": 59212,
+          "body": 78489,
+          "name": "SLP330_R",
+          "type": "SLP330",
+          "className": "cb_intrinsic",
+          "side": "R",
+          "fru": null,
+          "category": null,
+          "into5": 14,
+          "out5": 35,
+          "up5": 1,
+          "synapses": {
+            "oviIN": 13,
+            "5thsLNv_LNd6": 0,
+            "NPFL1-I": 0,
+            "AstA1": 0,
+            "SIP128m": 0,
+            "AOTU102m": 0,
+            "AVLP703m": 0,
+            "AVLP708m": 0,
+            "ICL010m": 0,
+            "SIP102m": 0,
+            "SMP705m": 0,
+            "SMP709m": 0,
+            "SMP712m": 0,
+            "SMP713m": 0,
+            "SMP714m": 0,
+            "SMP715m": 1,
+            "aIPg_m2": 0,
+            "aIPg_m4": 0,
+            "pC1_16b": 0
+          },
+          "deviation": 0.67634
+        },
+        {
+          "index": 110325,
+          "body": 160825,
+          "name": "SMP520_L",
+          "type": "SMP520",
+          "className": "cb_intrinsic",
+          "side": "L",
+          "fru": null,
+          "category": null,
+          "into5": 23,
+          "out5": 38,
+          "up5": 1,
+          "synapses": {
+            "oviIN": 16,
+            "5thsLNv_LNd6": 0,
+            "NPFL1-I": 0,
+            "AstA1": 0,
+            "SIP128m": 0,
+            "AOTU102m": 0,
+            "AVLP703m": 0,
+            "AVLP708m": 0,
+            "ICL010m": 0,
+            "SIP102m": 0,
+            "SMP705m": 0,
+            "SMP709m": 0,
+            "SMP712m": 0,
+            "SMP713m": 0,
+            "SMP714m": 0,
+            "SMP715m": 0,
+            "aIPg_m2": 0,
+            "aIPg_m4": 0,
+            "pC1_16b": 0
+          },
+          "deviation": 0.701658
+        },
+        {
+          "index": 90384,
+          "body": 120735,
+          "name": "SMP739_L",
+          "type": "SMP739",
+          "className": "cb_intrinsic",
+          "side": "L",
+          "fru": null,
+          "category": null,
+          "into5": 29,
+          "out5": 47,
+          "up5": 1,
+          "synapses": {
+            "oviIN": 18,
+            "5thsLNv_LNd6": 0,
+            "NPFL1-I": 0,
+            "AstA1": 0,
+            "SIP128m": 0,
+            "AOTU102m": 0,
+            "AVLP703m": 0,
+            "AVLP708m": 0,
+            "ICL010m": 0,
+            "SIP102m": 0,
+            "SMP705m": 0,
+            "SMP709m": 0,
+            "SMP712m": 0,
+            "SMP713m": 0,
+            "SMP714m": 0,
+            "SMP715m": 0,
+            "aIPg_m2": 0,
+            "aIPg_m4": 0,
+            "pC1_16b": 0
+          },
+          "deviation": 0.717162
+        },
+        {
+          "index": 10867,
+          "body": 21990,
+          "name": "CL168_R",
+          "type": "CL168",
+          "className": "cb_intrinsic",
+          "side": "R",
+          "fru": null,
+          "category": null,
+          "into5": 18,
+          "out5": 29,
+          "up5": 1,
+          "synapses": {
+            "oviIN": 5,
+            "5thsLNv_LNd6": 0,
+            "NPFL1-I": 0,
+            "AstA1": 15,
+            "SIP128m": 0,
+            "AOTU102m": 0,
+            "AVLP703m": 0,
+            "AVLP708m": 1,
+            "ICL010m": 0,
+            "SIP102m": 0,
+            "SMP705m": 0,
+            "SMP709m": 0,
+            "SMP712m": 0,
+            "SMP713m": 0,
+            "SMP714m": 0,
+            "SMP715m": 5,
+            "aIPg_m2": 0,
+            "aIPg_m4": 1,
+            "pC1_16b": 0
+          },
+          "deviation": 0.730407
+        },
+        {
+          "index": 104295,
+          "body": 144998,
+          "name": null,
+          "type": "?",
+          "className": "cb_intrinsic",
+          "side": "L",
+          "fru": null,
+          "category": null,
+          "into5": 15,
+          "out5": 30,
+          "up5": 1,
+          "synapses": {
+            "oviIN": 55,
+            "5thsLNv_LNd6": 0,
+            "NPFL1-I": 1,
+            "AstA1": 2,
+            "SIP128m": 0,
+            "AOTU102m": 0,
+            "AVLP703m": 0,
+            "AVLP708m": 0,
+            "ICL010m": 0,
+            "SIP102m": 0,
+            "SMP705m": 0,
+            "SMP709m": 1,
+            "SMP712m": 0,
+            "SMP713m": 0,
+            "SMP714m": 0,
+            "SMP715m": 0,
+            "aIPg_m2": 0,
+            "aIPg_m4": 0,
+            "pC1_16b": 0
+          },
+          "deviation": 0.761333
+        },
+        {
+          "index": 127481,
+          "body": 517340,
+          "name": "SMP380_L",
+          "type": "SMP380",
+          "className": "cb_intrinsic",
+          "side": "L",
+          "fru": null,
+          "category": null,
+          "into5": 27,
+          "out5": 41,
+          "up5": 2,
+          "synapses": {
+            "oviIN": 11,
+            "5thsLNv_LNd6": 0,
+            "NPFL1-I": 0,
+            "AstA1": 1,
+            "SIP128m": 0,
+            "AOTU102m": 0,
+            "AVLP703m": 0,
+            "AVLP708m": 0,
+            "ICL010m": 0,
+            "SIP102m": 0,
+            "SMP705m": 0,
+            "SMP709m": 0,
+            "SMP712m": 0,
+            "SMP713m": 0,
+            "SMP714m": 0,
+            "SMP715m": 0,
+            "aIPg_m2": 0,
+            "aIPg_m4": 0,
+            "pC1_16b": 0
+          },
+          "deviation": 0.781701
+        },
+        {
+          "index": 112300,
+          "body": 167974,
+          "name": "CB4081_L",
+          "type": "CB4081",
+          "className": "cb_intrinsic",
+          "side": "L",
+          "fru": null,
+          "category": null,
+          "into5": 15,
+          "out5": 29,
+          "up5": 6,
+          "synapses": {
+            "oviIN": 13,
+            "5thsLNv_LNd6": 0,
+            "NPFL1-I": 0,
+            "AstA1": 4,
+            "SIP128m": 0,
+            "AOTU102m": 0,
+            "AVLP703m": 0,
+            "AVLP708m": 1,
+            "ICL010m": 0,
+            "SIP102m": 0,
+            "SMP705m": 0,
+            "SMP709m": 1,
+            "SMP712m": 0,
+            "SMP713m": 6,
+            "SMP714m": 5,
+            "SMP715m": 4,
+            "aIPg_m2": 0,
+            "aIPg_m4": 0,
+            "pC1_16b": 0
+          },
+          "deviation": 0.794123
+        },
+        {
+          "index": 125828,
+          "body": 514565,
+          "name": "CB0325_L",
+          "type": "CB0325",
+          "className": "cb_intrinsic",
+          "side": "L",
+          "fru": null,
+          "category": null,
+          "into5": 11,
+          "out5": 39,
+          "up5": 1,
+          "synapses": {
+            "oviIN": 10,
+            "5thsLNv_LNd6": 0,
+            "NPFL1-I": 0,
+            "AstA1": 0,
+            "SIP128m": 0,
+            "AOTU102m": 0,
+            "AVLP703m": 0,
+            "AVLP708m": 0,
+            "ICL010m": 0,
+            "SIP102m": 0,
+            "SMP705m": 0,
+            "SMP709m": 0,
+            "SMP712m": 0,
+            "SMP713m": 0,
+            "SMP714m": 0,
+            "SMP715m": 0,
+            "aIPg_m2": 0,
+            "aIPg_m4": 0,
+            "pC1_16b": 0
+          },
+          "deviation": 0.794123
+        },
+        {
+          "index": 36876,
+          "body": 51507,
+          "name": "CB4225_L",
+          "type": "CB4225",
+          "className": "cb_intrinsic",
+          "side": "L",
+          "fru": null,
+          "category": null,
+          "into5": 22,
+          "out5": 33,
+          "up5": 1,
+          "synapses": {
+            "oviIN": 30,
+            "5thsLNv_LNd6": 0,
+            "NPFL1-I": 0,
+            "AstA1": 0,
+            "SIP128m": 0,
+            "AOTU102m": 0,
+            "AVLP703m": 0,
+            "AVLP708m": 0,
+            "ICL010m": 0,
+            "SIP102m": 0,
+            "SMP705m": 0,
+            "SMP709m": 1,
+            "SMP712m": 0,
+            "SMP713m": 3,
+            "SMP714m": 0,
+            "SMP715m": 0,
+            "aIPg_m2": 0,
+            "aIPg_m4": 0,
+            "pC1_16b": 0
+          },
+          "deviation": 0.796299
+        },
+        {
+          "index": 53631,
+          "body": 71581,
+          "name": "SMP019_R",
+          "type": "SMP019",
+          "className": "cb_intrinsic",
+          "side": "R",
+          "fru": null,
+          "category": null,
+          "into5": 22,
+          "out5": 33,
+          "up5": 2,
+          "synapses": {
+            "oviIN": 7,
+            "5thsLNv_LNd6": 0,
+            "NPFL1-I": 0,
+            "AstA1": 0,
+            "SIP128m": 0,
+            "AOTU102m": 0,
+            "AVLP703m": 0,
+            "AVLP708m": 0,
+            "ICL010m": 0,
+            "SIP102m": 0,
+            "SMP705m": 0,
+            "SMP709m": 0,
+            "SMP712m": 0,
+            "SMP713m": 0,
+            "SMP714m": 0,
+            "SMP715m": 0,
+            "aIPg_m2": 0,
+            "aIPg_m4": 0,
+            "pC1_16b": 0
+          },
+          "deviation": 0.796299
+        },
+        {
+          "index": 95985,
+          "body": 129500,
+          "name": "GNG597_R",
+          "type": "GNG597",
+          "className": "cb_intrinsic",
+          "side": "R",
+          "fru": null,
+          "category": null,
+          "into5": 25,
+          "out5": 37,
+          "up5": 1,
+          "synapses": {
+            "oviIN": 5,
+            "5thsLNv_LNd6": 0,
+            "NPFL1-I": 0,
+            "AstA1": 0,
+            "SIP128m": 0,
+            "AOTU102m": 0,
+            "AVLP703m": 0,
+            "AVLP708m": 0,
+            "ICL010m": 0,
+            "SIP102m": 0,
+            "SMP705m": 0,
+            "SMP709m": 7,
+            "SMP712m": 0,
+            "SMP713m": 1,
+            "SMP714m": 0,
+            "SMP715m": 1,
+            "aIPg_m2": 0,
+            "aIPg_m4": 1,
+            "pC1_16b": 0
+          },
+          "deviation": 0.807676
+        },
+        {
+          "index": 46519,
+          "body": 62916,
+          "name": "SMP019_R",
+          "type": "SMP019",
+          "className": "cb_intrinsic",
+          "side": "R",
+          "fru": null,
+          "category": null,
+          "into5": 29,
+          "out5": 42,
+          "up5": 2,
+          "synapses": {
+            "oviIN": 7,
+            "5thsLNv_LNd6": 0,
+            "NPFL1-I": 0,
+            "AstA1": 0,
+            "SIP128m": 0,
+            "AOTU102m": 0,
+            "AVLP703m": 0,
+            "AVLP708m": 0,
+            "ICL010m": 0,
+            "SIP102m": 0,
+            "SMP705m": 0,
+            "SMP709m": 0,
+            "SMP712m": 0,
+            "SMP713m": 0,
+            "SMP714m": 0,
+            "SMP715m": 0,
+            "aIPg_m2": 0,
+            "aIPg_m4": 0,
+            "pC1_16b": 0
+          },
+          "deviation": 0.827163
+        },
+        {
+          "index": 59470,
+          "body": 78807,
+          "name": "SMP477_L",
+          "type": "SMP477",
+          "className": "cb_intrinsic",
+          "side": "L",
+          "fru": "fru_low",
+          "category": null,
+          "into5": 37,
+          "out5": 63,
+          "up5": 1,
+          "synapses": {
+            "oviIN": 5,
+            "5thsLNv_LNd6": 0,
+            "NPFL1-I": 0,
+            "AstA1": 0,
+            "SIP128m": 0,
+            "AOTU102m": 1,
+            "AVLP703m": 0,
+            "AVLP708m": 0,
+            "ICL010m": 0,
+            "SIP102m": 0,
+            "SMP705m": 0,
+            "SMP709m": 0,
+            "SMP712m": 0,
+            "SMP713m": 0,
+            "SMP714m": 0,
+            "SMP715m": 0,
+            "aIPg_m2": 0,
+            "aIPg_m4": 0,
+            "pC1_16b": 0
+          },
+          "deviation": 0.82856
+        },
+        {
+          "index": 47775,
+          "body": 64429,
+          "name": "SMP021_R",
+          "type": "SMP021",
+          "className": "cb_intrinsic",
+          "side": "R",
+          "fru": null,
+          "category": null,
+          "into5": 32,
+          "out5": 46,
+          "up5": 2,
+          "synapses": {
+            "oviIN": 18,
+            "5thsLNv_LNd6": 0,
+            "NPFL1-I": 0,
+            "AstA1": 0,
+            "SIP128m": 0,
+            "AOTU102m": 0,
+            "AVLP703m": 0,
+            "AVLP708m": 0,
+            "ICL010m": 0,
+            "SIP102m": 0,
+            "SMP705m": 0,
+            "SMP709m": 0,
+            "SMP712m": 0,
+            "SMP713m": 0,
+            "SMP714m": 0,
+            "SMP715m": 0,
+            "aIPg_m2": 0,
+            "aIPg_m4": 1,
+            "pC1_16b": 0
+          },
+          "deviation": 0.833526
+        },
+        {
+          "index": 32499,
+          "body": 46434,
+          "name": "CB4082_L",
+          "type": "CB4082",
+          "className": "cb_intrinsic",
+          "side": "L",
+          "fru": null,
+          "category": null,
+          "into5": 23,
+          "out5": 33,
+          "up5": 2,
+          "synapses": {
+            "oviIN": 6,
+            "5thsLNv_LNd6": 0,
+            "NPFL1-I": 0,
+            "AstA1": 0,
+            "SIP128m": 5,
+            "AOTU102m": 0,
+            "AVLP703m": 0,
+            "AVLP708m": 0,
+            "ICL010m": 0,
+            "SIP102m": 0,
+            "SMP705m": 5,
+            "SMP709m": 0,
+            "SMP712m": 0,
+            "SMP713m": 0,
+            "SMP714m": 0,
+            "SMP715m": 0,
+            "aIPg_m2": 0,
+            "aIPg_m4": 0,
+            "pC1_16b": 0
+          },
+          "deviation": 0.838859
+        },
+        {
+          "index": 111465,
+          "body": 164849,
+          "name": null,
+          "type": "?",
+          "className": "cb_intrinsic",
+          "side": "R",
+          "fru": null,
+          "category": null,
+          "into5": 24,
+          "out5": 34,
+          "up5": 12,
+          "synapses": {
+            "oviIN": 24,
+            "5thsLNv_LNd6": 0,
+            "NPFL1-I": 0,
+            "AstA1": 0,
+            "SIP128m": 0,
+            "AOTU102m": 0,
+            "AVLP703m": 2,
+            "AVLP708m": 0,
+            "ICL010m": 0,
+            "SIP102m": 0,
+            "SMP705m": 0,
+            "SMP709m": 0,
+            "SMP712m": 0,
+            "SMP713m": 0,
+            "SMP714m": 2,
+            "SMP715m": 0,
+            "aIPg_m2": 0,
+            "aIPg_m4": 0,
+            "pC1_16b": 0
+          },
+          "deviation": 0.850693
+        },
+        {
+          "index": 133084,
+          "body": 530545,
+          "name": "CL167_R",
+          "type": "CL167",
+          "className": "cb_intrinsic",
+          "side": "R",
+          "fru": null,
+          "category": null,
+          "into5": 19,
+          "out5": 27,
+          "up5": 5,
+          "synapses": {
+            "oviIN": 64,
+            "5thsLNv_LNd6": 0,
+            "NPFL1-I": 0,
+            "AstA1": 0,
+            "SIP128m": 0,
+            "AOTU102m": 0,
+            "AVLP703m": 0,
+            "AVLP708m": 0,
+            "ICL010m": 0,
+            "SIP102m": 1,
+            "SMP705m": 0,
+            "SMP709m": 1,
+            "SMP712m": 0,
+            "SMP713m": 1,
+            "SMP714m": 0,
+            "SMP715m": 0,
+            "aIPg_m2": 0,
+            "aIPg_m4": 0,
+            "pC1_16b": 0
+          },
+          "deviation": 0.850693
+        },
+        {
+          "index": 77925,
+          "body": 103060,
+          "name": "CB4082_R",
+          "type": "CB4082",
+          "className": "cb_intrinsic",
+          "side": "R",
+          "fru": null,
+          "category": null,
+          "into5": 26,
+          "out5": 36,
+          "up5": 3,
+          "synapses": {
+            "oviIN": 9,
+            "5thsLNv_LNd6": 0,
+            "NPFL1-I": 0,
+            "AstA1": 0,
+            "SIP128m": 0,
+            "AOTU102m": 0,
+            "AVLP703m": 0,
+            "AVLP708m": 0,
+            "ICL010m": 0,
+            "SIP102m": 0,
+            "SMP705m": 3,
+            "SMP709m": 0,
+            "SMP712m": 1,
+            "SMP713m": 0,
+            "SMP714m": 0,
+            "SMP715m": 1,
+            "aIPg_m2": 0,
+            "aIPg_m4": 0,
+            "pC1_16b": 0
+          },
+          "deviation": 0.872085
+        },
+        {
+          "index": 136216,
+          "body": 537861,
+          "name": "SMP739_R",
+          "type": "SMP739",
+          "className": "cb_intrinsic",
+          "side": "R",
+          "fru": null,
+          "category": null,
+          "into5": 26,
+          "out5": 36,
+          "up5": 1,
+          "synapses": {
+            "oviIN": 18,
+            "5thsLNv_LNd6": 0,
+            "NPFL1-I": 0,
+            "AstA1": 0,
+            "SIP128m": 0,
+            "AOTU102m": 0,
+            "AVLP703m": 0,
+            "AVLP708m": 0,
+            "ICL010m": 0,
+            "SIP102m": 0,
+            "SMP705m": 0,
+            "SMP709m": 0,
+            "SMP712m": 0,
+            "SMP713m": 0,
+            "SMP714m": 0,
+            "SMP715m": 0,
+            "aIPg_m2": 0,
+            "aIPg_m4": 0,
+            "pC1_16b": 0
+          },
+          "deviation": 0.872085
+        },
+        {
+          "index": 61956,
+          "body": 81922,
+          "name": "CL168_L",
+          "type": "CL168",
+          "className": "cb_intrinsic",
+          "side": "L",
+          "fru": null,
+          "category": null,
+          "into5": 12,
+          "out5": 33,
+          "up5": 1,
+          "synapses": {
+            "oviIN": 7,
+            "5thsLNv_LNd6": 0,
+            "NPFL1-I": 0,
+            "AstA1": 10,
+            "SIP128m": 0,
+            "AOTU102m": 0,
+            "AVLP703m": 0,
+            "AVLP708m": 0,
+            "ICL010m": 0,
+            "SIP102m": 0,
+            "SMP705m": 0,
+            "SMP709m": 0,
+            "SMP712m": 0,
+            "SMP713m": 0,
+            "SMP714m": 0,
+            "SMP715m": 3,
+            "aIPg_m2": 0,
+            "aIPg_m4": 0,
+            "pC1_16b": 0
+          },
+          "deviation": 0.876599
+        },
+        {
+          "index": 26986,
+          "body": 40170,
+          "name": "IB053_R",
+          "type": "IB053",
+          "className": "cb_intrinsic",
+          "side": "R",
+          "fru": null,
+          "category": null,
+          "into5": 33,
+          "out5": 45,
+          "up5": 3,
+          "synapses": {
+            "oviIN": 5,
+            "5thsLNv_LNd6": 0,
+            "NPFL1-I": 0,
+            "AstA1": 1,
+            "SIP128m": 0,
+            "AOTU102m": 0,
+            "AVLP703m": 0,
+            "AVLP708m": 0,
+            "ICL010m": 0,
+            "SIP102m": 0,
+            "SMP705m": 0,
+            "SMP709m": 0,
+            "SMP712m": 0,
+            "SMP713m": 0,
+            "SMP714m": 0,
+            "SMP715m": 0,
+            "aIPg_m2": 0,
+            "aIPg_m4": 0,
+            "pC1_16b": 0
+          },
+          "deviation": 0.884885
+        },
+        {
+          "index": 124605,
+          "body": 512354,
+          "name": "CB3060_L",
+          "type": "CB3060",
+          "className": "cb_intrinsic",
+          "side": "L",
+          "fru": null,
+          "category": null,
+          "into5": 22,
+          "out5": 30,
+          "up5": 1,
+          "synapses": {
+            "oviIN": 13,
+            "5thsLNv_LNd6": 0,
+            "NPFL1-I": 3,
+            "AstA1": 0,
+            "SIP128m": 0,
+            "AOTU102m": 0,
+            "AVLP703m": 0,
+            "AVLP708m": 0,
+            "ICL010m": 0,
+            "SIP102m": 0,
+            "SMP705m": 0,
+            "SMP709m": 5,
+            "SMP712m": 0,
+            "SMP713m": 0,
+            "SMP714m": 0,
+            "SMP715m": 0,
+            "aIPg_m2": 1,
+            "aIPg_m4": 0,
+            "pC1_16b": 0
+          },
+          "deviation": 0.888673
+        },
+        {
+          "index": 23589,
+          "body": 36319,
+          "name": "SMP730_L",
+          "type": "SMP730",
+          "className": "cb_intrinsic",
+          "side": "L",
+          "fru": null,
+          "category": null,
+          "into5": 28,
+          "out5": 37,
+          "up5": 2,
+          "synapses": {
+            "oviIN": 49,
+            "5thsLNv_LNd6": 0,
+            "NPFL1-I": 0,
+            "AstA1": 0,
+            "SIP128m": 0,
+            "AOTU102m": 0,
+            "AVLP703m": 0,
+            "AVLP708m": 0,
+            "ICL010m": 0,
+            "SIP102m": 0,
+            "SMP705m": 0,
+            "SMP709m": 0,
+            "SMP712m": 0,
+            "SMP713m": 0,
+            "SMP714m": 0,
+            "SMP715m": 0,
+            "aIPg_m2": 0,
+            "aIPg_m4": 0,
+            "pC1_16b": 0
+          },
+          "deviation": 0.916875
+        },
+        {
+          "index": 118719,
+          "body": 202457,
+          "name": "SMP730_R",
+          "type": "SMP730",
+          "className": "cb_intrinsic",
+          "side": "R",
+          "fru": null,
+          "category": null,
+          "into5": 22,
+          "out5": 29,
+          "up5": 1,
+          "synapses": {
+            "oviIN": 29,
+            "5thsLNv_LNd6": 0,
+            "NPFL1-I": 0,
+            "AstA1": 0,
+            "SIP128m": 0,
+            "AOTU102m": 0,
+            "AVLP703m": 0,
+            "AVLP708m": 0,
+            "ICL010m": 0,
+            "SIP102m": 0,
+            "SMP705m": 0,
+            "SMP709m": 0,
+            "SMP712m": 0,
+            "SMP713m": 0,
+            "SMP714m": 0,
+            "SMP715m": 0,
+            "aIPg_m2": 0,
+            "aIPg_m4": 0,
+            "pC1_16b": 0
+          },
+          "deviation": 0.921463
+        },
+        {
+          "index": 86827,
+          "body": 115456,
+          "name": "SMP248_b_L",
+          "type": "SMP248_b",
+          "className": "cb_intrinsic",
+          "side": "L",
+          "fru": null,
+          "category": null,
+          "into5": 23,
+          "out5": 30,
+          "up5": 1,
+          "synapses": {
+            "oviIN": 9,
+            "5thsLNv_LNd6": 0,
+            "NPFL1-I": 0,
+            "AstA1": 0,
+            "SIP128m": 0,
+            "AOTU102m": 0,
+            "AVLP703m": 0,
+            "AVLP708m": 0,
+            "ICL010m": 0,
+            "SIP102m": 0,
+            "SMP705m": 0,
+            "SMP709m": 0,
+            "SMP712m": 0,
+            "SMP713m": 0,
+            "SMP714m": 0,
+            "SMP715m": 0,
+            "aIPg_m2": 0,
+            "aIPg_m4": 0,
+            "pC1_16b": 0
+          },
+          "deviation": 0.931232
+        }
+      ]
+    }
+  },
+  "streams": {
+    "oviIN": {
+      "count": 2,
+      "input": 52798,
+      "output": 51480,
+      "pC1": 1881,
+      "fruMarked": 86,
+      "toPAM": 265,
+      "toPPL": 151,
+      "toMBON": 637,
+      "strongPre": [
+        [
+          "SMP052",
+          1046
+        ],
+        [
+          "LAL134",
+          991
+        ],
+        [
+          "SMP544",
+          983
+        ],
+        [
+          "FS1A_a",
+          780
+        ],
+        [
+          "pC1x_a",
+          747
+        ],
+        [
+          "IB017",
+          738
+        ],
+        [
+          "SMP006",
+          706
+        ],
+        [
+          "FC2C",
+          682
+        ],
+        [
+          "SMP383",
+          655
+        ],
+        [
+          "FS1A_b",
+          633
+        ],
+        [
+          "FC2B",
+          631
+        ],
+        [
+          "FS1A_c",
+          598
+        ],
+        [
+          "?",
+          591
+        ],
+        [
+          "SMP742",
+          588
+        ],
+        [
+          "SMP176",
+          547
+        ],
+        [
+          "OA-VUMa6",
+          532
+        ],
+        [
+          "SMP237",
+          518
+        ],
+        [
+          "LAL022",
+          499
+        ],
+        [
+          "AVLP749m",
+          498
+        ],
+        [
+          "SMP566",
+          490
+        ],
+        [
+          "CB4081",
+          472
+        ],
+        [
+          "CB1897",
+          455
+        ],
+        [
+          "GNG323",
+          453
+        ],
+        [
+          "SMP709m",
+          441
+        ]
+      ],
+      "strongPost": [
+        [
+          "SMP198",
+          701
+        ],
+        [
+          "SMP254",
+          531
+        ],
+        [
+          "SMP386",
+          523
+        ],
+        [
+          "SMP237",
+          510
+        ],
+        [
+          "SMP079",
+          468
+        ],
+        [
+          "SMP710m",
+          461
+        ],
+        [
+          "SMP507",
+          454
+        ],
+        [
+          "SLP212_a",
+          438
+        ],
+        [
+          "FC2C",
+          418
+        ],
+        [
+          "SMP153_a",
+          401
+        ],
+        [
+          "CRE077",
+          391
+        ],
+        [
+          "SMP199",
+          385
+        ],
+        [
+          "SMP174",
+          381
+        ],
+        [
+          "IB017",
+          378
+        ],
+        [
+          "AOTU103m",
+          377
+        ],
+        [
+          "SMP709m",
+          372
+        ],
+        [
+          "SMP007",
+          359
+        ],
+        [
+          "SMP362",
+          356
+        ],
+        [
+          "SMP180",
+          354
+        ],
+        [
+          "SMP018",
+          335
+        ],
+        [
+          "AVLP749m",
+          321
+        ],
+        [
+          "ATL022",
+          319
+        ],
+        [
+          "SMP272",
+          311
+        ],
+        [
+          "SLP473",
+          294
+        ]
+      ],
+      "fromTypes": {
+        "oviIN": 7,
+        "5thsLNv_LNd6": 0,
+        "NPFL1-I": 41,
+        "AstA1": 2,
+        "SIP128m": 7,
+        "AOTU102m": 1,
+        "AVLP703m": 1,
+        "AVLP708m": 172,
+        "ICL010m": 70,
+        "SIP102m": 25,
+        "SMP705m": 1,
+        "SMP709m": 441,
+        "SMP712m": 3,
+        "SMP713m": 4,
+        "SMP714m": 32,
+        "SMP715m": 1,
+        "aIPg_m2": 6,
+        "aIPg_m4": 122,
+        "pC1_16b": 5
+      },
+      "toTypes": {
+        "oviIN": 7,
+        "5thsLNv_LNd6": 0,
+        "NPFL1-I": 30,
+        "AstA1": 17,
+        "SIP128m": 2,
+        "AOTU102m": 1,
+        "AVLP703m": 34,
+        "AVLP708m": 31,
+        "ICL010m": 9,
+        "SIP102m": 87,
+        "SMP705m": 105,
+        "SMP709m": 372,
+        "SMP712m": 3,
+        "SMP713m": 6,
+        "SMP714m": 22,
+        "SMP715m": 6,
+        "aIPg_m2": 6,
+        "aIPg_m4": 18,
+        "pC1_16b": 115
+      },
+      "toDNa02": 0
+    },
+    "5thsLNv_LNd6": {
+      "count": 4,
+      "input": 6723,
+      "output": 5665,
+      "pC1": 0,
+      "fruMarked": 0,
+      "toPAM": 0,
+      "toPPL": 0,
+      "toMBON": 0,
+      "strongPre": [
+        [
+          "DN1pA",
+          1212
+        ],
+        [
+          "aMe8",
+          766
+        ],
+        [
+          "aMe2",
+          681
+        ],
+        [
+          "aMe12",
+          591
+        ],
+        [
+          "DN1a",
+          474
+        ],
+        [
+          "aMe22",
+          432
+        ],
+        [
+          "MeVP14",
+          361
+        ],
+        [
+          "MeVP63",
+          326
+        ],
+        [
+          "5thsLNv_LNd6",
+          238
+        ],
+        [
+          "aMe1",
+          181
+        ],
+        [
+          "MeVPLo2",
+          175
+        ],
+        [
+          "SLP460",
+          117
+        ],
+        [
+          "aMe23",
+          86
+        ],
+        [
+          "MeVC20",
+          83
+        ],
+        [
+          "SMP229",
+          83
+        ],
+        [
+          "MeVP1",
+          62
+        ],
+        [
+          "VP1l+VP3_ilPN",
+          42
+        ],
+        [
+          "aMe26",
+          42
+        ],
+        [
+          "MeVC22",
+          41
+        ],
+        [
+          "LoVP96",
+          32
+        ],
+        [
+          "MeVP15",
+          31
+        ],
+        [
+          "aMe6b",
+          30
+        ],
+        [
+          "DN1pB",
+          23
+        ],
+        [
+          "MeVP41",
+          20
+        ]
+      ],
+      "strongPost": [
+        [
+          "LNd_b",
+          336
+        ],
+        [
+          "DN1pA",
+          315
+        ],
+        [
+          "SMP368",
+          267
+        ],
+        [
+          "SMP219",
+          267
+        ],
+        [
+          "SMP162",
+          251
+        ],
+        [
+          "5thsLNv_LNd6",
+          238
+        ],
+        [
+          "MeVC20",
+          235
+        ],
+        [
+          "SMP223",
+          204
+        ],
+        [
+          "SLP266",
+          200
+        ],
+        [
+          "SMP222",
+          188
+        ],
+        [
+          "Lat1",
+          175
+        ],
+        [
+          "SLP249",
+          165
+        ],
+        [
+          "CB4091",
+          164
+        ],
+        [
+          "SMP220",
+          163
+        ],
+        [
+          "aMe22",
+          147
+        ],
+        [
+          "SLP267",
+          87
+        ],
+        [
+          "CB3508",
+          82
+        ],
+        [
+          "SMP734",
+          74
+        ],
+        [
+          "SMP403",
+          63
+        ],
+        [
+          "DNp27",
+          53
+        ],
+        [
+          "Lat2",
+          46
+        ],
+        [
+          "SMP337",
+          44
+        ],
+        [
+          "SMP427",
+          43
+        ],
+        [
+          "aMe4",
+          43
+        ]
+      ],
+      "fromTypes": {
+        "oviIN": 0,
+        "5thsLNv_LNd6": 238,
+        "NPFL1-I": 0,
+        "AstA1": 0,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 0,
+        "SMP709m": 0,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 0,
+        "SMP715m": 0,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 0
+      },
+      "toTypes": {
+        "oviIN": 0,
+        "5thsLNv_LNd6": 238,
+        "NPFL1-I": 0,
+        "AstA1": 3,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 0,
+        "SMP709m": 0,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 0,
+        "SMP715m": 0,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 0
+      },
+      "toDNa02": 0
+    },
+    "NPFL1-I": {
+      "count": 2,
+      "input": 2103,
+      "output": 2361,
+      "pC1": 513,
+      "fruMarked": 9,
+      "toPAM": 8,
+      "toPPL": 1,
+      "toMBON": 97,
+      "strongPre": [
+        [
+          "pC1x_b",
+          198
+        ],
+        [
+          "pC1x_c",
+          169
+        ],
+        [
+          "SIP071",
+          106
+        ],
+        [
+          "SIP069",
+          74
+        ],
+        [
+          "SMP081",
+          68
+        ],
+        [
+          "SMP093",
+          66
+        ],
+        [
+          "SMP726m",
+          63
+        ],
+        [
+          "pC1x_d",
+          56
+        ],
+        [
+          "SMP530_b",
+          40
+        ],
+        [
+          "pC1_18b",
+          38
+        ],
+        [
+          "SMP333",
+          38
+        ],
+        [
+          "oviIN",
+          30
+        ],
+        [
+          "pC1x_a",
+          28
+        ],
+        [
+          "SMP530_a",
+          26
+        ],
+        [
+          "PAL01",
+          23
+        ],
+        [
+          "CB4127",
+          23
+        ],
+        [
+          "CB2539",
+          21
+        ],
+        [
+          "SMP143",
+          19
+        ],
+        [
+          "AstA1",
+          18
+        ],
+        [
+          "CB1008",
+          18
+        ],
+        [
+          "SMP089",
+          17
+        ],
+        [
+          "FLA020",
+          15
+        ],
+        [
+          "?",
+          15
+        ],
+        [
+          "M_l2PNl20",
+          14
+        ]
+      ],
+      "strongPost": [
+        [
+          "SMP108",
+          78
+        ],
+        [
+          "MBON35",
+          67
+        ],
+        [
+          "pC1x_d",
+          55
+        ],
+        [
+          "pC1x_b",
+          51
+        ],
+        [
+          "SMP286",
+          47
+        ],
+        [
+          "SMP081",
+          42
+        ],
+        [
+          "oviIN",
+          41
+        ],
+        [
+          "SMP148",
+          40
+        ],
+        [
+          "pC1x_c",
+          35
+        ],
+        [
+          "MBON32",
+          22
+        ],
+        [
+          "SMP157",
+          21
+        ],
+        [
+          "CRE044",
+          20
+        ],
+        [
+          "SMP710m",
+          20
+        ],
+        [
+          "?",
+          20
+        ],
+        [
+          "pC1_18b",
+          18
+        ],
+        [
+          "SMP177",
+          16
+        ],
+        [
+          "SMP726m",
+          16
+        ],
+        [
+          "SMP082",
+          15
+        ],
+        [
+          "CB1008",
+          15
+        ],
+        [
+          "SIP136m",
+          14
+        ],
+        [
+          "CB0405",
+          14
+        ],
+        [
+          "SMP406_e",
+          14
+        ],
+        [
+          "SMP729m",
+          14
+        ],
+        [
+          "SMP109",
+          13
+        ]
+      ],
+      "fromTypes": {
+        "oviIN": 30,
+        "5thsLNv_LNd6": 0,
+        "NPFL1-I": 1,
+        "AstA1": 18,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 5,
+        "SMP709m": 3,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 2,
+        "SMP715m": 1,
+        "aIPg_m2": 0,
+        "aIPg_m4": 2,
+        "pC1_16b": 3
+      },
+      "toTypes": {
+        "oviIN": 41,
+        "5thsLNv_LNd6": 0,
+        "NPFL1-I": 1,
+        "AstA1": 2,
+        "SIP128m": 2,
+        "AOTU102m": 1,
+        "AVLP703m": 0,
+        "AVLP708m": 2,
+        "ICL010m": 0,
+        "SIP102m": 3,
+        "SMP705m": 5,
+        "SMP709m": 5,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 0,
+        "SMP715m": 3,
+        "aIPg_m2": 2,
+        "aIPg_m4": 4,
+        "pC1_16b": 5
+      },
+      "toDNa02": 0
+    },
+    "AstA1": {
+      "count": 2,
+      "input": 30318,
+      "output": 44425,
+      "pC1": 137,
+      "fruMarked": 8,
+      "toPAM": 18,
+      "toPPL": 5,
+      "toMBON": 3,
+      "strongPre": [
+        [
+          "DNpe053",
+          2871
+        ],
+        [
+          "?",
+          1110
+        ],
+        [
+          "SMP083",
+          597
+        ],
+        [
+          "VES105",
+          530
+        ],
+        [
+          "SMP717m",
+          467
+        ],
+        [
+          "AVLP439",
+          456
+        ],
+        [
+          "ISN",
+          454
+        ],
+        [
+          "AN17A012",
+          444
+        ],
+        [
+          "CB1062",
+          403
+        ],
+        [
+          "SMP273",
+          398
+        ],
+        [
+          "SMP254",
+          379
+        ],
+        [
+          "SMP527",
+          375
+        ],
+        [
+          "AN05B101",
+          368
+        ],
+        [
+          "SMP594",
+          357
+        ],
+        [
+          "CB3578",
+          328
+        ],
+        [
+          "DNp104",
+          298
+        ],
+        [
+          "LAL154",
+          279
+        ],
+        [
+          "GNG514",
+          274
+        ],
+        [
+          "CL110",
+          255
+        ],
+        [
+          "AVLP046",
+          247
+        ],
+        [
+          "SMP272",
+          238
+        ],
+        [
+          "SMP315",
+          224
+        ],
+        [
+          "CB0951",
+          221
+        ],
+        [
+          "SCL002m",
+          207
+        ]
+      ],
+      "strongPost": [
+        [
+          "?",
+          910
+        ],
+        [
+          "CL071_b",
+          598
+        ],
+        [
+          "CL269",
+          482
+        ],
+        [
+          "CL257",
+          479
+        ],
+        [
+          "AVLP210",
+          449
+        ],
+        [
+          "AVLP040",
+          441
+        ],
+        [
+          "CL086_c",
+          441
+        ],
+        [
+          "CL065",
+          439
+        ],
+        [
+          "CL069",
+          413
+        ],
+        [
+          "AVLP521",
+          402
+        ],
+        [
+          "PLP052",
+          402
+        ],
+        [
+          "CL340",
+          398
+        ],
+        [
+          "CB4073",
+          376
+        ],
+        [
+          "AVLP280",
+          372
+        ],
+        [
+          "CL092",
+          371
+        ],
+        [
+          "CL070_b",
+          350
+        ],
+        [
+          "CL074",
+          350
+        ],
+        [
+          "CL090_e",
+          340
+        ],
+        [
+          "CL070_a",
+          336
+        ],
+        [
+          "CL199",
+          329
+        ],
+        [
+          "CL110",
+          308
+        ],
+        [
+          "AVLP176_c",
+          306
+        ],
+        [
+          "CL075_a",
+          271
+        ],
+        [
+          "DNp43",
+          268
+        ]
+      ],
+      "fromTypes": {
+        "oviIN": 17,
+        "5thsLNv_LNd6": 3,
+        "NPFL1-I": 2,
+        "AstA1": 4,
+        "SIP128m": 2,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 21,
+        "ICL010m": 4,
+        "SIP102m": 2,
+        "SMP705m": 6,
+        "SMP709m": 4,
+        "SMP712m": 0,
+        "SMP713m": 1,
+        "SMP714m": 11,
+        "SMP715m": 136,
+        "aIPg_m2": 1,
+        "aIPg_m4": 0,
+        "pC1_16b": 1
+      },
+      "toTypes": {
+        "oviIN": 2,
+        "5thsLNv_LNd6": 0,
+        "NPFL1-I": 18,
+        "AstA1": 4,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 12,
+        "AVLP708m": 38,
+        "ICL010m": 0,
+        "SIP102m": 1,
+        "SMP705m": 3,
+        "SMP709m": 15,
+        "SMP712m": 2,
+        "SMP713m": 1,
+        "SMP714m": 5,
+        "SMP715m": 1,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 1
+      },
+      "toDNa02": 0
+    },
+    "SIP128m": {
+      "count": 5,
+      "input": 4450,
+      "output": 4568,
+      "pC1": 427,
+      "fruMarked": 369,
+      "toPAM": 124,
+      "toPPL": 215,
+      "toMBON": 46,
+      "strongPre": [
+        [
+          "AVLP727m",
+          261
+        ],
+        [
+          "AN05B103",
+          217
+        ],
+        [
+          "AVLP758m",
+          187
+        ],
+        [
+          "pC1_15c",
+          174
+        ],
+        [
+          "SMP723m",
+          149
+        ],
+        [
+          "aSP10A_a",
+          130
+        ],
+        [
+          "AVLP316",
+          125
+        ],
+        [
+          "SIP116m",
+          111
+        ],
+        [
+          "SIP102m",
+          111
+        ],
+        [
+          "AVLP728m",
+          108
+        ],
+        [
+          "MBON09",
+          98
+        ],
+        [
+          "SIP142m",
+          91
+        ],
+        [
+          "AVLP757m",
+          87
+        ],
+        [
+          "MBON12",
+          87
+        ],
+        [
+          "SIP101m",
+          72
+        ],
+        [
+          "SMP709m",
+          70
+        ],
+        [
+          "SMP703m",
+          69
+        ],
+        [
+          "SMP179",
+          64
+        ],
+        [
+          "CL025",
+          61
+        ],
+        [
+          "SMP163",
+          54
+        ],
+        [
+          "SMP084",
+          54
+        ],
+        [
+          "pC1_16a",
+          53
+        ],
+        [
+          "GNG595",
+          48
+        ],
+        [
+          "CRE080_b",
+          44
+        ]
+      ],
+      "strongPost": [
+        [
+          "SMP179",
+          848
+        ],
+        [
+          "SMP114",
+          247
+        ],
+        [
+          "CRE081",
+          214
+        ],
+        [
+          "SMP715m",
+          203
+        ],
+        [
+          "FB4O",
+          159
+        ],
+        [
+          "PPL102",
+          152
+        ],
+        [
+          "CRE100",
+          130
+        ],
+        [
+          "PAM01",
+          94
+        ],
+        [
+          "SMP075",
+          79
+        ],
+        [
+          "CRE050",
+          79
+        ],
+        [
+          "SMP703m",
+          76
+        ],
+        [
+          "FB4K",
+          68
+        ],
+        [
+          "LHCENT5",
+          68
+        ],
+        [
+          "SMP589",
+          63
+        ],
+        [
+          "SMP180",
+          62
+        ],
+        [
+          "SMP714m",
+          62
+        ],
+        [
+          "SMP156",
+          58
+        ],
+        [
+          "SMP105_a",
+          57
+        ],
+        [
+          "SMP196_b",
+          51
+        ],
+        [
+          "SMP178",
+          49
+        ],
+        [
+          "SMP116",
+          47
+        ],
+        [
+          "SLP388",
+          37
+        ],
+        [
+          "SMP132",
+          37
+        ],
+        [
+          "SIP130m",
+          34
+        ]
+      ],
+      "fromTypes": {
+        "oviIN": 2,
+        "5thsLNv_LNd6": 0,
+        "NPFL1-I": 2,
+        "AstA1": 0,
+        "SIP128m": 34,
+        "AOTU102m": 0,
+        "AVLP703m": 19,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 111,
+        "SMP705m": 3,
+        "SMP709m": 70,
+        "SMP712m": 1,
+        "SMP713m": 0,
+        "SMP714m": 4,
+        "SMP715m": 2,
+        "aIPg_m2": 2,
+        "aIPg_m4": 2,
+        "pC1_16b": 36
+      },
+      "toTypes": {
+        "oviIN": 7,
+        "5thsLNv_LNd6": 0,
+        "NPFL1-I": 0,
+        "AstA1": 2,
+        "SIP128m": 34,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 1,
+        "ICL010m": 0,
+        "SIP102m": 11,
+        "SMP705m": 23,
+        "SMP709m": 2,
+        "SMP712m": 0,
+        "SMP713m": 8,
+        "SMP714m": 62,
+        "SMP715m": 203,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 2
+      },
+      "toDNa02": 0
+    },
+    "AOTU102m": {
+      "count": 2,
+      "input": 2241,
+      "output": 1413,
+      "pC1": 33,
+      "fruMarked": 2,
+      "toPAM": 3,
+      "toPPL": 70,
+      "toMBON": 13,
+      "strongPre": [
+        [
+          "LC10a",
+          357
+        ],
+        [
+          "LC10c-2",
+          255
+        ],
+        [
+          "SMP054",
+          96
+        ],
+        [
+          "aIPg_m4",
+          77
+        ],
+        [
+          "CL031",
+          65
+        ],
+        [
+          "SMP155",
+          61
+        ],
+        [
+          "AOTU045",
+          59
+        ],
+        [
+          "SMP455",
+          54
+        ],
+        [
+          "SMP391",
+          48
+        ],
+        [
+          "SMP392",
+          43
+        ],
+        [
+          "CRE037",
+          42
+        ],
+        [
+          "AVLP496",
+          40
+        ],
+        [
+          "CB3250",
+          37
+        ],
+        [
+          "AOTU103m",
+          36
+        ],
+        [
+          "LoVP83",
+          32
+        ],
+        [
+          "CRE086",
+          27
+        ],
+        [
+          "aIPg10",
+          25
+        ],
+        [
+          "AOTU060",
+          24
+        ],
+        [
+          "LC10c-1",
+          23
+        ],
+        [
+          "SMP040",
+          22
+        ],
+        [
+          "SMP394",
+          21
+        ],
+        [
+          "AOTU008",
+          18
+        ],
+        [
+          "LAL130",
+          18
+        ],
+        [
+          "SMP712m",
+          17
+        ]
+      ],
+      "strongPost": [
+        [
+          "CRE028",
+          124
+        ],
+        [
+          "CRE075",
+          88
+        ],
+        [
+          "CRE040",
+          86
+        ],
+        [
+          "CRE026",
+          77
+        ],
+        [
+          "CL236",
+          61
+        ],
+        [
+          "SMP122",
+          56
+        ],
+        [
+          "PPL108",
+          55
+        ],
+        [
+          "CB3052",
+          54
+        ],
+        [
+          "CRE034",
+          52
+        ],
+        [
+          "CRE023",
+          37
+        ],
+        [
+          "CL308",
+          37
+        ],
+        [
+          "CRE004",
+          32
+        ],
+        [
+          "SMP118",
+          31
+        ],
+        [
+          "IB017",
+          29
+        ],
+        [
+          "CRE037",
+          29
+        ],
+        [
+          "SMP139",
+          23
+        ],
+        [
+          "CRE022",
+          23
+        ],
+        [
+          "LAL146",
+          22
+        ],
+        [
+          "CRE039",
+          22
+        ],
+        [
+          "CL303",
+          19
+        ],
+        [
+          "ExR6",
+          17
+        ],
+        [
+          "SMP178",
+          17
+        ],
+        [
+          "CRE035",
+          16
+        ],
+        [
+          "LAL137",
+          15
+        ]
+      ],
+      "fromTypes": {
+        "oviIN": 1,
+        "5thsLNv_LNd6": 0,
+        "NPFL1-I": 1,
+        "AstA1": 0,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 0,
+        "SMP709m": 0,
+        "SMP712m": 17,
+        "SMP713m": 0,
+        "SMP714m": 0,
+        "SMP715m": 0,
+        "aIPg_m2": 4,
+        "aIPg_m4": 77,
+        "pC1_16b": 0
+      },
+      "toTypes": {
+        "oviIN": 1,
+        "5thsLNv_LNd6": 0,
+        "NPFL1-I": 0,
+        "AstA1": 0,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 0,
+        "SMP709m": 0,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 0,
+        "SMP715m": 0,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 0
+      },
+      "toDNa02": 0
+    },
+    "AVLP703m": {
+      "count": 2,
+      "input": 2293,
+      "output": 3089,
+      "pC1": 145,
+      "fruMarked": 117,
+      "toPAM": 55,
+      "toPPL": 6,
+      "toMBON": 19,
+      "strongPre": [
+        [
+          "AVLP727m",
+          211
+        ],
+        [
+          "AVLP748m",
+          174
+        ],
+        [
+          "CRE021",
+          125
+        ],
+        [
+          "AVLP729m",
+          113
+        ],
+        [
+          "AVLP758m",
+          82
+        ],
+        [
+          "AVLP308",
+          75
+        ],
+        [
+          "AN05B062",
+          75
+        ],
+        [
+          "SMP723m",
+          74
+        ],
+        [
+          "GNG121",
+          71
+        ],
+        [
+          "?",
+          69
+        ],
+        [
+          "pC1_15c",
+          69
+        ],
+        [
+          "AVLP728m",
+          53
+        ],
+        [
+          "aSP10A_a",
+          35
+        ],
+        [
+          "oviIN",
+          34
+        ],
+        [
+          "AVLP294",
+          34
+        ],
+        [
+          "SMP446",
+          30
+        ],
+        [
+          "AVLP742m",
+          29
+        ],
+        [
+          "CRE079",
+          26
+        ],
+        [
+          "PVLP034",
+          25
+        ],
+        [
+          "pC1_15b",
+          25
+        ],
+        [
+          "SMP569",
+          25
+        ],
+        [
+          "AVLP709m",
+          24
+        ],
+        [
+          "SCL001m",
+          24
+        ],
+        [
+          "CB0951",
+          20
+        ]
+      ],
+      "strongPost": [
+        [
+          "PVLP016",
+          145
+        ],
+        [
+          "AVLP029",
+          109
+        ],
+        [
+          "aIPg6",
+          101
+        ],
+        [
+          "aIPg8",
+          94
+        ],
+        [
+          "SMP714m",
+          94
+        ],
+        [
+          "SIP024",
+          80
+        ],
+        [
+          "SMP715m",
+          78
+        ],
+        [
+          "aIPg10",
+          76
+        ],
+        [
+          "ICL008m",
+          76
+        ],
+        [
+          "PVLP203m",
+          73
+        ],
+        [
+          "ICL011m",
+          66
+        ],
+        [
+          "DNp46",
+          64
+        ],
+        [
+          "ICL010m",
+          55
+        ],
+        [
+          "ICL012m",
+          54
+        ],
+        [
+          "SMP053",
+          46
+        ],
+        [
+          "CRE039",
+          41
+        ],
+        [
+          "LAL029_b",
+          39
+        ],
+        [
+          "PAM08",
+          38
+        ],
+        [
+          "SMP702m",
+          38
+        ],
+        [
+          "AVLP734m",
+          37
+        ],
+        [
+          "CL344_a",
+          35
+        ],
+        [
+          "AVLP080",
+          31
+        ],
+        [
+          "ICL002m",
+          31
+        ],
+        [
+          "SMP056",
+          29
+        ]
+      ],
+      "fromTypes": {
+        "oviIN": 34,
+        "5thsLNv_LNd6": 0,
+        "NPFL1-I": 0,
+        "AstA1": 12,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 2,
+        "AVLP708m": 1,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 0,
+        "SMP709m": 2,
+        "SMP712m": 0,
+        "SMP713m": 1,
+        "SMP714m": 6,
+        "SMP715m": 1,
+        "aIPg_m2": 1,
+        "aIPg_m4": 1,
+        "pC1_16b": 0
+      },
+      "toTypes": {
+        "oviIN": 1,
+        "5thsLNv_LNd6": 0,
+        "NPFL1-I": 0,
+        "AstA1": 0,
+        "SIP128m": 19,
+        "AOTU102m": 0,
+        "AVLP703m": 2,
+        "AVLP708m": 1,
+        "ICL010m": 55,
+        "SIP102m": 13,
+        "SMP705m": 0,
+        "SMP709m": 1,
+        "SMP712m": 6,
+        "SMP713m": 9,
+        "SMP714m": 94,
+        "SMP715m": 78,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 7
+      },
+      "toDNa02": 0
+    },
+    "AVLP708m": {
+      "count": 2,
+      "input": 6503,
+      "output": 3662,
+      "pC1": 392,
+      "fruMarked": 197,
+      "toPAM": 5,
+      "toPPL": 20,
+      "toMBON": 280,
+      "strongPre": [
+        [
+          "AN07B004",
+          259
+        ],
+        [
+          "AVLP744m",
+          126
+        ],
+        [
+          "SMP702m",
+          118
+        ],
+        [
+          "GNG121",
+          115
+        ],
+        [
+          "PVLP034",
+          115
+        ],
+        [
+          "AVLP733m",
+          110
+        ],
+        [
+          "SMP709m",
+          108
+        ],
+        [
+          "CL010",
+          106
+        ],
+        [
+          "SMP719m",
+          86
+        ],
+        [
+          "CL008",
+          85
+        ],
+        [
+          "AVLP567",
+          85
+        ],
+        [
+          "SMP053",
+          83
+        ],
+        [
+          "pC1_17a",
+          83
+        ],
+        [
+          "SMP056",
+          80
+        ],
+        [
+          "pC1x_c",
+          70
+        ],
+        [
+          "SMP048",
+          70
+        ],
+        [
+          "SIP107m",
+          67
+        ],
+        [
+          "?",
+          64
+        ],
+        [
+          "AVLP370_b",
+          62
+        ],
+        [
+          "SMP157",
+          62
+        ],
+        [
+          "PLP218",
+          62
+        ],
+        [
+          "AVLP742m",
+          60
+        ],
+        [
+          "ANXXX050",
+          53
+        ],
+        [
+          "CL117",
+          48
+        ]
+      ],
+      "strongPost": [
+        [
+          "MBON35",
+          175
+        ],
+        [
+          "oviIN",
+          172
+        ],
+        [
+          "DNpe053",
+          123
+        ],
+        [
+          "SMP064",
+          116
+        ],
+        [
+          "SMP108",
+          114
+        ],
+        [
+          "DNp30",
+          113
+        ],
+        [
+          "MBON32",
+          93
+        ],
+        [
+          "SMP286",
+          91
+        ],
+        [
+          "SMP063",
+          78
+        ],
+        [
+          "SMP092",
+          78
+        ],
+        [
+          "LHAD1g1",
+          70
+        ],
+        [
+          "SMP081",
+          63
+        ],
+        [
+          "SMP383",
+          56
+        ],
+        [
+          "CRE004",
+          55
+        ],
+        [
+          "AVLP370_b",
+          52
+        ],
+        [
+          "SMP065",
+          47
+        ],
+        [
+          "SMP493",
+          42
+        ],
+        [
+          "SIP091",
+          38
+        ],
+        [
+          "DNpe056",
+          38
+        ],
+        [
+          "SMP391",
+          35
+        ],
+        [
+          "SMP177",
+          32
+        ],
+        [
+          "CRE011",
+          30
+        ],
+        [
+          "CRE044",
+          29
+        ],
+        [
+          "CRE040",
+          28
+        ]
+      ],
+      "fromTypes": {
+        "oviIN": 31,
+        "5thsLNv_LNd6": 0,
+        "NPFL1-I": 2,
+        "AstA1": 38,
+        "SIP128m": 1,
+        "AOTU102m": 0,
+        "AVLP703m": 1,
+        "AVLP708m": 4,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 6,
+        "SMP709m": 108,
+        "SMP712m": 0,
+        "SMP713m": 2,
+        "SMP714m": 1,
+        "SMP715m": 1,
+        "aIPg_m2": 4,
+        "aIPg_m4": 2,
+        "pC1_16b": 1
+      },
+      "toTypes": {
+        "oviIN": 172,
+        "5thsLNv_LNd6": 0,
+        "NPFL1-I": 0,
+        "AstA1": 21,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 1,
+        "AVLP708m": 4,
+        "ICL010m": 1,
+        "SIP102m": 1,
+        "SMP705m": 0,
+        "SMP709m": 13,
+        "SMP712m": 9,
+        "SMP713m": 2,
+        "SMP714m": 6,
+        "SMP715m": 6,
+        "aIPg_m2": 0,
+        "aIPg_m4": 3,
+        "pC1_16b": 0
+      },
+      "toDNa02": 0
+    },
+    "ICL010m": {
+      "count": 2,
+      "input": 1772,
+      "output": 1886,
+      "pC1": 139,
+      "fruMarked": 47,
+      "toPAM": 302,
+      "toPPL": 8,
+      "toMBON": 45,
+      "strongPre": [
+        [
+          "AVLP742m",
+          91
+        ],
+        [
+          "AVLP700m",
+          75
+        ],
+        [
+          "CRE021",
+          60
+        ],
+        [
+          "CL062_a2",
+          58
+        ],
+        [
+          "AVLP703m",
+          55
+        ],
+        [
+          "SMP702m",
+          47
+        ],
+        [
+          "CL122_a",
+          46
+        ],
+        [
+          "AVLP704m",
+          46
+        ],
+        [
+          "pC1x_a",
+          43
+        ],
+        [
+          "CB0951",
+          43
+        ],
+        [
+          "GNG525",
+          42
+        ],
+        [
+          "LAL100",
+          31
+        ],
+        [
+          "SMP721m",
+          31
+        ],
+        [
+          "KCg-m",
+          27
+        ],
+        [
+          "SMP093",
+          21
+        ],
+        [
+          "AVLP193",
+          17
+        ],
+        [
+          "CB1062",
+          17
+        ],
+        [
+          "CRE106",
+          16
+        ],
+        [
+          "AVLP732m",
+          16
+        ],
+        [
+          "SMP712m",
+          15
+        ],
+        [
+          "CL176",
+          15
+        ],
+        [
+          "AVLP192_b",
+          14
+        ],
+        [
+          "AVLP527",
+          14
+        ],
+        [
+          "mALD1",
+          13
+        ]
+      ],
+      "strongPost": [
+        [
+          "SMP165",
+          195
+        ],
+        [
+          "PAM08",
+          191
+        ],
+        [
+          "CRE027",
+          109
+        ],
+        [
+          "CRE039",
+          95
+        ],
+        [
+          "SMP377",
+          86
+        ],
+        [
+          "oviIN",
+          70
+        ],
+        [
+          "CRE037",
+          56
+        ],
+        [
+          "DNp70",
+          45
+        ],
+        [
+          "PAM07",
+          44
+        ],
+        [
+          "SMP109",
+          42
+        ],
+        [
+          "CRE059",
+          41
+        ],
+        [
+          "MBON35",
+          38
+        ],
+        [
+          "FB4G",
+          36
+        ],
+        [
+          "SMP089",
+          35
+        ],
+        [
+          "CRE044",
+          34
+        ],
+        [
+          "CB0951",
+          33
+        ],
+        [
+          "PAM01",
+          33
+        ],
+        [
+          "PAM05",
+          25
+        ],
+        [
+          "CRE107",
+          24
+        ],
+        [
+          "SMP116",
+          22
+        ],
+        [
+          "SMP108",
+          20
+        ],
+        [
+          "CL213",
+          17
+        ],
+        [
+          "CRE043_c2",
+          16
+        ],
+        [
+          "SMP160",
+          16
+        ]
+      ],
+      "fromTypes": {
+        "oviIN": 9,
+        "5thsLNv_LNd6": 0,
+        "NPFL1-I": 0,
+        "AstA1": 0,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 55,
+        "AVLP708m": 1,
+        "ICL010m": 0,
+        "SIP102m": 1,
+        "SMP705m": 0,
+        "SMP709m": 2,
+        "SMP712m": 15,
+        "SMP713m": 0,
+        "SMP714m": 3,
+        "SMP715m": 0,
+        "aIPg_m2": 0,
+        "aIPg_m4": 3,
+        "pC1_16b": 1
+      },
+      "toTypes": {
+        "oviIN": 70,
+        "5thsLNv_LNd6": 0,
+        "NPFL1-I": 0,
+        "AstA1": 4,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 5,
+        "SMP705m": 0,
+        "SMP709m": 0,
+        "SMP712m": 1,
+        "SMP713m": 6,
+        "SMP714m": 3,
+        "SMP715m": 1,
+        "aIPg_m2": 0,
+        "aIPg_m4": 1,
+        "pC1_16b": 0
+      },
+      "toDNa02": 0
+    },
+    "SIP102m": {
+      "count": 2,
+      "input": 8604,
+      "output": 10184,
+      "pC1": 1791,
+      "fruMarked": 754,
+      "toPAM": 23,
+      "toPPL": 230,
+      "toMBON": 517,
+      "strongPre": [
+        [
+          "SMP193",
+          730
+        ],
+        [
+          "SMP702m",
+          638
+        ],
+        [
+          "pC1_4a",
+          583
+        ],
+        [
+          "AOTU103m",
+          444
+        ],
+        [
+          "VES202m",
+          289
+        ],
+        [
+          "SMP551",
+          238
+        ],
+        [
+          "SMP418",
+          229
+        ],
+        [
+          "pC1_16a",
+          179
+        ],
+        [
+          "AVLP504",
+          158
+        ],
+        [
+          "aIPg5",
+          156
+        ],
+        [
+          "SMP556",
+          153
+        ],
+        [
+          "SIP025",
+          141
+        ],
+        [
+          "SLP212_c",
+          138
+        ],
+        [
+          "SMP593",
+          132
+        ],
+        [
+          "pC1_4b",
+          131
+        ],
+        [
+          "SIP103m",
+          127
+        ],
+        [
+          "AVLP563",
+          122
+        ],
+        [
+          "pC1_6b",
+          113
+        ],
+        [
+          "SMP555",
+          112
+        ],
+        [
+          "pC1_16b",
+          112
+        ],
+        [
+          "SIP113m",
+          105
+        ],
+        [
+          "VES200m",
+          95
+        ],
+        [
+          "SIP112m",
+          95
+        ],
+        [
+          "oviIN",
+          87
+        ]
+      ],
+      "strongPost": [
+        [
+          "MBON35",
+          477
+        ],
+        [
+          "CRE034",
+          425
+        ],
+        [
+          "CRE074",
+          340
+        ],
+        [
+          "SMP179",
+          331
+        ],
+        [
+          "CRE081",
+          319
+        ],
+        [
+          "SIP121m",
+          312
+        ],
+        [
+          "SIP122m",
+          306
+        ],
+        [
+          "CRE004",
+          254
+        ],
+        [
+          "DNp13",
+          211
+        ],
+        [
+          "SMP383",
+          202
+        ],
+        [
+          "SMP715m",
+          196
+        ],
+        [
+          "SIP104m",
+          196
+        ],
+        [
+          "SMP120",
+          189
+        ],
+        [
+          "SMP386",
+          188
+        ],
+        [
+          "CRE040",
+          174
+        ],
+        [
+          "SMP124",
+          155
+        ],
+        [
+          "SMP705m",
+          147
+        ],
+        [
+          "SMP503",
+          140
+        ],
+        [
+          "PPL102",
+          138
+        ],
+        [
+          "DNg101",
+          131
+        ],
+        [
+          "SMP154",
+          122
+        ],
+        [
+          "SIP128m",
+          111
+        ],
+        [
+          "CRE046",
+          110
+        ],
+        [
+          "SMP175",
+          105
+        ]
+      ],
+      "fromTypes": {
+        "oviIN": 87,
+        "5thsLNv_LNd6": 0,
+        "NPFL1-I": 3,
+        "AstA1": 1,
+        "SIP128m": 11,
+        "AOTU102m": 0,
+        "AVLP703m": 13,
+        "AVLP708m": 1,
+        "ICL010m": 5,
+        "SIP102m": 21,
+        "SMP705m": 4,
+        "SMP709m": 7,
+        "SMP712m": 7,
+        "SMP713m": 0,
+        "SMP714m": 3,
+        "SMP715m": 14,
+        "aIPg_m2": 2,
+        "aIPg_m4": 2,
+        "pC1_16b": 112
+      },
+      "toTypes": {
+        "oviIN": 25,
+        "5thsLNv_LNd6": 0,
+        "NPFL1-I": 0,
+        "AstA1": 2,
+        "SIP128m": 111,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 0,
+        "ICL010m": 1,
+        "SIP102m": 21,
+        "SMP705m": 147,
+        "SMP709m": 6,
+        "SMP712m": 3,
+        "SMP713m": 2,
+        "SMP714m": 11,
+        "SMP715m": 196,
+        "aIPg_m2": 1,
+        "aIPg_m4": 6,
+        "pC1_16b": 8
+      },
+      "toDNa02": 0
+    },
+    "SMP705m": {
+      "count": 8,
+      "input": 7162,
+      "output": 5439,
+      "pC1": 217,
+      "fruMarked": 60,
+      "toPAM": 29,
+      "toPPL": 9,
+      "toMBON": 5,
+      "strongPre": [
+        [
+          "CB1008",
+          379
+        ],
+        [
+          "AOTU103m",
+          377
+        ],
+        [
+          "SMP740",
+          331
+        ],
+        [
+          "SIP100m",
+          265
+        ],
+        [
+          "SMP709m",
+          259
+        ],
+        [
+          "CB2636",
+          208
+        ],
+        [
+          "SMP548",
+          198
+        ],
+        [
+          "AVLP758m",
+          188
+        ],
+        [
+          "CRE027",
+          162
+        ],
+        [
+          "SIP102m",
+          147
+        ],
+        [
+          "CB1026",
+          140
+        ],
+        [
+          "AVLP757m",
+          123
+        ],
+        [
+          "oviIN",
+          105
+        ],
+        [
+          "mAL_m3b",
+          102
+        ],
+        [
+          "mAL_m6",
+          98
+        ],
+        [
+          "FLA003m",
+          98
+        ],
+        [
+          "mAL_m9",
+          91
+        ],
+        [
+          "SLP019",
+          91
+        ],
+        [
+          "PRW001",
+          87
+        ],
+        [
+          "SIP130m",
+          76
+        ],
+        [
+          "DNpe041",
+          72
+        ],
+        [
+          "SMP700m",
+          65
+        ],
+        [
+          "FLA020",
+          63
+        ],
+        [
+          "SMP179",
+          63
+        ]
+      ],
+      "strongPost": [
+        [
+          "?",
+          605
+        ],
+        [
+          "SMP721m",
+          343
+        ],
+        [
+          "SMP418",
+          246
+        ],
+        [
+          "SMP193",
+          217
+        ],
+        [
+          "SMP726m",
+          203
+        ],
+        [
+          "SMP025",
+          186
+        ],
+        [
+          "SMP702m",
+          160
+        ],
+        [
+          "SMP548",
+          160
+        ],
+        [
+          "DNpe041",
+          130
+        ],
+        [
+          "mAL_m6",
+          127
+        ],
+        [
+          "pC1_18a",
+          121
+        ],
+        [
+          "FLA006m",
+          118
+        ],
+        [
+          "SMP286",
+          114
+        ],
+        [
+          "SMP087",
+          102
+        ],
+        [
+          "SMP599",
+          101
+        ],
+        [
+          "SMP551",
+          88
+        ],
+        [
+          "SMP172",
+          81
+        ],
+        [
+          "pC1x_d",
+          78
+        ],
+        [
+          "SMP716m",
+          73
+        ],
+        [
+          "CB1379",
+          72
+        ],
+        [
+          "SMP598",
+          69
+        ],
+        [
+          "SMP171",
+          69
+        ],
+        [
+          "pC1x_c",
+          60
+        ],
+        [
+          "SMP538",
+          55
+        ]
+      ],
+      "fromTypes": {
+        "oviIN": 105,
+        "5thsLNv_LNd6": 0,
+        "NPFL1-I": 5,
+        "AstA1": 3,
+        "SIP128m": 23,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 147,
+        "SMP705m": 18,
+        "SMP709m": 259,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 0,
+        "SMP715m": 0,
+        "aIPg_m2": 1,
+        "aIPg_m4": 5,
+        "pC1_16b": 6
+      },
+      "toTypes": {
+        "oviIN": 1,
+        "5thsLNv_LNd6": 0,
+        "NPFL1-I": 5,
+        "AstA1": 6,
+        "SIP128m": 3,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 6,
+        "ICL010m": 0,
+        "SIP102m": 4,
+        "SMP705m": 18,
+        "SMP709m": 5,
+        "SMP712m": 1,
+        "SMP713m": 0,
+        "SMP714m": 1,
+        "SMP715m": 2,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 26
+      },
+      "toDNa02": 0
+    },
+    "SMP709m": {
+      "count": 2,
+      "input": 10146,
+      "output": 15752,
+      "pC1": 1277,
+      "fruMarked": 945,
+      "toPAM": 92,
+      "toPPL": 213,
+      "toMBON": 175,
+      "strongPre": [
+        [
+          "SMP702m",
+          848
+        ],
+        [
+          "oviIN",
+          372
+        ],
+        [
+          "pC1_17b",
+          319
+        ],
+        [
+          "SMP470",
+          301
+        ],
+        [
+          "SMP593",
+          275
+        ],
+        [
+          "SMP418",
+          254
+        ],
+        [
+          "PRW067",
+          242
+        ],
+        [
+          "pC1x_d",
+          214
+        ],
+        [
+          "LHPD2a2",
+          189
+        ],
+        [
+          "CL030",
+          182
+        ],
+        [
+          "VES092",
+          175
+        ],
+        [
+          "MBON12",
+          174
+        ],
+        [
+          "SMP210",
+          166
+        ],
+        [
+          "SMP372",
+          143
+        ],
+        [
+          "pC1_7b",
+          133
+        ],
+        [
+          "AVLP075",
+          113
+        ],
+        [
+          "SMP549",
+          112
+        ],
+        [
+          "GNG103",
+          105
+        ],
+        [
+          "pC1_16b",
+          101
+        ],
+        [
+          "CL029_b",
+          96
+        ],
+        [
+          "pC1_17a",
+          96
+        ],
+        [
+          "LHPD5b1",
+          90
+        ],
+        [
+          "CL025",
+          90
+        ],
+        [
+          "aIPg_m1",
+          89
+        ]
+      ],
+      "strongPost": [
+        [
+          "AVLP749m",
+          1223
+        ],
+        [
+          "VES092",
+          819
+        ],
+        [
+          "AVLP316",
+          609
+        ],
+        [
+          "aIPg_m4",
+          543
+        ],
+        [
+          "SMP719m",
+          485
+        ],
+        [
+          "oviIN",
+          441
+        ],
+        [
+          "SIP106m",
+          348
+        ],
+        [
+          "CRE039",
+          315
+        ],
+        [
+          "SIP091",
+          261
+        ],
+        [
+          "SMP705m",
+          259
+        ],
+        [
+          "SMP556",
+          226
+        ],
+        [
+          "SIP135m",
+          226
+        ],
+        [
+          "aIPg10",
+          223
+        ],
+        [
+          "AVLP714m",
+          206
+        ],
+        [
+          "DNpe034",
+          199
+        ],
+        [
+          "DNpe042",
+          189
+        ],
+        [
+          "SMP555",
+          187
+        ],
+        [
+          "pC1_10b",
+          176
+        ],
+        [
+          "VES067",
+          172
+        ],
+        [
+          "AVLP717m",
+          171
+        ],
+        [
+          "SMP105_a",
+          169
+        ],
+        [
+          "PPL108",
+          157
+        ],
+        [
+          "SMP604",
+          151
+        ],
+        [
+          "?",
+          143
+        ]
+      ],
+      "fromTypes": {
+        "oviIN": 372,
+        "5thsLNv_LNd6": 0,
+        "NPFL1-I": 5,
+        "AstA1": 15,
+        "SIP128m": 2,
+        "AOTU102m": 0,
+        "AVLP703m": 1,
+        "AVLP708m": 13,
+        "ICL010m": 0,
+        "SIP102m": 6,
+        "SMP705m": 5,
+        "SMP709m": 84,
+        "SMP712m": 0,
+        "SMP713m": 2,
+        "SMP714m": 5,
+        "SMP715m": 8,
+        "aIPg_m2": 2,
+        "aIPg_m4": 23,
+        "pC1_16b": 101
+      },
+      "toTypes": {
+        "oviIN": 441,
+        "5thsLNv_LNd6": 0,
+        "NPFL1-I": 3,
+        "AstA1": 4,
+        "SIP128m": 70,
+        "AOTU102m": 0,
+        "AVLP703m": 2,
+        "AVLP708m": 108,
+        "ICL010m": 2,
+        "SIP102m": 7,
+        "SMP705m": 259,
+        "SMP709m": 84,
+        "SMP712m": 4,
+        "SMP713m": 21,
+        "SMP714m": 27,
+        "SMP715m": 5,
+        "aIPg_m2": 4,
+        "aIPg_m4": 543,
+        "pC1_16b": 2
+      },
+      "toDNa02": 0
+    },
+    "SMP712m": {
+      "count": 2,
+      "input": 2258,
+      "output": 1858,
+      "pC1": 335,
+      "fruMarked": 42,
+      "toPAM": 300,
+      "toPPL": 5,
+      "toMBON": 4,
+      "strongPre": [
+        [
+          "LAL100",
+          190
+        ],
+        [
+          "SMP721m",
+          120
+        ],
+        [
+          "pC1x_b",
+          116
+        ],
+        [
+          "SMP702m",
+          101
+        ],
+        [
+          "AVLP717m",
+          84
+        ],
+        [
+          "GNG525",
+          80
+        ],
+        [
+          "MBON30",
+          72
+        ],
+        [
+          "pC1x_a",
+          68
+        ],
+        [
+          "pC1x_d",
+          43
+        ],
+        [
+          "CL176",
+          35
+        ],
+        [
+          "CL122_a",
+          32
+        ],
+        [
+          "CL062_a2",
+          30
+        ],
+        [
+          "KCg-m",
+          27
+        ],
+        [
+          "AVLP700m",
+          26
+        ],
+        [
+          "CB1456",
+          24
+        ],
+        [
+          "pC1_18b",
+          23
+        ],
+        [
+          "AVLP704m",
+          23
+        ],
+        [
+          "CRE021",
+          22
+        ],
+        [
+          "CL248",
+          22
+        ],
+        [
+          "AVLP193",
+          22
+        ],
+        [
+          "SMP093",
+          21
+        ],
+        [
+          "SAD075",
+          20
+        ],
+        [
+          "pC1_15a",
+          20
+        ],
+        [
+          "pC1x_c",
+          18
+        ]
+      ],
+      "strongPost": [
+        [
+          "PAM08",
+          232
+        ],
+        [
+          "SMP456",
+          111
+        ],
+        [
+          "CRE037",
+          84
+        ],
+        [
+          "SMP165",
+          77
+        ],
+        [
+          "FC2B",
+          75
+        ],
+        [
+          "FB4G",
+          51
+        ],
+        [
+          "SMP450",
+          50
+        ],
+        [
+          "PAM07",
+          49
+        ],
+        [
+          "CRE049",
+          43
+        ],
+        [
+          "FB4K",
+          40
+        ],
+        [
+          "FC2A",
+          37
+        ],
+        [
+          "CRE039",
+          36
+        ],
+        [
+          "SMP160",
+          32
+        ],
+        [
+          "LAL177",
+          31
+        ],
+        [
+          "FB5W_a",
+          29
+        ],
+        [
+          "SMP377",
+          25
+        ],
+        [
+          "CRE059",
+          23
+        ],
+        [
+          "SMP147",
+          19
+        ],
+        [
+          "AOTU102m",
+          17
+        ],
+        [
+          "FB4J",
+          16
+        ],
+        [
+          "ICL010m",
+          15
+        ],
+        [
+          "PAM01",
+          15
+        ],
+        [
+          "CL213",
+          15
+        ],
+        [
+          "CRE022",
+          14
+        ]
+      ],
+      "fromTypes": {
+        "oviIN": 3,
+        "5thsLNv_LNd6": 0,
+        "NPFL1-I": 0,
+        "AstA1": 2,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 6,
+        "AVLP708m": 9,
+        "ICL010m": 1,
+        "SIP102m": 3,
+        "SMP705m": 1,
+        "SMP709m": 4,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 1,
+        "SMP715m": 4,
+        "aIPg_m2": 5,
+        "aIPg_m4": 0,
+        "pC1_16b": 0
+      },
+      "toTypes": {
+        "oviIN": 3,
+        "5thsLNv_LNd6": 0,
+        "NPFL1-I": 0,
+        "AstA1": 0,
+        "SIP128m": 1,
+        "AOTU102m": 17,
+        "AVLP703m": 0,
+        "AVLP708m": 0,
+        "ICL010m": 15,
+        "SIP102m": 7,
+        "SMP705m": 0,
+        "SMP709m": 0,
+        "SMP712m": 0,
+        "SMP713m": 9,
+        "SMP714m": 12,
+        "SMP715m": 1,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 1
+      },
+      "toDNa02": 0
+    },
+    "SMP713m": {
+      "count": 3,
+      "input": 4180,
+      "output": 2770,
+      "pC1": 327,
+      "fruMarked": 14,
+      "toPAM": 2,
+      "toPPL": 1,
+      "toMBON": 20,
+      "strongPre": [
+        [
+          "CL029_a",
+          373
+        ],
+        [
+          "pC1x_c",
+          258
+        ],
+        [
+          "GNG304",
+          127
+        ],
+        [
+          "SMP728m",
+          125
+        ],
+        [
+          "SMP273",
+          121
+        ],
+        [
+          "CL029_b",
+          115
+        ],
+        [
+          "LAL045",
+          111
+        ],
+        [
+          "AVLP742m",
+          90
+        ],
+        [
+          "GNG291",
+          89
+        ],
+        [
+          "SMP162",
+          79
+        ],
+        [
+          "CRE022",
+          75
+        ],
+        [
+          "SMP550",
+          70
+        ],
+        [
+          "LAL185",
+          60
+        ],
+        [
+          "SMP598",
+          57
+        ],
+        [
+          "PLP162",
+          54
+        ],
+        [
+          "SMP729m",
+          53
+        ],
+        [
+          "LAL001",
+          50
+        ],
+        [
+          "VES017",
+          45
+        ],
+        [
+          "SMP470",
+          44
+        ],
+        [
+          "pC1x_d",
+          39
+        ],
+        [
+          "CRE004",
+          37
+        ],
+        [
+          "SMP040",
+          36
+        ],
+        [
+          "CL129",
+          35
+        ],
+        [
+          "LAL129",
+          33
+        ]
+      ],
+      "strongPost": [
+        [
+          "SMP052",
+          280
+        ],
+        [
+          "SMP056",
+          128
+        ],
+        [
+          "DNp27",
+          98
+        ],
+        [
+          "CL344_a",
+          77
+        ],
+        [
+          "DNp14",
+          76
+        ],
+        [
+          "IB007",
+          74
+        ],
+        [
+          "CRE006",
+          74
+        ],
+        [
+          "pC1_17a",
+          69
+        ],
+        [
+          "SMP321_a",
+          67
+        ],
+        [
+          "LAL001",
+          65
+        ],
+        [
+          "CRE044",
+          65
+        ],
+        [
+          "pC1_17b",
+          63
+        ],
+        [
+          "IB064",
+          53
+        ],
+        [
+          "CB0429",
+          50
+        ],
+        [
+          "CRE022",
+          45
+        ],
+        [
+          "SMP051",
+          45
+        ],
+        [
+          "CL344_b",
+          41
+        ],
+        [
+          "SMP492",
+          39
+        ],
+        [
+          "CRE007",
+          35
+        ],
+        [
+          "IB065",
+          33
+        ],
+        [
+          "SMP092",
+          32
+        ],
+        [
+          "MeVC2",
+          29
+        ],
+        [
+          "CRE043_a1",
+          29
+        ],
+        [
+          "IB092",
+          27
+        ]
+      ],
+      "fromTypes": {
+        "oviIN": 6,
+        "5thsLNv_LNd6": 0,
+        "NPFL1-I": 0,
+        "AstA1": 1,
+        "SIP128m": 8,
+        "AOTU102m": 0,
+        "AVLP703m": 9,
+        "AVLP708m": 2,
+        "ICL010m": 6,
+        "SIP102m": 2,
+        "SMP705m": 0,
+        "SMP709m": 21,
+        "SMP712m": 9,
+        "SMP713m": 10,
+        "SMP714m": 14,
+        "SMP715m": 3,
+        "aIPg_m2": 0,
+        "aIPg_m4": 2,
+        "pC1_16b": 1
+      },
+      "toTypes": {
+        "oviIN": 4,
+        "5thsLNv_LNd6": 0,
+        "NPFL1-I": 0,
+        "AstA1": 1,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 1,
+        "AVLP708m": 2,
+        "ICL010m": 0,
+        "SIP102m": 0,
+        "SMP705m": 0,
+        "SMP709m": 2,
+        "SMP712m": 0,
+        "SMP713m": 10,
+        "SMP714m": 25,
+        "SMP715m": 6,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 2
+      },
+      "toDNa02": 0
+    },
+    "SMP714m": {
+      "count": 6,
+      "input": 8913,
+      "output": 5382,
+      "pC1": 506,
+      "fruMarked": 174,
+      "toPAM": 27,
+      "toPPL": 17,
+      "toMBON": 101,
+      "strongPre": [
+        [
+          "GNG304",
+          339
+        ],
+        [
+          "CRE048",
+          290
+        ],
+        [
+          "CRE021",
+          269
+        ],
+        [
+          "AVLP742m",
+          257
+        ],
+        [
+          "SMP273",
+          244
+        ],
+        [
+          "LHPV7c1",
+          240
+        ],
+        [
+          "MBON01",
+          235
+        ],
+        [
+          "SMP723m",
+          232
+        ],
+        [
+          "pC1x_c",
+          212
+        ],
+        [
+          "LAL185",
+          189
+        ],
+        [
+          "MBON12",
+          168
+        ],
+        [
+          "LAL198",
+          166
+        ],
+        [
+          "CL029_a",
+          162
+        ],
+        [
+          "?",
+          161
+        ],
+        [
+          "SMP381_a",
+          135
+        ],
+        [
+          "SCL001m",
+          114
+        ],
+        [
+          "LAL045",
+          105
+        ],
+        [
+          "SMP446",
+          101
+        ],
+        [
+          "GNG291",
+          99
+        ],
+        [
+          "AVLP703m",
+          94
+        ],
+        [
+          "pC1_15c",
+          94
+        ],
+        [
+          "SMP470",
+          91
+        ],
+        [
+          "SAD075",
+          86
+        ],
+        [
+          "SMP556",
+          83
+        ]
+      ],
+      "strongPost": [
+        [
+          "AVLP714m",
+          294
+        ],
+        [
+          "CL344_a",
+          248
+        ],
+        [
+          "SMP493",
+          147
+        ],
+        [
+          "SMP052",
+          144
+        ],
+        [
+          "SCL001m",
+          125
+        ],
+        [
+          "FB4Y",
+          117
+        ],
+        [
+          "SMP056",
+          107
+        ],
+        [
+          "PVLP016",
+          99
+        ],
+        [
+          "CL344_b",
+          88
+        ],
+        [
+          "CRE022",
+          78
+        ],
+        [
+          "AVLP710m",
+          72
+        ],
+        [
+          "SMP377",
+          71
+        ],
+        [
+          "CRE042",
+          66
+        ],
+        [
+          "CRE005",
+          63
+        ],
+        [
+          "CRE107",
+          62
+        ],
+        [
+          "CRE043_a2",
+          62
+        ],
+        [
+          "SIP118m",
+          60
+        ],
+        [
+          "CRE006",
+          56
+        ],
+        [
+          "SMP055",
+          56
+        ],
+        [
+          "MBON35",
+          54
+        ],
+        [
+          "AVLP491",
+          53
+        ],
+        [
+          "CRE007",
+          52
+        ],
+        [
+          "CRE043_a1",
+          49
+        ],
+        [
+          "DNp68",
+          48
+        ]
+      ],
+      "fromTypes": {
+        "oviIN": 22,
+        "5thsLNv_LNd6": 0,
+        "NPFL1-I": 0,
+        "AstA1": 5,
+        "SIP128m": 62,
+        "AOTU102m": 0,
+        "AVLP703m": 94,
+        "AVLP708m": 6,
+        "ICL010m": 3,
+        "SIP102m": 11,
+        "SMP705m": 1,
+        "SMP709m": 27,
+        "SMP712m": 12,
+        "SMP713m": 25,
+        "SMP714m": 37,
+        "SMP715m": 20,
+        "aIPg_m2": 2,
+        "aIPg_m4": 2,
+        "pC1_16b": 2
+      },
+      "toTypes": {
+        "oviIN": 32,
+        "5thsLNv_LNd6": 0,
+        "NPFL1-I": 2,
+        "AstA1": 11,
+        "SIP128m": 4,
+        "AOTU102m": 0,
+        "AVLP703m": 6,
+        "AVLP708m": 1,
+        "ICL010m": 3,
+        "SIP102m": 3,
+        "SMP705m": 0,
+        "SMP709m": 5,
+        "SMP712m": 1,
+        "SMP713m": 14,
+        "SMP714m": 37,
+        "SMP715m": 24,
+        "aIPg_m2": 1,
+        "aIPg_m4": 0,
+        "pC1_16b": 3
+      },
+      "toDNa02": 0
+    },
+    "SMP715m": {
+      "count": 4,
+      "input": 5531,
+      "output": 4062,
+      "pC1": 138,
+      "fruMarked": 85,
+      "toPAM": 29,
+      "toPPL": 19,
+      "toMBON": 19,
+      "strongPre": [
+        [
+          "AVLP742m",
+          301
+        ],
+        [
+          "SMP723m",
+          223
+        ],
+        [
+          "SIP128m",
+          203
+        ],
+        [
+          "SIP102m",
+          196
+        ],
+        [
+          "SMP550",
+          176
+        ],
+        [
+          "SIP130m",
+          121
+        ],
+        [
+          "SMP179",
+          114
+        ],
+        [
+          "CL251",
+          109
+        ],
+        [
+          "SIP076",
+          100
+        ],
+        [
+          "GNG304",
+          98
+        ],
+        [
+          "SMP132",
+          97
+        ],
+        [
+          "SIP066",
+          92
+        ],
+        [
+          "SMP476",
+          89
+        ],
+        [
+          "CRE021",
+          86
+        ],
+        [
+          "LAL185",
+          82
+        ],
+        [
+          "AVLP703m",
+          78
+        ],
+        [
+          "SLP004",
+          74
+        ],
+        [
+          "CRE065",
+          68
+        ],
+        [
+          "SMP744",
+          67
+        ],
+        [
+          "CB2706",
+          67
+        ],
+        [
+          "SMP703m",
+          62
+        ],
+        [
+          "LAL198",
+          56
+        ],
+        [
+          "SIP070",
+          53
+        ],
+        [
+          "SMP569",
+          49
+        ]
+      ],
+      "strongPost": [
+        [
+          "LHCENT10",
+          295
+        ],
+        [
+          "SCL001m",
+          152
+        ],
+        [
+          "AstA1",
+          136
+        ],
+        [
+          "AVLP710m",
+          123
+        ],
+        [
+          "LHAV6h1",
+          93
+        ],
+        [
+          "SMP052",
+          92
+        ],
+        [
+          "SLP396",
+          87
+        ],
+        [
+          "?",
+          76
+        ],
+        [
+          "SMP334",
+          65
+        ],
+        [
+          "SLP421",
+          62
+        ],
+        [
+          "CRE043_b",
+          60
+        ],
+        [
+          "pC1x_a",
+          59
+        ],
+        [
+          "SLP229",
+          55
+        ],
+        [
+          "aMe24",
+          52
+        ],
+        [
+          "AVLP491",
+          51
+        ],
+        [
+          "SLP012",
+          50
+        ],
+        [
+          "SLP388",
+          45
+        ],
+        [
+          "SMP493",
+          43
+        ],
+        [
+          "LHCENT9",
+          42
+        ],
+        [
+          "SMP026",
+          42
+        ],
+        [
+          "SLP017",
+          42
+        ],
+        [
+          "pC1x_d",
+          41
+        ],
+        [
+          "CRE043_a2",
+          39
+        ],
+        [
+          "CL344_b",
+          37
+        ]
+      ],
+      "fromTypes": {
+        "oviIN": 6,
+        "5thsLNv_LNd6": 0,
+        "NPFL1-I": 3,
+        "AstA1": 1,
+        "SIP128m": 203,
+        "AOTU102m": 0,
+        "AVLP703m": 78,
+        "AVLP708m": 6,
+        "ICL010m": 1,
+        "SIP102m": 196,
+        "SMP705m": 2,
+        "SMP709m": 5,
+        "SMP712m": 1,
+        "SMP713m": 6,
+        "SMP714m": 24,
+        "SMP715m": 29,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 15
+      },
+      "toTypes": {
+        "oviIN": 1,
+        "5thsLNv_LNd6": 0,
+        "NPFL1-I": 1,
+        "AstA1": 136,
+        "SIP128m": 2,
+        "AOTU102m": 0,
+        "AVLP703m": 1,
+        "AVLP708m": 1,
+        "ICL010m": 0,
+        "SIP102m": 14,
+        "SMP705m": 0,
+        "SMP709m": 8,
+        "SMP712m": 4,
+        "SMP713m": 3,
+        "SMP714m": 20,
+        "SMP715m": 29,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 1
+      },
+      "toDNa02": 0
+    },
+    "aIPg_m2": {
+      "count": 4,
+      "input": 7153,
+      "output": 9459,
+      "pC1": 1068,
+      "fruMarked": 266,
+      "toPAM": 63,
+      "toPPL": 216,
+      "toMBON": 209,
+      "strongPre": [
+        [
+          "CRE039",
+          617
+        ],
+        [
+          "pC1_9a",
+          325
+        ],
+        [
+          "AVLP746m",
+          287
+        ],
+        [
+          "VES022",
+          272
+        ],
+        [
+          "CRE034",
+          179
+        ],
+        [
+          "pC1_9b",
+          165
+        ],
+        [
+          "CB3684",
+          157
+        ],
+        [
+          "CB2143",
+          148
+        ],
+        [
+          "AVLP715m",
+          135
+        ],
+        [
+          "pC1_13c",
+          119
+        ],
+        [
+          "OA-VUMa8",
+          110
+        ],
+        [
+          "AVLP557",
+          99
+        ],
+        [
+          "OA-VUMa1",
+          97
+        ],
+        [
+          "SMP143",
+          93
+        ],
+        [
+          "AVLP297",
+          89
+        ],
+        [
+          "SIP106m",
+          88
+        ],
+        [
+          "AVLP734m",
+          88
+        ],
+        [
+          "AVLP711m",
+          82
+        ],
+        [
+          "CB0951",
+          82
+        ],
+        [
+          "CB0391",
+          77
+        ],
+        [
+          "AVLP296_b",
+          76
+        ],
+        [
+          "PVLP070",
+          75
+        ],
+        [
+          "SMP702m",
+          73
+        ],
+        [
+          "pC1_3a",
+          72
+        ]
+      ],
+      "strongPost": [
+        [
+          "AVLP016",
+          416
+        ],
+        [
+          "CL053",
+          368
+        ],
+        [
+          "AVLP076",
+          344
+        ],
+        [
+          "PVLP114",
+          301
+        ],
+        [
+          "PVLP016",
+          248
+        ],
+        [
+          "CRE022",
+          229
+        ],
+        [
+          "SMP054",
+          229
+        ],
+        [
+          "PVLP137",
+          194
+        ],
+        [
+          "SMP148",
+          182
+        ],
+        [
+          "CRE012",
+          162
+        ],
+        [
+          "LoVC1",
+          158
+        ],
+        [
+          "MBON31",
+          142
+        ],
+        [
+          "AVLP449",
+          141
+        ],
+        [
+          "SIP024",
+          138
+        ],
+        [
+          "PPL108",
+          136
+        ],
+        [
+          "PLP019",
+          120
+        ],
+        [
+          "SMP156",
+          115
+        ],
+        [
+          "DNp68",
+          112
+        ],
+        [
+          "CL213",
+          112
+        ],
+        [
+          "CRE021",
+          102
+        ],
+        [
+          "DNpe053",
+          101
+        ],
+        [
+          "SMP469",
+          100
+        ],
+        [
+          "FB5A",
+          98
+        ],
+        [
+          "CRE028",
+          95
+        ]
+      ],
+      "fromTypes": {
+        "oviIN": 6,
+        "5thsLNv_LNd6": 0,
+        "NPFL1-I": 2,
+        "AstA1": 0,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 1,
+        "SMP705m": 0,
+        "SMP709m": 4,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 1,
+        "SMP715m": 0,
+        "aIPg_m2": 14,
+        "aIPg_m4": 7,
+        "pC1_16b": 2
+      },
+      "toTypes": {
+        "oviIN": 6,
+        "5thsLNv_LNd6": 0,
+        "NPFL1-I": 0,
+        "AstA1": 1,
+        "SIP128m": 2,
+        "AOTU102m": 4,
+        "AVLP703m": 1,
+        "AVLP708m": 4,
+        "ICL010m": 0,
+        "SIP102m": 2,
+        "SMP705m": 1,
+        "SMP709m": 2,
+        "SMP712m": 5,
+        "SMP713m": 0,
+        "SMP714m": 2,
+        "SMP715m": 0,
+        "aIPg_m2": 14,
+        "aIPg_m4": 6,
+        "pC1_16b": 0
+      },
+      "toDNa02": 0
+    },
+    "aIPg_m4": {
+      "count": 2,
+      "input": 12610,
+      "output": 7158,
+      "pC1": 1852,
+      "fruMarked": 580,
+      "toPAM": 109,
+      "toPPL": 14,
+      "toMBON": 76,
+      "strongPre": [
+        [
+          "SMP709m",
+          543
+        ],
+        [
+          "SMP702m",
+          538
+        ],
+        [
+          "AVLP490",
+          476
+        ],
+        [
+          "mAL_m2b",
+          353
+        ],
+        [
+          "AVLP527",
+          339
+        ],
+        [
+          "PLVP059",
+          266
+        ],
+        [
+          "pC1_11b",
+          254
+        ],
+        [
+          "LH004m",
+          221
+        ],
+        [
+          "CB1185",
+          217
+        ],
+        [
+          "pC1_10d",
+          216
+        ],
+        [
+          "pC1_4a",
+          209
+        ],
+        [
+          "?",
+          209
+        ],
+        [
+          "AN09B004",
+          204
+        ],
+        [
+          "AVLP251",
+          204
+        ],
+        [
+          "AVLP296_b",
+          202
+        ],
+        [
+          "AVLP524_b",
+          199
+        ],
+        [
+          "SIP106m",
+          193
+        ],
+        [
+          "AVLP712m",
+          168
+        ],
+        [
+          "pC1_11a",
+          166
+        ],
+        [
+          "AVLP016",
+          158
+        ],
+        [
+          "AVLP298",
+          158
+        ],
+        [
+          "AVLP296_a",
+          142
+        ],
+        [
+          "AVLP711m",
+          137
+        ],
+        [
+          "LH002m",
+          127
+        ]
+      ],
+      "strongPost": [
+        [
+          "PVLP016",
+          466
+        ],
+        [
+          "SMP054",
+          398
+        ],
+        [
+          "AVLP016",
+          339
+        ],
+        [
+          "SMP148",
+          309
+        ],
+        [
+          "CRE022",
+          295
+        ],
+        [
+          "AOTU101m",
+          172
+        ],
+        [
+          "LoVC1",
+          162
+        ],
+        [
+          "SMP081",
+          157
+        ],
+        [
+          "SMP156",
+          152
+        ],
+        [
+          "SMP109",
+          144
+        ],
+        [
+          "DNpe053",
+          143
+        ],
+        [
+          "SIP017",
+          134
+        ],
+        [
+          "oviIN",
+          122
+        ],
+        [
+          "SMP055",
+          121
+        ],
+        [
+          "CRE045",
+          119
+        ],
+        [
+          "DNp68",
+          112
+        ],
+        [
+          "DNpe034",
+          98
+        ],
+        [
+          "AOTU008",
+          89
+        ],
+        [
+          "LAL025",
+          81
+        ],
+        [
+          "AOTU102m",
+          77
+        ],
+        [
+          "SIP020_a",
+          62
+        ],
+        [
+          "SIP024",
+          61
+        ],
+        [
+          "DNp27",
+          55
+        ],
+        [
+          "MBON32",
+          51
+        ]
+      ],
+      "fromTypes": {
+        "oviIN": 18,
+        "5thsLNv_LNd6": 0,
+        "NPFL1-I": 4,
+        "AstA1": 0,
+        "SIP128m": 0,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 3,
+        "ICL010m": 1,
+        "SIP102m": 6,
+        "SMP705m": 0,
+        "SMP709m": 543,
+        "SMP712m": 0,
+        "SMP713m": 0,
+        "SMP714m": 0,
+        "SMP715m": 0,
+        "aIPg_m2": 6,
+        "aIPg_m4": 0,
+        "pC1_16b": 43
+      },
+      "toTypes": {
+        "oviIN": 122,
+        "5thsLNv_LNd6": 0,
+        "NPFL1-I": 2,
+        "AstA1": 0,
+        "SIP128m": 2,
+        "AOTU102m": 77,
+        "AVLP703m": 1,
+        "AVLP708m": 2,
+        "ICL010m": 3,
+        "SIP102m": 2,
+        "SMP705m": 5,
+        "SMP709m": 23,
+        "SMP712m": 0,
+        "SMP713m": 2,
+        "SMP714m": 2,
+        "SMP715m": 0,
+        "aIPg_m2": 7,
+        "aIPg_m4": 0,
+        "pC1_16b": 0
+      },
+      "toDNa02": 0
+    },
+    "pC1_16b": {
+      "count": 8,
+      "input": 9116,
+      "output": 9262,
+      "pC1": 742,
+      "fruMarked": 421,
+      "toPAM": 12,
+      "toPPL": 6,
+      "toMBON": 98,
+      "strongPre": [
+        [
+          "SMP550",
+          771
+        ],
+        [
+          "AN08B084",
+          448
+        ],
+        [
+          "SIP117m",
+          404
+        ],
+        [
+          "ANXXX116",
+          360
+        ],
+        [
+          "PVLP205m",
+          330
+        ],
+        [
+          "LH003m",
+          312
+        ],
+        [
+          "AVLP753m",
+          243
+        ],
+        [
+          "SMP453",
+          193
+        ],
+        [
+          "FLA006m",
+          179
+        ],
+        [
+          "SLP388",
+          177
+        ],
+        [
+          "CB4091",
+          169
+        ],
+        [
+          "mAL_m3c",
+          161
+        ],
+        [
+          "SMP551",
+          136
+        ],
+        [
+          "SMP172",
+          125
+        ],
+        [
+          "FLA003m",
+          122
+        ],
+        [
+          "AVLP742m",
+          121
+        ],
+        [
+          "oviIN",
+          115
+        ],
+        [
+          "LH006m",
+          105
+        ],
+        [
+          "SMP286",
+          104
+        ],
+        [
+          "SMP193",
+          102
+        ],
+        [
+          "SMP548",
+          94
+        ],
+        [
+          "pC1_12a",
+          92
+        ],
+        [
+          "CL144",
+          91
+        ],
+        [
+          "pC1_12b",
+          85
+        ]
+      ],
+      "strongPost": [
+        [
+          "SIP107m",
+          645
+        ],
+        [
+          "SIP122m",
+          487
+        ],
+        [
+          "SIP121m",
+          454
+        ],
+        [
+          "AVLP715m",
+          415
+        ],
+        [
+          "pC1_18b",
+          403
+        ],
+        [
+          "pC1_4a",
+          361
+        ],
+        [
+          "AVLP753m",
+          331
+        ],
+        [
+          "SIP141m",
+          318
+        ],
+        [
+          "aSP22",
+          278
+        ],
+        [
+          "SIP143m",
+          238
+        ],
+        [
+          "SIP104m",
+          231
+        ],
+        [
+          "SIP133m",
+          144
+        ],
+        [
+          "AVLP711m",
+          137
+        ],
+        [
+          "DNp36",
+          114
+        ],
+        [
+          "SIP102m",
+          112
+        ],
+        [
+          "SIP119m",
+          103
+        ],
+        [
+          "SMP709m",
+          101
+        ],
+        [
+          "AOTU012",
+          99
+        ],
+        [
+          "AVLP749m",
+          93
+        ],
+        [
+          "MBON01",
+          91
+        ],
+        [
+          "SMP193",
+          86
+        ],
+        [
+          "SMP548",
+          84
+        ],
+        [
+          "AVLP717m",
+          84
+        ],
+        [
+          "SIP106m",
+          81
+        ]
+      ],
+      "fromTypes": {
+        "oviIN": 115,
+        "5thsLNv_LNd6": 0,
+        "NPFL1-I": 5,
+        "AstA1": 1,
+        "SIP128m": 2,
+        "AOTU102m": 0,
+        "AVLP703m": 7,
+        "AVLP708m": 0,
+        "ICL010m": 0,
+        "SIP102m": 8,
+        "SMP705m": 26,
+        "SMP709m": 2,
+        "SMP712m": 1,
+        "SMP713m": 2,
+        "SMP714m": 3,
+        "SMP715m": 1,
+        "aIPg_m2": 0,
+        "aIPg_m4": 0,
+        "pC1_16b": 52
+      },
+      "toTypes": {
+        "oviIN": 5,
+        "5thsLNv_LNd6": 0,
+        "NPFL1-I": 3,
+        "AstA1": 1,
+        "SIP128m": 36,
+        "AOTU102m": 0,
+        "AVLP703m": 0,
+        "AVLP708m": 1,
+        "ICL010m": 1,
+        "SIP102m": 112,
+        "SMP705m": 6,
+        "SMP709m": 101,
+        "SMP712m": 0,
+        "SMP713m": 1,
+        "SMP714m": 2,
+        "SMP715m": 15,
+        "aIPg_m2": 2,
+        "aIPg_m4": 43,
+        "pC1_16b": 52
+      },
+      "toDNa02": 0
+    }
+  }
+}

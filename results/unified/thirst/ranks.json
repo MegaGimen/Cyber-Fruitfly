@@ -1,0 +1,3847 @@
+[
+  {
+    "type": "SMP712m",
+    "n": 2,
+    "median": 0.21608637,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "fru_high": 2
+    },
+    "nt": {
+      "unclear": 2
+    }
+  },
+  {
+    "type": "SIP102m",
+    "n": 2,
+    "median": 0.1857937,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "fru_low": 2
+    },
+    "nt": {
+      "glutamate": 2
+    }
+  },
+  {
+    "type": "SMP709m",
+    "n": 2,
+    "median": 0.13929308,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "-": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "SMP713m",
+    "n": 3,
+    "median": 0.09120309,
+    "sides": {
+      "R": 2,
+      "L": 1
+    },
+    "fru": {
+      "fru_high": 3
+    },
+    "nt": {
+      "acetylcholine": 3
+    }
+  },
+  {
+    "type": "SMP714m",
+    "n": 6,
+    "median": 0.07383475,
+    "sides": {
+      "L": 3,
+      "R": 3
+    },
+    "fru": {
+      "fru_high": 6
+    },
+    "nt": {
+      "acetylcholine": 6
+    }
+  },
+  {
+    "type": "AVLP708m",
+    "n": 2,
+    "median": 0.06966795,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "-": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "SMP715m",
+    "n": 4,
+    "median": 0.05484354,
+    "sides": {
+      "L": 2,
+      "R": 2
+    },
+    "fru": {
+      "fru_high": 4
+    },
+    "nt": {
+      "acetylcholine": 4
+    }
+  },
+  {
+    "type": "AVLP703m",
+    "n": 2,
+    "median": 0.04998688,
+    "sides": {
+      "L": 1,
+      "R": 1
+    },
+    "fru": {
+      "-": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "SMP705m",
+    "n": 8,
+    "median": 0.04297641,
+    "sides": {
+      "L": 4,
+      "R": 4
+    },
+    "fru": {
+      "fru_high": 8
+    },
+    "nt": {
+      "glutamate": 8
+    }
+  },
+  {
+    "type": "pC1_16b",
+    "n": 8,
+    "median": 0.04013989,
+    "sides": {
+      "R": 4,
+      "L": 4
+    },
+    "fru": {
+      "coexpress_high": 8
+    },
+    "nt": {
+      "acetylcholine": 8
+    }
+  },
+  {
+    "type": "SIP132m",
+    "n": 2,
+    "median": 0.03893333,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "-": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "AVLP742m",
+    "n": 6,
+    "median": 0.03355518,
+    "sides": {
+      "R": 3,
+      "L": 3
+    },
+    "fru": {
+      "-": 6
+    },
+    "nt": {
+      "acetylcholine": 6
+    }
+  },
+  {
+    "type": "pC1_10c",
+    "n": 4,
+    "median": 0.03318656,
+    "sides": {
+      "R": 2,
+      "L": 2
+    },
+    "fru": {
+      "dsx_high": 4
+    },
+    "nt": {
+      "acetylcholine": 4
+    }
+  },
+  {
+    "type": "pC1_8a",
+    "n": 2,
+    "median": 0.03009508,
+    "sides": {
+      "L": 1,
+      "R": 1
+    },
+    "fru": {
+      "dsx_high": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "SIP106m",
+    "n": 2,
+    "median": 0.02550062,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "-": 2
+    },
+    "nt": {
+      "dopamine": 2
+    }
+  },
+  {
+    "type": "SMP716m",
+    "n": 4,
+    "median": 0.02288871,
+    "sides": {
+      "L": 2,
+      "R": 2
+    },
+    "fru": {
+      "coexpress_low": 4
+    },
+    "nt": {
+      "acetylcholine": 4
+    }
+  },
+  {
+    "type": "pC1_10a",
+    "n": 2,
+    "median": 0.00646465,
+    "sides": {
+      "L": 1,
+      "R": 1
+    },
+    "fru": {
+      "dsx_high": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "AOTU101m",
+    "n": 2,
+    "median": 0.00242704,
+    "sides": {
+      "L": 1,
+      "R": 1
+    },
+    "fru": {
+      "-": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "AVLP748m",
+    "n": 5,
+    "median": 0.0,
+    "sides": {
+      "R": 3,
+      "L": 2
+    },
+    "fru": {
+      "fru_high": 5
+    },
+    "nt": {
+      "acetylcholine": 5
+    }
+  },
+  {
+    "type": "GNG702m",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "L": 1,
+      "R": 1
+    },
+    "fru": {
+      "-": 2
+    },
+    "nt": {
+      "unclear": 2
+    }
+  },
+  {
+    "type": "SIP136m",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "-": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "SIP105m",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "-": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "mAL_m5a",
+    "n": 6,
+    "median": 0.0,
+    "sides": {
+      "L": 3,
+      "R": 3
+    },
+    "fru": {
+      "fru_high": 6
+    },
+    "nt": {
+      "gaba": 6
+    }
+  },
+  {
+    "type": "aIPg_m4",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "L": 1,
+      "R": 1
+    },
+    "fru": {
+      "fru_high": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "GNG701m",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "L": 1,
+      "R": 1
+    },
+    "fru": {
+      "dsx_high": 2
+    },
+    "nt": {
+      "unclear": 2
+    }
+  },
+  {
+    "type": "SIP119m",
+    "n": 9,
+    "median": 0.0,
+    "sides": {
+      "L": 5,
+      "R": 4
+    },
+    "fru": {
+      "fru_high": 9
+    },
+    "nt": {
+      "glutamate": 9
+    }
+  },
+  {
+    "type": "VES202m",
+    "n": 7,
+    "median": 0.0,
+    "sides": {
+      "L": 4,
+      "R": 3
+    },
+    "fru": {
+      "fru_high": 7
+    },
+    "nt": {
+      "glutamate": 7
+    }
+  },
+  {
+    "type": "AVLP710m",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "-": 2
+    },
+    "nt": {
+      "gaba": 2
+    }
+  },
+  {
+    "type": "AOTU100m",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "-": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "AVLP731m",
+    "n": 4,
+    "median": 0.0,
+    "sides": {
+      "L": 2,
+      "R": 2
+    },
+    "fru": {
+      "fru_high": 4
+    },
+    "nt": {
+      "acetylcholine": 4
+    }
+  },
+  {
+    "type": "AVLP732m",
+    "n": 6,
+    "median": 0.0,
+    "sides": {
+      "L": 3,
+      "R": 3
+    },
+    "fru": {
+      "fru_high": 6
+    },
+    "nt": {
+      "acetylcholine": 6
+    }
+  },
+  {
+    "type": "PVLP211m_a",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "fru_high": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "AVLP712m",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "fru_high": 2
+    },
+    "nt": {
+      "glutamate": 2
+    }
+  },
+  {
+    "type": "GNG700m",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "L": 1,
+      "R": 1
+    },
+    "fru": {
+      "fru_high": 2
+    },
+    "nt": {
+      "glutamate": 2
+    }
+  },
+  {
+    "type": "mAL_m3b",
+    "n": 8,
+    "median": 0.0,
+    "sides": {
+      "L": 4,
+      "R": 4
+    },
+    "fru": {
+      "fru_high": 8
+    },
+    "nt": {
+      "unclear": 8
+    }
+  },
+  {
+    "type": "AOTU103m",
+    "n": 4,
+    "median": 0.0,
+    "sides": {
+      "R": 2,
+      "L": 2
+    },
+    "fru": {
+      "coexpress_high": 4
+    },
+    "nt": {
+      "glutamate": 4
+    }
+  },
+  {
+    "type": "SIP126m_a",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "fru_high": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "AVLP758m",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "L": 1,
+      "R": 1
+    },
+    "fru": {
+      "-": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "mAL_m5b",
+    "n": 6,
+    "median": 0.0,
+    "sides": {
+      "R": 3,
+      "L": 3
+    },
+    "fru": {
+      "fru_high": 6
+    },
+    "nt": {
+      "gaba": 6
+    }
+  },
+  {
+    "type": "AVLP749m",
+    "n": 12,
+    "median": 0.0,
+    "sides": {
+      "L": 6,
+      "R": 6
+    },
+    "fru": {
+      "fru_high": 12
+    },
+    "nt": {
+      "acetylcholine": 12
+    }
+  },
+  {
+    "type": "PVLP203m",
+    "n": 8,
+    "median": 0.0,
+    "sides": {
+      "L": 4,
+      "R": 4
+    },
+    "fru": {
+      "fru_high": 8
+    },
+    "nt": {
+      "acetylcholine": 8
+    }
+  },
+  {
+    "type": "SIP104m",
+    "n": 8,
+    "median": 0.0,
+    "sides": {
+      "L": 4,
+      "R": 4
+    },
+    "fru": {
+      "fru_high": 8
+    },
+    "nt": {
+      "glutamate": 8
+    }
+  },
+  {
+    "type": "AVLP715m",
+    "n": 4,
+    "median": 0.0,
+    "sides": {
+      "L": 2,
+      "R": 2
+    },
+    "fru": {
+      "coexpress_high": 2,
+      "fru_high": 2
+    },
+    "nt": {
+      "acetylcholine": 4
+    }
+  },
+  {
+    "type": "PLP300m",
+    "n": 4,
+    "median": 0.0,
+    "sides": {
+      "L": 2,
+      "R": 2
+    },
+    "fru": {
+      "fru_high": 4
+    },
+    "nt": {
+      "acetylcholine": 4
+    }
+  },
+  {
+    "type": "AVLP751m",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "-": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "AVLP717m",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "fru_high": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "LAL304m",
+    "n": 5,
+    "median": 0.0,
+    "sides": {
+      "R": 3,
+      "L": 2
+    },
+    "fru": {
+      "fru_high": 5
+    },
+    "nt": {
+      "acetylcholine": 5
+    }
+  },
+  {
+    "type": "VES200m",
+    "n": 12,
+    "median": 0.0,
+    "sides": {
+      "R": 6,
+      "L": 6
+    },
+    "fru": {
+      "fru_high": 12
+    },
+    "nt": {
+      "glutamate": 12
+    }
+  },
+  {
+    "type": "SIP107m",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "-": 2
+    },
+    "nt": {
+      "glutamate": 2
+    }
+  },
+  {
+    "type": "SIP133m",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "fru_high": 2
+    },
+    "nt": {
+      "glutamate": 2
+    }
+  },
+  {
+    "type": "ICL002m",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "L": 1,
+      "R": 1
+    },
+    "fru": {
+      "fru_high": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "AVLP714m",
+    "n": 6,
+    "median": 0.0,
+    "sides": {
+      "R": 3,
+      "L": 3
+    },
+    "fru": {
+      "fru_high": 6
+    },
+    "nt": {
+      "acetylcholine": 6
+    }
+  },
+  {
+    "type": "mAL_m1",
+    "n": 12,
+    "median": 0.0,
+    "sides": {
+      "R": 6,
+      "L": 6
+    },
+    "fru": {
+      "fru_high": 12
+    },
+    "nt": {
+      "gaba": 12
+    }
+  },
+  {
+    "type": "ICL013m_a",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "L": 1,
+      "R": 1
+    },
+    "fru": {
+      "fru_high": 2
+    },
+    "nt": {
+      "glutamate": 2
+    }
+  },
+  {
+    "type": "LAL303m",
+    "n": 5,
+    "median": 0.0,
+    "sides": {
+      "L": 2,
+      "R": 3
+    },
+    "fru": {
+      "dsx_high": 5
+    },
+    "nt": {
+      "acetylcholine": 5
+    }
+  },
+  {
+    "type": "pC1_4a",
+    "n": 6,
+    "median": 0.0,
+    "sides": {
+      "L": 3,
+      "R": 3
+    },
+    "fru": {
+      "dsx_high": 6
+    },
+    "nt": {
+      "acetylcholine": 6
+    }
+  },
+  {
+    "type": "pC1_18a",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "L": 1,
+      "R": 1
+    },
+    "fru": {
+      "dsx_low": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "SIP121m",
+    "n": 6,
+    "median": 0.0,
+    "sides": {
+      "L": 3,
+      "R": 3
+    },
+    "fru": {
+      "fru_high": 6
+    },
+    "nt": {
+      "glutamate": 6
+    }
+  },
+  {
+    "type": "SIP126m_b",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "L": 1,
+      "R": 1
+    },
+    "fru": {
+      "fru_high": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "PVLP211m_c",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "L": 1,
+      "R": 1
+    },
+    "fru": {
+      "fru_high": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "AVLP721m",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "fru_high": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "AVLP734m",
+    "n": 8,
+    "median": 0.0,
+    "sides": {
+      "L": 4,
+      "R": 4
+    },
+    "fru": {
+      "fru_high": 8
+    },
+    "nt": {
+      "gaba": 8
+    }
+  },
+  {
+    "type": "AVLP724m",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "L": 1,
+      "R": 1
+    },
+    "fru": {
+      "fru_high": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "AVLP757m",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "fru_high": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "AVLP716m",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "L": 1,
+      "R": 1
+    },
+    "fru": {
+      "coexpress_high": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "AVLP720m",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "fru_high": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "SIP137m_a",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "L": 1,
+      "R": 1
+    },
+    "fru": {
+      "coexpress_high": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "SIP111m",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "fru_high": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "SIP108m",
+    "n": 4,
+    "median": 0.0,
+    "sides": {
+      "L": 2,
+      "R": 2
+    },
+    "fru": {
+      "fru_high": 3,
+      "coexpress_high": 1
+    },
+    "nt": {
+      "acetylcholine": 4
+    }
+  },
+  {
+    "type": "PVLP211m_b",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "L": 1,
+      "R": 1
+    },
+    "fru": {
+      "fru_high": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "pC1_3b",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "L": 1,
+      "R": 1
+    },
+    "fru": {
+      "coexpress_high": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "AVLP722m",
+    "n": 5,
+    "median": 0.0,
+    "sides": {
+      "L": 3,
+      "R": 2
+    },
+    "fru": {
+      "fru_high": 5
+    },
+    "nt": {
+      "acetylcholine": 5
+    }
+  },
+  {
+    "type": "AVLP700m",
+    "n": 5,
+    "median": 0.0,
+    "sides": {
+      "L": 2,
+      "R": 3
+    },
+    "fru": {
+      "fru_high": 5
+    },
+    "nt": {
+      "acetylcholine": 5
+    }
+  },
+  {
+    "type": "AVLP713m",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "L": 1,
+      "R": 1
+    },
+    "fru": {
+      "coexpress_high": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "SIP110m_a",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "fru_high": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "AVLP730m",
+    "n": 3,
+    "median": 0.0,
+    "sides": {
+      "R": 1,
+      "L": 2
+    },
+    "fru": {
+      "fru_high": 3
+    },
+    "nt": {
+      "acetylcholine": 3
+    }
+  },
+  {
+    "type": "AVLP744m",
+    "n": 7,
+    "median": 0.0,
+    "sides": {
+      "L": 3,
+      "R": 4
+    },
+    "fru": {
+      "-": 7
+    },
+    "nt": {
+      "acetylcholine": 7
+    }
+  },
+  {
+    "type": "AVLP702m",
+    "n": 4,
+    "median": 0.0,
+    "sides": {
+      "L": 2,
+      "R": 2
+    },
+    "fru": {
+      "dsx_high": 4
+    },
+    "nt": {
+      "acetylcholine": 4
+    }
+  },
+  {
+    "type": "mAL_m5c",
+    "n": 6,
+    "median": 0.0,
+    "sides": {
+      "L": 3,
+      "R": 3
+    },
+    "fru": {
+      "fru_high": 6
+    },
+    "nt": {
+      "gaba": 6
+    }
+  },
+  {
+    "type": "pC1_11a",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "dsx_high": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "FLA001m",
+    "n": 12,
+    "median": 0.0,
+    "sides": {
+      "L": 6,
+      "R": 6
+    },
+    "fru": {
+      "-": 12
+    },
+    "nt": {
+      "acetylcholine": 12
+    }
+  },
+  {
+    "type": "pC1_12b",
+    "n": 4,
+    "median": 0.0,
+    "sides": {
+      "L": 2,
+      "R": 2
+    },
+    "fru": {
+      "dsx_high": 4
+    },
+    "nt": {
+      "acetylcholine": 4
+    }
+  },
+  {
+    "type": "pC1_11b",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "dsx_high": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "AVLP729m",
+    "n": 6,
+    "median": 0.0,
+    "sides": {
+      "R": 3,
+      "L": 3
+    },
+    "fru": {
+      "fru_high": 6
+    },
+    "nt": {
+      "acetylcholine": 6
+    }
+  },
+  {
+    "type": "mAL_m6",
+    "n": 8,
+    "median": 0.0,
+    "sides": {
+      "R": 4,
+      "L": 4
+    },
+    "fru": {
+      "fru_high": 8
+    },
+    "nt": {
+      "unclear": 8
+    }
+  },
+  {
+    "type": "mAL_m8",
+    "n": 16,
+    "median": 0.0,
+    "sides": {
+      "L": 8,
+      "R": 8
+    },
+    "fru": {
+      "fru_high": 16
+    },
+    "nt": {
+      "gaba": 16
+    }
+  },
+  {
+    "type": "PVLP201m_a",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "L": 1,
+      "R": 1
+    },
+    "fru": {
+      "-": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "AVLP761m",
+    "n": 4,
+    "median": 0.0,
+    "sides": {
+      "L": 2,
+      "R": 2
+    },
+    "fru": {
+      "fru_high": 4
+    },
+    "nt": {
+      "gaba": 4
+    }
+  },
+  {
+    "type": "SIP110m_b",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "fru_high": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "SIP115m",
+    "n": 4,
+    "median": 0.0,
+    "sides": {
+      "R": 2,
+      "L": 2
+    },
+    "fru": {
+      "fru_high": 4
+    },
+    "nt": {
+      "glutamate": 4
+    }
+  },
+  {
+    "type": "PVLP208m",
+    "n": 3,
+    "median": 0.0,
+    "sides": {
+      "R": 2,
+      "L": 1
+    },
+    "fru": {
+      "fru_high": 3
+    },
+    "nt": {
+      "acetylcholine": 3
+    }
+  },
+  {
+    "type": "VES205m",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "fru_high": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "PLP301m",
+    "n": 4,
+    "median": 0.0,
+    "sides": {
+      "L": 2,
+      "R": 2
+    },
+    "fru": {
+      "fru_high": 4
+    },
+    "nt": {
+      "acetylcholine": 4
+    }
+  },
+  {
+    "type": "VES204m",
+    "n": 6,
+    "median": 0.0,
+    "sides": {
+      "R": 3,
+      "L": 3
+    },
+    "fru": {
+      "dsx_high": 6
+    },
+    "nt": {
+      "acetylcholine": 6
+    }
+  },
+  {
+    "type": "SIP117m",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "L": 1,
+      "R": 1
+    },
+    "fru": {
+      "fru_high": 2
+    },
+    "nt": {
+      "glutamate": 2
+    }
+  },
+  {
+    "type": "SCL002m",
+    "n": 10,
+    "median": 0.0,
+    "sides": {
+      "R": 5,
+      "L": 5
+    },
+    "fru": {
+      "coexpress_high": 10
+    },
+    "nt": {
+      "acetylcholine": 10
+    }
+  },
+  {
+    "type": "PVLP217m",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "fru_high": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "AVLP705m",
+    "n": 9,
+    "median": 0.0,
+    "sides": {
+      "L": 4,
+      "R": 5
+    },
+    "fru": {
+      "dsx_high": 9
+    },
+    "nt": {
+      "acetylcholine": 9
+    }
+  },
+  {
+    "type": "AVLP755m",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "fru_high": 2
+    },
+    "nt": {
+      "gaba": 2
+    }
+  },
+  {
+    "type": "AVLP746m",
+    "n": 6,
+    "median": 0.0,
+    "sides": {
+      "L": 3,
+      "R": 3
+    },
+    "fru": {
+      "fru_high": 6
+    },
+    "nt": {
+      "acetylcholine": 6
+    }
+  },
+  {
+    "type": "SIP137m_b",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "L": 1,
+      "R": 1
+    },
+    "fru": {
+      "coexpress_high": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "pC1_18b",
+    "n": 4,
+    "median": 0.0,
+    "sides": {
+      "R": 2,
+      "L": 2
+    },
+    "fru": {
+      "dsx_low": 4
+    },
+    "nt": {
+      "acetylcholine": 4
+    }
+  },
+  {
+    "type": "SMP726m",
+    "n": 8,
+    "median": 0.0,
+    "sides": {
+      "L": 4,
+      "R": 4
+    },
+    "fru": {
+      "coexpress_high": 8
+    },
+    "nt": {
+      "acetylcholine": 8
+    }
+  },
+  {
+    "type": "AVLP711m",
+    "n": 5,
+    "median": 0.0,
+    "sides": {
+      "R": 2,
+      "L": 3
+    },
+    "fru": {
+      "fru_high": 5
+    },
+    "nt": {
+      "acetylcholine": 5
+    }
+  },
+  {
+    "type": "AVLP725m",
+    "n": 4,
+    "median": 0.0,
+    "sides": {
+      "L": 2,
+      "R": 2
+    },
+    "fru": {
+      "fru_high": 4
+    },
+    "nt": {
+      "acetylcholine": 4
+    }
+  },
+  {
+    "type": "mAL_m9",
+    "n": 4,
+    "median": 0.0,
+    "sides": {
+      "R": 2,
+      "L": 2
+    },
+    "fru": {
+      "fru_high": 4
+    },
+    "nt": {
+      "gaba": 4
+    }
+  },
+  {
+    "type": "pC1_1a",
+    "n": 7,
+    "median": 0.0,
+    "sides": {
+      "L": 4,
+      "R": 3
+    },
+    "fru": {
+      "coexpress_high": 7
+    },
+    "nt": {
+      "acetylcholine": 7
+    }
+  },
+  {
+    "type": "AVLP735m",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "L": 1,
+      "R": 1
+    },
+    "fru": {
+      "coexpress_high": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "SIP118m",
+    "n": 7,
+    "median": 0.0,
+    "sides": {
+      "L": 4,
+      "R": 3
+    },
+    "fru": {
+      "fru_high": 7
+    },
+    "nt": {
+      "glutamate": 7
+    }
+  },
+  {
+    "type": "AVLP706m",
+    "n": 6,
+    "median": 0.0,
+    "sides": {
+      "R": 3,
+      "L": 3
+    },
+    "fru": {
+      "fru_high": 6
+    },
+    "nt": {
+      "acetylcholine": 6
+    }
+  },
+  {
+    "type": "pC1_2a",
+    "n": 4,
+    "median": 0.0,
+    "sides": {
+      "R": 2,
+      "L": 2
+    },
+    "fru": {
+      "coexpress_high": 4
+    },
+    "nt": {
+      "acetylcholine": 4
+    }
+  },
+  {
+    "type": "PVLP213m",
+    "n": 4,
+    "median": 0.0,
+    "sides": {
+      "R": 2,
+      "L": 2
+    },
+    "fru": {
+      "fru_high": 4
+    },
+    "nt": {
+      "acetylcholine": 4
+    }
+  },
+  {
+    "type": "SMP710m",
+    "n": 7,
+    "median": 0.0,
+    "sides": {
+      "R": 3,
+      "L": 4
+    },
+    "fru": {
+      "coexpress_high": 7
+    },
+    "nt": {
+      "acetylcholine": 7
+    }
+  },
+  {
+    "type": "AVLP709m",
+    "n": 8,
+    "median": 0.0,
+    "sides": {
+      "L": 4,
+      "R": 4
+    },
+    "fru": {
+      "fru_high": 8
+    },
+    "nt": {
+      "acetylcholine": 8
+    }
+  },
+  {
+    "type": "LH004m",
+    "n": 6,
+    "median": 0.0,
+    "sides": {
+      "L": 3,
+      "R": 3
+    },
+    "fru": {
+      "fru_high": 6
+    },
+    "nt": {
+      "gaba": 6
+    }
+  },
+  {
+    "type": "SCL001m",
+    "n": 11,
+    "median": 0.0,
+    "sides": {
+      "R": 5,
+      "L": 6
+    },
+    "fru": {
+      "fru_high": 11
+    },
+    "nt": {
+      "acetylcholine": 11
+    }
+  },
+  {
+    "type": "VES203m",
+    "n": 6,
+    "median": 0.0,
+    "sides": {
+      "L": 3,
+      "R": 3
+    },
+    "fru": {
+      "dsx_high": 6
+    },
+    "nt": {
+      "acetylcholine": 6
+    }
+  },
+  {
+    "type": "PVLP204m",
+    "n": 6,
+    "median": 0.0,
+    "sides": {
+      "R": 3,
+      "L": 3
+    },
+    "fru": {
+      "coexpress_high": 4,
+      "fru_high": 2
+    },
+    "nt": {
+      "acetylcholine": 6
+    }
+  },
+  {
+    "type": "aIPg_m2",
+    "n": 4,
+    "median": 0.0,
+    "sides": {
+      "R": 2,
+      "L": 2
+    },
+    "fru": {
+      "fru_high": 4
+    },
+    "nt": {
+      "acetylcholine": 4
+    }
+  },
+  {
+    "type": "AVLP733m",
+    "n": 6,
+    "median": 0.0,
+    "sides": {
+      "R": 3,
+      "L": 3
+    },
+    "fru": {
+      "fru_high": 6
+    },
+    "nt": {
+      "acetylcholine": 6
+    }
+  },
+  {
+    "type": "pC1_9a",
+    "n": 4,
+    "median": 0.0,
+    "sides": {
+      "L": 2,
+      "R": 2
+    },
+    "fru": {
+      "-": 4
+    },
+    "nt": {
+      "acetylcholine": 4
+    }
+  },
+  {
+    "type": "PVLP201m_d",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "L": 1,
+      "R": 1
+    },
+    "fru": {
+      "-": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "aSP-g3Am",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "L": 1,
+      "R": 1
+    },
+    "fru": {
+      "fru_high": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "pC1_1b",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "L": 1,
+      "R": 1
+    },
+    "fru": {
+      "coexpress_high": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "pC1_9b",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "L": 1,
+      "R": 1
+    },
+    "fru": {
+      "-": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "SIP135m",
+    "n": 10,
+    "median": 0.0,
+    "sides": {
+      "L": 5,
+      "R": 5
+    },
+    "fru": {
+      "dsx_high": 10
+    },
+    "nt": {
+      "acetylcholine": 10
+    }
+  },
+  {
+    "type": "ICL008m",
+    "n": 6,
+    "median": 0.0,
+    "sides": {
+      "L": 3,
+      "R": 3
+    },
+    "fru": {
+      "fru_high": 6
+    },
+    "nt": {
+      "gaba": 6
+    }
+  },
+  {
+    "type": "mAL_m2b",
+    "n": 6,
+    "median": 0.0,
+    "sides": {
+      "L": 3,
+      "R": 3
+    },
+    "fru": {
+      "fru_high": 6
+    },
+    "nt": {
+      "gaba": 6
+    }
+  },
+  {
+    "type": "pC1_4b",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "dsx_high": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "mAL_m7",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "fru_high": 2
+    },
+    "nt": {
+      "gaba": 2
+    }
+  },
+  {
+    "type": "AVLP737m",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "L": 1,
+      "R": 1
+    },
+    "fru": {
+      "coexpress_high": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "AVLP718m",
+    "n": 5,
+    "median": 0.0,
+    "sides": {
+      "R": 3,
+      "L": 2
+    },
+    "fru": {
+      "coexpress_high": 4,
+      "fru_high": 1
+    },
+    "nt": {
+      "acetylcholine": 5
+    }
+  },
+  {
+    "type": "PVLP214m",
+    "n": 10,
+    "median": 0.0,
+    "sides": {
+      "L": 5,
+      "R": 5
+    },
+    "fru": {
+      "fru_low": 10
+    },
+    "nt": {
+      "acetylcholine": 10
+    }
+  },
+  {
+    "type": "SIP116m",
+    "n": 6,
+    "median": 0.0,
+    "sides": {
+      "R": 3,
+      "L": 3
+    },
+    "fru": {
+      "fru_high": 6
+    },
+    "nt": {
+      "glutamate": 6
+    }
+  },
+  {
+    "type": "AVLP728m",
+    "n": 6,
+    "median": 0.0,
+    "sides": {
+      "R": 3,
+      "L": 3
+    },
+    "fru": {
+      "fru_high": 6
+    },
+    "nt": {
+      "acetylcholine": 6
+    }
+  },
+  {
+    "type": "mAL_m4",
+    "n": 3,
+    "median": 0.0,
+    "sides": {
+      "R": 2,
+      "L": 1
+    },
+    "fru": {
+      "fru_high": 3
+    },
+    "nt": {
+      "gaba": 3
+    }
+  },
+  {
+    "type": "AVLP719m",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "fru_high": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "FLA002m",
+    "n": 12,
+    "median": 0.0,
+    "sides": {
+      "L": 6,
+      "R": 6
+    },
+    "fru": {
+      "fru_high": 12
+    },
+    "nt": {
+      "acetylcholine": 12
+    }
+  },
+  {
+    "type": "SIP109m",
+    "n": 4,
+    "median": 0.0,
+    "sides": {
+      "R": 2,
+      "L": 2
+    },
+    "fru": {
+      "fru_high": 3,
+      "coexpress_high": 1
+    },
+    "nt": {
+      "acetylcholine": 4
+    }
+  },
+  {
+    "type": "SMP728m",
+    "n": 5,
+    "median": 0.0,
+    "sides": {
+      "R": 2,
+      "L": 3
+    },
+    "fru": {
+      "-": 5
+    },
+    "nt": {
+      "acetylcholine": 5
+    }
+  },
+  {
+    "type": "ICL005m",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "fru_high": 2
+    },
+    "nt": {
+      "glutamate": 2
+    }
+  },
+  {
+    "type": "FLA006m",
+    "n": 6,
+    "median": 0.0,
+    "sides": {
+      "L": 3,
+      "R": 3
+    },
+    "fru": {
+      "fru_high": 6
+    },
+    "nt": {
+      "unclear": 6
+    }
+  },
+  {
+    "type": "pC1_6a",
+    "n": 6,
+    "median": 0.0,
+    "sides": {
+      "L": 3,
+      "R": 3
+    },
+    "fru": {
+      "coexpress_low": 6
+    },
+    "nt": {
+      "acetylcholine": 6
+    }
+  },
+  {
+    "type": "aIPg_m1",
+    "n": 4,
+    "median": 0.0,
+    "sides": {
+      "R": 2,
+      "L": 2
+    },
+    "fru": {
+      "fru_high": 4
+    },
+    "nt": {
+      "acetylcholine": 4
+    }
+  },
+  {
+    "type": "PVLP200m_b",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "L": 1,
+      "R": 1
+    },
+    "fru": {
+      "dsx_low": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "pC1_2a/2b",
+    "n": 1,
+    "median": 0.0,
+    "sides": {
+      "R": 1
+    },
+    "fru": {
+      "coexpress_high": 1
+    },
+    "nt": {
+      "acetylcholine": 1
+    }
+  },
+  {
+    "type": "AVLP743m",
+    "n": 11,
+    "median": 0.0,
+    "sides": {
+      "L": 6,
+      "R": 5
+    },
+    "fru": {
+      "fru_low": 11
+    },
+    "nt": {
+      "unclear": 11
+    }
+  },
+  {
+    "type": "LAL300m",
+    "n": 4,
+    "median": 0.0,
+    "sides": {
+      "L": 2,
+      "R": 2
+    },
+    "fru": {
+      "dsx_high": 4
+    },
+    "nt": {
+      "acetylcholine": 4
+    }
+  },
+  {
+    "type": "PVLP200m_a",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "L": 1,
+      "R": 1
+    },
+    "fru": {
+      "dsx_low": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "VES206m",
+    "n": 7,
+    "median": 0.0,
+    "sides": {
+      "R": 3,
+      "L": 4
+    },
+    "fru": {
+      "-": 7
+    },
+    "nt": {
+      "acetylcholine": 7
+    }
+  },
+  {
+    "type": "AVLP745m",
+    "n": 4,
+    "median": 0.0,
+    "sides": {
+      "L": 2,
+      "R": 2
+    },
+    "fru": {
+      "-": 4
+    },
+    "nt": {
+      "acetylcholine": 4
+    }
+  },
+  {
+    "type": "pC1_3c",
+    "n": 4,
+    "median": 0.0,
+    "sides": {
+      "L": 2,
+      "R": 2
+    },
+    "fru": {
+      "coexpress_high": 4
+    },
+    "nt": {
+      "acetylcholine": 4
+    }
+  },
+  {
+    "type": "PVLP210m",
+    "n": 6,
+    "median": 0.0,
+    "sides": {
+      "L": 3,
+      "R": 3
+    },
+    "fru": {
+      "coexpress_high": 3,
+      "fru_high": 3
+    },
+    "nt": {
+      "acetylcholine": 6
+    }
+  },
+  {
+    "type": "SIP100m",
+    "n": 10,
+    "median": 0.0,
+    "sides": {
+      "R": 5,
+      "L": 5
+    },
+    "fru": {
+      "fru_high": 10
+    },
+    "nt": {
+      "glutamate": 10
+    }
+  },
+  {
+    "type": "SAD200m",
+    "n": 11,
+    "median": 0.0,
+    "sides": {
+      "R": 5,
+      "L": 6
+    },
+    "fru": {
+      "fru_high": 11
+    },
+    "nt": {
+      "gaba": 11
+    }
+  },
+  {
+    "type": "LH007m",
+    "n": 8,
+    "median": 0.0,
+    "sides": {
+      "R": 4,
+      "L": 4
+    },
+    "fru": {
+      "fru_high": 8
+    },
+    "nt": {
+      "gaba": 8
+    }
+  },
+  {
+    "type": "LH005m",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "-": 2
+    },
+    "nt": {
+      "gaba": 2
+    }
+  },
+  {
+    "type": "PVLP207m",
+    "n": 8,
+    "median": 0.0,
+    "sides": {
+      "R": 4,
+      "L": 4
+    },
+    "fru": {
+      "fru_low": 8
+    },
+    "nt": {
+      "acetylcholine": 8
+    }
+  },
+  {
+    "type": "AVLP727m",
+    "n": 5,
+    "median": 0.0,
+    "sides": {
+      "L": 3,
+      "R": 2
+    },
+    "fru": {
+      "fru_high": 5
+    },
+    "nt": {
+      "acetylcholine": 5
+    }
+  },
+  {
+    "type": "PVLP202m",
+    "n": 6,
+    "median": 0.0,
+    "sides": {
+      "R": 3,
+      "L": 3
+    },
+    "fru": {
+      "dsx_high": 6
+    },
+    "nt": {
+      "acetylcholine": 6
+    }
+  },
+  {
+    "type": "LAL301m",
+    "n": 4,
+    "median": 0.0,
+    "sides": {
+      "R": 2,
+      "L": 2
+    },
+    "fru": {
+      "dsx_high": 4
+    },
+    "nt": {
+      "acetylcholine": 4
+    }
+  },
+  {
+    "type": "AVLP760m",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "fru_high": 2
+    },
+    "nt": {
+      "gaba": 2
+    }
+  },
+  {
+    "type": "pC1_2b",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "L": 1,
+      "R": 1
+    },
+    "fru": {
+      "coexpress_high": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "pC1_15c",
+    "n": 3,
+    "median": 0.0,
+    "sides": {
+      "L": 2,
+      "R": 1
+    },
+    "fru": {
+      "coexpress_low": 3
+    },
+    "nt": {
+      "acetylcholine": 3
+    }
+  },
+  {
+    "type": "pC1_3a",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "coexpress_high": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "SIP101m",
+    "n": 6,
+    "median": 0.0,
+    "sides": {
+      "R": 3,
+      "L": 3
+    },
+    "fru": {
+      "fru_high": 6
+    },
+    "nt": {
+      "glutamate": 6
+    }
+  },
+  {
+    "type": "LAL302m",
+    "n": 8,
+    "median": 0.0,
+    "sides": {
+      "R": 4,
+      "L": 4
+    },
+    "fru": {
+      "dsx_high": 8
+    },
+    "nt": {
+      "acetylcholine": 8
+    }
+  },
+  {
+    "type": "ICL003m",
+    "n": 4,
+    "median": 0.0,
+    "sides": {
+      "L": 2,
+      "R": 2
+    },
+    "fru": {
+      "fru_high": 4
+    },
+    "nt": {
+      "glutamate": 4
+    }
+  },
+  {
+    "type": "AVLP762m",
+    "n": 5,
+    "median": 0.0,
+    "sides": {
+      "R": 2,
+      "L": 3
+    },
+    "fru": {
+      "fru_high": 5
+    },
+    "nt": {
+      "gaba": 5
+    }
+  },
+  {
+    "type": "AVLP750m",
+    "n": 3,
+    "median": 0.0,
+    "sides": {
+      "R": 1,
+      "L": 2
+    },
+    "fru": {
+      "fru_high": 3
+    },
+    "nt": {
+      "acetylcholine": 3
+    }
+  },
+  {
+    "type": "AVLP763m",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "fru_high": 2
+    },
+    "nt": {
+      "gaba": 2
+    }
+  },
+  {
+    "type": "pC1_13a",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "coexpress_high": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "PVLP201m_b",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "-": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "pC1_10d",
+    "n": 3,
+    "median": 0.0,
+    "sides": {
+      "R": 2,
+      "L": 1
+    },
+    "fru": {
+      "dsx_high": 3
+    },
+    "nt": {
+      "acetylcholine": 3
+    }
+  },
+  {
+    "type": "SIP122m",
+    "n": 8,
+    "median": 0.0,
+    "sides": {
+      "R": 5,
+      "L": 3
+    },
+    "fru": {
+      "fru_high": 8
+    },
+    "nt": {
+      "glutamate": 8
+    }
+  },
+  {
+    "type": "mAL_m3c",
+    "n": 10,
+    "median": 0.0,
+    "sides": {
+      "L": 5,
+      "R": 5
+    },
+    "fru": {
+      "fru_high": 10
+    },
+    "nt": {
+      "gaba": 10
+    }
+  },
+  {
+    "type": "pC1_2c",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "coexpress_high": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "aIPg_m3",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "L": 1,
+      "R": 1
+    },
+    "fru": {
+      "fru_high": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "ICL012m",
+    "n": 4,
+    "median": 0.0,
+    "sides": {
+      "L": 2,
+      "R": 2
+    },
+    "fru": {
+      "fru_high": 4
+    },
+    "nt": {
+      "acetylcholine": 4
+    }
+  },
+  {
+    "type": "SMP721m",
+    "n": 8,
+    "median": 0.0,
+    "sides": {
+      "R": 4,
+      "L": 4
+    },
+    "fru": {
+      "coexpress_high": 8
+    },
+    "nt": {
+      "acetylcholine": 8
+    }
+  },
+  {
+    "type": "PVLP209m",
+    "n": 13,
+    "median": 0.0,
+    "sides": {
+      "L": 7,
+      "R": 6
+    },
+    "fru": {
+      "fru_high": 11,
+      "coexpress_high": 2
+    },
+    "nt": {
+      "acetylcholine": 13
+    }
+  },
+  {
+    "type": "AVLP739m",
+    "n": 5,
+    "median": 0.0,
+    "sides": {
+      "R": 2,
+      "L": 3
+    },
+    "fru": {
+      "fru_high": 5
+    },
+    "nt": {
+      "acetylcholine": 5
+    }
+  },
+  {
+    "type": "pC1_16a",
+    "n": 5,
+    "median": 0.0,
+    "sides": {
+      "L": 2,
+      "R": 3
+    },
+    "fru": {
+      "coexpress_high": 5
+    },
+    "nt": {
+      "acetylcholine": 5
+    }
+  },
+  {
+    "type": "AVLP723m",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "fru_high": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "LH006m",
+    "n": 7,
+    "median": 0.0,
+    "sides": {
+      "L": 4,
+      "R": 3
+    },
+    "fru": {
+      "fru_high": 7
+    },
+    "nt": {
+      "acetylcholine": 7
+    }
+  },
+  {
+    "type": "LH008m",
+    "n": 11,
+    "median": 0.0,
+    "sides": {
+      "R": 5,
+      "L": 6
+    },
+    "fru": {
+      "fru_high": 11
+    },
+    "nt": {
+      "acetylcholine": 11
+    }
+  },
+  {
+    "type": "SIP128m",
+    "n": 5,
+    "median": 0.0,
+    "sides": {
+      "L": 3,
+      "R": 2
+    },
+    "fru": {
+      "fru_high": 5
+    },
+    "nt": {
+      "acetylcholine": 5
+    }
+  },
+  {
+    "type": "pC1_13b",
+    "n": 4,
+    "median": 0.0,
+    "sides": {
+      "L": 2,
+      "R": 2
+    },
+    "fru": {
+      "dsx_high": 4
+    },
+    "nt": {
+      "acetylcholine": 4
+    }
+  },
+  {
+    "type": "PVLP205m",
+    "n": 8,
+    "median": 0.0,
+    "sides": {
+      "R": 4,
+      "L": 4
+    },
+    "fru": {
+      "fru_high": 8
+    },
+    "nt": {
+      "acetylcholine": 8
+    }
+  },
+  {
+    "type": "ICL010m",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "fru_high": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "AVLP752m",
+    "n": 6,
+    "median": 0.0,
+    "sides": {
+      "R": 3,
+      "L": 3
+    },
+    "fru": {
+      "dsx_high": 6
+    },
+    "nt": {
+      "acetylcholine": 6
+    }
+  },
+  {
+    "type": "ICL004m_a",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "L": 1,
+      "R": 1
+    },
+    "fru": {
+      "fru_high": 2
+    },
+    "nt": {
+      "glutamate": 2
+    }
+  },
+  {
+    "type": "AVLP753m",
+    "n": 12,
+    "median": 0.0,
+    "sides": {
+      "R": 7,
+      "L": 5
+    },
+    "fru": {
+      "fru_high": 12
+    },
+    "nt": {
+      "acetylcholine": 12
+    }
+  },
+  {
+    "type": "ICL011m",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "fru_high": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "PVLP201m_c",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "-": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "LH002m",
+    "n": 9,
+    "median": 0.0,
+    "sides": {
+      "R": 5,
+      "L": 4
+    },
+    "fru": {
+      "fru_high": 9
+    },
+    "nt": {
+      "acetylcholine": 9
+    }
+  },
+  {
+    "type": "SIP124m",
+    "n": 7,
+    "median": 0.0,
+    "sides": {
+      "R": 3,
+      "L": 4
+    },
+    "fru": {
+      "fru_high": 7
+    },
+    "nt": {
+      "glutamate": 7
+    }
+  },
+  {
+    "type": "SIP146m",
+    "n": 9,
+    "median": 0.0,
+    "sides": {
+      "R": 5,
+      "L": 4
+    },
+    "fru": {
+      "fru_high": 9
+    },
+    "nt": {
+      "glutamate": 9
+    }
+  },
+  {
+    "type": "pC1_17a",
+    "n": 3,
+    "median": 0.0,
+    "sides": {
+      "R": 2,
+      "L": 1
+    },
+    "fru": {
+      "coexpress_low": 3
+    },
+    "nt": {
+      "acetylcholine": 3
+    }
+  },
+  {
+    "type": "SIP145m",
+    "n": 6,
+    "median": 0.0,
+    "sides": {
+      "R": 3,
+      "L": 3
+    },
+    "fru": {
+      "fru_high": 6
+    },
+    "nt": {
+      "glutamate": 6
+    }
+  },
+  {
+    "type": "SMP727m",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "L": 1,
+      "R": 1
+    },
+    "fru": {
+      "coexpress_high": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "PVLP206m",
+    "n": 4,
+    "median": 0.0,
+    "sides": {
+      "R": 2,
+      "L": 2
+    },
+    "fru": {
+      "fru_high": 4
+    },
+    "nt": {
+      "acetylcholine": 4
+    }
+  },
+  {
+    "type": "SMP700m",
+    "n": 4,
+    "median": 0.0,
+    "sides": {
+      "L": 2,
+      "R": 2
+    },
+    "fru": {
+      "coexpress_high": 4
+    },
+    "nt": {
+      "acetylcholine": 4
+    }
+  },
+  {
+    "type": "AVLP704m",
+    "n": 3,
+    "median": 0.0,
+    "sides": {
+      "R": 1,
+      "L": 2
+    },
+    "fru": {
+      "fru_high": 3
+    },
+    "nt": {
+      "acetylcholine": 3
+    }
+  },
+  {
+    "type": "pC1_17b",
+    "n": 5,
+    "median": 0.0,
+    "sides": {
+      "L": 3,
+      "R": 2
+    },
+    "fru": {
+      "coexpress_low": 5
+    },
+    "nt": {
+      "acetylcholine": 5
+    }
+  },
+  {
+    "type": "SIP141m",
+    "n": 6,
+    "median": 0.0,
+    "sides": {
+      "L": 3,
+      "R": 3
+    },
+    "fru": {
+      "fru_high": 6
+    },
+    "nt": {
+      "glutamate": 6
+    }
+  },
+  {
+    "type": "pC1_14a",
+    "n": 6,
+    "median": 0.0,
+    "sides": {
+      "L": 3,
+      "R": 3
+    },
+    "fru": {
+      "coexpress_low": 6
+    },
+    "nt": {
+      "acetylcholine": 6
+    }
+  },
+  {
+    "type": "AVLP738m",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "coexpress_high": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "pC1_13c",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "L": 1,
+      "R": 1
+    },
+    "fru": {
+      "dsx_high": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "FLA003m",
+    "n": 4,
+    "median": 0.0,
+    "sides": {
+      "L": 2,
+      "R": 2
+    },
+    "fru": {
+      "-": 4
+    },
+    "nt": {
+      "acetylcholine": 4
+    }
+  },
+  {
+    "type": "SMP702m",
+    "n": 4,
+    "median": 0.0,
+    "sides": {
+      "R": 2,
+      "L": 2
+    },
+    "fru": {
+      "-": 4
+    },
+    "nt": {
+      "glutamate": 4
+    }
+  },
+  {
+    "type": "pC1_6b",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "coexpress_high": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "SIP142m",
+    "n": 4,
+    "median": 0.0,
+    "sides": {
+      "R": 2,
+      "L": 2
+    },
+    "fru": {
+      "fru_high": 4
+    },
+    "nt": {
+      "glutamate": 4
+    }
+  },
+  {
+    "type": "SMP717m",
+    "n": 5,
+    "median": 0.0,
+    "sides": {
+      "L": 2,
+      "R": 3
+    },
+    "fru": {
+      "coexpress_low": 5
+    },
+    "nt": {
+      "acetylcholine": 5
+    }
+  },
+  {
+    "type": "AVLP736m",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "coexpress_high": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "SIP130m",
+    "n": 4,
+    "median": 0.0,
+    "sides": {
+      "L": 2,
+      "R": 2
+    },
+    "fru": {
+      "fru_high": 4
+    },
+    "nt": {
+      "acetylcholine": 4
+    }
+  },
+  {
+    "type": "AVLP764m",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "-": 2
+    },
+    "nt": {
+      "gaba": 2
+    }
+  },
+  {
+    "type": "pC1_7a",
+    "n": 4,
+    "median": 0.0,
+    "sides": {
+      "R": 2,
+      "L": 2
+    },
+    "fru": {
+      "coexpress_low": 4
+    },
+    "nt": {
+      "acetylcholine": 4
+    }
+  },
+  {
+    "type": "pC1_15b",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "coexpress_low": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "pC1_14b",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "coexpress_low": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "pC1_10b",
+    "n": 4,
+    "median": 0.0,
+    "sides": {
+      "L": 2,
+      "R": 2
+    },
+    "fru": {
+      "dsx_high": 4
+    },
+    "nt": {
+      "acetylcholine": 4
+    }
+  },
+  {
+    "type": "pC1_7b",
+    "n": 4,
+    "median": 0.0,
+    "sides": {
+      "R": 2,
+      "L": 2
+    },
+    "fru": {
+      "coexpress_low": 4
+    },
+    "nt": {
+      "acetylcholine": 4
+    }
+  },
+  {
+    "type": "mAL_m10",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "fru_high": 2
+    },
+    "nt": {
+      "gaba": 2
+    }
+  },
+  {
+    "type": "PVLP216m",
+    "n": 4,
+    "median": 0.0,
+    "sides": {
+      "R": 2,
+      "L": 2
+    },
+    "fru": {
+      "fru_high": 4
+    },
+    "nt": {
+      "acetylcholine": 4
+    }
+  },
+  {
+    "type": "SIP103m",
+    "n": 9,
+    "median": 0.0,
+    "sides": {
+      "L": 5,
+      "R": 4
+    },
+    "fru": {
+      "fru_high": 9
+    },
+    "nt": {
+      "glutamate": 9
+    }
+  },
+  {
+    "type": "LH003m",
+    "n": 6,
+    "median": 0.0,
+    "sides": {
+      "R": 3,
+      "L": 3
+    },
+    "fru": {
+      "fru_high": 6
+    },
+    "nt": {
+      "acetylcholine": 6
+    }
+  },
+  {
+    "type": "ICL006m",
+    "n": 5,
+    "median": 0.0,
+    "sides": {
+      "R": 3,
+      "L": 2
+    },
+    "fru": {
+      "fru_high": 5
+    },
+    "nt": {
+      "glutamate": 5
+    }
+  },
+  {
+    "type": "pC1_5b",
+    "n": 4,
+    "median": 0.0,
+    "sides": {
+      "R": 2,
+      "L": 2
+    },
+    "fru": {
+      "coexpress_high": 4
+    },
+    "nt": {
+      "acetylcholine": 4
+    }
+  },
+  {
+    "type": "pC1_8b",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "dsx_high": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "FLA005m",
+    "n": 3,
+    "median": 0.0,
+    "sides": {
+      "L": 1,
+      "R": 2
+    },
+    "fru": {
+      "-": 3
+    },
+    "nt": {
+      "acetylcholine": 3
+    }
+  },
+  {
+    "type": "SMP711m",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "coexpress_low": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "SMP703m",
+    "n": 14,
+    "median": 0.0,
+    "sides": {
+      "L": 7,
+      "R": 7
+    },
+    "fru": {
+      "fru_high": 14
+    },
+    "nt": {
+      "glutamate": 14
+    }
+  },
+  {
+    "type": "pC1_15a",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "coexpress_high": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "pC1_5a",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "coexpress_low": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "mAL_m2a",
+    "n": 4,
+    "median": 0.0,
+    "sides": {
+      "R": 2,
+      "L": 2
+    },
+    "fru": {
+      "fru_high": 4
+    },
+    "nt": {
+      "unclear": 4
+    }
+  },
+  {
+    "type": "FLA004m",
+    "n": 11,
+    "median": 0.0,
+    "sides": {
+      "L": 6,
+      "R": 5
+    },
+    "fru": {
+      "-": 11
+    },
+    "nt": {
+      "acetylcholine": 11
+    }
+  },
+  {
+    "type": "SIP143m",
+    "n": 4,
+    "median": 0.0,
+    "sides": {
+      "L": 2,
+      "R": 2
+    },
+    "fru": {
+      "fru_high": 4
+    },
+    "nt": {
+      "glutamate": 4
+    }
+  },
+  {
+    "type": "LH001m",
+    "n": 4,
+    "median": 0.0,
+    "sides": {
+      "R": 2,
+      "L": 2
+    },
+    "fru": {
+      "fru_high": 4
+    },
+    "nt": {
+      "acetylcholine": 4
+    }
+  },
+  {
+    "type": "pC1_8c",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "dsx_high": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "SIP123m",
+    "n": 4,
+    "median": 0.0,
+    "sides": {
+      "R": 2,
+      "L": 2
+    },
+    "fru": {
+      "fru_high": 4
+    },
+    "nt": {
+      "glutamate": 4
+    }
+  },
+  {
+    "type": "AOTU102m",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "L": 1,
+      "R": 1
+    },
+    "fru": {
+      "-": 2
+    },
+    "nt": {
+      "gaba": 2
+    }
+  },
+  {
+    "type": "SIP147m",
+    "n": 5,
+    "median": 0.0,
+    "sides": {
+      "R": 2,
+      "L": 3
+    },
+    "fru": {
+      "fru_high": 5
+    },
+    "nt": {
+      "glutamate": 5
+    }
+  },
+  {
+    "type": "SIP113m",
+    "n": 5,
+    "median": 0.0,
+    "sides": {
+      "L": 2,
+      "R": 3
+    },
+    "fru": {
+      "fru_high": 5
+    },
+    "nt": {
+      "glutamate": 5
+    }
+  },
+  {
+    "type": "ICL004m_b",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "fru_high": 2
+    },
+    "nt": {
+      "glutamate": 2
+    }
+  },
+  {
+    "type": "SMP723m",
+    "n": 11,
+    "median": 0.0,
+    "sides": {
+      "R": 6,
+      "L": 5
+    },
+    "fru": {
+      "fru_high": 11
+    },
+    "nt": {
+      "glutamate": 11
+    }
+  },
+  {
+    "type": "pC1_19",
+    "n": 7,
+    "median": 0.0,
+    "sides": {
+      "L": 4,
+      "R": 3
+    },
+    "fru": {
+      "dsx_high": 7
+    },
+    "nt": {
+      "acetylcholine": 7
+    }
+  },
+  {
+    "type": "SIP112m",
+    "n": 8,
+    "median": 0.0,
+    "sides": {
+      "R": 4,
+      "L": 4
+    },
+    "fru": {
+      "fru_high": 8
+    },
+    "nt": {
+      "glutamate": 8
+    }
+  },
+  {
+    "type": "SMP719m",
+    "n": 8,
+    "median": 0.0,
+    "sides": {
+      "R": 4,
+      "L": 4
+    },
+    "fru": {
+      "fru_high": 8
+    },
+    "nt": {
+      "glutamate": 8
+    }
+  },
+  {
+    "type": "mAL_m3a",
+    "n": 3,
+    "median": 0.0,
+    "sides": {
+      "L": 2,
+      "R": 1
+    },
+    "fru": {
+      "fru_high": 3
+    },
+    "nt": {
+      "unclear": 3
+    }
+  },
+  {
+    "type": "pC1_12a",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "coexpress_low": 2
+    },
+    "nt": {
+      "acetylcholine": 2
+    }
+  },
+  {
+    "type": "SMP729m",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "L": 1,
+      "R": 1
+    },
+    "fru": {
+      "fru_high": 2
+    },
+    "nt": {
+      "glutamate": 2
+    }
+  },
+  {
+    "type": "ICL013m_b",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "L": 1,
+      "R": 1
+    },
+    "fru": {
+      "fru_high": 2
+    },
+    "nt": {
+      "glutamate": 2
+    }
+  },
+  {
+    "type": "SMP720m",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "R": 1,
+      "L": 1
+    },
+    "fru": {
+      "coexpress_high": 2
+    },
+    "nt": {
+      "gaba": 2
+    }
+  },
+  {
+    "type": "FLA009m",
+    "n": 1,
+    "median": 0.0,
+    "sides": {
+      "R": 1
+    },
+    "fru": {
+      "-": 1
+    },
+    "nt": {
+      "acetylcholine": 1
+    }
+  },
+  {
+    "type": "mAL_m11",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "L": 1,
+      "R": 1
+    },
+    "fru": {
+      "fru_high": 2
+    },
+    "nt": {
+      "gaba": 2
+    }
+  },
+  {
+    "type": "SIP140m",
+    "n": 2,
+    "median": 0.0,
+    "sides": {
+      "L": 1,
+      "R": 1
+    },
+    "fru": {
+      "fru_high": 2
+    },
+    "nt": {
+      "glutamate": 2
+    }
+  }
+]

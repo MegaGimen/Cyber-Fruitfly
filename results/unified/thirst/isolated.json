@@ -1,0 +1,4097 @@
+{
+  "total": 4133,
+  "checksums": {
+    "fig3-code2.zip": "b26ea5ba1512e35fcc6f5bfe1e15879d4c098174e8e5f8b50ec5c87f50cf6534",
+    "fig3-data1.csv": "bf7be29b3dbc9c5cd3e461eab2328c8c445703d2c86a1940e0485e728b85cb56",
+    "supp1.csv": "bc73f0daafaf826cd111f5d24889eba39d388096094ee300943e8c532eeeb56f"
+  },
+  "labels": {
+    "SS31362": "gallinule and trogon",
+    "SS45730": "trogon",
+    "SS46912": "trogon",
+    "SS47278": "trogon"
+  },
+  "reference": {
+    "gallinule": {
+      "line": "JRC_SS32119",
+      "file": "JRC2018U_JRC_SS32119_20171122_22_B1_02_EXTRACTED_skeleton.nrrd",
+      "size": 3174
+    },
+    "pSG1": {
+      "line": "JRC_SS45950",
+      "file": "JRC2018U_JRC_SS45950_20171201_26_F7_02_EXTRACTED_skeleton.nrrd",
+      "size": 2384
+    },
+    "trogon": {
+      "line": "JRC_SS46912",
+      "file": "JRC2018U_JRC_SS46912_20171201_22_H3_02_EXTRACTED_skeleton.nrrd",
+      "size": 5629
+    }
+  },
+  "tests": {
+    "trogon": {
+      "4": {
+        "cells": [
+          {
+            "body": 19055,
+            "type": "SMP745",
+            "value": 0.7279645,
+            "mirrored": true
+          },
+          {
+            "body": 11740,
+            "type": "GNG540",
+            "value": 0.6045653,
+            "mirrored": true
+          },
+          {
+            "body": 37813,
+            "type": "PRW044",
+            "value": 0.5353531,
+            "mirrored": true
+          },
+          {
+            "body": 52861,
+            "type": "PRW044",
+            "value": 0.5221411,
+            "mirrored": true
+          },
+          {
+            "body": 536383,
+            "type": "PRW044",
+            "value": 0.5126649,
+            "mirrored": false
+          },
+          {
+            "body": 22900,
+            "type": "PRW031",
+            "value": 0.510219,
+            "mirrored": false
+          },
+          {
+            "body": 526699,
+            "type": "PRW026",
+            "value": 0.5051507,
+            "mirrored": true
+          },
+          {
+            "body": 512546,
+            "type": "PRW026",
+            "value": 0.5047806,
+            "mirrored": false
+          },
+          {
+            "body": 19956,
+            "type": "PRW031",
+            "value": 0.5021302,
+            "mirrored": false
+          },
+          {
+            "body": 522815,
+            "type": "PRW068",
+            "value": 0.5019928,
+            "mirrored": true
+          },
+          {
+            "body": 17545,
+            "type": "PRW013",
+            "value": 0.5007863,
+            "mirrored": true
+          },
+          {
+            "body": 15175,
+            "type": "PRW044",
+            "value": 0.5004717,
+            "mirrored": true
+          },
+          {
+            "body": 21252,
+            "type": "PRW031",
+            "value": 0.4986905,
+            "mirrored": true
+          },
+          {
+            "body": 14351,
+            "type": "PRW026",
+            "value": 0.4978516,
+            "mirrored": true
+          },
+          {
+            "body": 26891,
+            "type": "PRW043",
+            "value": 0.4938833,
+            "mirrored": true
+          },
+          {
+            "body": 25250,
+            "type": "PRW043",
+            "value": 0.4906158,
+            "mirrored": true
+          },
+          {
+            "body": 11415,
+            "type": "GNG484",
+            "value": 0.4902731,
+            "mirrored": true
+          },
+          {
+            "body": 15707,
+            "type": "GNG045",
+            "value": 0.4889473,
+            "mirrored": true
+          },
+          {
+            "body": 47257,
+            "type": "PRW031",
+            "value": 0.48889,
+            "mirrored": true
+          },
+          {
+            "body": 530208,
+            "type": "PRW027",
+            "value": 0.4873664,
+            "mirrored": false
+          },
+          {
+            "body": 28950,
+            "type": "PRW027",
+            "value": 0.4861863,
+            "mirrored": true
+          },
+          {
+            "body": 90116,
+            "type": "PRW026",
+            "value": 0.4855643,
+            "mirrored": false
+          },
+          {
+            "body": 23456,
+            "type": "PRW005",
+            "value": 0.4830904,
+            "mirrored": true
+          },
+          {
+            "body": 15487,
+            "type": "GNG550",
+            "value": 0.481853,
+            "mirrored": false
+          },
+          {
+            "body": 69045,
+            "type": "PRW043",
+            "value": 0.4817647,
+            "mirrored": false
+          },
+          {
+            "body": 14772,
+            "type": "PRW065",
+            "value": 0.4813211,
+            "mirrored": false
+          },
+          {
+            "body": 98015,
+            "type": "PRW005",
+            "value": 0.4762851,
+            "mirrored": true
+          },
+          {
+            "body": 552307,
+            "type": "PRW044",
+            "value": 0.4748542,
+            "mirrored": false
+          },
+          {
+            "body": 27166,
+            "type": "PRW026",
+            "value": 0.4747265,
+            "mirrored": false
+          },
+          {
+            "body": 570199,
+            "type": "PRW013",
+            "value": 0.4738474,
+            "mirrored": false
+          },
+          {
+            "body": 28334,
+            "type": "PRW005",
+            "value": 0.4725263,
+            "mirrored": true
+          },
+          {
+            "body": 63874,
+            "type": "PRW059",
+            "value": 0.4724066,
+            "mirrored": true
+          }
+        ],
+        "types": [
+          [
+            "SMP745",
+            0.5965371,
+            2
+          ],
+          [
+            "GNG540",
+            0.5097403,
+            2
+          ],
+          [
+            "PRW031",
+            0.5004103,
+            4
+          ],
+          [
+            "PRW026",
+            0.4978516,
+            5
+          ],
+          [
+            "PRW044",
+            0.487663,
+            8
+          ],
+          [
+            "PRW013",
+            0.4873169,
+            2
+          ],
+          [
+            "PRW027",
+            0.4867763,
+            2
+          ],
+          [
+            "PRW068",
+            0.4860167,
+            2
+          ],
+          [
+            "PRW043",
+            0.4817647,
+            5
+          ],
+          [
+            "GNG484",
+            0.4804243,
+            2
+          ],
+          [
+            "GNG045",
+            0.4792435,
+            2
+          ],
+          [
+            "GNG550",
+            0.4714979,
+            2
+          ],
+          [
+            "PRW065",
+            0.4698197,
+            2
+          ],
+          [
+            "GNG051",
+            0.4618021,
+            2
+          ],
+          [
+            "PRW005",
+            0.4580664,
+            14
+          ],
+          [
+            "PRW060",
+            0.4568945,
+            2
+          ],
+          [
+            "GNG067",
+            0.4564407,
+            2
+          ],
+          [
+            "GNG058",
+            0.4499954,
+            2
+          ],
+          [
+            "PRW059",
+            0.4497172,
+            2
+          ],
+          [
+            "PRW042",
+            0.4462093,
+            6
+          ],
+          [
+            "PRW017",
+            0.4456025,
+            4
+          ],
+          [
+            "PRW049",
+            0.4355765,
+            2
+          ],
+          [
+            "PRW025",
+            0.4355709,
+            6
+          ],
+          [
+            "GNG032",
+            0.4336038,
+            2
+          ],
+          [
+            "GNG049",
+            0.4320123,
+            2
+          ],
+          [
+            "SMP545",
+            0.4296037,
+            2
+          ],
+          [
+            "GNG628",
+            0.4225604,
+            2
+          ],
+          [
+            "GNG070",
+            0.4222494,
+            2
+          ]
+        ]
+      },
+      "8": {
+        "cells": [
+          {
+            "body": 19055,
+            "type": "SMP745",
+            "value": 0.9013699,
+            "mirrored": true
+          },
+          {
+            "body": 11740,
+            "type": "GNG540",
+            "value": 0.7814334,
+            "mirrored": true
+          },
+          {
+            "body": 536383,
+            "type": "PRW044",
+            "value": 0.7342012,
+            "mirrored": false
+          },
+          {
+            "body": 37813,
+            "type": "PRW044",
+            "value": 0.7281446,
+            "mirrored": true
+          },
+          {
+            "body": 14772,
+            "type": "PRW065",
+            "value": 0.7213283,
+            "mirrored": false
+          },
+          {
+            "body": 26891,
+            "type": "PRW043",
+            "value": 0.7200833,
+            "mirrored": true
+          },
+          {
+            "body": 526699,
+            "type": "PRW026",
+            "value": 0.7189355,
+            "mirrored": true
+          },
+          {
+            "body": 22900,
+            "type": "PRW031",
+            "value": 0.7180197,
+            "mirrored": false
+          },
+          {
+            "body": 52861,
+            "type": "PRW044",
+            "value": 0.7175603,
+            "mirrored": true
+          },
+          {
+            "body": 25250,
+            "type": "PRW043",
+            "value": 0.7168296,
+            "mirrored": true
+          },
+          {
+            "body": 512546,
+            "type": "PRW026",
+            "value": 0.7138341,
+            "mirrored": false
+          },
+          {
+            "body": 15487,
+            "type": "GNG550",
+            "value": 0.7091427,
+            "mirrored": false
+          },
+          {
+            "body": 69045,
+            "type": "PRW043",
+            "value": 0.7078119,
+            "mirrored": false
+          },
+          {
+            "body": 11415,
+            "type": "GNG484",
+            "value": 0.707552,
+            "mirrored": true
+          },
+          {
+            "body": 19956,
+            "type": "PRW031",
+            "value": 0.7051039,
+            "mirrored": false
+          },
+          {
+            "body": 14351,
+            "type": "PRW026",
+            "value": 0.7046283,
+            "mirrored": true
+          },
+          {
+            "body": 39767,
+            "type": "PRW043",
+            "value": 0.7035036,
+            "mirrored": true
+          },
+          {
+            "body": 21252,
+            "type": "PRW031",
+            "value": 0.7033926,
+            "mirrored": true
+          },
+          {
+            "body": 17545,
+            "type": "PRW013",
+            "value": 0.7033159,
+            "mirrored": true
+          },
+          {
+            "body": 21805,
+            "type": "PRW006",
+            "value": 0.7013829,
+            "mirrored": true
+          },
+          {
+            "body": 529753,
+            "type": "PRW006",
+            "value": 0.7000906,
+            "mirrored": true
+          },
+          {
+            "body": 570199,
+            "type": "PRW013",
+            "value": 0.6990912,
+            "mirrored": false
+          },
+          {
+            "body": 11496,
+            "type": "GNG484",
+            "value": 0.6984692,
+            "mirrored": false
+          },
+          {
+            "body": 11087,
+            "type": "PRW060",
+            "value": 0.6976056,
+            "mirrored": false
+          },
+          {
+            "body": 27166,
+            "type": "PRW026",
+            "value": 0.6920922,
+            "mirrored": false
+          },
+          {
+            "body": 47257,
+            "type": "PRW031",
+            "value": 0.6917571,
+            "mirrored": true
+          },
+          {
+            "body": 520646,
+            "type": "PRW060",
+            "value": 0.6916695,
+            "mirrored": true
+          },
+          {
+            "body": 90116,
+            "type": "PRW026",
+            "value": 0.6905029,
+            "mirrored": false
+          },
+          {
+            "body": 28950,
+            "type": "PRW027",
+            "value": 0.6904482,
+            "mirrored": true
+          },
+          {
+            "body": 12296,
+            "type": "SMP545",
+            "value": 0.6890505,
+            "mirrored": true
+          },
+          {
+            "body": 545990,
+            "type": "PRW006",
+            "value": 0.6884972,
+            "mirrored": false
+          },
+          {
+            "body": 23456,
+            "type": "PRW005",
+            "value": 0.6875302,
+            "mirrored": true
+          }
+        ],
+        "types": [
+          [
+            "SMP745",
+            0.7645249,
+            2
+          ],
+          [
+            "GNG540",
+            0.710075,
+            2
+          ],
+          [
+            "PRW043",
+            0.7078119,
+            5
+          ],
+          [
+            "PRW026",
+            0.7046283,
+            5
+          ],
+          [
+            "PRW031",
+            0.7042483,
+            4
+          ],
+          [
+            "GNG484",
+            0.7030106,
+            2
+          ],
+          [
+            "PRW013",
+            0.7012035,
+            2
+          ],
+          [
+            "PRW065",
+            0.700546,
+            2
+          ],
+          [
+            "PRW060",
+            0.6946376,
+            2
+          ],
+          [
+            "GNG550",
+            0.6901652,
+            2
+          ],
+          [
+            "PRW027",
+            0.6859537,
+            2
+          ],
+          [
+            "SMP545",
+            0.6787651,
+            2
+          ],
+          [
+            "PRW005",
+            0.6776989,
+            14
+          ],
+          [
+            "PRW025",
+            0.6773915,
+            6
+          ],
+          [
+            "PRW044",
+            0.6702372,
+            8
+          ],
+          [
+            "PRW038",
+            0.6694015,
+            2
+          ],
+          [
+            "PRW017",
+            0.6608112,
+            4
+          ],
+          [
+            "PRW016",
+            0.6592877,
+            6
+          ],
+          [
+            "PRW056",
+            0.658186,
+            2
+          ],
+          [
+            "PRW042",
+            0.6528907,
+            6
+          ],
+          [
+            "PRW041",
+            0.6396818,
+            6
+          ],
+          [
+            "PRW006",
+            0.636836,
+            19
+          ],
+          [
+            "PRW068",
+            0.6315739,
+            2
+          ],
+          [
+            "AN05B101",
+            0.6313438,
+            1
+          ],
+          [
+            "PRW037",
+            0.629973,
+            6
+          ],
+          [
+            "PRW073",
+            0.6264222,
+            2
+          ],
+          [
+            "GNG101",
+            0.6252176,
+            2
+          ],
+          [
+            "GNG323",
+            0.6142679,
+            1
+          ]
+        ]
+      },
+      "12": {
+        "cells": [
+          {
+            "body": 19055,
+            "type": "SMP745",
+            "value": 0.9507096,
+            "mirrored": true
+          },
+          {
+            "body": 11740,
+            "type": "GNG540",
+            "value": 0.852346,
+            "mirrored": true
+          },
+          {
+            "body": 536383,
+            "type": "PRW044",
+            "value": 0.833517,
+            "mirrored": false
+          },
+          {
+            "body": 26891,
+            "type": "PRW043",
+            "value": 0.8316464,
+            "mirrored": true
+          },
+          {
+            "body": 526699,
+            "type": "PRW026",
+            "value": 0.8274779,
+            "mirrored": true
+          },
+          {
+            "body": 25250,
+            "type": "PRW043",
+            "value": 0.8260761,
+            "mirrored": true
+          },
+          {
+            "body": 69045,
+            "type": "PRW043",
+            "value": 0.8252454,
+            "mirrored": false
+          },
+          {
+            "body": 22900,
+            "type": "PRW031",
+            "value": 0.8252313,
+            "mirrored": false
+          },
+          {
+            "body": 512546,
+            "type": "PRW026",
+            "value": 0.8243925,
+            "mirrored": false
+          },
+          {
+            "body": 14772,
+            "type": "PRW065",
+            "value": 0.8236638,
+            "mirrored": false
+          },
+          {
+            "body": 21805,
+            "type": "PRW006",
+            "value": 0.8231632,
+            "mirrored": true
+          },
+          {
+            "body": 529753,
+            "type": "PRW006",
+            "value": 0.8191824,
+            "mirrored": true
+          },
+          {
+            "body": 39767,
+            "type": "PRW043",
+            "value": 0.8164641,
+            "mirrored": true
+          },
+          {
+            "body": 37813,
+            "type": "PRW044",
+            "value": 0.8163823,
+            "mirrored": true
+          },
+          {
+            "body": 15487,
+            "type": "GNG550",
+            "value": 0.8162918,
+            "mirrored": false
+          },
+          {
+            "body": 14351,
+            "type": "PRW026",
+            "value": 0.8148567,
+            "mirrored": true
+          },
+          {
+            "body": 570199,
+            "type": "PRW013",
+            "value": 0.8146036,
+            "mirrored": false
+          },
+          {
+            "body": 19956,
+            "type": "PRW031",
+            "value": 0.8137072,
+            "mirrored": false
+          },
+          {
+            "body": 17545,
+            "type": "PRW013",
+            "value": 0.8136613,
+            "mirrored": true
+          },
+          {
+            "body": 24837,
+            "type": "PRW017",
+            "value": 0.8123268,
+            "mirrored": false
+          },
+          {
+            "body": 21252,
+            "type": "PRW031",
+            "value": 0.8122344,
+            "mirrored": true
+          },
+          {
+            "body": 105469,
+            "type": "PRW025",
+            "value": 0.8106349,
+            "mirrored": false
+          },
+          {
+            "body": 24946,
+            "type": "PRW005",
+            "value": 0.809356,
+            "mirrored": false
+          },
+          {
+            "body": 27166,
+            "type": "PRW026",
+            "value": 0.8086923,
+            "mirrored": false
+          },
+          {
+            "body": 545990,
+            "type": "PRW006",
+            "value": 0.8069643,
+            "mirrored": false
+          },
+          {
+            "body": 555262,
+            "type": "PRW006",
+            "value": 0.8068432,
+            "mirrored": false
+          },
+          {
+            "body": 11415,
+            "type": "GNG484",
+            "value": 0.8050002,
+            "mirrored": true
+          },
+          {
+            "body": 11496,
+            "type": "GNG484",
+            "value": 0.8043099,
+            "mirrored": false
+          },
+          {
+            "body": 52861,
+            "type": "PRW044",
+            "value": 0.8028916,
+            "mirrored": true
+          },
+          {
+            "body": 47257,
+            "type": "PRW031",
+            "value": 0.8027979,
+            "mirrored": true
+          },
+          {
+            "body": 19023,
+            "type": "PRW005",
+            "value": 0.8020525,
+            "mirrored": false
+          },
+          {
+            "body": 28950,
+            "type": "PRW027",
+            "value": 0.8020035,
+            "mirrored": true
+          }
+        ],
+        "types": [
+          [
+            "SMP745",
+            0.8298891,
+            2
+          ],
+          [
+            "PRW043",
+            0.8252454,
+            5
+          ],
+          [
+            "PRW026",
+            0.8148567,
+            5
+          ],
+          [
+            "PRW013",
+            0.8141324,
+            2
+          ],
+          [
+            "PRW031",
+            0.8129708,
+            4
+          ],
+          [
+            "PRW065",
+            0.8082212,
+            2
+          ],
+          [
+            "GNG484",
+            0.804655,
+            2
+          ],
+          [
+            "GNG540",
+            0.798554,
+            2
+          ],
+          [
+            "PRW060",
+            0.7979158,
+            2
+          ],
+          [
+            "GNG550",
+            0.797612,
+            2
+          ],
+          [
+            "PRW027",
+            0.7966194,
+            2
+          ],
+          [
+            "PRW025",
+            0.7950128,
+            6
+          ],
+          [
+            "PRW038",
+            0.7946673,
+            2
+          ],
+          [
+            "SMP545",
+            0.7944312,
+            2
+          ],
+          [
+            "PRW005",
+            0.7936454,
+            14
+          ],
+          [
+            "PRW016",
+            0.7901594,
+            6
+          ],
+          [
+            "PRW017",
+            0.7833811,
+            4
+          ],
+          [
+            "PRW056",
+            0.7819297,
+            2
+          ],
+          [
+            "PRW042",
+            0.7773223,
+            6
+          ],
+          [
+            "PRW041",
+            0.7708904,
+            6
+          ],
+          [
+            "PRW006",
+            0.7676019,
+            19
+          ],
+          [
+            "PRW037",
+            0.7601602,
+            6
+          ],
+          [
+            "PRW073",
+            0.7601541,
+            2
+          ],
+          [
+            "PRW044",
+            0.7571747,
+            8
+          ],
+          [
+            "GNG323",
+            0.7526382,
+            1
+          ],
+          [
+            "AN05B101",
+            0.7521158,
+            1
+          ],
+          [
+            "GNG101",
+            0.7488748,
+            2
+          ],
+          [
+            "PRW058",
+            0.7370556,
+            2
+          ]
+        ]
+      }
+    },
+    "trogon_reverse": {
+      "4": {
+        "cells": [
+          {
+            "body": 108636,
+            "type": "CB1478",
+            "value": 0.3137964,
+            "mirrored": true
+          },
+          {
+            "body": 520083,
+            "type": "SMP053",
+            "value": 0.2995102,
+            "mirrored": false
+          },
+          {
+            "body": 54010,
+            "type": "SMP118",
+            "value": 0.2952255,
+            "mirrored": false
+          },
+          {
+            "body": 121817,
+            "type": "CB1478",
+            "value": 0.2942662,
+            "mirrored": false
+          },
+          {
+            "body": 14896,
+            "type": "SMP273",
+            "value": 0.2854747,
+            "mirrored": true
+          },
+          {
+            "body": 16517,
+            "type": "SMP273",
+            "value": 0.2731651,
+            "mirrored": false
+          },
+          {
+            "body": 537659,
+            "type": "SMP138",
+            "value": 0.2687568,
+            "mirrored": true
+          },
+          {
+            "body": 525777,
+            "type": "SMP165",
+            "value": 0.2673456,
+            "mirrored": true
+          },
+          {
+            "body": 120851,
+            "type": "SMP139",
+            "value": 0.2670191,
+            "mirrored": false
+          },
+          {
+            "body": 512187,
+            "type": "SMP056",
+            "value": 0.2628564,
+            "mirrored": false
+          },
+          {
+            "body": 64689,
+            "type": "SMP138",
+            "value": 0.2624146,
+            "mirrored": false
+          },
+          {
+            "body": 15117,
+            "type": "SMP385",
+            "value": 0.2546545,
+            "mirrored": false
+          },
+          {
+            "body": 13523,
+            "type": "SMP165",
+            "value": 0.2535033,
+            "mirrored": false
+          },
+          {
+            "body": 30808,
+            "type": "SMP117_a",
+            "value": 0.2511769,
+            "mirrored": false
+          },
+          {
+            "body": 13307,
+            "type": "SMP385",
+            "value": 0.250624,
+            "mirrored": false
+          },
+          {
+            "body": 522984,
+            "type": "SMP056",
+            "value": 0.2413497,
+            "mirrored": true
+          },
+          {
+            "body": 84925,
+            "type": "SMP122",
+            "value": 0.2365776,
+            "mirrored": false
+          },
+          {
+            "body": 100453,
+            "type": "SMP118",
+            "value": 0.234404,
+            "mirrored": true
+          },
+          {
+            "body": 140656,
+            "type": "SMP139",
+            "value": 0.2329048,
+            "mirrored": true
+          },
+          {
+            "body": 38569,
+            "type": "SMP122",
+            "value": 0.2273294,
+            "mirrored": false
+          },
+          {
+            "body": 18185,
+            "type": "SMP116",
+            "value": 0.2264493,
+            "mirrored": false
+          },
+          {
+            "body": 533155,
+            "type": "SMP117_a",
+            "value": 0.2249799,
+            "mirrored": true
+          },
+          {
+            "body": 17988,
+            "type": "SMP053",
+            "value": 0.2200593,
+            "mirrored": true
+          },
+          {
+            "body": 84121,
+            "type": "SMP122",
+            "value": 0.2160909,
+            "mirrored": true
+          },
+          {
+            "body": 11942,
+            "type": "SMP051",
+            "value": 0.2129671,
+            "mirrored": false
+          },
+          {
+            "body": 78393,
+            "type": "SMP117_b",
+            "value": 0.2091272,
+            "mirrored": false
+          },
+          {
+            "body": 14541,
+            "type": "SMP051",
+            "value": 0.2068865,
+            "mirrored": true
+          },
+          {
+            "body": 521778,
+            "type": "SMP052",
+            "value": 0.2056511,
+            "mirrored": false
+          },
+          {
+            "body": 20347,
+            "type": "SMP052",
+            "value": 0.2056441,
+            "mirrored": false
+          },
+          {
+            "body": 68776,
+            "type": "SMP133",
+            "value": 0.2051893,
+            "mirrored": true
+          },
+          {
+            "body": 10645,
+            "type": "SMP383",
+            "value": 0.2041809,
+            "mirrored": false
+          },
+          {
+            "body": 512910,
+            "type": "SMP469",
+            "value": 0.2040663,
+            "mirrored": false
+          }
+        ],
+        "types": [
+          [
+            "CB1478",
+            0.3040313,
+            2
+          ],
+          [
+            "SMP273",
+            0.2793199,
+            2
+          ],
+          [
+            "SMP138",
+            0.2655857,
+            2
+          ],
+          [
+            "SMP118",
+            0.2648148,
+            2
+          ],
+          [
+            "SMP165",
+            0.2604245,
+            2
+          ],
+          [
+            "SMP053",
+            0.2597848,
+            2
+          ],
+          [
+            "SMP385",
+            0.2526393,
+            2
+          ],
+          [
+            "SMP056",
+            0.2521031,
+            2
+          ],
+          [
+            "SMP139",
+            0.2499619,
+            2
+          ],
+          [
+            "SMP117_a",
+            0.2380784,
+            2
+          ],
+          [
+            "SMP122",
+            0.2273294,
+            3
+          ],
+          [
+            "SMP051",
+            0.2099268,
+            2
+          ],
+          [
+            "SMP116",
+            0.2070185,
+            2
+          ],
+          [
+            "SMP253",
+            0.201004,
+            2
+          ],
+          [
+            "SMP117_b",
+            0.2004411,
+            2
+          ],
+          [
+            "SMP383",
+            0.1963663,
+            2
+          ],
+          [
+            "SMP052",
+            0.1961319,
+            4
+          ],
+          [
+            "SMP254",
+            0.194427,
+            2
+          ],
+          [
+            "SMP092",
+            0.1940706,
+            4
+          ],
+          [
+            "SMP469",
+            0.1876507,
+            4
+          ],
+          [
+            "GNG323",
+            0.1858226,
+            1
+          ],
+          [
+            "SIP102m",
+            0.1846077,
+            2
+          ],
+          [
+            "SMP160",
+            0.1823497,
+            4
+          ],
+          [
+            "SMP198",
+            0.1823308,
+            2
+          ],
+          [
+            "SMP376",
+            0.1822321,
+            2
+          ],
+          [
+            "SMP156",
+            0.1777814,
+            2
+          ],
+          [
+            "SMP133",
+            0.1771921,
+            10
+          ],
+          [
+            "SMP381_b",
+            0.1769716,
+            4
+          ]
+        ]
+      },
+      "8": {
+        "cells": [
+          {
+            "body": 108636,
+            "type": "CB1478",
+            "value": 0.4238315,
+            "mirrored": true
+          },
+          {
+            "body": 121817,
+            "type": "CB1478",
+            "value": 0.4165838,
+            "mirrored": false
+          },
+          {
+            "body": 520083,
+            "type": "SMP053",
+            "value": 0.4115202,
+            "mirrored": false
+          },
+          {
+            "body": 14896,
+            "type": "SMP273",
+            "value": 0.3965778,
+            "mirrored": true
+          },
+          {
+            "body": 512187,
+            "type": "SMP056",
+            "value": 0.3961004,
+            "mirrored": false
+          },
+          {
+            "body": 54010,
+            "type": "SMP118",
+            "value": 0.3956845,
+            "mirrored": false
+          },
+          {
+            "body": 525777,
+            "type": "SMP165",
+            "value": 0.3922486,
+            "mirrored": true
+          },
+          {
+            "body": 10941,
+            "type": "GNG121",
+            "value": 0.3902602,
+            "mirrored": true
+          },
+          {
+            "body": 537659,
+            "type": "SMP138",
+            "value": 0.3873897,
+            "mirrored": true
+          },
+          {
+            "body": 16517,
+            "type": "SMP273",
+            "value": 0.3855446,
+            "mirrored": false
+          },
+          {
+            "body": 512910,
+            "type": "SMP469",
+            "value": 0.3848267,
+            "mirrored": false
+          },
+          {
+            "body": 13523,
+            "type": "SMP165",
+            "value": 0.3818493,
+            "mirrored": false
+          },
+          {
+            "body": 120851,
+            "type": "SMP139",
+            "value": 0.379563,
+            "mirrored": false
+          },
+          {
+            "body": 64689,
+            "type": "SMP138",
+            "value": 0.3778164,
+            "mirrored": false
+          },
+          {
+            "body": 522984,
+            "type": "SMP056",
+            "value": 0.3764055,
+            "mirrored": true
+          },
+          {
+            "body": 10695,
+            "type": "GNG323",
+            "value": 0.3757618,
+            "mirrored": false
+          },
+          {
+            "body": 25910,
+            "type": "SMP469",
+            "value": 0.3684506,
+            "mirrored": true
+          },
+          {
+            "body": 140656,
+            "type": "SMP139",
+            "value": 0.3665498,
+            "mirrored": true
+          },
+          {
+            "body": 30808,
+            "type": "SMP117_a",
+            "value": 0.3646323,
+            "mirrored": false
+          },
+          {
+            "body": 513865,
+            "type": "SMP469",
+            "value": 0.3611561,
+            "mirrored": true
+          },
+          {
+            "body": 18185,
+            "type": "SMP116",
+            "value": 0.3555382,
+            "mirrored": false
+          },
+          {
+            "body": 11357,
+            "type": "GNG121",
+            "value": 0.3551177,
+            "mirrored": false
+          },
+          {
+            "body": 13307,
+            "type": "SMP385",
+            "value": 0.3521504,
+            "mirrored": true
+          },
+          {
+            "body": 100453,
+            "type": "SMP118",
+            "value": 0.3519269,
+            "mirrored": false
+          },
+          {
+            "body": 15117,
+            "type": "SMP385",
+            "value": 0.3518653,
+            "mirrored": false
+          },
+          {
+            "body": 37813,
+            "type": "PRW044",
+            "value": 0.3510094,
+            "mirrored": true
+          },
+          {
+            "body": 167974,
+            "type": "CB4081",
+            "value": 0.3493722,
+            "mirrored": false
+          },
+          {
+            "body": 11038,
+            "type": "GNG321",
+            "value": 0.3426674,
+            "mirrored": false
+          },
+          {
+            "body": 524224,
+            "type": "GNG101",
+            "value": 0.3413657,
+            "mirrored": true
+          },
+          {
+            "body": 26815,
+            "type": "GNG268",
+            "value": 0.3376287,
+            "mirrored": true
+          },
+          {
+            "body": 533155,
+            "type": "SMP117_a",
+            "value": 0.3375329,
+            "mirrored": true
+          },
+          {
+            "body": 521778,
+            "type": "SMP052",
+            "value": 0.3365664,
+            "mirrored": false
+          }
+        ],
+        "types": [
+          [
+            "CB1478",
+            0.4202077,
+            2
+          ],
+          [
+            "SMP273",
+            0.3910612,
+            2
+          ],
+          [
+            "SMP165",
+            0.387049,
+            2
+          ],
+          [
+            "SMP056",
+            0.3862529,
+            2
+          ],
+          [
+            "SMP138",
+            0.3826031,
+            2
+          ],
+          [
+            "GNG323",
+            0.3757618,
+            1
+          ],
+          [
+            "SMP118",
+            0.3738057,
+            2
+          ],
+          [
+            "SMP139",
+            0.3730564,
+            2
+          ],
+          [
+            "GNG121",
+            0.372689,
+            2
+          ],
+          [
+            "SMP469",
+            0.3648034,
+            4
+          ],
+          [
+            "SMP053",
+            0.3548088,
+            2
+          ],
+          [
+            "SMP385",
+            0.3520079,
+            2
+          ],
+          [
+            "SMP117_a",
+            0.3510826,
+            2
+          ],
+          [
+            "SMP116",
+            0.3363142,
+            2
+          ],
+          [
+            "oviIN",
+            0.3294793,
+            2
+          ],
+          [
+            "GNG101",
+            0.3290083,
+            2
+          ],
+          [
+            "SMP482",
+            0.3231736,
+            4
+          ],
+          [
+            "GNG166",
+            0.3220256,
+            2
+          ],
+          [
+            "GNG268",
+            0.3212275,
+            2
+          ],
+          [
+            "SMP092",
+            0.319329,
+            4
+          ],
+          [
+            "SMP117_b",
+            0.3154839,
+            2
+          ],
+          [
+            "GNG321",
+            0.3150163,
+            2
+          ],
+          [
+            "SMP593",
+            0.3137066,
+            2
+          ],
+          [
+            "SMP122",
+            0.3121723,
+            3
+          ],
+          [
+            "SMP051",
+            0.3088993,
+            2
+          ],
+          [
+            "SMP543",
+            0.3086924,
+            2
+          ],
+          [
+            "DNpe053",
+            0.3035395,
+            1
+          ],
+          [
+            "GNG104",
+            0.301904,
+            2
+          ]
+        ]
+      },
+      "12": {
+        "cells": [
+          {
+            "body": 10941,
+            "type": "GNG121",
+            "value": 0.544508,
+            "mirrored": true
+          },
+          {
+            "body": 10695,
+            "type": "GNG323",
+            "value": 0.5238708,
+            "mirrored": true
+          },
+          {
+            "body": 512910,
+            "type": "SMP469",
+            "value": 0.5205365,
+            "mirrored": false
+          },
+          {
+            "body": 11357,
+            "type": "GNG121",
+            "value": 0.5099282,
+            "mirrored": false
+          },
+          {
+            "body": 25910,
+            "type": "SMP469",
+            "value": 0.5078555,
+            "mirrored": true
+          },
+          {
+            "body": 37813,
+            "type": "PRW044",
+            "value": 0.5077318,
+            "mirrored": true
+          },
+          {
+            "body": 15690,
+            "type": "SMP482",
+            "value": 0.5029901,
+            "mirrored": false
+          },
+          {
+            "body": 513865,
+            "type": "SMP469",
+            "value": 0.502358,
+            "mirrored": true
+          },
+          {
+            "body": 524224,
+            "type": "GNG101",
+            "value": 0.5012209,
+            "mirrored": true
+          },
+          {
+            "body": 11038,
+            "type": "GNG321",
+            "value": 0.4907273,
+            "mirrored": false
+          },
+          {
+            "body": 47008,
+            "type": "SMP482",
+            "value": 0.487784,
+            "mirrored": true
+          },
+          {
+            "body": 14134,
+            "type": "GNG101",
+            "value": 0.4836735,
+            "mirrored": false
+          },
+          {
+            "body": 529617,
+            "type": "SMP482",
+            "value": 0.4814355,
+            "mirrored": false
+          },
+          {
+            "body": 25177,
+            "type": "SMP110",
+            "value": 0.4793733,
+            "mirrored": false
+          },
+          {
+            "body": 10138,
+            "type": "oviIN",
+            "value": 0.4750346,
+            "mirrored": true
+          },
+          {
+            "body": 536383,
+            "type": "PRW044",
+            "value": 0.472624,
+            "mirrored": false
+          },
+          {
+            "body": 10097,
+            "type": "oviIN",
+            "value": 0.4723008,
+            "mirrored": false
+          },
+          {
+            "body": 512187,
+            "type": "SMP056",
+            "value": 0.467481,
+            "mirrored": false
+          },
+          {
+            "body": 26815,
+            "type": "GNG268",
+            "value": 0.4672538,
+            "mirrored": true
+          },
+          {
+            "body": 108636,
+            "type": "CB1478",
+            "value": 0.4653085,
+            "mirrored": true
+          },
+          {
+            "body": 17992,
+            "type": "SMP482",
+            "value": 0.4638974,
+            "mirrored": true
+          },
+          {
+            "body": 10963,
+            "type": "SMP543",
+            "value": 0.4636839,
+            "mirrored": false
+          },
+          {
+            "body": 522465,
+            "type": "SMP593",
+            "value": 0.4632785,
+            "mirrored": false
+          },
+          {
+            "body": 121817,
+            "type": "CB1478",
+            "value": 0.4629228,
+            "mirrored": false
+          },
+          {
+            "body": 520083,
+            "type": "SMP053",
+            "value": 0.4586202,
+            "mirrored": false
+          },
+          {
+            "body": 11489,
+            "type": "GNG160",
+            "value": 0.4576823,
+            "mirrored": false
+          },
+          {
+            "body": 10707,
+            "type": "SMP593",
+            "value": 0.452164,
+            "mirrored": true
+          },
+          {
+            "body": 52861,
+            "type": "PRW044",
+            "value": 0.4506235,
+            "mirrored": true
+          },
+          {
+            "body": 16370,
+            "type": "GNG166",
+            "value": 0.4487837,
+            "mirrored": true
+          },
+          {
+            "body": 167974,
+            "type": "CB4081",
+            "value": 0.4485622,
+            "mirrored": false
+          },
+          {
+            "body": 522984,
+            "type": "SMP056",
+            "value": 0.4480931,
+            "mirrored": true
+          },
+          {
+            "body": 525777,
+            "type": "SMP165",
+            "value": 0.4465458,
+            "mirrored": true
+          }
+        ],
+        "types": [
+          [
+            "GNG121",
+            0.5272181,
+            2
+          ],
+          [
+            "GNG323",
+            0.5238708,
+            1
+          ],
+          [
+            "SMP469",
+            0.5051068,
+            4
+          ],
+          [
+            "GNG101",
+            0.4924472,
+            2
+          ],
+          [
+            "SMP482",
+            0.4846098,
+            4
+          ],
+          [
+            "oviIN",
+            0.4736677,
+            2
+          ],
+          [
+            "CB1478",
+            0.4641157,
+            2
+          ],
+          [
+            "GNG321",
+            0.4624218,
+            2
+          ],
+          [
+            "SMP056",
+            0.457787,
+            2
+          ],
+          [
+            "SMP593",
+            0.4577212,
+            2
+          ],
+          [
+            "GNG268",
+            0.4557825,
+            2
+          ],
+          [
+            "SMP543",
+            0.4477707,
+            2
+          ],
+          [
+            "GNG166",
+            0.445394,
+            2
+          ],
+          [
+            "SMP165",
+            0.4428579,
+            2
+          ],
+          [
+            "GNG104",
+            0.4394845,
+            2
+          ],
+          [
+            "SMP273",
+            0.4375109,
+            2
+          ],
+          [
+            "PRW044",
+            0.4369778,
+            8
+          ],
+          [
+            "SMP138",
+            0.4347387,
+            2
+          ],
+          [
+            "FLA018",
+            0.4293253,
+            2
+          ],
+          [
+            "SMP139",
+            0.4284167,
+            2
+          ],
+          [
+            "SMP745",
+            0.4271754,
+            2
+          ],
+          [
+            "SMP594",
+            0.4237273,
+            2
+          ],
+          [
+            "SMP118",
+            0.4236967,
+            2
+          ],
+          [
+            "GNG555",
+            0.4171709,
+            2
+          ],
+          [
+            "SMP092",
+            0.4162135,
+            4
+          ],
+          [
+            "GNG344",
+            0.4147078,
+            1
+          ],
+          [
+            "AN05B101",
+            0.4146793,
+            1
+          ],
+          [
+            "GNG160",
+            0.4143137,
+            2
+          ]
+        ]
+      }
+    },
+    "pSG1": {
+      "4": {
+        "cells": [
+          {
+            "body": 20271,
+            "type": "PRW051",
+            "value": 0.5098052,
+            "mirrored": false
+          },
+          {
+            "body": 19813,
+            "type": "PRW051",
+            "value": 0.4569005,
+            "mirrored": true
+          },
+          {
+            "body": 25271,
+            "type": "SMP740",
+            "value": 0.4495389,
+            "mirrored": false
+          },
+          {
+            "body": 25979,
+            "type": "SMP740",
+            "value": 0.4433709,
+            "mirrored": false
+          },
+          {
+            "body": 22344,
+            "type": "FLA018",
+            "value": 0.4379539,
+            "mirrored": true
+          },
+          {
+            "body": 37323,
+            "type": "SMP740",
+            "value": 0.4327028,
+            "mirrored": false
+          },
+          {
+            "body": 29427,
+            "type": "SMP740",
+            "value": 0.4288849,
+            "mirrored": true
+          },
+          {
+            "body": 518252,
+            "type": "PRW054",
+            "value": 0.4278485,
+            "mirrored": false
+          },
+          {
+            "body": 14012,
+            "type": "PRW056",
+            "value": 0.4250958,
+            "mirrored": false
+          },
+          {
+            "body": 21479,
+            "type": "SMP740",
+            "value": 0.4240225,
+            "mirrored": true
+          },
+          {
+            "body": 15195,
+            "type": "PRW061",
+            "value": 0.4232675,
+            "mirrored": false
+          },
+          {
+            "body": 33341,
+            "type": "SMP740",
+            "value": 0.4185494,
+            "mirrored": false
+          },
+          {
+            "body": 11076,
+            "type": "FLA020",
+            "value": 0.400801,
+            "mirrored": true
+          },
+          {
+            "body": 15153,
+            "type": "GNG631",
+            "value": 0.4001022,
+            "mirrored": false
+          },
+          {
+            "body": 550813,
+            "type": "FLA018",
+            "value": 0.3939682,
+            "mirrored": false
+          },
+          {
+            "body": 16625,
+            "type": "PRW061",
+            "value": 0.3931181,
+            "mirrored": false
+          },
+          {
+            "body": 10829,
+            "type": "FLA020",
+            "value": 0.3928619,
+            "mirrored": false
+          },
+          {
+            "body": 17353,
+            "type": "SMP740",
+            "value": 0.3925127,
+            "mirrored": false
+          },
+          {
+            "body": 535103,
+            "type": "PRW056",
+            "value": 0.3912726,
+            "mirrored": true
+          },
+          {
+            "body": 565521,
+            "type": "SMP740",
+            "value": 0.3806404,
+            "mirrored": false
+          },
+          {
+            "body": 38326,
+            "type": "PRW054",
+            "value": 0.3676528,
+            "mirrored": true
+          },
+          {
+            "body": 17262,
+            "type": "PRW074",
+            "value": 0.3652436,
+            "mirrored": false
+          },
+          {
+            "body": 135302,
+            "type": "PRW033",
+            "value": 0.353505,
+            "mirrored": false
+          },
+          {
+            "body": 524993,
+            "type": "SMP741",
+            "value": 0.3525104,
+            "mirrored": false
+          },
+          {
+            "body": 44321,
+            "type": "FLA002m",
+            "value": 0.3494615,
+            "mirrored": true
+          },
+          {
+            "body": 60186,
+            "type": "PRW033",
+            "value": 0.3490903,
+            "mirrored": true
+          },
+          {
+            "body": 14489,
+            "type": "GNG631",
+            "value": 0.3481199,
+            "mirrored": true
+          },
+          {
+            "body": 81082,
+            "type": "FLA002m",
+            "value": 0.3451421,
+            "mirrored": true
+          },
+          {
+            "body": 59353,
+            "type": "FLA002m",
+            "value": 0.3431565,
+            "mirrored": false
+          },
+          {
+            "body": 16197,
+            "type": "SMP741",
+            "value": 0.3420707,
+            "mirrored": true
+          },
+          {
+            "body": 66459,
+            "type": "FLA002m",
+            "value": 0.3388313,
+            "mirrored": false
+          },
+          {
+            "body": 212071,
+            "type": "PRW025",
+            "value": 0.334167,
+            "mirrored": false
+          }
+        ],
+        "types": [
+          [
+            "PRW051",
+            0.4833528,
+            2
+          ],
+          [
+            "SMP740",
+            0.4264537,
+            8
+          ],
+          [
+            "FLA018",
+            0.4159611,
+            2
+          ],
+          [
+            "PRW061",
+            0.4081928,
+            2
+          ],
+          [
+            "PRW056",
+            0.4081842,
+            2
+          ],
+          [
+            "PRW054",
+            0.3977506,
+            2
+          ],
+          [
+            "FLA020",
+            0.3968314,
+            2
+          ],
+          [
+            "GNG631",
+            0.3741111,
+            2
+          ],
+          [
+            "PRW033",
+            0.3512977,
+            2
+          ],
+          [
+            "PRW074",
+            0.3405196,
+            2
+          ],
+          [
+            "PRW004",
+            0.3144254,
+            1
+          ],
+          [
+            "PRW073",
+            0.3103098,
+            2
+          ],
+          [
+            "FLA002m",
+            0.3046444,
+            12
+          ],
+          [
+            "PRW034",
+            0.3016776,
+            2
+          ],
+          [
+            "GNG484",
+            0.3013563,
+            2
+          ],
+          [
+            "SMP738",
+            0.2947318,
+            9
+          ],
+          [
+            "PRW001",
+            0.2865447,
+            2
+          ],
+          [
+            "GNG323",
+            0.285366,
+            1
+          ],
+          [
+            "PRW037",
+            0.2837774,
+            6
+          ],
+          [
+            "SMP169",
+            0.2746712,
+            2
+          ],
+          [
+            "PRW075",
+            0.2725563,
+            4
+          ],
+          [
+            "PRW011",
+            0.270952,
+            2
+          ],
+          [
+            "PRW041",
+            0.2650764,
+            6
+          ],
+          [
+            "FLA006m",
+            0.2621444,
+            6
+          ],
+          [
+            "PRW002",
+            0.2620855,
+            2
+          ],
+          [
+            "SMP743",
+            0.2617655,
+            4
+          ],
+          [
+            "SMP741",
+            0.2602163,
+            8
+          ],
+          [
+            "SMP735",
+            0.2599407,
+            3
+          ]
+        ]
+      },
+      "8": {
+        "cells": [
+          {
+            "body": 20271,
+            "type": "PRW051",
+            "value": 0.7077099,
+            "mirrored": false
+          },
+          {
+            "body": 25271,
+            "type": "SMP740",
+            "value": 0.6766167,
+            "mirrored": false
+          },
+          {
+            "body": 25979,
+            "type": "SMP740",
+            "value": 0.6722592,
+            "mirrored": false
+          },
+          {
+            "body": 19813,
+            "type": "PRW051",
+            "value": 0.6577755,
+            "mirrored": true
+          },
+          {
+            "body": 37323,
+            "type": "SMP740",
+            "value": 0.6576724,
+            "mirrored": false
+          },
+          {
+            "body": 22344,
+            "type": "FLA018",
+            "value": 0.6474065,
+            "mirrored": true
+          },
+          {
+            "body": 15195,
+            "type": "PRW061",
+            "value": 0.6378019,
+            "mirrored": false
+          },
+          {
+            "body": 14012,
+            "type": "PRW056",
+            "value": 0.6327219,
+            "mirrored": false
+          },
+          {
+            "body": 29427,
+            "type": "SMP740",
+            "value": 0.6243636,
+            "mirrored": true
+          },
+          {
+            "body": 21479,
+            "type": "SMP740",
+            "value": 0.6149072,
+            "mirrored": true
+          },
+          {
+            "body": 33341,
+            "type": "SMP740",
+            "value": 0.6064422,
+            "mirrored": false
+          },
+          {
+            "body": 10829,
+            "type": "FLA020",
+            "value": 0.6035586,
+            "mirrored": false
+          },
+          {
+            "body": 11076,
+            "type": "FLA020",
+            "value": 0.6027412,
+            "mirrored": true
+          },
+          {
+            "body": 550813,
+            "type": "FLA018",
+            "value": 0.5896652,
+            "mirrored": false
+          },
+          {
+            "body": 518252,
+            "type": "PRW054",
+            "value": 0.5858813,
+            "mirrored": false
+          },
+          {
+            "body": 535103,
+            "type": "PRW056",
+            "value": 0.5853144,
+            "mirrored": true
+          },
+          {
+            "body": 16625,
+            "type": "PRW061",
+            "value": 0.5847249,
+            "mirrored": true
+          },
+          {
+            "body": 17353,
+            "type": "SMP740",
+            "value": 0.5825833,
+            "mirrored": false
+          },
+          {
+            "body": 565521,
+            "type": "SMP740",
+            "value": 0.5716616,
+            "mirrored": true
+          },
+          {
+            "body": 81082,
+            "type": "FLA002m",
+            "value": 0.5691788,
+            "mirrored": true
+          },
+          {
+            "body": 15153,
+            "type": "GNG631",
+            "value": 0.5650185,
+            "mirrored": false
+          },
+          {
+            "body": 44321,
+            "type": "FLA002m",
+            "value": 0.5636535,
+            "mirrored": true
+          },
+          {
+            "body": 66459,
+            "type": "FLA002m",
+            "value": 0.5619346,
+            "mirrored": false
+          },
+          {
+            "body": 176608,
+            "type": "FLA002m",
+            "value": 0.5612384,
+            "mirrored": true
+          },
+          {
+            "body": 16197,
+            "type": "SMP741",
+            "value": 0.5513639,
+            "mirrored": true
+          },
+          {
+            "body": 17262,
+            "type": "PRW074",
+            "value": 0.5455299,
+            "mirrored": false
+          },
+          {
+            "body": 197963,
+            "type": "CB4081",
+            "value": 0.5420726,
+            "mirrored": false
+          },
+          {
+            "body": 59353,
+            "type": "FLA002m",
+            "value": 0.5418386,
+            "mirrored": false
+          },
+          {
+            "body": 555259,
+            "type": "PRW004",
+            "value": 0.532324,
+            "mirrored": false
+          },
+          {
+            "body": 38326,
+            "type": "PRW054",
+            "value": 0.5320044,
+            "mirrored": true
+          },
+          {
+            "body": 60186,
+            "type": "PRW033",
+            "value": 0.530795,
+            "mirrored": true
+          },
+          {
+            "body": 10695,
+            "type": "GNG323",
+            "value": 0.5262937,
+            "mirrored": true
+          }
+        ],
+        "types": [
+          [
+            "PRW051",
+            0.6827427,
+            2
+          ],
+          [
+            "SMP740",
+            0.6196354,
+            8
+          ],
+          [
+            "FLA018",
+            0.6185358,
+            2
+          ],
+          [
+            "PRW061",
+            0.6112634,
+            2
+          ],
+          [
+            "PRW056",
+            0.6090181,
+            2
+          ],
+          [
+            "FLA020",
+            0.6031499,
+            2
+          ],
+          [
+            "PRW054",
+            0.5589428,
+            2
+          ],
+          [
+            "GNG631",
+            0.5436473,
+            2
+          ],
+          [
+            "PRW004",
+            0.532324,
+            1
+          ],
+          [
+            "PRW033",
+            0.5277476,
+            2
+          ],
+          [
+            "GNG323",
+            0.5262937,
+            1
+          ],
+          [
+            "PRW074",
+            0.5174414,
+            2
+          ],
+          [
+            "FLA002m",
+            0.515083,
+            12
+          ],
+          [
+            "PRW073",
+            0.5110633,
+            2
+          ],
+          [
+            "GNG484",
+            0.4838949,
+            2
+          ],
+          [
+            "PRW034",
+            0.4821585,
+            2
+          ],
+          [
+            "SMP738",
+            0.4714699,
+            9
+          ],
+          [
+            "PRW011",
+            0.4666518,
+            2
+          ],
+          [
+            "FLA006m",
+            0.4568963,
+            6
+          ],
+          [
+            "PRW075",
+            0.4549511,
+            4
+          ],
+          [
+            "CB4082",
+            0.4463608,
+            11
+          ],
+          [
+            "PRW060",
+            0.4421426,
+            2
+          ],
+          [
+            "PRW037",
+            0.4414506,
+            6
+          ],
+          [
+            "FLA003m",
+            0.4390279,
+            4
+          ],
+          [
+            "SMP735",
+            0.4373063,
+            3
+          ],
+          [
+            "AN05B101",
+            0.4364583,
+            1
+          ],
+          [
+            "PRW001",
+            0.4347518,
+            2
+          ],
+          [
+            "PRW041",
+            0.4286831,
+            6
+          ]
+        ]
+      },
+      "12": {
+        "cells": [
+          {
+            "body": 20271,
+            "type": "PRW051",
+            "value": 0.7876124,
+            "mirrored": false
+          },
+          {
+            "body": 25271,
+            "type": "SMP740",
+            "value": 0.7710135,
+            "mirrored": false
+          },
+          {
+            "body": 25979,
+            "type": "SMP740",
+            "value": 0.7679085,
+            "mirrored": false
+          },
+          {
+            "body": 37323,
+            "type": "SMP740",
+            "value": 0.7579441,
+            "mirrored": false
+          },
+          {
+            "body": 15195,
+            "type": "PRW061",
+            "value": 0.7505598,
+            "mirrored": false
+          },
+          {
+            "body": 19813,
+            "type": "PRW051",
+            "value": 0.7469608,
+            "mirrored": true
+          },
+          {
+            "body": 14012,
+            "type": "PRW056",
+            "value": 0.742555,
+            "mirrored": false
+          },
+          {
+            "body": 22344,
+            "type": "FLA018",
+            "value": 0.738298,
+            "mirrored": true
+          },
+          {
+            "body": 29427,
+            "type": "SMP740",
+            "value": 0.7160048,
+            "mirrored": false
+          },
+          {
+            "body": 535103,
+            "type": "PRW056",
+            "value": 0.6999468,
+            "mirrored": true
+          },
+          {
+            "body": 10829,
+            "type": "FLA020",
+            "value": 0.6991357,
+            "mirrored": false
+          },
+          {
+            "body": 21479,
+            "type": "SMP740",
+            "value": 0.6964318,
+            "mirrored": true
+          },
+          {
+            "body": 11076,
+            "type": "FLA020",
+            "value": 0.6933685,
+            "mirrored": false
+          },
+          {
+            "body": 33341,
+            "type": "SMP740",
+            "value": 0.6925906,
+            "mirrored": true
+          },
+          {
+            "body": 16625,
+            "type": "PRW061",
+            "value": 0.6890466,
+            "mirrored": true
+          },
+          {
+            "body": 197963,
+            "type": "CB4081",
+            "value": 0.6862594,
+            "mirrored": false
+          },
+          {
+            "body": 66459,
+            "type": "FLA002m",
+            "value": 0.6755935,
+            "mirrored": false
+          },
+          {
+            "body": 550813,
+            "type": "FLA018",
+            "value": 0.6741783,
+            "mirrored": false
+          },
+          {
+            "body": 176608,
+            "type": "FLA002m",
+            "value": 0.6739652,
+            "mirrored": true
+          },
+          {
+            "body": 518252,
+            "type": "PRW054",
+            "value": 0.6705422,
+            "mirrored": false
+          },
+          {
+            "body": 10695,
+            "type": "GNG323",
+            "value": 0.669954,
+            "mirrored": true
+          },
+          {
+            "body": 81082,
+            "type": "FLA002m",
+            "value": 0.6696918,
+            "mirrored": true
+          },
+          {
+            "body": 17353,
+            "type": "SMP740",
+            "value": 0.6663505,
+            "mirrored": false
+          },
+          {
+            "body": 23468,
+            "type": "PRW006",
+            "value": 0.6644735,
+            "mirrored": true
+          },
+          {
+            "body": 555259,
+            "type": "PRW004",
+            "value": 0.66305,
+            "mirrored": false
+          },
+          {
+            "body": 44321,
+            "type": "FLA002m",
+            "value": 0.6627043,
+            "mirrored": true
+          },
+          {
+            "body": 565521,
+            "type": "SMP740",
+            "value": 0.662436,
+            "mirrored": true
+          },
+          {
+            "body": 15153,
+            "type": "GNG631",
+            "value": 0.6530825,
+            "mirrored": false
+          },
+          {
+            "body": 16197,
+            "type": "SMP741",
+            "value": 0.651214,
+            "mirrored": true
+          },
+          {
+            "body": 33621,
+            "type": "CB4081",
+            "value": 0.647164,
+            "mirrored": false
+          },
+          {
+            "body": 526521,
+            "type": "PRW073",
+            "value": 0.6451231,
+            "mirrored": false
+          },
+          {
+            "body": 59353,
+            "type": "FLA002m",
+            "value": 0.6403218,
+            "mirrored": false
+          }
+        ],
+        "types": [
+          [
+            "PRW051",
+            0.7672866,
+            2
+          ],
+          [
+            "PRW056",
+            0.7212509,
+            2
+          ],
+          [
+            "PRW061",
+            0.7198032,
+            2
+          ],
+          [
+            "FLA018",
+            0.7062382,
+            2
+          ],
+          [
+            "SMP740",
+            0.7062183,
+            8
+          ],
+          [
+            "FLA020",
+            0.6962521,
+            2
+          ],
+          [
+            "GNG323",
+            0.669954,
+            1
+          ],
+          [
+            "PRW004",
+            0.66305,
+            1
+          ],
+          [
+            "PRW054",
+            0.6517675,
+            2
+          ],
+          [
+            "GNG631",
+            0.6342224,
+            2
+          ],
+          [
+            "PRW073",
+            0.6310279,
+            2
+          ],
+          [
+            "PRW033",
+            0.627518,
+            2
+          ],
+          [
+            "FLA002m",
+            0.6213939,
+            12
+          ],
+          [
+            "PRW074",
+            0.6133723,
+            2
+          ],
+          [
+            "PRW071",
+            0.5963585,
+            2
+          ],
+          [
+            "GNG484",
+            0.593427,
+            2
+          ],
+          [
+            "PRW034",
+            0.5912688,
+            2
+          ],
+          [
+            "SMP731",
+            0.5905834,
+            3
+          ],
+          [
+            "PRW006",
+            0.5848616,
+            19
+          ],
+          [
+            "CB4082",
+            0.584608,
+            11
+          ],
+          [
+            "PRW019",
+            0.5842814,
+            2
+          ],
+          [
+            "PRW011",
+            0.5811352,
+            2
+          ],
+          [
+            "SMP736",
+            0.5793777,
+            1
+          ],
+          [
+            "CB4081",
+            0.575414,
+            14
+          ],
+          [
+            "PRW060",
+            0.5745035,
+            2
+          ],
+          [
+            "SMP738",
+            0.569098,
+            9
+          ],
+          [
+            "AN05B101",
+            0.5586922,
+            1
+          ],
+          [
+            "GNG324",
+            0.5554345,
+            2
+          ]
+        ]
+      }
+    },
+    "gallinule": {
+      "4": {
+        "cells": [
+          {
+            "body": 515674,
+            "type": "PRW044",
+            "value": 0.6848154,
+            "mirrored": false
+          },
+          {
+            "body": 20506,
+            "type": "PRW044",
+            "value": 0.6496318,
+            "mirrored": true
+          },
+          {
+            "body": 556522,
+            "type": "PRW016",
+            "value": 0.6306784,
+            "mirrored": false
+          },
+          {
+            "body": 530313,
+            "type": "PRW025",
+            "value": 0.6253203,
+            "mirrored": false
+          },
+          {
+            "body": 25250,
+            "type": "PRW043",
+            "value": 0.6172836,
+            "mirrored": false
+          },
+          {
+            "body": 18196,
+            "type": "PRW016",
+            "value": 0.611955,
+            "mirrored": false
+          },
+          {
+            "body": 26891,
+            "type": "PRW043",
+            "value": 0.6109377,
+            "mirrored": false
+          },
+          {
+            "body": 39767,
+            "type": "PRW043",
+            "value": 0.6104735,
+            "mirrored": false
+          },
+          {
+            "body": 526699,
+            "type": "PRW026",
+            "value": 0.6100395,
+            "mirrored": false
+          },
+          {
+            "body": 35624,
+            "type": "PRW016",
+            "value": 0.6029429,
+            "mirrored": false
+          },
+          {
+            "body": 80462,
+            "type": "PRW016",
+            "value": 0.6012556,
+            "mirrored": true
+          },
+          {
+            "body": 39496,
+            "type": "PRW025",
+            "value": 0.5997829,
+            "mirrored": false
+          },
+          {
+            "body": 520886,
+            "type": "PRW038",
+            "value": 0.5936453,
+            "mirrored": false
+          },
+          {
+            "body": 521206,
+            "type": "GNG090",
+            "value": 0.5924853,
+            "mirrored": true
+          },
+          {
+            "body": 17545,
+            "type": "PRW013",
+            "value": 0.5902406,
+            "mirrored": false
+          },
+          {
+            "body": 106797,
+            "type": "PRW025",
+            "value": 0.5893037,
+            "mirrored": false
+          },
+          {
+            "body": 146501,
+            "type": "PRW016",
+            "value": 0.5853456,
+            "mirrored": true
+          },
+          {
+            "body": 21252,
+            "type": "PRW031",
+            "value": 0.5851894,
+            "mirrored": false
+          },
+          {
+            "body": 11683,
+            "type": "PRW016",
+            "value": 0.5835842,
+            "mirrored": true
+          },
+          {
+            "body": 52861,
+            "type": "PRW044",
+            "value": 0.5834824,
+            "mirrored": false
+          },
+          {
+            "body": 60241,
+            "type": "PRW049",
+            "value": 0.5825178,
+            "mirrored": true
+          },
+          {
+            "body": 37670,
+            "type": "PRW043",
+            "value": 0.5819228,
+            "mirrored": true
+          },
+          {
+            "body": 69045,
+            "type": "PRW043",
+            "value": 0.5816871,
+            "mirrored": true
+          },
+          {
+            "body": 15175,
+            "type": "PRW044",
+            "value": 0.5813957,
+            "mirrored": false
+          },
+          {
+            "body": 47257,
+            "type": "PRW031",
+            "value": 0.5808012,
+            "mirrored": false
+          },
+          {
+            "body": 15382,
+            "type": "PRW049",
+            "value": 0.575159,
+            "mirrored": false
+          },
+          {
+            "body": 13363,
+            "type": "GNG090",
+            "value": 0.5698876,
+            "mirrored": false
+          },
+          {
+            "body": 33468,
+            "type": "GNG446",
+            "value": 0.5648002,
+            "mirrored": false
+          },
+          {
+            "body": 14351,
+            "type": "PRW026",
+            "value": 0.563194,
+            "mirrored": false
+          },
+          {
+            "body": 17697,
+            "type": "PRW053",
+            "value": 0.5624582,
+            "mirrored": false
+          },
+          {
+            "body": 14912,
+            "type": "GNG152",
+            "value": 0.5610362,
+            "mirrored": false
+          },
+          {
+            "body": 41193,
+            "type": "PRW017",
+            "value": 0.5575862,
+            "mirrored": false
+          }
+        ],
+        "types": [
+          [
+            "PRW043",
+            0.6104735,
+            5
+          ],
+          [
+            "PRW016",
+            0.6020993,
+            6
+          ],
+          [
+            "GNG090",
+            0.5811865,
+            2
+          ],
+          [
+            "PRW049",
+            0.5788384,
+            2
+          ],
+          [
+            "PRW038",
+            0.5726928,
+            2
+          ],
+          [
+            "PRW031",
+            0.56773,
+            4
+          ],
+          [
+            "PRW025",
+            0.5669034,
+            6
+          ],
+          [
+            "PRW053",
+            0.5577461,
+            2
+          ],
+          [
+            "PRW044",
+            0.5572754,
+            8
+          ],
+          [
+            "PRW013",
+            0.5563024,
+            2
+          ],
+          [
+            "GNG446",
+            0.550789,
+            3
+          ],
+          [
+            "GNG400",
+            0.5492616,
+            4
+          ],
+          [
+            "GNG096",
+            0.5447704,
+            2
+          ],
+          [
+            "GNG152",
+            0.5418993,
+            2
+          ],
+          [
+            "GNG397",
+            0.5278996,
+            3
+          ],
+          [
+            "GNG453",
+            0.5260319,
+            5
+          ],
+          [
+            "GNG045",
+            0.5211941,
+            2
+          ],
+          [
+            "PRW046",
+            0.5210208,
+            2
+          ],
+          [
+            "PRW017",
+            0.5180131,
+            4
+          ],
+          [
+            "PRW047",
+            0.5146629,
+            2
+          ],
+          [
+            "PRW005",
+            0.5141263,
+            14
+          ],
+          [
+            "GNG409",
+            0.5127299,
+            4
+          ],
+          [
+            "PRW026",
+            0.5126849,
+            5
+          ],
+          [
+            "PRW045",
+            0.512513,
+            2
+          ],
+          [
+            "PRW027",
+            0.5090024,
+            2
+          ],
+          [
+            "PRW052",
+            0.5068143,
+            2
+          ],
+          [
+            "GNG447",
+            0.4966844,
+            2
+          ],
+          [
+            "GNG155",
+            0.4939444,
+            2
+          ]
+        ]
+      },
+      "8": {
+        "cells": [
+          {
+            "body": 515674,
+            "type": "PRW044",
+            "value": 0.8844362,
+            "mirrored": false
+          },
+          {
+            "body": 20506,
+            "type": "PRW044",
+            "value": 0.8685765,
+            "mirrored": true
+          },
+          {
+            "body": 15175,
+            "type": "PRW044",
+            "value": 0.822102,
+            "mirrored": false
+          },
+          {
+            "body": 52861,
+            "type": "PRW044",
+            "value": 0.8139451,
+            "mirrored": false
+          },
+          {
+            "body": 556522,
+            "type": "PRW016",
+            "value": 0.8045101,
+            "mirrored": false
+          },
+          {
+            "body": 18196,
+            "type": "PRW016",
+            "value": 0.7961544,
+            "mirrored": false
+          },
+          {
+            "body": 80462,
+            "type": "PRW016",
+            "value": 0.7902498,
+            "mirrored": true
+          },
+          {
+            "body": 35624,
+            "type": "PRW016",
+            "value": 0.7872376,
+            "mirrored": false
+          },
+          {
+            "body": 26891,
+            "type": "PRW043",
+            "value": 0.7850612,
+            "mirrored": false
+          },
+          {
+            "body": 36733,
+            "type": "PRW044",
+            "value": 0.7834537,
+            "mirrored": true
+          },
+          {
+            "body": 25250,
+            "type": "PRW043",
+            "value": 0.7827084,
+            "mirrored": false
+          },
+          {
+            "body": 530313,
+            "type": "PRW025",
+            "value": 0.7823684,
+            "mirrored": false
+          },
+          {
+            "body": 526699,
+            "type": "PRW026",
+            "value": 0.7822673,
+            "mirrored": false
+          },
+          {
+            "body": 17545,
+            "type": "PRW013",
+            "value": 0.7819757,
+            "mirrored": false
+          },
+          {
+            "body": 37813,
+            "type": "PRW044",
+            "value": 0.7759822,
+            "mirrored": false
+          },
+          {
+            "body": 39767,
+            "type": "PRW043",
+            "value": 0.7735562,
+            "mirrored": false
+          },
+          {
+            "body": 146501,
+            "type": "PRW016",
+            "value": 0.7724567,
+            "mirrored": true
+          },
+          {
+            "body": 39496,
+            "type": "PRW025",
+            "value": 0.7715198,
+            "mirrored": false
+          },
+          {
+            "body": 69045,
+            "type": "PRW043",
+            "value": 0.7712356,
+            "mirrored": true
+          },
+          {
+            "body": 520886,
+            "type": "PRW038",
+            "value": 0.770285,
+            "mirrored": false
+          },
+          {
+            "body": 11683,
+            "type": "PRW016",
+            "value": 0.7699185,
+            "mirrored": true
+          },
+          {
+            "body": 37670,
+            "type": "PRW043",
+            "value": 0.7683309,
+            "mirrored": true
+          },
+          {
+            "body": 21252,
+            "type": "PRW031",
+            "value": 0.7670317,
+            "mirrored": false
+          },
+          {
+            "body": 47257,
+            "type": "PRW031",
+            "value": 0.7644245,
+            "mirrored": false
+          },
+          {
+            "body": 106797,
+            "type": "PRW025",
+            "value": 0.7641114,
+            "mirrored": false
+          },
+          {
+            "body": 37130,
+            "type": "GNG446",
+            "value": 0.763028,
+            "mirrored": true
+          },
+          {
+            "body": 51979,
+            "type": "GNG446",
+            "value": 0.7628896,
+            "mirrored": true
+          },
+          {
+            "body": 19956,
+            "type": "PRW031",
+            "value": 0.7548291,
+            "mirrored": true
+          },
+          {
+            "body": 552307,
+            "type": "PRW044",
+            "value": 0.7529052,
+            "mirrored": true
+          },
+          {
+            "body": 32229,
+            "type": "PRW005",
+            "value": 0.7520213,
+            "mirrored": false
+          },
+          {
+            "body": 41193,
+            "type": "PRW017",
+            "value": 0.7512,
+            "mirrored": false
+          },
+          {
+            "body": 536383,
+            "type": "PRW044",
+            "value": 0.747262,
+            "mirrored": true
+          }
+        ],
+        "types": [
+          [
+            "PRW044",
+            0.7986994,
+            8
+          ],
+          [
+            "PRW016",
+            0.7887437,
+            6
+          ],
+          [
+            "PRW043",
+            0.7735562,
+            5
+          ],
+          [
+            "GNG446",
+            0.7628896,
+            3
+          ],
+          [
+            "PRW031",
+            0.7596268,
+            4
+          ],
+          [
+            "PRW013",
+            0.7577258,
+            2
+          ],
+          [
+            "PRW038",
+            0.7575219,
+            2
+          ],
+          [
+            "PRW025",
+            0.7535431,
+            6
+          ],
+          [
+            "PRW005",
+            0.7258587,
+            14
+          ],
+          [
+            "GNG400",
+            0.7240953,
+            4
+          ],
+          [
+            "PRW026",
+            0.7239839,
+            5
+          ],
+          [
+            "PRW017",
+            0.7185331,
+            4
+          ],
+          [
+            "GNG090",
+            0.7122855,
+            2
+          ],
+          [
+            "PRW027",
+            0.710922,
+            2
+          ],
+          [
+            "GNG397",
+            0.7032823,
+            3
+          ],
+          [
+            "GNG453",
+            0.6996411,
+            5
+          ],
+          [
+            "GNG409",
+            0.6967661,
+            4
+          ],
+          [
+            "PRW049",
+            0.6934928,
+            2
+          ],
+          [
+            "GNG447",
+            0.6922324,
+            2
+          ],
+          [
+            "PRW053",
+            0.6875129,
+            2
+          ],
+          [
+            "GNG152",
+            0.6849805,
+            2
+          ],
+          [
+            "PRW052",
+            0.6846939,
+            2
+          ],
+          [
+            "GNG096",
+            0.6808389,
+            2
+          ],
+          [
+            "PRW042",
+            0.6718311,
+            6
+          ],
+          [
+            "GNG045",
+            0.6688076,
+            2
+          ],
+          [
+            "PRW045",
+            0.6657164,
+            2
+          ],
+          [
+            "PRW046",
+            0.6641953,
+            2
+          ],
+          [
+            "PRW071",
+            0.6635607,
+            2
+          ]
+        ]
+      },
+      "12": {
+        "cells": [
+          {
+            "body": 515674,
+            "type": "PRW044",
+            "value": 0.9429371,
+            "mirrored": false
+          },
+          {
+            "body": 20506,
+            "type": "PRW044",
+            "value": 0.9348244,
+            "mirrored": true
+          },
+          {
+            "body": 15175,
+            "type": "PRW044",
+            "value": 0.9051253,
+            "mirrored": false
+          },
+          {
+            "body": 52861,
+            "type": "PRW044",
+            "value": 0.8971988,
+            "mirrored": false
+          },
+          {
+            "body": 36733,
+            "type": "PRW044",
+            "value": 0.8805404,
+            "mirrored": true
+          },
+          {
+            "body": 37813,
+            "type": "PRW044",
+            "value": 0.8740156,
+            "mirrored": false
+          },
+          {
+            "body": 556522,
+            "type": "PRW016",
+            "value": 0.8655855,
+            "mirrored": false
+          },
+          {
+            "body": 18196,
+            "type": "PRW016",
+            "value": 0.861518,
+            "mirrored": false
+          },
+          {
+            "body": 552307,
+            "type": "PRW044",
+            "value": 0.8580552,
+            "mirrored": true
+          },
+          {
+            "body": 80462,
+            "type": "PRW016",
+            "value": 0.8579392,
+            "mirrored": true
+          },
+          {
+            "body": 35624,
+            "type": "PRW016",
+            "value": 0.8561366,
+            "mirrored": false
+          },
+          {
+            "body": 536383,
+            "type": "PRW044",
+            "value": 0.8536873,
+            "mirrored": true
+          },
+          {
+            "body": 526699,
+            "type": "PRW026",
+            "value": 0.8501126,
+            "mirrored": false
+          },
+          {
+            "body": 17545,
+            "type": "PRW013",
+            "value": 0.8494728,
+            "mirrored": false
+          },
+          {
+            "body": 26891,
+            "type": "PRW043",
+            "value": 0.8494443,
+            "mirrored": false
+          },
+          {
+            "body": 51979,
+            "type": "GNG446",
+            "value": 0.8475807,
+            "mirrored": true
+          },
+          {
+            "body": 25250,
+            "type": "PRW043",
+            "value": 0.8473284,
+            "mirrored": false
+          },
+          {
+            "body": 37130,
+            "type": "GNG446",
+            "value": 0.8445803,
+            "mirrored": true
+          },
+          {
+            "body": 146501,
+            "type": "PRW016",
+            "value": 0.8442548,
+            "mirrored": true
+          },
+          {
+            "body": 39496,
+            "type": "PRW025",
+            "value": 0.8436109,
+            "mirrored": false
+          },
+          {
+            "body": 11683,
+            "type": "PRW016",
+            "value": 0.8432786,
+            "mirrored": true
+          },
+          {
+            "body": 530313,
+            "type": "PRW025",
+            "value": 0.8418308,
+            "mirrored": false
+          },
+          {
+            "body": 39767,
+            "type": "PRW043",
+            "value": 0.8417807,
+            "mirrored": false
+          },
+          {
+            "body": 520886,
+            "type": "PRW038",
+            "value": 0.84138,
+            "mirrored": false
+          },
+          {
+            "body": 37670,
+            "type": "PRW043",
+            "value": 0.841294,
+            "mirrored": true
+          },
+          {
+            "body": 69045,
+            "type": "PRW043",
+            "value": 0.8406665,
+            "mirrored": true
+          },
+          {
+            "body": 21252,
+            "type": "PRW031",
+            "value": 0.8399556,
+            "mirrored": false
+          },
+          {
+            "body": 47257,
+            "type": "PRW031",
+            "value": 0.8373407,
+            "mirrored": false
+          },
+          {
+            "body": 106797,
+            "type": "PRW025",
+            "value": 0.837031,
+            "mirrored": false
+          },
+          {
+            "body": 19956,
+            "type": "PRW031",
+            "value": 0.8320055,
+            "mirrored": true
+          },
+          {
+            "body": 41193,
+            "type": "PRW017",
+            "value": 0.8299965,
+            "mirrored": false
+          },
+          {
+            "body": 32229,
+            "type": "PRW005",
+            "value": 0.8293226,
+            "mirrored": false
+          }
+        ],
+        "types": [
+          [
+            "PRW044",
+            0.8888696,
+            8
+          ],
+          [
+            "PRW016",
+            0.8570379,
+            6
+          ],
+          [
+            "GNG446",
+            0.8445803,
+            3
+          ],
+          [
+            "PRW043",
+            0.8417807,
+            5
+          ],
+          [
+            "PRW031",
+            0.8346731,
+            4
+          ],
+          [
+            "PRW013",
+            0.834361,
+            2
+          ],
+          [
+            "PRW038",
+            0.8342761,
+            2
+          ],
+          [
+            "PRW025",
+            0.8305572,
+            6
+          ],
+          [
+            "PRW005",
+            0.8127389,
+            14
+          ],
+          [
+            "PRW026",
+            0.8115649,
+            5
+          ],
+          [
+            "PRW017",
+            0.8072323,
+            4
+          ],
+          [
+            "PRW027",
+            0.7986704,
+            2
+          ],
+          [
+            "GNG400",
+            0.784061,
+            4
+          ],
+          [
+            "PRW037",
+            0.7740961,
+            6
+          ],
+          [
+            "PRW042",
+            0.772697,
+            6
+          ],
+          [
+            "GNG397",
+            0.7693707,
+            3
+          ],
+          [
+            "GNG534",
+            0.76543,
+            2
+          ],
+          [
+            "GNG409",
+            0.7653306,
+            4
+          ],
+          [
+            "GNG447",
+            0.7652018,
+            2
+          ],
+          [
+            "GNG453",
+            0.7651481,
+            5
+          ],
+          [
+            "PRW007",
+            0.7579314,
+            12
+          ],
+          [
+            "PRW041",
+            0.7554521,
+            6
+          ],
+          [
+            "GNG090",
+            0.7541553,
+            2
+          ],
+          [
+            "GNG550",
+            0.7494638,
+            2
+          ],
+          [
+            "PRW071",
+            0.7488602,
+            2
+          ],
+          [
+            "GNG289",
+            0.74827,
+            2
+          ],
+          [
+            "PRW052",
+            0.7479035,
+            2
+          ],
+          [
+            "PRW034",
+            0.7445975,
+            2
+          ]
+        ]
+      }
+    }
+  }
+}
