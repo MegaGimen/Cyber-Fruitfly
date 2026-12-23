@@ -24,7 +24,7 @@ export class Lobes {
   constructor(w, a, options) {
     this.w = w
     this.a = a
-    this.dendrites = new BristleField(w.cfg.seed ?? 4119, options.bend ?? 'surface')
+    this.dendrites = options.field ?? new BristleField(w.cfg.seed ?? 4119, options.bend ?? 'surface')
     this.state = motion(a.palate.primary.muscle)
     this.extra = new Float64Array(groups.fill.length)
     this.brain = a.palate.primary.brain.cns

@@ -1,3 +1,4 @@
+import { unpack } from '../unpack.mjs'
 import { cases, blocks, permitted } from './config.mjs'
 import { viewer } from './viewer.mjs'
 const $ = (x) => document.getElementById(x)
@@ -6,12 +7,6 @@ const text = (k, v) => {
   if (n.textContent !== v) n.textContent = v
 }
 const { max, min } = Math
-const unpack = async (str) =>
-  new Response(
-    new Blob([Uint8Array.from(atob(str), (c) => c.charCodeAt(0))])
-      .stream()
-      .pipeThrough(new DecompressionStream('gzip')),
-  ).arrayBuffer()
 const query = new URL(location.href)
 let client,
   series = null,

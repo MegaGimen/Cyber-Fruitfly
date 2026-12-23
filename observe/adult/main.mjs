@@ -1,14 +1,9 @@
+import { unpack } from '../unpack.mjs'
 import { viewer } from './view.mjs'
 const $ = (id) => document.getElementById(id)
 const t = (id, value) => {
   if ($(id).textContent !== value) $(id).textContent = value
 }
-const unpack = async (str) =>
-  new Response(
-    new Blob([Uint8Array.from(atob(str), (x) => x.charCodeAt(0))])
-      .stream()
-      .pipeThrough(new DecompressionStream('gzip')),
-  ).arrayBuffer()
 const link = new URL(location.href)
 let stage,
   client,

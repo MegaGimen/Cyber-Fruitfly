@@ -633,3 +633,103 @@ body.minimal #mapbox {
  .optPair.small {font-size:10px}
  .optPair{grid-template-columns:1fr 28% 28%}
 }
+.raster{display:flex;align-items:center;gap:5px;margin:5px 0 9px;color:var(--weak);font:10px/1.18 system-ui}
+#contactGrid{display:block;min-width:0;flex:1;height:26px;border-radius:4px;background:#edf1ec}
+#touchCounts .row,#wetMouth .row{line-height:1.93;font-variant-numeric:tabular-nums}
+#touchCounts .row b,#wetMouth .row b{white-space:nowrap;font-size:11px}
+#wingData .optPair b,#wetData .optPair:not(:first-child) b{background:linear-gradient(90deg,#655baa var(--level,0%),#e5e6f0 var(--level,0%)) left bottom/100% 2px no-repeat}
+.feedbackTitle{border-top:1px solid var(--line);margin-top:10px;padding:8px 0 4px;color:var(--weak);font-size:11px}
+@media(max-width:855px){
+ #touchCounts .row,#wetMouth .row,#touchCounts .row b,#wetMouth .row b,.feedbackTitle{font-size:10px}
+ #wetMouth .row{gap:2px}
+ #wetMouth .row b{font-family:system-ui}
+ #wetData .optPair,#wingData .optPair{grid-template-columns:1fr 29% 29%;column-gap:2px}
+}
+
+#mouthView[aria-pressed='true']{background:var(--ink);color:white}
+#sampledMouth .row,#wingSize .row{line-height:1.9;font-variant-numeric:tabular-nums}
+#sampledMouth b,#wingSize b{white-space:nowrap;font-size:11px}
+#wingSize{margin-bottom:7px}
+@media(max-width:855px){#sampledMouth .row,#sampledMouth b,#wingSize .row,#wingSize b{font-size:10px}}
+@media(max-width:360px){#tools{max-width:99%;gap:2px}#tools > *{font-size:12px;padding-inline:5px}#fly{max-width:78px}}
+
+#sampledMouth.read { margin-top: 6px; padding-top: 0; border-top: 0 }
+#meal .row b, #sampledMouth .row b { font-size: 11px; white-space: nowrap }
+#meal + .optPair { margin-top: 14px }
+@media(max-width:855px){
+  #meal .row,#meal .row b,#sampledMouth .row b {font-size:10px;gap:2px}
+  #meal.read, #sampledMouth.read {margin-top:6px;line-height:1.6}
+}
+
+#notes:not(.hasDrops) .dropsHelp{display:none}
+#tasteSignals::before{content:'甜味脉冲 / 10 ms';font-size:11px;color:#596f67;display:block;margin:0 0 5px}
+#tasteSignals .row b{font-size:11px;white-space:nowrap}
+#tasteSignals .row:nth-child(8){margin-top:6px;border-top:1px solid #d6e3db;padding-top:6px}
+@media(max-width:855px){
+ #tasteSignals .row,#tasteSignals .row b,#tasteSignals::before{font-size:10px;line-height:1.48;gap:2px}
+ #tasteSignals.read{margin-top:4px;padding-top:5px}
+}
+
+#notes:not(.merged) .centralHelp,
+#notes.merged .separateHelp,
+#notes.merged .dropsHelp {
+  display: none;
+}
+#common[hidden] {
+  display: none;
+}
+
+@media (min-width: 856px) {
+  #neural:has(#tasteSignals:not([hidden])) .read,
+  #neural #common {
+    line-height: 1.72;
+    margin-top: 9px;
+    padding-top: 6px;
+  }
+}
+@media (min-width: 856px) and (max-height: 780px) {
+  #neural:has(#tasteSignals:not([hidden])) .read,
+  #neural #common {
+    line-height: 1.53;
+    margin-top: 7px;
+    padding-top: 5px;
+  }
+}
+#neuralCloud {
+  width:100%;
+  aspect-ratio:1.08;
+  height:auto;
+  display:block;
+  border-radius:10px;
+  margin-top:6px;
+  background:#102f32;
+  touch-action:none;
+  cursor:grab
+}
+#neuralCloud:active{cursor:grabbing}
+#atlasTools,.atlasKey{display:flex;align-items:center;justify-content:space-between;gap:4px}
+#atlasTools button{font:inherit;padding:5px 8px;line-height:1.1;min-width:30px}
+#atlasTools{margin-top:6px}
+#atlasTools button:nth-child(2){flex:1}
+#atlasDetail{overflow-wrap:anywhere;font:11px/1.5 system-ui;min-height:3em;margin:6px 0;color:#39645d}
+.atlasKey{background:#102f32;color:#fff;font-size:11px;padding:6px 10px;border-radius:7px;margin-top:5px}
+.atlasKey span{white-space:nowrap}
+.atlasKey span:before{content:"";display:inline-block;width:7px;height:7px;vertical-align:middle;border-radius:50%;background:#bcf79f;margin-right:4px}
+.atlasKey span:first-child:before{background:#5ae7ff}
+.atlasKey span:last-child:before{background:#ffbe64}
+@media (min-width:856px){
+  #neural:has(#atlas:not([hidden])) {width:min(27vw,302px)}
+  #neural:has(#atlas:not([hidden])) h2 {margin-bottom:8px}
+}
+@media (min-width:856px) and (max-height:765px) {
+  #neural:has(#atlas:not([hidden])) {width:min(25vw,236px)}
+  #atlasDetail {min-height:1.5em;font-size:10px}
+}
+@media(max-width:855px){
+  #neural:has(#atlas:not([hidden])){width:min(177px,47vw)}
+  #atlas .eyeLabel,.atlasKey,#atlasDetail {font-size:10px}
+  #atlas .eyeLabel{flex-wrap:wrap}
+  #atlasTools button{padding:4px}
+  .atlasKey{padding:4px;flex-wrap:wrap}
+  .atlasKey span:before{margin-right:2px;width:5px;height:5px}
+}

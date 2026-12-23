@@ -42,8 +42,9 @@ export function withCompartments(g, layout = da1) {
   const branches = Array.from({ length: n - start }, () => [])
   for (const [i, pending] of moved) {
     const row = []
+    const sourceRow = g.row?.(i)
     for (let j = g.ptr[i]; j < g.ptr[i + 1]; j++) {
-      const packed = g.links[j],
+      const packed = sourceRow ? sourceRow[j - g.ptr[i]] : g.links[j],
         t = packed & mask
       if (!pending.has(t)) {
         row.push(packed)
@@ -79,5 +80,15 @@ export function withCompartments(g, layout = da1) {
   })
   verify(total === layout.moved && projected.fanIn.reduce((s, w) => s + w, 0) === g.contacts)
   projected.computationalEdges = g.edges + delta
+  if (g.row) {
+    // The small set of remapped branches always has priority over the
+    // original rows. Lazy rows use the very same propagation kernel.
+    projected.arbors = new Proxy(projected.arbors, {
+      get(target, key) {
+        if (typeof key !== 'string' || key === 'length' || !Number.isInteger(+key)) return target[key]
+        return target[key] ?? g.row(+key)
+      },
+    })
+  }
   return projected
 }

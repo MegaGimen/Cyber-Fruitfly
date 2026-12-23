@@ -1,0 +1,236 @@
+// Re-render only the selected readout. The worker owns all model state.
+const central = !!window.assets.central
+const $ = (id) => document.getElementById(id)
+const out = (el, s) => {
+  if (el.textContent !== s) el.textContent = s
+}
+const ratio = (v) => (v == null ? '—' : v.toFixed(3))
+const percent = (v) => (v == null ? '—' : (v * 100).toFixed(1) + '%')
+export const volume = (v) => {
+  if (v == null) return '—'
+  if (v > 0 && v < 0.001) return v < 0.000001 ? '<0.001 pL' : (1000 * v).toFixed(3) + ' pL'
+  return v.toFixed(3) + ' nL'
+}
+function line(parent, label, tip = '') {
+  const e = document.createElement('div')
+  e.className = 'row'
+  const t = document.createElement('span'),
+    b = document.createElement('b')
+  t.textContent = label
+  b.textContent = '—'
+  if (tip) e.title = tip
+  e.append(t, b)
+  parent.append(e)
+  return (v) => out(b, v)
+}
+function pair(parent, name, tip = '') {
+  const r = document.createElement('div')
+  r.className = 'optPair'
+  r.title = tip
+  const label = document.createElement('span')
+  label.textContent = name
+  const a = document.createElement('b'),
+    b = document.createElement('b')
+  r.append(label, a, b)
+  parent.append(r)
+  return (d, kind = ratio) => {
+    for (const [i, n] of [a, b].entries()) {
+      const v = d?.[i]
+      out(n, kind(v))
+      n.style.setProperty('--level', (v == null ? 0 : Math.min(1, Math.max(0, v))) * 100 + '%')
+    }
+  }
+}
+const wet = $('wetData')
+const rh = pair(wet, 'RH %', '上次感觉采样时两根触角处的相对湿度，单位为百分比')
+const g8 = pair(wet, 'IR8a', '湿度上升时，缺水状态可以导致低于基线的响应')
+const g68 = pair(wet, 'IR68a', '湿感受器群体相对活动')
+const g40 = pair(wet, 'IR40a', '干感受器群体相对活动')
+const stages = $('wetMouth')
+const foot = line(stages, '足端触水'),
+  lip = line(stages, '唇瓣触水')
+const oral = line(stages, '口中水量', '独立水源带来的实际口腔残液，外侧累计饮水只计吞入部分')
+const ph = line(stages, 'PhG3 / 4', '咽部水味候选传入，显示上一次口腔积分的水量占比')
+const entry = line(stages, '入口舒张', '嗉囊入口的相对开放程度，1 减去 CEM 平均活动')
+const swallowing = line(stages, '累计吞水', '纯水实际进入消化道的累计量')
+const contactStage = $('sampledMouth')
+const level = line(
+  contactStage,
+  '最低唇高',
+  '贴近液盘时的网格最低高度，优先显示抽吸前姿态。平盘液面位于 0.25 mm，液滴高度随剩余体积变化。',
+)
+const rightNow = line(contactStage, '唇瓣接触', '与可取液表面接触的唇瓣')
+const fresh = line(contactStage, '本步取液', '本次从液盘取出的液量，含糖液和纯水')
+const meal = $('meal')
+const liquid = line(
+  contactStage,
+  '液源',
+  '唇瓣感觉采样时接触的液盘。下方的口腔和吞咽量仅计液体真正移动的部分。',
+)
+const residue = line(meal, '口中总量', '当前留在口中的纯水和食物合计量')
+const downFood = line(meal, '本步吞食', '当前 10 毫秒内从口腔进入消化道的食物体积')
+const downWater = line(meal, '本步吞水', '当前 10 毫秒内从口腔进入消化道的纯水体积')
+const pump = line(meal, '口器驱动', '口器局部回路的相对活动')
+const tarsus = line(meal, '足端甜味', '足端接受的甜味刺激，取最强一侧')
+const tongue = line(meal, '唇瓣甜味', '口器接受的甜味刺激')
+const probesTaste = document.createElement('div')
+probesTaste.id = 'tasteSignals'
+probesTaste.className = 'read'
+probesTaste.hidden = true
+meal.before(probesTaste)
+const chamberSignals = [
+  ['足端上行', ['LgAG2']],
+  ['足端局部', ['LgLG4']],
+  ['唇瓣糖味', ['LB3b', 'LB3c']],
+  ['Fdg', ['GNG588']],
+  ['MN9', ['MN9']],
+  ['MN4a / b', ['MN4a', 'MN4b']],
+  ...(central ? [['唇瓣张开 MN7', ['MN7']]] : [['MN6 / 7', ['MN6', 'MN7']]]),
+]
+const writers = chamberSignals.map(([k, group]) =>
+  line(
+    probesTaste,
+    k,
+    group.join('、') + (central ? ' 在本步的中枢放电次数' : ' 在本步的放电次数，只统计独立甜味子图'),
+  ),
+)
+const wetAfferents = line(
+  probesTaste,
+  '水味 LB3a',
+  central
+    ? '17 个 LB3a 感受器在本步的总脉冲数'
+    : '唇瓣两侧 17 个候选水味感受器的平均相对输入，独立的连续活动模型',
+)
+const caloric = line(probesTaste, '唇瓣调制', '营养状态对唇瓣甜味神经末梢的相对增益，取两侧最大值')
+const depth = line(
+  probesTaste,
+  '头胸间隙',
+  '碰撞体到液滴的近似间距，负值提示重叠。实际形态的离线复核使用完整三角网格。',
+)
+const wing = $('wingData')
+const wingLength = line(
+  $('wingSize'),
+  '相对翅长',
+  '从翅铰链算起，按完全展开时的长度归一。前缘和气动力使用同一比例。',
+)
+const names = ['前足', '中足', '后足', '翅缘']
+const cover = names.map((t) => pair(wing, t, '相同部位触及同伴的取样点占比'))
+const spike = $('touchCounts')
+const probes = ['WG1', 'LgLG2', 'AN05B102d', 'ANXXX151', 'LHAV4a4', 'DA1_lPN', 'v2LN36', 'VA1v_adPN']
+const counts = probes.map((k) => line(spike, k, '本帧该组的脉冲总数，时间窗 10 ms'))
+const grid = $('contactGrid'),
+  ctx = grid.getContext('2d')
+function paint(points) {
+  ctx.clearRect(0, 0, grid.width, grid.height)
+  for (let i = 0; i < 2; i++) {
+    for (let j = 0; j < 40; j++) {
+      const hit = points?.[30 + 40 * i + j]
+      ctx.fillStyle = hit ? '#bc522d' : points ? '#aebdb8' : '#dde7e1'
+      ctx.fillRect(4 + j * 8, 5 + i * 20, 6, 14)
+    }
+  }
+}
+function contact(v) {
+  return v == null ? '—' : v > 0 ? '有' : '无'
+}
+const shared = document.createElement('div')
+shared.id = 'common'
+shared.className = 'read'
+shared.hidden = true
+const indicators = [
+  ['网络', (t) => (t.shared ? '多感官' : '味觉代理')],
+  ['本步脉冲', (t) => t.fired],
+  ['本步放电细胞', (t) => t.active],
+  ['感器脉冲', (t) => t.afferent],
+  ['运动端脉冲', (t) => t.efferent],
+  ['至今放电细胞', (t) => t.distinct],
+  ['刚毛接触数', (t) => t.activeBristles],
+  ['刚毛脉冲', (t) => t.bristle[0] + t.bristle[1]],
+  ['MN6', (t, q) => q?.taste?.count.MN6],
+  ...['LB3a', 'GNG175', 'GNG229', 'GNG087', 'GNG089', 'MN9', 'MN7'].map((name, j) => [
+    ['水味 LB3a', 'Usnea', 'Phantom', 'Scapula', 'GNG089', 'MN9', 'MN7'][j],
+    (t, q) => q?.taste?.count[name],
+  ]),
+  ...['PPL101', 'MBON11', 'CRE021', 'AVLP727m'].map((name) => [name, (t) => t.cluster[name]]),
+]
+const drawCentral = central
+  ? indicators.map(([name, read]) => [line(shared, name, '每个身体步为 10 毫秒，按实际放电计数'), read])
+  : []
+if (central) $('moisture').before(shared)
+export function updateFeedback(which, a) {
+  const panel = central && which === 'common' && !!a
+  shared.hidden = !panel
+  if (panel) {
+    $('moisture').hidden = true
+    $('margin').hidden = true
+    for (const [update, read] of drawCentral)
+      update(a.central ? String(read(a.central, a.feedback) ?? '—') : '—')
+    return true
+  }
+  const tasting = which === 'taste' && !!a
+  const head = (which === 'drinking' || tasting) && !!a,
+    limb = which === 'margin' && !!a
+  $('moisture').hidden = !head
+  $('margin').hidden = !limb
+  if (!head && !limb) return false
+  const q = a.feedback
+  if (head) {
+    probesTaste.hidden = !tasting
+    wet.hidden = tasting
+    wet.previousElementSibling.hidden = tasting
+    stages.hidden = tasting
+    if (tasting) {
+      const t = q?.taste
+      for (let k = 0; k < writers.length; k++) {
+        const keys = chamberSignals[k][1]
+        writers[k](t ? String(keys.reduce((s, c) => s + t.count[c], 0)) : '—')
+      }
+      wetAfferents(t ? (central ? String(t.water) : ratio(t.water / 17)) : '—')
+      caloric(t ? ratio(Math.max(...t.gain)) : '—')
+      depth(t?.gap != null ? t.gap.toFixed(3) + ' mm' : '—')
+    }
+
+    rh(q?.humidity, (v) => (v == null ? '—' : v.toFixed(1)))
+    g8(q?.ir8)
+    g68(q?.moist)
+    g40(q?.dry)
+    foot(contact(q?.foot))
+    lip(contact(q && Math.max(...q.lips)))
+    oral(volume(q?.water))
+    ph(ratio(q?.pharynx))
+    entry(ratio(q?.entry))
+    swallowing(volume(q?.waterNL))
+    const sample = q?.jaw
+    const j = sample?.valve ?? sample
+    level(j ? j.low.toFixed(3) + ' mm' : '—')
+    rightNow(
+      j && j.hit.some((k) => k >= 0)
+        ? j.hit.every((k) => k >= 0)
+          ? '两侧'
+          : j.hit[0] >= 0
+            ? '左'
+            : '右'
+        : q
+          ? '无'
+          : '—',
+    )
+    fresh(q ? volume(sample?.amount ?? 0) : '—')
+    const m = q?.meal
+    liquid(!m ? '—' : m.type === 'water' ? '纯水' : m.type === 'food' ? '食物' : '无')
+    residue(volume(m?.volume))
+    downFood(volume(m?.food))
+    downWater(volume(m?.water))
+    pump(ratio(m?.pump))
+    tarsus(ratio(m?.foot))
+    tongue(ratio(m?.lips))
+  } else {
+    wingLength(percent(a.pose.wingRatio))
+    paint(q?.edge)
+    cover.forEach((write, i) => write(q?.coverage.subarray(i * 2, i * 2 + 2), percent))
+    $('touchActive').hidden = !q?.counts
+    $('noEdgeGraph').hidden = !!q?.counts
+    out($('noEdgeGraph'), !q ? '等待感觉采样' : '该个体仅记录触碰')
+    if (q?.counts) counts.forEach((write, j) => write(String(q.counts[probes[j]])))
+  }
+  return true
+}

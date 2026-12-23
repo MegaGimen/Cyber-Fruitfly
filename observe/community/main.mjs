@@ -1,19 +1,19 @@
+import { updateAtlas } from './atlas.mjs'
+import { readBlock } from './graph_bytes.mjs'
+import { unpack } from '../unpack.mjs'
+import { updateFeedback, volume } from './feedback.mjs'
 import { signals, feet } from '../../unified/nerve_readout.mjs'
 import { connectome } from '../world/cns.mjs'
 import { viewer } from './view.mjs'
-import { presets } from '../../radial/scenes.mjs'
+import { presets as normal } from '../../perception/scenes.mjs'
+import { presets as withDrops } from '../../meniscus/scenes.mjs'
+const presets = window.assets.drops ? withDrops : normal
 import { vision } from './optic.mjs'
 import { stages, day } from '../../unified/time.mjs'
 const $ = (k) => document.getElementById(k)
 const text = (k, v) => {
   if ($(k).textContent !== v) $(k).textContent = v
 }
-const unpack = async (s) =>
-  new Response(
-    new Blob([typeof s === 'string' ? Uint8Array.from(atob(s), (x) => x.charCodeAt(0)) : s])
-      .stream()
-      .pipeThrough(new DecompressionStream('gzip')),
-  ).arrayBuffer()
 const link = new URL(location.href)
 const ids = [
   '储备能量',
@@ -168,16 +168,50 @@ let worker,
   epoch = 0,
   selected = 0,
   series = null,
-  wide = false
+  wide = false,
+  closeUp = false
 const msg = (m) => worker?.postMessage({ epoch, ...m })
-function setCamera(all) {
+function setCamera(all, detail = false) {
   wide = all
-  stage?.reset(wide)
+  closeUp = detail
+  $('mouthView').setAttribute('aria-pressed', String(detail))
+  text('mouthView', detail ? '全身' : '口器')
+  stage?.reset(wide, closeUp)
   text('overview', wide ? '跟随' : '全景')
 }
 let loading,
   loaded = false
+let connection = null
+async function graphMessage(m) {
+  if (m.cns === 'part') {
+    try {
+      if (!/^(nodes|part[0-9]{2})-[0-9a-f]{12}\.gz$/.test(m.path)) throw Error('神经数据路径无效')
+      const response = await fetch(new URL('cns/' + m.path, location.href))
+      const raw = await readBlock(response, m.length)
+      worker.postMessage({ cns: 'bytes', id: m.id, data: raw }, [raw])
+    } catch (e) {
+      worker.postMessage({ cns: 'bytes', id: m.id, error: e.message })
+    }
+  } else if (m.cns === 'progress') {
+    if (!series) text('state', '载入神经连接 ' + Math.round(100 * m.value) + '%')
+  } else if (m.cns === 'ready') {
+    loaded = true
+    document.body.dataset.cns = m.resident ? 'memory' : 'cache'
+    document.body.dataset.hits = String(m.hits)
+    connection?.resolve()
+    connection = null
+  } else if (m.cns === 'failed') {
+    connection?.reject(Error(m.error))
+    connection = null
+  }
+}
 async function transferGraph() {
+  if (assets.central) {
+    return new Promise((resolve, reject) => {
+      connection = { resolve, reject }
+      worker.postMessage({ cns: 'begin' })
+    })
+  }
   const index = await fetch(new URL('cns/index.json', location.href))
   if (!index.ok) throw Error('无法读取 MaleCNS 索引')
   const graph = await connectome(
@@ -207,6 +241,7 @@ async function reset() {
   selected = 0
   suggestedPanel = null
   series = null
+  updateAtlas(null)
   text('state', '准备中')
   text('badge', '')
   text('brood', '')
@@ -216,7 +251,7 @@ async function reset() {
   if (location.protocol !== 'file:') history.replaceState(null, '', link)
   const startEpoch = epoch
   const cfg = presets.find(([id]) => id === $('scene').value)[2]
-  if (!loaded && cfg.flies.length + (cfg.brood?.length ?? 0) > 1) {
+  if (!loaded && (assets.central || cfg.flies.length + (cfg.brood?.length ?? 0) > 1)) {
     text('state', '载入神经连接')
     try {
       await (loading ??= transferGraph())
@@ -229,7 +264,7 @@ async function reset() {
   }
   msg({ reset: $('scene').value, rate: Number($('speed').value), visible: !document.hidden })
 }
-const fmt = (x) => x.toFixed(2) + ' nL'
+const fmt = (x) => (x > 0 && x < 0.01 ? volume(x) : x.toFixed(2) + ' nL')
 const cause = { energy: '能量耗尽', water: '失水', heat: '热损伤', age: '寿命终点' }
 function show() {
   if (!series) return
@@ -295,23 +330,32 @@ function show() {
     const span = el.querySelector('span')
     if (span.textContent !== labels[i]) span.textContent = labels[i]
   })
-  const canSee = !!a && !female && f.flies.length > 1
+  const canSee = !!a && !female && (assets.central || f.flies.length > 1)
+  $('mouthView').disabled = !a || !stage.gl
+  if (!a && closeUp) setCamera(false)
   $('channel').hidden = !a
   const channel = $('channel')
   for (const item of channel.options) {
-    const local = ['auto', 'basic', 'optic'].includes(item.value)
+    const local = ['auto', 'basic', 'optic', 'drinking', 'margin', 'taste', 'common', 'atlas'].includes(
+      item.value,
+    )
     item.disabled = item.hidden = !local && !canSee
   }
   if (channel.selectedOptions[0]?.disabled) channel.value = 'auto'
+  if (closeUp && channel.value === 'auto') suggestedPanel = assets.drops ? 'taste' : 'drinking'
+  if (!suggestedPanel && assets.drops && f.food.some((q) => q.cap)) suggestedPanel = 'taste'
   const probe = f.rails.length > 0 || f.disks.length > 0
   const which = channel.value === 'auto' ? (suggestedPanel ?? (probe ? 'optic' : 'auto')) : channel.value
   const optics = !!a && which === 'optic'
+  const mapShown = updateAtlas(which, a, series.spatial?.[selected])
+  const detail = updateFeedback(which, a) || mapShown
   $('optic').hidden = !optics
-  $('signals').hidden = optics
+  $('signals').hidden = optics || detail
   if (optics) vision(a)
   const native =
     canSee &&
     !optics &&
+    !detail &&
     (which === 'auto' ? document.body.classList.contains('rivalSignals') : which !== 'basic')
   const showVoltage = native && which === 'voltage'
   $('signals').classList.toggle('voltage', showVoltage)
@@ -319,7 +363,7 @@ function show() {
   for (const [i, row] of Array.from($('signals').children).entries()) {
     row.hidden = native ? i < 14 || !!(subset && !subset.has(signals[i - 14][0])) : i >= 14
   }
-  $('relay').hidden = !canSee || optics
+  $('relay').hidden = !canSee || optics || detail
   if (canSee) {
     $('localP1').parentElement.hidden = !native
     $('spikeP1').parentElement.hidden = native
@@ -359,7 +403,25 @@ function show() {
   if (a) {
     if (f.disks.length) facts.push('箱外暗盘 · 距中心 ' + f.disks[0].depth.toFixed(0) + ' mm')
     else if (f.rails.length) facts.push('箱外球 · X ' + f.rails[0].x.toFixed(1) + ' mm')
+    else if (a.age < 3900)
+      facts.push(
+        '羽化后 ' + (a.age / 60).toFixed(1) + ' 分',
+        '翅长 ' + (100 * a.pose.wingRatio).toFixed(1) + '%',
+      )
     else facts.push('日龄 ' + (a.age / day).toFixed(2))
+    if (closeUp && a.feedback) {
+      const { jaw, meal } = a.feedback
+      const amount = jaw?.amount ?? 0
+      if (amount > 0) facts.push((meal?.type === 'water' ? '取水 ' : '取食 ') + volume(amount))
+      if (meal?.food > 0) facts.push('吞食 ' + volume(meal.food))
+      if (meal?.water > 0) facts.push('吞水 ' + volume(meal.water))
+      if (!amount && !meal?.food && !meal?.water) {
+        if (meal?.volume > 0) facts.push('口中 ' + volume(meal.volume))
+        else if (jaw?.valve) facts.push('取液前姿态')
+        else if (jaw) facts.push('感觉采样')
+      }
+    }
+    if (a.feedback?.taste?.gap < 0) facts.push('头胸可能沾液')
     if (!a.alive) facts.push(cause[a.reason] ?? '死亡')
     else {
       if (a.sites.length)
@@ -389,6 +451,18 @@ function fail(e) {
   console.error(e)
 }
 async function init() {
+  if (assets.drops) {
+    $('channel').add(new Option('味觉与口器', 'taste'), 1)
+    const roomTitle = assets.central ? '多感官观察室' : '液滴观察室'
+    document.querySelector('.brand strong').textContent = roomTitle
+    document.title = roomTitle + ' · Cyber-Fruitfly'
+    $('notes').classList.add('hasDrops')
+    if (assets.central) {
+      $('notes').classList.add('merged')
+      $('channel').add(new Option('中枢空间图', 'atlas'), 1)
+      $('channel').add(new Option('中枢放电', 'common'), 1)
+    }
+  }
   const trials = document.createElement('optgroup')
   trials.label = '接触复验'
   const scents = document.createElement('optgroup')
@@ -413,12 +487,24 @@ async function init() {
   $('scene').append(visionGroup, solo, scents, trials)
   if (presets.some(([id]) => id === link.searchParams.get('scene')))
     $('scene').value = link.searchParams.get('scene')
-  const [mesh, lod, src] = await Promise.all([assets.mesh, assets.lod, assets.worker].map(unpack))
+  const src = await unpack(assets.worker)
+  delete assets.worker
+  const [mesh, lod] = await Promise.all([assets.mesh, assets.lod].map(unpack))
+  delete assets.mesh
+  delete assets.lod
   stage = viewer($('world'), assets, mesh, lod)
   const script = URL.createObjectURL(new Blob([src], { type: 'text/javascript' }))
   worker = new Worker(script)
-  worker.onerror = fail
+  worker.onerror = (e) => {
+    connection?.reject(Error(e.message || '无法载入计算程序'))
+    connection = null
+    fail(e)
+  }
   worker.onmessage = ({ data: m }) => {
+    if (m.cns) {
+      graphMessage(m)
+      return
+    }
     if (m.epoch !== epoch) return
     if (m.error) return fail(m.error)
     URL.revokeObjectURL(script)
@@ -431,6 +517,7 @@ async function init() {
   $('channel').onchange = () => {
     suggestedPanel = null
     show()
+    $('neural').scrollTop = 0
     $('channel').blur()
   }
   $('fly').onchange = () => {
@@ -456,7 +543,19 @@ async function init() {
   $('speed').onchange = () => msg({ rate: Number($('speed').value) })
   $('in').onclick = () => stage.zoom(1.35)
   $('out').onclick = () => stage.zoom(1 / 1.35)
-  $('overview').onclick = () => setCamera(!wide)
+  $('overview').onclick = () => {
+    setCamera(!wide)
+    suggestedPanel = null
+    show()
+  }
+  $('mouthView').hidden = !stage.gl
+  $('mouthView').onclick = () => {
+    setCamera(false, !closeUp)
+    $('neural').scrollTop = 0
+    suggestedPanel = null
+    show()
+    $('mouthView').blur()
+  }
   $('panels').onclick = () => {
     if (innerWidth <= 530) document.body.classList.toggle('mobileRead')
     else document.body.classList.toggle('minimal')
@@ -497,10 +596,21 @@ function events() {
     b.onclick = () => {
       if (item.subject != null) {
         selected = item.subject
+        suggestedPanel = null
+        $('neural').scrollTop = 0
         if ($('channel').value === 'auto' && /接触 |AN05B|PPN1|前足 |mAL|vAB3|LgAG1/.test(item.label))
           suggestedPanel = 'foot'
         if ($('channel').value === 'auto' && /中足蹬地|中足跳肌/.test(item.label)) suggestedPanel = 'optic'
         if ($('channel').value === 'auto' && /v2LN36|VA1v|il3LN6/.test(item.label)) suggestedPanel = 'odor'
+        if ($('channel').value === 'auto' && /翅缘|WG1 |AN05B102d |ANXXX151 /.test(item.label))
+          suggestedPanel = 'margin'
+        if (
+          $('channel').value === 'auto' &&
+          /触水|水首次进入|吞下独立水源|吞下食物|液盘取液/.test(item.label)
+        )
+          suggestedPanel = assets.drops ? 'taste' : 'drinking'
+        if (assets.drops && $('channel').value === 'auto' && /糖液|MN9|Fdg|液滴/.test(item.label))
+          suggestedPanel = 'taste'
       }
       msg({ seek: item.index })
       $('log').close()

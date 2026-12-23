@@ -1,5 +1,6 @@
 import * as T from '../../node_modules/three/build/three.module.js'
 import { anatomy } from '../body.mjs'
+import { sensorLevel } from '../../labella/wet.mjs'
 import { surface } from '../floor.mjs'
 const { sin, cos, PI, min, max, abs, hypot } = Math
 const clamp = (v, a, b) => min(b, max(a, v))
@@ -52,6 +53,7 @@ export function viewer(canvas, assets, mesh, lod) {
     elevation = 0.82,
     scale = 1,
     wide = false,
+    mouth = false,
     req = 0,
     width = 0,
     height = 0,
@@ -64,14 +66,21 @@ export function viewer(canvas, assets, mesh, lod) {
   function paint() {
     req = 0
     if (!frame || !width || !height) return
-    const chosen = frame.flies[index]?.pose
+    const selected = frame.flies[index]
+    // In close-up show the wet aperture just before transfer.
+    const capture = mouth ? selected?.feedback?.jaw : null
+    const instant = capture?.valve ?? capture
+    const sample = instant?.pose ?? null
+    const chosen = sample ?? selected?.pose
+    const close = !!(gl && chosen && mouth)
+    const azimuth = close ? angle + chosen.yaw : angle
     const mobile = width < 760
     const railView = wide && frame.rails.length > 0
-    const radius = wide ? (railView ? 207 : 116) : chosen ? 17 : 45
-    const k = scale * min(width / radius, height / (wide ? 85 : chosen ? 12 : 32))
-    const x = wide ? (railView ? 20 : 0) : (chosen?.x ?? 0),
-      y = wide ? 0 : (chosen?.y ?? 0),
-      z = wide ? 6 : (chosen?.z ?? 0) + (chosen ? 1.3 : 0)
+    const radius = close ? 3.35 : wide ? (railView ? 207 : 116) : chosen ? 17 : 45
+    const k = scale * min(width / radius, height / (close ? 2.55 : wide ? 85 : chosen ? 12 : 32))
+    const x = wide ? (railView ? 20 : 0) : (chosen?.x ?? 0) + (close ? 0.65 * cos(chosen.yaw) : 0),
+      y = wide ? 0 : (chosen?.y ?? 0) + (close ? 0.65 * sin(chosen.yaw) : 0),
+      z = wide ? 6 : (chosen?.z ?? 0) + (close ? 0.74 : chosen ? 1.3 : 0)
     const fade = frame.light === 0
     if (!gl) {
       const c = ctx
@@ -152,11 +161,12 @@ export function viewer(canvas, assets, mesh, lod) {
         oval(0.35, 0, 0.64, 0.55, 0, '#79502c')
         for (const sign of [-1, 1]) {
           const opening = (sign > 0 ? a.wingL : a.wingR) + a.displays[sign > 0 ? 0 : 1]
+          const r = a.wingRatio ?? 1
           oval(
-            -0.67 + 0.6 * opening,
-            sign * (0.3 + 0.86 * opening),
-            1.17,
-            0.29,
+            0.5 + (-1.17 + 0.6 * opening) * r,
+            sign * (0.3 + 0.86 * opening * r),
+            1.17 * r,
+            0.29 * r,
             -sign * (0.15 + opening),
             '#deefefb0',
           )
@@ -182,8 +192,8 @@ export function viewer(canvas, assets, mesh, lod) {
     cam.left = -width / (2 * k)
     cam.right = -cam.left
     cam.position.set(
-      x + 260 * sin(angle) * cos(elevation),
-      y - 260 * cos(angle) * cos(elevation),
+      x + 260 * sin(azimuth) * cos(elevation),
+      y - 260 * cos(azimuth) * cos(elevation),
       z + 260 * sin(elevation),
     )
     cam.lookAt(x, y, z)
@@ -201,20 +211,37 @@ export function viewer(canvas, assets, mesh, lod) {
     })
     frame.food.forEach((f, i) => {
       if (!drops[i]) {
-        const shape = new T.CylinderGeometry(1, 1, 0.105, 72)
+        const shape = new T.CylinderGeometry(1, 1, sensorLevel, 72)
         const drop = add(shape, 'white', { transparent: true, roughness: 0.26 })
         drop.rotation.x = PI / 2
         const rim = new T.Mesh(new T.TorusGeometry(0.99, 0.012, 5, 72), new T.MeshBasicMaterial())
         rim.rotation.x = PI / 2
+        rim.position.y = sensorLevel / 2
         drop.add(rim)
         drops.push(drop)
       }
       const q = drops[i]
-      q.visible = true
-      q.position.set(f.x, f.y, 0.058)
-      q.scale.set(f.r, 1, f.r)
+      const cap = capture && f.prior ? f.prior : f.cap
+      const theta = cap?.angle ?? 0
+      if (Math.abs((q.userData.angle ?? 0) - theta) > 1e-7) {
+        q.geometry.dispose()
+        q.geometry =
+          theta > 0
+            ? new T.SphereGeometry(1, 72, 40, 0, 2 * PI, 0, theta)
+            : new T.CylinderGeometry(1, 1, sensorLevel, 72)
+        q.userData.angle = theta
+      }
+      q.visible = f.stock > 0 || (capture?.source === i && capture.amount > 0)
+      q.children[0].visible = !cap
+      if (cap) {
+        q.position.set(f.x, f.y, cap.z)
+        q.scale.setScalar(cap.r)
+      } else {
+        q.position.set(f.x, f.y, sensorLevel / 2)
+        q.scale.set(f.r, 1, f.r)
+      }
       q.material.color.set(foodColor(f))
-      q.material.opacity = 0.06 + 0.6 * clamp(f.stock / f.initial, 0, 1)
+      q.material.opacity = cap?.r ? 0.63 : 0.06 + 0.6 * clamp(f.stock / (f.initial || 1), 0, 1)
       q.children[0].material.color.copy(q.material.color)
     })
     frame.boxes.forEach((b, i) => {
@@ -272,8 +299,14 @@ export function viewer(canvas, assets, mesh, lod) {
         list.push({ ring, fly: factory(scene, a.sex) })
       }
       const { ring, fly } = list[n]
-      fly.pose(a, frame.ms * 0.001, k * 2.6, k < 27 || mobile || prev > 29 || frame.flies.length > 4)
-      ring.visible = wide || (frame.flies.length > 1 && j === index)
+      const sampling = sample && index === j
+      fly.pose(
+        sampling ? sample : a,
+        sampling ? instant.at * 0.001 : frame.ms * 0.001,
+        k * 2.6,
+        k < 27 || mobile || prev > 29 || frame.flies.length > 4,
+      )
+      ring.visible = !close && (wide || (frame.flies.length > 1 && j === index))
       ring.position.set(a.x, a.y, a.z + 0.17)
       ring.scale.setScalar(max(1.73, 8 / k))
       ring.material.opacity = wide ? (j === index ? 0.78 : 0.38) : 0.32
@@ -352,11 +385,12 @@ export function viewer(canvas, assets, mesh, lod) {
       index = i
       request()
     },
-    reset(over = false) {
+    reset(over = false, detail = false) {
+      mouth = detail
       scale = 1
       wide = over
-      angle = wide ? 0 : -0.25
-      elevation = wide ? 1.37 : 0.82
+      angle = mouth ? 0.1 : wide ? 0 : -0.25
+      elevation = mouth ? 0.14 : wide ? 1.37 : 0.82
       request()
     },
   }
