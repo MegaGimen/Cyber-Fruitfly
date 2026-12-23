@@ -1,0 +1,148 @@
+{
+  "revision": "08fb435295bc5de987898f24ddd648b6e0b54f91c4a74440267e62bd65e60143",
+  "complete": false,
+  "passed": false,
+  "tests": {
+    "finished": false,
+    "controls": false,
+    "survival": false,
+    "darkRate": false,
+    "darkLanding": false,
+    "reflight": false,
+    "daylight": false
+  },
+  "stats": {
+    "hours": 0,
+    "cpu": 0,
+    "seconds": 0,
+    "steps": 0,
+    "peakKiB": 0,
+    "maxError": 0
+  },
+  "groups": [
+    {
+      "layout": 1,
+      "light": {
+        "hours": 0,
+        "starts": 0,
+        "touch": 0,
+        "extend": 0,
+        "safe": 0,
+        "recent": 0,
+        "reflight": 0,
+        "cycle": 0,
+        "worst": 0,
+        "fast": 0
+      },
+      "dark": {
+        "hours": 0,
+        "starts": 0,
+        "touch": 0,
+        "extend": 0,
+        "safe": 0,
+        "recent": 0,
+        "reflight": 0,
+        "cycle": 0,
+        "worst": 0,
+        "fast": 0
+      },
+      "records": 0,
+      "alive": 0,
+      "pass": 0,
+      "lower": 0
+    },
+    {
+      "layout": 2,
+      "light": {
+        "hours": 0,
+        "starts": 0,
+        "touch": 0,
+        "extend": 0,
+        "safe": 0,
+        "recent": 0,
+        "reflight": 0,
+        "cycle": 0,
+        "worst": 0,
+        "fast": 0
+      },
+      "dark": {
+        "hours": 0,
+        "starts": 0,
+        "touch": 0,
+        "extend": 0,
+        "safe": 0,
+        "recent": 0,
+        "reflight": 0,
+        "cycle": 0,
+        "worst": 0,
+        "fast": 0
+      },
+      "records": 0,
+      "alive": 0,
+      "pass": 0,
+      "lower": 0
+    },
+    {
+      "layout": 3,
+      "light": {
+        "hours": 0,
+        "starts": 0,
+        "touch": 0,
+        "extend": 0,
+        "safe": 0,
+        "recent": 0,
+        "reflight": 0,
+        "cycle": 0,
+        "worst": 0,
+        "fast": 0
+      },
+      "dark": {
+        "hours": 0,
+        "starts": 0,
+        "touch": 0,
+        "extend": 0,
+        "safe": 0,
+        "recent": 0,
+        "reflight": 0,
+        "cycle": 0,
+        "worst": 0,
+        "fast": 0
+      },
+      "records": 0,
+      "alive": 0,
+      "pass": 0,
+      "lower": 0
+    }
+  ],
+  "full": {
+    "light": {
+      "hours": 0,
+      "starts": 0,
+      "touch": 0,
+      "extend": 0,
+      "safe": 0,
+      "recent": 0,
+      "reflight": 0,
+      "cycle": 0,
+      "worst": 0,
+      "fast": 0
+    },
+    "dark": {
+      "hours": 0,
+      "starts": 0,
+      "touch": 0,
+      "extend": 0,
+      "safe": 0,
+      "recent": 0,
+      "reflight": 0,
+      "cycle": 0,
+      "worst": 0,
+      "fast": 0
+    },
+    "records": 0,
+    "alive": 0,
+    "pass": 0,
+    "lower": 0
+  },
+  "runs": []
+}
