@@ -193,6 +193,8 @@ const index = { revision: spec.revision, complete, passed, tests, stats, groups,
 const rate = (b) => (b.hours ? (b.starts / b.hours).toFixed(2) : '—')
 const form = (n, k = 2) => n.toFixed(k)
 const list = (cells) => '| ' + cells.join(' | ') + ' |'
+const controlFailures = runs.filter(r => r.individuals.some(a =>
+  ['noFood', 'sweetOnly'].includes(a.control) && a.terminal !== 'energy'))
 const lines = [
   '# 第三批两昼夜整合试验',
   '',
@@ -218,6 +220,9 @@ const lines = [
     stats.maxError.toExponential(2) +
     '。',
   '',
+  ...(controlFailures.length ? ['**剥夺对照已出现反例。** 要求六只缺食或只有无热量甜液的个体全部先耗尽能量。' +
+    controlFailures.map(r => '[' + r.id + '](' + r.id + '.json)').join('、') +
+    ' 未达到这一项。每个样本的实际终点见下表。[第一例的复查方法](../../survival3/DEPRIVATION.md)。', ''] : []),
   '| 布局 | 正常组完成 | 存活 | 生活判据 | 明期完整循环 | 暗期完整循环 | 暗处起飞率较低且非零的只数 |',
   '|---|---:|---:|---:|---:|---:|---:|',
   ...groups.map((a) =>

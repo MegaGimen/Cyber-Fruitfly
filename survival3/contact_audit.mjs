@@ -60,6 +60,17 @@ const count = () => ({
   minimum,
   peak,
 })
+// End-of-step position and proboscis state. The sensory sample itself
+// is acquired at the start of the step, as in the public trace. Take the
+// endpoint even when restoring the checkpoint at exactly 24 hours.
+function mark() {
+  const s = a.stimulus
+  const centre = Math.hypot(a.x - target.x, a.y - target.y) - target.r
+  assert.equal(w.ms, start + epochs * 300000)
+  marks.push([w.ms, centre, a.z, s.waterFoot, ...s.waterLips, s.thirst, s.biT, a.proboscis, a.sleep.wake])
+  epochs++
+}
+if (w.ms === start) mark()
 while (w.ms < end) {
   const until = Math.min(end, (Math.floor(w.ms / H) + 1) * H)
   const x = a.x,
@@ -78,11 +89,7 @@ while (w.ms < end) {
   const s = a.stimulus
   if (w.ms % 300000 === 0) {
     check()
-    if (w.ms >= start) {
-      epochs++
-      const centre = Math.hypot(a.x - target.x, a.y - target.y) - target.r
-      marks.push([w.ms, centre, a.z, s.waterFoot, ...s.waterLips, s.thirst, s.biT, tip, a.sleep.wake])
-    }
+    if (w.ms >= start) mark()
   }
   if (w.ms % H === 0) console.log('verified hour', w.ms / H, count())
   if (t < start) continue
