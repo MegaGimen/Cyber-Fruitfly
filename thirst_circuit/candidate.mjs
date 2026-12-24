@@ -5,6 +5,7 @@
 // motor/periphery.mjs, or habitat/sense.mjs.
 import circuit from './circuit.json' with { type: 'json' }
 import { IntegratedRoom } from '../integrated/room.mjs'
+import { VisualDrive } from '../steering/field.mjs'
 import { clip, mean } from '../motor/connect.mjs'
 import { mix } from '../endocrine/brain.mjs'
 
@@ -481,6 +482,16 @@ function attachCandidate(w, a, opts) {
   }
 
   const origPremotor = env.premotor.bind(env)
+  const useVisual = !opts.noVisualSteering
+  const visual = useVisual ? new VisualDrive() : null
+  let visualLastMs = 0
+  let visualHold = null
+  if (useVisual) {
+    a.thirstCandidate.visual = visual
+    a.thirstCandidate.wallZeroHits = 0
+    if (!b.channels) b.channels = visual
+  }
+
   env.premotor = (brain, s, cut) => {
     // Strictly isolate retired env.janu so it can never leak into premotor's `motivated` term.
     env.janu = 0
@@ -489,9 +500,34 @@ function attachCandidate(w, a, opts) {
     // Spontaneous exploration is suppressed only by ongoing food pursuit/goal (physical pumping
     // already feeds into b.brake inside controller.mjs).
     env.explore = (2.1 * env.arousal + env.imprecision) * exp(-3.5 * (brain.food + brain.goal))
+    if (useVisual) {
+      const dtV = w.ms > visualLastMs ? (w.ms - visualLastMs) * 0.001 : 0.01
+      visualLastMs = w.ms
+      const visCut = { ...w.cut, ...cut }
+      const unit = visual.signal(s.retina, dtV, visCut)
+      visual.lightDrive = unit * max(0, min(1, s.foot))
+      if (opts.visualPosControl) visual.lightDrive += 1e-4
+      visualHold = [s.wallL, s.wallR, s.front, env.explore]
+      // Zero the legacy static wall-difference accumulator during controller.mjs steering sum
+      // so artificial (wallR - wallL) avoid cannot run. Restored before flight afferents.
+      s.wallL = s.wallR = s.front = 0
+      env.explore += visual.lightDrive
+      a.thirstCandidate.wallZeroHits++
+    }
     if (opts.scrambleLegacy) {
       env.janu = 0.9999
       if (env.moisture) env.moisture.contrast = -0.9999
+    }
+  }
+
+  if (useVisual) {
+    const origAfferents = b.wings.afferents.bind(b.wings)
+    b.wings.afferents = (s, legs, cut) => {
+      if (visualHold) {
+        ;[s.wallL, s.wallR, s.front, env.explore] = visualHold
+        visualHold = null
+      }
+      return origAfferents(s, legs, cut)
     }
   }
 }
