@@ -1,0 +1,656 @@
+{
+  "bypassLeakagePassed": true,
+  "rows": [
+    {
+      "id": "thirstSolo",
+      "scene": "thirstSolo",
+      "durationS": 60,
+      "alive": true,
+      "startWater": 0.59,
+      "endWater": 0.5897284069661174,
+      "startEnergy": 0.89,
+      "endEnergy": 0.8897554537463259,
+      "foodNL": 0,
+      "waterNL": 0,
+      "foodWaterNL": 0,
+      "absorbedNL": 0,
+      "evaporatedNL": 0.1765354720243656,
+      "endX": -27.341919625799317,
+      "endY": -22.46333835166885,
+      "endYaw": -2.5328377310223793,
+      "lipHits": 0,
+      "footSugarSteps": 1107,
+      "footWaterSteps": 1107,
+      "first": {
+        "footSugar": 6540,
+        "footWater": 6540
+      },
+      "sites": [
+        {
+          "pure": false,
+          "sucroseMM": 1000,
+          "aqueous": 0.00636,
+          "nearMs": 0,
+          "turns": 0,
+          "lips": 0,
+          "closest": 17.846
+        },
+        {
+          "pure": false,
+          "sucroseMM": 1000,
+          "aqueous": 0.00636,
+          "nearMs": 17650,
+          "turns": 0.5893,
+          "lips": 0,
+          "closest": 0.289
+        },
+        {
+          "pure": true,
+          "sucroseMM": 0,
+          "aqueous": 1,
+          "nearMs": 0,
+          "turns": 0,
+          "lips": 0,
+          "closest": 14.03
+        }
+      ],
+      "peaks": {
+        "mn9": 0,
+        "hygroTurn": 0.17019,
+        "dna02Diff": 0.12205,
+        "isn": 0,
+        "bit": 0.88,
+        "clavicle": 0,
+        "usnea": 0,
+        "fdg": 0,
+        "roundup": 0
+      },
+      "maxError": 1.7423978926345285e-12,
+      "waterBalanceErr": 6.900036098045348e-13
+    },
+    {
+      "id": "orchardSolo",
+      "scene": "orchardSolo",
+      "durationS": 60,
+      "alive": true,
+      "startWater": 0.94,
+      "endWater": 0.9396945446894254,
+      "startEnergy": 0.89,
+      "endEnergy": 0.8897373853279213,
+      "foodNL": 0,
+      "waterNL": 0,
+      "foodWaterNL": 0,
+      "absorbedNL": 0,
+      "evaporatedNL": 0.1985459518727575,
+      "endX": -12.922884751844908,
+      "endY": -21.375092942130948,
+      "endYaw": -0.4307582388768493,
+      "lipHits": 0,
+      "footSugarSteps": 496,
+      "footWaterSteps": 496,
+      "first": {
+        "footSugar": 7580,
+        "footWater": 7580
+      },
+      "sites": [
+        {
+          "pure": false,
+          "sucroseMM": 1000,
+          "aqueous": 0.00636,
+          "nearMs": 0,
+          "turns": 0,
+          "lips": 0,
+          "closest": 17.844
+        },
+        {
+          "pure": false,
+          "sucroseMM": 1000,
+          "aqueous": 0.00636,
+          "nearMs": 7870,
+          "turns": 0.5566,
+          "lips": 0,
+          "closest": 1.139
+        },
+        {
+          "pure": true,
+          "sucroseMM": 0,
+          "aqueous": 1,
+          "nearMs": 0,
+          "turns": 0,
+          "lips": 0,
+          "closest": 13.824
+        }
+      ],
+      "peaks": {
+        "mn9": 0,
+        "hygroTurn": 0.4742,
+        "dna02Diff": 0.0389,
+        "isn": 0.09999,
+        "bit": 0.79076,
+        "clavicle": 0,
+        "usnea": 0,
+        "fdg": 0,
+        "roundup": 0
+      },
+      "maxError": 2.3895468936885322e-12,
+      "waterBalanceErr": 7.169542737273105e-13
+    },
+    {
+      "id": "hungrySolo",
+      "scene": "hungrySolo",
+      "durationS": 60,
+      "alive": true,
+      "startWater": 0.94,
+      "endWater": 1,
+      "startEnergy": 0.3,
+      "endEnergy": 0.3664797155171916,
+      "foodNL": 199.71492666838847,
+      "waterNL": 0,
+      "foodWaterNL": 157.33022664126383,
+      "absorbedNL": 49.970184573140074,
+      "evaporatedNL": 0.09887457478730656,
+      "endX": -16.9282822741067,
+      "endY": -6.1490893333018875,
+      "endYaw": -1.305698868036229,
+      "lipHits": 3115,
+      "footSugarSteps": 1794,
+      "footWaterSteps": 1794,
+      "first": {
+        "footSugar": 2930,
+        "footWater": 2930,
+        "lipAny": 3110,
+        "lip1": 3110,
+        "food": 3180
+      },
+      "sites": [
+        {
+          "pure": false,
+          "sucroseMM": 1000,
+          "aqueous": 0.00636,
+          "nearMs": 0,
+          "turns": 0,
+          "lips": 0,
+          "closest": 17.836
+        },
+        {
+          "pure": false,
+          "sucroseMM": 1000,
+          "aqueous": 0.00636,
+          "nearMs": 54530,
+          "turns": -0.9712,
+          "lips": 3115,
+          "closest": 0.42
+        },
+        {
+          "pure": true,
+          "sucroseMM": 0,
+          "aqueous": 1,
+          "nearMs": 0,
+          "turns": 0,
+          "lips": 0,
+          "closest": 14.972
+        }
+      ],
+      "peaks": {
+        "mn9": 0.99555,
+        "hygroTurn": 0.33085,
+        "dna02Diff": 0.03898,
+        "isn": 1,
+        "bit": 0.36742,
+        "clavicle": 0.84286,
+        "usnea": 0.29966,
+        "fdg": 1,
+        "roundup": 0.99872
+      },
+      "maxError": 2.48121523327427e-11,
+      "waterBalanceErr": 3.581135388230905e-12
+    },
+    {
+      "id": "pool",
+      "scene": "pool",
+      "durationS": 20,
+      "alive": true,
+      "startWater": 0.6,
+      "endWater": 0.6107288088223476,
+      "startEnergy": 0.89,
+      "endEnergy": 0.8899214101226738,
+      "foodNL": 0,
+      "waterNL": 75.66157264947225,
+      "foodWaterNL": 0,
+      "absorbedNL": 7.00051449527671,
+      "evaporatedNL": 0.026788760751600058,
+      "endX": 3.0871086475240226,
+      "endY": -0.48497779062787577,
+      "endYaw": -0.43226246176449523,
+      "lipHits": 1980,
+      "footSugarSteps": 0,
+      "footWaterSteps": 2000,
+      "first": {
+        "footWater": 10,
+        "lipAny": 210,
+        "lip0": 210,
+        "water": 280
+      },
+      "sites": [
+        {
+          "pure": true,
+          "sucroseMM": 0,
+          "aqueous": 1,
+          "nearMs": 20000,
+          "turns": 0.2783,
+          "lips": 1980,
+          "closest": 0.453
+        },
+        {
+          "pure": false,
+          "sucroseMM": 1000,
+          "aqueous": 0.00636,
+          "nearMs": 0,
+          "turns": 0,
+          "lips": 0,
+          "closest": 21.471
+        }
+      ],
+      "peaks": {
+        "mn9": 0.997,
+        "hygroTurn": 0.00315,
+        "dna02Diff": 0.21364,
+        "isn": 0,
+        "bit": 0.88,
+        "clavicle": 0.9313,
+        "usnea": 0.97144,
+        "fdg": 0.0189,
+        "roundup": 0.99746
+      },
+      "maxError": 6.414779818442184e-11,
+      "waterBalanceErr": 8.384404281969182e-13
+    },
+    {
+      "id": "dropHalf",
+      "scene": "dropHalf",
+      "durationS": 10,
+      "alive": true,
+      "startWater": 0.94,
+      "endWater": 0.940108865980177,
+      "startEnergy": 0.32,
+      "endEnergy": 0.3200152142682961,
+      "foodNL": 1.4356716138309957,
+      "waterNL": 0,
+      "foodWaterNL": 1.2833281918725472,
+      "absorbedNL": 0.09472745122212856,
+      "evaporatedNL": 0.02396456410880526,
+      "endX": -1.6947449468517108,
+      "endY": -1.8807366130187402,
+      "endYaw": 2.2958178056594347,
+      "lipHits": 27,
+      "footSugarSteps": 11,
+      "footWaterSteps": 11,
+      "first": {
+        "footSugar": 220,
+        "footWater": 220,
+        "lipAny": 300,
+        "lip0": 300,
+        "food": 540
+      },
+      "sites": [
+        {
+          "pure": false,
+          "sucroseMM": 500,
+          "aqueous": 0.02496,
+          "nearMs": 6390,
+          "turns": -3.2434,
+          "lips": 27,
+          "closest": 0.095
+        }
+      ],
+      "peaks": {
+        "mn9": 0.99573,
+        "hygroTurn": 0.43754,
+        "dna02Diff": 0.10613,
+        "isn": 1,
+        "bit": 0.36742,
+        "clavicle": 0.84302,
+        "usnea": 0.30732,
+        "fdg": 0.99586,
+        "roundup": 0.99671
+      },
+      "maxError": 2.19912976717751e-12,
+      "waterBalanceErr": 1.732336496473863e-12
+    },
+    {
+      "id": "thirstSolo_swapA",
+      "scene": "thirstSolo",
+      "durationS": 60,
+      "alive": true,
+      "startWater": 0.59,
+      "endWater": 0.5897104952108986,
+      "startEnergy": 0.89,
+      "endEnergy": 0.8897555610382099,
+      "foodNL": 0,
+      "waterNL": 0,
+      "foodWaterNL": 0,
+      "absorbedNL": 0,
+      "evaporatedNL": 0.18817811291338224,
+      "endX": -47.90522770393344,
+      "endY": -26.80111892435211,
+      "endYaw": -1.029671848767682,
+      "lipHits": 0,
+      "footSugarSteps": 668,
+      "footWaterSteps": 668,
+      "first": {
+        "footSugar": 6720,
+        "footWater": 6720
+      },
+      "sites": [
+        {
+          "pure": false,
+          "sucroseMM": 1000,
+          "aqueous": 0.00636,
+          "nearMs": 0,
+          "turns": 0,
+          "lips": 0,
+          "closest": 13.943
+        },
+        {
+          "pure": false,
+          "sucroseMM": 1000,
+          "aqueous": 0.00636,
+          "nearMs": 11920,
+          "turns": 0.3859,
+          "lips": 0,
+          "closest": 2.17
+        },
+        {
+          "pure": true,
+          "sucroseMM": 0,
+          "aqueous": 1,
+          "nearMs": 0,
+          "turns": 0,
+          "lips": 0,
+          "closest": 17.845
+        }
+      ],
+      "peaks": {
+        "mn9": 0,
+        "hygroTurn": 0.11122,
+        "dna02Diff": 0.122,
+        "isn": 0,
+        "bit": 0.88,
+        "clavicle": 0,
+        "usnea": 0,
+        "fdg": 0,
+        "roundup": 0
+      },
+      "maxError": 2.992273095969722e-12,
+      "waterBalanceErr": 2.5221214006165837e-12
+    },
+    {
+      "id": "thirstSolo_noOdor",
+      "scene": "thirstSolo",
+      "durationS": 60,
+      "alive": true,
+      "startWater": 0.59,
+      "endWater": 0.5897047119314792,
+      "startEnergy": 0.89,
+      "endEnergy": 0.8897555848885855,
+      "foodNL": 0,
+      "waterNL": 0,
+      "foodWaterNL": 0,
+      "absorbedNL": 0,
+      "evaporatedNL": 0.19193724453549305,
+      "endX": 9.1589708690501,
+      "endY": -26.055454121810005,
+      "endYaw": -0.9492309193395968,
+      "lipHits": 0,
+      "footSugarSteps": 624,
+      "footWaterSteps": 624,
+      "first": {
+        "footSugar": 6680,
+        "footWater": 6680
+      },
+      "sites": [
+        {
+          "pure": false,
+          "sucroseMM": 1000,
+          "aqueous": 0.00636,
+          "nearMs": 0,
+          "turns": 0,
+          "lips": 0,
+          "closest": 17.845
+        },
+        {
+          "pure": false,
+          "sucroseMM": 1000,
+          "aqueous": 0.00636,
+          "nearMs": 12390,
+          "turns": 1.1684,
+          "lips": 0,
+          "closest": 1.475
+        },
+        {
+          "pure": true,
+          "sucroseMM": 0,
+          "aqueous": 1,
+          "nearMs": 0,
+          "turns": 0,
+          "lips": 0,
+          "closest": 13.471
+        }
+      ],
+      "peaks": {
+        "mn9": 0,
+        "hygroTurn": 0.19579,
+        "dna02Diff": 0.12205,
+        "isn": 0,
+        "bit": 0.88,
+        "clavicle": 0,
+        "usnea": 0,
+        "fdg": 0,
+        "roundup": 0
+      },
+      "maxError": 4.01892408241622e-12,
+      "waterBalanceErr": 2.993993941657891e-12
+    },
+    {
+      "id": "thirstSolo_noSugar",
+      "scene": "thirstSolo",
+      "durationS": 60,
+      "alive": true,
+      "startWater": 0.59,
+      "endWater": 0.6823860803175837,
+      "startEnergy": 0.89,
+      "endEnergy": 0.8897598083768579,
+      "foodNL": 189.17707398944304,
+      "waterNL": 0,
+      "foodWaterNL": 189.17707398944293,
+      "absorbedNL": 60.157339301573366,
+      "evaporatedNL": 0.10638709514184852,
+      "endX": -17.490809244154242,
+      "endY": -7.024888961098369,
+      "endYaw": 2.9075033367294574,
+      "lipHits": 2892,
+      "footSugarSteps": 3872,
+      "footWaterSteps": 3872,
+      "first": {
+        "footSugar": 6540,
+        "footWater": 6540,
+        "lipAny": 6810,
+        "lip1": 6810,
+        "food": 6880
+      },
+      "sites": [
+        {
+          "pure": false,
+          "sucroseMM": 0,
+          "aqueous": 1,
+          "nearMs": 0,
+          "turns": 0,
+          "lips": 0,
+          "closest": 17.846
+        },
+        {
+          "pure": false,
+          "sucroseMM": 0,
+          "aqueous": 1,
+          "nearMs": 48290,
+          "turns": -0.811,
+          "lips": 2892,
+          "closest": 0.461
+        },
+        {
+          "pure": true,
+          "sucroseMM": 0,
+          "aqueous": 1,
+          "nearMs": 0,
+          "turns": 0,
+          "lips": 0,
+          "closest": 14.003
+        }
+      ],
+      "peaks": {
+        "mn9": 0.997,
+        "hygroTurn": 0.27504,
+        "dna02Diff": 0.12243,
+        "isn": 0,
+        "bit": 0.88,
+        "clavicle": 0.94754,
+        "usnea": 1,
+        "fdg": 0.02378,
+        "roundup": 0.99762
+      },
+      "maxError": 1.4434675676966435e-11,
+      "waterBalanceErr": 2.0605739337042905e-12
+    },
+    {
+      "id": "thirstSolo_noLiquid",
+      "scene": "thirstSolo",
+      "durationS": 60,
+      "alive": true,
+      "startWater": 0.59,
+      "endWater": 0.5896238461809129,
+      "startEnergy": 0.89,
+      "endEnergy": 0.8897556838436698,
+      "foodNL": 0,
+      "waterNL": 0,
+      "foodWaterNL": 0,
+      "absorbedNL": 0,
+      "evaporatedNL": 0.24449998241015472,
+      "endX": -49.75558112344754,
+      "endY": -12.756112235464695,
+      "endYaw": -1.478830522361304,
+      "lipHits": 0,
+      "footSugarSteps": 0,
+      "footWaterSteps": 0,
+      "first": {},
+      "sites": [
+        {
+          "pure": false,
+          "sucroseMM": 1000,
+          "aqueous": 0,
+          "nearMs": 0,
+          "turns": 0,
+          "lips": 0,
+          "closest": 17.843
+        },
+        {
+          "pure": false,
+          "sucroseMM": 1000,
+          "aqueous": 0,
+          "nearMs": 5900,
+          "turns": 0.5782,
+          "lips": 0,
+          "closest": 1.005
+        },
+        {
+          "pure": true,
+          "sucroseMM": 0,
+          "aqueous": 0,
+          "nearMs": 0,
+          "turns": 0,
+          "lips": 0,
+          "closest": 14.016
+        }
+      ],
+      "peaks": {
+        "mn9": 0,
+        "hygroTurn": 0,
+        "dna02Diff": 0.07107,
+        "isn": 0,
+        "bit": 0.88,
+        "clavicle": 0,
+        "usnea": 0,
+        "fdg": 0,
+        "roundup": 0
+      },
+      "maxError": 4.045985768641458e-12,
+      "waterBalanceErr": 3.5617342408755803e-12
+    },
+    {
+      "id": "thirstSolo_scrambled",
+      "scene": "thirstSolo",
+      "durationS": 60,
+      "alive": true,
+      "startWater": 0.59,
+      "endWater": 0.5897284069661174,
+      "startEnergy": 0.89,
+      "endEnergy": 0.8897554537463259,
+      "foodNL": 0,
+      "waterNL": 0,
+      "foodWaterNL": 0,
+      "absorbedNL": 0,
+      "evaporatedNL": 0.1765354720243656,
+      "endX": -27.341919625799317,
+      "endY": -22.46333835166885,
+      "endYaw": -2.5328377310223793,
+      "lipHits": 0,
+      "footSugarSteps": 1107,
+      "footWaterSteps": 1107,
+      "first": {
+        "footSugar": 6540,
+        "footWater": 6540
+      },
+      "sites": [
+        {
+          "pure": false,
+          "sucroseMM": 1000,
+          "aqueous": 0.00636,
+          "nearMs": 0,
+          "turns": 0,
+          "lips": 0,
+          "closest": 17.846
+        },
+        {
+          "pure": false,
+          "sucroseMM": 1000,
+          "aqueous": 0.00636,
+          "nearMs": 17650,
+          "turns": 0.5893,
+          "lips": 0,
+          "closest": 0.289
+        },
+        {
+          "pure": true,
+          "sucroseMM": 0,
+          "aqueous": 1,
+          "nearMs": 0,
+          "turns": 0,
+          "lips": 0,
+          "closest": 14.03
+        }
+      ],
+      "peaks": {
+        "mn9": 0,
+        "hygroTurn": 0.17019,
+        "dna02Diff": 0.12205,
+        "isn": 0,
+        "bit": 0.88,
+        "clavicle": 0,
+        "usnea": 0,
+        "fdg": 0,
+        "roundup": 0
+      },
+      "maxError": 1.7423978926345285e-12,
+      "waterBalanceErr": 6.900036098045348e-13
+    }
+  ]
+}

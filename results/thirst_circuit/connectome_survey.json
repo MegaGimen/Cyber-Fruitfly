@@ -1,0 +1,3558 @@
+{
+  "specimen": "MaleCNS v1.0 (single male; 165,122 graph nodes)",
+  "flywire_type_crosswalk_in_male": {
+    "GNG108|CB0553": [
+      26764,
+      523040
+    ],
+    "GNG132|CB0499": [
+      15259,
+      18474
+    ],
+    "GNG175|CB0008": [
+      17709,
+      518540
+    ],
+    "GNG228|CB0501": [
+      17079,
+      25992
+    ],
+    "GNG229|CB0062": [
+      13083,
+      18590
+    ],
+    "GNG232|CB0616": [
+      31018,
+      89638
+    ],
+    "GNG588|CB0038": [
+      12617,
+      14321
+    ],
+    "PRW004|CB4203": [
+      555259
+    ]
+  },
+  "taste_matrix_to_relays_and_motors": {
+    "LgAG1": {
+      "GNG016": 805,
+      "GNG195": 495,
+      "GNG087": 34,
+      "GNG510": 10
+    },
+    "LgAG2": {
+      "GNG266": 666,
+      "GNG353": 292,
+      "GNG195": 84,
+      "GNG510": 8,
+      "GNG016": 3,
+      "GNG468": 2,
+      "GNG175": 1
+    },
+    "LgAG3": {
+      "GNG016": 1508,
+      "GNG195": 69,
+      "GNG510": 27,
+      "GNG468": 7,
+      "GNG087": 3
+    },
+    "LgAG4": {
+      "GNG016": 42,
+      "GNG195": 19,
+      "GNG468": 15,
+      "GNG510": 8,
+      "GNG266": 2
+    },
+    "LgAG5": {
+      "GNG087": 734,
+      "GNG016": 522,
+      "GNG195": 68,
+      "GNG266": 7,
+      "GNG510": 1,
+      "GNG353": 1
+    },
+    "LgAG6": {
+      "GNG195": 104,
+      "GNG016": 47,
+      "GNG468": 40,
+      "GNG266": 32,
+      "GNG353": 7
+    },
+    "LgAG7": {
+      "GNG195": 1167,
+      "GNG016": 332,
+      "GNG510": 234,
+      "GNG087": 6,
+      "GNG266": 6
+    },
+    "LgAG8": {
+      "GNG016": 92,
+      "GNG195": 31,
+      "GNG510": 12,
+      "GNG266": 6,
+      "GNG353": 2
+    },
+    "LgAG9": {
+      "GNG510": 236,
+      "GNG195": 190,
+      "GNG266": 132,
+      "GNG016": 13,
+      "GNG175": 10,
+      "GNG353": 4
+    },
+    "LB3a": {
+      "GNG175": 486,
+      "GNG229": 481,
+      "GNG042": 196,
+      "GNG452": 173,
+      "GNG089": 163,
+      "GNG054": 155,
+      "GNG195": 55,
+      "GNG228": 51,
+      "GNG510": 37,
+      "GNG232": 30,
+      "GNG132": 6,
+      "GNG087": 3,
+      "GNG016": 3,
+      "GNG241": 2,
+      "GNG094": 1,
+      "GNG266": 1
+    },
+    "LB3b": {
+      "GNG175": 152,
+      "GNG089": 104,
+      "GNG452": 94,
+      "GNG054": 56,
+      "GNG228": 50,
+      "GNG229": 49,
+      "GNG042": 46,
+      "GNG195": 22,
+      "GNG232": 18,
+      "GNG588": 13,
+      "GNG087": 6,
+      "GNG016": 3,
+      "GNG468": 2,
+      "GNG266": 1,
+      "GNG510": 1
+    },
+    "LB3c": {
+      "GNG042": 890,
+      "GNG232": 519,
+      "GNG175": 488,
+      "GNG132": 447,
+      "GNG229": 322,
+      "GNG452": 309,
+      "GNG228": 184,
+      "GNG089": 115,
+      "GNG468": 20,
+      "GNG054": 20,
+      "GNG588": 16,
+      "GNG353": 15,
+      "GNG510": 9,
+      "GNG094": 5,
+      "GNG087": 3,
+      "GNG241": 2,
+      "GNG195": 2,
+      "GNG016": 2
+    },
+    "LB3d": {
+      "GNG042": 695,
+      "GNG232": 485,
+      "GNG089": 308,
+      "GNG175": 304,
+      "GNG452": 278,
+      "GNG229": 261,
+      "GNG228": 247,
+      "GNG195": 49,
+      "GNG054": 35,
+      "GNG510": 26,
+      "GNG468": 20,
+      "GNG588": 11,
+      "GNG132": 8,
+      "GNG087": 3,
+      "GNG016": 3,
+      "GNG241": 2,
+      "GNG353": 1
+    }
+  },
+  "lgag_detail": {
+    "LgAG1": {
+      "count": 25,
+      "sides": {
+        "L": 12,
+        "R": 13
+      },
+      "signs": {
+        "1.0": 25
+      },
+      "top_out": [
+        {
+          "type": "LgAG1",
+          "synapses": 8806,
+          "n_cells": 25,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "AN05B023a",
+          "synapses": 3390,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "ANXXX470",
+          "synapses": 1828,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "ANXXX196",
+          "synapses": 1232,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "SLP239",
+          "synapses": 970,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "GNG485",
+          "synapses": 873,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "GNG016",
+          "synapses": 805,
+          "n_cells": 2,
+          "mean_sign": -0.012
+        },
+        {
+          "type": "GNG519",
+          "synapses": 729,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "IN01B065",
+          "synapses": 716,
+          "n_cells": 20,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "IN05B022",
+          "synapses": 706,
+          "n_cells": 4,
+          "mean_sign": -1.0
+        }
+      ]
+    },
+    "LgAG2": {
+      "count": 11,
+      "sides": {
+        "L": 5,
+        "R": 6
+      },
+      "signs": {
+        "1.0": 11
+      },
+      "top_out": [
+        {
+          "type": "AN27X021",
+          "synapses": 1652,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "GNG266",
+          "synapses": 666,
+          "n_cells": 4,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "LgAG2",
+          "synapses": 623,
+          "n_cells": 11,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "SLP237",
+          "synapses": 493,
+          "n_cells": 4,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "DNg103",
+          "synapses": 478,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "GNG353",
+          "synapses": 292,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "GNG564",
+          "synapses": 252,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "AN05B106",
+          "synapses": 191,
+          "n_cells": 4,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "AN01B004",
+          "synapses": 180,
+          "n_cells": 6,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "",
+          "synapses": 178,
+          "n_cells": 2605,
+          "mean_sign": 0.315
+        }
+      ]
+    },
+    "LgAG3": {
+      "count": 7,
+      "sides": {
+        "L": 4,
+        "R": 3
+      },
+      "signs": {
+        "1.0": 7
+      },
+      "top_out": [
+        {
+          "type": "GNG016",
+          "synapses": 1508,
+          "n_cells": 2,
+          "mean_sign": -0.012
+        },
+        {
+          "type": "AN09B033",
+          "synapses": 969,
+          "n_cells": 6,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "GNG566",
+          "synapses": 465,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "GNG489",
+          "synapses": 384,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "mAL6",
+          "synapses": 370,
+          "n_cells": 4,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "SLP234",
+          "synapses": 344,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "LgAG3",
+          "synapses": 287,
+          "n_cells": 7,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "mAL4F",
+          "synapses": 254,
+          "n_cells": 6,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "GNG147",
+          "synapses": 250,
+          "n_cells": 3,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "AN05B023a",
+          "synapses": 202,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        }
+      ]
+    },
+    "LgAG4": {
+      "count": 8,
+      "sides": {
+        "R": 4,
+        "L": 4
+      },
+      "signs": {
+        "1.0": 8
+      },
+      "top_out": [
+        {
+          "type": "LgAG4",
+          "synapses": 686,
+          "n_cells": 8,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "AN27X020",
+          "synapses": 581,
+          "n_cells": 2,
+          "mean_sign": -0.333
+        },
+        {
+          "type": "ANXXX296",
+          "synapses": 334,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "AN05B076",
+          "synapses": 298,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "ANXXX434",
+          "synapses": 132,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "LgAG2",
+          "synapses": 83,
+          "n_cells": 11,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "SAD071",
+          "synapses": 57,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "LgAG6",
+          "synapses": 56,
+          "n_cells": 4,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "mAL4E",
+          "synapses": 52,
+          "n_cells": 4,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "AN05B025",
+          "synapses": 49,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        }
+      ]
+    },
+    "LgAG5": {
+      "count": 4,
+      "sides": {
+        "L": 2,
+        "R": 2
+      },
+      "signs": {
+        "1.0": 4
+      },
+      "top_out": [
+        {
+          "type": "GNG087",
+          "synapses": 734,
+          "n_cells": 3,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "Z_lvPNm1",
+          "synapses": 616,
+          "n_cells": 9,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "GNG016",
+          "synapses": 522,
+          "n_cells": 2,
+          "mean_sign": -0.012
+        },
+        {
+          "type": "AN05B076",
+          "synapses": 443,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "GNG397",
+          "synapses": 363,
+          "n_cells": 3,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "GNG453",
+          "synapses": 308,
+          "n_cells": 5,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "GNG097",
+          "synapses": 295,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "GNG022",
+          "synapses": 256,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "AN05B023a",
+          "synapses": 200,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "SLP238",
+          "synapses": 182,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        }
+      ]
+    },
+    "LgAG6": {
+      "count": 4,
+      "sides": {
+        "R": 2,
+        "L": 2
+      },
+      "signs": {
+        "1.0": 4
+      },
+      "top_out": [
+        {
+          "type": "LgAG6",
+          "synapses": 393,
+          "n_cells": 4,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "GNG141",
+          "synapses": 284,
+          "n_cells": 2,
+          "mean_sign": -0.096
+        },
+        {
+          "type": "GNG485",
+          "synapses": 212,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "GNG195",
+          "synapses": 104,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "GNG257",
+          "synapses": 79,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "GNG487",
+          "synapses": 69,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "ANXXX434",
+          "synapses": 56,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "AN27X021",
+          "synapses": 49,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "AN27X020",
+          "synapses": 49,
+          "n_cells": 2,
+          "mean_sign": -0.333
+        },
+        {
+          "type": "PRW046",
+          "synapses": 48,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        }
+      ]
+    },
+    "LgAG7": {
+      "count": 5,
+      "sides": {
+        "R": 3,
+        "L": 2
+      },
+      "signs": {
+        "1.0": 5
+      },
+      "top_out": [
+        {
+          "type": "GNG195",
+          "synapses": 1167,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "GNG022",
+          "synapses": 641,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "mAL6",
+          "synapses": 551,
+          "n_cells": 4,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "SLP237",
+          "synapses": 377,
+          "n_cells": 4,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "LgAG7",
+          "synapses": 375,
+          "n_cells": 5,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "GNG016",
+          "synapses": 332,
+          "n_cells": 2,
+          "mean_sign": -0.012
+        },
+        {
+          "type": "SLP235",
+          "synapses": 311,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "SAD071",
+          "synapses": 237,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "GNG510",
+          "synapses": 234,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "GNG217",
+          "synapses": 204,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        }
+      ]
+    },
+    "LgAG8": {
+      "count": 9,
+      "sides": {
+        "R": 4,
+        "L": 5
+      },
+      "signs": {
+        "-1.0": 9
+      },
+      "top_out": [
+        {
+          "type": "AN09B033",
+          "synapses": 342,
+          "n_cells": 6,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "GNG639",
+          "synapses": 225,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "SLP234",
+          "synapses": 139,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "AN27X020",
+          "synapses": 94,
+          "n_cells": 2,
+          "mean_sign": -0.333
+        },
+        {
+          "type": "LgAG2",
+          "synapses": 94,
+          "n_cells": 11,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "GNG016",
+          "synapses": 92,
+          "n_cells": 2,
+          "mean_sign": -0.012
+        },
+        {
+          "type": "SLP237",
+          "synapses": 84,
+          "n_cells": 4,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "AN27X021",
+          "synapses": 75,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "AN05B035",
+          "synapses": 74,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "mAL6",
+          "synapses": 67,
+          "n_cells": 4,
+          "mean_sign": -1.0
+        }
+      ]
+    },
+    "LgAG9": {
+      "count": 3,
+      "sides": {
+        "L": 1,
+        "R": 2
+      },
+      "signs": {
+        "-1.0": 3
+      },
+      "top_out": [
+        {
+          "type": "AN27X020",
+          "synapses": 294,
+          "n_cells": 2,
+          "mean_sign": -0.333
+        },
+        {
+          "type": "GNG510",
+          "synapses": 236,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "GNG195",
+          "synapses": 190,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "ANXXX434",
+          "synapses": 153,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "GNG141",
+          "synapses": 150,
+          "n_cells": 2,
+          "mean_sign": -0.096
+        },
+        {
+          "type": "GNG266",
+          "synapses": 132,
+          "n_cells": 4,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "SLP237",
+          "synapses": 100,
+          "n_cells": 4,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "AN05B076",
+          "synapses": 91,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "AN27X022",
+          "synapses": 83,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "AN09B033",
+          "synapses": 72,
+          "n_cells": 6,
+          "mean_sign": 1.0
+        }
+      ]
+    }
+  },
+  "lb3_detail": {
+    "LB3a": {
+      "count": 17,
+      "sides": {
+        "L": 9,
+        "R": 8
+      },
+      "signs": {
+        "1.0": 17
+      },
+      "top_out": [
+        {
+          "type": "GNG175",
+          "synapses": 486,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "GNG229",
+          "synapses": 481,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "DNg67",
+          "synapses": 388,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "LB3a",
+          "synapses": 306,
+          "n_cells": 17,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "ANXXX462a",
+          "synapses": 221,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "GNG042",
+          "synapses": 196,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "GNG452",
+          "synapses": 173,
+          "n_cells": 4,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "GNG089",
+          "synapses": 163,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "GNG054",
+          "synapses": 155,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "DNpe030",
+          "synapses": 141,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        }
+      ]
+    },
+    "LB3b": {
+      "count": 11,
+      "sides": {
+        "L": 5,
+        "R": 6
+      },
+      "signs": {
+        "1.0": 11
+      },
+      "top_out": [
+        {
+          "type": "AN13B002",
+          "synapses": 427,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "ANXXX462b",
+          "synapses": 327,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "LB3b",
+          "synapses": 310,
+          "n_cells": 11,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "ANXXX462a",
+          "synapses": 273,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "LB3d",
+          "synapses": 254,
+          "n_cells": 26,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "GNG038",
+          "synapses": 251,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "GNG175",
+          "synapses": 152,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "GNG197",
+          "synapses": 147,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "DNpe030",
+          "synapses": 144,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "LB3a",
+          "synapses": 107,
+          "n_cells": 17,
+          "mean_sign": 1.0
+        }
+      ]
+    },
+    "LB3c": {
+      "count": 23,
+      "sides": {
+        "R": 11,
+        "L": 12
+      },
+      "signs": {
+        "1.0": 23
+      },
+      "top_out": [
+        {
+          "type": "LB3c",
+          "synapses": 1737,
+          "n_cells": 23,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "GNG038",
+          "synapses": 1149,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "GNG042",
+          "synapses": 890,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "GNG215",
+          "synapses": 766,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "GNG232",
+          "synapses": 519,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "ANXXX462a",
+          "synapses": 511,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "GNG175",
+          "synapses": 488,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "GNG132",
+          "synapses": 447,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "LB3d",
+          "synapses": 342,
+          "n_cells": 26,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "GNG229",
+          "synapses": 322,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        }
+      ]
+    },
+    "LB3d": {
+      "count": 26,
+      "sides": {
+        "R": 15,
+        "L": 11
+      },
+      "signs": {
+        "1.0": 26
+      },
+      "top_out": [
+        {
+          "type": "GNG038",
+          "synapses": 821,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "LB3d",
+          "synapses": 704,
+          "n_cells": 26,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "GNG042",
+          "synapses": 695,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "ANXXX462a",
+          "synapses": 616,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "GNG232",
+          "synapses": 485,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "GNG197",
+          "synapses": 412,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "LB3c",
+          "synapses": 370,
+          "n_cells": 23,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "AN13B002",
+          "synapses": 343,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "ANXXX462b",
+          "synapses": 340,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "GNG230",
+          "synapses": 325,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        }
+      ]
+    }
+  },
+  "thirst_detail": {
+    "ISN": {
+      "count": 4,
+      "bodyIds": [
+        131216,
+        179881,
+        524875,
+        184281026
+      ],
+      "sides": {
+        "L": 2,
+        "R": 2
+      },
+      "signs": {
+        "1.0": 4
+      },
+      "top_out": [
+        {
+          "type": "DNd01",
+          "synapses": 1386,
+          "n_cells": 4,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "PRW060",
+          "synapses": 749,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "AN05B101",
+          "synapses": 603,
+          "n_cells": 4,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "CB4077",
+          "synapses": 550,
+          "n_cells": 10,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "AstA1",
+          "synapses": 454,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "PRW004",
+          "synapses": 442,
+          "n_cells": 1,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "GNG094",
+          "synapses": 416,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "PRW008",
+          "synapses": 394,
+          "n_cells": 10,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "SMP734",
+          "synapses": 382,
+          "n_cells": 7,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "AN27X018",
+          "synapses": 360,
+          "n_cells": 6,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "PRW066",
+          "synapses": 317,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "PRW012",
+          "synapses": 311,
+          "n_cells": 4,
+          "mean_sign": 1.0
+        }
+      ]
+    },
+    "PRW004": {
+      "count": 1,
+      "bodyIds": [
+        555259
+      ],
+      "sides": {
+        "M": 1
+      },
+      "signs": {
+        "-1.0": 1
+      },
+      "top_out": [
+        {
+          "type": "IPC",
+          "synapses": 1330,
+          "n_cells": 16,
+          "mean_sign": 0.5
+        },
+        {
+          "type": "PRW075",
+          "synapses": 382,
+          "n_cells": 4,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "PRW073",
+          "synapses": 323,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "PRW016",
+          "synapses": 256,
+          "n_cells": 6,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "SMP505",
+          "synapses": 244,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "SMP743",
+          "synapses": 205,
+          "n_cells": 4,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "SMP187",
+          "synapses": 189,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "SMP740",
+          "synapses": 171,
+          "n_cells": 8,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "CB2814",
+          "synapses": 136,
+          "n_cells": 10,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "SMP379",
+          "synapses": 122,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "PRW001",
+          "synapses": 95,
+          "n_cells": 2,
+          "mean_sign": 0.796
+        },
+        {
+          "type": "",
+          "synapses": 91,
+          "n_cells": 2605,
+          "mean_sign": 0.315
+        }
+      ]
+    },
+    "GNG094": {
+      "count": 2,
+      "bodyIds": [
+        12589,
+        44216
+      ],
+      "sides": {
+        "R": 1,
+        "L": 1
+      },
+      "signs": {
+        "-1.0": 2
+      },
+      "top_out": [
+        {
+          "type": "",
+          "synapses": 621,
+          "n_cells": 2605,
+          "mean_sign": 0.315
+        },
+        {
+          "type": "GNG534",
+          "synapses": 253,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "GNG167",
+          "synapses": 222,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "GNG038",
+          "synapses": 175,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "GNG197",
+          "synapses": 173,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "GNG542",
+          "synapses": 171,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "GNG107",
+          "synapses": 170,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "GNG165",
+          "synapses": 147,
+          "n_cells": 4,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "GNG096",
+          "synapses": 143,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "GNG518",
+          "synapses": 140,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "GNG135",
+          "synapses": 138,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "GNG089",
+          "synapses": 135,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        }
+      ]
+    },
+    "GNG228": {
+      "count": 2,
+      "bodyIds": [
+        17079,
+        25992
+      ],
+      "sides": {
+        "L": 1,
+        "R": 1
+      },
+      "signs": {
+        "1.0": 2
+      },
+      "top_out": [
+        {
+          "type": "GNG498",
+          "synapses": 110,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "GNG128",
+          "synapses": 107,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "DNg96",
+          "synapses": 95,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "GNG588",
+          "synapses": 95,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "GNG518",
+          "synapses": 94,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "DNge173",
+          "synapses": 88,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "GNG572",
+          "synapses": 70,
+          "n_cells": 3,
+          "mean_sign": 0.824
+        },
+        {
+          "type": "GNG042",
+          "synapses": 69,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "",
+          "synapses": 58,
+          "n_cells": 2605,
+          "mean_sign": 0.315
+        },
+        {
+          "type": "DNge174",
+          "synapses": 57,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "DNg31",
+          "synapses": 55,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "GNG159",
+          "synapses": 51,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        }
+      ]
+    },
+    "AstA1": {
+      "count": 2,
+      "bodyIds": [
+        10035,
+        10299
+      ],
+      "sides": {
+        "L": 1,
+        "R": 1
+      },
+      "signs": {
+        "-1.0": 2
+      },
+      "top_out": [
+        {
+          "type": "",
+          "synapses": 910,
+          "n_cells": 2605,
+          "mean_sign": 0.315
+        },
+        {
+          "type": "CL071_b",
+          "synapses": 598,
+          "n_cells": 6,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "CL269",
+          "synapses": 482,
+          "n_cells": 7,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "CL257",
+          "synapses": 479,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "AVLP210",
+          "synapses": 449,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "AVLP040",
+          "synapses": 441,
+          "n_cells": 9,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "CL086_c",
+          "synapses": 441,
+          "n_cells": 8,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "CL065",
+          "synapses": 439,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "CL069",
+          "synapses": 413,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "AVLP521",
+          "synapses": 402,
+          "n_cells": 6,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "PLP052",
+          "synapses": 402,
+          "n_cells": 7,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "CL340",
+          "synapses": 398,
+          "n_cells": 4,
+          "mean_sign": 1.0
+        }
+      ]
+    },
+    "NPFL1-I": {
+      "count": 2,
+      "bodyIds": [
+        12271,
+        14605
+      ],
+      "sides": {
+        "L": 1,
+        "R": 1
+      },
+      "signs": {
+        "0.65": 1,
+        "0.68": 1
+      },
+      "top_out": [
+        {
+          "type": "SMP108",
+          "synapses": 78,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "MBON35",
+          "synapses": 67,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "pC1x_d",
+          "synapses": 55,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "pC1x_b",
+          "synapses": 51,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "SMP286",
+          "synapses": 47,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "SMP081",
+          "synapses": 42,
+          "n_cells": 4,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "oviIN",
+          "synapses": 41,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "SMP148",
+          "synapses": 40,
+          "n_cells": 4,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "pC1x_c",
+          "synapses": 35,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "MBON32",
+          "synapses": 22,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "SMP157",
+          "synapses": 21,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "CRE044",
+          "synapses": 20,
+          "n_cells": 8,
+          "mean_sign": -1.0
+        }
+      ]
+    },
+    "SMP108": {
+      "count": 2,
+      "bodyIds": [
+        10044,
+        10122
+      ],
+      "sides": {
+        "L": 1,
+        "R": 1
+      },
+      "signs": {
+        "1.0": 2
+      },
+      "top_out": [
+        {
+          "type": "LHPV10d1",
+          "synapses": 961,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "LHMB1",
+          "synapses": 397,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "CRE011",
+          "synapses": 377,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "SMP012",
+          "synapses": 367,
+          "n_cells": 4,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "SMP504",
+          "synapses": 367,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "SMP247",
+          "synapses": 350,
+          "n_cells": 9,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "SMP568_b",
+          "synapses": 339,
+          "n_cells": 6,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "SMP177",
+          "synapses": 311,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "SMP116",
+          "synapses": 282,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "PAM02",
+          "synapses": 265,
+          "n_cells": 17,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "LHPD5d1",
+          "synapses": 248,
+          "n_cells": 4,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "SMP210",
+          "synapses": 219,
+          "n_cells": 7,
+          "mean_sign": -1.0
+        }
+      ]
+    },
+    "MBON35": {
+      "count": 2,
+      "bodyIds": [
+        10599,
+        508595
+      ],
+      "sides": {
+        "L": 1,
+        "R": 1
+      },
+      "signs": {
+        "1.0": 2
+      },
+      "top_out": [
+        {
+          "type": "CRE011",
+          "synapses": 905,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "LAL008",
+          "synapses": 452,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "LAL042",
+          "synapses": 442,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "LAL129",
+          "synapses": 407,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "SMP164",
+          "synapses": 393,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "IB005",
+          "synapses": 303,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "LAL045",
+          "synapses": 282,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "mALD4",
+          "synapses": 254,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "LAL101",
+          "synapses": 252,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "LAL149",
+          "synapses": 248,
+          "n_cells": 4,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "CRE041",
+          "synapses": 230,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "CRE086",
+          "synapses": 214,
+          "n_cells": 6,
+          "mean_sign": 1.0
+        }
+      ]
+    },
+    "IPC": {
+      "count": 16,
+      "bodyIds": [
+        10758,
+        10911,
+        11052,
+        11209,
+        11284,
+        11946,
+        12330,
+        12400,
+        12523,
+        12867,
+        12921,
+        13216,
+        13712,
+        512736,
+        555768,
+        567407
+      ],
+      "sides": {
+        "R": 9,
+        "L": 7
+      },
+      "signs": {
+        "-0.17": 1,
+        "-0.04": 1,
+        "0.09": 1,
+        "0.16": 1,
+        "0.21": 1,
+        "0.5": 1,
+        "0.51": 1,
+        "0.52": 1,
+        "0.7": 2,
+        "0.72": 1,
+        "0.73": 1,
+        "0.77": 1,
+        "0.83": 2,
+        "0.93": 1
+      },
+      "top_out": [
+        {
+          "type": "IPC",
+          "synapses": 86,
+          "n_cells": 16,
+          "mean_sign": 0.5
+        },
+        {
+          "type": "DH44",
+          "synapses": 23,
+          "n_cells": 6,
+          "mean_sign": 0.522
+        },
+        {
+          "type": "DMS",
+          "synapses": 9,
+          "n_cells": 6,
+          "mean_sign": 0.602
+        },
+        {
+          "type": "hDeltaE",
+          "synapses": 6,
+          "n_cells": 8,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "PRW073",
+          "synapses": 5,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "hDeltaD",
+          "synapses": 4,
+          "n_cells": 8,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "PRW062",
+          "synapses": 3,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "SMP086",
+          "synapses": 3,
+          "n_cells": 4,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "PVLP008_a4",
+          "synapses": 3,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "PVLP008_a2",
+          "synapses": 3,
+          "n_cells": 4,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "pC1_17a",
+          "synapses": 2,
+          "n_cells": 3,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "PRW060",
+          "synapses": 2,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        }
+      ]
+    },
+    "PRW075": {
+      "count": 4,
+      "bodyIds": [
+        29215,
+        31778,
+        137770,
+        567159
+      ],
+      "sides": {
+        "L": 2,
+        "R": 2
+      },
+      "signs": {
+        "1.0": 4
+      },
+      "top_out": [
+        {
+          "type": "IPC",
+          "synapses": 2220,
+          "n_cells": 16,
+          "mean_sign": 0.5
+        },
+        {
+          "type": "PRW073",
+          "synapses": 1289,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "PRW002",
+          "synapses": 485,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "PRW004",
+          "synapses": 346,
+          "n_cells": 1,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "PRW016",
+          "synapses": 302,
+          "n_cells": 6,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "",
+          "synapses": 248,
+          "n_cells": 2605,
+          "mean_sign": 0.315
+        },
+        {
+          "type": "PRW062",
+          "synapses": 234,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "SMP285",
+          "synapses": 198,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "GNG488",
+          "synapses": 159,
+          "n_cells": 4,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "PRW075",
+          "synapses": 159,
+          "n_cells": 4,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "GNG572",
+          "synapses": 149,
+          "n_cells": 3,
+          "mean_sign": 0.824
+        },
+        {
+          "type": "FLA020",
+          "synapses": 147,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        }
+      ]
+    },
+    "DNd01": {
+      "count": 4,
+      "bodyIds": [
+        16682,
+        43631,
+        515737,
+        519757
+      ],
+      "sides": {
+        "R": 2,
+        "L": 2
+      },
+      "signs": {
+        "-1.0": 4
+      },
+      "top_out": [
+        {
+          "type": "ISN",
+          "synapses": 840,
+          "n_cells": 4,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "DNd01",
+          "synapses": 637,
+          "n_cells": 4,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "PRW066",
+          "synapses": 453,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "SMP734",
+          "synapses": 336,
+          "n_cells": 7,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "CB4077",
+          "synapses": 254,
+          "n_cells": 10,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "PRW032",
+          "synapses": 232,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "PRW008",
+          "synapses": 227,
+          "n_cells": 10,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "PRW028",
+          "synapses": 211,
+          "n_cells": 6,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "PRW010",
+          "synapses": 166,
+          "n_cells": 8,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "PRW004",
+          "synapses": 161,
+          "n_cells": 1,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "DNg63",
+          "synapses": 143,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "PRW012",
+          "synapses": 117,
+          "n_cells": 4,
+          "mean_sign": 1.0
+        }
+      ]
+    },
+    "oviIN": {
+      "count": 2,
+      "bodyIds": [
+        10097,
+        10138
+      ],
+      "sides": {
+        "L": 1,
+        "R": 1
+      },
+      "signs": {
+        "-1.0": 2
+      },
+      "top_out": [
+        {
+          "type": "SMP198",
+          "synapses": 701,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "SMP254",
+          "synapses": 531,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "SMP386",
+          "synapses": 523,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "SMP237",
+          "synapses": 510,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "SMP079",
+          "synapses": 468,
+          "n_cells": 4,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "SMP710m",
+          "synapses": 461,
+          "n_cells": 7,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "SMP507",
+          "synapses": 454,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "SLP212_a",
+          "synapses": 438,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "FC2C",
+          "synapses": 418,
+          "n_cells": 47,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "SMP153_a",
+          "synapses": 401,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "CRE077",
+          "synapses": 391,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "SMP199",
+          "synapses": 385,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        }
+      ]
+    }
+  },
+  "thirst_to_sap_slice_direct": {
+    "ISN": {
+      "GNG094": 416,
+      "DNg80": 22,
+      "GNG353": 13,
+      "GNG572": 12,
+      "DNg103": 3,
+      "GNG198": 3,
+      "GNG468": 3,
+      "GNG088": 2,
+      "GNG096": 2,
+      "GNG585": 1,
+      "GNG087": 1,
+      "GNG060": 1
+    },
+    "PRW004": {
+      "DNg103": 8,
+      "GNG096": 3,
+      "GNG534": 3,
+      "GNG468": 2,
+      "GNG572": 1,
+      "GNG198": 1,
+      "GNG139": 1,
+      "GNG094": 1,
+      "GNG183": 1
+    },
+    "AstA1": {
+      "GNG159": 2,
+      "GNG088": 1,
+      "DNg103": 1,
+      "GNG096": 1,
+      "GNG198": 1,
+      "GNG289": 1
+    },
+    "NPFL1-I": {},
+    "SMP108": {},
+    "MBON35": {
+      "GNG289": 6,
+      "GNG134": 4,
+      "DNg97": 2,
+      "GNG572": 1,
+      "GNG458": 1
+    },
+    "IPC": {
+      "GNG060": 1
+    },
+    "DNd01": {
+      "GNG353": 14,
+      "GNG572": 11,
+      "GNG094": 4,
+      "DNg80": 1,
+      "DNg103": 1,
+      "GNG049": 1
+    },
+    "oviIN": {
+      "GNG534": 106,
+      "GNG289": 98,
+      "DNg102": 1,
+      "GNG560": 1
+    }
+  },
+  "hygro_receptors": {
+    "HRN_VP4": {
+      "count": 28,
+      "sides": {
+        "L": 13,
+        "R": 14,
+        "unknown": 1
+      },
+      "signs": {
+        "1.0": 28
+      },
+      "top_out": [
+        {
+          "type": "VP4_vPN",
+          "synapses": 1336,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "VP4+VL1_l2PN",
+          "synapses": 1274,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "lLN2F_a",
+          "synapses": 1193,
+          "n_cells": 4,
+          "mean_sign": 0.041
+        },
+        {
+          "type": "HRN_VP4",
+          "synapses": 895,
+          "n_cells": 28,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "VP4+_vPN",
+          "synapses": 871,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "vLN26",
+          "synapses": 841,
+          "n_cells": 2,
+          "mean_sign": -0.105
+        },
+        {
+          "type": "v2LN33",
+          "synapses": 696,
+          "n_cells": 4,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "VP1d+VP4_l2PN1",
+          "synapses": 668,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        }
+      ]
+    },
+    "HRN_VP5": {
+      "count": 12,
+      "sides": {
+        "R": 8,
+        "L": 4
+      },
+      "signs": {
+        "1.0": 12
+      },
+      "top_out": [
+        {
+          "type": "",
+          "synapses": 2108,
+          "n_cells": 2605,
+          "mean_sign": 0.315
+        },
+        {
+          "type": "v2LN38",
+          "synapses": 2015,
+          "n_cells": 4,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "VP5+VP3_l2PN",
+          "synapses": 1135,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "VP3+_l2PN",
+          "synapses": 862,
+          "n_cells": 6,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "lLN2X04",
+          "synapses": 558,
+          "n_cells": 4,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "DNb05",
+          "synapses": 503,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "VP1m+VP5_ilPN",
+          "synapses": 501,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "VP5+Z_adPN",
+          "synapses": 480,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        }
+      ]
+    },
+    "ORN_DP1m": {
+      "count": 31,
+      "sides": {
+        "R": 14,
+        "L": 17
+      },
+      "signs": {
+        "1.0": 31
+      },
+      "top_out": [
+        {
+          "type": "DP1m_adPN",
+          "synapses": 15523,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "ORN_DP1m",
+          "synapses": 9767,
+          "n_cells": 31,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "il3LN6",
+          "synapses": 5997,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "lLN2F_b",
+          "synapses": 5357,
+          "n_cells": 4,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "M_l2PNl20",
+          "synapses": 5238,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "ALBN1",
+          "synapses": 3032,
+          "n_cells": 2,
+          "mean_sign": -0.143
+        },
+        {
+          "type": "v2LN31",
+          "synapses": 3005,
+          "n_cells": 2,
+          "mean_sign": -0.07
+        },
+        {
+          "type": "lLN2T_b",
+          "synapses": 2629,
+          "n_cells": 4,
+          "mean_sign": 1.0
+        }
+      ]
+    }
+  },
+  "hygro_to_pns": {
+    "HRN_VP4": {
+      "VP4_vPN": 1336,
+      "VP4+VL1_l2PN": 1274,
+      "VP4+_vPN": 871,
+      "VP1d+VP4_l2PN1": 668,
+      "VP1d+VP4_l2PN2": 619,
+      "VP5+Z_adPN": 65
+    },
+    "HRN_VP5": {
+      "VP5+VP3_l2PN": 1135,
+      "VP1m+VP5_ilPN": 501,
+      "VP5+Z_adPN": 480,
+      "VP4+VL1_l2PN": 12,
+      "VP1d+VP4_l2PN2": 4
+    },
+    "ORN_DP1m": {
+      "DP1m_adPN": 15523,
+      "DP1m_vPN": 461
+    }
+  },
+  "hygro_pns": {
+    "VP1d+VP4_l2PN1": {
+      "count": 2,
+      "sides": {
+        "L": 1,
+        "R": 1
+      },
+      "signs": {
+        "1.0": 2
+      },
+      "top_out": [
+        {
+          "type": "KCg-m",
+          "synapses": 3456,
+          "n_cells": 1342,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "lLN1_bc",
+          "synapses": 2052,
+          "n_cells": 30,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "KCab-s",
+          "synapses": 714,
+          "n_cells": 657,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "lLN2T_a",
+          "synapses": 567,
+          "n_cells": 5,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "lLN2X04",
+          "synapses": 551,
+          "n_cells": 4,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "KCa'b'-ap1",
+          "synapses": 505,
+          "n_cells": 199,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "KCa'b'-ap2",
+          "synapses": 494,
+          "n_cells": 291,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "lLN2T_e",
+          "synapses": 466,
+          "n_cells": 4,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "lLN2X12",
+          "synapses": 440,
+          "n_cells": 11,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "",
+          "synapses": 383,
+          "n_cells": 2605,
+          "mean_sign": 0.315
+        }
+      ]
+    },
+    "VP1d+VP4_l2PN2": {
+      "count": 2,
+      "sides": {
+        "R": 1,
+        "L": 1
+      },
+      "signs": {
+        "1.0": 2
+      },
+      "top_out": [
+        {
+          "type": "lLN1_bc",
+          "synapses": 2571,
+          "n_cells": 30,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "LHPV6k1",
+          "synapses": 574,
+          "n_cells": 6,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "lLN2X04",
+          "synapses": 488,
+          "n_cells": 4,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "LHAV2b4",
+          "synapses": 474,
+          "n_cells": 10,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "lLN2X05",
+          "synapses": 464,
+          "n_cells": 4,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "v2LN40_2",
+          "synapses": 367,
+          "n_cells": 4,
+          "mean_sign": -0.129
+        },
+        {
+          "type": "lLN2X11",
+          "synapses": 349,
+          "n_cells": 4,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "LHPV3a3_b",
+          "synapses": 345,
+          "n_cells": 9,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "M_l2PNm16",
+          "synapses": 343,
+          "n_cells": 4,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "lLN2X12",
+          "synapses": 335,
+          "n_cells": 11,
+          "mean_sign": 1.0
+        }
+      ]
+    },
+    "VP4+VL1_l2PN": {
+      "count": 2,
+      "sides": {
+        "L": 1,
+        "R": 1
+      },
+      "signs": {
+        "1.0": 2
+      },
+      "top_out": [
+        {
+          "type": "CB4118",
+          "synapses": 653,
+          "n_cells": 14,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "WED030_b",
+          "synapses": 474,
+          "n_cells": 12,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "SAD030",
+          "synapses": 249,
+          "n_cells": 7,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "WED182",
+          "synapses": 233,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "WEDPN6A",
+          "synapses": 198,
+          "n_cells": 8,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "WEDPN3",
+          "synapses": 182,
+          "n_cells": 6,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "DNp12",
+          "synapses": 168,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "v2LN33",
+          "synapses": 168,
+          "n_cells": 4,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "LHAD2b1",
+          "synapses": 124,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "LHCENT4",
+          "synapses": 122,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        }
+      ]
+    },
+    "VP4+_vPN": {
+      "count": 2,
+      "sides": {
+        "L": 1,
+        "R": 1
+      },
+      "signs": {
+        "-1.0": 2
+      },
+      "top_out": [
+        {
+          "type": "CL135",
+          "synapses": 484,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "DNp44",
+          "synapses": 292,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "SLP270",
+          "synapses": 265,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "SLP304",
+          "synapses": 192,
+          "n_cells": 4,
+          "mean_sign": 0.811
+        },
+        {
+          "type": "DNp25",
+          "synapses": 159,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "CL090_d",
+          "synapses": 144,
+          "n_cells": 11,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "LHPV10c1",
+          "synapses": 140,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "SMP168",
+          "synapses": 117,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "CL133",
+          "synapses": 91,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "CB4119",
+          "synapses": 82,
+          "n_cells": 12,
+          "mean_sign": -1.0
+        }
+      ]
+    },
+    "VP4_vPN": {
+      "count": 2,
+      "sides": {
+        "L": 1,
+        "R": 1
+      },
+      "signs": {
+        "-1.0": 2
+      },
+      "top_out": [
+        {
+          "type": "DNp44",
+          "synapses": 352,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "LHPD2c1",
+          "synapses": 287,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "LHPV10c1",
+          "synapses": 270,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "CL135",
+          "synapses": 231,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "LHPV6l2",
+          "synapses": 194,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "LHPD2a2",
+          "synapses": 186,
+          "n_cells": 10,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "LHPV6c1",
+          "synapses": 166,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "LHAD4a1",
+          "synapses": 155,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "CL359",
+          "synapses": 141,
+          "n_cells": 4,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "SLP270",
+          "synapses": 140,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        }
+      ]
+    },
+    "VP1m+VP5_ilPN": {
+      "count": 2,
+      "sides": {
+        "L": 1,
+        "R": 1
+      },
+      "signs": {
+        "1.0": 2
+      },
+      "top_out": [
+        {
+          "type": "KCg-m",
+          "synapses": 1314,
+          "n_cells": 1342,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "KCa'b'-ap1",
+          "synapses": 620,
+          "n_cells": 199,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "lLN2F_b",
+          "synapses": 324,
+          "n_cells": 4,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "VP1m_l2PN",
+          "synapses": 321,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "VP1m+_lvPN",
+          "synapses": 249,
+          "n_cells": 4,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "LHPV1c2",
+          "synapses": 218,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "LHAV3p1",
+          "synapses": 181,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "LHAV3q1",
+          "synapses": 164,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "LHAD4a1",
+          "synapses": 163,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "lLN2T_b",
+          "synapses": 130,
+          "n_cells": 4,
+          "mean_sign": 1.0
+        }
+      ]
+    },
+    "VP5+VP3_l2PN": {
+      "count": 2,
+      "sides": {
+        "L": 1,
+        "R": 1
+      },
+      "signs": {
+        "1.0": 2
+      },
+      "top_out": [
+        {
+          "type": "VP1m+VP5_ilPN",
+          "synapses": 256,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "DNb05",
+          "synapses": 247,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "M_l2PN10t19",
+          "synapses": 212,
+          "n_cells": 4,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "ALON1",
+          "synapses": 162,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "lLN2X05",
+          "synapses": 157,
+          "n_cells": 4,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "lLN2X04",
+          "synapses": 155,
+          "n_cells": 4,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "LH006m",
+          "synapses": 116,
+          "n_cells": 7,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "WED125",
+          "synapses": 112,
+          "n_cells": 3,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "MZ_lv2PN",
+          "synapses": 102,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "LHAV2b4",
+          "synapses": 102,
+          "n_cells": 10,
+          "mean_sign": 1.0
+        }
+      ]
+    },
+    "VP5+Z_adPN": {
+      "count": 2,
+      "sides": {
+        "L": 1,
+        "R": 1
+      },
+      "signs": {
+        "1.0": 2
+      },
+      "top_out": [
+        {
+          "type": "KCg-m",
+          "synapses": 297,
+          "n_cells": 1342,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "CL133",
+          "synapses": 259,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "SLP070",
+          "synapses": 236,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "DNp44",
+          "synapses": 222,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "LHPV6m1",
+          "synapses": 205,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "LHPV4c1_c",
+          "synapses": 204,
+          "n_cells": 8,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "LHAD4a1",
+          "synapses": 203,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "VP1m+_lvPN",
+          "synapses": 200,
+          "n_cells": 4,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "SLP285",
+          "synapses": 169,
+          "n_cells": 12,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "LHPV6l2",
+          "synapses": 167,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        }
+      ]
+    },
+    "DP1m_adPN": {
+      "count": 2,
+      "sides": {
+        "R": 1,
+        "L": 1
+      },
+      "signs": {
+        "1.0": 2
+      },
+      "top_out": [
+        {
+          "type": "KCg-m",
+          "synapses": 5968,
+          "n_cells": 1342,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "KCab-m",
+          "synapses": 4570,
+          "n_cells": 536,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "KCab-s",
+          "synapses": 3628,
+          "n_cells": 657,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "KCab-c",
+          "synapses": 3149,
+          "n_cells": 488,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "lLN1_bc",
+          "synapses": 3093,
+          "n_cells": 30,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "KCa'b'-m",
+          "synapses": 1805,
+          "n_cells": 205,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "KCa'b'-ap2",
+          "synapses": 1520,
+          "n_cells": 291,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "lLN2T_c",
+          "synapses": 1518,
+          "n_cells": 4,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "lLN2P_a",
+          "synapses": 1150,
+          "n_cells": 7,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "lLN2P_b",
+          "synapses": 1094,
+          "n_cells": 12,
+          "mean_sign": -1.0
+        }
+      ]
+    },
+    "DP1m_vPN": {
+      "count": 4,
+      "sides": {
+        "R": 2,
+        "L": 2
+      },
+      "signs": {
+        "-1.0": 4
+      },
+      "top_out": [
+        {
+          "type": "",
+          "synapses": 163,
+          "n_cells": 2605,
+          "mean_sign": 0.315
+        },
+        {
+          "type": "CB0994",
+          "synapses": 132,
+          "n_cells": 4,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "LHMB1",
+          "synapses": 96,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "LHAV4b1",
+          "synapses": 95,
+          "n_cells": 5,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "LHAV4j1",
+          "synapses": 94,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "DM1_lPN",
+          "synapses": 81,
+          "n_cells": 2,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "LHPV4b1",
+          "synapses": 65,
+          "n_cells": 6,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "CB2687",
+          "synapses": 62,
+          "n_cells": 5,
+          "mean_sign": 1.0
+        },
+        {
+          "type": "LHAV3k5",
+          "synapses": 60,
+          "n_cells": 2,
+          "mean_sign": -1.0
+        },
+        {
+          "type": "LHCENT12_b",
+          "synapses": 58,
+          "n_cells": 4,
+          "mean_sign": -1.0
+        }
+      ]
+    }
+  },
+  "hygro_pn_direct_to_desc": {},
+  "hygro_pn_2hop_to_desc": {
+    "DP1m_adPN->DNa02": {
+      "n_paths": 2,
+      "same_side_signed_prod": 451.0,
+      "cross_side_signed_prod": 0,
+      "net_ipsi_minus_contra": 451.0,
+      "top_5": [
+        {
+          "pn_side": "R",
+          "mid_type": "AVLP299_c",
+          "mid_bodyId": 176862,
+          "mid_side": "R",
+          "mid_sign": 1.0,
+          "w1": 9,
+          "dst_side": "R",
+          "w2": 29
+        },
+        {
+          "pn_side": "L",
+          "mid_type": "AVLP299_c",
+          "mid_bodyId": 69439,
+          "mid_side": "L",
+          "mid_sign": 1.0,
+          "w1": 10,
+          "dst_side": "L",
+          "w2": 19
+        }
+      ]
+    },
+    "VP1d+VP4_l2PN2->DNa02": {
+      "n_paths": 2,
+      "same_side_signed_prod": 33.0,
+      "cross_side_signed_prod": 105.0,
+      "net_ipsi_minus_contra": -72.0,
+      "top_5": [
+        {
+          "pn_side": "L",
+          "mid_type": "",
+          "mid_bodyId": 17556,
+          "mid_side": "L",
+          "mid_sign": 1.0,
+          "w1": 3,
+          "dst_side": "R",
+          "w2": 35
+        },
+        {
+          "pn_side": "R",
+          "mid_type": "ALIN3",
+          "mid_bodyId": 20326,
+          "mid_side": "R",
+          "mid_sign": 1.0,
+          "w1": 11,
+          "dst_side": "R",
+          "w2": 3
+        }
+      ]
+    },
+    "VP1d+VP4_l2PN2->DNa03": {
+      "n_paths": 1,
+      "same_side_signed_prod": 0,
+      "cross_side_signed_prod": 27.0,
+      "net_ipsi_minus_contra": -27.0,
+      "top_5": [
+        {
+          "pn_side": "L",
+          "mid_type": "",
+          "mid_bodyId": 17556,
+          "mid_side": "L",
+          "mid_sign": 1.0,
+          "w1": 3,
+          "dst_side": "R",
+          "w2": 9
+        }
+      ]
+    },
+    "VP1d+VP4_l2PN2->DNg13": {
+      "n_paths": 1,
+      "same_side_signed_prod": 72.0,
+      "cross_side_signed_prod": 0,
+      "net_ipsi_minus_contra": 72.0,
+      "top_5": [
+        {
+          "pn_side": "L",
+          "mid_type": "PPM1201",
+          "mid_bodyId": 12644,
+          "mid_side": "L",
+          "mid_sign": 1.0,
+          "w1": 9,
+          "dst_side": "L",
+          "w2": 8
+        }
+      ]
+    },
+    "VP4+VL1_l2PN->DNa02": {
+      "n_paths": 9,
+      "same_side_signed_prod": 362.0,
+      "cross_side_signed_prod": -310.0,
+      "net_ipsi_minus_contra": 672.0,
+      "top_5": [
+        {
+          "pn_side": "R",
+          "mid_type": "SAD013",
+          "mid_bodyId": 11397,
+          "mid_side": "R",
+          "mid_sign": -1.0,
+          "w1": 6,
+          "dst_side": "L",
+          "w2": 59
+        },
+        {
+          "pn_side": "R",
+          "mid_type": "PS234",
+          "mid_bodyId": 555855,
+          "mid_side": "R",
+          "mid_sign": 1.0,
+          "w1": 18,
+          "dst_side": "R",
+          "w2": 12
+        },
+        {
+          "pn_side": "R",
+          "mid_type": "LAL157",
+          "mid_bodyId": 13991,
+          "mid_side": "R",
+          "mid_sign": 1.0,
+          "w1": 4,
+          "dst_side": "L",
+          "w2": 41
+        },
+        {
+          "pn_side": "L",
+          "mid_type": "SAD013",
+          "mid_bodyId": 30194,
+          "mid_side": "L",
+          "mid_sign": -1.0,
+          "w1": 3,
+          "dst_side": "R",
+          "w2": 49
+        },
+        {
+          "pn_side": "L",
+          "mid_type": "WED069",
+          "mid_bodyId": 12594,
+          "mid_side": "L",
+          "mid_sign": 1.0,
+          "w1": 5,
+          "dst_side": "L",
+          "w2": 28
+        }
+      ]
+    },
+    "VP4+VL1_l2PN->DNa03": {
+      "n_paths": 5,
+      "same_side_signed_prod": 0,
+      "cross_side_signed_prod": 712.0,
+      "net_ipsi_minus_contra": -712.0,
+      "top_5": [
+        {
+          "pn_side": "R",
+          "mid_type": "LAL157",
+          "mid_bodyId": 13991,
+          "mid_side": "R",
+          "mid_sign": 1.0,
+          "w1": 4,
+          "dst_side": "L",
+          "w2": 169
+        },
+        {
+          "pn_side": "L",
+          "mid_type": "CB4102",
+          "mid_bodyId": 119838,
+          "mid_side": "L",
+          "mid_sign": 1.0,
+          "w1": 6,
+          "dst_side": "R",
+          "w2": 4
+        },
+        {
+          "pn_side": "L",
+          "mid_type": "SAD013",
+          "mid_bodyId": 30194,
+          "mid_side": "L",
+          "mid_sign": -1.0,
+          "w1": 3,
+          "dst_side": "R",
+          "w2": 7
+        },
+        {
+          "pn_side": "L",
+          "mid_type": "AMMC036",
+          "mid_bodyId": 20996,
+          "mid_side": "L",
+          "mid_sign": 1.0,
+          "w1": 6,
+          "dst_side": "R",
+          "w2": 3
+        },
+        {
+          "pn_side": "R",
+          "mid_type": "CB4102",
+          "mid_bodyId": 27055,
+          "mid_side": "R",
+          "mid_sign": 1.0,
+          "w1": 3,
+          "dst_side": "L",
+          "w2": 5
+        }
+      ]
+    },
+    "VP4_vPN->DNg13": {
+      "n_paths": 1,
+      "same_side_signed_prod": 12.0,
+      "cross_side_signed_prod": 0,
+      "net_ipsi_minus_contra": 12.0,
+      "top_5": [
+        {
+          "pn_side": "R",
+          "mid_type": "CRE108",
+          "mid_bodyId": 521336,
+          "mid_side": "R",
+          "mid_sign": 1.0,
+          "w1": 4,
+          "dst_side": "R",
+          "w2": 3
+        }
+      ]
+    },
+    "VP5+VP3_l2PN->DNa02": {
+      "n_paths": 6,
+      "same_side_signed_prod": 0,
+      "cross_side_signed_prod": 2433.0,
+      "net_ipsi_minus_contra": -2433.0,
+      "top_5": [
+        {
+          "pn_side": "L",
+          "mid_type": "WED125",
+          "mid_bodyId": 18340,
+          "mid_side": "L",
+          "mid_sign": 1.0,
+          "w1": 46,
+          "dst_side": "R",
+          "w2": 33
+        },
+        {
+          "pn_side": "R",
+          "mid_type": "WED125",
+          "mid_bodyId": 17908,
+          "mid_side": "R",
+          "mid_sign": 1.0,
+          "w1": 38,
+          "dst_side": "L",
+          "w2": 10
+        },
+        {
+          "pn_side": "L",
+          "mid_type": "WED125",
+          "mid_bodyId": 19187,
+          "mid_side": "L",
+          "mid_sign": 1.0,
+          "w1": 28,
+          "dst_side": "R",
+          "w2": 12
+        },
+        {
+          "pn_side": "R",
+          "mid_type": "WED127",
+          "mid_bodyId": 24626,
+          "mid_side": "R",
+          "mid_sign": 1.0,
+          "w1": 16,
+          "dst_side": "L",
+          "w2": 6
+        },
+        {
+          "pn_side": "R",
+          "mid_type": "",
+          "mid_bodyId": 17284,
+          "mid_side": "R",
+          "mid_sign": 1.0,
+          "w1": 4,
+          "dst_side": "L",
+          "w2": 22
+        }
+      ]
+    },
+    "VP5+VP3_l2PN->DNa03": {
+      "n_paths": 7,
+      "same_side_signed_prod": 0,
+      "cross_side_signed_prod": 1972.0,
+      "net_ipsi_minus_contra": -1972.0,
+      "top_5": [
+        {
+          "pn_side": "L",
+          "mid_type": "WED125",
+          "mid_bodyId": 18340,
+          "mid_side": "L",
+          "mid_sign": 1.0,
+          "w1": 46,
+          "dst_side": "R",
+          "w2": 16
+        },
+        {
+          "pn_side": "L",
+          "mid_type": "WED125",
+          "mid_bodyId": 19187,
+          "mid_side": "L",
+          "mid_sign": 1.0,
+          "w1": 28,
+          "dst_side": "R",
+          "w2": 17
+        },
+        {
+          "pn_side": "R",
+          "mid_type": "WED125",
+          "mid_bodyId": 17908,
+          "mid_side": "R",
+          "mid_sign": 1.0,
+          "w1": 38,
+          "dst_side": "L",
+          "w2": 11
+        },
+        {
+          "pn_side": "R",
+          "mid_type": "WED127",
+          "mid_bodyId": 24626,
+          "mid_side": "R",
+          "mid_sign": 1.0,
+          "w1": 16,
+          "dst_side": "L",
+          "w2": 15
+        },
+        {
+          "pn_side": "L",
+          "mid_type": "WED127",
+          "mid_bodyId": 513782,
+          "mid_side": "L",
+          "mid_sign": 1.0,
+          "w1": 3,
+          "dst_side": "R",
+          "w2": 18
+        }
+      ]
+    },
+    "VP5+Z_adPN->DNg13": {
+      "n_paths": 1,
+      "same_side_signed_prod": 16.0,
+      "cross_side_signed_prod": 0,
+      "net_ipsi_minus_contra": 16.0,
+      "top_5": [
+        {
+          "pn_side": "R",
+          "mid_type": "OA-VUMa8",
+          "mid_bodyId": 10185,
+          "mid_side": "M",
+          "mid_sign": 1.0,
+          "w1": 4,
+          "dst_side": "R",
+          "w2": 4
+        }
+      ]
+    }
+  }
+}

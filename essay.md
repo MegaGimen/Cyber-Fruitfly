@@ -1950,6 +1950,17 @@ TyrR* = σ(9 × (0.85 × AKHR + 0.35 × DM1 + 0.60 × 味觉 − 0.81 × 酪胺�
 
 沿用 9.154–9.166 节的接触与味觉实验。连续甜味模型和 549 颗细胞的局部脉冲网络部分覆盖相同的细胞。用两种 MN9 驱动估计中较大者输入原有生理调制，防止直接相加重复放大。这是工程假设。足部水味提供原有的伸吻促进作用，尚不掌握完整的中继身份。足部不能直接补水。唇瓣在一次身体更新前后必须有同侧接触并张开，库存抽出与实际吞下分别记录。详见[同一模型下的干预结果](results/integrated/)。
 
+### 9.176 隔离替换饮食与湿度导向的人工决策公式
+
+为解决「独处 · 口渴」默认开场（`fec83df`，种子 4119，60 s）守着左侧果汁盘停留 51.44 s 却零摄入的问题，先以可复现记录器 [baseline.mjs](thirst_circuit/baseline.mjs) 分解左盘附近转向预算：`m.turn` RMS 为 0.5337，`1.45 * m.sugarTurn` RMS 为 0.4546，而 `m.explore` RMS 被 `exp(-3.5 * janu)` 压至 0.0053（较 `orchardSolo` 的 0.2221 低 42 倍）；同时口器处 `biT ≈ 1` 使 `1 - biT² ≈ 0`，即使临时置零 `b.oral` 的 `biT` 输入，前 10 s 伸吻驱动峰值也仅 0.004617，未触唇。
+
+**依据分层**（详见 [EVIDENCE.md](thirst_circuit/EVIDENCE.md)）：
+- **发表论文**：[Cameron 等 2010](https://doi.org/10.1038/nature09011)与 [Chen 等 2010](https://doi.org/10.1523/jneurosci.0627-10.2010) 确立 `ppk28` 响应低渗而非纯水二值；[Jourjine 等 2016](https://doi.org/10.1016/j.cell.2016.06.046) 与 [González-Segarra 等 2023](https://doi.org/10.7554/elife.88143.3) 确立 ISN–BiT 反向调控糖水摄入；[Shiu 等 2022](https://doi.org/10.7554/elife.79887) 与 [2024](https://doi.org/10.1038/s41586-024-07763-9) 报告 Clavicle 在模拟缺水时响应水与糖、Usnea 沉默显著降低水 PER；[Chu 等 2024](https://doi.org/10.1073/pnas.2404454121) 确立 IR40a（干回避）、IR68a（潮吸引）和受 Leucokinin 抑制的 IR8a（饱水湿回避）；[Arntsen 等 2026](https://doi.org/10.1016/j.isci.2026.117524) 报告胰岛素受体抑制甜味末梢敏感性。
+- **单标本 MaleCNS 连接组事实**（[connectome_survey.json](results/thirst_circuit/connectome_survey.json)、[circuit.json](thirst_circuit/circuit.json)，严格限于同一雄性标本）：核对出 Clavicle 同型 `GNG228`（`CB0501`，17079/25992），接收 `GNG094`（91；上游 `ISN → GNG094` 416）、`LB3a`（51）、`LB3b`（50）、`LB3c`（184），投射 `GNG588`/Fdg（95）及 `DNge173/174`（145）；`oral` 子图（109 节点、1,451 边）包含从 `LgAG2`、`LB3b/c` 和 `LB3a` 到 `MN9/MN4a/b/MN6/MN7` 的完整兴奋链，无需任何运动端直接捷径；`hygro` 子图（123 节点、2,069 边）结合 `somaSide` 与预测递质符号后，两跳 `PN → mid → DNa02` 的净 `ipsi − contra` 天然符合 Chu 等的极性对称：`VP4+VL1_l2PN`（干）`+672`、`DP1m_adPN`（湿）`+451`、`VP5+VP3_l2PN`（潮）`−2433`（经对侧 `WED125`）。
+- **明确假设与缺口**：前足水味 GRN 的雄性细胞身份尚未证实；`ppk28` 蔗糖抑制曲线采用平滑 Hill 近似（`K_osm = 0.08 M, n = 2`），液盘蒸发采用拉乌尔定律水活度 `55.5 / (55.5 + M)`（绝不将果汁湿度清零）；湿度适应时间常数（`4.0 s`）、`Usnea` 神经肽促进系数及膜电位/增益尺度均属显式假设；扣除同图共模基线用于抵消单标本左右细胞数不对称（如 `HRN_VP5` L=4/R=8）。
+
+**隔离候选实测结果**（[candidate_core.json](results/thirst_circuit/candidate_core.json)、[candidate_cuts.json](results/thirst_circuit/candidate_cuts.json)、[candidate_holdout.json](results/thirst_circuit/candidate_holdout.json)）：通过旁路泄露测试与复接测试（均逐位一致）。`orchardSolo`（60 s）为 `0 / 0 nL`、`mn9 = 0`；`hungrySolo`（60 s）摄入 `199.71 nL` 果汁；`pool`（20 s）饮纯水 `75.66 nL`，且在 10 s 断路对照中切断 `ppk28`、`Clavicle`、`Usnea`、`Roundup` 均使饮水量归零并在 `3.32–3.35 s` 离开；`thirstSolo_noSugar`（0 mM）饮下 `189.18 nL` 证实低渗 `ppk28` 选择性；蔗糖浓度扫描在 `0/50/100 mM` 实吞 `151.33/151.34/122.96 nL`，在 `300/700/1000 mM` 全为 `0 nL`；3×3 饥渴矩阵在 `e=0.58` 呈现饱水进食（`125.39 nL`）而缺水/轻渴抑制（`0 nL`）。冻结后 10 个全新留出种子（60 s）全部离开左侧 700 mM 果汁盘（停留 `0–10.76 s`，基线 `51.44 s`），其中 3/10 在 60 s 内找到并饮下纯水（`10007`: `102.94 nL`、`42923`: `57.06 nL`、`61333`: `35.23 nL`），7/10 如实记录为 60 s 内未碰水盘。
+
 ## 10. 如何复查
 
 [0.4 全部场景和断路试验](results/world/)包含每次试验的种子、时长、外部暗影时刻、气候、运动、实际摄入和脉冲统计。相同输入的试验共用初态。命令 `npm run test:world` 核对已保存结果，`npm run research:world` 从头计算。代码、数据来源、单位和全图符号约定见[关节观察室方法](observe/WORLD.md)。

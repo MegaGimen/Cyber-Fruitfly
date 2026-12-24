@@ -1,0 +1,972 @@
+{
+  "version": "fec83df+thirst_circuit",
+  "startupCount": 51,
+  "startup": [
+    {
+      "key": "dropHalf",
+      "adults": 1,
+      "alive": 1,
+      "ms": 120,
+      "maxError": 1.1468555055280105e-13,
+      "ok": true
+    },
+    {
+      "key": "dropSip",
+      "adults": 1,
+      "alive": 1,
+      "ms": 120,
+      "maxError": 1.849290577442264e-13,
+      "ok": true
+    },
+    {
+      "key": "dropTaste",
+      "adults": 1,
+      "alive": 1,
+      "ms": 120,
+      "maxError": 1.6917427203035074e-13,
+      "ok": true
+    },
+    {
+      "key": "dropFruit",
+      "adults": 1,
+      "alive": 1,
+      "ms": 120,
+      "maxError": 2.0699446930810828e-13,
+      "ok": true
+    },
+    {
+      "key": "dropWater",
+      "adults": 1,
+      "alive": 1,
+      "ms": 120,
+      "maxError": 1.1498300141882245e-13,
+      "ok": true
+    },
+    {
+      "key": "dropFar",
+      "adults": 1,
+      "alive": 1,
+      "ms": 120,
+      "maxError": 9.449166167400935e-14,
+      "ok": true
+    },
+    {
+      "key": "dropSmall",
+      "adults": 1,
+      "alive": 1,
+      "ms": 120,
+      "maxError": 1.4673006733245675e-13,
+      "ok": true
+    },
+    {
+      "key": "dropDry",
+      "adults": 1,
+      "alive": 1,
+      "ms": 120,
+      "maxError": 6.061354218024617e-14,
+      "ok": true
+    },
+    {
+      "key": "orchard",
+      "adults": 2,
+      "alive": 2,
+      "ms": 120,
+      "maxError": 1.7617035759885658e-13,
+      "ok": true
+    },
+    {
+      "key": "hungry",
+      "adults": 2,
+      "alive": 2,
+      "ms": 120,
+      "maxError": 1.7124577580615585e-13,
+      "ok": true
+    },
+    {
+      "key": "thirst",
+      "adults": 2,
+      "alive": 2,
+      "ms": 120,
+      "maxError": 1.8486758348104648e-13,
+      "ok": true
+    },
+    {
+      "key": "youngM",
+      "adults": 2,
+      "alive": 2,
+      "ms": 120,
+      "maxError": 2.3259410890374976e-13,
+      "ok": true
+    },
+    {
+      "key": "youngF",
+      "adults": 2,
+      "alive": 2,
+      "ms": 120,
+      "maxError": 2.0195081501181433e-13,
+      "ok": true
+    },
+    {
+      "key": "rivals",
+      "adults": 2,
+      "alive": 2,
+      "ms": 120,
+      "maxError": 2.6392936772721975e-13,
+      "ok": true
+    },
+    {
+      "key": "familiar",
+      "adults": 2,
+      "alive": 2,
+      "ms": 120,
+      "maxError": 2.6392936772721975e-13,
+      "ok": true
+    },
+    {
+      "key": "trio",
+      "adults": 3,
+      "alive": 3,
+      "ms": 120,
+      "maxError": 1.9189961035157022e-13,
+      "ok": true
+    },
+    {
+      "key": "court",
+      "adults": 2,
+      "alive": 2,
+      "ms": 120,
+      "maxError": 2.2189926762380963e-13,
+      "ok": true
+    },
+    {
+      "key": "fruit",
+      "adults": 1,
+      "alive": 1,
+      "ms": 120,
+      "maxError": 9.83122274995224e-14,
+      "ok": true
+    },
+    {
+      "key": "pool",
+      "adults": 1,
+      "alive": 1,
+      "ms": 120,
+      "maxError": 8.9881505287593e-14,
+      "ok": true
+    },
+    {
+      "key": "screen",
+      "adults": 1,
+      "alive": 1,
+      "ms": 120,
+      "maxError": 3.742099945885924e-13,
+      "ok": true
+    },
+    {
+      "key": "open",
+      "adults": 1,
+      "alive": 1,
+      "ms": 120,
+      "maxError": 3.8211567156970494e-14,
+      "ok": true
+    },
+    {
+      "key": "openFed",
+      "adults": 1,
+      "alive": 1,
+      "ms": 120,
+      "maxError": 6.234054071574402e-14,
+      "ok": true
+    },
+    {
+      "key": "deposited",
+      "adults": 0,
+      "alive": 0,
+      "ms": 3686170,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "key": "lay",
+      "adults": 1,
+      "alive": 1,
+      "ms": 120,
+      "maxError": 1.5377347832579158e-13,
+      "ok": true
+    },
+    {
+      "key": "brood",
+      "adults": 0,
+      "alive": 0,
+      "ms": 120,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "key": "nursery",
+      "adults": 0,
+      "alive": 0,
+      "ms": 120,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "key": "founders",
+      "adults": 0,
+      "alive": 0,
+      "ms": 3682820,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "key": "contactA",
+      "adults": 3,
+      "alive": 3,
+      "ms": 120,
+      "maxError": 1.9907927845293216e-13,
+      "ok": true
+    },
+    {
+      "key": "contactB",
+      "adults": 3,
+      "alive": 3,
+      "ms": 120,
+      "maxError": 1.3021826455669738e-13,
+      "ok": true
+    },
+    {
+      "key": "contactC",
+      "adults": 3,
+      "alive": 3,
+      "ms": 120,
+      "maxError": 1.810544308878878e-13,
+      "ok": true
+    },
+    {
+      "key": "contactD",
+      "adults": 3,
+      "alive": 3,
+      "ms": 120,
+      "maxError": 1.9516498334960775e-13,
+      "ok": true
+    },
+    {
+      "key": "scentMM",
+      "adults": 2,
+      "alive": 2,
+      "ms": 120,
+      "maxError": 1.0066871381636533e-13,
+      "ok": true
+    },
+    {
+      "key": "scentBare",
+      "adults": 2,
+      "alive": 2,
+      "ms": 120,
+      "maxError": 1.0066871381636533e-13,
+      "ok": true
+    },
+    {
+      "key": "scentMF",
+      "adults": 2,
+      "alive": 2,
+      "ms": 120,
+      "maxError": 3.3328214862383965e-13,
+      "ok": true
+    },
+    {
+      "key": "scentAdded",
+      "adults": 2,
+      "alive": 2,
+      "ms": 120,
+      "maxError": 3.3328214862383965e-13,
+      "ok": true
+    },
+    {
+      "key": "orchardSolo",
+      "adults": 1,
+      "alive": 1,
+      "ms": 120,
+      "maxError": 2.7559866281473555e-13,
+      "ok": true
+    },
+    {
+      "key": "hungrySolo",
+      "adults": 1,
+      "alive": 1,
+      "ms": 120,
+      "maxError": 9.23128760932368e-14,
+      "ok": true
+    },
+    {
+      "key": "thirstSolo",
+      "adults": 1,
+      "alive": 1,
+      "ms": 120,
+      "maxError": 1.2734854403645413e-13,
+      "ok": true
+    },
+    {
+      "key": "ball",
+      "adults": 1,
+      "alive": 1,
+      "ms": 120,
+      "maxError": 2.1554752340641192e-13,
+      "ok": true
+    },
+    {
+      "key": "ballStill",
+      "adults": 1,
+      "alive": 1,
+      "ms": 120,
+      "maxError": 5.741341104793796e-14,
+      "ok": true
+    },
+    {
+      "key": "ballShield",
+      "adults": 1,
+      "alive": 1,
+      "ms": 120,
+      "maxError": 1.4736221140912442e-13,
+      "ok": true
+    },
+    {
+      "key": "ballCross",
+      "adults": 1,
+      "alive": 1,
+      "ms": 120,
+      "maxError": 8.742606519372004e-14,
+      "ok": true
+    },
+    {
+      "key": "loom",
+      "adults": 1,
+      "alive": 1,
+      "ms": 120,
+      "maxError": 8.351994226427073e-14,
+      "ok": true
+    },
+    {
+      "key": "loomLeft",
+      "adults": 1,
+      "alive": 1,
+      "ms": 120,
+      "maxError": 1.0594834471550074e-13,
+      "ok": true
+    },
+    {
+      "key": "loomRight",
+      "adults": 1,
+      "alive": 1,
+      "ms": 120,
+      "maxError": 1.24300905939706e-13,
+      "ok": true
+    },
+    {
+      "key": "loomStill",
+      "adults": 1,
+      "alive": 1,
+      "ms": 120,
+      "maxError": 1.948439781913891e-13,
+      "ok": true
+    },
+    {
+      "key": "loomBack",
+      "adults": 1,
+      "alive": 1,
+      "ms": 120,
+      "maxError": 8.594264622879821e-14,
+      "ok": true
+    },
+    {
+      "key": "orchardEgg",
+      "adults": 0,
+      "alive": 0,
+      "ms": 3783660,
+      "maxError": 0,
+      "ok": true
+    },
+    {
+      "key": "unfold",
+      "adults": 1,
+      "alive": 1,
+      "ms": 120,
+      "maxError": 1.0810709966113663e-13,
+      "ok": true
+    },
+    {
+      "key": "screenPair",
+      "adults": 2,
+      "alive": 2,
+      "ms": 120,
+      "maxError": 1.620004586207202e-13,
+      "ok": true
+    },
+    {
+      "key": "screenMirror",
+      "adults": 1,
+      "alive": 1,
+      "ms": 120,
+      "maxError": 1.5557271183103127e-13,
+      "ok": true
+    }
+  ],
+  "assays": [
+    {
+      "id": "pool_20s",
+      "group": "drinking",
+      "scene": "pool",
+      "durationS": 20,
+      "eggsLaid": 0,
+      "minBoxClearance": null,
+      "maxError": 6.414779818442184e-11,
+      "flies": [
+        {
+          "sex": "M",
+          "alive": true,
+          "foodNL": 0,
+          "waterNL": 75.662,
+          "dWater": 0.01073,
+          "dEnergy": -0.00008,
+          "flights": 0,
+          "contacts": 19.8,
+          "maxZ": 0,
+          "firstTakeoffMs": null,
+          "firstLandingMs": null,
+          "secondTakeoffMs": null,
+          "peakMN9": 0.997,
+          "peakSong": 0,
+          "peakMate": 0,
+          "peakOvi": 0,
+          "peakEject": 0
+        }
+      ]
+    },
+    {
+      "id": "dropSip_10s",
+      "group": "drinking",
+      "scene": "dropSip",
+      "durationS": 10,
+      "eggsLaid": 0,
+      "minBoxClearance": null,
+      "maxError": 1.1963728618891167e-12,
+      "flies": [
+        {
+          "sex": "M",
+          "alive": true,
+          "foodNL": 0,
+          "waterNL": 0,
+          "dWater": -0.00005,
+          "dEnergy": -0.00004,
+          "flights": 0,
+          "contacts": 0,
+          "maxZ": 0,
+          "firstTakeoffMs": null,
+          "firstLandingMs": null,
+          "secondTakeoffMs": null,
+          "peakMN9": 0,
+          "peakSong": 0,
+          "peakMate": 0,
+          "peakOvi": 0,
+          "peakEject": 0
+        }
+      ]
+    },
+    {
+      "id": "thirstSolo_4119_60s",
+      "group": "drinking",
+      "scene": "thirstSolo",
+      "durationS": 60,
+      "eggsLaid": 0,
+      "minBoxClearance": 4.198,
+      "maxError": 1.7423978926345285e-12,
+      "flies": [
+        {
+          "sex": "M",
+          "alive": true,
+          "foodNL": 0,
+          "waterNL": 0,
+          "dWater": -0.00027,
+          "dEnergy": -0.00024,
+          "flights": 0,
+          "contacts": 0,
+          "maxZ": 0,
+          "firstTakeoffMs": null,
+          "firstLandingMs": null,
+          "secondTakeoffMs": null,
+          "peakMN9": 0,
+          "peakSong": 0,
+          "peakMate": 0,
+          "peakOvi": 0,
+          "peakEject": 0
+        }
+      ]
+    },
+    {
+      "id": "thirstSolo_10007_60s",
+      "group": "drinking",
+      "scene": "thirstSolo",
+      "durationS": 60,
+      "eggsLaid": 0,
+      "minBoxClearance": 4.089,
+      "maxError": 1.1620215900620678e-10,
+      "flies": [
+        {
+          "sex": "M",
+          "alive": true,
+          "foodNL": 0,
+          "waterNL": 102.938,
+          "dWater": 0.01925,
+          "dEnergy": -0.00024,
+          "flights": 0,
+          "contacts": 26.92,
+          "maxZ": 0,
+          "firstTakeoffMs": null,
+          "firstLandingMs": null,
+          "secondTakeoffMs": null,
+          "peakMN9": 0.997,
+          "peakSong": 0,
+          "peakMate": 0,
+          "peakOvi": 0,
+          "peakEject": 0
+        }
+      ]
+    },
+    {
+      "id": "hungrySolo_60s",
+      "group": "feeding",
+      "scene": "hungrySolo",
+      "durationS": 60,
+      "eggsLaid": 0,
+      "minBoxClearance": 4.531,
+      "maxError": 2.48121523327427e-11,
+      "flies": [
+        {
+          "sex": "M",
+          "alive": true,
+          "foodNL": 199.715,
+          "waterNL": 0,
+          "dWater": 0.06,
+          "dEnergy": 0.06648,
+          "flights": 0,
+          "contacts": 31.12,
+          "maxZ": 0,
+          "firstTakeoffMs": null,
+          "firstLandingMs": null,
+          "secondTakeoffMs": null,
+          "peakMN9": 0.9955,
+          "peakSong": 0,
+          "peakMate": 0,
+          "peakOvi": 0,
+          "peakEject": 0
+        }
+      ]
+    },
+    {
+      "id": "fruit_20s",
+      "group": "feeding",
+      "scene": "fruit",
+      "durationS": 20,
+      "eggsLaid": 0,
+      "minBoxClearance": null,
+      "maxError": 1.800515292416094e-11,
+      "flies": [
+        {
+          "sex": "M",
+          "alive": true,
+          "foodNL": 125.537,
+          "waterNL": 0,
+          "dWater": 0.01352,
+          "dEnergy": 0.01124,
+          "flights": 0,
+          "contacts": 19.21,
+          "maxZ": 0,
+          "firstTakeoffMs": null,
+          "firstLandingMs": null,
+          "secondTakeoffMs": null,
+          "peakMN9": 0.9952,
+          "peakSong": 0,
+          "peakMate": 0,
+          "peakOvi": 0,
+          "peakEject": 0
+        }
+      ]
+    },
+    {
+      "id": "dropHalf_10s",
+      "group": "feeding",
+      "scene": "dropHalf",
+      "durationS": 10,
+      "eggsLaid": 0,
+      "minBoxClearance": null,
+      "maxError": 2.19912976717751e-12,
+      "flies": [
+        {
+          "sex": "M",
+          "alive": true,
+          "foodNL": 1.436,
+          "waterNL": 0,
+          "dWater": 0.00011,
+          "dEnergy": 0.00002,
+          "flights": 0,
+          "contacts": 0.23,
+          "maxZ": 0,
+          "firstTakeoffMs": null,
+          "firstLandingMs": null,
+          "secondTakeoffMs": null,
+          "peakMN9": 0.9957,
+          "peakSong": 0,
+          "peakMate": 0,
+          "peakOvi": 0,
+          "peakEject": 0
+        }
+      ]
+    },
+    {
+      "id": "orchardSolo_60s",
+      "group": "restraint",
+      "scene": "orchardSolo",
+      "durationS": 60,
+      "eggsLaid": 0,
+      "minBoxClearance": 4.017,
+      "maxError": 2.3895468936885322e-12,
+      "flies": [
+        {
+          "sex": "M",
+          "alive": true,
+          "foodNL": 0,
+          "waterNL": 0,
+          "dWater": -0.00031,
+          "dEnergy": -0.00026,
+          "flights": 0,
+          "contacts": 0,
+          "maxZ": 0,
+          "firstTakeoffMs": null,
+          "firstLandingMs": null,
+          "secondTakeoffMs": null,
+          "peakMN9": 0,
+          "peakSong": 0,
+          "peakMate": 0,
+          "peakOvi": 0,
+          "peakEject": 0
+        }
+      ]
+    },
+    {
+      "id": "open_25s",
+      "group": "flight",
+      "scene": "open",
+      "durationS": 25,
+      "eggsLaid": 0,
+      "minBoxClearance": null,
+      "maxError": 1.8255119638155293e-12,
+      "flies": [
+        {
+          "sex": "M",
+          "alive": true,
+          "foodNL": 0,
+          "waterNL": 0,
+          "dWater": -0.00038,
+          "dEnergy": -0.00113,
+          "flights": 2,
+          "contacts": 0,
+          "maxZ": 21.429,
+          "firstTakeoffMs": 690,
+          "firstLandingMs": 10350,
+          "secondTakeoffMs": 18510,
+          "peakMN9": 0,
+          "peakSong": 0,
+          "peakMate": 0,
+          "peakOvi": 0,
+          "peakEject": 0
+        }
+      ]
+    },
+    {
+      "id": "screen_20s",
+      "group": "obstacle",
+      "scene": "screen",
+      "durationS": 20,
+      "eggsLaid": 0,
+      "minBoxClearance": 2.984,
+      "maxError": 1.1922907106054481e-11,
+      "flies": [
+        {
+          "sex": "M",
+          "alive": true,
+          "foodNL": 102.395,
+          "waterNL": 0,
+          "dWater": 0.00922,
+          "dEnergy": 0.00763,
+          "flights": 0,
+          "contacts": 15.77,
+          "maxZ": 0,
+          "firstTakeoffMs": null,
+          "firstLandingMs": null,
+          "secondTakeoffMs": null,
+          "peakMN9": 0.9957,
+          "peakSong": 0,
+          "peakMate": 0,
+          "peakOvi": 0,
+          "peakEject": 0
+        }
+      ]
+    },
+    {
+      "id": "screenMirror_20s",
+      "group": "obstacle",
+      "scene": "screenMirror",
+      "durationS": 20,
+      "eggsLaid": 0,
+      "minBoxClearance": 3.04,
+      "maxError": 1.1354472917446401e-11,
+      "flies": [
+        {
+          "sex": "M",
+          "alive": true,
+          "foodNL": 113.424,
+          "waterNL": 0,
+          "dWater": 0.01121,
+          "dEnergy": 0.00929,
+          "flights": 0,
+          "contacts": 17.47,
+          "maxZ": 0,
+          "firstTakeoffMs": null,
+          "firstLandingMs": null,
+          "secondTakeoffMs": null,
+          "peakMN9": 0.9952,
+          "peakSong": 0,
+          "peakMate": 0,
+          "peakOvi": 0,
+          "peakEject": 0
+        }
+      ]
+    },
+    {
+      "id": "screenPair_15s",
+      "group": "social",
+      "scene": "screenPair",
+      "durationS": 15,
+      "eggsLaid": 0,
+      "minBoxClearance": 0.86,
+      "maxError": 5.702105454474804e-12,
+      "flies": [
+        {
+          "sex": "M",
+          "alive": true,
+          "foodNL": 41.228,
+          "waterNL": 0,
+          "dWater": 0.00149,
+          "dEnergy": 0.00121,
+          "flights": 0,
+          "contacts": 6.47,
+          "maxZ": 0,
+          "firstTakeoffMs": null,
+          "firstLandingMs": null,
+          "secondTakeoffMs": null,
+          "peakMN9": 0.9953,
+          "peakSong": 0,
+          "peakMate": 0.0007,
+          "peakOvi": 0,
+          "peakEject": 0
+        },
+        {
+          "sex": "F",
+          "alive": true,
+          "foodNL": 0,
+          "waterNL": 0,
+          "dWater": -0.00006,
+          "dEnergy": -0.0001,
+          "flights": 0,
+          "contacts": 0,
+          "maxZ": 0,
+          "firstTakeoffMs": null,
+          "firstLandingMs": null,
+          "secondTakeoffMs": null,
+          "peakMN9": 0,
+          "peakSong": 0,
+          "peakMate": 0,
+          "peakOvi": 0,
+          "peakEject": 0
+        }
+      ]
+    },
+    {
+      "id": "court_15s",
+      "group": "social",
+      "scene": "court",
+      "durationS": 15,
+      "eggsLaid": 0,
+      "minBoxClearance": null,
+      "maxError": 2.0602200501151913e-12,
+      "flies": [
+        {
+          "sex": "M",
+          "alive": true,
+          "foodNL": 0,
+          "waterNL": 0,
+          "dWater": -0.0001,
+          "dEnergy": -0.00007,
+          "flights": 0,
+          "contacts": 0,
+          "maxZ": 0,
+          "firstTakeoffMs": null,
+          "firstLandingMs": null,
+          "secondTakeoffMs": null,
+          "peakMN9": 0,
+          "peakSong": 0.8929,
+          "peakMate": 0.8993,
+          "peakOvi": 0,
+          "peakEject": 0
+        },
+        {
+          "sex": "F",
+          "alive": true,
+          "foodNL": 0,
+          "waterNL": 0,
+          "dWater": -0.00008,
+          "dEnergy": -0.0001,
+          "flights": 0,
+          "contacts": 0,
+          "maxZ": 0,
+          "firstTakeoffMs": null,
+          "firstLandingMs": null,
+          "secondTakeoffMs": null,
+          "peakMN9": 0,
+          "peakSong": 0,
+          "peakMate": 0,
+          "peakOvi": 0,
+          "peakEject": 0
+        }
+      ]
+    },
+    {
+      "id": "rivals_15s",
+      "group": "social",
+      "scene": "rivals",
+      "durationS": 15,
+      "eggsLaid": 0,
+      "minBoxClearance": null,
+      "maxError": 2.0171919690170625e-12,
+      "flies": [
+        {
+          "sex": "M",
+          "alive": true,
+          "foodNL": 0,
+          "waterNL": 0,
+          "dWater": -0.00008,
+          "dEnergy": -0.00007,
+          "flights": 0,
+          "contacts": 0,
+          "maxZ": 0.784,
+          "firstTakeoffMs": null,
+          "firstLandingMs": null,
+          "secondTakeoffMs": null,
+          "peakMN9": 0,
+          "peakSong": 0.0004,
+          "peakMate": 0.0034,
+          "peakOvi": 0,
+          "peakEject": 0
+        },
+        {
+          "sex": "M",
+          "alive": true,
+          "foodNL": 0,
+          "waterNL": 0,
+          "dWater": -0.00007,
+          "dEnergy": -0.00007,
+          "flights": 0,
+          "contacts": 0,
+          "maxZ": 0.758,
+          "firstTakeoffMs": null,
+          "firstLandingMs": null,
+          "secondTakeoffMs": null,
+          "peakMN9": 0,
+          "peakSong": 0.4505,
+          "peakMate": 0.2297,
+          "peakOvi": 0,
+          "peakEject": 0
+        }
+      ]
+    },
+    {
+      "id": "orchard_15s",
+      "group": "social",
+      "scene": "orchard",
+      "durationS": 15,
+      "eggsLaid": 0,
+      "minBoxClearance": 2.09,
+      "maxError": 1.821657408251909e-12,
+      "flies": [
+        {
+          "sex": "M",
+          "alive": true,
+          "foodNL": 0,
+          "waterNL": 0,
+          "dWater": -0.00008,
+          "dEnergy": -0.00007,
+          "flights": 0,
+          "contacts": 0,
+          "maxZ": 0,
+          "firstTakeoffMs": null,
+          "firstLandingMs": null,
+          "secondTakeoffMs": null,
+          "peakMN9": 0,
+          "peakSong": 0.6709,
+          "peakMate": 0.4881,
+          "peakOvi": 0,
+          "peakEject": 0
+        },
+        {
+          "sex": "F",
+          "alive": true,
+          "foodNL": 0,
+          "waterNL": 0,
+          "dWater": -0.00006,
+          "dEnergy": -0.0001,
+          "flights": 0,
+          "contacts": 0,
+          "maxZ": 0,
+          "firstTakeoffMs": null,
+          "firstLandingMs": null,
+          "secondTakeoffMs": null,
+          "peakMN9": 0,
+          "peakSong": 0,
+          "peakMate": 0,
+          "peakOvi": 0,
+          "peakEject": 0
+        }
+      ]
+    },
+    {
+      "id": "lay_30s",
+      "group": "egg_laying",
+      "scene": "lay",
+      "durationS": 30,
+      "eggsLaid": 0,
+      "minBoxClearance": null,
+      "maxError": 8.874710862027957e-13,
+      "flies": [
+        {
+          "sex": "F",
+          "alive": true,
+          "foodNL": 0,
+          "waterNL": 0,
+          "dWater": -0.00011,
+          "dEnergy": -0.00019,
+          "flights": 0,
+          "contacts": 0,
+          "maxZ": 0,
+          "firstTakeoffMs": null,
+          "firstLandingMs": null,
+          "secondTakeoffMs": null,
+          "peakMN9": 0,
+          "peakSong": 0,
+          "peakMate": 0,
+          "peakOvi": 0.9887,
+          "peakEject": 0.9886
+        }
+      ]
+    }
+  ]
+}
