@@ -97,9 +97,9 @@ export class HygroSubcircuit {
     // Leucokinin / thirst modulation (Chu 2024 PNAS):
     // IR8a suppressed by thirst (wet-avoidance in hydrated -> silenced/reversed in thirsty).
     // IR68a gain increased by thirst. IR40a active in both states (dry-avoidance).
-    const ir8Gain = cut.Lkr ? 1.0 : max(0, 1 - 1.15 * thirsty)
-    const ir68Gain = 0.35 + 1.25 * thirsty
-    const ir40Gain = 0.8 + 0.35 * thirsty
+    const ir8Gain = cut.Lkr ? 1.4 : max(0, 1.4 * (1 - 1.15 * thirsty))
+    const ir68Gain = 0.04 + 1.16 * thirsty
+    const ir40Gain = 0.75 + 0.35 * thirsty
 
     for (let side = 0; side < 2; side++) {
       const hum = clip(s.humidity[side] / 100) * 100
@@ -110,9 +110,10 @@ export class HygroSubcircuit {
       const delta = (hum - this.adaptHum[side]) / 100
       const absH = hum / 100
       // Tonic + phasic-adapting receptor currents (no negative firing rates!)
-      const moistRaw = clip(0.18 * absH + 2.2 * max(0, delta) + 0.55 * max(0, absH - 0.55) * (1 - clip((this.adaptHum[side] - 55) / 30)))
-      const dryRaw = clip(0.25 * (1 - absH) + 1.8 * max(0, -delta))
-      const wetRaw = clip(0.65 * max(0, absH - 0.35) + 1.5 * max(0, delta))
+      const adaptFactor = 1 - 0.75 * clip((this.adaptHum[side] - 58) / 30)
+      const moistRaw = clip((0.20 * absH + 0.65 * max(0, absH - 0.40)) * adaptFactor + 2.5 * max(0, delta))
+      const dryRaw = clip(0.45 * (1 - absH) + 2.0 * max(0, -delta))
+      const wetRaw = clip(0.85 * max(0, absH - 0.30) + 1.5 * max(0, delta))
 
       this.ir68[side] = off || cut.moist ? 0 : clip(moistRaw * ir68Gain)
       this.ir40[side] = off || cut.dry ? 0 : clip(dryRaw * ir40Gain)
@@ -157,7 +158,7 @@ export class HygroSubcircuit {
         }
         let cur = 0
         for (let k = 0; k < inc.length; k++) cur += stateArr[inc[k][0]] * inc[k][1]
-        nextArr[i] = max(0, tanh((cur / denom) * 2.4))
+        nextArr[i] = max(0, tanh((cur / denom) * 1.15))
       }
       for (let i = 0; i < g.n; i++) {
         const isSens = g.nodes[i].type === 'HRN_VP4' || g.nodes[i].type === 'HRN_VP5' || g.nodes[i].type === 'ORN_DP1m'
@@ -191,8 +192,8 @@ export class HygroSubcircuit {
     // Scale matches the differential DNa02 sensitivity scale in motor/periphery.mjs (order 10^2).
     const rawDiff = (this.dna02[1] - dna02Base[1]) - (this.dna02[0] - dna02Base[0])
     this.rawDiff = rawDiff
-    // Moderate differential DNa02 readout gain (no oversized trap toward nearby juice vapor).
-    const hygroScale = 120.0
+    // Differential DNa02 readout gain (matches motor/periphery.mjs 155-scale order).
+    const hygroScale = 220.0
     this.turn = cut.DNa02 || cut.hygroOpponent ? 0 : tanh(hygroScale * rawDiff)
     return this.turn
   }
@@ -283,7 +284,7 @@ export class OralSubcircuit {
 
     // Sugar GRN terminal gain suppressed by insulin (InR, Arntsen 2026) and restrained by
     // real graph BiT/PRW004 state (González-Segarra 2023).
-    const inrGain = cut.InR ? 1.0 : max(0, 1 - 1.1 * insulin)
+    const inrGain = cut.InR ? 1.0 : max(0, 1 - 1.2 * insulin)
 
     const cutFdg = Boolean(cut.Fdg || cut.GNG588)
     const cutRoundup = Boolean(cut.Roundup || cut.GNG108)
@@ -292,7 +293,8 @@ export class OralSubcircuit {
 
     for (let stepIdx = 0; stepIdx < subSteps; stepIdx++) {
       const bitVal = cut.BiT ? 0 : meanIdx(v, this.bitIdx)
-      const sugarTerminalGain = clip(inrGain * (1 - 0.9 * bitVal) * gatePhys)
+      const bitGate = max(0, 1 - 1.15 * bitVal)
+      const sugarTerminalGain = clip(inrGain * bitGate * gatePhys)
 
       next.fill(0)
       // Assign sensory & interoceptive inputs strictly to their real receptor cell types:
