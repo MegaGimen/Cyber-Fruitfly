@@ -9,9 +9,14 @@ import { IntegratedRoom } from '../integrated/room.mjs'
 import { CandidateRoom, HygroSubcircuit } from '../thirst_circuit/candidate.mjs'
 import { prepare } from '../integrated/scenes.mjs'
 
-export const HOLDOUT_SEEDS = [
-  104729, 118343, 132647, 147919, 163841, 179423, 195731, 211349, 228017, 244559,
+export const DEFAULT_HOLDOUT_SEEDS = [
+  301037, 319421, 337817, 356213, 374609, 393007, 411403, 429809, 448201, 466607,
 ]
+const seedsIdx = process.argv.indexOf('--seeds')
+export const HOLDOUT_SEEDS =
+  seedsIdx >= 0 && process.argv[seedsIdx + 1]
+    ? process.argv[seedsIdx + 1].split(',').map(Number).filter(Number.isFinite)
+    : DEFAULT_HOLDOUT_SEEDS
 
 function runThirstTrial(Room, variant, seed, { steps = 6000, mirror = false, sucroseMM = null, energy = null, water = null } = {}) {
   const cfg = prepare('thirstSolo')
@@ -165,7 +170,7 @@ const holdoutSummary = summarizePairs(holdoutPairs)
 console.log('[holdout] summary:', JSON.stringify(holdoutSummary))
 
 const mirrorRows = []
-for (const seed of [4119, 104729]) {
+for (const seed of [4119, 104729, HOLDOUT_SEEDS[0]]) {
   const r = runThirstTrial(CandidateRoom, 'new', seed, { mirror: true })
   mirrorRows.push(r)
   console.log(`[mirror] seed=${seed} fields=${r.mirroredFields.join(',')} nearS=[${r.nearMs.map((x) => (x / 1000).toFixed(1)).join(',')}] w=${r.waterNL} f=${r.foodNL}`)
@@ -173,7 +178,7 @@ for (const seed of [4119, 104729]) {
 
 const sucroseSweep = []
 for (const mM of [0, 50, 100, 300, 700, 1000]) {
-  const r = runThirstTrial(CandidateRoom, 'new', 104729, { steps: 3000, sucroseMM: mM })
+  const r = runThirstTrial(CandidateRoom, 'new', HOLDOUT_SEEDS[0], { steps: 3000, sucroseMM: mM })
   sucroseSweep.push({ mM, ...r.runtimeDish1, foodNL: r.foodNL, waterNL: r.waterNL, nearMs: r.nearMs })
   console.log(`[sucrose] ${String(mM).padStart(4)}mM sw=${r.runtimeDish1.sweetness} aq=${r.runtimeDish1.aqueous.toFixed(4)} f=${r.foodNL} w=${r.waterNL}`)
 }
@@ -181,7 +186,7 @@ for (const mM of [0, 50, 100, 300, 700, 1000]) {
 const stateGrid = []
 for (const energy of [0.25, 0.58, 0.89]) {
   for (const water of [0.59, 0.72, 0.85]) {
-    const r = runThirstTrial(CandidateRoom, 'new', 104729, { steps: 3000, energy, water })
+    const r = runThirstTrial(CandidateRoom, 'new', HOLDOUT_SEEDS[0], { steps: 3000, energy, water })
     stateGrid.push({
       energy,
       water,
