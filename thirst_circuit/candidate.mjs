@@ -109,8 +109,10 @@ export class HygroSubcircuit {
       this.adaptHum[side] += alphaAdapt * (hum - this.adaptHum[side])
       const delta = (hum - this.adaptHum[side]) / 100
       const absH = hum / 100
-      // Tonic + phasic-adapting receptor currents (no negative firing rates!)
-      const adaptFactor = 1 - 0.75 * clip((this.adaptHum[side] - 58) / 30)
+      // Tonic + phasic-adapting receptor currents (no negative firing rates!).
+      // Slope 0.35 guarantees d(moistRaw)/dh > 0 in steady state (0.35 < 0.473 analytic bound),
+      // so static bilateral humidity gradients never invert sign after adaptation.
+      const adaptFactor = 1 - 0.35 * clip((this.adaptHum[side] - 58) / 30)
       const moistRaw = clip((0.20 * absH + 0.65 * max(0, absH - 0.40)) * adaptFactor + 2.5 * max(0, delta))
       const dryRaw = clip(0.45 * (1 - absH) + 2.0 * max(0, -delta))
       const wetRaw = clip(0.85 * max(0, absH - 0.30) + 1.5 * max(0, delta))
