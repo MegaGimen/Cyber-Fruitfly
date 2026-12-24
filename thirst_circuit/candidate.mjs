@@ -4,7 +4,10 @@
 // Does NOT modify integrated/room.mjs, endocrine/brain.mjs, motor/water.mjs,
 // motor/periphery.mjs, or habitat/sense.mjs.
 import circuit from './circuit.json' with { type: 'json' }
-import { IntegratedRoom } from '../integrated/room.mjs'
+import { IntegratedRoom, Observation as IntegratedObservation } from '../integrated/room.mjs'
+import { Observation as BaseObservation } from '../meniscus/record.mjs'
+import { prepare as prepareScene } from '../integrated/scenes.mjs'
+import { indices as sapIndices } from '../sap/domain.mjs'
 import { VisualDrive } from '../steering/field.mjs'
 import { clip, mean } from '../motor/connect.mjs'
 import { mix } from '../endocrine/brain.mjs'
@@ -543,5 +546,55 @@ export class CandidateRoom extends IntegratedRoom {
     const a = super.emerge(initial)
     if (this.candidateOptions) attachCandidate(this, a, this.candidateOptions)
     return a
+  }
+}
+
+export class CandidateObservation extends BaseObservation {
+  constructor(id) {
+    super(id, CandidateRoom, prepareScene)
+    this.captureSignals()
+  }
+  captureSignals() {
+    this.frame.flies.forEach((f, i) => {
+      const a = this.w.flies[i],
+        b = a.brain,
+        s = a.integration,
+        v = s.vision
+      const graph = a.palate.primary.brain
+      const dots = f.alive ? graph.raster() : new Uint32Array()
+      let afferent = 0,
+        efferent = 0,
+        fired = 0
+      for (let j = 0; j < dots.length; j++) {
+        const code = dots[j],
+          n = (code >>> 18) & 63
+        fired += n
+        if (code & (1 << 24)) afferent += n
+        if (code & (1 << 25)) efferent += n
+        dots[j] = (code & ~262143) | sapIndices[code & 262143]
+      }
+      f.local = { dots, active: dots.length, fired, afferent, efferent }
+      f.circuit = [
+        mean(v.integrator),
+        mean(v.slow),
+        v.slowing,
+        mean(v.approach),
+        v.observation,
+        mean(b.legs.mdn),
+        b.turnL,
+        b.turnR,
+        b.advance,
+        s.initialTaste,
+        s.spikeDrive,
+        b.mn,
+        b.mouth.hinge,
+        b.mouth.pump,
+      ]
+    })
+  }
+  next() {
+    const last = this.end
+    super.next()
+    if (last !== this.end) this.captureSignals()
   }
 }

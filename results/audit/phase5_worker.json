@@ -1,0 +1,63 @@
+{
+  "htmlSha": "e615bfa922942a9281623a70587ec133e781f38fb2442797ae2aa8eb8a55fabf",
+  "workerSha": "80d0a55d48345ff9a2da7c1f2fa9929c0a98f6db5e5a1d96f863768e027b5f6f",
+  "htmlBytes": 8198666,
+  "workerBytes": 10663065,
+  "rows": [
+    {
+      "key": "pool",
+      "ms": 10000,
+      "waterNL": 34.6357,
+      "foodNL": 0,
+      "bodyWater": 0.60251,
+      "x": 1.95,
+      "y": -0.78
+    },
+    {
+      "key": "dropSip",
+      "ms": 10000,
+      "waterNL": 0.4514,
+      "foodNL": 0,
+      "bodyWater": 0.60003,
+      "x": 3.4,
+      "y": -0.24
+    },
+    {
+      "key": "dropHalf",
+      "ms": 10000,
+      "waterNL": 0,
+      "foodNL": 3.2994,
+      "bodyWater": 0.9402,
+      "x": 1.67,
+      "y": -7.28
+    },
+    {
+      "key": "thirstSolo",
+      "ms": 6000,
+      "waterNL": 0,
+      "foodNL": 0,
+      "bodyWater": 0.58997,
+      "x": -4.29,
+      "y": -13.4
+    },
+    {
+      "key": "screen",
+      "ms": 5000,
+      "waterNL": 0,
+      "foodNL": 0,
+      "bodyWater": 0.93997,
+      "x": -5.62,
+      "y": 3.36
+    },
+    {
+      "key": "lay",
+      "ms": 10000,
+      "waterNL": 0,
+      "foodNL": 0,
+      "bodyWater": 0.93998,
+      "x": 19.23,
+      "y": 6.57
+    }
+  ],
+  "ok": true
+}
