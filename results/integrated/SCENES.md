@@ -90,7 +90,7 @@
 
 记录首次吞食、吞水与离地时刻。没有做出选择也保留。成对比较时只改变一个条件。
 
-仅做过开场和短时运行检查。这项行为尚未单独验收。
+前 6 秒，雄1 振翅 0.99 秒、摄入 0.00 nL；雌2 振翅 0.00 秒、摄入 0.00 nL。只计模型振翅信号，未据此判定交配或打斗。
 
 打开 [果园相遇](https://megagimen.github.io/Cyber-Fruitfly/?scene=orchard)　对照 [独处 · 同一果园](https://megagimen.github.io/Cyber-Fruitfly/?scene=orchardSolo) · [同一果园 · 饥饿](https://megagimen.github.io/Cyber-Fruitfly/?scene=hungry) · [同一果园 · 口渴](https://megagimen.github.io/Cyber-Fruitfly/?scene=thirst)
 
@@ -100,7 +100,7 @@
 
 记录首次吞食、吞水与离地时刻。没有做出选择也保留。成对比较时只改变一个条件。
 
-仅做过开场和短时运行检查。这项行为尚未单独验收。
+前 6 秒，雄1 振翅 0.00 秒、摄入 15.57 nL；雌2 振翅 0.00 秒、摄入 0.00 nL。只计模型振翅信号，未据此判定交配或打斗。
 
 打开 [同一果园 · 饥饿](https://megagimen.github.io/Cyber-Fruitfly/?scene=hungry)　对照 [独处 · 饥饿](https://megagimen.github.io/Cyber-Fruitfly/?scene=hungrySolo) · [果园相遇](https://megagimen.github.io/Cyber-Fruitfly/?scene=orchard) · [同一果园 · 口渴](https://megagimen.github.io/Cyber-Fruitfly/?scene=thirst)
 
@@ -120,7 +120,7 @@
 
 分开记录成熟状态、鸣唱、接受和接合。短时无动作不能证明性成熟机制。
 
-仅做过开场和短时运行检查。这项行为尚未单独验收。
+前 6 秒，雄1 振翅 0.00 秒、摄入 0.00 nL；雌2 振翅 0.00 秒、摄入 0.00 nL。只计模型振翅信号，未据此判定交配或打斗。
 
 打开 [果园 · 雄蝇羽化 4 小时](https://megagimen.github.io/Cyber-Fruitfly/?scene=youngM)　对照 [果园相遇](https://megagimen.github.io/Cyber-Fruitfly/?scene=orchard) · [果园 · 雌蝇羽化 36 小时](https://megagimen.github.io/Cyber-Fruitfly/?scene=youngF)
 
@@ -130,7 +130,7 @@
 
 分开记录成熟状态、鸣唱、接受和接合。短时无动作不能证明性成熟机制。
 
-仅做过开场和短时运行检查。这项行为尚未单独验收。
+前 6 秒，雄1 振翅 0.98 秒、摄入 0.00 nL；雌2 振翅 0.00 秒、摄入 0.00 nL。只计模型振翅信号，未据此判定交配或打斗。
 
 打开 [果园 · 雌蝇羽化 36 小时](https://megagimen.github.io/Cyber-Fruitfly/?scene=youngF)　对照 [果园相遇](https://megagimen.github.io/Cyber-Fruitfly/?scene=orchard) · [果园 · 雄蝇羽化 4 小时](https://megagimen.github.io/Cyber-Fruitfly/?scene=youngM)
 
@@ -150,7 +150,7 @@
 
 分别观察摄入与接触，不能从振翅推断扑击。当前未验证主动攻击。
 
-仅做过开场和短时运行检查。这项行为尚未单独验收。
+前 6 秒，雄1 振翅 0.26 秒、摄入 0.00 nL；雄2 振翅 0.35 秒、摄入 0.00 nL。只计模型振翅信号，未据此判定交配或打斗。
 
 打开 [两只雄蝇 · 暴露史未接入](https://megagimen.github.io/Cyber-Fruitfly/?scene=familiar)　对照 [两只雄蝇 · 食物斑块](https://megagimen.github.io/Cyber-Fruitfly/?scene=rivals) · [两雄一雌 · 果园](https://megagimen.github.io/Cyber-Fruitfly/?scene=trio)
 
@@ -160,7 +160,7 @@
 
 分别记录接触、资源摄入和求偶。相邻不等于争斗。
 
-仅做过开场和短时运行检查。这项行为尚未单独验收。
+前 6 秒，雄1 振翅 4.40 秒、摄入 0.00 nL；雄2 振翅 4.28 秒、摄入 0.00 nL；雌3 振翅 0.00 秒、摄入 0.00 nL。只计模型振翅信号，未据此判定交配或打斗。
 
 打开 [两雄一雌 · 果园](https://megagimen.github.io/Cyber-Fruitfly/?scene=trio)　对照 [两只雄蝇 · 食物斑块](https://megagimen.github.io/Cyber-Fruitfly/?scene=rivals) · [果园相遇](https://megagimen.github.io/Cyber-Fruitfly/?scene=orchard) · [三蝇接触 · A](https://megagimen.github.io/Cyber-Fruitfly/?scene=contactA)
 
@@ -280,7 +280,7 @@
 
 看接触位置、受器和中继响应的先后。无接触也记录，不比较胜负。
 
-仅做过开场和短时运行检查。这项行为尚未单独验收。
+前 2.5 秒，首只雄蝇首次翅缘接触为 0.97 秒，首次足端接触为 0.97 秒。3 只记录到至少一种接触。
 
 打开 [三蝇接触 · A](https://megagimen.github.io/Cyber-Fruitfly/?scene=contactA)　对照 [三蝇接触 · B](https://megagimen.github.io/Cyber-Fruitfly/?scene=contactB) · [三蝇接触 · C](https://megagimen.github.io/Cyber-Fruitfly/?scene=contactC) · [三蝇接触 · D](https://megagimen.github.io/Cyber-Fruitfly/?scene=contactD)
 
@@ -290,7 +290,7 @@
 
 看接触位置、受器和中继响应的先后。无接触也记录，不比较胜负。
 
-仅做过开场和短时运行检查。这项行为尚未单独验收。
+前 2.5 秒，首只雄蝇首次翅缘接触为 0.26 秒，首次足端接触为 0.26 秒。3 只记录到至少一种接触。
 
 打开 [三蝇接触 · B](https://megagimen.github.io/Cyber-Fruitfly/?scene=contactB)　对照 [三蝇接触 · A](https://megagimen.github.io/Cyber-Fruitfly/?scene=contactA) · [三蝇接触 · C](https://megagimen.github.io/Cyber-Fruitfly/?scene=contactC) · [三蝇接触 · D](https://megagimen.github.io/Cyber-Fruitfly/?scene=contactD)
 
@@ -300,7 +300,7 @@
 
 看接触位置、受器和中继响应的先后。无接触也记录，不比较胜负。
 
-仅做过开场和短时运行检查。这项行为尚未单独验收。
+前 2.5 秒，首只雄蝇首次翅缘接触为 0.46 秒，首次足端接触为 0.46 秒。3 只记录到至少一种接触。
 
 打开 [三蝇接触 · C](https://megagimen.github.io/Cyber-Fruitfly/?scene=contactC)　对照 [三蝇接触 · A](https://megagimen.github.io/Cyber-Fruitfly/?scene=contactA) · [三蝇接触 · B](https://megagimen.github.io/Cyber-Fruitfly/?scene=contactB) · [三蝇接触 · D](https://megagimen.github.io/Cyber-Fruitfly/?scene=contactD)
 
@@ -310,7 +310,7 @@
 
 看接触位置、受器和中继响应的先后。无接触也记录，不比较胜负。
 
-仅做过开场和短时运行检查。这项行为尚未单独验收。
+前 2.5 秒，首只雄蝇首次翅缘接触为 0.61 秒，首次足端接触为 0.61 秒。3 只记录到至少一种接触。
 
 打开 [三蝇接触 · D](https://megagimen.github.io/Cyber-Fruitfly/?scene=contactD)　对照 [三蝇接触 · A](https://megagimen.github.io/Cyber-Fruitfly/?scene=contactA) · [三蝇接触 · B](https://megagimen.github.io/Cyber-Fruitfly/?scene=contactB) · [三蝇接触 · C](https://megagimen.github.io/Cyber-Fruitfly/?scene=contactC)
 
@@ -320,7 +320,7 @@
 
 比较受器和投射神经元，再记录行为。信号差异不代表求偶或攻击已发生。
 
-仅做过开场和短时运行检查。这项行为尚未单独验收。
+前 2.5 秒，首只雄蝇的 DA1 嗅觉受器共放电 2913 次，DA1 投射神经元 246 次，pC1 群 0 次。只检验信号传播。
 
 打开 [双雄 · 自然体表](https://megagimen.github.io/Cyber-Fruitfly/?scene=scentMM)　对照 [双雄 · 去除 cVA](https://megagimen.github.io/Cyber-Fruitfly/?scene=scentBare)
 
@@ -330,7 +330,7 @@
 
 比较受器和投射神经元，再记录行为。信号差异不代表求偶或攻击已发生。
 
-仅做过开场和短时运行检查。这项行为尚未单独验收。
+前 2.5 秒，首只雄蝇的 DA1 嗅觉受器共放电 0 次，DA1 投射神经元 0 次，pC1 群 0 次。只检验信号传播。
 
 打开 [双雄 · 去除 cVA](https://megagimen.github.io/Cyber-Fruitfly/?scene=scentBare)　对照 [双雄 · 自然体表](https://megagimen.github.io/Cyber-Fruitfly/?scene=scentMM)
 
@@ -340,7 +340,7 @@
 
 比较受器和投射神经元，再记录行为。信号差异不代表求偶或攻击已发生。
 
-仅做过开场和短时运行检查。这项行为尚未单独验收。
+前 2.5 秒，首只雄蝇的 DA1 嗅觉受器共放电 0 次，DA1 投射神经元 0 次，pC1 群 0 次。只检验信号传播。
 
 打开 [雌雄 · 自然体表](https://megagimen.github.io/Cyber-Fruitfly/?scene=scentMF)　对照 [雌雄 · 雌蝇增加 cVA](https://megagimen.github.io/Cyber-Fruitfly/?scene=scentAdded)
 
@@ -350,7 +350,7 @@
 
 比较受器和投射神经元，再记录行为。信号差异不代表求偶或攻击已发生。
 
-仅做过开场和短时运行检查。这项行为尚未单独验收。
+前 2.5 秒，首只雄蝇的 DA1 嗅觉受器共放电 2919 次，DA1 投射神经元 254 次，pC1 群 0 次。只检验信号传播。
 
 打开 [雌雄 · 雌蝇增加 cVA](https://megagimen.github.io/Cyber-Fruitfly/?scene=scentAdded)　对照 [雌雄 · 自然体表](https://megagimen.github.io/Cyber-Fruitfly/?scene=scentMF)
 
@@ -360,7 +360,7 @@
 
 记录首次吞食、吞水与离地时刻。没有做出选择也保留。成对比较时只改变一个条件。
 
-仅做过开场和短时运行检查。这项行为尚未单独验收。
+60 秒内在左侧果汁盘附近停留 7.41 秒，吞食 0.00 nL，独立饮水 0.00 nL。
 
 打开 [独处 · 同一果园](https://megagimen.github.io/Cyber-Fruitfly/?scene=orchardSolo)　对照 [果园相遇](https://megagimen.github.io/Cyber-Fruitfly/?scene=orchard) · [独处 · 饥饿](https://megagimen.github.io/Cyber-Fruitfly/?scene=hungrySolo) · [独处 · 口渴](https://megagimen.github.io/Cyber-Fruitfly/?scene=thirstSolo)
 
@@ -370,17 +370,17 @@
 
 记录首次吞食、吞水与离地时刻。没有做出选择也保留。成对比较时只改变一个条件。
 
-仅做过开场和短时运行检查。这项行为尚未单独验收。
+60 秒内在左侧果汁盘附近停留 53.52 秒，吞食 212.35 nL，独立饮水 0.00 nL。其中食物带入 167.28 nL 水。
 
 打开 [独处 · 饥饿](https://megagimen.github.io/Cyber-Fruitfly/?scene=hungrySolo)　对照 [同一果园 · 饥饿](https://megagimen.github.io/Cyber-Fruitfly/?scene=hungry) · [独处 · 同一果园](https://megagimen.github.io/Cyber-Fruitfly/?scene=orchardSolo) · [独处 · 口渴](https://megagimen.github.io/Cyber-Fruitfly/?scene=thirstSolo)
 
 ## 独处 · 口渴
 
-**低体水下，独处时先去哪里？** 选全景看最先接近的物体，切回跟随比较激素、实际摄入。
+**低体水时，能否离开果汁盘、找到水并喝下？** 点「全景」看蓝色水盘与两处果汁盘。右栏选「饮食与湿度」，分别看脚、唇瓣和咽部。附近指体心投影距盘边不超过 3 mm 或在盘内，且高度低于 1 mm。
 
-记录首次吞食、吞水与离地时刻。没有做出选择也保留。成对比较时只改变一个条件。
+分开检查是否足触水、唇触水、真正吞水和体水回升。停在果汁旁不算饮水。看左栏取食量判断有没有从果汁补水。
 
-仅做过开场和短时运行检查。这项行为尚未单独验收。
+60 秒内在左侧果汁盘附近停留 51.44 秒，吞食 0.00 nL，独立饮水 0.00 nL。体水从 59.00% 变为 58.98%。本次未完成寻水与饮水。相同布局的四个种子中 3 个喝到水。
 
 打开 [独处 · 口渴](https://megagimen.github.io/Cyber-Fruitfly/?scene=thirstSolo)　对照 [同一果园 · 口渴](https://megagimen.github.io/Cyber-Fruitfly/?scene=thirst) · [独处 · 同一果园](https://megagimen.github.io/Cyber-Fruitfly/?scene=orchardSolo) · [独处 · 饥饿](https://megagimen.github.io/Cyber-Fruitfly/?scene=hungrySolo)
 
@@ -490,7 +490,7 @@
 
 记录实际离地与持续飞行。翅膀展开不等于必然马上起飞。
 
-仅做过开场和短时运行检查。这项行为尚未单独验收。
+前 20 秒，翅长从成熟参考值的 71.1% 变到 81.0%，确认离地 0 次，承重后复飞 0 次。
 
 打开 [开阔地 · 羽化后 22 分钟](https://megagimen.github.io/Cyber-Fruitfly/?scene=unfold)　对照 [开阔地](https://megagimen.github.io/Cyber-Fruitfly/?scene=open) · [开阔地 · 饱足](https://megagimen.github.io/Cyber-Fruitfly/?scene=openFed)
 

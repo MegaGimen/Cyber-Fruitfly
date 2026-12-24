@@ -1,5 +1,6 @@
 // Presentation only. The worker receives the release ID but none of the guide,
 // past results or comparison choices.
+import outcomes from '../../results/integrated/outcomes.json' with { type: 'json' }
 const entries = new Map()
 function add(keys, question, observe, criterion, compare, reference) {
   for (const k of keys.split(' ')) {
@@ -249,6 +250,13 @@ for (const k of ['nursery', 'deposited', 'orchardEgg', 'founders', 'brood'])
     'nursery brood deposited orchardEgg founders',
     '记录至少一只成虫羽化，随后核对了 100 个成虫步。未测这一批的完整寿命。',
   )
+Object.assign(entries.get('thirstSolo'), {
+  question: '低体水时，能否离开果汁盘、找到水并喝下？',
+  observe:
+    '点「全景」看蓝色水盘与两处果汁盘。右栏选「饮食与湿度」，分别看脚、唇瓣和咽部。附近指体心投影距盘边不超过 3 mm 或在盘内，且高度低于 1 mm。',
+  criterion:
+    '分开检查是否足触水、唇触水、真正吞水和体水回升。停在果汁旁不算饮水。看左栏取食量判断有没有从果汁补水。',
+})
 export const guides = entries
 
 const prior = {
@@ -258,6 +266,7 @@ const prior = {
   rivals: '前 10 秒有振翅，未记录到吞食或饮水。',
 }
 export function reference(key, record) {
+  if (outcomes[key]) return outcomes[key]
   if (!record)
     return guides.get(key).reference ?? prior[key] ?? '仅做过开场和短时运行检查。这项行为尚未单独验收。'
   if (key.startsWith('drop')) {
@@ -338,7 +347,22 @@ export function installGuide(presets, pause) {
     if (!a) s = '发育中 · 当前无成虫'
     else if (frame.rails.length || frame.disks.length)
       s = '跳肌 ' + (a.optic?.spikes ?? 0) + ' 次 · 离地 ' + a.air + ' 次'
-    else if (key.startsWith('drop') || key === 'pool' || key === 'fruit' || key.startsWith('screen')) {
+    else if (key.endsWith('Solo')) {
+      const p = a.pose
+      const cup = frame.food.find(
+        (f) => f.stock > 0 && p.z < 1 && Math.hypot(f.x - p.x, f.y - p.y) <= f.r + 3,
+      )
+      const where = a.feedback?.lips?.some(Boolean)
+        ? '唇瓣触水'
+        : a.feedback?.foot
+          ? '足端触水'
+          : cup
+            ? cup.pure
+              ? '水盘附近'
+              : '果汁盘附近'
+            : '离开盘区'
+      s = where + ' · 吞食 ' + a.food.toFixed(2) + ' · 吞水 ' + a.water.toFixed(2) + ' nL'
+    } else if (key.startsWith('drop') || key === 'pool' || key === 'fruit' || key.startsWith('screen')) {
       const fluid = frame.food[0]?.pure
       const n = fluid ? a.water : a.food
       s = (fluid ? '实吞水 ' : '实吞食物 ') + n.toFixed(3) + ' nL'

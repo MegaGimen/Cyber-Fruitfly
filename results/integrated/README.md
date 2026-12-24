@@ -4,6 +4,14 @@
 
 [打开观察室](https://megagimen.github.io/Cyber-Fruitfly/) · [标准与边界](../../ACCEPTANCE.md) · [实验条件](../../integrated/PLAN.md) · [控制器](../../integrated/room.mjs) · [机制依据](../../essay.md#9175-同一具身体里的局部回路)
 
+## 后续复验
+
+**[独处 · 口渴的诊断](THIRST.md)** 采用默认开场与三组其他种子。默认开场在左侧果汁盘附近停留 51.44 秒。60 秒内没有从独立水盘或果汁中取得水。另三个种子喝到了水。关闭果香释放、交换位置、分开触角湿度贡献均为离线诊断。没有把对照条件换到首页。
+
+另有 [6 秒社交、20 秒幼龄翅膀对照](interaction.json)和 [2.5 秒接触与气味传播](contact.json)。三蝇 A 至 D 的首只雄蝇都出现翅缘或足端接触。双雄自然体表与去除 cVA 时，首只雄蝇 DA1 受器累计放电分别为 2,913 和 0 次，相应投射神经元为 246 和 0 次。雌雄组普通条件与雌体增加 cVA 后分别为 0 和 2,919 次，投射神经元为 0 和 254 次。所跟踪的 pC1 群在这些对照中均未放电。无社交图时字段记为 null。这里仅有相同程序下的短时记录，不能推论完整交配、长期竞争或成熟机制已通过。
+
+下方保留最初的短窗。新增社交、翅膀及接触条件按已验证的起始帧散列核对，缺水默认开场另有逐秒位置和摄入复核。振翅阈值沿用界面模型量大于 0.2 的计步。接触类中 wingContacts 和 feet 分别为存在翅缘和足部接触的帧数。详见[全部场景的实际读数和边界](SCENES.md)。
+
 ## 直接观察到的行为
 
 在 51 个初态中安装相同的控制器。低储能开阔地在 0.65 秒确认离地，10.53 秒触地，18.49 秒再次确认离地。饱足开阔地前 20 秒未离地。这是单对照样本。各自的初态、时间、运动事件和实际液量见 [initial.json](initial.json)。成虫每帧 10 ms，发育快进按记录中的 ms 列计算。12 帧的初态只检验能否运行。
@@ -62,4 +70,8 @@ node --expose-gc integrated/controls.mjs --check
 node --expose-gc integrated/living.mjs --check
 node --expose-gc integrated/conditioning.mjs --check
 node --expose-gc integrated/development.mjs --check
+node --expose-gc integrated/coverage.mjs interaction --check
+node --expose-gc integrated/coverage.mjs contact --check
+node integrated/outcomes.mjs --check
+node integrated/catalog.mjs --check
 ```

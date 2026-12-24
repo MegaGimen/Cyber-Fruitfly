@@ -12,7 +12,7 @@ function boot() {
   const html = readFileSync(new URL('../docs/index.html', import.meta.url), 'utf8')
   assert.equal(createHash('sha256').update(html).digest('hex'), evidence.html, '浏览器验收页版本不一致')
   assert.equal(evidence.scenes.errors.length, 0)
-  assert.deepEqual(evidence.scenes.evidence.map(r=>r[0]).sort(), records.map(r=>r.key).sort())
+  assert.deepEqual(evidence.scenes.evidence.map((r) => r[0]).sort(), records.map((r) => r.key).sort())
   const db = JSON.parse(html.split('<script>window.assets=')[1].split('</script>')[0])
   assert.ok(db.integrated && db.drops && !db.central)
   const js = gunzipSync(Buffer.from(db.worker, 'base64')).toString()
@@ -66,6 +66,37 @@ async function ensureGraph() {
   globalThis.postMessage = old
   assert.equal(count, 16)
   loaded = true
+}
+// Reproduce the exact default thirsty run from the shipped worker. Compare
+// physical observations independently of the UI guide text.
+if (process.argv.includes('--solo')) {
+  const [ref] = JSON.parse(readFileSync(new URL('../results/integrated/solo-default.json', import.meta.url)))
+  assert.equal(ref.key, 'thirstSolo')
+  epoch++
+  let v = send({ reset: ref.key })
+  const bins = [0, 0, 0]
+  for (let step = 1; step <= 6000; step++) {
+    v = send({ step: 1 })
+    const f = v.frame,
+      a = f.flies[0]
+    assert.equal(f.ms, step * 10)
+    f.food.forEach((p, i) => {
+      if (Math.hypot(p.x - a.pose.x, p.y - a.pose.y) <= p.r + 3 && a.pose.z < 1) bins[i] += 10
+    })
+    if (step % 100 === 0) {
+      const s = ref.seconds[step / 100 - 1]
+      assert.deepEqual(
+        [a.pose.x, a.pose.y, a.pose.z, a.body[1], a.food, a.water],
+        [s.x, s.y, s.z, s.bodyWater, s.food, s.water],
+      )
+    }
+  }
+  assert.deepEqual(
+    bins,
+    ref.sites.map((q) => q.nearMs),
+  )
+  console.log('thirstSolo 6000 steps, 60 samples and dish occupancy matched', bins)
+  process.exit(0)
 }
 let total = 0
 for (const ref of records) {

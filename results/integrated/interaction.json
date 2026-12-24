@@ -1,0 +1,426 @@
+[
+  {
+    "key": "orchard",
+    "n": 600,
+    "rows": [
+      {
+        "id": 1,
+        "sex": "M",
+        "initialWing": 1,
+        "first": {
+          "wing": 220,
+          "foot": 220,
+          "song": 360
+        },
+        "song": 99,
+        "wingContacts": 55,
+        "feet": 10,
+        "pressure": 0,
+        "da1": 0,
+        "pn": 0,
+        "pc1": 0,
+        "food": 0,
+        "water": 0,
+        "air": 0,
+        "repeat": 0,
+        "wingRatio": 1
+      },
+      {
+        "id": 2,
+        "sex": "F",
+        "initialWing": 1,
+        "first": {
+          "wing": 180,
+          "foot": 320
+        },
+        "song": 0,
+        "wingContacts": 49,
+        "feet": 25,
+        "pressure": 0,
+        "da1": null,
+        "pn": null,
+        "pc1": null,
+        "food": 0,
+        "water": 0,
+        "air": 0,
+        "repeat": 0,
+        "wingRatio": 1
+      }
+    ],
+    "hash": "0b76bd12d7d4c3b2ef8f0db4a737818beddcf70f971ff47057050be6bfbb0e8b"
+  },
+  {
+    "key": "hungry",
+    "n": 600,
+    "rows": [
+      {
+        "id": 1,
+        "sex": "M",
+        "initialWing": 1,
+        "first": {
+          "wing": 190,
+          "foot": 190,
+          "food": 3600
+        },
+        "song": 0,
+        "wingContacts": 40,
+        "feet": 9,
+        "pressure": 0,
+        "da1": 0,
+        "pn": 0,
+        "pc1": 0,
+        "food": 15.573008498806688,
+        "water": 0,
+        "air": 0,
+        "repeat": 0,
+        "wingRatio": 1
+      },
+      {
+        "id": 2,
+        "sex": "F",
+        "initialWing": 1,
+        "first": {
+          "wing": 180,
+          "foot": 400
+        },
+        "song": 0,
+        "wingContacts": 42,
+        "feet": 24,
+        "pressure": 0,
+        "da1": null,
+        "pn": null,
+        "pc1": null,
+        "food": 0,
+        "water": 0,
+        "air": 0,
+        "repeat": 0,
+        "wingRatio": 1
+      }
+    ],
+    "hash": "91e83e6779466464dd52776872a703e20e6823cb22f74c2da268cadc65ba25fa"
+  },
+  {
+    "key": "youngM",
+    "n": 600,
+    "rows": [
+      {
+        "id": 1,
+        "sex": "M",
+        "initialWing": 1,
+        "first": {
+          "wing": 220,
+          "foot": 220
+        },
+        "song": 0,
+        "wingContacts": 24,
+        "feet": 20,
+        "pressure": 0,
+        "da1": 0,
+        "pn": 0,
+        "pc1": 0,
+        "food": 0,
+        "water": 0,
+        "air": 0,
+        "repeat": 0,
+        "wingRatio": 1
+      },
+      {
+        "id": 2,
+        "sex": "F",
+        "initialWing": 1,
+        "first": {
+          "wing": 180
+        },
+        "song": 0,
+        "wingContacts": 27,
+        "feet": 0,
+        "pressure": 0,
+        "da1": null,
+        "pn": null,
+        "pc1": null,
+        "food": 0,
+        "water": 0,
+        "air": 0,
+        "repeat": 0,
+        "wingRatio": 1
+      }
+    ],
+    "hash": "dfd8c0be23e3c0df859da716e9c716e2a5e82f49e425a5f91e1059f6d5d78f59"
+  },
+  {
+    "key": "youngF",
+    "n": 600,
+    "rows": [
+      {
+        "id": 1,
+        "sex": "M",
+        "initialWing": 1,
+        "first": {
+          "wing": 220,
+          "foot": 220,
+          "song": 360
+        },
+        "song": 98,
+        "wingContacts": 75,
+        "feet": 12,
+        "pressure": 0,
+        "da1": 0,
+        "pn": 0,
+        "pc1": 0,
+        "food": 0,
+        "water": 0,
+        "air": 0,
+        "repeat": 0,
+        "wingRatio": 1
+      },
+      {
+        "id": 2,
+        "sex": "F",
+        "initialWing": 1,
+        "first": {
+          "wing": 180,
+          "foot": 320
+        },
+        "song": 0,
+        "wingContacts": 64,
+        "feet": 44,
+        "pressure": 0,
+        "da1": null,
+        "pn": null,
+        "pc1": null,
+        "food": 0,
+        "water": 0,
+        "air": 0,
+        "repeat": 0,
+        "wingRatio": 1
+      }
+    ],
+    "hash": "0e6ec50f1997f1d1f22ecae192e0b6f468e6461ad6379ccb7a92bbe5246fe9d0"
+  },
+  {
+    "key": "trio",
+    "n": 600,
+    "rows": [
+      {
+        "id": 1,
+        "sex": "M",
+        "initialWing": 1,
+        "first": {
+          "wing": 230,
+          "foot": 230,
+          "song": 240
+        },
+        "song": 440,
+        "wingContacts": 19,
+        "feet": 19,
+        "pressure": 0,
+        "da1": 8351,
+        "pn": 565,
+        "pc1": 0,
+        "food": 0,
+        "water": 0,
+        "air": 0,
+        "repeat": 0,
+        "wingRatio": 1
+      },
+      {
+        "id": 2,
+        "sex": "M",
+        "initialWing": 1,
+        "first": {
+          "wing": 190,
+          "foot": 190,
+          "song": 240
+        },
+        "song": 428,
+        "wingContacts": 48,
+        "feet": 18,
+        "pressure": 0,
+        "da1": 8434,
+        "pn": 559,
+        "pc1": 0,
+        "food": 0,
+        "water": 0,
+        "air": 0,
+        "repeat": 0,
+        "wingRatio": 1
+      },
+      {
+        "id": 3,
+        "sex": "F",
+        "initialWing": 1,
+        "first": {
+          "wing": 510,
+          "foot": 510
+        },
+        "song": 0,
+        "wingContacts": 45,
+        "feet": 28,
+        "pressure": 0,
+        "da1": null,
+        "pn": null,
+        "pc1": null,
+        "food": 0,
+        "water": 0,
+        "air": 0,
+        "repeat": 0,
+        "wingRatio": 1
+      }
+    ],
+    "hash": "bbc5b0cc3f0fd1179b384c0997a49f367c7319a04ab644a8d0b8188057bc8792"
+  },
+  {
+    "key": "familiar",
+    "n": 600,
+    "rows": [
+      {
+        "id": 1,
+        "sex": "M",
+        "initialWing": 1,
+        "first": {
+          "wing": 1700,
+          "foot": 2480,
+          "song": 2980
+        },
+        "song": 26,
+        "wingContacts": 16,
+        "feet": 13,
+        "pressure": 0,
+        "da1": 9662,
+        "pn": 885,
+        "pc1": 0,
+        "food": 0,
+        "water": 0,
+        "air": 0,
+        "repeat": 0,
+        "wingRatio": 1
+      },
+      {
+        "id": 2,
+        "sex": "M",
+        "initialWing": 1,
+        "first": {
+          "wing": 1640,
+          "foot": 1640,
+          "song": 2920
+        },
+        "song": 35,
+        "wingContacts": 15,
+        "feet": 13,
+        "pressure": 0,
+        "da1": 9907,
+        "pn": 934,
+        "pc1": 0,
+        "food": 0,
+        "water": 0,
+        "air": 0,
+        "repeat": 0,
+        "wingRatio": 1
+      }
+    ],
+    "hash": "df77ae6ae66a5db6323d2706a0443f90a09fd3ba66d00c7c66c1d93358a4c513"
+  },
+  {
+    "key": "rivals",
+    "n": 600,
+    "rows": [
+      {
+        "id": 1,
+        "sex": "M",
+        "initialWing": 1,
+        "first": {
+          "wing": 1700,
+          "foot": 2480,
+          "song": 2980
+        },
+        "song": 26,
+        "wingContacts": 16,
+        "feet": 13,
+        "pressure": 0,
+        "da1": 9662,
+        "pn": 885,
+        "pc1": 0,
+        "food": 0,
+        "water": 0,
+        "air": 0,
+        "repeat": 0,
+        "wingRatio": 1
+      },
+      {
+        "id": 2,
+        "sex": "M",
+        "initialWing": 1,
+        "first": {
+          "wing": 1640,
+          "foot": 1640,
+          "song": 2920
+        },
+        "song": 35,
+        "wingContacts": 15,
+        "feet": 13,
+        "pressure": 0,
+        "da1": 9907,
+        "pn": 934,
+        "pc1": 0,
+        "food": 0,
+        "water": 0,
+        "air": 0,
+        "repeat": 0,
+        "wingRatio": 1
+      }
+    ],
+    "hash": "df77ae6ae66a5db6323d2706a0443f90a09fd3ba66d00c7c66c1d93358a4c513"
+  },
+  {
+    "key": "unfold",
+    "n": 2000,
+    "rows": [
+      {
+        "id": 1,
+        "sex": "M",
+        "initialWing": 0.7108210222,
+        "first": {},
+        "song": 0,
+        "wingContacts": 0,
+        "feet": 0,
+        "pressure": 0,
+        "da1": null,
+        "pn": null,
+        "pc1": null,
+        "food": 0,
+        "water": 0,
+        "air": 0,
+        "repeat": 0,
+        "wingRatio": 0.8097725584999405
+      }
+    ],
+    "hash": "d731fa64c4e81acae4c3481f72ec6fbe2eb9ae9294de03f97eaf395681a45b93"
+  },
+  {
+    "key": "open",
+    "n": 2000,
+    "rows": [
+      {
+        "id": 1,
+        "sex": "M",
+        "initialWing": 1,
+        "first": {
+          "air": 650
+        },
+        "song": 0,
+        "wingContacts": 0,
+        "feet": 0,
+        "pressure": 0,
+        "da1": null,
+        "pn": null,
+        "pc1": null,
+        "food": 0,
+        "water": 0,
+        "air": 2,
+        "repeat": 1,
+        "wingRatio": 1
+      }
+    ],
+    "hash": "a7f1250e99c4872f42947cc3e236d26e69bd7c62b7843ab042faa1187de890ff"
+  }
+]

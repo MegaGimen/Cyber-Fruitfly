@@ -25,6 +25,9 @@ async (page) => {
       const q = (id) => document.getElementById(id)
       return (
         q('guideOpen').clientWidth > 0 &&
+        !q('guidePrior').textContent.includes('仅做过开场') &&
+        (q('scene').value !== 'thirstSolo' ||
+          (q('guidePrior').textContent.includes('51.44') && q('guideLive').textContent.includes('吞水'))) &&
         ['guideQuestion', 'guideRead', 'guideRule', 'guidePrior'].every((k) => q(k).textContent.length > 0) &&
         q('guideTitle').textContent === q('scene').selectedOptions[0].textContent &&
         q('guideCompare').childElementCount > 0
