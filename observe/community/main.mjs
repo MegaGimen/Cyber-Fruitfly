@@ -1,3 +1,4 @@
+import { installGuide } from './guide.mjs'
 import { updateAtlas } from './atlas.mjs'
 import { readBlock } from './graph_bytes.mjs'
 import { unpack } from '../unpack.mjs'
@@ -236,6 +237,7 @@ async function transferGraph() {
   ])
   loaded = true
 }
+let guide
 async function reset() {
   msg({ active: false })
   epoch++
@@ -247,11 +249,13 @@ async function reset() {
   text('badge', '')
   text('brood', '')
   $('start').disabled = true
-  setCamera(false)
+  guide?.reset()
+  setCamera(!!guide && $('scene').value.startsWith('ball'))
   link.searchParams.set('scene', $('scene').value)
   if (location.protocol !== 'file:') history.replaceState(null, '', link)
   const startEpoch = epoch
   const cfg = presets.find(([id]) => id === $('scene').value)[2]
+  if (assets.integrated) stage.rail(cfg.rails?.[0])
   if (!loaded && (assets.central || cfg.flies.length + (cfg.brood?.length ?? 0) > 1)) {
     text('state', '载入神经连接')
     try {
@@ -272,6 +276,7 @@ function show() {
   const { frame: f, active, cursor, end, first } = series
   selected = Math.min(selected, Math.max(0, f.flies.length - 1))
   const a = f.flies[selected]
+  guide?.update(f, a)
   if (
     $('fly').options.length !== f.flies.length ||
     $('fly').dataset.scene !== f.flies.map((z) => z.pose.sex).join('')
@@ -505,7 +510,16 @@ async function init() {
             : id.startsWith('scent')
               ? scents
               : $('scene')
-    group.append(new Option(id === 'deposited' ? '留存受精卵 · 分养' : name, id))
+    group.append(
+      new Option(
+        id === 'deposited'
+          ? '留存受精卵 · 分养'
+          : assets.integrated
+            ? name.replace('外轨球', '箱外黑球')
+            : name,
+        id,
+      ),
+    )
   }
   $('scene').append(visionGroup, solo, scents, trials)
   if (presets.some(([id]) => id === link.searchParams.get('scene')))
@@ -585,7 +599,7 @@ async function init() {
   }
   document.addEventListener('visibilitychange', () => msg({ visible: !document.hidden }))
   document.addEventListener('keydown', (e) => {
-    if (e.target.tagName === 'SELECT' || $('notes').open || $('log').open) return
+    if ($('sceneGuide').open || e.target.tagName === 'SELECT' || $('notes').open || $('log').open) return
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
       e.preventDefault()
       $(e.key === 'ArrowLeft' ? 'prev' : 'next').click()
@@ -595,6 +609,7 @@ async function init() {
       $('start').click()
     }
   })
+  if (assets.integrated) guide = installGuide(presets, () => msg({ active: false }))
   reset()
 }
 $('help').onclick = () => {

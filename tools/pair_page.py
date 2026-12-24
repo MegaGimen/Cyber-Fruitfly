@@ -65,6 +65,20 @@ if central:
     view["central"] = True
 if integrated:
     view["integrated"] = True
+    # Only the page reads these summaries. The worker is already sealed.
+    results = repo / "results/integrated"
+    odor = {q["key"]: q["turns"] for q in json.loads((results / "orbit.json").read_text())}
+    view["guide"] = {}
+    for q in json.loads((results / "guide-trials.json").read_text()):
+        key = q["key"]
+        view["guide"][key] = (
+            dict(lip=q["first"].get("lip"), sip=q["first"].get("swallow"),
+                 amount=q["account"]["subjects"][0]["swallowed"],
+                 orbit=q["orbitTurns"], off=odor.get(key))
+            if key.startswith("drop")
+            else dict(lc4=q["peaks"]["lc4"], lplc=q["peaks"]["lplc"],
+                      spikes=q["spikes"], air=q["air"], flight=q["first"].get("flight"))
+        )
 view["worker"] = worker
 del base, assets
 license = "\n".join(

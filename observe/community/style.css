@@ -733,3 +733,21 @@ body.minimal #mapbox {
   .atlasKey{padding:4px;flex-wrap:wrap}
   .atlasKey span:before{margin-right:2px;width:5px;height:5px}
 }
+#guideBar:not([hidden]){display:flex;align-items:center;justify-content:center;gap:24px;flex:none;background:#edf5ef;border-bottom:1px solid #bbd2c5;padding:5px 16px;color:#1c4c40;font-size:13px}
+#guideOpen{display:flex;justify-content:center;align-items:center;gap:14px;background:none;border:0;color:inherit;font:inherit;padding:4px 0;text-align:left}
+.guideAction{color:#066745;font-weight:650;white-space:nowrap}
+#guideOpen:hover .guideAction{text-decoration:underline}
+#guideLive{font-size:12px;padding-left:20px;border-left:1px solid #bad2c5;font-variant-numeric:tabular-nums;white-space:nowrap}
+#sceneGuide h3{font-size:19px;margin:18px 0 4px;line-height:1.5}
+#sceneGuide h4{font-size:13px;color:#15664f;margin:16px 0 3px}
+#sceneGuide p{margin:0;font-size:14px}
+#sceneGuide section{background:#eff5f0;padding:12px 14px;border-radius:10px;margin-top:16px}
+#sceneGuide section h4{margin-top:0}
+#guideCompare{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+#guideCompare button{font-size:12px;padding:7px}
+@media(max-width:740px){
+ #guideBar:not([hidden]){font-size:12px;padding:3px 10px}
+ #guideOpen{width:100%;justify-content:space-between;gap:5px}
+ #guideLive{display:none}
+ #sceneGuide{padding:16px}
+}

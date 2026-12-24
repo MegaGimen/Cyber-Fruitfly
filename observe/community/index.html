@@ -6,6 +6,16 @@
 <label class="choose"><span>场景</span><select id="scene" aria-label="场景" disabled></select></label>
 <div class="links"><a href="https://github.com/MegaGimen/Cyber-Fruitfly/blob/main/results/unified/perception/README.md" target="_blank" rel="noopener">实验记录</a><button id="events">事件</button><button id="help">说明</button></div>
 </header>
+<div id="guideBar" hidden>
+<button id="guideOpen" aria-haspopup="dialog"><span id="guideQuestion"></span><span class="guideAction">怎么看 ›</span></button>
+<span id="guideLive"></span></div>
+<dialog id="sceneGuide" aria-labelledby="guideTitle">
+<div class="heading"><h2 id="guideTitle"></h2><button id="guideClose">关闭</button></div>
+<h3 id="guideAim"></h3><p id="guideRead"></p>
+<h4>怎样判定</h4><p id="guideRule"></p>
+<section><h4>同一初态的历史记录</h4><p id="guidePrior"></p></section>
+<h4>切换对照场景 · 将从头开始</h4><div id="guideCompare"></div>
+</dialog>
 <main>
 <canvas id="world" aria-label="实时观察室，可拖动旋转、滚轮或双指缩放"></canvas>
 <div id="top"><span class="dot"></span><span id="state" role="status">正在加载</span><span id="climate"></span></div>

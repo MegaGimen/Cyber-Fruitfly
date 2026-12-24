@@ -47,6 +47,7 @@ export function viewer(canvas, assets, mesh, lod) {
     scene.add(sky, sun)
     surface(scene)
   }
+  let track, trackLine
   let frame,
     index = 0,
     angle = -0.25,
@@ -76,10 +77,31 @@ export function viewer(canvas, assets, mesh, lod) {
     const azimuth = close ? angle + chosen.yaw : angle
     const mobile = width < 760
     const railView = wide && frame.rails.length > 0
+    // Keep the near end of the chamber and the entire external track
+    // between the two telemetry panels. This never changes the optical input.
+    const rig = railView && track
+    const freeWidth = width - (width > 855 ? 442 : width > 530 ? 306 : 18)
+    const low = rig ? min(track.minX, chosen?.x ?? 0) : 0
+    const high = rig ? max(track.maxX, chosen?.x ?? 0) : 0
     const radius = close ? 3.35 : wide ? (railView ? 207 : 116) : chosen ? 17 : 45
-    const k = scale * min(width / radius, height / (close ? 2.55 : wide ? 85 : chosen ? 12 : 32))
-    const x = wide ? (railView ? 20 : 0) : (chosen?.x ?? 0) + (close ? 0.65 * cos(chosen.yaw) : 0),
-      y = wide ? 0 : (chosen?.y ?? 0) + (close ? 0.65 * sin(chosen.yaw) : 0),
+    const k =
+      scale *
+      min(
+        rig ? freeWidth / (high - low + 26) : width / radius,
+        height / (close ? 2.55 : wide ? (rig ? 68 : 85) : chosen ? 12 : 32),
+      )
+    const x = wide
+        ? rig
+          ? (low + high) / 2
+          : railView
+            ? 20
+            : 0
+        : (chosen?.x ?? 0) + (close ? 0.65 * cos(chosen.yaw) : 0),
+      y = wide
+        ? rig
+          ? (track.y + (chosen?.y ?? 0)) / 2
+          : 0
+        : (chosen?.y ?? 0) + (close ? 0.65 * sin(chosen.yaw) : 0),
       z = wide ? 6 : (chosen?.z ?? 0) + (close ? 0.74 : chosen ? 1.3 : 0)
     const fade = frame.light === 0
     if (!gl) {
@@ -94,6 +116,12 @@ export function viewer(canvas, assets, mesh, lod) {
       c.lineWidth = 1 / k
       c.strokeStyle = '#8ea69e'
       c.strokeRect(-52, -32, 104, 64)
+      if (rig) {
+        c.beginPath()
+        c.moveTo(track.minX, track.y)
+        c.lineTo(track.maxX, track.y)
+        c.stroke()
+      }
       for (const q of frame.rails) {
         c.fillStyle = '#283947'
         c.beginPath()
@@ -202,6 +230,7 @@ export function viewer(canvas, assets, mesh, lod) {
     sun.intensity = fade ? 0.42 : 1.95
     scene.background.setHex(fade ? 0x2e4754 : 0xe6ede6)
     for (const p of [...drops, ...walls, ...immature, ...spheres]) p.visible = false
+    if (trackLine) trackLine.visible = !!rig
     frame.rails.forEach((p, i) => {
       if (!spheres[i]) spheres[i] = add(new T.SphereGeometry(1, 32, 20), 0x26313d, { roughness: 0.52 })
       const marker = spheres[i]
@@ -379,6 +408,29 @@ export function viewer(canvas, assets, mesh, lod) {
   }
   return {
     gl: !!gl,
+    rail(r) {
+      track = r
+      if (!gl) return
+      if (trackLine) {
+        scene.remove(trackLine)
+        trackLine.geometry.dispose()
+        trackLine.material.dispose()
+        trackLine = null
+      }
+      if (!r) return
+      const pts = [r.minX, r.maxX].flatMap((x) => [
+        new T.Vector3(x, r.y - 1, r.z),
+        new T.Vector3(x, r.y + 1, r.z),
+        new T.Vector3(x, r.y, r.z),
+      ])
+      // A thin line with two end stops, drawn only in the overview.
+      const path = [pts[0], pts[1], pts[2], pts[5], pts[3], pts[4]]
+      trackLine = new T.Line(
+        new T.BufferGeometry().setFromPoints(path),
+        new T.LineBasicMaterial({ color: 0x64857a }),
+      )
+      scene.add(trackLine)
+    },
     zoom,
     draw(f, i) {
       frame = f

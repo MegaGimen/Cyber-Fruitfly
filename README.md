@@ -1,5 +1,7 @@
 # Cyber-Fruitfly · 数字果蝇观察室
 
+[场景怎么看与怎样验收](results/integrated/GUIDE.md)　场景下方点「怎么看」可暂停，查看判据、同初态记录和对照组。
+
 [进入观察室](https://megagimen.github.io/Cyber-Fruitfly/) · [复眼与起跳](https://megagimen.github.io/Cyber-Fruitfly/?scene=loomLeft) · [口渴独处](https://megagimen.github.io/Cyber-Fruitfly/?scene=thirstSolo) · [有同伴的缺水雄蝇](https://megagimen.github.io/Cyber-Fruitfly/?scene=thirst)
 
 **新版首页使用统一控制器。** 默认打开「墙后的果实」。选好场景按「启动」，左边看激素和身体，右边选「感觉与运动」比较减速、后退、左右转向和伸吻。切到「甜味神经空间图」可点选当前放电细胞。左右键按 10 ms 查看成虫活动。首个多体场景按需加载社交回路，计算速度随机器而变。
