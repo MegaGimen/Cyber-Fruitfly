@@ -1961,6 +1961,21 @@ TyrR* = σ(9 × (0.85 × AKHR + 0.35 × DM1 + 0.60 × 味觉 − 0.81 × 酪胺�
 
 **隔离候选实测结果**（[candidate_core.json](results/thirst_circuit/candidate_core.json)、[candidate_cuts.json](results/thirst_circuit/candidate_cuts.json)、[candidate_holdout.json](results/thirst_circuit/candidate_holdout.json)）：通过旁路泄露测试与复接测试（均逐位一致）。`orchardSolo`（60 s）为 `0 / 0 nL`、`mn9 = 0`；`hungrySolo`（60 s）摄入 `199.71 nL` 果汁；`pool`（20 s）饮纯水 `75.66 nL`，且在 10 s 断路对照中切断 `ppk28`、`Clavicle`、`Usnea`、`Roundup` 均使饮水量归零并在 `3.32–3.35 s` 离开；`thirstSolo_noSugar`（0 mM）饮下 `189.18 nL` 证实低渗 `ppk28` 选择性；蔗糖浓度扫描在 `0/50/100 mM` 实吞 `151.33/151.34/122.96 nL`，在 `300/700/1000 mM` 全为 `0 nL`；3×3 饥渴矩阵在 `e=0.58` 呈现饱水进食（`125.39 nL`）而缺水/轻渴抑制（`0 nL`）。冻结后 10 个全新留出种子（60 s）全部离开左侧 700 mM 果汁盘（停留 `0–10.76 s`，基线 `51.44 s`），其中 3/10 在 60 s 内找到并饮下纯水（`10007`: `102.94 nL`、`42923`: `57.06 nL`、`61333`: `35.23 nL`），7/10 如实记录为 60 s 内未碰水盘。
 
+> 注：9.176 节记录的阶段 1 快照（`3e00dce`）未通过独立验收（`audit-thirst/`），其中左盘实际浓度为 **1000 mM** 而非 700 mM，且零糖实验运行时 `sweetness` 仍为 1。以下 9.177 节记录完整修复与复验结果。
+
+### 9.177 独立验收修复、非反转湿度适应与视觉转向整合
+
+按独立验收标准 A–E 建立自动化套件 [audit/](audit/) 并在 `fa674a0` 完整复现全部 7 项阶段-1 反例（[stage1_snapshot.json](results/audit/stage1_snapshot.json)：`passed=15 / failed=7`）后，逐项完成根因修复与整合：
+
+1. **Priority 1 纯突触因果修复（`a189987`）**：撤除绕过 `LB3a` 突触的 `waterClav`/`water89` 直送项、全局 `sugarMod`/`waterMod` 覆盖、`+0.55*mn9`/`+0.6*mn9` 肌肉耦合及 `activeFeeding` 改名变量；按真实左右侧分离 `MN6+MN7` 唇瓣池；全网中继与运动神经元改用统一阈值化率方程并做 4× 子步积分（`τ_m = 10 ms` 感觉/运动，`12 ms` 中继）。在保留原 `g.inSum` 归一化分母下，单纯依赖 `ISN → GNG094(−1) → GNG228/DNge173/GNG108` 的解剖去抑制即产生纯水饮用，`audit/lesions.mjs` 全部 **7/7** 因果归零/复接一致，`dropSip` 由 `0.00 nL` 恢复至 **`0.45 nL`**；同时修复 `habitat/world.mjs` 中 `target()` 忽略 `options.sweetness` 的缺陷（`audit/zero_sugar.mjs` 2/2 通过）。
+2. **Priority 2 饱和与适应斜率修正（`b2c3c8c` → `a4ede24`）**：诊断出两项退化根因——（a）`HygroSubcircuit` 原 `tanh(2.4 * cur/denom)` 将 `DNa02` 顶至饱和区（`0.89–0.91`），压扁双侧差分并破坏饱水避湿极性；降至 `1.15` 并按 Chu 2024 调整 `IR8a`/`IR68a`/`IR40a` 平衡（`hygroScale = 220`）后恢复线性区间（`0.10–0.40`）；（b）`OralSubcircuit` 中 `BiT`（`PRW004`）门控改为 `1 - 1.15 * bitVal` 仅作用于糖味感受器终端（`LgAG2`/`LB3b`/`LB3c`），杜绝口渴态暴饮 1000 mM 果汁。首轮留出 `bea1e3b` 进一步暴露单侧适应系数 `k = 0.75` 在稳态下反转双侧对比（解析条件需 `k < 0.473`）；调整为 `k = 0.35` 后单元测试精确对称（`+0.02001` vs `-0.02002`，饱水避湿 `-0.04397`，断路均为 `0`）。`a4ede24` 通过 **22/22** 严格验收（[phase4_p1p2_fixed.json](results/audit/phase4_p1p2_fixed.json)：默认 `4119` 由 `51.44 s / 0 nL` 转为 **`0.00 s / 156.56 nL`**，10 颗开发种子 `9/10`、`151.454 nL`、`degraded=0`）；提交后全新 10 颗未见留出 `e43257c`（[phase4_holdout.json](results/audit/phase4_holdout.json)）录得 `7/10` / `112.545 nL`、`104729`/`301037` 含 `boxes` 完整镜像饮水 `102.93`/`189.93 nL`，蔗糖扫描呈 `0 mM`（`88.06 nL`）、`50 mM`（`143.76 nL`）饮用而 `100–1000 mM` 全零的 `ppk28` 响应。
+3. **Priority 3 视觉避障转向与 Priority 4 同版核查（`3b20c5c`、`b2a38ec`、`0e73ed6`）**：在转向求和窗口内接入真实 MaleCNS `VisualDrive`（`LT51/LC33/LLPC1 → DNa01/DNa02`）并置零 `s.wallL/R/front`（飞翔前恢复），[visual_steering.mjs](audit/visual_steering.mjs) **18/18** 通过（`cutDNa02` 因并行 `DNa01` 仅减半，`cutDNa01DNa02` 归零，墙差扰动逐位无泄露）；联测 `run_all.mjs` 为 **21/22**（10 颗开发种子 `7/10`、`97.087 nL`、`degraded=2`）。同版 `priority4_audit.mjs` **6/6** 通过（51/51 启动、MB 可塑性、ER5 睡眠、产卵+羽化继承全部回路、社会场景守恒）。已打包为 `docs/index.html`（`0e73ed6`）并通过 Worker 与无头 Chromium 验证。
+
+**参数来源分类**：
+- *直接实测/解剖事实*：MaleCNS v1.0 神经元身份、有向突触数、预测递质符号、`somaSide`、`MN6`/`MN7` 左右分池及 `ISN`/`GNG094`/`GNG228`/`DNge173`/`GNG108` 拓扑。
+- *论文约束下的生理假设*：`ppk28` 低渗 Hill 曲线（`K_osm = 0.08 M`）、拉乌尔水活度 `55.5/(55.5+M)`、4× 子步膜时间常数（`10–12 ms`）、统一激活曲线（阈值 `0.04`、斜率 `4.2`）、非反转湿度适应（`τ = 4.0 s, k = 0.35`）、`hygroScale = 220` 与 `InR`/`BiT` 终端门控。
+- *尚无充分依据或未替换项*：足部水味 GRN 雄性身份；`P1`/`rest`/`grooming`/`songMotor`/`mate`/`ovi` 标量门控、`advance`/`brake`/`landing` 优先级合成、攻击下游运动回路及 273 组预计算步态查找表。
+
 ## 10. 如何复查
 
 [0.4 全部场景和断路试验](results/world/)包含每次试验的种子、时长、外部暗影时刻、气候、运动、实际摄入和脉冲统计。相同输入的试验共用初态。命令 `npm run test:world` 核对已保存结果，`npm run research:world` 从头计算。代码、数据来源、单位和全图符号约定见[关节观察室方法](observe/WORLD.md)。

@@ -4,6 +4,16 @@
 
 首页统一采用局部回路、真实接触数和生理近似。以下分项沿用各自的历史试验范围。全图问题保留为独立研究。
 
+## 2026-12-24 真实局部神经回路替换进展（Priority 1–4 同版验收，代码 `0e73ed6`）
+
+在保持 `IntegratedRoom`（`fec83df`）作为可复现对照基线的前提下，已将经过独立验收套件核查的 MaleCNS 局部回路整合进统一观察室 Worker（[integrated-worker.mjs](observe/community/integrated-worker.mjs) → [docs/index.html](docs/index.html)）：
+
+- **Priority 1（饮食与饮水，已通过严格断路验收）**：移除 `waterClav`/`water89`、`sugarMod`/`waterMod`、`+0.55*mn9`/`+0.6*mn9` 与 `activeFeeding`，分离左右 `MN6+MN7` 唇瓣池，采用统一膜动力学方程与 4× 子步积分（`τ_m=10–12 ms`）经真实 `ISN → GNG094(−1)` 去抑制与 `LB3a → GNG228 → DNge173 → GNG108 → MN9/4/6` 传播。`audit/lesions.mjs` **7/7** 通过（`control=34.636 nL`，切断 `LB3a` 全部 240 条输出/`noDirect`/`noClavicle`/`noRoundup`/`noLab_MN6_MN7`/`onlyMN9` 均归零，复接逐帧 SHA-256 一致），`dropSip` 恢复至 **`0.45 nL`**（基线 `0.41 nL`），`dropHalf=3.30 nL`，`hungrySolo=85.30 nL`，`orchardSolo=0/0`，`zero_sugar` **2/2** 通过（修复了 `habitat/world.mjs` 忽略 `options.sweetness` 的错误）。
+- **Priority 2（湿度导向与探索，已通过 22/22 零退化验收与未见留出）**：修正 `HygroSubcircuit` 饱和增益（`2.4 → 1.15`）及非反转单侧适应斜率（`0.75 → 0.35`）。`a4ede24`（[phase4_p1p2_fixed.json](results/audit/phase4_p1p2_fixed.json)）达成 **`22/22`**（默认 `4119` 由 `51.44 s / 0 nL` 转为 **`0.00 s / 156.56 nL`**；10 颗开发种子旧 `9/10` / `123.228 nL` vs 新 **`9/10` / `151.454 nL` / `degraded=0`**）。提交后全新 10 颗未见留出（`e43257c`，[phase4_holdout.json](results/audit/phase4_holdout.json)）：`hygro_unit` **5/5** 对称（`+0.02001` vs `-0.02002`，饱水避湿 `-0.04397`）；未见种子旧 `10/10`（`120.393 nL`）vs 新 `7/10`（`112.545 nL`，`9/10` 未进左盘）；含 `boxes` 完整镜像 `104729=102.93 nL`、`301037=189.93 nL`、`4119=0 nL`；蔗糖浓度扫描呈现 `0 mM`（`88.06 nL`）、`50 mM`（`143.76 nL`）饮用而 `100–1000 mM` 归零的 `ppk28` 低渗响应。
+- **Priority 3（视觉避障转向 `VisualDrive`）**：`3b20c5c` 在 `controller.mjs` 转向求和窗口内用真实 MaleCNS `LT51/LC33/LLPC1 → DNa01/DNa02` 替换静态 `wallR − wallL` / `avoid`（飞翔阶段前完整恢复墙面读数）。`audit/visual_steering.mjs` **18/18** 通过（[phase4_p3_visual.json](results/audit/phase4_p3_visual.json)）；联测 `run_all.mjs` 为 **21/22**（[phase4_p1p2p3.json](results/audit/phase4_p1p2p3.json)，10 颗开发种子为 `7/10` / `97.087 nL` / `degraded=2`，默认 `4119` 左盘 `51.44 s → 10.25 s`）。
+- **Priority 4 与统一观察室**：`b2a38ec`（[phase4_p4_system.json](results/audit/phase4_p4_system.json)）**6/6** 通过：51/51 场景启动守恒、蘑菇体学习可塑性（`writes=285, changed=201` vs 冻结 `0/0`）、`SleepCircuit` `ER5` 断路因果（`0.8515` vs `0`）、产卵 `w.deposited=1` / `w.brood=1`、分养羽化继承 `Oral+Hygro+VisualDrive`、`open` 飞翔（`a.thorax.air` `flights=2`）。打包 Worker（[phase5_worker.json](results/audit/phase5_worker.json)）与无头 Chromium 均零报错通过。
+- **未完成/局限**：`P1`、`rest`、`grooming`、`songMotor`、`mate`、`ovi`、`advance`/`brake`/`landing`、攻击下游及 273 组预计算步态查找表仍保留标量近似；新版尚未重跑 48 小时跨昼夜生存长测。完整交付清单见 [DELIVERY.md](DELIVERY.md)。
+
 **第三批 42 场全部结束，联合验收未通过。** 30 只供给正常的单体都活满 48 小时，原生活判据第一场地 1/10、第二场地 10/10、第三场地 3/10，要求每场至少 8/10。未通过的 16 只唯一失败项都是独立水源饮水只有一轮（`waterSessions`），不是渴死，食物中的水不替代这一项。三场双体 6 只全部存活并通过，单独统计。缺食与无热量甜液对照 4/6 先耗尽能量，原要求 6/6。飞行四项（暗期起飞率、暗期落地、复飞、明期完整循环）通过，暗期完整循环三个场地均为 0。[逐场统计](results/survival3/)和[水分与能量收支](results/survival3/BALANCE.md)见 `node survival3/report.mjs --complete --check`、`node survival3/balance.mjs --complete --check`。同场地第二批（未镜像、初态不同）原生活通过为 3/10、10/10、9/10，第三场地本批降到 3/10，独立饮水多为一轮。镜像、初态和本批新增的湿度增益与咽部水味传入同时改变，尚不能归因。这批采用冻结的跨昼夜身体，不能把成绩归于后来的多感官全图版。
 
 **第三批缺食对照的反例。** [第一场地的 01 号缺食对照](results/survival3/1-01-noFood.json)饮水 11 轮共 166.85 nL，水源在第 9 小时按计划换位后再无摄入。14.66 小时时体水先到 47% 的失水界限，储能仍有 5.84%。[逐步复算](survival3/DEPRIVATION.md)核查移位后的感受、摄入及实际损失。原要求为缺食和无热量甜液的六只都应先耗尽能量，不改判。

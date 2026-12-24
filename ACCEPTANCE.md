@@ -94,6 +94,10 @@ export CYBER_CNS_MMAP=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS
 node --expose-gc --max-old-space-size=512 audit/run_all.mjs --strict --out results/audit/latest.json
 ```
 
-子模块可单独运行：`audit/lesions.mjs`、`audit/bypass.mjs`、`audit/zero_sugar.mjs`、`audit/regression.mjs`、`audit/matched.mjs`。
+子模块可单独运行：`audit/lesions.mjs`、`audit/bypass.mjs`、`audit/zero_sugar.mjs`、`audit/regression.mjs`、`audit/matched.mjs`、`audit/holdout.mjs`、`audit/visual_steering.mjs`、`audit/priority4_audit.mjs`、`audit/worker_verify.mjs`。
 
-**当前状态**：阶段 1 快照（`3e00dce`）**未通过**上述独立验收（存在 `LB3a` 旁路、`MN9` 替代驱动、10 种子配对退化 9/10 → 3/10、`dropSip` 退化及多项实验口径错误）。公开页面 `docs/index.html` 暂维持 `fec83df` 基线，已进入按标准逐项修复流程。
+**当前状态（代码提交 `0e73ed6`）**：
+- **Priority 1 & 2（饮食/饮水与湿度导向）**：已在 `a4ede24` 通过 **22/22** 严格验收（`results/audit/phase4_p1p2_fixed.json`：`lesions` 7/7、`bypass` 6/6、`zero_sugar` 2/2、`regression` 5/5、`matched` 2/2，默认 `4119` 由 `51.44 s / 0 nL` 转为 `0.00 s / 156.56 nL`，10 颗开发种子 `9/10`、`151.454 nL`、`degraded=0`），并完成提交后全新未见留出（`e43257c`，`results/audit/phase4_holdout.json`：`hygro_unit` 5/5、10 颗新种子 `7/10` / `112.545 nL`、含 `boxes` 完整镜像、蔗糖 `0–1000 mM`、3×3 饥渴矩阵）。
+- **Priority 3（视觉避障转向 `VisualDrive`）**：已在 `3b20c5c` 通过 `audit/visual_steering.mjs` **18/18**（`results/audit/phase4_p3_visual.json`）；叠加至 `run_all.mjs` 后为 **21/22**（`results/audit/phase4_p1p2p3.json`，如实记录 10 颗开发种子由 `9/10` 波动至 `7/10`、`97.087 nL`、`degraded=2`）。
+- **Priority 4 与统一观察室整合**：`b2a38ec` 完成同版全系统核查 **6/6**（`results/audit/phase4_p4_system.json`）；`0e73ed6` 已将 `CandidateObservation` 接入 `observe/community/integrated-worker.mjs` 并重建 `docs/index.html`（打包 Worker 校验通过、无头 Chromium 零报错）。`IntegratedRoom`（`fec83df`）保留作可复现对照基线。
+- **未清零项**：Priority 4 中 `P1`、`rest`、`grooming`、`songMotor`、`mate`、`ovi`、`advance`/`brake`/`landing`、攻击下游及 273 组步态查找表仍为标量门控或预计算近似，48 小时跨昼夜长测尚未在新回路上重跑。详见 [DELIVERY.md](DELIVERY.md)。
