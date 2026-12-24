@@ -1,0 +1,409 @@
+{
+  "gitHead": "3b20c5c",
+  "timestamp": "2026-12-24T07:34:55.933Z",
+  "startupCount": 51,
+  "startup": [
+    {
+      "key": "dropHalf",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 8.807454006561077e-14
+    },
+    {
+      "key": "dropSip",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 1.849290577442264e-13
+    },
+    {
+      "key": "dropTaste",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 1.979784066720447e-13
+    },
+    {
+      "key": "dropFruit",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 2.3414749956637837e-13
+    },
+    {
+      "key": "dropWater",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 2.462167839403784e-13
+    },
+    {
+      "key": "dropFar",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 1.331149275009269e-13
+    },
+    {
+      "key": "dropSmall",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 1.1249646505138988e-13
+    },
+    {
+      "key": "dropDry",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 1.1663239818382465e-13
+    },
+    {
+      "key": "orchard",
+      "adults": 2,
+      "alive": 2,
+      "maxError": 1.7095518251887543e-13
+    },
+    {
+      "key": "hungry",
+      "adults": 2,
+      "alive": 2,
+      "maxError": 2.0731403789844838e-13
+    },
+    {
+      "key": "thirst",
+      "adults": 2,
+      "alive": 2,
+      "maxError": 1.5312046335730356e-13
+    },
+    {
+      "key": "youngM",
+      "adults": 2,
+      "alive": 2,
+      "maxError": 1.9894746657381224e-13
+    },
+    {
+      "key": "youngF",
+      "adults": 2,
+      "alive": 2,
+      "maxError": 1.1363262761299175e-13
+    },
+    {
+      "key": "rivals",
+      "adults": 2,
+      "alive": 2,
+      "maxError": 2.6392936772721975e-13
+    },
+    {
+      "key": "familiar",
+      "adults": 2,
+      "alive": 2,
+      "maxError": 2.6392936772721975e-13
+    },
+    {
+      "key": "trio",
+      "adults": 3,
+      "alive": 3,
+      "maxError": 2.520779537797807e-13
+    },
+    {
+      "key": "court",
+      "adults": 2,
+      "alive": 2,
+      "maxError": 2.2189926762380963e-13
+    },
+    {
+      "key": "fruit",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 7.208784350704045e-14
+    },
+    {
+      "key": "pool",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 3.3720248815427567e-13
+    },
+    {
+      "key": "screen",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 1.1977098729031715e-13
+    },
+    {
+      "key": "open",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 3.8211567156970494e-14
+    },
+    {
+      "key": "openFed",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 6.234054071574402e-14
+    },
+    {
+      "key": "deposited",
+      "adults": 0,
+      "alive": 0,
+      "maxError": 0
+    },
+    {
+      "key": "lay",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 5.3139675819380283e-14
+    },
+    {
+      "key": "brood",
+      "adults": 0,
+      "alive": 0,
+      "maxError": 0
+    },
+    {
+      "key": "nursery",
+      "adults": 0,
+      "alive": 0,
+      "maxError": 0
+    },
+    {
+      "key": "founders",
+      "adults": 0,
+      "alive": 0,
+      "maxError": 0
+    },
+    {
+      "key": "contactA",
+      "adults": 3,
+      "alive": 3,
+      "maxError": 2.2156072549545103e-13
+    },
+    {
+      "key": "contactB",
+      "adults": 3,
+      "alive": 3,
+      "maxError": 4.406375980238464e-13
+    },
+    {
+      "key": "contactC",
+      "adults": 3,
+      "alive": 3,
+      "maxError": 1.6892395685377815e-13
+    },
+    {
+      "key": "contactD",
+      "adults": 3,
+      "alive": 3,
+      "maxError": 3.8557037337211275e-13
+    },
+    {
+      "key": "scentMM",
+      "adults": 2,
+      "alive": 2,
+      "maxError": 1.0066871381636533e-13
+    },
+    {
+      "key": "scentBare",
+      "adults": 2,
+      "alive": 2,
+      "maxError": 1.0066871381636533e-13
+    },
+    {
+      "key": "scentMF",
+      "adults": 2,
+      "alive": 2,
+      "maxError": 3.3328214862383965e-13
+    },
+    {
+      "key": "scentAdded",
+      "adults": 2,
+      "alive": 2,
+      "maxError": 3.3328214862383965e-13
+    },
+    {
+      "key": "orchardSolo",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 1.423248454854309e-13
+    },
+    {
+      "key": "hungrySolo",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 1.4755774727093218e-13
+    },
+    {
+      "key": "thirstSolo",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 1.2697568690933636e-13
+    },
+    {
+      "key": "ball",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 5.835040567045424e-14
+    },
+    {
+      "key": "ballStill",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 7.429237888940954e-14
+    },
+    {
+      "key": "ballShield",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 2.37700917976591e-13
+    },
+    {
+      "key": "ballCross",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 1.0412298193790415e-13
+    },
+    {
+      "key": "loom",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 8.351994226427073e-14
+    },
+    {
+      "key": "loomLeft",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 1.0594834471550074e-13
+    },
+    {
+      "key": "loomRight",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 1.24300905939706e-13
+    },
+    {
+      "key": "loomStill",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 1.948439781913891e-13
+    },
+    {
+      "key": "loomBack",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 8.594264622879821e-14
+    },
+    {
+      "key": "orchardEgg",
+      "adults": 0,
+      "alive": 0,
+      "maxError": 0
+    },
+    {
+      "key": "unfold",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 1.0810709966113663e-13
+    },
+    {
+      "key": "screenPair",
+      "adults": 2,
+      "alive": 2,
+      "maxError": 1.998839733053509e-13
+    },
+    {
+      "key": "screenMirror",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 1.4054675392255467e-13
+    }
+  ],
+  "learning": {
+    "intact": {
+      "frozen": false,
+      "writes": 285,
+      "changed": 201,
+      "probe0": 0.14853,
+      "probe1": 0.02318,
+      "endYaw": -0.07188,
+      "yawSum": 131.0559,
+      "maxError": 6.636469151999336e-12
+    },
+    "frozen": {
+      "frozen": true,
+      "writes": 0,
+      "changed": 0,
+      "probe0": -0.00722,
+      "probe1": 0.0086,
+      "endYaw": -0.07188,
+      "yawSum": 131.0559,
+      "maxError": 6.636469151999336e-12
+    }
+  },
+  "sleep": {
+    "intact": {
+      "cutER5": false,
+      "pressure": 0.7242,
+      "ringER5": 0.6544,
+      "recruitmentEPG": 0.8515,
+      "pressureSignal": 0.7885
+    },
+    "cutER5": {
+      "cutER5": true,
+      "pressure": 0.7242,
+      "ringER5": 0,
+      "recruitmentEPG": 0,
+      "pressureSignal": 0.3627
+    }
+  },
+  "eggLaying": {
+    "fertilizedAtStart": true,
+    "deposited": 1,
+    "broodCount": 1,
+    "firstEggMs": 9570,
+    "maxError": 8.570678888819572e-13
+  },
+  "eclosion": {
+    "emergedCount": 1,
+    "sex": "F",
+    "hasThirstCandidate": true,
+    "hasOralCircuit": true,
+    "hasHygroCircuit": true,
+    "hasVisualDrive": true,
+    "afterRunMs": 921567245,
+    "maxError": 4.938063846715579e-13
+  },
+  "social": {
+    "court": {
+      "scene": "court",
+      "durationS": 15,
+      "flies": 2,
+      "alive": 2,
+      "maxP1": 0.9898,
+      "maxSong": 0.8929,
+      "maxMate": 0.8993,
+      "maxContacts": 0,
+      "maxError": 2.0602200501151913e-12
+    },
+    "rivals": {
+      "scene": "rivals",
+      "durationS": 15,
+      "flies": 2,
+      "alive": 2,
+      "maxP1": 0.6935,
+      "maxSong": 0.0808,
+      "maxMate": 0.0006,
+      "maxContacts": 0,
+      "maxError": 1.924797127239586e-12
+    }
+  },
+  "remainingScalarGates": [
+    "endocrine/brain.mjs: P1 (1.38*chem + 0.23*tyramine + 0.25*crz + 0.48*peak + 0.35*dopamine - 1.4*tyrR - 1.3*satiety)",
+    "endocrine/brain.mjs: rest, grooming, songMotor, mate, ovi scalar fire() gates",
+    "habitat/controller.mjs: advance/brake/landing scalar priority composition",
+    "habitat/controller.mjs: 1.45*m.sugarTurn*(1 - s.biT*s.thirst) mixing weight (sugarTurn itself now comes from oral.sugarRelayActivity)",
+    "unified/rivals.mjs: aggression downstream motor circuit unverified (no scripted attack template used)",
+    "habitat/gait.mjs: precomputed 273-state leg gait lookup (42-joint realtime muscles remain standalone)"
+  ],
+  "checks": {
+    "all51PresetsStartAndConserve": true,
+    "learningPlasticityActiveAndFrozenStopsWrites": true,
+    "sleepER5CircuitCausal": true,
+    "eggLayingVerified": true,
+    "eclosionInheritsAllCircuits": true,
+    "socialConserved": true
+  },
+  "allPassed": true
+}
