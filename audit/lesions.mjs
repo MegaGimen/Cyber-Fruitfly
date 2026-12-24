@@ -127,7 +127,8 @@ export function runLesions({ steps = 1000, quiet = false } = {}) {
   }
 
   const candSrc = readFileSync(new URL('../thirst_circuit/candidate.mjs', import.meta.url), 'utf8')
-  const waterShortcutMatches = ['waterClav', 'water89'].filter((id) => candSrc.includes(id))
+  const candCode = candSrc.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '')
+  const waterShortcutMatches = ['waterClav', 'water89'].filter((id) => candCode.includes(id))
   const sourceHasWaterShortcut = waterShortcutMatches.length > 0
 
   const ctrl = results.control

@@ -191,13 +191,16 @@ export class HygroSubcircuit {
     // Scale matches the differential DNa02 sensitivity scale in motor/periphery.mjs (order 10^2).
     const rawDiff = (this.dna02[1] - dna02Base[1]) - (this.dna02[0] - dna02Base[0])
     this.rawDiff = rawDiff
-    const kTurn = 400.0
-    this.turn = cut.DNa02 || cut.hygroOpponent ? 0 : tanh(kTurn * rawDiff)
+    // Moderate differential DNa02 readout gain (no oversized trap toward nearby juice vapor).
+    const hygroScale = 120.0
+    this.turn = cut.DNa02 || cut.hygroOpponent ? 0 : tanh(hygroScale * rawDiff)
     return this.turn
   }
 }
 
-// --- Priority 1: MaleCNS 98-node Oral / Thirst / Feeding-Initiation Local Circuit ---
+// --- Priority 1: MaleCNS 109-node Oral / Thirst / Feeding-Initiation Local Circuit ---
+// Pure synaptic propagation: zero direct sensory-to-interneuron shortcuts, zero global sugarMod/waterMod
+// overrides on interneurons, and uniform neuron activation equation across all relays/MNs.
 export class OralSubcircuit {
   constructor() {
     this.g = ORAL_G
@@ -225,6 +228,9 @@ export class OralSubcircuit {
     this.mn4bIdx = bt.get('MN4b') ?? []
     this.mn6Idx = bt.get('MN6') ?? []
     this.mn7Idx = bt.get('MN7') ?? []
+    // Separate left and right labellar effector motor neuron pools (MN6 + MN7).
+    this.labLIdx = [...this.mn6Idx, ...this.mn7Idx].filter((i) => this.g.nodes[i].side === 'L')
+    this.labRIdx = [...this.mn6Idx, ...this.mn7Idx].filter((i) => this.g.nodes[i].side === 'R')
     this.sugarAdapt = 0
     this.waterAdapt = 0
     this.mn9 = 0
@@ -243,8 +249,13 @@ export class OralSubcircuit {
 
   step(s, h, a, cut = {}, dt = 0.01) {
     const { g, v, next } = this
-    const alphaFast = 1 - exp(-dt / 0.018)
-    const alphaMid = 1 - exp(-dt / 0.035)
+    // Sub-step the 109-node graph (4x per 10 ms) with physiological membrane time constants
+    // (tau_m = 10 ms sensory/motor, 12 ms interneurons) so the 4-hop LB3a->GNG228->DNge173->GNG108->MN9
+    // chain settles within ~40-50 ms without skipping real synaptic propagation.
+    const subSteps = 4
+    const dtSub = dt / subSteps
+    const alphaFast = 1 - exp(-dtSub / 0.010)
+    const alphaMid = 1 - exp(-dtSub / 0.012)
 
     // Interoceptive hormone & osmolality inputs at real receptor-bearing cells
     const thirsty = clip(s.thirst)
@@ -253,14 +264,12 @@ export class OralSubcircuit {
     const dry = clip(thirsty)
     // ISN co-expresses AKHR (hunger-excited) and Nanchung (osmolality-inhibited) (Jourjine 2016)
     const isnTarget = cut.ISN ? 0 : clip(0.1 + 0.9 * akh - 0.85 * dry)
-    // Sugar receptor terminal gain suppressed by insulin (Arntsen 2026)
-    const sugarTerminalGain = cut.InR ? 1.0 : 0.18 + 0.82 * (1 - insulin)
-
-    // Crop/pharyngeal mechanosensory stretch (Piezo)
+    // Crop/pharyngeal mechanosensory stretch (Piezo) and escape alarm
     const stretch = s.native && !cut.Piezo ? 1 / (1 + exp(-((s.crop * 150) / 374 - 0.36) * 18)) : 0
     const alarm = clip(a.brain.alarm)
+    const gatePhys = (1 - stretch) * (1 - 0.85 * alarm)
 
-    // Sensory inputs separated by modality, organ, and continuous hypo-osmotic ppk28 curve
+    // Sensory inputs separated strictly by modality, organ, and continuous hypo-osmotic ppk28 curve
     const lipSweet = cut.taste || cut.labellar ? 0 : clip(s.sweet)
     const footSweet = cut.taste || cut.tarsus ? 0 : clip(Math.max(...s.tarsal))
     const lipWater = cut.ppk28 || cut.taste || cut.labellar ? 0 : clip(Math.max(...s.waterLips))
@@ -269,110 +278,73 @@ export class OralSubcircuit {
     // Mild sensory adaptation on sustained unrewarded tarsal sugar contact
     this.sugarAdapt += (1 - exp(-dt / 3.0)) * (footSweet - this.sugarAdapt)
     const sugarPhasic = footSweet * (0.45 + 0.55 * exp(-2.0 * this.sugarAdapt))
-    const waterDriveIn = max(lipWater, 0.9 * footWater)
+    // Water taste enters EXCLUSIVELY at LB3a water GRNs (zero duplicate downstream injection!).
+    const waterGRN = max(lipWater, 0.9 * footWater) * gatePhys
 
-    // Read current state of ISN and BiT (PRW004) from the real graph
-    const isnVal = meanIdx(v, this.isnIdx)
-    const bitVal = meanIdx(v, this.bitIdx)
+    // Sugar GRN terminal gain suppressed by insulin (InR, Arntsen 2026) and restrained by
+    // real graph BiT/PRW004 state (González-Segarra 2023).
+    const inrGain = cut.InR ? 1.0 : max(0, 1 - 1.1 * insulin)
 
-    // Modulatory state factors acting ONLY at documented upstream relays (Shiu 2022, González-Segarra 2023):
-    // - Sugar 2nd/3rd relays (GNG232, GNG353, GNG468, GNG588): amplified by hunger/ISN, restrained by BiT/stretch/alarm.
-    // - Water/state relays (GNG228 Clavicle, GNG089): unlocked by osmotic thirst & BiT, restrained by stretch/alarm.
-    // No constant floor so sated/hydrated flies do not binge on juice or drink water.
-    const sugarMod = clip((1.0 * akh + 0.25 * isnVal) * (1 - 0.75 * bitVal) * (1 - stretch) * (1 - 0.85 * alarm))
-    const waterMod = clip((1.1 * thirsty + 0.25 * bitVal * thirsty) * (1 - stretch) * (1 - 0.85 * alarm))
-
-    next.fill(0)
-    // Assign sensory & interoceptive inputs strictly to their real receptor cell types:
-    //   - LgAG2 (11 cells): tarsal sugar ascending GRNs
-    //   - LB3b / LB3c: labellar sugar GRNs
-    //   - LB3a: labellar water GRNs (+ documented peripheral bridge for tarsal water)
-    for (const i of this.isnIdx) next[i] = isnTarget
-    for (const i of this.lgag2Idx) next[i] = sugarPhasic * sugarTerminalGain
-    for (const i of this.lb3aIdx) next[i] = waterDriveIn * (0.7 + 0.5 * thirsty)
-    for (const i of this.lb3bIdx) next[i] = lipSweet * sugarTerminalGain
-    for (const i of this.lb3cIdx) next[i] = lipSweet * sugarTerminalGain
-
-    // Propagate strictly through real MaleCNS directed edges (zero motor shortcuts!)
     const cutFdg = Boolean(cut.Fdg || cut.GNG588)
     const cutRoundup = Boolean(cut.Roundup || cut.GNG108)
     const cutUsnea = Boolean(cut.Usnea || cut.GNG175)
     const cutClavicle = Boolean(cut.Clavicle || cut.GNG228)
-    const usneaParacrine = cutUsnea ? 0 : meanIdx(v, this.usneaIdx)
 
-    for (let i = 0; i < g.n; i++) {
-      const t = g.nodes[i].type
-      if (t === 'ISN' || t === 'LgAG2' || t === 'LB3a' || t === 'LB3b' || t === 'LB3c') continue
-      if (t === 'PRW004') {
-        // BiT receives real ISN -> PRW004 input (442 syn), functionally inhibitory (González-Segarra 2023)
-        if (cut.BiT) continue
-        const inc = g.incoming[i]
-        const denom = g.inSum[i] || 1
-        let isnCur = 0
-        for (let k = 0; k < inc.length; k++) {
-          if (g.nodes[inc[k][0]].type === 'ISN') isnCur += v[inc[k][0]] * Math.abs(inc[k][1])
+    for (let stepIdx = 0; stepIdx < subSteps; stepIdx++) {
+      const bitVal = cut.BiT ? 0 : meanIdx(v, this.bitIdx)
+      const sugarTerminalGain = clip(inrGain * (1 - 0.9 * bitVal) * gatePhys)
+
+      next.fill(0)
+      // Assign sensory & interoceptive inputs strictly to their real receptor cell types:
+      //   - ISN: AKHR + Nanchung osmolality/hunger sensor
+      //   - LgAG2 (11 cells): tarsal sugar ascending GRNs
+      //   - LB3b / LB3c: labellar sugar GRNs
+      //   - LB3a (17 cells): water GRNs (ppk28 hypo-osmotic curve)
+      for (const i of this.isnIdx) next[i] = isnTarget
+      for (const i of this.lgag2Idx) next[i] = sugarPhasic * sugarTerminalGain
+      for (const i of this.lb3aIdx) next[i] = waterGRN
+      for (const i of this.lb3bIdx) next[i] = lipSweet * sugarTerminalGain
+      for (const i of this.lb3cIdx) next[i] = lipSweet * sugarTerminalGain
+
+      // Propagate strictly through real MaleCNS directed edges using ONE uniform neuron equation.
+      // Preserves original g.inSum[i] denominator even when edges are lesioned.
+      for (let i = 0; i < g.n; i++) {
+        const t = g.nodes[i].type
+        if (t === 'ISN' || t === 'LgAG2' || t === 'LB3a' || t === 'LB3b' || t === 'LB3c') continue
+        if (t === 'PRW004') {
+          // BiT receives real ISN -> PRW004 input (442 syn), functionally inhibitory (González-Segarra 2023)
+          if (cut.BiT) continue
+          const inc = g.incoming[i]
+          const denom = g.inSum[i] || 1
+          let isnCur = 0
+          for (let k = 0; k < inc.length; k++) {
+            if (g.nodes[inc[k][0]].type === 'ISN') isnCur += v[inc[k][0]] * Math.abs(inc[k][1])
+          }
+          next[i] = clip(0.88 - 0.9 * (isnCur / denom))
+          continue
         }
-        next[i] = clip(0.88 - 0.9 * (isnCur / denom))
-        continue
+        if (cutFdg && t === 'GNG588') continue
+        if (cutRoundup && t === 'GNG108') continue
+        if (cutUsnea && t === 'GNG175') continue
+        if (cutClavicle && t === 'GNG228') continue
+        if (cut.MN9 && t === 'MN9') continue
+
+        const inc = g.incoming[i]
+        const denom = g.inSum[i]
+        if (!denom || !inc.length) continue
+        let cur = 0
+        for (let k = 0; k < inc.length; k++) cur += v[inc[k][0]] * inc[k][1]
+        const synDrive = cur / denom
+
+        // Uniform thresholded rate equation for every interneuron and motor neuron.
+        next[i] = max(0, tanh((synDrive - 0.04) * 4.2))
       }
-      if (cutFdg && t === 'GNG588') continue
-      if (cutRoundup && t === 'GNG108') continue
-      if (cutUsnea && t === 'GNG175') continue
-      if (cutClavicle && t === 'GNG228') continue
-      if (cut.MN9 && t === 'MN9') continue
 
-      const inc = g.incoming[i]
-      const denom = g.inSum[i]
-      if (!denom || !inc.length) continue
-      let cur = 0
-      for (let k = 0; k < inc.length; k++) cur += v[inc[k][0]] * inc[k][1]
-      const synDrive = cur / denom
-
-      // Shared thresholded neuronal input-output curve (no tonic runaway from sub-threshold ISN drive)
-      let out = max(0, tanh((synDrive - 0.08) * 3.0))
-
-      // State-dependent neuromodulation ONLY at documented upstream relays (NEVER on motor neurons!)
-      if (t === 'GNG228') {
-        // Clavicle (CB0501): responds to water+sugar when thirsty, sugar when hungry (Shiu 2022).
-        // Receives real ISN -> GNG094 (-1) -> GNG228 disinhibition + LB3a/b/c input.
-        // Water response gated strictly by hypo-osmotic LB3a & waterMod so 700 mM juice (~0.013)
-        // stays below threshold while dilute sugar (50-100 mM) and pure water activate Clavicle!
-        const rawClav = max(0, tanh((synDrive - 0.05) * 3.5))
-        const waterClav = max(0, tanh((waterDriveIn - 0.05) * 3.5)) * waterMod * (0.4 + 0.6 * usneaParacrine)
-        out = clip(rawClav * sugarMod * 1.45 + 0.95 * waterClav)
-      } else if (t === 'GNG089') {
-        // Second-order water/taste relay projecting to MN7 (305 syn) and GNG108/Roundup (61 syn).
-        const raw89 = max(0, tanh((synDrive - 0.05) * 3.5))
-        const water89 = max(0, tanh((waterDriveIn - 0.05) * 3.5)) * waterMod * (0.4 + 0.6 * usneaParacrine)
-        out = clip((raw89 + 0.55 * water89) * waterMod * 1.4)
-      } else if (t === 'GNG353' || t === 'GNG468') {
-        // Tarsal ascending sugar relays (LgAG2 -> GNG353 -> GNG468 -> GNG588/Fdg).
-        const rawRelay = max(0, tanh((synDrive - 0.06) * 3.8))
-        out = clip(rawRelay * (0.05 + 1.35 * sugarMod))
-      } else if (t === 'GNG232' || t === 'GNG588') {
-        // Second/third-order sugar relays (G2N-1, Fdg): hunger/BiT modulated (Shiu 2022).
-        const rawSugar = max(0, tanh((synDrive - 0.05) * 3.8))
-        out = clip(rawSugar * (0.05 + 1.35 * sugarMod))
-      } else if (t === 'GNG143') {
-        // Excitatory premotor bridge (GNG588/DNge173 -> GNG143 -> GNG108/Roundup).
-        out = max(0, tanh((synDrive - 0.05) * 4.2))
-      } else if (t === 'GNG108') {
-        // Roundup (CB0553): primary excitatory premotor drive to MN9 (381 syn), MN4a (135), MN4b (92), MN6 (63).
-        out = max(0, tanh((synDrive - 0.04) * 4.8))
-      } else if (t === 'GNG175') {
-        // Usnea (CB0008): keep real predicted GABA sign (-1) in graph; thirst modulates excitability.
-        out = clip(out * (0.4 + 0.8 * thirsty))
-      } else if (t === 'MN9' || t === 'MN4a' || t === 'MN4b' || t === 'MN6' || t === 'MN7') {
-        // PURE connectome-propagated motor activation: NO sugarBridge, NO peptideWater shortcut!
-        out = max(0, tanh((synDrive - 0.04) * 4.0))
+      for (let i = 0; i < g.n; i++) {
+        const t = g.nodes[i].type
+        const isFast = t.startsWith('LB3') || t.startsWith('LgAG') || t.startsWith('MN')
+        v[i] += (isFast ? alphaFast : alphaMid) * (next[i] - v[i])
       }
-      next[i] = out
-    }
-
-    for (let i = 0; i < g.n; i++) {
-      const t = g.nodes[i].type
-      const isFast = t.startsWith('LB3') || t.startsWith('LgAG') || t.startsWith('MN')
-      v[i] += (isFast ? alphaFast : alphaMid) * (next[i] - v[i])
     }
 
     this.isnActivity = meanIdx(v, this.isnIdx)
@@ -381,17 +353,16 @@ export class OralSubcircuit {
     this.fdgActivity = meanIdx(v, this.fdgIdx)
     this.roundupActivity = meanIdx(v, this.roundupIdx)
     this.usneaActivity = meanIdx(v, this.usneaIdx)
-    this.sugarRelayActivity = clip(0.5 * (meanIdx(v, this.g2n1Idx) + this.roundupActivity))
+    this.sugarRelayActivity = clip(0.5 * (meanIdx(v, this.g2n1Idx) + this.fdgActivity))
     this.waterRelayActivity = clip(0.5 * (this.clavicleActivity + this.usneaActivity))
 
     this.mn9 = cut.MN9 ? 0 : meanIdx(v, this.mn9Idx)
     const mn4a = meanIdx(v, this.mn4aIdx)
     const mn4b = meanIdx(v, this.mn4bIdx)
     this.mn4 = clip(0.5 * (mn4a + mn4b))
-    const mn6 = meanIdx(v, this.mn6Idx)
-    const mn7 = meanIdx(v, this.mn7Idx)
-    this.labL = clip(0.5 * (mn6 + mn7))
-    this.labR = clip(0.5 * (mn6 + mn7))
+    // True left/right separation of MN6 + MN7 labellar spreading motor pools.
+    this.labL = meanIdx(v, this.labLIdx)
+    this.labR = meanIdx(v, this.labRIdx)
     return this.mn9
   }
 }
@@ -439,10 +410,12 @@ function attachCandidate(w, a, opts) {
     b.mn = mn9
     const m = b.mouth
     m.pump = mn9
-    m.hinge = mn9 * tanh(oral.mn4 * 1.6 + 0.55 * mn9)
+    // Honest motor-to-effector mapping: MN4a/b exclusively drive hinge,
+    // left/right MN6+MN7 exclusively drive left/right labella (zero MN9 substitute!).
+    m.hinge = mn9 * tanh(oral.mn4 * 1.8)
     const gate = s.oral?.gate ?? 1
-    m.lab[0] = mn9 * tanh((oral.labL + 0.6 * mn9) * 1.1) * gate
-    m.lab[1] = mn9 * tanh((oral.labR + 0.6 * mn9) * 1.1) * gate
+    m.lab[0] = mn9 * tanh(oral.labL * 1.8) * gate
+    m.lab[1] = mn9 * tanh(oral.labR * 1.8) * gate
     m.open = clip(1.4 * max(0, m.hinge * 0.5 * (m.lab[0] + m.lab[1])))
     b.feeding.update(s, m.pump, cut)
     if (opts.scrambleLegacy) {
@@ -457,7 +430,7 @@ function attachCandidate(w, a, opts) {
   //    suppression, and hunger-independent 1.45*sugarTurn with the MaleCNS HygroSubcircuit.
   const origSense = env.sense.bind(env)
   env.sense = (s, cut) => {
-    // Apply Raoult-law water-activity adjustment to physical humidity field (subtle ~1% at 700 mM;
+    // Apply Raoult-law water-activity adjustment to physical humidity field (subtle ~1.8% at 1000 mM;
     // juice STILL emits strong water vapor!).
     if (!opts.noWaterActivity && w.food.length) {
       const co = Math.cos(a.yaw), si = Math.sin(a.yaw)
@@ -484,17 +457,17 @@ function attachCandidate(w, a, opts) {
     origSense(s, { ...cut, hygro: true, hygroOpponent: true })
 
     // Combine preserved thermal avoidance with our MaleCNS HygroSubcircuit output.
-    const hTurn = hygro.step(s, a.h, cut, 0.01)
+    hygro.step(s, a.h, cut, 0.01)
     const thermalAvoid = cut.heatBridge ? 0 : env.avoid
-    env.turn = tanh(155 * thermalAvoid + 400.0 * (cut.DNa02 || cut.hygroOpponent ? 0 : hygro.rawDiff))
+    env.turn = tanh(155 * thermalAvoid + (cut.DNa02 || cut.hygroOpponent ? 0 : hygro.turn))
     env.janu = 0 // Retired artificial scalar
 
-    // State-gated tarsal sugar turn: strictly proportional to oral sugar relay activity (no constant floor!).
+    // State-gated tarsal sugar turn: strictly driven by bilateral tarsal sugar GRN difference
+    // gated by real oral sugar relay activity (no constant floor!).
     let lateral = 0
     for (let i = 0; i < 6; i++) lateral += (i % 2 ? -1 : 1) * (cut.taste || cut.tarsus ? 0 : s.tarsal[i])
     const oralContact = cut.taste || cut.labellar ? 0 : s.sweet
-    const sugarMod = oral.sugarRelayActivity
-    env.sugarTurn = (1 - oralContact) * tanh(lateral * 1.6) * (1.3 * sugarMod) / 1.45
+    env.sugarTurn = (1 - oralContact) * tanh(lateral * 1.6) * oral.sugarRelayActivity
 
     if (opts.scrambleLegacy) {
       env.janu = 0.9999
@@ -508,10 +481,10 @@ function attachCandidate(w, a, opts) {
     // Strictly isolate retired env.janu so it can never leak into premotor's `motivated` term.
     env.janu = 0
     origPremotor(brain, s, cut)
-    // Remove artificial exp(-3.5 * janu) exploration suppression.
-    // Only active feeding/pumping or food-motivated pursuit suppresses spontaneous exploration.
-    const activeFeeding = clip(oral.mn9 * 2)
-    env.explore = (2.1 * env.arousal + env.imprecision) * exp(-3.5 * (brain.food + brain.goal + activeFeeding))
+    // Remove artificial exp(-3.5 * janu) exploration suppression and activeFeeding rename.
+    // Spontaneous exploration is suppressed only by ongoing food pursuit/goal (physical pumping
+    // already feeds into b.brake inside controller.mjs).
+    env.explore = (2.1 * env.arousal + env.imprecision) * exp(-3.5 * (brain.food + brain.goal))
     if (opts.scrambleLegacy) {
       env.janu = 0.9999
       if (env.moisture) env.moisture.contrast = -0.9999
