@@ -2,8 +2,10 @@
 // Usage:
 //   node --expose-gc --max-old-space-size=512 audit/run_all.mjs [--out path] [--strict | --record] [--quick]
 import { execSync } from 'node:child_process'
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
+import { runSharedNeuronsAudit } from './shared_neurons.mjs'
 import { runLesions } from './lesions.mjs'
 import { runBypass } from './bypass.mjs'
 import { runZeroSugar } from './zero_sugar.mjs'
@@ -17,9 +19,20 @@ const outIdx = args.indexOf('--out')
 const outPath = outIdx >= 0 ? args[outIdx + 1] : null
 
 let gitHead = 'unknown'
+let gitDirty = null
 try {
   gitHead = execSync('git rev-parse --short HEAD', { encoding: 'utf8' }).trim()
+  const st = execSync('git status --porcelain thirst_circuit/ observe/community/ audit/ package.json', {
+    encoding: 'utf8',
+  }).trim()
+  gitDirty = st.length > 0
 } catch {}
+const candidateSha256 = createHash('sha256')
+  .update(readFileSync(new URL('../thirst_circuit/candidate.mjs', import.meta.url)))
+  .digest('hex')
+const circuitSha256 = createHash('sha256')
+  .update(readFileSync(new URL('../thirst_circuit/circuit.json', import.meta.url)))
+  .digest('hex')
 
 const sections = {}
 const runSection = (name, fn) => {
@@ -28,6 +41,7 @@ const runSection = (name, fn) => {
   globalThis.gc?.()
 }
 
+runSection('shared_neurons', () => runSharedNeuronsAudit())
 runSection('lesions', () => runLesions())
 runSection('bypass', () => runBypass())
 runSection('zero_sugar', () => runZeroSugar())
@@ -56,6 +70,9 @@ const summary = {
 
 const report = {
   gitHead,
+  gitDirty,
+  candidateSha256,
+  circuitSha256,
   timestamp: new Date().toISOString(),
   quick,
   summary,
@@ -63,7 +80,9 @@ const report = {
 }
 
 console.log('\n=== AUDIT SCORECARD ===')
-console.log(`gitHead=${gitHead} quick=${quick} passed=${summary.passedCount} failed=${summary.failedCount} allPassed=${summary.allPassed}`)
+console.log(
+  `gitHead=${gitHead} dirty=${gitDirty} quick=${quick} passed=${summary.passedCount} failed=${summary.failedCount} allPassed=${summary.allPassed}`,
+)
 if (failedChecks.length) console.log('FAILED CHECKS:', failedChecks.join(', '))
 
 if (outPath) {

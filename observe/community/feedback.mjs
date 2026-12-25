@@ -91,7 +91,12 @@ const writers = chamberSignals.map(([k, group]) =>
   line(
     probesTaste,
     k,
-    group.join('、') + (central ? ' 在本步的中枢放电次数' : ' 在本步的放电次数，只统计独立甜味子图'),
+    group.join('、') +
+      (central
+        ? ' 在本步的中枢放电次数'
+        : window.assets.integrated
+          ? ' 在统一局部回路中的连续活动 (0–1)'
+          : ' 在本步的放电次数，只统计独立甜味子图'),
   ),
 )
 const wetAfferents = line(
@@ -99,7 +104,7 @@ const wetAfferents = line(
   '水味 LB3a',
   central
     ? '17 个 LB3a 感受器在本步的总脉冲数'
-    : '唇瓣两侧 17 个候选水味感受器的平均相对输入，独立的连续活动模型',
+    : '唇瓣两侧 17 个候选水味感受器的平均连续活动 (0–1)',
 )
 const caloric = line(probesTaste, '唇瓣调制', '营养状态对唇瓣甜味神经末梢的相对增益，取两侧最大值')
 const depth = line(
@@ -213,6 +218,7 @@ export function updateFeedback(which, a) {
     if (tasting) {
       const t = q?.taste
       const isRate = t?.mode === 'rate'
+      probesTaste.dataset.mode = isRate ? 'rate' : 'spike'
       for (let k = 0; k < writers.length; k++) {
         const keys = chamberSignals[k][1]
         if (!t) {

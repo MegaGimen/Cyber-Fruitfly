@@ -1,10 +1,14 @@
-"""Build compact, verified single-specimen MaleCNS local graphs for thirst_circuit.
+"""Build a single deduplicated MaleCNS v1.0 local graph for thirst_circuit.
 
-Outputs thirst_circuit/circuit.json containing two strictly MaleCNS subgraphs:
-1. `hygro`: HRN_VP4/HRN_VP5/ORN_DP1m -> VP/DP1m PNs -> exact 2-hop relays -> DNa02/DNg13/DNa03.
-2. `oral`: ISN, PRW004(BiT), GNG094, GNG228(Clavicle), LB3a/b/c, Usnea(GNG175),
-           Phantom(GNG229), Fdg(GNG588), G2N-1(GNG232), Roundup(GNG108),
-           GNG143, GNG353, GNG468, GNG089, GNG054, MN9, MN4a/b, MN6, MN7.
+Outputs thirst_circuit/circuit.json containing one unified MaleCNS subgraph
+`unified` with ZERO duplicate node indices or bodyIds, merging:
+1. Oral / thirst / feeding-initiation + bilateral sugar-to-DNa02 (121 nodes).
+2. Hygrosensory-to-descending (VP5+Z_adPN moist attraction, VP5+VP3_l2PN wet
+   avoidance, VP4_vPN/VP4+_vPN dry avoidance, verified bilateral relays,
+   DNa03/DNa02/DNg13).
+3. Visual central steering from steering/inputs.json (339 projection neurons,
+   4 relay neurons incl. shared DNa03, 4 steer neurons incl. shared DNa02 &
+   DNa01).
 
 Never mixes female FlyWire IDs or weights. Reproducible with --check.
 """
@@ -20,6 +24,7 @@ import pyarrow.feather as pf
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "native_fly/graph"
 ANN = ROOT / "doomfly/connectome_data/malecns_v1/annotations.feather"
+VIS_IN = ROOT / "steering/inputs.json"
 OUT = ROOT / "thirst_circuit/circuit.json"
 
 
@@ -71,71 +76,7 @@ def main():
     def side_of(idx):
         return side_by_bid.get(int(body_ids[idx]), "U")
 
-    def build_subgraph(node_indices):
-        selected = sorted(set(node_indices))
-        loc = {idx: k for k, idx in enumerate(selected)}
-        nodes = []
-        edges = []
-        for k, idx in enumerate(selected):
-            bid = int(body_ids[idx])
-            nodes.append({
-                "idx": idx,
-                "bodyId": bid,
-                "type": types[idx],
-                "side": side_of(idx),
-                "sign": float(ntsign[idx]),
-                "fw": fw_by_bid.get(bid, ""),
-            })
-            s, e = int(ptr[idx]), int(ptr[idx + 1])
-            for j, wt in zip(post[s:e], counts[s:e]):
-                jj = int(j)
-                if jj in loc and int(wt) >= 1:
-                    edges.append([k, loc[jj], int(wt)])
-        return {"nodes": nodes, "edges": edges}
-
-    # --- 1. Hygrosensory-to-descending subgraph ---
-    hygro_src = ["HRN_VP4", "HRN_VP5", "ORN_DP1m"]
-    hygro_pns = [
-        "VP4+VL1_l2PN", "VP1d+VP4_l2PN1", "VP1d+VP4_l2PN2", "VP4_vPN", "VP4+_vPN",
-        "VP5+VP3_l2PN", "VP1m+VP5_ilPN", "VP5+Z_adPN",
-        "DP1m_adPN", "DP1m_vPN",
-    ]
-    desc = ["DNa02", "DNg13", "DNa03"]
-
-    desc_set = set()
-    for t in desc:
-        desc_set.update(by_type[t])
-    pn_set = set()
-    for t in hygro_pns:
-        pn_set.update(by_type[t])
-
-    # Collect exact 2-hop relay interneurons linking hygro_pns -> desc (each hop >= 3 synapses)
-    mid_candidates = set()
-    for i in pn_set:
-        s, e = int(ptr[i]), int(ptr[i + 1])
-        for j, wt in zip(post[s:e], counts[s:e]):
-            if int(wt) >= 3:
-                mid_candidates.add(int(j))
-
-    mid_keep = set()
-    for m in mid_candidates:
-        if m in pn_set or m in desc_set:
-            continue
-        s, e = int(ptr[m]), int(ptr[m + 1])
-        for j, wt in zip(post[s:e], counts[s:e]):
-            if int(j) in desc_set and int(wt) >= 3:
-                mid_keep.add(m)
-                break
-
-    hygro_nodes = set()
-    for t in hygro_src:
-        hygro_nodes.update(by_type[t])
-    hygro_nodes.update(pn_set)
-    hygro_nodes.update(mid_keep)
-    hygro_nodes.update(desc_set)
-    hygro_sub = build_subgraph(hygro_nodes)
-
-    # --- 2. Oral / Thirst / Feeding-initiation + bilateral sugar-to-DNa02 subgraph ---
+    # 1. Oral / thirst / feeding-initiation + bilateral sugar-to-DNa02
     oral_types = [
         "ISN", "PRW004", "GNG094", "GNG228", "GNG175", "GNG229",
         "GNG588", "GNG232", "GNG108", "GNG143", "GNG353", "GNG468",
@@ -147,16 +88,113 @@ def main():
     oral_nodes = set()
     for t in oral_types:
         oral_nodes.update(by_type[t])
-    oral_sub = build_subgraph(oral_nodes)
+
+    # 2. Hygrosensory-to-descending (verified bilateral MaleCNS pathways)
+    hygro_types = [
+        "HRN_VP4", "HRN_VP5",
+        "VP5+Z_adPN", "VP5+VP3_l2PN", "VP4_vPN", "VP4+_vPN",
+        "SMP389_b", "SLP330", "AOTU012",
+        "WED125", "WED127",
+        "SMP245", "AOTU016_a", "LHPD2c1", "LAL030_a",
+        "DNa03", "DNa02", "DNg13",
+    ]
+    hygro_nodes = set()
+    for t in hygro_types:
+        hygro_nodes.update(by_type[t])
+
+    # 3. Visual central steering nodes from steering/inputs.json
+    vis = json.loads(VIS_IN.read_text(encoding="utf-8"))
+    vis_proj_list = list(vis["groups"]["projection"])
+    vis_relay_list = list(vis["groups"]["relay"])
+    vis_steer_list = list(vis["groups"]["steer"])
+    vis_proj_set = set(vis_proj_list)
+    vis_relay_set = set(vis_relay_list)
+    vis_steer_set = set(vis_steer_list)
+
+    # Strict set union of MaleCNS indices across all 3 circuits
+    selected = sorted(oral_nodes | hygro_nodes | vis_proj_set | vis_relay_set | vis_steer_set)
+    loc = {idx: k for k, idx in enumerate(selected)}
+
+    # Sensory/input node indices whose dynamics are directly driven by receptors/retina
+    # (their incoming recurrent graph edges are never read during stepping).
+    sensory_types = {"ISN", "LB3a", "LB3b", "LB3c", "LgAG2", "HRN_VP4", "HRN_VP5"}
+    sensory_dst_skip = {
+        idx for idx in selected if (types[idx] in sensory_types) or (idx in vis_proj_set)
+    }
+
+    nodes = []
+    edges = []
+    for k, idx in enumerate(selected):
+        bid = int(body_ids[idx])
+        mods = []
+        if idx in oral_nodes:
+            mods.append("oral")
+        if idx in hygro_nodes:
+            mods.append("hygro")
+        if idx in vis_proj_set:
+            mods.append("visual_proj")
+        if idx in vis_relay_set:
+            mods.append("visual_relay")
+        if idx in vis_steer_set:
+            mods.append("visual_steer")
+        # Prefer steering/inputs.json side for visual cells where annotations may lack rootSide
+        sd = side_of(idx)
+        if sd == "U" and str(idx) in vis["cells"]:
+            snum = vis["cells"][str(idx)][2]
+            sd = "L" if snum == 1 else "R" if snum == 2 else "U"
+        nodes.append({
+            "idx": idx,
+            "bodyId": bid,
+            "type": types[idx],
+            "side": sd,
+            "sign": float(ntsign[idx]),
+            "fw": fw_by_bid.get(bid, ""),
+            "mods": mods,
+        })
+        s, e = int(ptr[idx]), int(ptr[idx + 1])
+        for j, wt in zip(post[s:e], counts[s:e]):
+            jj = int(j)
+            if jj != idx and jj in loc and jj not in sensory_dst_skip and int(wt) >= 1:
+                edges.append([k, loc[jj], int(wt)])
+
+    # Hard deduplication & shared-cell assertions
+    assert len({nd["idx"] for nd in nodes}) == len(nodes), "duplicate idx in unified graph"
+    assert len({nd["bodyId"] for nd in nodes}) == len(nodes), "duplicate bodyId in unified graph"
+    for req_bid, req_type in [
+        (10360, "DNa02"),
+        (523769, "DNa02"),
+        (10975, "DNa03"),
+        (519624, "DNa03"),
+        (10442, "DNa01"),
+        (10760, "DNa01"),
+    ]:
+        matches = [nd for nd in nodes if nd["bodyId"] == req_bid]
+        assert len(matches) == 1 and matches[0]["type"] == req_type, f"shared cell mismatch: {req_bid} {matches}"
+
+    # Verify visual_proj mapping preserves exact steering/inputs.json groups.projection order
+    vis_proj_local = [loc[idx] for idx in vis_proj_list]
+    vis_relay_local = [loc[idx] for idx in vis_relay_list]
+    vis_steer_local = [loc[idx] for idx in vis_steer_list]
 
     data = {
         "specimen": "MaleCNS v1.0",
-        "hygro": hygro_sub,
-        "oral": oral_sub,
+        "unified": {
+            "nodes": nodes,
+            "edges": edges,
+            "visualProjLocal": vis_proj_local,
+            "visualRelayLocal": vis_relay_local,
+            "visualSteerLocal": vis_steer_local,
+        },
     }
     save(OUT, data)
-    print(f"hygro: {len(hygro_sub['nodes'])} nodes, {len(hygro_sub['edges'])} edges (mid={len(mid_keep)})")
-    print(f"oral:  {len(oral_sub['nodes'])} nodes, {len(oral_sub['edges'])} edges")
+    print(f"unified: {len(nodes)} unique nodes, {len(edges)} directed edges (no self-loops)")
+    print(
+        f"  oral={len(oral_nodes)} hygro={len(hygro_nodes)} "
+        f"vis_proj={len(vis_proj_set)} vis_relay={len(vis_relay_set)} vis_steer={len(vis_steer_set)}"
+    )
+    shared = [nd for nd in nodes if len(nd["mods"]) >= 2]
+    for nd in shared:
+        print(f"  shared: {nd['type']}_{nd['side']} #{nd['bodyId']} mods={nd['mods']}")
 
 
 if __name__ == "__main__":

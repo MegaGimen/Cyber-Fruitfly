@@ -1,18 +1,19 @@
-// Isolated Phase-1 candidate replacing Priority 1 (feeding/water initiation)
-// and Priority 2 (hygrotaxis / unrewarded-patch leaving / tarsal turn) artificial
-// decision formulas with strictly single-specimen MaleCNS local subcircuits.
-// Does NOT modify integrated/room.mjs, endocrine/brain.mjs, motor/water.mjs,
-// motor/periphery.mjs, or habitat/sense.mjs.
+// Unified single-specimen MaleCNS v1.0 local circuit replacing Priority 1
+// (feeding/water initiation), Priority 2 (hygrotaxis / unrewarded-patch leaving /
+// bilateral tarsal sugar turn), and Priority 3 (visual obstacle steering) with
+// ONE deduplicated 551-node graph where shared descending/relay neurons
+// (DNa02 #523769/#10360, DNa03 #519624/#10975, DNa01 #10442/#10760) each have
+// exactly ONE dynamic membrane state updated ONCE per 10 ms tick.
+// Does NOT modify integrated/room.mjs, habitat/world.mjs, endocrine/brain.mjs,
+// motor/water.mjs, motor/periphery.mjs, or habitat/sense.mjs.
 import circuit from './circuit.json' with { type: 'json' }
-import { IntegratedRoom, Observation as IntegratedObservation } from '../integrated/room.mjs'
+import visMap from '../steering/inputs.json' with { type: 'json' }
+import { IntegratedRoom } from '../integrated/room.mjs'
 import { Observation as BaseObservation } from '../meniscus/record.mjs'
 import { prepare as prepareScene } from '../integrated/scenes.mjs'
-import { indices as sapIndices } from '../sap/domain.mjs'
-import { VisualDrive } from '../steering/field.mjs'
-import { clip, mean } from '../motor/connect.mjs'
-import { mix } from '../endocrine/brain.mjs'
+import { mean, clip } from '../motor/connect.mjs'
 
-const { tanh, exp, max, min, abs, hypot } = Math
+const { tanh, exp, expm1, max, min, abs, hypot, PI } = Math
 
 // Continuous hypo-osmotic ppk28 water-receptor curve (Cameron 2010; Chen 2010).
 // Pure water (0 M) -> 1.0, 100 mM sucrose -> ~0.39, 700 mM sucrose -> ~0.013.
@@ -30,216 +31,240 @@ export function waterActivity(molarity) {
   return 55.5 / (55.5 + molarity)
 }
 
-function buildGraph(spec) {
+// --- Retinal column -> 339 visual projection neuron footprint (from steering/field.mjs) ---
+const VIS_BEARING = [-1.75, -1.31, -0.78, -0.34, 0, 0.34, 0.78, 1.31, 1.75]
+const VIS_SOURCE = [-1, 6, 1, 4, 2, 3, 0, 5, -1]
+const VIS_PREV = [3, 4, 2, 2, 2, 0, 1]
+const VIS_PROJ_GLOBAL = visMap.groups.projection
+const VIS_PROJ_N = VIS_PROJ_GLOBAL.length
+const VIS_CELLS = visMap.cells
+const VIS_OFF_TYPE = new Uint8Array(VIS_PROJ_N)
+const VIS_FOOTPRINT = Array.from({ length: VIS_PROJ_N }, () => new Float64Array(21))
+const VIS_PROJ_TYPE = new Array(VIS_PROJ_N)
+
+;(function tabulateRetina() {
+  for (let i = 0; i < VIS_PROJ_N; i++) {
+    const c = VIS_CELLS[VIS_PROJ_GLOBAL[i]]
+    VIS_PROJ_TYPE[i] = c[1]
+    VIS_OFF_TYPE[i] = c[1] === 'LLPC1' ? 1 : 0
+  }
+  const input = visMap.edges['columns>projection']
+  const totals = new Float64Array(VIS_PROJ_N)
+  for (let i = 0; i < input.length; i += 3) {
+    const targetIndex = input[i]
+    const weight = input[i + 2]
+    const col = VIS_CELLS[visMap.groups.columns[input[i + 1]]]
+    const az = (col[5] * PI) / 180
+    totals[targetIndex] += weight
+    const offset = !VIS_OFF_TYPE[targetIndex] ? 0 : col[1] === 'T4a' ? 7 : 14
+    const j = VIS_BEARING.findIndex((val) => val >= az)
+    if (j < 1) continue
+    const f = (az - VIS_BEARING[j - 1]) / (VIS_BEARING[j] - VIS_BEARING[j - 1])
+    for (let b = 0; b < 2; b++) {
+      const pos = VIS_SOURCE[j - 1 + b]
+      if (pos < 0) continue
+      const magnitude = weight * (b ? f : 1 - f)
+      VIS_FOOTPRINT[targetIndex][pos + offset] += magnitude
+    }
+  }
+  for (let i = 0; i < VIS_PROJ_N; i++) {
+    const tot = totals[i]
+    if (!tot) continue
+    const row = VIS_FOOTPRINT[i]
+    for (let j = 0; j < 21; j++) row[j] /= tot
+  }
+})()
+
+// --- Build single unified MaleCNS v1.0 graph (zero duplicate idx / bodyId) ---
+function buildUnifiedGraph(spec) {
   const n = spec.nodes.length
   const incoming = Array.from({ length: n }, () => [])
   const inSum = new Float64Array(n)
-  for (const [src, dst, w] of spec.edges) {
+  const edgeCount = spec.edges.length
+  for (let k = 0; k < edgeCount; k++) {
+    const [src, dst, w] = spec.edges[k]
     const sign = spec.nodes[src].sign
     incoming[dst].push([src, w * sign])
     inSum[dst] += w
   }
-  const byType = new Map()
+  // Flat CSR arrays for fast stepping when un-lesioned
+  const rowPtr = new Int32Array(n + 1)
+  for (let i = 0; i < n; i++) rowPtr[i + 1] = rowPtr[i] + incoming[i].length
+  const srcIdx = new Int32Array(rowPtr[n])
+  const edgeW = new Float64Array(rowPtr[n])
   for (let i = 0; i < n; i++) {
-    const t = spec.nodes[i].type
-    if (!byType.has(t)) byType.set(t, [])
-    byType.get(t).push(i)
+    const row = incoming[i]
+    let p = rowPtr[i]
+    for (let k = 0; k < row.length; k++) {
+      srcIdx[p] = row[k][0]
+      edgeW[p] = row[k][1]
+      p++
+    }
   }
-  return { n, nodes: spec.nodes, incoming, inSum, byType }
+  const byType = new Map()
+  const byBodyId = new Map()
+  for (let i = 0; i < n; i++) {
+    const nd = spec.nodes[i]
+    if (!byType.has(nd.type)) byType.set(nd.type, [])
+    byType.get(nd.type).push(i)
+    byBodyId.set(nd.bodyId, i)
+  }
+  return {
+    n,
+    nodes: spec.nodes,
+    incoming,
+    inSum,
+    rowPtr,
+    srcIdx,
+    edgeW,
+    byType,
+    byBodyId,
+    visualProjLocal: Int32Array.from(spec.visualProjLocal),
+    visualRelayLocal: Int32Array.from(spec.visualRelayLocal),
+    visualSteerLocal: Int32Array.from(spec.visualSteerLocal),
+  }
 }
 
-const HYGRO_G = buildGraph(circuit.hygro)
-const ORAL_G = buildGraph(circuit.oral)
+export const UNIFIED_G = buildUnifiedGraph(circuit.unified)
 
 const sideIdx = (node) => (node.side === 'L' ? 0 : node.side === 'R' ? 1 : -1)
 
-// --- Priority 2: MaleCNS 123-node Hygrosensory-to-Descending Local Circuit ---
-export class HygroSubcircuit {
-  constructor() {
-    this.g = HYGRO_G
-    this.v = new Float64Array(this.g.n)
-    this.next = new Float64Array(this.g.n)
-    this.vMean = new Float64Array(this.g.n)
-    this.nextMean = new Float64Array(this.g.n)
-    this.adaptHum = [NaN, NaN]
-    this.adaptDry = [0, 0]
-    this.adaptMoist = [0, 0]
-    this.ir40 = [0, 0]
-    this.ir68 = [0, 0]
-    this.ir8 = [0, 0]
-    this.dna02 = [0, 0]
-    this.dng13 = [0, 0]
-    this.dna03 = [0, 0]
-    this.turn = 0
-    this.moistDrive = 0
-    this.dryDrive = 0
-    this.lastWaterReward = 0
-    // Precompute index groups
-    const bt = this.g.byType
-    this.vp4 = bt.get('HRN_VP4') ?? []
-    this.vp5 = bt.get('HRN_VP5') ?? []
-    this.dp1m = bt.get('ORN_DP1m') ?? []
-    this.dna02Idx = bt.get('DNa02') ?? []
-    this.dng13Idx = bt.get('DNg13') ?? []
-    this.dna03Idx = bt.get('DNa03') ?? []
-    this.vp5PnIdx = [...(bt.get('VP5+VP3_l2PN') ?? []), ...(bt.get('VP1m+VP5_ilPN') ?? []), ...(bt.get('VP5+Z_adPN') ?? [])]
-    this.vp4PnIdx = [...(bt.get('VP4+VL1_l2PN') ?? []), ...(bt.get('VP1d+VP4_l2PN1') ?? []), ...(bt.get('VP1d+VP4_l2PN2') ?? [])]
+// Role / class lookup arrays (precomputed once for zero-allocation stepping)
+const KIND_OTHER_ORAL = 0
+const KIND_CENTRAL_TONIC = 1
+const KIND_SENS_ORAL = 2
+const KIND_SENS_HYGRO = 3
+const KIND_VIS_PROJ = 4
+const KIND_BIT = 5
+const KIND_HYGRO_WET_PN = 6
+const KIND_HYGRO_MOIST_PN = 7
+const KIND_HYGRO_RELAY = 8
+
+const CENTRAL_TONIC_TYPES = new Set([
+  'DNa02',
+  'DNa03',
+  'DNa01',
+  'LAL010',
+  'SMP245',
+  'LHPD2c1',
+  'AOTU016_a',
+  'LAL030_a',
+])
+const HYGRO_RELAY_TYPES = new Set(['SMP389_b', 'SLP330', 'AOTU012', 'WED125', 'WED127', 'DNg13'])
+const NODE_KIND = new Uint8Array(UNIFIED_G.n)
+const NODE_TAU_SEC = new Float64Array(UNIFIED_G.n)
+const NODE_VIS_PROJ_SLOT = new Int16Array(UNIFIED_G.n).fill(-1)
+const NODE_MOD_MASK = new Uint8Array(UNIFIED_G.n) // 1=oral, 2=hygro, 4=vis_proj, 8=vis_relay, 16=vis_steer
+
+;(function classifyNodes() {
+  for (let i = 0; i < UNIFIED_G.n; i++) {
+    const nd = UNIFIED_G.nodes[i]
+    const t = nd.type
+    let mask = 0
+    if (nd.mods.includes('oral')) mask |= 1
+    if (nd.mods.includes('hygro')) mask |= 2
+    if (nd.mods.includes('visual_proj')) mask |= 4
+    if (nd.mods.includes('visual_relay')) mask |= 8
+    if (nd.mods.includes('visual_steer')) mask |= 16
+    NODE_MOD_MASK[i] = mask
+
+    if (t === 'ISN' || t === 'LB3a' || t === 'LB3b' || t === 'LB3c' || t === 'LgAG2') {
+      NODE_KIND[i] = KIND_SENS_ORAL
+      NODE_TAU_SEC[i] = 0.007
+    } else if (t === 'HRN_VP4' || t === 'HRN_VP5') {
+      NODE_KIND[i] = KIND_SENS_HYGRO
+      NODE_TAU_SEC[i] = 0.025
+    } else if (nd.mods.includes('visual_proj')) {
+      NODE_KIND[i] = KIND_VIS_PROJ
+      NODE_TAU_SEC[i] = 0.025
+    } else if (t === 'PRW004') {
+      NODE_KIND[i] = KIND_BIT
+      NODE_TAU_SEC[i] = 0.010
+    } else if (t === 'VP5+VP3_l2PN') {
+      NODE_KIND[i] = KIND_HYGRO_WET_PN
+      NODE_TAU_SEC[i] = 0.045
+    } else if (t === 'VP5+Z_adPN') {
+      NODE_KIND[i] = KIND_HYGRO_MOIST_PN
+      NODE_TAU_SEC[i] = 0.045
+    } else if (HYGRO_RELAY_TYPES.has(t)) {
+      NODE_KIND[i] = KIND_HYGRO_RELAY
+      NODE_TAU_SEC[i] = 0.045
+    } else if (CENTRAL_TONIC_TYPES.has(t)) {
+      NODE_KIND[i] = KIND_CENTRAL_TONIC
+      NODE_TAU_SEC[i] = t === 'DNa01' ? 0.100 : 0.025
+    } else if (t.startsWith('MN')) {
+      NODE_KIND[i] = KIND_OTHER_ORAL
+      NODE_TAU_SEC[i] = 0.007
+    } else {
+      NODE_KIND[i] = KIND_OTHER_ORAL
+      NODE_TAU_SEC[i] = 0.008
+    }
   }
-
-  step(s, h, cut = {}, dt = 0.01) {
-    const thirsty = clip(s.thirst)
-    const { g, v, next } = this
-
-    // Slow peripheral adaptation (qualitatively constrained by Chu 2024 Fig S2 25 s decay).
-    // When the fly experiences static high humidity without drinking, adaptHum approaches s.humidity,
-    // reducing the sustained phasic moist response so the animal can leave unrewarded moist patches.
-    const tauAdapt = 4.0 // seconds
-    const alphaAdapt = 1 - exp(-dt / tauAdapt)
-    const alphaFast = 1 - exp(-dt / 0.025)
-    const tauRel = 1 - exp(-dt / 0.06)
-
-    // Leucokinin / thirst modulation (Chu 2024 PNAS):
-    // IR8a suppressed by thirst (wet-avoidance in hydrated -> silenced/reversed in thirsty).
-    // IR68a gain increased by thirst. IR40a active in both states (dry-avoidance).
-    const ir8Gain = cut.Lkr ? 1.4 : max(0, 1.4 * (1 - 1.15 * thirsty))
-    const ir68Gain = 0.04 + 1.16 * thirsty
-    const ir40Gain = 0.75 + 0.35 * thirsty
-
-    for (let side = 0; side < 2; side++) {
-      const hum = clip(s.humidity[side] / 100) * 100
-      // Initialize slow adapting baseline to the real ambient humidity on step 0
-      if (!Number.isFinite(this.adaptHum[side])) this.adaptHum[side] = hum
-      this.adaptHum[side] += alphaAdapt * (hum - this.adaptHum[side])
-    }
-    // Bilateral antennal-lobe gain-control adaptation (Olsen & Wilson 2008):
-    // shared meanAdapt keeps d(moistL - moistR)/d(humL - humR) > 0 everywhere
-    // while adapting strongly (80%) on sustained unrewarded wet juice patches.
-    const meanAdapt = 0.5 * (this.adaptHum[0] + this.adaptHum[1])
-    const adaptFactor = 1 - 0.80 * clip((meanAdapt - 58) / 28)
-
-    for (let side = 0; side < 2; side++) {
-      const hum = clip(s.humidity[side] / 100) * 100
-      const off = cut.hygro || (!side ? cut.sacculusL : cut.sacculusR)
-      const delta = (hum - this.adaptHum[side]) / 100
-      const absH = hum / 100
-      // Tonic + phasic-adapting receptor currents (no negative firing rates!)
-      const moistRaw = clip((0.20 * absH + 0.65 * max(0, absH - 0.40)) * adaptFactor + 2.5 * max(0, delta))
-      const dryRaw = clip(0.45 * (1 - absH) + 2.0 * max(0, -delta))
-      const wetRaw = clip(0.85 * max(0, absH - 0.30) + 1.5 * max(0, delta))
-
-      this.ir68[side] = off || cut.moist ? 0 : clip(moistRaw * ir68Gain)
-      this.ir40[side] = off || cut.dry ? 0 : clip(dryRaw * ir40Gain)
-      this.ir8[side] = off || cut.IR8a ? 0 : clip(wetRaw * ir8Gain)
-    }
-
-    this.moistDrive = 0.5 * (this.ir68[0] + this.ir68[1])
-    this.dryDrive = 0.5 * (this.ir40[0] + this.ir40[1])
-
-    // Inject bilateral receptor activities into real MaleCNS sensory nodes,
-    // AND run a common-mode reference on the exact same graph with [mean, mean]
-    // input to cancel the single-specimen L/R cell-count asymmetry (e.g. HRN_VP5 L=4, R=8).
-    const propagate = (stateArr, nextArr, ir40In, ir68In, ir8In) => {
-      nextArr.fill(0)
-      const setSens = (idxs, arr) => {
-        for (const i of idxs) {
-          const sd = sideIdx(g.nodes[i])
-          if (sd >= 0) nextArr[i] = arr[sd]
-        }
-      }
-      setSens(this.vp4, ir40In)
-      setSens(this.vp5, ir68In)
-      setSens(this.dp1m, ir8In)
-      const cutVP = Boolean(cut.hygroRelay || cut.VP_PN)
-      const vpSet = cutVP ? new Set([...this.vp5PnIdx, ...this.vp4PnIdx]) : null
-      for (let i = 0; i < g.n; i++) {
-        const node = g.nodes[i]
-        if (node.type === 'HRN_VP4' || node.type === 'HRN_VP5' || node.type === 'ORN_DP1m') continue
-        if (vpSet && vpSet.has(i)) {
-          nextArr[i] = 0
-          continue
-        }
-        if (cut.DNa02 && node.type === 'DNa02') {
-          nextArr[i] = 0
-          continue
-        }
-        const inc = g.incoming[i]
-        const denom = g.inSum[i]
-        if (!denom || !inc.length) {
-          nextArr[i] = 0
-          continue
-        }
-        let cur = 0
-        for (let k = 0; k < inc.length; k++) cur += stateArr[inc[k][0]] * inc[k][1]
-        nextArr[i] = max(0, tanh((cur / denom) * 1.15))
-      }
-      for (let i = 0; i < g.n; i++) {
-        const isSens = g.nodes[i].type === 'HRN_VP4' || g.nodes[i].type === 'HRN_VP5' || g.nodes[i].type === 'ORN_DP1m'
-        stateArr[i] += (isSens ? alphaFast : tauRel) * (nextArr[i] - stateArr[i])
-      }
-    }
-
-    propagate(v, next, this.ir40, this.ir68, this.ir8)
-    const m40 = 0.5 * (this.ir40[0] + this.ir40[1])
-    const m68 = 0.5 * (this.ir68[0] + this.ir68[1])
-    const m8 = 0.5 * (this.ir8[0] + this.ir8[1])
-    propagate(this.vMean, this.nextMean, [m40, m40], [m68, m68], [m8, m8])
-
-    const avgSide = (stateArr, idxs) => {
-      const s = [0, 0], c = [0, 0]
-      for (const i of idxs) {
-        const sd = sideIdx(g.nodes[i])
-        if (sd >= 0) { s[sd] += stateArr[i]; c[sd]++ }
-      }
-      return [c[0] ? s[0] / c[0] : 0, c[1] ? s[1] / c[1] : 0]
-    }
-    this.dna02 = avgSide(v, this.dna02Idx)
-    const dna02Base = avgSide(this.vMean, this.dna02Idx)
-    this.dng13 = avgSide(v, this.dng13Idx)
-    this.dna03 = avgSide(v, this.dna03Idx)
-
-    // Single constant readout convention from verified MaleCNS laterality:
-    // VP5 (moist, IR68a) crosses to contralateral DNa02 (-2433 ipsi-contra).
-    // VP4 (dry, IR40a) and DP1m (wet, IR8a) are net ipsilateral (+672, +451 ipsi-contra).
-    // Subtracting the specimen's own common-mode baseline cancels anatomical count bias.
-    // Scale matches the differential DNa02 sensitivity scale in motor/periphery.mjs (order 10^2).
-    const rawDiff = (this.dna02[1] - dna02Base[1]) - (this.dna02[0] - dna02Base[0])
-    this.rawDiff = rawDiff
-    // Differential DNa02 readout gain (matches motor/periphery.mjs 155-scale order).
-    const hygroScale = 220.0
-    this.turn = cut.DNa02 || cut.hygroOpponent ? 0 : tanh(hygroScale * rawDiff)
-    return this.turn
+  for (let slot = 0; slot < UNIFIED_G.visualProjLocal.length; slot++) {
+    NODE_VIS_PROJ_SLOT[UNIFIED_G.visualProjLocal[slot]] = slot
   }
+})()
+
+const AFFERENT_TYPES = new Set([
+  'LB3a',
+  'LB3b',
+  'LB3c',
+  'LgAG2',
+  'HRN_VP4',
+  'HRN_VP5',
+  'ISN',
+  'LT51',
+  'LC33',
+  'LLPC1',
+])
+const EFFERENT_TYPES = new Set(['MN9', 'MN4a', 'MN4b', 'MN6', 'MN7', 'DNa02', 'DNa01', 'DNg13', 'DNa03'])
+
+const DEFAULT_DT_SUB = 0.01 / 4
+const DEFAULT_ALPHAS = new Float64Array(UNIFIED_G.n)
+for (let i = 0; i < UNIFIED_G.n; i++) DEFAULT_ALPHAS[i] = 1 - exp(-DEFAULT_DT_SUB / NODE_TAU_SEC[i])
+
+function meanIdx(arr, idxs) {
+  if (!idxs.length) return 0
+  let s = 0
+  for (let i = 0; i < idxs.length; i++) s += arr[idxs[i]]
+  return s / idxs.length
 }
 
-// --- Priority 1 + Bilateral Sugar Turn: MaleCNS 121-node Oral / Thirst / DNa02 Circuit ---
-// Pure synaptic propagation: zero direct sensory-to-interneuron shortcuts, zero global sugarMod/waterMod
-// overrides on interneurons, and uniform neuron activation equation across all relays/MNs.
-export class OralSubcircuit {
+// --- Unified 551-node Single-Specimen MaleCNS Local Circuit ---
+export class UnifiedLocalCircuit {
   constructor() {
-    this.g = ORAL_G
+    this.g = UNIFIED_G
     this.v = new Float64Array(this.g.n)
     this.next = new Float64Array(this.g.n)
     this.vMean = new Float64Array(this.g.n)
     this.nextMean = new Float64Array(this.g.n)
+    this.visDrive = new Float64Array(VIS_PROJ_N)
+    this.frame = new Float64Array(21)
+    this.lastEye = new Float64Array(7)
+    this.delay = new Float64Array(14)
+    this.motion = new Float64Array(14)
+    this.visActive = 0
+
+    // Slow peripheral adaptation states
+    this.adaptHum = [NaN, NaN]
+    this.sugarAdaptL = 0
+    this.sugarAdaptR = 0
+
+    // Tick guard so stepForTick runs EXACTLY ONCE per 10 ms simulation step
+    this.lastMs = -1
+
+    // Index groups (precomputed)
     const bt = this.g.byType
     this.isnIdx = bt.get('ISN') ?? []
     this.bitIdx = bt.get('PRW004') ?? []
-    this.gng094Idx = bt.get('GNG094') ?? []
     this.clavicleIdx = bt.get('GNG228') ?? []
     this.usneaIdx = bt.get('GNG175') ?? []
-    this.phantomIdx = bt.get('GNG229') ?? []
     this.fdgIdx = bt.get('GNG588') ?? []
     this.g2n1Idx = bt.get('GNG232') ?? []
-    this.gng353Idx = bt.get('GNG353') ?? []
-    this.gng468Idx = bt.get('GNG468') ?? []
-    this.gng089Idx = bt.get('GNG089') ?? []
     this.roundupIdx = bt.get('GNG108') ?? []
     this.lgag2Idx = bt.get('LgAG2') ?? []
     this.lgag2LIdx = this.lgag2Idx.filter((i) => this.g.nodes[i].side === 'L')
     this.lgag2RIdx = this.lgag2Idx.filter((i) => this.g.nodes[i].side === 'R')
-    this.dna02Idx = bt.get('DNa02') ?? []
-    this.dna02LIdx = this.dna02Idx.filter((i) => this.g.nodes[i].side === 'L')
-    this.dna02RIdx = this.dna02Idx.filter((i) => this.g.nodes[i].side === 'R')
     this.lb3aIdx = bt.get('LB3a') ?? []
     this.lb3bIdx = bt.get('LB3b') ?? []
     this.lb3cIdx = bt.get('LB3c') ?? []
@@ -248,18 +273,45 @@ export class OralSubcircuit {
     this.mn4bIdx = bt.get('MN4b') ?? []
     this.mn6Idx = bt.get('MN6') ?? []
     this.mn7Idx = bt.get('MN7') ?? []
-    // Separate left and right labellar effector motor neuron pools (MN6 + MN7).
     this.labLIdx = [...this.mn6Idx, ...this.mn7Idx].filter((i) => this.g.nodes[i].side === 'L')
     this.labRIdx = [...this.mn6Idx, ...this.mn7Idx].filter((i) => this.g.nodes[i].side === 'R')
-    this.sugarAdaptL = 0
-    this.sugarAdaptR = 0
-    this.waterAdapt = 0
+
+    this.vp4Idx = bt.get('HRN_VP4') ?? []
+    this.vp5Idx = bt.get('HRN_VP5') ?? []
+    this.vp5MoistPnIdx = bt.get('VP5+Z_adPN') ?? []
+    this.vp5WetPnIdx = bt.get('VP5+VP3_l2PN') ?? []
+    this.vp4PnIdx = [...(bt.get('VP4_vPN') ?? []), ...(bt.get('VP4+_vPN') ?? [])]
+    this.visRelayIdx = Array.from(this.g.visualRelayLocal)
+
+    this.dna02L = this.g.byBodyId.get(523769)
+    this.dna02R = this.g.byBodyId.get(10360)
+    this.dna03L = this.g.byBodyId.get(519624)
+    this.dna03R = this.g.byBodyId.get(10975)
+    this.dna01L = this.g.byBodyId.get(10442)
+    this.dna01R = this.g.byBodyId.get(10760)
+    this.dna02Idx = [this.dna02L, this.dna02R]
+    this.dna03Idx = [this.dna03L, this.dna03R]
+    this.dna01Idx = [this.dna01L, this.dna01R]
+
+    // Exposed live readouts
+    this.ir40 = [0, 0]
+    this.ir68 = [0, 0]
+    this.ir8 = [0, 0]
+    this.moistDrive = 0
+    this.dryDrive = 0
+    this.dna02 = [0, 0]
+    this.dna03 = [0, 0]
+    this.dna01 = [0, 0]
+    this.dna02Diff = 0
+    this.dna02Slow = 0
+    this.dna02Turn = 0
+    this.dna01Diff = 0
+    this.dna01Turn = 0
+    this.lightDrive = 0
     this.mn9 = 0
     this.mn4 = 0
     this.labL = 0
     this.labR = 0
-    this.dna02 = [0, 0]
-    this.sugarDNa02Turn = 0
     this.sugarTerminalGain = 0
     this.sugarRelayActivity = 0
     this.waterRelayActivity = 0
@@ -269,119 +321,300 @@ export class OralSubcircuit {
     this.fdgActivity = 0
     this.roundupActivity = 0
     this.usneaActivity = 0
+    this.visSteps = 0
+    this.stepCalls = 0
+  }
+
+  readRetina(eye, dt) {
+    if (!eye || eye.length !== 7) {
+      this.visDrive.fill(0)
+      return
+    }
+    let pk = 0
+    for (let i = 0; i < 7; i++) if (abs(eye[i]) > pk) pk = abs(eye[i])
+    if (!this.visActive && pk === 0) {
+      this.visDrive.fill(0)
+      return
+    }
+    const frame = this.frame
+    const k = -expm1(-dt / 0.08)
+    const p = this.motion
+    for (let i = 0; i < 7; i++) {
+      frame[i] = eye[i]
+      const x = eye[i] - this.lastEye[i]
+      p[i] = max(0, -x)
+      p[7 + i] = max(0, x)
+      this.lastEye[i] = eye[i]
+    }
+    for (let j = 0; j < 14; j++) {
+      const a = j % 7
+      const inner = j - a + VIS_PREV[a]
+      const difference = this.delay[inner] * p[j] - this.delay[j] * p[inner]
+      frame[7 + j] = tanh(8 * max(0, difference))
+    }
+    let maxDelay = 0
+    for (let j = 0; j < 14; j++) {
+      this.delay[j] += k * (p[j] - this.delay[j])
+      if (abs(this.delay[j]) > maxDelay) maxDelay = abs(this.delay[j])
+    }
+    for (let i = 0; i < VIS_PROJ_N; i++) {
+      const f = VIS_FOOTPRINT[i]
+      const start = VIS_OFF_TYPE[i] ? 7 : 0
+      const end = VIS_OFF_TYPE[i] ? 21 : 7
+      let z = 0
+      for (let j = start; j < end; j++) z += f[j] * frame[j]
+      this.visDrive[i] = max(0, tanh(z))
+    }
+    this.visActive = max(pk, maxDelay)
   }
 
   step(s, h, a, cut = {}, dt = 0.01) {
     const { g, v, next, vMean, nextMean } = this
-    // Sub-step the 121-node graph (4x per 10 ms) with physiological membrane time constants
-    // (tau_m = 10 ms sensory/motor, 12 ms interneurons) so the 4-hop LB3a->GNG228->DNge173->GNG108->MN9
-    // chain settles within ~40-50 ms without skipping real synaptic propagation.
-    const subSteps = 4
-    const dtSub = dt / subSteps
-    const alphaFast = 1 - exp(-dtSub / 0.010)
-    const alphaMid = 1 - exp(-dtSub / 0.012)
+    const useFastCSR = g === UNIFIED_G
+    this.stepCalls++
 
-    // Interoceptive hormone & osmolality inputs at real receptor-bearing cells
-    const thirsty = clip(s.thirst)
-    const akh = cut.AKHR ? 0 : clip(h.akh)
-    const insulin = cut.InR ? 0 : clip(h.insulin)
-    const dry = clip(thirsty)
-    // ISN co-expresses AKHR (hunger-excited) and Nanchung (osmolality-inhibited) (Jourjine 2016)
-    const isnTarget = cut.ISN ? 0 : clip(0.1 + 0.9 * akh - 0.85 * dry)
-    // Crop/pharyngeal mechanosensory stretch (Piezo) and escape alarm
-    const stretch = s.native && !cut.Piezo ? 1 / (1 + exp(-((s.crop * 150) / 374 - 0.36) * 18)) : 0
-    const alarm = clip(a.brain.alarm)
+    // 1. Retinal preprocessing (visual projection neurons receive direct retinal drive)
+    this.readRetina(s.retina, dt)
+
+    // 2. Interoceptive hormones & osmolality
+    const thirsty = clip(s.thirst ?? 0)
+    const akh = cut.AKHR ? 0 : clip(h?.akh ?? 0)
+    const insulin = cut.InR ? 0 : clip(h?.insulin ?? 0)
+    const isnTarget = cut.ISN ? 0 : clip(0.1 + 0.9 * akh - 0.85 * thirsty)
+    const stretch = s.native && !cut.Piezo ? 1 / (1 + exp(-(((s.crop ?? 0) * 150) / 374 - 0.36) * 18)) : 0
+    const alarm = clip(a?.brain?.alarm ?? 0)
     const gatePhys = (1 - stretch) * (1 - 0.85 * alarm)
 
-    // Sensory inputs separated strictly by modality, organ, side, and continuous hypo-osmotic ppk28 curve
-    const lipSweet = cut.taste || cut.labellar ? 0 : clip(s.sweet)
-    const footSweetL = cut.taste || cut.tarsus ? 0 : clip(max(s.tarsal[0], s.tarsal[2], s.tarsal[4]))
-    const footSweetR = cut.taste || cut.tarsus ? 0 : clip(max(s.tarsal[1], s.tarsal[3], s.tarsal[5]))
-    const lipWater = cut.ppk28 || cut.taste || cut.labellar ? 0 : clip(max(...s.waterLips))
-    const footWater = cut.ppk28 || cut.taste || cut.tarsus ? 0 : clip(s.waterFoot)
+    // 3. Oral gustatory inputs (zero duplicate water injection anywhere downstream!)
+    const lipSweet = cut.taste || cut.labellar ? 0 : clip(s.sweet ?? 0)
+    const tarsal = s.tarsal ?? [0, 0, 0, 0, 0, 0]
+    const footSweetL = cut.taste || cut.tarsus ? 0 : clip(max(tarsal[0], tarsal[2], tarsal[4]))
+    const footSweetR = cut.taste || cut.tarsus ? 0 : clip(max(tarsal[1], tarsal[3], tarsal[5]))
+    const wLips = s.waterLips ?? [0, 0]
+    const lipWater = cut.ppk28 || cut.taste || cut.labellar ? 0 : clip(max(wLips[0], wLips[1]))
+    const footWater = cut.ppk28 || cut.taste || cut.tarsus ? 0 : clip(s.waterFoot ?? 0)
 
-    // Mild per-side sensory adaptation on sustained unrewarded tarsal sugar contact
-    const alphaAdapt = 1 - exp(-dt / 3.0)
-    this.sugarAdaptL += alphaAdapt * (footSweetL - this.sugarAdaptL)
-    this.sugarAdaptR += alphaAdapt * (footSweetR - this.sugarAdaptR)
+    const alphaSugarAdapt = 1 - exp(-dt / 3.0)
+    this.sugarAdaptL += alphaSugarAdapt * (footSweetL - this.sugarAdaptL)
+    this.sugarAdaptR += alphaSugarAdapt * (footSweetR - this.sugarAdaptR)
     const sugarPhasicL = footSweetL * (0.45 + 0.55 * exp(-2.0 * this.sugarAdaptL))
     const sugarPhasicR = footSweetR * (0.45 + 0.55 * exp(-2.0 * this.sugarAdaptR))
     const sugarPhasicM = 0.5 * (sugarPhasicL + sugarPhasicR)
-    // Water taste enters EXCLUSIVELY at LB3a water GRNs (zero duplicate downstream injection!).
     const waterGRN = max(lipWater, 0.9 * footWater) * gatePhys
-
-    // Sugar GRN terminal gain suppressed by insulin (InR, Arntsen 2026) and restrained by
-    // real graph BiT/PRW004 state (González-Segarra 2023).
     const inrGain = cut.InR ? 1.0 : max(0, 1 - 1.2 * insulin)
+
+    // 4. Hygrosensory inputs with shared bilateral meanAdapt gain control (Olsen & Wilson 2008)
+    //    and antennal-lobe lateral contrast normalization (Gaudry et al. 2013) so subtle
+    //    inter-antennal gradients (~0.1-0.5% RH across 0.26 mm) survive downstream synaptic dilution.
+    const humArr = s.humidity ?? [50, 50]
+    const alphaHumAdapt = 1 - exp(-dt / 4.0)
+    for (let side = 0; side < 2; side++) {
+      const hum = clip(humArr[side] / 100) * 100
+      if (!Number.isFinite(this.adaptHum[side])) this.adaptHum[side] = hum
+      this.adaptHum[side] += alphaHumAdapt * (hum - this.adaptHum[side])
+    }
+    const meanHum = 0.5 * (clip(humArr[0] / 100) * 100 + clip(humArr[1] / 100) * 100)
+    const meanAdapt = 0.5 * (this.adaptHum[0] + this.adaptHum[1])
+    const adaptFactor = 1 - 0.80 * clip((meanAdapt - 58) / 28)
+
+    // Leucokinin / thirst modulation on real VP5/VP4 pathways (Chu et al. 2024 PNAS):
+    // - VP5+Z_adPN (moist attraction): enhanced by thirst.
+    // - VP5+VP3_l2PN (wet avoidance, contralateral to DNa02): suppressed by thirst (Lkr).
+    // - VP4_vPN / VP4+_vPN (GABAergic dry avoidance): active in both states.
+    const wetGain = cut.IR8a ? 0 : cut.Lkr ? 1.5 : max(0, 1.5 * (1 - 1.15 * thirsty))
+    const moistMod = 0.02 + 0.98 * thirsty
+    const wetMod = cut.IR8a ? 0 : cut.Lkr ? 1.0 : max(0, 1 - 1.15 * thirsty)
+    const dryGain = 0.70 + 0.30 * thirsty
+
+    for (let side = 0; side < 2; side++) {
+      const hum = clip(humArr[side] / 100) * 100
+      const off = Boolean(cut.hygro || (!side ? cut.sacculusL : cut.sacculusR))
+      const delta = (hum - this.adaptHum[side]) / 100
+      const contra = (hum - meanHum) / 100
+      const absH = hum / 100
+      // Smooth sigmoidal AL bilateral contrast normalization (never clips/inverts at large gradients).
+      // Purely zero when humidity[0] === humidity[1] or when sacculus is cut.
+      const cSig = tanh(220.0 * contra)
+      const moistRaw = clip((0.20 * absH + 0.65 * max(0, absH - 0.40)) * adaptFactor + 2.5 * max(0, delta) + 0.30 * cSig * adaptFactor)
+      // Real IR40a dry cells respond mainly to dry air (<60% RH) and drying transients.
+      const dryRaw = clip((0.65 * max(0, 0.60 - absH)) / 0.60 + 2.0 * max(0, -delta) - 0.14 * cSig * clip((0.72 - absH) / 0.35))
+      const wetRaw = clip(0.85 * max(0, absH - 0.30) + 1.5 * max(0, delta) + 0.25 * cSig * clip((absH - 0.40) / 0.30))
+      this.ir68[side] = off || cut.moist ? 0 : clip(moistRaw * (0.35 + 0.65 * thirsty) + 0.45 * wetRaw * wetGain)
+      this.ir40[side] = off || cut.dry ? 0 : clip(dryRaw * dryGain)
+      this.ir8[side] = off || cut.IR8a ? 0 : clip(wetRaw * wetMod)
+    }
+    this.moistDrive = 0.5 * (this.ir68[0] + this.ir68[1])
+    this.dryDrive = 0.5 * (this.ir40[0] + this.ir40[1])
+
+    // Sub-step unified graph 4x per 10 ms tick so 4-hop LB3a->GNG228->DNge173->GNG108->MN9
+    // settles within ~40-50 ms using realistic membrane time constants (10-12 ms oral, 25 ms steer).
+    const subSteps = 4
+    const dtSub = dt / subSteps
+    let alphas = DEFAULT_ALPHAS
+    if (dt !== 0.01) {
+      alphas = new Float64Array(g.n)
+      for (let i = 0; i < g.n; i++) alphas[i] = 1 - exp(-dtSub / NODE_TAU_SEC[i])
+    }
 
     const cutFdg = Boolean(cut.Fdg || cut.GNG588)
     const cutRoundup = Boolean(cut.Roundup || cut.GNG108)
     const cutUsnea = Boolean(cut.Usnea || cut.GNG175)
     const cutClavicle = Boolean(cut.Clavicle || cut.GNG228)
+    const cutVP = Boolean(cut.hygroRelay || cut.VP_PN)
+    const cutBodySet = cut.bodyIds ? (cut.bodyIds instanceof Set ? cut.bodyIds : new Set(cut.bodyIds)) : null
 
-    const propagate = (stateArr, nextArr, lgL, lgR) => {
+    const vp4Mean = 0.5 * (this.ir40[0] + this.ir40[1])
+    const vp5Mean = 0.5 * (this.ir68[0] + this.ir68[1])
+
+    // Shared transfer parameters (uniform within each physiological class; zero per-cell hacks)
+    const ORAL_THR = 0.02
+    const ORAL_GAIN = 2.55
+    const TONIC_BIAS = 0.22
+    const CENTRAL_GAIN = 1.15
+    const HYGRO_RELAY_GAIN = 1.6
+    // Asymmetric LB3a water-GRN transduction kinetics (Cameron 2010; Chen 2010;
+    // matches motor/periphery.mjs asymmetric tarsal kinetics): fast onset, ~35 ms decay.
+    const alphaLB3aOn = 1 - exp(-dtSub / 0.005)
+    const alphaLB3aOff = 1 - exp(-dtSub / 0.035)
+
+    const isCutNode = (i, nd, isMainState) => {
+      const t = nd.type
+      if (isMainState && cutBodySet && cutBodySet.has(nd.bodyId)) return true
+      if (isMainState && cut.DNa02_L && nd.bodyId === 523769) return true
+      if (isMainState && cut.DNa02_R && nd.bodyId === 10360) return true
+      if (isMainState && cut.DNa03_L && nd.bodyId === 519624) return true
+      if (isMainState && cut.DNa03_R && nd.bodyId === 10975) return true
+      if (cut.DNa02 && t === 'DNa02') return true
+      if (cut.DNa03 && t === 'DNa03') return true
+      if (cut.DNa01 && t === 'DNa01') return true
+      if (cut.disconnect && (t === 'DNa02' || t === 'DNa01')) return true
+      if (cut.MN9 && t === 'MN9') return true
+      if (cutFdg && t === 'GNG588') return true
+      if (cutRoundup && t === 'GNG108') return true
+      if (cutUsnea && t === 'GNG175') return true
+      if (cutClavicle && t === 'GNG228') return true
+      if (cutVP && (t === 'VP5+Z_adPN' || t === 'VP5+VP3_l2PN' || t === 'VP4_vPN' || t === 'VP4+_vPN')) return true
+      if (cut[t] && (NODE_MOD_MASK[i] & (8 | 16))) return true
+      return false
+    }
+
+    const propagate = (stateArr, nextArr, lgL, lgR, vp4In, vp5In, isMainState) => {
       const bitVal = cut.BiT ? 0 : meanIdx(stateArr, this.bitIdx)
       const bitGate = max(0, 1 - 1.15 * bitVal)
       const sugarTerminalGain = clip(inrGain * bitGate * gatePhys)
       nextArr.fill(0)
-      // Assign sensory & interoceptive inputs strictly to their real receptor cell types:
+
+      // Sensory / interoceptive inputs strictly at receptor-bearing nodes
       for (const i of this.isnIdx) nextArr[i] = isnTarget
       for (const i of this.lgag2LIdx) nextArr[i] = lgL * sugarTerminalGain
       for (const i of this.lgag2RIdx) nextArr[i] = lgR * sugarTerminalGain
       for (const i of this.lb3aIdx) nextArr[i] = waterGRN
       for (const i of this.lb3bIdx) nextArr[i] = lipSweet * sugarTerminalGain
       for (const i of this.lb3cIdx) nextArr[i] = lipSweet * sugarTerminalGain
+      for (const i of this.vp4Idx) {
+        const sd = sideIdx(g.nodes[i])
+        if (sd >= 0) nextArr[i] = vp4In[sd]
+      }
+      for (const i of this.vp5Idx) {
+        const sd = sideIdx(g.nodes[i])
+        if (sd >= 0) nextArr[i] = vp5In[sd]
+      }
+      const visProj = g.visualProjLocal
+      for (let slot = 0; slot < VIS_PROJ_N; slot++) {
+        const idx = visProj[slot]
+        const nd = g.nodes[idx]
+        if (!isMainState || cut[nd.type] || cutBodySet?.has(nd.bodyId)) {
+          // Common-mode reference uses resting zero visual drive so asymmetric
+          // retinal contrast produces a true lateral difference on DNa02/DNa01.
+          nextArr[idx] = 0
+        } else {
+          nextArr[idx] = this.visDrive[slot]
+        }
+      }
 
-      // Propagate strictly through real MaleCNS directed edges using ONE uniform neuron equation
-      // (DNa02 uses unsaturated linear-range gain). Preserves original g.inSum[i] denominator on lesions.
+      // Single unified graph update loop (zero duplicate neurons, zero re-normalization on lesion)
+      const { rowPtr, srcIdx, edgeW, inSum, incoming, nodes } = g
       for (let i = 0; i < g.n; i++) {
-        const t = g.nodes[i].type
-        if (t === 'ISN' || t === 'LgAG2' || t === 'LB3a' || t === 'LB3b' || t === 'LB3c') continue
-        if (t === 'PRW004') {
-          // BiT receives real ISN -> PRW004 input (442 syn), functionally inhibitory (González-Segarra 2023)
+        const kind = NODE_KIND[i]
+        if (kind === KIND_SENS_ORAL || kind === KIND_SENS_HYGRO || kind === KIND_VIS_PROJ) continue
+        const nd = nodes[i]
+        if (isCutNode(i, nd, isMainState)) {
+          nextArr[i] = 0
+          continue
+        }
+        const denom = inSum[i]
+        if (!denom) continue
+
+        if (kind === KIND_BIT) {
           if (cut.BiT) continue
-          const inc = g.incoming[i]
-          const denom = g.inSum[i] || 1
           let isnCur = 0
-          for (let k = 0; k < inc.length; k++) {
-            if (g.nodes[inc[k][0]].type === 'ISN') isnCur += stateArr[inc[k][0]] * Math.abs(inc[k][1])
+          if (useFastCSR) {
+            for (let p = rowPtr[i], pe = rowPtr[i + 1]; p < pe; p++) {
+              const sNode = srcIdx[p]
+              if (nodes[sNode].type === 'ISN') isnCur += stateArr[sNode] * abs(edgeW[p])
+            }
+          } else {
+            const inc = incoming[i]
+            for (let k = 0; k < inc.length; k++) {
+              if (nodes[inc[k][0]].type === 'ISN') isnCur += stateArr[inc[k][0]] * abs(inc[k][1])
+            }
           }
           nextArr[i] = clip(0.88 - 0.9 * (isnCur / denom))
           continue
         }
-        if (cutFdg && t === 'GNG588') continue
-        if (cutRoundup && t === 'GNG108') continue
-        if (cutUsnea && t === 'GNG175') continue
-        if (cutClavicle && t === 'GNG228') continue
-        if (cut.MN9 && t === 'MN9') continue
-        if (cut.DNa02 && t === 'DNa02') continue
 
-        const inc = g.incoming[i]
-        const denom = g.inSum[i]
-        if (!denom || !inc.length) continue
         let cur = 0
-        for (let k = 0; k < inc.length; k++) cur += stateArr[inc[k][0]] * inc[k][1]
+        const skipVisDirect = Boolean(cut.noDirect && nd.type === 'DNa02')
+        const skipVisRelay = Boolean(cut.noRelay && nd.type === 'DNa02')
+        if (useFastCSR) {
+          for (let p = rowPtr[i], pe = rowPtr[i + 1]; p < pe; p++) {
+            const sNode = srcIdx[p]
+            if (skipVisDirect && (NODE_MOD_MASK[sNode] & 4)) continue
+            if (skipVisRelay && (NODE_MOD_MASK[sNode] & 8)) continue
+            cur += stateArr[sNode] * edgeW[p]
+          }
+        } else {
+          const inc = incoming[i]
+          for (let k = 0; k < inc.length; k++) {
+            const sNode = inc[k][0]
+            if (skipVisDirect && (NODE_MOD_MASK[sNode] & 4)) continue
+            if (skipVisRelay && (NODE_MOD_MASK[sNode] & 8)) continue
+            cur += stateArr[sNode] * inc[k][1]
+          }
+        }
         const synDrive = cur / denom
 
-        nextArr[i] =
-          t === 'DNa02'
-            ? max(0, tanh((synDrive - 0.02) * 1.4))
-            : max(0, tanh((synDrive - 0.04) * 4.2))
+        if (kind === KIND_HYGRO_WET_PN) {
+          nextArr[i] = max(0, tanh(synDrive * 2.2)) * wetMod
+        } else if (kind === KIND_HYGRO_MOIST_PN) {
+          nextArr[i] = max(0, tanh(synDrive * 2.2)) * moistMod
+        } else if (kind === KIND_HYGRO_RELAY) {
+          nextArr[i] = max(0, tanh(synDrive * HYGRO_RELAY_GAIN))
+        } else if (kind === KIND_CENTRAL_TONIC) {
+          nextArr[i] = max(0, tanh(TONIC_BIAS + CENTRAL_GAIN * synDrive))
+        } else {
+          // Quiescent oral relays & motor neurons (non-latching threshold + gain)
+          nextArr[i] = max(0, tanh((synDrive - ORAL_THR) * ORAL_GAIN))
+        }
       }
 
       for (let i = 0; i < g.n; i++) {
-        const t = g.nodes[i].type
-        const isFast = t.startsWith('LB3') || t.startsWith('LgAG') || t.startsWith('MN')
-        stateArr[i] += (isFast ? alphaFast : alphaMid) * (nextArr[i] - stateArr[i])
+        let aStep = alphas[i]
+        if (NODE_KIND[i] === KIND_SENS_ORAL && g.nodes[i].type === 'LB3a') {
+          aStep = nextArr[i] > stateArr[i] ? alphaLB3aOn : alphaLB3aOff
+        }
+        stateArr[i] += aStep * (nextArr[i] - stateArr[i])
       }
       return sugarTerminalGain
     }
 
     for (let stepIdx = 0; stepIdx < subSteps; stepIdx++) {
-      this.sugarTerminalGain = propagate(v, next, sugarPhasicL, sugarPhasicR)
-      propagate(vMean, nextMean, sugarPhasicM, sugarPhasicM)
+      this.sugarTerminalGain = propagate(v, next, sugarPhasicL, sugarPhasicR, this.ir40, this.ir68, true)
+      // Common-mode baseline cancels anatomical L/R asymmetry across both sugar and humidity pathways.
+      propagate(vMean, nextMean, sugarPhasicM, sugarPhasicM, [vp4Mean, vp4Mean], [vp5Mean, vp5Mean], false)
     }
 
+    // 5. Read out shared descending & motor neuron activities from the ONE state vector `v`
     this.isnActivity = meanIdx(v, this.isnIdx)
     this.bitActivity = meanIdx(v, this.bitIdx)
     this.clavicleActivity = meanIdx(v, this.clavicleIdx)
@@ -391,95 +624,51 @@ export class OralSubcircuit {
     this.sugarRelayActivity = clip(0.5 * (meanIdx(v, this.g2n1Idx) + this.fdgActivity))
     this.waterRelayActivity = clip(0.5 * (this.clavicleActivity + this.usneaActivity))
 
-    const dL = meanIdx(v, this.dna02LIdx)
-    const dR = meanIdx(v, this.dna02RIdx)
-    const bL = meanIdx(vMean, this.dna02LIdx)
-    const bR = meanIdx(vMean, this.dna02RIdx)
+    const dL = v[this.dna02L]
+    const dR = v[this.dna02R]
+    const bL = vMean[this.dna02L]
+    const bR = vMean[this.dna02R]
     this.dna02 = [dL, dR]
-    // Bilateral tarsal sugar -> GNG353/GNG588 -> GNG569/GNG548/VES087 -> DNa02 descending turn.
-    // Common-mode baseline cancels anatomical L/R asymmetry; suppressed during labellar contact
-    // or when both DNa02 cells are silent (no phantom turn from subtracting vMean).
-    const rawSugarDiff = dL + dR > 1e-6 ? (dL - bL) - (dR - bR) : 0
-    this.sugarDNa02Turn = cut.DNa02 || lipSweet > 0.5 ? 0 : tanh(140.0 * rawSugarDiff)
+    this.dna03 = [v[this.dna03L], v[this.dna03R]]
+    this.dna01 = [v[this.dna01L], v[this.dna01R]]
 
+    // ONE SINGLE unified DNa02 steering readout (strictly ipsilateral: L-R > 0 => left turn).
+    // ZERO lipSweet > 0.5 cutoff gate, ZERO separate modality turn sums, ZERO R-L sign flips!
+    this.dna02Diff = dL + dR > 1e-6 ? (dL - bL) - (dR - bR) : 0
+    this.dna02Slow += -expm1(-dt / 0.15) * (this.dna02Diff - this.dna02Slow)
+    const dna02Trans = this.dna02Diff - this.dna02Slow
+    const K_DNA02 = 85.0
+    const K_TRANS = 0.35
+    this.dna02Turn =
+      cut.DNa02 || cut.disconnect ? 0 : tanh(K_DNA02 * (this.dna02Diff + K_TRANS * dna02Trans))
+
+    // Parallel low-gain DNa01 steering readout (distinct cell pair #10442/#10760)
+    const a1L = v[this.dna01L]
+    const a1R = v[this.dna01R]
+    const ab1L = vMean[this.dna01L]
+    const ab1R = vMean[this.dna01R]
+    this.dna01Diff = a1L + a1R > 1e-6 ? (a1L - ab1L) - (a1R - ab1R) : 0
+    const K_DNA01 = 22.0
+    const footGain = s.foot == null ? 1 : clip(s.foot)
+    this.dna01Turn = cut.DNa01 || cut.disconnect ? 0 : tanh(K_DNA01 * this.dna01Diff) * footGain
+    this.lightDrive = this.dna02Turn * 0.5 + this.dna01Turn
+
+    // Oral motor neuron effector readouts
     this.mn9 = cut.MN9 ? 0 : meanIdx(v, this.mn9Idx)
-    const mn4a = meanIdx(v, this.mn4aIdx)
-    const mn4b = meanIdx(v, this.mn4bIdx)
-    this.mn4 = clip(0.5 * (mn4a + mn4b))
-    // True left/right separation of MN6 + MN7 labellar spreading motor pools.
+    this.mn4 = clip(0.5 * (meanIdx(v, this.mn4aIdx) + meanIdx(v, this.mn4bIdx)))
     this.labL = meanIdx(v, this.labLIdx)
     this.labR = meanIdx(v, this.labRIdx)
     return this.mn9
   }
-}
 
-function meanIdx(arr, idxs) {
-  if (!idxs.length) return 0
-  let s = 0
-  for (let i = 0; i < idxs.length; i++) s += arr[idxs[i]]
-  return s / idxs.length
-}
-
-// Install the isolated Phase-1 candidate on a single fly inside CandidateRoom.
-function attachCandidate(w, a, opts) {
-  const b = a.brain
-  const env = b.environment
-  const hygro = new HygroSubcircuit()
-  const oral = new OralSubcircuit()
-  a.thirstCandidate = { hygro, oral, scrambleLegacy: Boolean(opts.scrambleLegacy), bypassChecks: 0 }
-
-  // 1. Replace binary aqueous with continuous hypo-osmotic ppk28 response on every food dish,
-  //    AND keep realistic Raoult-law water activity (never zeroing juice humidity!).
-  for (const dish of w.food) {
-    const mol = dish.pure ? 0 : (dish.sucroseMM ?? 0) / 1000
-    dish.aqueous = ppk28Response(mol, w.cut)
-    dish.waterActivity = waterActivity(mol)
-  }
-
-  // 2. Patch ONLY Priority-1 oral(): zero fallback to old b.oral(), Math.max(), 1-biT^2,
-  //    fire(hunger...), acceptance, or 17*foot.
-  const origSample = a.palate.sample.bind(a.palate)
-  a.palate.sample = (s, cut) => {
-    origSample(s, cut)
-    // Explicitly discard the old Math.max(b.rawMN9, spikeDrive) override
-    if (opts.scrambleLegacy) {
-      b.rawMN9 = 0.9999
-      a.integration.initialTaste = 0.9999
-      a.integration.spikeDrive = 0.9999
-    }
-  }
-
-  b.oral = (s, _stretch, cut = {}) => {
-    // Recompute continuous hypo-osmotic ppk28 water taste using real dish molarity
-    // (purely sensory, separate from waterFraction).
-    const mn9 = oral.step(s, a.h, a, cut, 0.01)
-    b.mn = mn9
-    const m = b.mouth
-    m.pump = mn9
-    // Honest motor-to-effector mapping: MN4a/b exclusively drive hinge,
-    // left/right MN6+MN7 exclusively drive left/right labella (zero MN9 substitute!).
-    m.hinge = mn9 * tanh(oral.mn4 * 1.8)
-    const gate = s.oral?.gate ?? 1
-    m.lab[0] = mn9 * tanh(oral.labL * 1.8) * gate
-    m.lab[1] = mn9 * tanh(oral.labR * 1.8) * gate
-    m.open = clip(1.4 * max(0, m.hinge * 0.5 * (m.lab[0] + m.lab[1])))
-    b.feeding.update(s, m.pump, cut)
-    if (opts.scrambleLegacy) {
-      // Adversarial poison values into retired variables — must NEVER affect output!
-      b.rawMN9 = 0.987654
-      a.thirstCandidate.bypassChecks++
-    }
-  }
-
-  // 3. Patch ONLY Priority-2 environment sense/premotor outputs:
-  //    Replace artificial (8 + 110*janu/(0.06+moist))*opponent, exp(-3.5*janu) explore
-  //    suppression, and hunger-independent 1.45*sugarTurn with the MaleCNS HygroSubcircuit.
-  const origSense = env.sense.bind(env)
-  env.sense = (s, cut) => {
-    // Apply Raoult-law water-activity adjustment to physical humidity field (subtle ~1.8% at 1000 mM;
-    // juice STILL emits strong water vapor!).
-    if (!opts.noWaterActivity && w.food.length) {
-      const co = Math.cos(a.yaw), si = Math.sin(a.yaw)
+  // Ensure the unified circuit updates EXACTLY ONCE per 10 ms world tick
+  stepForTick(w, a, s, cut = {}, opts = {}) {
+    if (this.lastMs === w.ms) return this.mn9
+    this.lastMs = w.ms
+    // Apply physical Raoult-law water-activity adjustment before reading s.humidity
+    if (!opts.noWaterActivity && w.food?.length) {
+      const co = Math.cos(a.yaw),
+        si = Math.sin(a.yaw)
       for (let i = 0; i < 2; i++) {
         const side = i ? -1 : 1
         const x = a.x + co * 0.96 - si * side * 0.13
@@ -497,22 +686,71 @@ function attachCandidate(w, a, opts) {
         s.humidity[i] = wet
       }
     }
+    return this.step(s, a.h, a, { ...w.cut, ...cut }, 0.01)
+  }
+}
 
-    // Keep thermal & other untouched sensory housekeeping from origSense,
-    // with legacy humidity channel suppressed so env.avoid is purely thermal.
+// Install the unified single-specimen local circuit on a single fly inside CandidateRoom.
+function attachCandidate(w, a, opts) {
+  const b = a.brain
+  const env = b.environment
+  const unified = new UnifiedLocalCircuit()
+  a.thirstCandidate = {
+    circuit: unified,
+    scrambleLegacy: Boolean(opts.scrambleLegacy),
+    bypassChecks: 0,
+    wallZeroHits: 0,
+  }
+  if (!b.channels) b.channels = unified
+
+  // 1. Replace binary aqueous with continuous hypo-osmotic ppk28 response on every food dish,
+  //    AND keep realistic Raoult-law water activity (never zeroing juice humidity!).
+  for (const dish of w.food) {
+    const mol = dish.pure ? 0 : (dish.sucroseMM ?? 0) / 1000
+    dish.aqueous = ppk28Response(mol, w.cut)
+    dish.waterActivity = waterActivity(mol)
+  }
+
+  // 2. Patch oral(): strictly reads unified circuit motor neurons (zero fallback to old b.oral()).
+  const origSample = a.palate.sample.bind(a.palate)
+  a.palate.sample = (s, cut) => {
+    origSample(s, cut)
+    if (opts.scrambleLegacy) {
+      b.rawMN9 = 0.9999
+      a.integration.initialTaste = 0.9999
+      a.integration.spikeDrive = 0.9999
+    }
+  }
+
+  b.oral = (s, _stretch, cut = {}) => {
+    const mn9 = unified.stepForTick(w, a, s, cut, opts)
+    b.mn = mn9
+    const m = b.mouth
+    m.pump = mn9
+    // Honest motor-to-effector mapping: MN4a/b exclusively drive hinge,
+    // left/right MN6+MN7 exclusively drive left/right labella (zero MN9 substitute!).
+    m.hinge = mn9 * tanh(unified.mn4 * 1.8)
+    const gate = s.oral?.gate ?? 1
+    m.lab[0] = mn9 * tanh(unified.labL * 1.8) * gate
+    m.lab[1] = mn9 * tanh(unified.labR * 1.8) * gate
+    m.open = clip(1.4 * max(0, m.hinge * 0.5 * (m.lab[0] + m.lab[1])))
+    b.feeding.update(s, m.pump, cut)
+    if (opts.scrambleLegacy) {
+      b.rawMN9 = 0.987654
+      a.thirstCandidate.bypassChecks++
+    }
+  }
+
+  // 3. Patch env.sense(): thermal avoidance preserved; ALL humidity/sugar/visual steering
+  //    comes from the SINGLE unified DNa02 state (env.sugarTurn = 0, env.janu = 0).
+  const origSense = env.sense.bind(env)
+  env.sense = (s, cut) => {
+    unified.stepForTick(w, a, s, cut, opts)
     origSense(s, { ...cut, hygro: true, hygroOpponent: true })
-
-    // Combine preserved thermal avoidance with real MaleCNS HygroSubcircuit + Oral->DNa02 sugar turn.
-    hygro.step(s, a.h, cut, 0.01)
     const thermalAvoid = cut.heatBridge ? 0 : env.avoid
-    env.turn = tanh(
-      155 * thermalAvoid +
-        (cut.DNa02 || cut.hygroOpponent ? 0 : hygro.turn) +
-        (cut.DNa02 ? 0 : oral.sugarDNa02Turn),
-    )
-    env.janu = 0 // Retired artificial scalar
-    env.sugarTurn = 0 // Retired: controller.mjs 1.45*m.sugarTurn*(1-biT*thirst) is zeroed!
-
+    env.turn = tanh(155 * thermalAvoid + (cut.DNa02 || cut.disconnect ? 0 : unified.dna02Turn))
+    env.janu = 0
+    env.sugarTurn = 0
     if (opts.scrambleLegacy) {
       env.janu = 0.9999
       if (env.moisture) env.moisture.contrast = -0.9999
@@ -520,53 +758,33 @@ function attachCandidate(w, a, opts) {
     return env.turn
   }
 
+  // 4. Patch env.premotor(): zero static wallR-wallL accumulator during controller.mjs steering sum;
+  //    add parallel low-gain DNa01 drive. Restore wall values before flight afferents.
   const origPremotor = env.premotor.bind(env)
-  const useVisual = !opts.noVisualSteering
-  const visual = useVisual ? new VisualDrive() : null
-  let visualLastMs = 0
   let visualHold = null
-  if (useVisual) {
-    a.thirstCandidate.visual = visual
-    a.thirstCandidate.wallZeroHits = 0
-    if (!b.channels) b.channels = visual
-  }
-
   env.premotor = (brain, s, cut) => {
-    // Strictly isolate retired env.janu so it can never leak into premotor's `motivated` term.
     env.janu = 0
     origPremotor(brain, s, cut)
     // Pure tonic locomotor fluctuation modulated only by neural/physical braking.
     // Removes retired exp(-3.5*(brain.food + brain.goal)) priority suppression formula.
     env.explore = (2.1 * env.arousal + env.imprecision) * (1 - clip(brain.brake))
-    if (useVisual) {
-      const dtV = w.ms > visualLastMs ? (w.ms - visualLastMs) * 0.001 : 0.01
-      visualLastMs = w.ms
-      const visCut = { ...w.cut, ...cut }
-      const unit = visual.signal(s.retina, dtV, visCut)
-      visual.lightDrive = unit * max(0, min(1, s.foot))
-      if (opts.visualPosControl) visual.lightDrive += 1e-4
-      visualHold = [s.wallL, s.wallR, s.front, env.explore]
-      // Zero the legacy static wall-difference accumulator during controller.mjs steering sum
-      // so artificial (wallR - wallL) avoid cannot run. Restored before flight afferents.
-      s.wallL = s.wallR = s.front = 0
-      env.explore += visual.lightDrive
-      a.thirstCandidate.wallZeroHits++
-    }
+    visualHold = [s.wallL, s.wallR, s.front, env.explore]
+    s.wallL = s.wallR = s.front = 0
+    env.explore += unified.dna01Turn + (opts.visualPosControl ? 1e-4 : 0)
+    a.thirstCandidate.wallZeroHits++
     if (opts.scrambleLegacy) {
       env.janu = 0.9999
       if (env.moisture) env.moisture.contrast = -0.9999
     }
   }
 
-  if (useVisual) {
-    const origAfferents = b.wings.afferents.bind(b.wings)
-    b.wings.afferents = (s, legs, cut) => {
-      if (visualHold) {
-        ;[s.wallL, s.wallR, s.front, env.explore] = visualHold
-        visualHold = null
-      }
-      return origAfferents(s, legs, cut)
+  const origAfferents = b.wings.afferents.bind(b.wings)
+  b.wings.afferents = (s, legs, cut) => {
+    if (visualHold) {
+      ;[s.wallL, s.wallR, s.front, env.explore] = visualHold
+      visualHold = null
     }
+    return origAfferents(s, legs, cut)
   }
 }
 
@@ -591,9 +809,6 @@ export class CandidateRoom extends IntegratedRoom {
   }
 }
 
-const AFFERENT_TYPES = new Set(['LB3a', 'LB3b', 'LB3c', 'LgAG2', 'HRN_VP4', 'HRN_VP5', 'ORN_DP1m', 'ISN'])
-const EFFERENT_TYPES = new Set(['MN9', 'MN4a', 'MN4b', 'MN6', 'MN7', 'DNa02', 'DNg13', 'DNa03'])
-
 export class CandidateObservation extends BaseObservation {
   constructor(id) {
     super(id, CandidateRoom, prepareScene)
@@ -606,49 +821,44 @@ export class CandidateObservation extends BaseObservation {
         s = a.integration,
         v = s.vision,
         tc = a.thirstCandidate
-      if (tc?.oral && tc?.hygro) {
-        const oral = tc.oral
-        const hygro = tc.hygro
-        // Pack active neurons from BOTH oral (121 nodes) and hygro (123 nodes),
-        // deduplicating shared MaleCNS body indices (e.g. DNa02) by max activity.
-        const packed = new Map()
-        const addGraph = (g, arr) => {
-          for (let k = 0; k < g.n; k++) {
-            const act = arr[k]
-            if (!(act > 0.02)) continue
-            const nd = g.nodes[k]
-            const prev = packed.get(nd.idx)
-            if (!prev || act > prev.act) {
-              packed.set(nd.idx, { act, type: nd.type })
-            }
-          }
-        }
-        addGraph(oral.g, oral.v)
-        addGraph(hygro.g, hygro.v)
-        const dots = new Uint32Array(packed.size)
-        let j = 0
+      if (tc?.circuit) {
+        const c = tc.circuit
+        const g = c.g
+        const arr = c.v
+        // Emit directly from the SINGLE unified graph (zero duplicate bodyId, no max-merge needed!)
+        const activeList = []
         let afferent = 0
         let efferent = 0
-        let fired = 0
-        for (const [idx, info] of packed) {
-          const level = Math.min(63, Math.max(1, Math.round(info.act * 20)))
-          const isAff = AFFERENT_TYPES.has(info.type)
-          const isEff = EFFERENT_TYPES.has(info.type)
-          fired += level
-          if (isAff) afferent += level
-          if (isEff) efferent += level
-          dots[j++] = (idx & 262143) | (level << 18) | (isAff ? 1 << 24 : 0) | (isEff ? 1 << 25 : 0)
+        let total = 0
+        for (let k = 0; k < g.n; k++) {
+          const act = arr[k]
+          if (!(act > 0.02)) continue
+          const nd = g.nodes[k]
+          const isAff = AFFERENT_TYPES.has(nd.type)
+          const isEff = EFFERENT_TYPES.has(nd.type)
+          total += act
+          if (isAff) afferent += act
+          if (isEff) efferent += act
+          activeList.push((nd.idx & 262143) | (Math.min(63, Math.max(1, Math.round(act * 20))) << 18) | (isAff ? 1 << 24 : 0) | (isEff ? 1 << 25 : 0))
         }
-        f.local = { dots, active: dots.length, fired, afferent, efferent, mode: 'rate' }
+        const dots = Uint32Array.from(activeList)
+        f.local = {
+          dots,
+          active: dots.length,
+          fired: +total.toFixed(2),
+          afferent: +afferent.toFixed(2),
+          efferent: +efferent.toFixed(2),
+          mode: 'rate',
+          unified: true,
+        }
 
-        // Populate live continuous neural readouts on f.feedback (no dead old-graph counts / NaN!).
         const q = f.feedback
         if (q) {
           const avgType = (t) => {
-            const idxs = oral.g.byType.get(t)
+            const idxs = g.byType.get(t)
             if (!idxs || !idxs.length) return null
             let sum = 0
-            for (const id of idxs) sum += oral.v[id]
+            for (const id of idxs) sum += arr[id]
             return +(sum / idxs.length).toFixed(4)
           }
           q.taste = {
@@ -668,16 +878,16 @@ export class CandidateObservation extends BaseObservation {
               MN7: avgType('MN7'),
             },
             drive: [+(a.stimulus.sweet ?? 0).toFixed(4)],
-            gain: [+(oral.sugarTerminalGain ?? 0).toFixed(4)],
-            release: +(oral.mn9 ?? 0).toFixed(4),
+            gain: [+(c.sugarTerminalGain ?? 0).toFixed(4)],
+            release: +(c.mn9 ?? 0).toFixed(4),
             foot: Array.from(a.stimulus.tarsal),
             lipMask: a.jaw.last?.hit.slice() ?? [-1, -1],
             water: +(avgType('LB3a') ?? 0),
             gap: q.taste?.gap ?? null,
           }
-          q.ir8 = hygro.ir8.slice()
-          q.moist = hygro.ir68.slice()
-          q.dry = hygro.ir40.slice()
+          q.ir8 = c.ir8.slice()
+          q.moist = c.ir68.slice()
+          q.dry = c.ir40.slice()
         }
         f.circuit = [
           mean(v.integrator),
@@ -689,8 +899,8 @@ export class CandidateObservation extends BaseObservation {
           b.turnL,
           b.turnR,
           b.advance,
-          oral.sugarRelayActivity,
-          oral.waterRelayActivity,
+          c.sugarRelayActivity,
+          c.waterRelayActivity,
           b.mn,
           b.mouth.hinge,
           b.mouth.pump,

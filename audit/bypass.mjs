@@ -1,7 +1,9 @@
 // Criterion C: Active bypass-leakage test with hit counters, step-varying
 // adversarial poisoning of retired variables, UPSTREAM positive leak control
-// (before downstream consumption!), and hash ONLY of independent downstream
-// physical/kinematic/intake observables (excluding the perturbed variable itself).
+// (before downstream consumption!), and full-state per-step SHA-256 hash covering
+// sensory inputs, neural states, motor commands, kinematics, and intake
+// (matching ACCEPTANCE.md line 72; excluding only the directly perturbed variable
+// inside the positive-control comparison).
 import { CandidateRoom } from '../thirst_circuit/candidate.mjs'
 import { prepare } from '../integrated/scenes.mjs'
 import { createHash } from 'node:crypto'
@@ -22,6 +24,7 @@ function runSceneMode(scene, steps, mode) {
   const a = w.flies[0]
   const b = a.brain
   const env = b.environment
+  const c = a.thirstCandidate.circuit
   const hash = createHash('sha256')
   const hitCounts = {
     rawMN9: 0,
@@ -34,8 +37,6 @@ function runSceneMode(scene, steps, mode) {
     positiveControl: 0,
   }
 
-  // Wrap downstream hooks so positive-control perturbation executes BEFORE
-  // physical integration and ingestion consume the signal!
   if (mode === 'positiveControl') {
     if (scene === 'pool') {
       const origOral = b.oral.bind(b)
@@ -68,8 +69,6 @@ function runSceneMode(scene, steps, mode) {
       }
       env.janu = poisonValue(t, 4)
       hitCounts.janu++
-      // Also poison retired sugarTurn directly; CandidateRoom zeros it inside env.sense
-      // so controller.mjs 1.45*m.sugarTurn*(1-biT*thirst) cannot leak into steering.
       env.sugarTurn = poisonValue(t, 7)
       hitCounts.sugarTurn++
       if (env.moisture) {
@@ -84,19 +83,39 @@ function runSceneMode(scene, steps, mode) {
 
     w.step()
 
-    // Independent downstream physical/kinematic/intake observables ONLY.
-    // Excludes internal perturbed variables (oral.mn9, hygro.turn, env.turn, b.mouth.pump/hinge)!
+    // Full-state downstream observables: sensory inputs, unified circuit neural
+    // outputs, motor commands, kinematics, and intake.
+    // Excludes ONLY the variables directly written by positiveControl (b.mouth.pump/hinge, env.turn).
+    const st = a.stimulus
+    const u = a.drive
     hash.update(
       JSON.stringify([
+        st?.sweet ?? 0,
+        st?.waterFoot ?? 0,
+        st?.waterLips?.[0] ?? 0,
+        st?.waterLips?.[1] ?? 0,
+        st?.humidity?.[0] ?? 0,
+        st?.humidity?.[1] ?? 0,
+        c.mn9,
+        c.mn4,
+        c.labL,
+        c.labR,
+        c.dna02[0],
+        c.dna02[1],
+        c.dna03[0],
+        c.dna03[1],
+        u?.gait ?? 0,
+        u?.left ?? 0,
+        u?.right ?? 0,
+        b.mouth.open,
+        b.steer,
+        a.proboscis,
         a.x,
         a.y,
         a.z,
         a.yaw,
         a.stats.foodNL,
         a.stats.waterNL,
-        a.proboscis,
-        a.brain.mouth.open,
-        a.brain.steer,
       ]),
     )
   }

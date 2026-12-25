@@ -1,14 +1,16 @@
-// Priority 4 same-version system audit on CandidateRoom (P1 + P2 + P3 active):
+// Priority 4 same-version system audit on CandidateRoom (Unified 551-node MaleCNS circuit):
 // 1. All 51 presets startup (12 steps) + conservation check.
 // 2. REAL physical split-stream conditioning (w.carrier + physical sucrose floor):
-//    4 arms: paired_0, paired_1 (swapped!), unpaired (no sugar reward), frozen plasticity.
-//    Verifies actual runtime reward/foodNL delivery, opposite preference deltas, and frozen=0.
-// 3. Sleep / circadian rhythm using a REAL CandidateRoom fly's a.sleep instance (intact vs cut.ER5).
-// 4. Egg-laying (w.deposited / w.brood) + separated developmental eclosion (emerge() inherits P1+P2+P3).
-// 5. Social encounter / courtship / rivals with honest inventory of remaining scalar gates.
+//    5 arms: paired_0, paired_1 (swapped), unpaired_matched (EQUAL sugar reward delivered
+//    during odor-free air intervals!), unpaired_no_reward (no sugar control), frozen plasticity.
+//    Also runs an unrewarded split-stream behavioral test measuring physical yaw/turn toward paired odor.
+// 3. Sleep / circadian rhythm component check on a REAL CandidateRoom fly's a.sleep (intact vs cut.ER5).
+// 4. Egg-laying (w.deposited / w.brood) + separated developmental eclosion (emerge() inherits unified circuit).
+// 5. Short 15 s social encounter / courtship / rivals conservation check with honest scalar-gate inventory.
 import '../unified/native_node.mjs'
 import { execSync } from 'node:child_process'
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import assert from 'node:assert/strict'
@@ -19,9 +21,20 @@ import { receptor } from '../learning/memory.mjs'
 import { odors } from '../learning/experience.mjs'
 
 let gitHead = 'unknown'
+let gitDirty = null
 try {
   gitHead = execSync('git rev-parse --short HEAD', { encoding: 'utf8' }).trim()
+  const st = execSync('git status --porcelain thirst_circuit/ observe/community/ audit/ package.json', {
+    encoding: 'utf8',
+  }).trim()
+  gitDirty = st.length > 0
 } catch {}
+const candidateSha256 = createHash('sha256')
+  .update(readFileSync(new URL('../thirst_circuit/candidate.mjs', import.meta.url)))
+  .digest('hex')
+const circuitSha256 = createHash('sha256')
+  .update(readFileSync(new URL('../thirst_circuit/circuit.json', import.meta.url)))
+  .digest('hex')
 
 // --- 1. All 51 presets startup & conservation ---
 const startup = []
@@ -40,13 +53,14 @@ for (const [key] of presets) {
 }
 console.log(`[p4] startup: ${startup.length}/${presets.length} presets OK`)
 
-// --- 2. REAL physical split-stream conditioning (adapted from integrated/conditioning.mjs) ---
+// --- 2. REAL physical split-stream conditioning (with matched-reward unpaired arm + behavioral turn test) ---
 const dm1 = odors.map((odor) => receptor(odor)[0])
 const air = [
   [1, 0],
   [0, 1],
   [0, 0],
 ]
+const mean = (arr) => arr.reduce((s, x) => s + x, 0) / arr.length
 function runConditioningArm(arm, first, seed = 71643) {
   const cfg = {
     seed,
@@ -65,25 +79,49 @@ function runConditioningArm(arm, first, seed = 71643) {
     w.food[0].x = sugar ? 0 : 4000
     const end = w.ms + ms
     let rew = 0
+    let yaw = 0
+    let steer = 0
     while (w.ms < end) {
       const dt = w.stepUntil(end) * 0.001
       rew += m.reward * dt
+      yaw += a.turn * dt
+      steer += a.brain.steer * dt
     }
-    return rew
+    return { rew, yaw, steer }
   }
   let rewardDelivered = 0
-  // Acquisition: 2 cycles pairing `first` with physical sucrose (unless arm === 'unpaired')
   for (let k = 0; k < 2; k++) {
     const rev = !!(k % 2)
     for (const give of [rev, !rev]) {
       const l = give ? first : 1 - first
-      expose(750)
-      rewardDelivered += expose(1500, l, l, give && arm !== 'unpaired')
+      if (arm === 'unpaired_matched') {
+        // Equal sugar reward duration delivered strictly in odor-free clean air (temporal offset!)
+        expose(750, 2, 2, false)
+        if (give) {
+          rewardDelivered += expose(1500, 2, 2, true).rew
+          expose(750, 2, 2, false)
+        }
+        expose(1500, l, l, false)
+      } else {
+        expose(750)
+        rewardDelivered += expose(1500, l, l, give && arm !== 'unpaired_no_reward').rew
+      }
     }
   }
   const p0 = +m.probe(0).toFixed(5)
   const p1 = +m.probe(1).toFixed(5)
   const delta0minus1 = +(p0 - p1).toFixed(5)
+  // Unrewarded split-stream behavioral turn test (left/right counterbalanced)
+  const pairTurn = []
+  for (const flank of [0, 1]) {
+    expose(690, 2, 2, false)
+    const l = flank ? 1 - first : first
+    const t = expose(590, l, 1 - l, false)
+    const polarity = flank ? -1 : 1
+    pairTurn.push({ left: l, turnTowardFirst: +(t.yaw * polarity).toFixed(5), steerTowardFirst: +(t.steer * polarity).toFixed(5) })
+  }
+  const meanTurnTowardFirst = +mean(pairTurn.map((x) => x.turnTowardFirst)).toFixed(5)
+  const meanSteerTowardFirst = +mean(pairTurn.map((x) => x.steerTowardFirst)).toFixed(5)
   const changed = m.mb.changes().reduce((s, r) => s + r.n, 0)
   assert.ok(w.maxError < 1e-5, `conditioning ${arm}/${first} maxError=${w.maxError}`)
   const row = {
@@ -96,6 +134,9 @@ function runConditioningArm(arm, first, seed = 71643) {
     probe0: p0,
     probe1: p1,
     delta0minus1,
+    meanTurnTowardFirst,
+    meanSteerTowardFirst,
+    pairTurn,
     maxError: w.maxError,
   }
   globalThis.gc?.()
@@ -103,11 +144,15 @@ function runConditioningArm(arm, first, seed = 71643) {
 }
 const paired0 = runConditioningArm('paired', 0)
 const paired1 = runConditioningArm('paired', 1)
-const unpaired = runConditioningArm('unpaired', 0)
+const unpairedMatched = runConditioningArm('unpaired_matched', 0)
+const unpairedNoReward = runConditioningArm('unpaired_no_reward', 0)
 const frozenArm = runConditioningArm('frozen', 0)
-console.log('[p4] learning:', JSON.stringify({ paired0, paired1, unpaired, frozenArm }))
+console.log(
+  '[p4] learning:',
+  JSON.stringify({ paired0, paired1, unpairedMatched, unpairedNoReward, frozenArm }),
+)
 
-// --- 3. Sleep / circadian rhythm using REAL fly a.sleep inside CandidateRoom ---
+// --- 3. Sleep / circadian component check using REAL fly a.sleep inside CandidateRoom ---
 function runSleepOnFly(cutER5) {
   const cfg = prepare('open')
   if (cutER5) cfg.cut = { ...(cfg.cut ?? {}), ER5: true }
@@ -116,6 +161,7 @@ function runSleepOnFly(cutER5) {
   a.sleep.pressure = 0.75
   for (let i = 0; i < 20; i++) a.sleep.step(60, { light: 0 }, w.cut)
   const row = {
+    scope: 'component_check',
     cutER5,
     pressure: +a.sleep.pressure.toFixed(4),
     ringER5: +a.sleep.ring.toFixed(4),
@@ -127,7 +173,7 @@ function runSleepOnFly(cutER5) {
 }
 const sleepIntact = runSleepOnFly(false)
 const sleepCutER5 = runSleepOnFly(true)
-console.log('[p4] sleep:', JSON.stringify({ intact: sleepIntact, cutER5: sleepCutER5 }))
+console.log('[p4] sleep (component check):', JSON.stringify({ intact: sleepIntact, cutER5: sleepCutER5 }))
 
 // --- 4. Egg-laying + separated brood development & adult eclosion (emerge()) ---
 const layW = new CandidateRoom(prepare('lay'))
@@ -159,9 +205,7 @@ if (layW.deposited) {
     emergedCount: child.flies.length,
     sex: emerged?.sex ?? null,
     hasThirstCandidate: Boolean(emerged?.thirstCandidate),
-    hasOralCircuit: Boolean(emerged?.thirstCandidate?.oral),
-    hasHygroCircuit: Boolean(emerged?.thirstCandidate?.hygro),
-    hasVisualDrive: Boolean(emerged?.thirstCandidate?.visual),
+    hasUnifiedCircuit: Boolean(emerged?.thirstCandidate?.circuit),
     afterRunMs: child.ms,
     maxError: child.maxError,
   }
@@ -170,7 +214,7 @@ globalThis.gc?.()
 console.log('[p4] eggLaying:', JSON.stringify(eggLaying))
 console.log('[p4] eclosion:', JSON.stringify(eclosion))
 
-// --- 5. Social encounter / courtship / rivals ---
+// --- 5. Short 15 s social encounter / courtship / rivals conservation check ---
 function runSocial(scene, steps = 1500) {
   const w = new CandidateRoom(prepare(scene))
   const peakP1 = w.flies.map(() => 0)
@@ -186,6 +230,7 @@ function runSocial(scene, steps = 1500) {
   }
   assert.ok(w.maxError < 1e-5, `social ${scene} maxError=${w.maxError}`)
   const row = {
+    scope: 'short_conservation_check',
     scene,
     durationS: w.ms / 1000,
     flies: w.flies.length,
@@ -200,7 +245,7 @@ function runSocial(scene, steps = 1500) {
   return row
 }
 const social = { court: runSocial('court'), rivals: runSocial('rivals') }
-console.log('[p4] social:', JSON.stringify(social))
+console.log('[p4] social (15s conservation check):', JSON.stringify(social))
 
 const remainingScalarGates = [
   'endocrine/brain.mjs: P1 (1.38*chem + 0.23*tyramine + 0.25*crz + 0.48*peak + 0.35*dopamine - 1.4*tyrR - 1.3*satiety)',
@@ -212,31 +257,33 @@ const remainingScalarGates = [
 
 const checks = {
   all51PresetsStartAndConserve: startup.length === presets.length && startup.every((r) => r.maxError < 1e-5),
-  learningPairingSpecificAndCausal:
+  learningPairingSpecificAndMatchedReward:
     paired0.foodNL > 0 &&
     paired1.foodNL > 0 &&
-    paired0.rewardDelivered > 0 &&
-    unpaired.foodNL === 0 &&
+    unpairedMatched.foodNL > 0 &&
+    unpairedMatched.rewardDelivered > 0 &&
+    unpairedNoReward.foodNL === 0 &&
     paired0.delta0minus1 > 0 &&
     paired1.delta0minus1 < 0 &&
-    Math.abs(unpaired.delta0minus1) < Math.abs(paired0.delta0minus1) &&
+    Math.abs(unpairedMatched.delta0minus1) < Math.abs(paired0.delta0minus1) &&
     frozenArm.changed === 0,
-  sleepER5CircuitCausal: sleepIntact.recruitmentEPG > sleepCutER5.recruitmentEPG && sleepCutER5.ringER5 === 0,
+  sleepER5ComponentCausal: sleepIntact.recruitmentEPG > sleepCutER5.recruitmentEPG && sleepCutER5.ringER5 === 0,
   eggLayingVerified: eggLaying.deposited >= 1 && eggLaying.broodCount >= 1 && eggLaying.fertilizedAtStart,
-  eclosionInheritsAllCircuits: Boolean(
-    eclosion && eclosion.emergedCount === 1 && eclosion.hasOralCircuit && eclosion.hasHygroCircuit && eclosion.hasVisualDrive,
-  ),
-  socialConserved: social.court.maxError < 1e-5 && social.rivals.maxError < 1e-5,
+  eclosionInheritsUnifiedCircuit: Boolean(eclosion && eclosion.emergedCount === 1 && eclosion.hasUnifiedCircuit),
+  socialConservedShortRun: social.court.maxError < 1e-5 && social.rivals.maxError < 1e-5,
 }
 const allPassed = Object.values(checks).every(Boolean)
 console.log('[p4] checks:', JSON.stringify(checks), 'allPassed=', allPassed)
 
 const report = {
   gitHead,
+  gitDirty,
+  candidateSha256,
+  circuitSha256,
   timestamp: new Date().toISOString(),
   startupCount: startup.length,
   startup,
-  learning: { paired0, paired1, unpaired, frozenArm },
+  learning: { paired0, paired1, unpairedMatched, unpairedNoReward, frozenArm },
   sleep: { intact: sleepIntact, cutER5: sleepCutER5 },
   eggLaying,
   eclosion,

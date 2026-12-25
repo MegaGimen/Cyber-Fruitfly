@@ -478,9 +478,9 @@ async function init() {
     $('notes').classList.add('hasDrops')
     if (assets.integrated) {
       $('channel').add(new Option('感觉与运动', 'circuit'), 1)
-      $('channel').add(new Option('甜味神经空间图', 'atlas'), 2)
+      $('channel').add(new Option('局部神经空间图（连续活动）', 'atlas'), 2)
       document.querySelector('.dropsHelp p').textContent =
-        '51 个初态共享同一套身体和局部神经模型。感觉与运动显示相对活动。甜味神经空间图只标出 549 颗子图中本帧发放的细胞，位置为骨架几何中心。可旋转、缩放和点选。足部水味可帮助伸吻，只有同侧唇瓣持续接触并打开才会取液。甜味脉冲和连续通路取较大驱动，二者共用口器。'
+        '51 个初态共享同一套身体和统一 MaleCNS 单标本局部回路（551 个去重节点，重叠的 DNa02/DNa03/DNa01 共享单一连续状态，每 10 ms 更新一次）。读数显示 0–1 连续活动量（非离散脉冲计数）。足部与唇瓣水味仅注入 LB3a，糖味与湿度、视觉输入通过真实有向突触汇聚于 DNa02，已移除 lipSweet > 0.5 截断与 Math.max 混合旁路。'
       document.querySelector('.links a').href =
         'https://github.com/MegaGimen/Cyber-Fruitfly/blob/main/results/integrated/README.md'
       if (!link.searchParams.has('scene')) link.searchParams.set('scene', 'screen')

@@ -1,8 +1,9 @@
-// Criterion B: Real synaptic projection lesion & reconnect test suite.
+// Criterion B: Real synaptic projection lesion & reconnect test suite on
+// UnifiedLocalCircuit (single deduplicated 551-node MaleCNS graph).
 // Preserves original incoming normalization denominator (g.inSum) on every cut.
-// Includes bilateral LgAG2 -> DNa02 sugar-turning lesion check and static check
-// verifying zero waterClav/water89 shortcuts and zero exp(-3.5*...) explore formula.
-import { CandidateRoom, OralSubcircuit } from '../thirst_circuit/candidate.mjs'
+// Includes bilateral LgAG2 -> DNa02 sugar-turning lesion check, oral self-latching
+// test (LB3a ON 200 ms -> OFF 250 ms), and static code scans.
+import { CandidateRoom, UnifiedLocalCircuit } from '../thirst_circuit/candidate.mjs'
 import { prepare } from '../integrated/scenes.mjs'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
@@ -54,7 +55,7 @@ function runCondition(test, steps = 1000) {
   const cut = test === 'ppk28_off' ? { ppk28: true } : {}
   const w = new CandidateRoom(prepare('pool'), { cut })
   const a = w.flies[0]
-  const c = a.thirstCandidate.oral
+  const c = a.thirstCandidate.circuit
   const originalG = c.g
 
   let edgesZeroed = 0
@@ -116,8 +117,8 @@ function runCondition(test, steps = 1000) {
 }
 
 function runSugarTurnLesionProbe() {
-  const probe = (tarsal, cutSide = null) => {
-    const o = new OralSubcircuit()
+  const probe = (tarsal, cutSide = null, cut = {}) => {
+    const o = new UnifiedLocalCircuit()
     if (cutSide) {
       o.g = {
         ...o.g,
@@ -128,17 +129,40 @@ function runSugarTurnLesionProbe() {
         ),
       }
     }
-    const s = { thirst: 0, sweet: 0, tarsal, waterLips: [0, 0], waterFoot: 0, crop: 0, native: 1 }
+    const s = { thirst: 0, sweet: 0, tarsal, waterLips: [0, 0], waterFoot: 0, crop: 0, native: 1, humidity: [50, 50] }
     const h = { akh: 0.9, insulin: 0.05 }
     const a = { brain: { alarm: 0 } }
-    for (let i = 0; i < 60; i++) o.step(s, h, a, {}, 0.01)
-    return +o.sugarDNa02Turn.toFixed(5)
+    for (let i = 0; i < 60; i++) o.step(s, h, a, cut, 0.01)
+    const gng353L = (o.g.byType.get('GNG353') ?? []).filter((i) => o.g.nodes[i].side === 'L')
+    const gng353R = (o.g.byType.get('GNG353') ?? []).filter((i) => o.g.nodes[i].side === 'R')
+    const mean = (idxs) => (idxs.length ? idxs.reduce((acc, i) => acc + o.v[i], 0) / idxs.length : 0)
+    return {
+      turn: +o.dna02Turn.toFixed(5),
+      gng353L: +mean(gng353L).toFixed(5),
+      gng353R: +mean(gng353R).toFixed(5),
+    }
   }
   const left = probe([0.8, 0, 0.8, 0, 0.8, 0])
   const right = probe([0, 0.8, 0, 0.8, 0, 0.8])
   const leftCutL = probe([0.8, 0, 0.8, 0, 0.8, 0], 'L')
   const rightCutR = probe([0, 0.8, 0, 0.8, 0, 0.8], 'R')
-  return { left, right, leftCutL, rightCutR }
+  const tasteOff = probe([0.8, 0, 0.8, 0, 0.8, 0], null, { taste: true })
+  return { left, right, leftCutL, rightCutR, tasteOff }
+}
+
+function runOralLatchProbe() {
+  const c = new UnifiedLocalCircuit()
+  for (let i = 0; i < 20; i++) {
+    c.step({ waterLips: [1, 1], waterFoot: 1, thirst: 0.9, humidity: [50, 50] }, { akh: 0.5, insulin: 0.05 }, { brain: { alarm: 0 } }, {}, 0.01)
+  }
+  const onMN9 = +c.mn9.toFixed(4)
+  let off250ms = 0
+  for (let i = 1; i <= 35; i++) {
+    c.step({ waterLips: [0, 0], waterFoot: 0, thirst: 0.9, humidity: [50, 50] }, { akh: 0.5, insulin: 0.05 }, { brain: { alarm: 0 } }, {}, 0.01)
+    if (i === 25) off250ms = +c.mn9.toFixed(4)
+  }
+  const off350ms = +c.mn9.toFixed(4)
+  return { onMN9, off250ms, off350ms }
 }
 
 export function runLesions({ steps = 1000, quiet = false } = {}) {
@@ -154,12 +178,17 @@ export function runLesions({ steps = 1000, quiet = false } = {}) {
   }
 
   const sugarTurnProbe = runSugarTurnLesionProbe()
-  if (!quiet) console.log('[lesions] sugarTurnProbe:', JSON.stringify(sugarTurnProbe))
+  const oralLatch = runOralLatchProbe()
+  if (!quiet) {
+    console.log('[lesions] sugarTurnProbe:', JSON.stringify(sugarTurnProbe))
+    console.log('[lesions] oralLatch:', JSON.stringify(oralLatch))
+  }
 
   const candSrc = readFileSync(new URL('../thirst_circuit/candidate.mjs', import.meta.url), 'utf8')
   const candCode = candSrc.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '')
   const waterShortcutMatches = ['waterClav', 'water89'].filter((id) => candCode.includes(id))
   const hasExplorePriorityFormula = candCode.includes('exp(-3.5')
+  const hasLipSweetCutoff = /lipSweet\s*>\s*0\.5|s\.sweet\s*>\s*0\.5/.test(candCode)
   const sourceHasWaterShortcut = waterShortcutMatches.length > 0
 
   const ctrl = results.control
@@ -172,18 +201,32 @@ export function runLesions({ steps = 1000, quiet = false } = {}) {
     reconnectBitExact: results.reconnect_control.hash === ctrl.hash,
     noDirectWaterShortcut: !sourceHasWaterShortcut,
     noExplorePriorityFormula: !hasExplorePriorityFormula,
+    noLipSweetCutoff: !hasLipSweetCutoff,
+    oralNoSelfLatch: oralLatch.onMN9 > 0.7 && oralLatch.off350ms < 0.05,
     sugarTurnBilateralCausal:
-      sugarTurnProbe.left > 0 &&
-      sugarTurnProbe.right < 0 &&
-      sugarTurnProbe.leftCutL === 0 &&
-      sugarTurnProbe.rightCutR === 0,
+      sugarTurnProbe.left.turn > 0 &&
+      sugarTurnProbe.right.turn < 0 &&
+      sugarTurnProbe.left.gng353L > sugarTurnProbe.tasteOff.gng353L + 0.5 &&
+      Math.abs(sugarTurnProbe.leftCutL.gng353L - sugarTurnProbe.tasteOff.gng353L) < 1e-4 &&
+      sugarTurnProbe.right.gng353R > sugarTurnProbe.tasteOff.gng353R + 0.5 &&
+      Math.abs(sugarTurnProbe.rightCutR.gng353R - sugarTurnProbe.tasteOff.gng353R) < 1e-4 &&
+      Math.abs(sugarTurnProbe.tasteOff.turn) < 1e-4,
   }
   const allPassed = Object.values(checks).every(Boolean)
   if (!quiet) {
-    console.log('[lesions] waterShortcutMatches:', waterShortcutMatches, 'hasExplorePriorityFormula:', hasExplorePriorityFormula)
     console.log('[lesions] checks:', JSON.stringify(checks))
   }
-  return { results, sugarTurnProbe, waterShortcutMatches, hasExplorePriorityFormula, sourceHasWaterShortcut, checks, allPassed }
+  return {
+    results,
+    sugarTurnProbe,
+    oralLatch,
+    waterShortcutMatches,
+    hasExplorePriorityFormula,
+    hasLipSweetCutoff,
+    sourceHasWaterShortcut,
+    checks,
+    allPassed,
+  }
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

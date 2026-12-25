@@ -23,7 +23,8 @@ function create() {
     cache,
     drag,
     pick,
-    who
+    who,
+    rateMode = false
   const positions = new Float32Array(2048)
   function request(clear = false) {
     if (clear) cache = null
@@ -111,7 +112,11 @@ function create() {
     canvas.dataset.visible = visible
     if (nearest >= 0) {
       const hit = label(model, dots[nearest])
-      status.textContent = hit.name + ' · #' + hit.body + ' · 活动/指数 ' + hit.count
+      status.textContent =
+        hit.name +
+        ' · #' +
+        hit.body +
+        (rateMode ? ' · 活动 ' + (hit.count / 20).toFixed(2) : ' · 脉冲 ' + hit.count)
       ctx.strokeStyle = 'white'
       ctx.lineWidth = d
       ctx.beginPath()
@@ -227,16 +232,33 @@ function create() {
     who = a.id
     dots = data
     const t = a.local ?? a.central
-    const hint = a.local ? '甜味子图' : t.shared ? '多感官' : '味觉代理'
+    const isRate = t?.mode === 'rate'
+    rateMode = isRate
+    const hint = a.local
+      ? isRate
+        ? '统一局部回路（连续活动）'
+        : '甜味子图'
+      : t.shared
+        ? '多感官'
+        : '味觉代理'
     $('atlasType').textContent = hint
     $('atlasSize').textContent = !data
       ? '—'
       : data.length < t.active
         ? '抽样 ' + data.length + ' / ' + t.active
         : '显示 ' + data.length + ' 点'
-    $('atlasTotal').textContent = data ? t.fired : '—'
-    $('atlasIn').textContent = data ? t.afferent : '—'
-    $('atlasOut').textContent = data ? t.efferent : '—'
+    const totalEl = $('atlasTotal'),
+      inEl = $('atlasIn'),
+      outEl = $('atlasOut')
+    if (totalEl?.previousElementSibling)
+      totalEl.previousElementSibling.textContent = isRate ? '总活动量' : '脉冲 / 10 ms'
+    if (inEl?.previousElementSibling)
+      inEl.previousElementSibling.textContent = isRate ? '感器活动' : '感器脉冲'
+    if (outEl?.previousElementSibling)
+      outEl.previousElementSibling.textContent = isRate ? '运动端活动' : '运动端脉冲'
+    totalEl.textContent = data ? (isRate ? Number(t.fired).toFixed(2) : t.fired) : '—'
+    inEl.textContent = data ? (isRate ? Number(t.afferent).toFixed(2) : t.afferent) : '—'
+    outEl.textContent = data ? (isRate ? Number(t.efferent).toFixed(2) : t.efferent) : '—'
     open()
     request()
   }

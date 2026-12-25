@@ -663,6 +663,7 @@ body.minimal #mapbox {
 
 #notes:not(.hasDrops) .dropsHelp{display:none}
 #tasteSignals::before{content:'甜味脉冲 / 10 ms';font-size:11px;color:#596f67;display:block;margin:0 0 5px}
+#tasteSignals[data-mode='rate']::before{content:'味觉与口器连续活动 (0–1)'}
 #tasteSignals .row b{font-size:11px;white-space:nowrap}
 #tasteSignals .row:nth-child(8){margin-top:6px;border-top:1px solid #d6e3db;padding-top:6px}
 @media(max-width:855px){

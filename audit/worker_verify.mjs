@@ -1,11 +1,25 @@
 // Verify the exact packed inline Worker shipped inside docs/index.html,
-// including live continuous neural readouts (no NaN, local.active > 0).
+// including all 51 presets boot (2 steps), live continuous neural readouts
+// (no NaN, mode='rate', unified=true, local.active > 0), and RESTORED original
+// dropSip > 0.3 nL regression threshold.
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs'
+import { execSync } from 'node:child_process'
 import { runInThisContext } from 'node:vm'
 import { gunzipSync } from 'node:zlib'
 import { createHash } from 'node:crypto'
 import { dirname } from 'node:path'
 import assert from 'node:assert/strict'
+import { presets } from '../integrated/scenes.mjs'
+
+let gitHead = 'unknown'
+let gitDirty = null
+try {
+  gitHead = execSync('git rev-parse --short HEAD', { encoding: 'utf8' }).trim()
+  const st = execSync('git status --porcelain thirst_circuit/ observe/community/ audit/ package.json', {
+    encoding: 'utf8',
+  }).trim()
+  gitDirty = st.length > 0
+} catch {}
 
 const html = readFileSync(new URL('../docs/index.html', import.meta.url), 'utf8')
 const htmlSha = createHash('sha256').update(html).digest('hex')
@@ -23,14 +37,61 @@ runInThisContext(js)
 
 let last = null
 let epoch = 0
-globalThis.postMessage = (m) => { last = m }
+let graphLoaded = false
+globalThis.postMessage = (m) => {
+  last = m
+}
 const send = (m) => {
   last = null
   self.onmessage({ data: { ...m, epoch } })
   assert.ok(last && !last.error, last?.error)
   return last
 }
+async function ensureGraph() {
+  if (graphLoaded) return
+  let count = 0
+  const old = globalThis.postMessage
+  await new Promise((resolve, reject) => {
+    globalThis.postMessage = (m) => {
+      try {
+        if (m.cns === 'part') {
+          assert.match(m.path, /^(nodes|part\d+)-[a-f0-9]+\.gz$/)
+          const b = gunzipSync(readFileSync(new URL('../docs/cns/' + m.path, import.meta.url)))
+          assert.equal(b.length, m.length)
+          count++
+          self.onmessage({
+            data: { cns: 'bytes', id: m.id, data: b.buffer.slice(b.byteOffset, b.byteOffset + b.length) },
+          })
+        } else if (m.cns === 'ready') resolve()
+        else if (m.cns === 'failed') reject(Error(m.error))
+      } catch (e) {
+        reject(e)
+      }
+    }
+    self.onmessage({ data: { cns: 'begin' } })
+  })
+  globalThis.postMessage = old
+  assert.equal(count, 16)
+  graphLoaded = true
+}
 
+// 1. Verify all 51 presets boot (2 steps) inside the packed Worker
+let bootCount = 0
+for (const [key, , cfg] of presets) {
+  if ((cfg?.flies?.length ?? 1) > 1) await ensureGraph()
+  epoch++
+  send({ reset: key })
+  const v = send({ step: 2 })
+  for (const f of v.frame.flies) {
+    assert.ok(Number.isFinite(f.pose.x) && Number.isFinite(f.pose.y) && Number.isFinite(f.pose.z), `non-finite pose in ${key}`)
+    assert.ok(f.local?.mode === 'rate' && f.local?.unified === true, `expected unified rate mode in ${key}`)
+  }
+  bootCount++
+  globalThis.gc?.()
+}
+console.log(`[worker] all ${bootCount}/${presets.length} presets booted OK (unified rate mode)`)
+
+// 2. Detailed multi-second checks on key scenarios (original dropSip > 0.3 nL preserved!)
 const checks = [
   ['pool', 1000],
   ['dropSip', 1000],
@@ -40,6 +101,7 @@ const checks = [
   ['lay', 1000],
 ]
 const rows = []
+const failures = []
 for (const [key, steps] of checks) {
   epoch++
   let v = send({ reset: key })
@@ -74,20 +136,36 @@ for (const [key, steps] of checks) {
   rows.push(row)
   console.log('[worker]', JSON.stringify(row))
   if (key === 'pool') {
-    assert.ok(row.waterNL > 30, 'pool worker should drink >30 nL')
-    assert.ok(row.maxLocalActive > 10, 'pool atlas local.active must be >10')
-    assert.ok(row.maxMN9Rate > 0.5, 'pool MN9 continuous activity must be >0.5')
+    if (!(row.waterNL > 30)) failures.push(`pool waterNL=${row.waterNL} <= 30`)
+    if (!(row.maxLocalActive > 10)) failures.push(`pool maxLocalActive=${row.maxLocalActive} <= 10`)
+    if (!(row.maxMN9Rate > 0.5)) failures.push(`pool maxMN9Rate=${row.maxMN9Rate} <= 0.5`)
   }
-  if (key === 'dropSip') assert.ok(row.waterNL > 0.05, 'dropSip worker should drink >0.05 nL')
+  // Restored original dropSip > 0.3 nL regression threshold (never lowered!)
+  if (key === 'dropSip' && !(row.waterNL > 0.3)) {
+    failures.push(`dropSip waterNL=${row.waterNL} <= 0.3 (original regression threshold)`)
+  }
   if (key === 'dropHalf') {
-    assert.ok(row.foodNL > 1.0, 'dropHalf worker should eat >1 nL')
-    assert.ok(row.maxLocalActive > 10, 'dropHalf atlas local.active must be >10')
-    assert.ok(row.maxMN9Rate > 0.5, 'dropHalf MN9 continuous activity must be >0.5')
+    if (!(row.foodNL > 1.0)) failures.push(`dropHalf foodNL=${row.foodNL} <= 1.0`)
+    if (!(row.maxLocalActive > 10)) failures.push(`dropHalf maxLocalActive=${row.maxLocalActive} <= 10`)
+    if (!(row.maxMN9Rate > 0.5)) failures.push(`dropHalf maxMN9Rate=${row.maxMN9Rate} <= 0.5`)
   }
   globalThis.gc?.()
 }
 
-const report = { htmlSha, workerSha, htmlBytes: html.length, workerBytes: js.length, rows, ok: true }
+const ok = failures.length === 0
+const report = {
+  gitHead,
+  gitDirty,
+  timestamp: new Date().toISOString(),
+  htmlSha,
+  workerSha,
+  htmlBytes: html.length,
+  workerBytes: js.length,
+  bootCount,
+  rows,
+  failures,
+  ok,
+}
 const outIdx = process.argv.indexOf('--out')
 if (outIdx >= 0 && process.argv[outIdx + 1]) {
   const outPath = process.argv[outIdx + 1]
@@ -95,4 +173,9 @@ if (outIdx >= 0 && process.argv[outIdx + 1]) {
   writeFileSync(outPath, JSON.stringify(report, null, 2) + '\n')
   console.log('WROTE:', outPath)
 }
-console.log('PACKED WORKER VERIFIED OK', { htmlSha: htmlSha.slice(0, 12), workerSha: workerSha.slice(0, 12) })
+if (!ok) {
+  console.error('PACKED WORKER VERIFICATION FAILED:', failures)
+  process.exitCode = 1
+} else {
+  console.log('PACKED WORKER VERIFIED OK', { htmlSha: htmlSha.slice(0, 12), workerSha: workerSha.slice(0, 12) })
+}

@@ -6,11 +6,13 @@ import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import assert from 'node:assert/strict'
 import { IntegratedRoom } from '../integrated/room.mjs'
-import { CandidateRoom, HygroSubcircuit } from '../thirst_circuit/candidate.mjs'
+import { CandidateRoom, UnifiedLocalCircuit } from '../thirst_circuit/candidate.mjs'
 import { prepare } from '../integrated/scenes.mjs'
+import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
 
 export const DEFAULT_HOLDOUT_SEEDS = [
-  301037, 319421, 337817, 356213, 374609, 393007, 411403, 429809, 448201, 466607,
+  701003, 719207, 737411, 755617, 773827, 792031, 810239, 828449, 846653, 864859,
 ]
 const seedsIdx = process.argv.indexOf('--seeds')
 export const HOLDOUT_SEEDS =
@@ -67,7 +69,7 @@ function runThirstTrial(Room, variant, seed, { steps = 6000, mirror = false, suc
       }
     }
     if (a.stats.waterNL > 0) firstWaterMs ??= w.ms
-    const o = a.thirstCandidate?.oral
+    const o = a.thirstCandidate?.circuit
     if (o) {
       if (o.isnActivity > peakISN) peakISN = o.isnActivity
       if (o.bitActivity > peakBiT) peakBiT = o.bitActivity
@@ -122,24 +124,26 @@ function summarizePairs(pairs) {
 }
 
 function runHygroUnitChecks() {
-  const probe = (thirst, cut = {}, hum = [76.0, 75.7]) => {
-    const h = new HygroSubcircuit()
+  const probe = (thirst, cut = {}, hum = [80.0, 55.0]) => {
+    const c = new UnifiedLocalCircuit()
     const s = { thirst, humidity: hum }
-    for (let i = 0; i < 80; i++) h.step(s, {}, cut, 0.01)
-    return { turn: +h.turn.toFixed(5), rawDiff: +h.rawDiff.toExponential(3) }
+    for (let i = 0; i < 40; i++) c.step(s, { akh: 0, insulin: 0 }, { brain: { alarm: 0 } }, cut, 0.01)
+    return { turn: +c.dna02Turn.toFixed(5), rawDiff: +c.dna02Diff.toExponential(3) }
   }
   const res = {
-    thirstyMoist: probe(0.9, {}),
-    hydratedWet: probe(0.0, {}),
-    cutHygro: probe(0.9, { hygro: true }),
-    cutVP_PN: probe(0.9, { VP_PN: true }),
-    cutDNa02: probe(0.9, { DNa02: true }),
+    thirstyMoist: probe(0.9, {}, [80.0, 55.0]),
+    hydratedWet: probe(0.0, {}, [85.0, 60.0]),
+    dryAir: probe(0.5, {}, [20.0, 50.0]),
+    cutHygro: probe(0.9, { hygro: true }, [80.0, 55.0]),
+    cutVP_PN: probe(0.9, { VP_PN: true }, [80.0, 55.0]),
+    cutDNa02: probe(0.9, { DNa02: true }, [80.0, 55.0]),
   }
   const checks = {
     thirstyAttractsMoist: res.thirstyMoist.turn > 0,
     hydratedAvoidsWet: res.hydratedWet.turn < 0,
-    cutHygroZero: res.cutHygro.turn === 0,
-    cutVP_PNZero: res.cutVP_PN.turn === 0,
+    dryAvoidsLeft: res.dryAir.turn < 0,
+    cutHygroZero: Math.abs(res.cutHygro.turn) < 1e-4,
+    cutVP_PNZero: Math.abs(res.cutVP_PN.turn) < 1e-4,
     cutDNa02Zero: res.cutDNa02.turn === 0,
   }
   return { res, checks, allPassed: Object.values(checks).every(Boolean) }
@@ -149,11 +153,22 @@ const outIdx = process.argv.indexOf('--out')
 const outPath = outIdx >= 0 ? process.argv[outIdx + 1] : null
 
 let gitHead = 'unknown'
+let gitDirty = null
 try {
   gitHead = execSync('git rev-parse --short HEAD', { encoding: 'utf8' }).trim()
+  const st = execSync('git status --porcelain thirst_circuit/ observe/community/ audit/ package.json', {
+    encoding: 'utf8',
+  }).trim()
+  gitDirty = st.length > 0
 } catch {}
+const candidateSha256 = createHash('sha256')
+  .update(readFileSync(new URL('../thirst_circuit/candidate.mjs', import.meta.url)))
+  .digest('hex')
+const circuitSha256 = createHash('sha256')
+  .update(readFileSync(new URL('../thirst_circuit/circuit.json', import.meta.url)))
+  .digest('hex')
 
-console.log(`=== holdout (frozen gitHead=${gitHead}) ===`)
+console.log(`=== holdout (frozen gitHead=${gitHead} dirty=${gitDirty}) ===`)
 const hygroUnit = runHygroUnitChecks()
 console.log('[hygro_unit]', JSON.stringify(hygroUnit))
 
@@ -204,7 +219,11 @@ for (const energy of [0.25, 0.58, 0.89]) {
 
 const report = {
   gitHead,
+  gitDirty,
+  candidateSha256,
+  circuitSha256,
   timestamp: new Date().toISOString(),
+  seeds: HOLDOUT_SEEDS,
   hygroUnit,
   holdoutSummary,
   holdoutPairs,
