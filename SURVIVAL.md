@@ -4,15 +4,14 @@
 
 首页统一采用局部回路、真实接触数和生理近似。以下分项沿用各自的历史试验范围。全图问题保留为独立研究。
 
-## 2026-12-25 退回修复与完整复验进展（代码 `3d0da75` · 独立留出 `015f383`）
+## 2026-12-25 统一单状态 MaleCNS 局部回路整合与复验（代码 `77993f3` · 验收 `a34b97c`）
 
-在保持 `fec83df` `IntegratedRoom`、`results/integrated/` 历史归档与 `results/survival3/frozen.json` 完全不变的前提下，已完成独立验收（`audit-0e73ed6/`）全部 6 项阻塞问题的修复与整合：
+针对第二轮独立验收（`audit-3d0da75/`）发现的 `DNa02`/`DNa03` 三份独立状态、`lipSweet > 0.5` 人工截断、口器自锁、`dropSip` 门槛下调与前端脉冲文案问题，已完成统一重建与冻结复验（`habitat/world.mjs`、`integrated/room.mjs`、`results/integrated/` 与 `results/survival3/` 保持未改）：
 
-- **综合严格验收（[phase6_full.json](results/audit/phase6_full.json)）**：**`24/24` 全部通过**（`lesions` 9/9 含双侧 `LgAG2→DNa02` 糖转向断路 `L=+1, R=-1, cutL=0, cutR=0`、`bypass` 6/6 上游阳性对照与纯下游物理散列、`zero_sugar` 2/2、`regression` 5/5、`matched` 2/2：默认 `4119` 左盘 `51.44 s → 8.27 s`，10 颗开发种子旧 `9/10` / `123.228 nL` vs 新 `8/10` / **`127.743 nL`**，`improved=1, degraded=2, bothDrank=7`）。
-- **提交后全新未见留出（[phase6_holdout.json](results/audit/phase6_holdout.json)，`501019..664897`）**：`hygro_unit` **5/5**（`thirstyMoist=+0.11302`、`hydratedWet=-0.04051`）；含 `boxes` 完整镜像 **3/3 饮纯水**（`4119=2.88 nL`、`104729=34.70 nL`、`501019=94.60 nL`）；10 颗未见种子旧 `6/10`（`78.540 nL`，左盘均停 `4.826 s`）vs 新 `5/10`（`74.201 nL`，左盘均停 `0.737 s`；`610271` 由 `48.3 s / 0 nL` 转为 `0.0 s / 170.4 nL`）。
-- **学习、睡眠与生殖核查（[phase6_p4.json](results/audit/phase6_p4.json)）**：**6/6** 通过，真实双气流蔗糖条件化呈现配对特异性（`paired0=+0.11251`、`paired1=-0.14839`、`unpaired=0`、`frozen=0`），真实个体 `a.sleep` `ER5` 断路归零，产卵 `deposited=1`/`broodCount=1` 且羽化成虫继承全部回路。
-- **观察室实测（[phase6_worker.json](results/audit/phase6_worker.json)）**：`pool` `maxLocalActive=131, maxMN9Rate=0.9955`，`dropHalf` `maxLocalActive=201, maxMN9Rate=0.9968`；无头 Chromium `dropHalf` 第 137 帧（`ate=1.06 nL`）`hasNaN=false`、`atlasVisible=109`、`errs=[]`。`survival3/report.mjs --complete --check` 恢复通过（`EXIT_CODE=0`）。
-- **未完成/局限**：`dropSip` 为 `0.11 nL`（低于基线 `0.41 nL`）；`P1`/`rest`/`grooming`/`songMotor`/`mate`/`ovi`、`advance`/`brake`/`landing`、攻击下游及 273 组步态查找表仍为标量近似；新版尚未重跑 48 小时跨昼夜长测。完整交付报告见 [DELIVERY.md](DELIVERY.md)。
+- **综合严格验收（[phase7_full.json](results/audit/phase7_full.json)，`gitHead=77993f3, dirty=false`）**：**`31/31` 全通过**（`shared_neurons` **5/5**、`lesions` **11/11**、`bypass` **6/6**、`zero_sugar` **2/2**、`regression` **5/5**、`matched` **2/2**）。默认失败种子 `4119` 首次达成 **`165.725 nL / 左盘 0.00 s`**（基线 `0.00 nL / 51.44 s`）；10 颗开发种子 **`9/10`、`146.465 nL`、左盘 `0.000 s`**（基线 `9/10`、`123.228 nL`、`0.198 s`）。
+- **全新未见留出（[phase7_holdout.json](results/audit/phase7_holdout.json)，`701003..864859`）**：`hygro_unit` **6/6**；旧 `8/10`（`86.199 nL`、`3.945 s`）vs 新 **`6/10`（`86.578 nL`、`9.388 s`）**；含 `boxes` 完整镜像 `4119=160.54 nL`、`701003=60.13 nL`、`104729=0 nL`。另独立记录 `audit-3d0da75` 回归集（[phase7_reg3d0da75.json](results/audit/phase7_reg3d0da75.json)，`301037..466607`）：旧 `10/10`（`120.393 nL`）vs 新 **`5/10`（`83.728 nL`、`17.461 s`）**，如实反映撤除 `lipSweet > 0.5` 后部分种子左盘停留回升。
+- **视觉、打包 Worker 与 Priority 4**：[phase7_visual.json](results/audit/phase7_visual.json) **18/18**；[phase7_worker.json](results/audit/phase7_worker.json) **51/51** 场景启动且 **`dropSip=0.3706 nL > 0.3 nL`**（恢复原标准通过）；[phase7_p4.json](results/audit/phase7_p4.json) **6/6**（含 `unpaired_matched` 等量糖奖错时对照 `delta=-0.01615`）；无头 Chromium `dropHalf` 帧 234（`1.03 nL`）`hasNaN=false`、`atlasType="统一局部回路（连续活动）"`、`atlasTotalLabel="总活动量"`、`errs=[]`。
+- **连续生存试运行与未完成项**：[phase7_survival_pilot.json](results/audit/phase7_survival_pilot.json) 在 `normal` 与 `noFood` 上各连续运行 15 分钟（`90,000` 步，`maxError=1.58e-11`，均存活；外推单只 **48 h 需 ~13.4–13.55 小时 CPU**）。完整 42 场 48 h 长测与 Priority 4 剩余标量门控（`P1`/`rest`/`grooming`/`songMotor`/`mate`/`ovi`、`advance`/`brake`/`landing`、攻击下游及 273 态步态查找表）尚未完成，详见 [DELIVERY.md](DELIVERY.md)。
 
 **第三批 42 场全部结束，联合验收未通过。** 30 只供给正常的单体都活满 48 小时，原生活判据第一场地 1/10、第二场地 10/10、第三场地 3/10，要求每场至少 8/10。未通过的 16 只唯一失败项都是独立水源饮水只有一轮（`waterSessions`），不是渴死，食物中的水不替代这一项。三场双体 6 只全部存活并通过，单独统计。缺食与无热量甜液对照 4/6 先耗尽能量，原要求 6/6。飞行四项（暗期起飞率、暗期落地、复飞、明期完整循环）通过，暗期完整循环三个场地均为 0。[逐场统计](results/survival3/)和[水分与能量收支](results/survival3/BALANCE.md)见 `node survival3/report.mjs --complete --check`、`node survival3/balance.mjs --complete --check`。同场地第二批（未镜像、初态不同）原生活通过为 3/10、10/10、9/10，第三场地本批降到 3/10，独立饮水多为一轮。镜像、初态和本批新增的湿度增益与咽部水味传入同时改变，尚不能归因。这批采用冻结的跨昼夜身体，不能把成绩归于后来的多感官全图版。
 

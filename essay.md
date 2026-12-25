@@ -1986,6 +1986,15 @@ TyrR* = σ(9 × (0.85 × AKHR + 0.35 × DM1 + 0.60 × 味觉 − 0.81 × 酪胺�
 4. **修复前端 `NaN` 与空间图零活动**：`CandidateObservation` 改为直接从活跃的 121 节点 `oral` 与 123 节点 `hygro` 子图打包 `f.local.dots`（按 `node.idx` 去重并取最大值）与 `f.feedback.taste`（标记 `mode='rate'`，未覆盖群体 `LgLG4` 标 `null` 显示 `—`），同步更新 `feedback.mjs` 与 `atlas.mjs`。无头 Chromium `dropHalf` 第 137 帧（`ate=1.06 nL`）实测 `hasNaN=false`、`atlasVisible=109`、`errs=[]`。
 5. **堵塞验收脚本漏洞**：`bypass.mjs` 改为在下游消费前注入阳性对照、散列排除被扰动变量本身并增测 `env.sugarTurn`；`lesions.mjs` 新增双侧 `LgAG2→DNa02` 糖转向断路（`L=+1, R=-1, cutL=0, cutR=0`）与 `exp(-3.5` 静态检查；`priority4_audit.mjs` 改用真实双气流蔗糖条件化四组对照（`paired0=+0.11251`、`paired1=-0.14839`、`unpaired=0`、`frozen=0`）与真实个体 `a.sleep` `ER5` 断路。
 
+### 9.179 统一单状态 MaleCNS 局部回路：消除 DNa02/DNa03 重复实例化与 `lipSweet > 0.5` 截断（`77993f3` / `a34b97c`）
+
+第二轮独立验收（`audit-3d0da75/`）指出：视觉、湿度与味觉虽均读取 MaleCNS 连接组，却各自实例化了独立的 `DNa02`（`#523769` 左 / `#10360` 右）与 `DNa03`（`#519624` 左 / `#10975` 右）状态向量，违背 `ACCEPTANCE.md` 第 41 行“重叠神经元共享状态”要求；同时 `candidate.mjs` 仍保留 `lipSweet > 0.5` 糖转向人工截断，且 `dropSip` 验收门槛曾被下调。在 `77993f3` 中完成以下重构：
+
+1. **单一去重连接图（551 节点 / 1,701 有向边）**：`tools/build_thirst_circuit_graph.py` 按 MaleCNS `idx` 取口器（121）、湿度（89，含双侧对称 `VP5+Z_adPN → SMP389_b/SLP330 → AOTU012 → DNa02` 湿趋向、`VP5+VP3_l2PN → WED125/127 → DNa02/DNa03` 饱水湿回避与 `VP4_vPN/VP4+_vPN` GABA 干回避）、视觉投射（339）及共享中继/下行神经元（`DNa03`/`LAL010`/`DNa02`/`DNa01`）并集，裁剪掉从不读取的感觉入边后压缩至 **1,701** 条有向边（硬断言零重复 `idx`/`bodyId`）。`UnifiedLocalCircuit` 每 10 ms 步仅更新一次（`stepForTick`）。
+2. **多模态单细胞竞争与移除截断**：彻底移除 `lipSweet > 0.5`，五条转向通道（视觉左/右避障、足端左/右糖味、口渴湿趋向、干空气回避、饱水湿回避）全部通过单一 `DNa02_L − DNa02_R` 读出且极性正确；单侧阻断 `#523769` 同时改变味觉、湿度与视觉轨迹（`audit/shared_neurons.mjs` **5/5** 通过）。
+3. **非对称 `LB3a` 动力学消除自锁并恢复原 `dropSip` 门槛**：将口器中继调至 `ORAL_THR=0.02, ORAL_GAIN=2.55` 并给 `LB3a` 增加非对称 onset/offset 转换动力学（`tau_on=5 ms / tau_off=35 ms`），既在 350 ms 内完全归零（`onMN9=0.9129 → off350ms=0`），又使打包 Worker `dropSip` 达到 **`0.3706 nL > 0.3 nL`**（恢复原门槛通过）。
+4. **前端连续活动标注与冻结复验**：修复 `observe/community/atlas.mjs` 中 `draw()` 作用域缺陷并统一显示「统一局部回路（连续活动）」「总活动量」「味觉与口器连续活动 (0–1)」。在冻结提交 `77993f3`（`gitDirty: false`）上，`phase7_full.json` **31/31**（默认 `4119` 首次饮水 **`165.725 nL / 0.00 s`**，10 颗开发种子 **`9/10`、`146.465 nL`**）、`phase7_visual.json` **18/18**、`phase7_worker.json` **51/51**、`phase7_p4.json` **6/6**（含 `unpaired_matched` 等量糖奖错时对照）。新留出 `701003..864859` 为 `6/10`（`86.578 nL`）；独立回归集 `301037..466607` 为 `5/10`（`83.728 nL`、`17.461 s`），如实揭示移除人工 `lipSweet > 0.5` 后部分种子在左盘停留延长，需后续从外周感觉适应与中枢抑制进一步研究。
+
 ## 10. 如何复查
 
 [0.4 全部场景和断路试验](results/world/)包含每次试验的种子、时长、外部暗影时刻、气候、运动、实际摄入和脉冲统计。相同输入的试验共用初态。命令 `npm run test:world` 核对已保存结果，`npm run research:world` 从头计算。代码、数据来源、单位和全图符号约定见[关节观察室方法](observe/WORLD.md)。

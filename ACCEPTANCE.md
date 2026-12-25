@@ -96,13 +96,17 @@ node --expose-gc --max-old-space-size=512 audit/run_all.mjs --strict --out resul
 
 子模块可单独运行：`audit/lesions.mjs`、`audit/bypass.mjs`、`audit/zero_sugar.mjs`、`audit/regression.mjs`、`audit/matched.mjs`、`audit/holdout.mjs`、`audit/visual_steering.mjs`、`audit/priority4_audit.mjs`、`audit/worker_verify.mjs`。
 
-**当前状态（代码提交 `3d0da75` · 独立留出 `015f383`）**：
-- **针对 `audit-0e73ed6/` 全部 6 项阻塞问题完成修复**：
-  1. 还原 `habitat/world.mjs` 至 `fec83df`，`survival3/report.mjs --complete --check` 恢复通过（`EXIT_CODE=0`）；
-  2. 扩展 MaleCNS `oral` 子图至 121 节点 / 1,590 边（加入 `GNG569`/`GNG548`/`VES087`/`GNG521`/`DNa02`），以真实双侧 `LgAG2 → DNa02` 替换 `env.sugarTurn`（置零 `controller.mjs` 的 `1.45*sugarTurn*(1-biT*thirst)`）；
-  3. 移除 `env.explore` 中的 `exp(-3.5*(brain.food+brain.goal))`，改为 `(2.1*arousal + imprecision) * (1 - clip(brain.brake))`；
-  4. `HygroSubcircuit` 升级为双侧共用 `meanAdapt` 增益控制（`k=0.80`，解析保证非反转），综合验收 [phase6_full.json](results/audit/phase6_full.json) 达成 **`passed=24 / failed=0 / allPassed=true`**（默认 `4119` 左盘 `51.44 s → 8.27 s`；10 颗开发种子旧 `9/10` / `123.228 nL` vs 新 `8/10` / **`127.743 nL`**，`improved=1, degraded=2, bothDrank=7`）；
-  5. 修复 `CandidateObservation`、[feedback.mjs](observe/community/feedback.mjs) 与 [atlas.mjs](observe/community/atlas.mjs) 实时连续活动读出（`mode='rate'`，无 `NaN`，空间图实测 `dropHalf` 第 137 帧 / `1.06 nL` 时 `atlasVisible=109`、`errs=[]`）；
-  6. 修补 [bypass.mjs](audit/bypass.mjs)（下游消费前注入阳性对照，散列仅含独立物理/摄入读数）、[lesions.mjs](audit/lesions.mjs)（新增双侧糖转向断路 `L=+1, R=-1, cutL=0, cutR=0` 与静态公式检查）与 [priority4_audit.mjs](audit/priority4_audit.mjs)（真实双气流蔗糖配对 `paired0=+0.11251` vs `paired1=-0.14839` vs `unpaired=0` vs `frozen=0`，真实个体 `a.sleep` `ER5` 断路）。
-- **提交后全新独立未见留出（`015f383`，[phase6_holdout.json](results/audit/phase6_holdout.json)）**：`hygro_unit` **5/5**（`+0.11302` / `-0.04051`）；含 `boxes` 完整镜像 **3/3 饮纯水**（`4119=2.88 nL`、`104729=34.70 nL`、`501019=94.60 nL`）；10 颗全新未见种子（`501019..664897`）旧 `6/10`（`78.540 nL`，左盘均停 `4.826 s`）vs 新 `5/10`（`74.201 nL`，左盘均停 `0.737 s`；`610271` 由 `48.3 s / 0 nL` 转为 `0.0 s / 170.4 nL`）。
-- **历史记录说明与未清零项**：`npm run test:integrated` 仍指向 `fec83df` 归档散列（故意保留历史记录、未篡改散列），新版打包 Worker 校验使用 `audit/worker_verify.mjs`。Priority 4 中 `P1`/`rest`/`grooming`/`songMotor`/`mate`/`ovi`、`advance`/`brake`/`landing`、攻击下游及 273 组步态查找表仍为标量门控或预计算近似，48 小时跨昼夜长测尚未在 `3d0da75` 上重跑。详见 [DELIVERY.md](DELIVERY.md)。
+**当前状态（冻结代码 `77993f3` · 验收数据 `a34b97c`）**：
+- **针对第二轮独立验收（`audit-3d0da75/`）全部阻塞问题的修复**：
+  1. **单一去重 MaleCNS 局部回路（解决 DNa02/DNa03 三份独立状态问题）**：[tools/build_thirst_circuit_graph.py](tools/build_thirst_circuit_graph.py) → [thirst_circuit/circuit.json](thirst_circuit/circuit.json) 合并口器（121）、湿度（89）、视觉（339+4+4）为**单一 551 节点 / 1,701 有向边**去重图（零重复 `idx`/`bodyId`；`DNa02` `#10360`/`#523769`、`DNa03` `#10975`/`#519624`、`DNa01` `#10442`/`#10760` 各出现且仅出现一次）。`UnifiedLocalCircuit` 每 10 ms 步仅更新一次。新增 [audit/shared_neurons.mjs](audit/shared_neurons.mjs) **5/5 通过**。
+  2. **彻底移除 `lipSweet > 0.5` 人工截断与修复口器自锁**：`gateScan` 在 `0.499999 / 0.5 / 0.500001` 下均连续为 `0.999743`（`jumpAtHalf=0.00e+0`、`hasCutoff=false`）；`LB3a` 采用非对称转换动力学（`tau_on=5 ms / tau_off=35 ms`），`oralNoSelfLatch` 测得 `onMN9=0.9129 → off250ms=0.4701 → off350ms=0`。
+  3. **恢复原 `dropSip > 0.3 nL` 门槛并更新 `npm run test:integrated`**：[phase7_worker.json](results/audit/phase7_worker.json) 全部 **51/51** 场景在打包 Worker 中以 `mode='rate', unified=true` 启动通过，`dropSip=0.3706 nL > 0.3 nL`、`pool=30.8103 nL`、`dropHalf=1.034 nL`、`screen=7.116 nL`；原 `fec83df` 归档检查保留为 `npm run test:integrated:legacy`；`survival3/report.mjs --complete --check` 仍退出 `0`。
+  4. **连续活动 UI 标签与 `atlas.mjs` 修复**：无头 Chromium 核验 `dropHalf`（帧 234、`ate="1.03 nL"`）：`tasteMode="rate"`、`atlasType="统一局部回路（连续活动）"`、`atlasTotalLabel="总活动量"`（`30.32`）、`atlasVisible="96"`、`hasNaN=false`、`errs=[]`（修复了 `draw()` 内 `rateMode` 作用域缺陷）。
+  5. **验收严谨性升级**：[audit/bypass.mjs](audit/bypass.mjs) 散列扩展至感觉输入、神经活动、运动命令、姿态轨迹与摄入（**6/6**）；[audit/priority4_audit.mjs](audit/priority4_audit.mjs) 新增 `unpaired_matched` 等量糖奖错时对照（`foodNL=14.3992 nL, delta=-0.01615` vs `paired0=+0.1057` / `paired1=-0.14144`）与无奖分流转向测试（**6/6**）；全部 `phase7_*.json` 记录 `gitHead: "77993f3", gitDirty: false` 与源码 SHA-256。
+- **冻结版本完整结果**：
+  - [phase7_full.json](results/audit/phase7_full.json)：**`31/31` 全通过**（默认 `4119` 首次饮水 **`165.725 nL / 左盘 0.00 s`** vs 基线 `0.00 nL / 51.44 s`；10 颗开发种子 **`9/10`、`146.465 nL`、左盘 `0.000 s`** vs 基线 `9/10`、`123.228 nL`、`0.198 s`）。
+  - [phase7_visual.json](results/audit/phase7_visual.json)：**`18/18` 全通过**。
+  - **全新未见留出（[phase7_holdout.json](results/audit/phase7_holdout.json)，`701003..864859`）**：`hygro_unit` **6/6**；旧 `8/10`（`86.199 nL`、左盘 `3.945 s`）vs 新 **`6/10`（`86.578 nL`、左盘 `9.388 s`**，`improved=1, degraded=3, bothDrank=5, bothDry=1`）；完整镜像 `4119=160.54 nL`、`701003=60.13 nL`、`104729=0 nL`；蔗糖浓度扫描 `0/50 mM` 取食、`100–1000 mM` 零取食。
+  - **独立回归集（[phase7_reg3d0da75.json](results/audit/phase7_reg3d0da75.json)，`301037..466607`，与新留出严格分开）**：旧 `10/10`（`120.393 nL`、`0 s`）vs 新 **`5/10`（`83.728 nL`、`17.461 s`**；较 `3d0da75` 的 `8/10` 出现左盘停留回升，说明移除人工 `lipSweet > 0.5` 截断后，真实接触抑制/无奖糖适应仍待进一步生物学建模）。
+  - **连续生存试运行（[phase7_survival_pilot.json](results/audit/phase7_survival_pilot.json)）**：`normal` 与 `noFood` 各连续 15 分钟（`90,000` 步，`maxError=1.58e-11`，均存活）；实测外推单只 **48 h 需 ~13.4–13.55 小时 CPU**，完整 42 场 48 h 长测尚未在新版重跑。
+- **仍存局限**：Priority 4 部分标量门控（`P1`/`rest`/`grooming`/`songMotor`/`mate`/`ovi`、`advance`/`brake`/`landing`、攻击下游及 273 态步态查找表）与完整 48 h 生存重跑尚未完成，详见 [DELIVERY.md](DELIVERY.md)。
