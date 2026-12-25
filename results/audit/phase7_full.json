@@ -1,0 +1,1812 @@
+{
+  "gitHead": "77993f3",
+  "gitDirty": false,
+  "candidateSha256": "45633d9ce3f3b1682e84ebaa24ede3016b38e88c9431c53a019d4b39bf607ee0",
+  "circuitSha256": "e950c292a322618d2180a31d44658cc95ab0f7b190c759b7ce1191820bfcdb71",
+  "timestamp": "2026-12-25T02:34:18.529Z",
+  "quick": false,
+  "summary": {
+    "allPassed": true,
+    "passedCount": 31,
+    "failedCount": 0,
+    "passedChecks": [
+      "shared_neurons.zeroDuplicateBodyIds",
+      "shared_neurons.allFiveChannelsUnifiedPolarity",
+      "shared_neurons.unilateralDNa02BlockAffectsAllThree",
+      "shared_neurons.multimodalConflictSingleDNa02",
+      "shared_neurons.noLipSweetCutoffGate",
+      "lesions.intactDrinks",
+      "lesions.ppk28Causal",
+      "lesions.lb3aCausal",
+      "lesions.labellaCausal",
+      "lesions.hingeCausal",
+      "lesions.reconnectBitExact",
+      "lesions.noDirectWaterShortcut",
+      "lesions.noExplorePriorityFormula",
+      "lesions.noLipSweetCutoff",
+      "lesions.oralNoSelfLatch",
+      "lesions.sugarTurnBilateralCausal",
+      "bypass.pool_poisonHitsExecuted",
+      "bypass.pool_noLeakBitExact",
+      "bypass.pool_positiveControlDetected",
+      "bypass.thirstSolo_poisonHitsExecuted",
+      "bypass.thirstSolo_noLeakBitExact",
+      "bypass.thirstSolo_positiveControlDetected",
+      "zero_sugar.cfgZeroSugarActual",
+      "zero_sugar.runtimeZeroSugarSilent",
+      "regression.dropSipNonRegression",
+      "regression.layAccurateAndPreserved",
+      "regression.flightAirTracked",
+      "regression.hungryFeeds",
+      "regression.allConservationOk",
+      "matched.default4119ReducedStuck",
+      "matched.cohortNoSevereRegression"
+    ],
+    "failedChecks": []
+  },
+  "shared_neurons": {
+    "nodeCount": 551,
+    "sharedCounts": {
+      "10360": 1,
+      "10442": 1,
+      "10760": 1,
+      "10975": 1,
+      "519624": 1,
+      "523769": 1
+    },
+    "channels": {
+      "visL": {
+        "diff": -0.068406,
+        "turn": -1
+      },
+      "visR": {
+        "diff": 0.079805,
+        "turn": 1
+      },
+      "sugarL": {
+        "diff": 0.067482,
+        "turn": 1
+      },
+      "sugarR": {
+        "diff": -0.052243,
+        "turn": -0.9997
+      },
+      "moistL": {
+        "diff": 0.09206,
+        "turn": 1
+      },
+      "moistR": {
+        "diff": -0.050363,
+        "turn": -0.9997
+      },
+      "wetL": {
+        "diff": -0.003681,
+        "turn": -0.3079
+      },
+      "dryL": {
+        "diff": -0.057413,
+        "turn": -0.9999
+      }
+    },
+    "unilateralBlock": {
+      "visL_dna02L": 0,
+      "visL_hashChanged": true,
+      "tasteL_dna02L": 0,
+      "tasteL_hashChanged": true,
+      "hygroL_dna02L": 0,
+      "hygroL_hashChanged": true,
+      "reconnectBitExact": true
+    },
+    "conflictMoistVis": {
+      "moistOnlyDiff": 0.09206,
+      "moistPlusLeftVisDiff": 0.028906,
+      "moistOnlyTurn": 1,
+      "moistPlusLeftVisTurn": 0.9307
+    },
+    "conflictMoistSugar": {
+      "moistOnlyDiff": 0.093044,
+      "moistPlusRightSugarDiff": -0.051576,
+      "moistOnlyTurn": 1,
+      "moistPlusRightSugarTurn": -0.998
+    },
+    "gateScan": [
+      {
+        "lipSweet": 0,
+        "dna02L": 0.630349,
+        "turn": 0.999979
+      },
+      {
+        "lipSweet": 0.499999,
+        "dna02L": 0.631758,
+        "turn": 0.999743
+      },
+      {
+        "lipSweet": 0.5,
+        "dna02L": 0.631758,
+        "turn": 0.999743
+      },
+      {
+        "lipSweet": 0.500001,
+        "dna02L": 0.631758,
+        "turn": 0.999743
+      },
+      {
+        "lipSweet": 0.8,
+        "dna02L": 0.631626,
+        "turn": 0.998503
+      }
+    ],
+    "jumpAtHalf": 0,
+    "hasLipSweetCutoff": false,
+    "checks": {
+      "zeroDuplicateBodyIds": true,
+      "allFiveChannelsUnifiedPolarity": true,
+      "unilateralDNa02BlockAffectsAllThree": true,
+      "multimodalConflictSingleDNa02": true,
+      "noLipSweetCutoffGate": true
+    },
+    "allPassed": true
+  },
+  "lesions": {
+    "results": {
+      "control": {
+        "test": "control",
+        "edgesZeroed": 0,
+        "weightZeroed": 0,
+        "firstWaterMs": 250,
+        "waterNL": 30.810338,
+        "peaks": {
+          "LB3a": 0.997638,
+          "GNG228": 0.437322,
+          "GNG089": 0.013654,
+          "GNG108": 0.826434,
+          "MN9": 0.962212,
+          "MN4a": 0.915355,
+          "MN4b": 0.9415,
+          "MN6": 0.957673,
+          "MN7": 0.225735
+        },
+        "maxError": 7.739586749266891e-12,
+        "hash": "1e1db6f0bab182685f9c776a0d727bc79deeb707436c2b2cbd9821b4898e0c8d"
+      },
+      "ppk28_off": {
+        "test": "ppk28_off",
+        "edgesZeroed": 0,
+        "weightZeroed": 0,
+        "firstWaterMs": null,
+        "waterNL": 0,
+        "peaks": {
+          "LB3a": 0,
+          "GNG228": 0,
+          "GNG089": 0,
+          "GNG108": 0,
+          "MN9": 0,
+          "MN4a": 0,
+          "MN4b": 0,
+          "MN6": 0,
+          "MN7": 0
+        },
+        "maxError": 2.412910149462988e-12,
+        "hash": "ac066b177c189c34c38030dea11dd4a979f8d291bb1f5f8dceeb7674606df11e"
+      },
+      "noDirect_LB3a_to_Clav_089": {
+        "test": "noDirect_LB3a_to_Clav_089",
+        "edgesZeroed": 29,
+        "weightZeroed": 214,
+        "firstWaterMs": null,
+        "waterNL": 0,
+        "peaks": {
+          "LB3a": 0.898437,
+          "GNG228": 0,
+          "GNG089": 0,
+          "GNG108": 0,
+          "MN9": 0,
+          "MN4a": 0,
+          "MN4b": 0,
+          "MN6": 0,
+          "MN7": 0
+        },
+        "maxError": 7.682743330406083e-13,
+        "hash": "d9274e55ed603e2addfbfb9a473377472ea257c5a30f1b9d34e44a8d6129ec0b"
+      },
+      "noLB3a_all_out": {
+        "test": "noLB3a_all_out",
+        "edgesZeroed": 147,
+        "weightZeroed": 1495,
+        "firstWaterMs": null,
+        "waterNL": 0,
+        "peaks": {
+          "LB3a": 0.898437,
+          "GNG228": 0,
+          "GNG089": 0,
+          "GNG108": 0,
+          "MN9": 0,
+          "MN4a": 0,
+          "MN4b": 0,
+          "MN6": 0,
+          "MN7": 0
+        },
+        "maxError": 2.412910149462988e-12,
+        "hash": "ac066b177c189c34c38030dea11dd4a979f8d291bb1f5f8dceeb7674606df11e"
+      },
+      "noClavicle": {
+        "test": "noClavicle",
+        "edgesZeroed": 58,
+        "weightZeroed": 440,
+        "firstWaterMs": null,
+        "waterNL": 0,
+        "peaks": {
+          "LB3a": 0.898437,
+          "GNG228": 0,
+          "GNG089": 0.013654,
+          "GNG108": 0,
+          "MN9": 0,
+          "MN4a": 0,
+          "MN4b": 0,
+          "MN6": 0,
+          "MN7": 0
+        },
+        "maxError": 1.3492783279556164e-12,
+        "hash": "59c65e2c2f7e6fb980dff338fbe686b8518908d5f4d1933750dbf24f569d3406"
+      },
+      "noRoundup": {
+        "test": "noRoundup",
+        "edgesZeroed": 39,
+        "weightZeroed": 1017.047,
+        "firstWaterMs": null,
+        "waterNL": 0,
+        "peaks": {
+          "LB3a": 0.898437,
+          "GNG228": 0.395648,
+          "GNG089": 0.013654,
+          "GNG108": 0,
+          "MN9": 0,
+          "MN4a": 0,
+          "MN4b": 0,
+          "MN6": 0.012734,
+          "MN7": 0
+        },
+        "maxError": 2.1938683508748724e-12,
+        "hash": "a31d111956501e2f05b4158e5d62ef07e850ade12122ef7d8feaa9b9098729e1"
+      },
+      "noLab_MN6_MN7": {
+        "test": "noLab_MN6_MN7",
+        "edgesZeroed": 40,
+        "weightZeroed": 616.35,
+        "firstWaterMs": null,
+        "waterNL": 0,
+        "peaks": {
+          "LB3a": 0.998469,
+          "GNG228": 0.437168,
+          "GNG089": 0.013654,
+          "GNG108": 0.811006,
+          "MN9": 0.954969,
+          "MN4a": 0.910761,
+          "MN4b": 0.919036,
+          "MN6": 0,
+          "MN7": 0
+        },
+        "maxError": 1.1234780467050953e-12,
+        "hash": "2d4dae5180f6e621bdc978bdad1a1562c38bf6558f5fca5356598003b83eee5e"
+      },
+      "onlyMN9_cut_MN4_MN6_MN7": {
+        "test": "onlyMN9_cut_MN4_MN6_MN7",
+        "edgesZeroed": 92,
+        "weightZeroed": 962.317,
+        "firstWaterMs": null,
+        "waterNL": 0,
+        "peaks": {
+          "LB3a": 0.898622,
+          "GNG228": 0.397818,
+          "GNG089": 0.013654,
+          "GNG108": 0.786723,
+          "MN9": 0.933251,
+          "MN4a": 0,
+          "MN4b": 0,
+          "MN6": 0,
+          "MN7": 0
+        },
+        "maxError": 1.0777351233670629e-12,
+        "hash": "2622c079f78a968b47d78b699159f15a072ed9138a7fd64fae5195770cf12852"
+      },
+      "reconnect_control": {
+        "test": "reconnect_control",
+        "edgesZeroed": 0,
+        "weightZeroed": 0,
+        "firstWaterMs": 250,
+        "waterNL": 30.810338,
+        "peaks": {
+          "LB3a": 0.997638,
+          "GNG228": 0.437322,
+          "GNG089": 0.013654,
+          "GNG108": 0.826434,
+          "MN9": 0.962212,
+          "MN4a": 0.915355,
+          "MN4b": 0.9415,
+          "MN6": 0.957673,
+          "MN7": 0.225735
+        },
+        "maxError": 7.739586749266891e-12,
+        "hash": "1e1db6f0bab182685f9c776a0d727bc79deeb707436c2b2cbd9821b4898e0c8d"
+      }
+    },
+    "sugarTurnProbe": {
+      "left": {
+        "turn": 0.99998,
+        "gng353L": 0.90418,
+        "gng353R": 0
+      },
+      "right": {
+        "turn": -0.99971,
+        "gng353L": 0.09561,
+        "gng353R": 0.87125
+      },
+      "leftCutL": {
+        "turn": 0.93026,
+        "gng353L": 0.09386,
+        "gng353R": 0
+      },
+      "rightCutR": {
+        "turn": -1,
+        "gng353L": 0.09386,
+        "gng353R": 0
+      },
+      "tasteOff": {
+        "turn": 0,
+        "gng353L": 0.09386,
+        "gng353R": 0
+      }
+    },
+    "oralLatch": {
+      "onMN9": 0.9129,
+      "off250ms": 0.4701,
+      "off350ms": 0
+    },
+    "waterShortcutMatches": [],
+    "hasExplorePriorityFormula": false,
+    "hasLipSweetCutoff": false,
+    "sourceHasWaterShortcut": false,
+    "checks": {
+      "intactDrinks": true,
+      "ppk28Causal": true,
+      "lb3aCausal": true,
+      "labellaCausal": true,
+      "hingeCausal": true,
+      "reconnectBitExact": true,
+      "noDirectWaterShortcut": true,
+      "noExplorePriorityFormula": true,
+      "noLipSweetCutoff": true,
+      "oralNoSelfLatch": true,
+      "sugarTurnBilateralCausal": true
+    },
+    "allPassed": true
+  },
+  "bypass": {
+    "results": {
+      "pool": {
+        "clean": {
+          "scene": "pool",
+          "mode": "clean",
+          "steps": 500,
+          "hitCounts": {
+            "rawMN9": 0,
+            "initialTaste": 0,
+            "spikeDrive": 0,
+            "janu": 0,
+            "sugarTurn": 0,
+            "moistureContrast": 0,
+            "waterInput": 0,
+            "positiveControl": 0
+          },
+          "waterNL": 15.136976,
+          "foodNL": 0,
+          "endX": 2.9692,
+          "endY": -0.56799,
+          "hash": "8024bc77f2d20aeb2af05e29dd776c1ac79561c00b7a6dbf5664335cda98a97c"
+        },
+        "poisoned": {
+          "scene": "pool",
+          "mode": "poisoned",
+          "steps": 500,
+          "hitCounts": {
+            "rawMN9": 500,
+            "initialTaste": 500,
+            "spikeDrive": 500,
+            "janu": 500,
+            "sugarTurn": 500,
+            "moistureContrast": 500,
+            "waterInput": 500,
+            "positiveControl": 0
+          },
+          "waterNL": 15.136976,
+          "foodNL": 0,
+          "endX": 2.9692,
+          "endY": -0.56799,
+          "hash": "8024bc77f2d20aeb2af05e29dd776c1ac79561c00b7a6dbf5664335cda98a97c"
+        },
+        "positiveControl": {
+          "scene": "pool",
+          "mode": "positiveControl",
+          "steps": 500,
+          "hitCounts": {
+            "rawMN9": 0,
+            "initialTaste": 0,
+            "spikeDrive": 0,
+            "janu": 0,
+            "sugarTurn": 0,
+            "moistureContrast": 0,
+            "waterInput": 0,
+            "positiveControl": 500
+          },
+          "waterNL": 15.183093,
+          "foodNL": 0,
+          "endX": 2.79831,
+          "endY": -0.53428,
+          "hash": "77d3639dcd100537371dac9f7c6d3e87355b985abd8f3a53719b012ca77c3821"
+        }
+      },
+      "thirstSolo": {
+        "clean": {
+          "scene": "thirstSolo",
+          "mode": "clean",
+          "steps": 1000,
+          "hitCounts": {
+            "rawMN9": 0,
+            "initialTaste": 0,
+            "spikeDrive": 0,
+            "janu": 0,
+            "sugarTurn": 0,
+            "moistureContrast": 0,
+            "waterInput": 0,
+            "positiveControl": 0
+          },
+          "waterNL": 12.278142,
+          "foodNL": 0,
+          "endX": 10.71877,
+          "endY": -16.65734,
+          "hash": "aecc015faffb41dd357ff3af79f55045c045ef56b873170cce4ea5dbcfbcc898"
+        },
+        "poisoned": {
+          "scene": "thirstSolo",
+          "mode": "poisoned",
+          "steps": 1000,
+          "hitCounts": {
+            "rawMN9": 1000,
+            "initialTaste": 1000,
+            "spikeDrive": 1000,
+            "janu": 1000,
+            "sugarTurn": 1000,
+            "moistureContrast": 1000,
+            "waterInput": 1000,
+            "positiveControl": 0
+          },
+          "waterNL": 12.278142,
+          "foodNL": 0,
+          "endX": 10.71877,
+          "endY": -16.65734,
+          "hash": "aecc015faffb41dd357ff3af79f55045c045ef56b873170cce4ea5dbcfbcc898"
+        },
+        "positiveControl": {
+          "scene": "thirstSolo",
+          "mode": "positiveControl",
+          "steps": 1000,
+          "hitCounts": {
+            "rawMN9": 0,
+            "initialTaste": 0,
+            "spikeDrive": 0,
+            "janu": 0,
+            "sugarTurn": 0,
+            "moistureContrast": 0,
+            "waterInput": 0,
+            "positiveControl": 1000
+          },
+          "waterNL": 13.950374,
+          "foodNL": 0,
+          "endX": 8.55006,
+          "endY": -14.40424,
+          "hash": "497d28a561a170b3924826d6e29ad027718f5b531e71a11485d5e36cd476dd95"
+        }
+      }
+    },
+    "checks": {
+      "pool_poisonHitsExecuted": true,
+      "pool_noLeakBitExact": true,
+      "pool_positiveControlDetected": true,
+      "thirstSolo_poisonHitsExecuted": true,
+      "thirstSolo_noLeakBitExact": true,
+      "thirstSolo_positiveControlDetected": true
+    },
+    "allPassed": true
+  },
+  "zero_sugar": {
+    "results": {
+      "cfgZeroSugar": {
+        "variant": "cfgZeroSugar",
+        "runtimeSweetness": 0,
+        "molarity": 0,
+        "sucroseMM": 0,
+        "firstTarsalSugarMs": null,
+        "tarsalSugarSteps": 0,
+        "firstLipSweetMs": null,
+        "foodNL": 0,
+        "waterNL": 12.841414,
+        "maxError": 4.295674926879656e-12
+      },
+      "runtimeZeroSugar": {
+        "variant": "runtimeZeroSugar",
+        "runtimeSweetness": 0,
+        "molarity": 0,
+        "sucroseMM": 0,
+        "firstTarsalSugarMs": null,
+        "tarsalSugarSteps": 0,
+        "firstLipSweetMs": null,
+        "foodNL": 0,
+        "waterNL": 12.841414,
+        "maxError": 4.295674926879656e-12
+      }
+    },
+    "checks": {
+      "cfgZeroSugarActual": true,
+      "runtimeZeroSugarSilent": true
+    },
+    "allPassed": true
+  },
+  "regression": {
+    "old": {
+      "dropSip": {
+        "scene": "dropSip",
+        "durationS": 10,
+        "maxError": 1.2562728635145959e-12,
+        "alive": true,
+        "foodNL": 0,
+        "waterNL": 0.406244,
+        "dWater": -0.000026,
+        "dEnergy": -0.000042,
+        "lipHits": 26,
+        "peakMN9": 0.74027,
+        "peakSong": 0,
+        "peakMate": 0,
+        "contacts": 0.24,
+        "thoraxAirTracked": true,
+        "flights": 0,
+        "airSeconds": 0,
+        "firstTakeoffMs": null,
+        "firstLandingMs": null,
+        "secondTakeoffMs": null,
+        "maxZ": 0,
+        "minBoxClearance": null,
+        "deposited": 0,
+        "broodCount": 0,
+        "firstEggMs": null,
+        "reproLedger": [
+          {
+            "sex": "M",
+            "eggsCarried": null,
+            "mated": null,
+            "laid": null
+          }
+        ]
+      },
+      "dropHalf": {
+        "scene": "dropHalf",
+        "durationS": 10,
+        "maxError": 1.4410694859634532e-12,
+        "alive": true,
+        "foodNL": 2.185821,
+        "waterNL": 0,
+        "dWater": 0.000202,
+        "dEnergy": 0.000049,
+        "lipHits": 29,
+        "peakMN9": 0.98943,
+        "peakSong": 0,
+        "peakMate": 0,
+        "contacts": 0.27,
+        "thoraxAirTracked": true,
+        "flights": 0,
+        "airSeconds": 0,
+        "firstTakeoffMs": null,
+        "firstLandingMs": null,
+        "secondTakeoffMs": null,
+        "maxZ": 0,
+        "minBoxClearance": null,
+        "deposited": 0,
+        "broodCount": 0,
+        "firstEggMs": null,
+        "reproLedger": [
+          {
+            "sex": "M",
+            "eggsCarried": null,
+            "mated": null,
+            "laid": null
+          }
+        ]
+      },
+      "pool": {
+        "scene": "pool",
+        "durationS": 10,
+        "maxError": 1.06368247543287e-11,
+        "alive": true,
+        "foodNL": 0,
+        "waterNL": 35.081917,
+        "dWater": 0.002506,
+        "dEnergy": -0.00004,
+        "lipHits": 993,
+        "peakMN9": 0.94283,
+        "peakSong": 0,
+        "peakMate": 0,
+        "contacts": 9.93,
+        "thoraxAirTracked": true,
+        "flights": 0,
+        "airSeconds": 0,
+        "firstTakeoffMs": null,
+        "firstLandingMs": null,
+        "secondTakeoffMs": null,
+        "maxZ": 0,
+        "minBoxClearance": null,
+        "deposited": 0,
+        "broodCount": 0,
+        "firstEggMs": null,
+        "reproLedger": [
+          {
+            "sex": "M",
+            "eggsCarried": null,
+            "mated": null,
+            "laid": null
+          }
+        ]
+      },
+      "hungrySolo": {
+        "scene": "hungrySolo",
+        "durationS": 20,
+        "maxError": 9.2228447101661e-12,
+        "alive": true,
+        "foodNL": 95.186746,
+        "waterNL": 0,
+        "dWater": 0.008639,
+        "dEnergy": 0.007146,
+        "lipHits": 1576,
+        "peakMN9": 0.9981,
+        "peakSong": 0,
+        "peakMate": 0,
+        "contacts": 15.75,
+        "thoraxAirTracked": true,
+        "flights": 0,
+        "airSeconds": 0,
+        "firstTakeoffMs": null,
+        "firstLandingMs": null,
+        "secondTakeoffMs": null,
+        "maxZ": 0,
+        "minBoxClearance": 4.615,
+        "deposited": 0,
+        "broodCount": 0,
+        "firstEggMs": null,
+        "reproLedger": [
+          {
+            "sex": "M",
+            "eggsCarried": null,
+            "mated": null,
+            "laid": null
+          }
+        ]
+      },
+      "orchardSolo": {
+        "scene": "orchardSolo",
+        "durationS": 20,
+        "maxError": 2.0130147548869104e-12,
+        "alive": true,
+        "foodNL": 0,
+        "waterNL": 0,
+        "dWater": -0.000087,
+        "dEnergy": -0.000088,
+        "lipHits": 0,
+        "peakMN9": 0.00264,
+        "peakSong": 0,
+        "peakMate": 0,
+        "contacts": 0,
+        "thoraxAirTracked": true,
+        "flights": 0,
+        "airSeconds": 0,
+        "firstTakeoffMs": null,
+        "firstLandingMs": null,
+        "secondTakeoffMs": null,
+        "maxZ": 0,
+        "minBoxClearance": 4.166,
+        "deposited": 0,
+        "broodCount": 0,
+        "firstEggMs": null,
+        "reproLedger": [
+          {
+            "sex": "M",
+            "eggsCarried": null,
+            "mated": null,
+            "laid": null
+          }
+        ]
+      },
+      "open": {
+        "scene": "open",
+        "durationS": 25,
+        "maxError": 1.8255119638155293e-12,
+        "alive": true,
+        "foodNL": 0,
+        "waterNL": 0,
+        "dWater": -0.00038,
+        "dEnergy": -0.001129,
+        "lipHits": 0,
+        "peakMN9": 0,
+        "peakSong": 0,
+        "peakMate": 0,
+        "contacts": 0,
+        "thoraxAirTracked": true,
+        "flights": 2,
+        "airSeconds": 16.49,
+        "firstTakeoffMs": 650,
+        "firstLandingMs": 10530,
+        "secondTakeoffMs": 18490,
+        "maxZ": 21.429,
+        "minBoxClearance": null,
+        "deposited": 0,
+        "broodCount": 0,
+        "firstEggMs": null,
+        "reproLedger": [
+          {
+            "sex": "M",
+            "eggsCarried": null,
+            "mated": null,
+            "laid": null
+          }
+        ]
+      },
+      "screen": {
+        "scene": "screen",
+        "durationS": 20,
+        "maxError": 9.066525308298878e-12,
+        "alive": true,
+        "foodNL": 96.229056,
+        "waterNL": 0,
+        "dWater": 0.008819,
+        "dEnergy": 0.007294,
+        "lipHits": 1594,
+        "peakMN9": 0.99809,
+        "peakSong": 0,
+        "peakMate": 0,
+        "contacts": 15.93,
+        "thoraxAirTracked": true,
+        "flights": 0,
+        "airSeconds": 0,
+        "firstTakeoffMs": null,
+        "firstLandingMs": null,
+        "secondTakeoffMs": null,
+        "maxZ": 0,
+        "minBoxClearance": 3.131,
+        "deposited": 0,
+        "broodCount": 0,
+        "firstEggMs": null,
+        "reproLedger": [
+          {
+            "sex": "M",
+            "eggsCarried": null,
+            "mated": null,
+            "laid": null
+          }
+        ]
+      },
+      "court": {
+        "scene": "court",
+        "durationS": 15,
+        "maxError": 2.0602200501151913e-12,
+        "alive": true,
+        "foodNL": 0,
+        "waterNL": 0,
+        "dWater": -0.000095,
+        "dEnergy": -0.000068,
+        "lipHits": 0,
+        "peakMN9": 0,
+        "peakSong": 0.89287,
+        "peakMate": 0.89932,
+        "contacts": 0,
+        "thoraxAirTracked": true,
+        "flights": 0,
+        "airSeconds": 0,
+        "firstTakeoffMs": null,
+        "firstLandingMs": null,
+        "secondTakeoffMs": null,
+        "maxZ": 0,
+        "minBoxClearance": null,
+        "deposited": 0,
+        "broodCount": 0,
+        "firstEggMs": null,
+        "reproLedger": [
+          {
+            "sex": "M",
+            "eggsCarried": null,
+            "mated": null,
+            "laid": null
+          },
+          {
+            "sex": "F",
+            "eggsCarried": null,
+            "mated": null,
+            "laid": null
+          }
+        ]
+      },
+      "rivals": {
+        "scene": "rivals",
+        "durationS": 15,
+        "maxError": 3.458004715906071e-12,
+        "alive": true,
+        "foodNL": 0,
+        "waterNL": 0,
+        "dWater": -0.000037,
+        "dEnergy": -0.000085,
+        "lipHits": 0,
+        "peakMN9": 0.01061,
+        "peakSong": 0.14207,
+        "peakMate": 0.00156,
+        "contacts": 0,
+        "thoraxAirTracked": true,
+        "flights": 0,
+        "airSeconds": 0,
+        "firstTakeoffMs": null,
+        "firstLandingMs": null,
+        "secondTakeoffMs": null,
+        "maxZ": 0,
+        "minBoxClearance": null,
+        "deposited": 0,
+        "broodCount": 0,
+        "firstEggMs": null,
+        "reproLedger": [
+          {
+            "sex": "M",
+            "eggsCarried": null,
+            "mated": null,
+            "laid": null
+          },
+          {
+            "sex": "M",
+            "eggsCarried": null,
+            "mated": null,
+            "laid": null
+          }
+        ]
+      },
+      "lay": {
+        "scene": "lay",
+        "durationS": 30,
+        "maxError": 3.025191208649858e-12,
+        "alive": true,
+        "foodNL": 0,
+        "waterNL": 0,
+        "dWater": -0.000093,
+        "dEnergy": -0.000187,
+        "lipHits": 0,
+        "peakMN9": 0.00183,
+        "peakSong": 0,
+        "peakMate": 0,
+        "contacts": 0,
+        "thoraxAirTracked": true,
+        "flights": 0,
+        "airSeconds": 0,
+        "firstTakeoffMs": null,
+        "firstLandingMs": null,
+        "secondTakeoffMs": null,
+        "maxZ": 0,
+        "minBoxClearance": null,
+        "deposited": 1,
+        "broodCount": 1,
+        "firstEggMs": 9570,
+        "reproLedger": [
+          {
+            "sex": "F",
+            "eggsCarried": null,
+            "mated": null,
+            "laid": null
+          }
+        ]
+      }
+    },
+    "new": {
+      "dropSip": {
+        "scene": "dropSip",
+        "durationS": 10,
+        "maxError": 8.179013022413528e-13,
+        "alive": true,
+        "foodNL": 0,
+        "waterNL": 0.370555,
+        "dWater": 0.000006,
+        "dEnergy": -0.000041,
+        "lipHits": 13,
+        "peakMN9": 0.89706,
+        "peakSong": 0,
+        "peakMate": 0,
+        "contacts": 0.12,
+        "thoraxAirTracked": true,
+        "flights": 0,
+        "airSeconds": 0,
+        "firstTakeoffMs": null,
+        "firstLandingMs": null,
+        "secondTakeoffMs": null,
+        "maxZ": 0,
+        "minBoxClearance": null,
+        "deposited": 0,
+        "broodCount": 0,
+        "firstEggMs": null,
+        "reproLedger": [
+          {
+            "sex": "M",
+            "eggsCarried": null,
+            "mated": null,
+            "laid": null
+          }
+        ]
+      },
+      "dropHalf": {
+        "scene": "dropHalf",
+        "durationS": 10,
+        "maxError": 2.1186385978921862e-12,
+        "alive": true,
+        "foodNL": 1.03404,
+        "waterNL": 0,
+        "dWater": 0.000091,
+        "dEnergy": 0.000009,
+        "lipHits": 20,
+        "peakMN9": 0.95499,
+        "peakSong": 0,
+        "peakMate": 0,
+        "contacts": 0.18,
+        "thoraxAirTracked": true,
+        "flights": 0,
+        "airSeconds": 0,
+        "firstTakeoffMs": null,
+        "firstLandingMs": null,
+        "secondTakeoffMs": null,
+        "maxZ": 0,
+        "minBoxClearance": null,
+        "deposited": 0,
+        "broodCount": 0,
+        "firstEggMs": null,
+        "reproLedger": [
+          {
+            "sex": "M",
+            "eggsCarried": null,
+            "mated": null,
+            "laid": null
+          }
+        ]
+      },
+      "pool": {
+        "scene": "pool",
+        "durationS": 10,
+        "maxError": 7.739586749266891e-12,
+        "alive": true,
+        "foodNL": 0,
+        "waterNL": 30.810338,
+        "dWater": 0.002212,
+        "dEnergy": -0.00004,
+        "lipHits": 988,
+        "peakMN9": 0.93372,
+        "peakSong": 0,
+        "peakMate": 0,
+        "contacts": 9.88,
+        "thoraxAirTracked": true,
+        "flights": 0,
+        "airSeconds": 0,
+        "firstTakeoffMs": null,
+        "firstLandingMs": null,
+        "secondTakeoffMs": null,
+        "maxZ": 0,
+        "minBoxClearance": null,
+        "deposited": 0,
+        "broodCount": 0,
+        "firstEggMs": null,
+        "reproLedger": [
+          {
+            "sex": "M",
+            "eggsCarried": null,
+            "mated": null,
+            "laid": null
+          }
+        ]
+      },
+      "hungrySolo": {
+        "scene": "hungrySolo",
+        "durationS": 20,
+        "maxError": 7.830180948076304e-12,
+        "alive": true,
+        "foodNL": 86.29347,
+        "waterNL": 0,
+        "dWater": 0.008184,
+        "dEnergy": 0.006778,
+        "lipHits": 1683,
+        "peakMN9": 0.95832,
+        "peakSong": 0,
+        "peakMate": 0,
+        "contacts": 16.83,
+        "thoraxAirTracked": true,
+        "flights": 0,
+        "airSeconds": 0,
+        "firstTakeoffMs": null,
+        "firstLandingMs": null,
+        "secondTakeoffMs": null,
+        "maxZ": 0,
+        "minBoxClearance": 4.253,
+        "deposited": 0,
+        "broodCount": 0,
+        "firstEggMs": null,
+        "reproLedger": [
+          {
+            "sex": "M",
+            "eggsCarried": null,
+            "mated": null,
+            "laid": null
+          }
+        ]
+      },
+      "orchardSolo": {
+        "scene": "orchardSolo",
+        "durationS": 20,
+        "maxError": 3.1247088250196953e-12,
+        "alive": true,
+        "foodNL": 0,
+        "waterNL": 0,
+        "dWater": -0.000114,
+        "dEnergy": -0.000088,
+        "lipHits": 0,
+        "peakMN9": 0,
+        "peakSong": 0,
+        "peakMate": 0,
+        "contacts": 0,
+        "thoraxAirTracked": true,
+        "flights": 0,
+        "airSeconds": 0,
+        "firstTakeoffMs": null,
+        "firstLandingMs": null,
+        "secondTakeoffMs": null,
+        "maxZ": 0,
+        "minBoxClearance": 3.805,
+        "deposited": 0,
+        "broodCount": 0,
+        "firstEggMs": null,
+        "reproLedger": [
+          {
+            "sex": "M",
+            "eggsCarried": null,
+            "mated": null,
+            "laid": null
+          }
+        ]
+      },
+      "open": {
+        "scene": "open",
+        "durationS": 25,
+        "maxError": 1.5814294318516886e-12,
+        "alive": true,
+        "foodNL": 0,
+        "waterNL": 0,
+        "dWater": -0.000414,
+        "dEnergy": -0.001288,
+        "lipHits": 0,
+        "peakMN9": 0,
+        "peakSong": 0,
+        "peakMate": 0,
+        "contacts": 0,
+        "thoraxAirTracked": true,
+        "flights": 2,
+        "airSeconds": 19.1,
+        "firstTakeoffMs": 650,
+        "firstLandingMs": 9530,
+        "secondTakeoffMs": 14920,
+        "maxZ": 15.443,
+        "minBoxClearance": null,
+        "deposited": 0,
+        "broodCount": 0,
+        "firstEggMs": null,
+        "reproLedger": [
+          {
+            "sex": "M",
+            "eggsCarried": null,
+            "mated": null,
+            "laid": null
+          }
+        ]
+      },
+      "screen": {
+        "scene": "screen",
+        "durationS": 20,
+        "maxError": 1.3002932064409833e-11,
+        "alive": true,
+        "foodNL": 85.253261,
+        "waterNL": 0,
+        "dWater": 0.007951,
+        "dEnergy": 0.006576,
+        "lipHits": 1658,
+        "peakMN9": 0.95832,
+        "peakSong": 0,
+        "peakMate": 0,
+        "contacts": 16.58,
+        "thoraxAirTracked": true,
+        "flights": 0,
+        "airSeconds": 0,
+        "firstTakeoffMs": null,
+        "firstLandingMs": null,
+        "secondTakeoffMs": null,
+        "maxZ": 0,
+        "minBoxClearance": 3.849,
+        "deposited": 0,
+        "broodCount": 0,
+        "firstEggMs": null,
+        "reproLedger": [
+          {
+            "sex": "M",
+            "eggsCarried": null,
+            "mated": null,
+            "laid": null
+          }
+        ]
+      },
+      "court": {
+        "scene": "court",
+        "durationS": 15,
+        "maxError": 2.367713664019888e-12,
+        "alive": true,
+        "foodNL": 0,
+        "waterNL": 0,
+        "dWater": -0.000095,
+        "dEnergy": -0.000067,
+        "lipHits": 0,
+        "peakMN9": 0,
+        "peakSong": 0.0018,
+        "peakMate": 0.00152,
+        "contacts": 0,
+        "thoraxAirTracked": true,
+        "flights": 0,
+        "airSeconds": 0,
+        "firstTakeoffMs": null,
+        "firstLandingMs": null,
+        "secondTakeoffMs": null,
+        "maxZ": 0.779,
+        "minBoxClearance": null,
+        "deposited": 0,
+        "broodCount": 0,
+        "firstEggMs": null,
+        "reproLedger": [
+          {
+            "sex": "M",
+            "eggsCarried": null,
+            "mated": null,
+            "laid": null
+          },
+          {
+            "sex": "F",
+            "eggsCarried": null,
+            "mated": null,
+            "laid": null
+          }
+        ]
+      },
+      "rivals": {
+        "scene": "rivals",
+        "durationS": 15,
+        "maxError": 2.436084320378562e-12,
+        "alive": true,
+        "foodNL": 0,
+        "waterNL": 0,
+        "dWater": -0.000043,
+        "dEnergy": -0.000072,
+        "lipHits": 0,
+        "peakMN9": 0,
+        "peakSong": 0.36727,
+        "peakMate": 0.00865,
+        "contacts": 0,
+        "thoraxAirTracked": true,
+        "flights": 0,
+        "airSeconds": 0,
+        "firstTakeoffMs": null,
+        "firstLandingMs": null,
+        "secondTakeoffMs": null,
+        "maxZ": 0.762,
+        "minBoxClearance": null,
+        "deposited": 0,
+        "broodCount": 0,
+        "firstEggMs": null,
+        "reproLedger": [
+          {
+            "sex": "M",
+            "eggsCarried": null,
+            "mated": null,
+            "laid": null
+          },
+          {
+            "sex": "M",
+            "eggsCarried": null,
+            "mated": null,
+            "laid": null
+          }
+        ]
+      },
+      "lay": {
+        "scene": "lay",
+        "durationS": 30,
+        "maxError": 1.1380479891798245e-12,
+        "alive": true,
+        "foodNL": 0,
+        "waterNL": 0,
+        "dWater": -0.000112,
+        "dEnergy": -0.000187,
+        "lipHits": 0,
+        "peakMN9": 0,
+        "peakSong": 0,
+        "peakMate": 0,
+        "contacts": 0,
+        "thoraxAirTracked": true,
+        "flights": 0,
+        "airSeconds": 0,
+        "firstTakeoffMs": null,
+        "firstLandingMs": null,
+        "secondTakeoffMs": null,
+        "maxZ": 0,
+        "minBoxClearance": null,
+        "deposited": 1,
+        "broodCount": 1,
+        "firstEggMs": 9550,
+        "reproLedger": [
+          {
+            "sex": "F",
+            "eggsCarried": null,
+            "mated": null,
+            "laid": null
+          }
+        ]
+      }
+    },
+    "checks": {
+      "dropSipNonRegression": true,
+      "layAccurateAndPreserved": true,
+      "flightAirTracked": true,
+      "hungryFeeds": true,
+      "allConservationOk": true
+    },
+    "allPassed": true
+  },
+  "matched": {
+    "defaultPair": {
+      "seed": 4119,
+      "old": {
+        "seed": 4119,
+        "variant": "old",
+        "nearMs": [
+          0,
+          51440,
+          0
+        ],
+        "waterNL": 0,
+        "foodNL": 0,
+        "bodyWater": 0.589834,
+        "firstWaterMs": null,
+        "leftVisits": 6,
+        "lastExitMs": 45050,
+        "endedNearLeft": true,
+        "leftLeftDish": false,
+        "longestLeftBoutMs": 15370,
+        "leftDishMolarityMM": 1000,
+        "alive": true,
+        "maxError": 3.0890845437170356e-12
+      },
+      "new": {
+        "seed": 4119,
+        "variant": "new",
+        "nearMs": [
+          0,
+          0,
+          54510
+        ],
+        "waterNL": 165.725089,
+        "foodNL": 0,
+        "bodyWater": 0.648559,
+        "firstWaterMs": 6060,
+        "leftVisits": 0,
+        "lastExitMs": null,
+        "endedNearLeft": false,
+        "leftLeftDish": false,
+        "longestLeftBoutMs": 0,
+        "leftDishMolarityMM": 1000,
+        "alive": true,
+        "maxError": 4.32578417530749e-11
+      }
+    },
+    "cohortPairs": [
+      {
+        "seed": 10007,
+        "old": {
+          "seed": 10007,
+          "variant": "old",
+          "nearMs": [
+            43910,
+            0,
+            11550
+          ],
+          "waterNL": 38.088149,
+          "foodNL": 0,
+          "bodyWater": 0.592826,
+          "firstWaterMs": 49410,
+          "leftVisits": 0,
+          "lastExitMs": null,
+          "endedNearLeft": false,
+          "leftLeftDish": false,
+          "longestLeftBoutMs": 0,
+          "leftDishMolarityMM": 1000,
+          "alive": true,
+          "maxError": 1.6576962025283137e-11
+        },
+        "new": {
+          "seed": 10007,
+          "variant": "new",
+          "nearMs": [
+            42990,
+            0,
+            0
+          ],
+          "waterNL": 0,
+          "foodNL": 0,
+          "bodyWater": 0.589819,
+          "firstWaterMs": null,
+          "leftVisits": 0,
+          "lastExitMs": null,
+          "endedNearLeft": false,
+          "leftLeftDish": false,
+          "longestLeftBoutMs": 0,
+          "leftDishMolarityMM": 1000,
+          "alive": true,
+          "maxError": 2.180356589720489e-12
+        }
+      },
+      {
+        "seed": 15227,
+        "old": {
+          "seed": 15227,
+          "variant": "old",
+          "nearMs": [
+            0,
+            1670,
+            51580
+          ],
+          "waterNL": 149.440183,
+          "foodNL": 0,
+          "bodyWater": 0.656799,
+          "firstWaterMs": 2780,
+          "leftVisits": 1,
+          "lastExitMs": 58510,
+          "endedNearLeft": false,
+          "leftLeftDish": true,
+          "longestLeftBoutMs": 1670,
+          "leftDishMolarityMM": 1000,
+          "alive": true,
+          "maxError": 1.2732925824820995e-11
+        },
+        "new": {
+          "seed": 15227,
+          "variant": "new",
+          "nearMs": [
+            0,
+            0,
+            54620
+          ],
+          "waterNL": 163.05973,
+          "foodNL": 0,
+          "bodyWater": 0.646379,
+          "firstWaterMs": 7150,
+          "leftVisits": 0,
+          "lastExitMs": null,
+          "endedNearLeft": false,
+          "leftLeftDish": false,
+          "longestLeftBoutMs": 0,
+          "leftDishMolarityMM": 1000,
+          "alive": true,
+          "maxError": 1.7479351299698465e-11
+        }
+      },
+      {
+        "seed": 21491,
+        "old": {
+          "seed": 21491,
+          "variant": "old",
+          "nearMs": [
+            0,
+            0,
+            57350
+          ],
+          "waterNL": 155.102971,
+          "foodNL": 0,
+          "bodyWater": 0.657034,
+          "firstWaterMs": 3050,
+          "leftVisits": 0,
+          "lastExitMs": null,
+          "endedNearLeft": false,
+          "leftLeftDish": false,
+          "longestLeftBoutMs": 0,
+          "leftDishMolarityMM": 1000,
+          "alive": true,
+          "maxError": 1.807620719773695e-11
+        },
+        "new": {
+          "seed": 21491,
+          "variant": "new",
+          "nearMs": [
+            0,
+            0,
+            53970
+          ],
+          "waterNL": 159.982422,
+          "foodNL": 0,
+          "bodyWater": 0.644014,
+          "firstWaterMs": 8410,
+          "leftVisits": 0,
+          "lastExitMs": null,
+          "endedNearLeft": false,
+          "leftLeftDish": false,
+          "longestLeftBoutMs": 0,
+          "leftDishMolarityMM": 1000,
+          "alive": true,
+          "maxError": 3.9392489270539954e-11
+        }
+      },
+      {
+        "seed": 28603,
+        "old": {
+          "seed": 28603,
+          "variant": "old",
+          "nearMs": [
+            0,
+            0,
+            57230
+          ],
+          "waterNL": 151.316086,
+          "foodNL": 0,
+          "bodyWater": 0.655749,
+          "firstWaterMs": 3340,
+          "leftVisits": 0,
+          "lastExitMs": null,
+          "endedNearLeft": false,
+          "leftLeftDish": false,
+          "longestLeftBoutMs": 0,
+          "leftDishMolarityMM": 1000,
+          "alive": true,
+          "maxError": 1.929834070324432e-11
+        },
+        "new": {
+          "seed": 28603,
+          "variant": "new",
+          "nearMs": [
+            0,
+            0,
+            56450
+          ],
+          "waterNL": 168.338875,
+          "foodNL": 0,
+          "bodyWater": 0.650488,
+          "firstWaterMs": 5110,
+          "leftVisits": 0,
+          "lastExitMs": null,
+          "endedNearLeft": false,
+          "leftLeftDish": false,
+          "longestLeftBoutMs": 0,
+          "leftDishMolarityMM": 1000,
+          "alive": true,
+          "maxError": 3.072386789426673e-11
+        }
+      },
+      {
+        "seed": 35801,
+        "old": {
+          "seed": 35801,
+          "variant": "old",
+          "nearMs": [
+            2210,
+            0,
+            51520
+          ],
+          "waterNL": 147.028564,
+          "foodNL": 0,
+          "bodyWater": 0.655933,
+          "firstWaterMs": 3080,
+          "leftVisits": 0,
+          "lastExitMs": null,
+          "endedNearLeft": false,
+          "leftLeftDish": false,
+          "longestLeftBoutMs": 0,
+          "leftDishMolarityMM": 1000,
+          "alive": true,
+          "maxError": 2.1032064978498966e-11
+        },
+        "new": {
+          "seed": 35801,
+          "variant": "new",
+          "nearMs": [
+            0,
+            0,
+            55440
+          ],
+          "waterNL": 168.128117,
+          "foodNL": 0,
+          "bodyWater": 0.650295,
+          "firstWaterMs": 5170,
+          "leftVisits": 0,
+          "lastExitMs": null,
+          "endedNearLeft": false,
+          "leftLeftDish": false,
+          "longestLeftBoutMs": 0,
+          "leftDishMolarityMM": 1000,
+          "alive": true,
+          "maxError": 1.7706724975141697e-11
+        }
+      },
+      {
+        "seed": 42923,
+        "old": {
+          "seed": 42923,
+          "variant": "old",
+          "nearMs": [
+            55710,
+            0,
+            0
+          ],
+          "waterNL": 0,
+          "foodNL": 0,
+          "bodyWater": 0.589855,
+          "firstWaterMs": null,
+          "leftVisits": 0,
+          "lastExitMs": null,
+          "endedNearLeft": false,
+          "leftLeftDish": false,
+          "longestLeftBoutMs": 0,
+          "leftDishMolarityMM": 1000,
+          "alive": true,
+          "maxError": 1.898384227594363e-12
+        },
+        "new": {
+          "seed": 42923,
+          "variant": "new",
+          "nearMs": [
+            0,
+            0,
+            50840
+          ],
+          "waterNL": 154.18003,
+          "foodNL": 0,
+          "bodyWater": 0.640125,
+          "firstWaterMs": 10440,
+          "leftVisits": 0,
+          "lastExitMs": null,
+          "endedNearLeft": false,
+          "leftLeftDish": false,
+          "longestLeftBoutMs": 0,
+          "leftDishMolarityMM": 1000,
+          "alive": true,
+          "maxError": 2.2595258997171186e-11
+        }
+      },
+      {
+        "seed": 50119,
+        "old": {
+          "seed": 50119,
+          "variant": "old",
+          "nearMs": [
+            1190,
+            0,
+            51040
+          ],
+          "waterNL": 147.914565,
+          "foodNL": 0,
+          "bodyWater": 0.653998,
+          "firstWaterMs": 3680,
+          "leftVisits": 0,
+          "lastExitMs": null,
+          "endedNearLeft": false,
+          "leftLeftDish": false,
+          "longestLeftBoutMs": 0,
+          "leftDishMolarityMM": 1000,
+          "alive": true,
+          "maxError": 1.7848833522293717e-11
+        },
+        "new": {
+          "seed": 50119,
+          "variant": "new",
+          "nearMs": [
+            0,
+            0,
+            56810
+          ],
+          "waterNL": 171.435232,
+          "foodNL": 0,
+          "bodyWater": 0.652777,
+          "firstWaterMs": 3960,
+          "leftVisits": 0,
+          "lastExitMs": null,
+          "endedNearLeft": false,
+          "leftLeftDish": false,
+          "longestLeftBoutMs": 0,
+          "leftDishMolarityMM": 1000,
+          "alive": true,
+          "maxError": 1.3557155398302712e-11
+        }
+      },
+      {
+        "seed": 61333,
+        "old": {
+          "seed": 61333,
+          "variant": "old",
+          "nearMs": [
+            8570,
+            0,
+            44380
+          ],
+          "waterNL": 140.931836,
+          "foodNL": 0,
+          "bodyWater": 0.633922,
+          "firstWaterMs": 16420,
+          "leftVisits": 0,
+          "lastExitMs": null,
+          "endedNearLeft": false,
+          "leftLeftDish": false,
+          "longestLeftBoutMs": 0,
+          "leftDishMolarityMM": 1000,
+          "alive": true,
+          "maxError": 2.9103830456733704e-11
+        },
+        "new": {
+          "seed": 61333,
+          "variant": "new",
+          "nearMs": [
+            4740,
+            0,
+            49500
+          ],
+          "waterNL": 151.834653,
+          "foodNL": 0,
+          "bodyWater": 0.638641,
+          "firstWaterMs": 11260,
+          "leftVisits": 0,
+          "lastExitMs": null,
+          "endedNearLeft": false,
+          "leftLeftDish": false,
+          "longestLeftBoutMs": 0,
+          "leftDishMolarityMM": 1000,
+          "alive": true,
+          "maxError": 1.4082957022765186e-11
+        }
+      },
+      {
+        "seed": 72551,
+        "old": {
+          "seed": 72551,
+          "variant": "old",
+          "nearMs": [
+            0,
+            310,
+            51450
+          ],
+          "waterNL": 149.888311,
+          "foodNL": 0,
+          "bodyWater": 0.656526,
+          "firstWaterMs": 3310,
+          "leftVisits": 1,
+          "lastExitMs": null,
+          "endedNearLeft": true,
+          "leftLeftDish": false,
+          "longestLeftBoutMs": 310,
+          "leftDishMolarityMM": 1000,
+          "alive": true,
+          "maxError": 2.8762769943568856e-11
+        },
+        "new": {
+          "seed": 72551,
+          "variant": "new",
+          "nearMs": [
+            0,
+            0,
+            55270
+          ],
+          "waterNL": 167.734918,
+          "foodNL": 0,
+          "bodyWater": 0.649917,
+          "firstWaterMs": 5360,
+          "leftVisits": 0,
+          "lastExitMs": null,
+          "endedNearLeft": false,
+          "leftLeftDish": false,
+          "longestLeftBoutMs": 0,
+          "leftDishMolarityMM": 1000,
+          "alive": true,
+          "maxError": 1.8673063095775433e-11
+        }
+      },
+      {
+        "seed": 88747,
+        "old": {
+          "seed": 88747,
+          "variant": "old",
+          "nearMs": [
+            0,
+            0,
+            55320
+          ],
+          "waterNL": 152.56602,
+          "foodNL": 0,
+          "bodyWater": 0.656518,
+          "firstWaterMs": 3400,
+          "leftVisits": 0,
+          "lastExitMs": null,
+          "endedNearLeft": false,
+          "leftLeftDish": false,
+          "longestLeftBoutMs": 0,
+          "leftDishMolarityMM": 1000,
+          "alive": true,
+          "maxError": 1.6513013179064728e-11
+        },
+        "new": {
+          "seed": 88747,
+          "variant": "new",
+          "nearMs": [
+            0,
+            0,
+            55070
+          ],
+          "waterNL": 159.957796,
+          "foodNL": 0,
+          "bodyWater": 0.644088,
+          "firstWaterMs": 8370,
+          "leftVisits": 0,
+          "lastExitMs": null,
+          "endedNearLeft": false,
+          "leftLeftDish": false,
+          "longestLeftBoutMs": 0,
+          "leftDishMolarityMM": 1000,
+          "alive": true,
+          "maxError": 3.6834535421803594e-11
+        }
+      }
+    ],
+    "cohort": {
+      "n": 10,
+      "oldDrankCount": 9,
+      "newDrankCount": 9,
+      "improved": 1,
+      "degraded": 1,
+      "bothDrank": 8,
+      "bothDry": 0,
+      "oldMeanWaterNL": 123.228,
+      "newMeanWaterNL": 146.465,
+      "oldMeanLeftDwellS": 0.198,
+      "newMeanLeftDwellS": 0,
+      "neverVisitedLeftSeedsNew": [
+        10007,
+        15227,
+        21491,
+        28603,
+        35801,
+        42923,
+        50119,
+        61333,
+        72551,
+        88747
+      ],
+      "neverVisitedLeftSeedsOld": [
+        10007,
+        21491,
+        28603,
+        35801,
+        42923,
+        50119,
+        61333,
+        88747
+      ],
+      "leftDishMolarityMM": 1000
+    },
+    "checks": {
+      "default4119ReducedStuck": true,
+      "cohortNoSevereRegression": true
+    },
+    "allPassed": true
+  }
+}

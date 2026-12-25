@@ -1,14 +1,13 @@
-// Real continuous multi-hour survival pilot attaching the exact UnifiedLocalCircuit
-// to Habitat using survival3/layout.mjs scenes (normal + noFood deprivation control).
+// Real continuous multi-bout survival pilot running CandidateRoom (exact unified
+// 551-node MaleCNS circuit) on survival3/layout.mjs scenes (normal + noFood control).
 // Never modifies results/survival3/ or habitat/world.mjs.
 import '../unified/native_node.mjs'
 import { execSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
-import { Habitat } from '../habitat/world.mjs'
 import { scene } from '../survival3/layout.mjs'
-import { UnifiedLocalCircuit, ppk28Response, waterActivity } from '../thirst_circuit/candidate.mjs'
+import { CandidateRoom } from '../thirst_circuit/candidate.mjs'
 
 const args = process.argv.slice(2)
 const hoursArg = args.includes('--hours') ? Number(args[args.indexOf('--hours') + 1]) : 1
@@ -32,66 +31,11 @@ const circuitSha256 = createHash('sha256')
   .update(readFileSync(new URL('../thirst_circuit/circuit.json', import.meta.url)))
   .digest('hex')
 
-function attachUnified(w, a) {
-  const b = a.brain
-  const env = b.environment
-  const unified = new UnifiedLocalCircuit()
-  a.thirstCandidate = { circuit: unified, wallZeroHits: 0 }
-  if (!b.channels) b.channels = unified
-  for (const dish of w.food) {
-    const mol = dish.pure ? 0 : (dish.sucroseMM ?? 0) / 1000
-    dish.aqueous = ppk28Response(mol, w.cut)
-    dish.waterActivity = waterActivity(mol)
-  }
-  b.oral = (s, _stretch, cut = {}) => {
-    const mn9 = unified.stepForTick(w, a, s, cut)
-    b.mn = mn9
-    const m = b.mouth
-    m.pump = mn9
-    m.hinge = mn9 * Math.tanh(unified.mn4 * 1.8)
-    const gate = s.oral?.gate ?? 1
-    m.lab[0] = mn9 * Math.tanh(unified.labL * 1.8) * gate
-    m.lab[1] = mn9 * Math.tanh(unified.labR * 1.8) * gate
-    m.open = Math.min(1, Math.max(0, 1.4 * Math.max(0, m.hinge * 0.5 * (m.lab[0] + m.lab[1]))))
-    b.feeding.update(s, m.pump, cut)
-  }
-  const origSense = env.sense.bind(env)
-  env.sense = (s, cut) => {
-    unified.stepForTick(w, a, s, cut)
-    origSense(s, { ...cut, hygro: true, hygroOpponent: true })
-    const thermalAvoid = cut.heatBridge ? 0 : env.avoid
-    env.turn = Math.tanh(155 * thermalAvoid + (cut.DNa02 || cut.disconnect ? 0 : unified.dna02Turn))
-    env.janu = 0
-    env.sugarTurn = 0
-    return env.turn
-  }
-  const origPremotor = env.premotor.bind(env)
-  let visualHold = null
-  env.premotor = (brain, s, cut) => {
-    env.janu = 0
-    origPremotor(brain, s, cut)
-    env.explore = (2.1 * env.arousal + env.imprecision) * (1 - Math.min(1, Math.max(0, brain.brake)))
-    visualHold = [s.wallL, s.wallR, s.front, env.explore]
-    s.wallL = s.wallR = s.front = 0
-    env.explore += unified.dna01Turn
-    a.thirstCandidate.wallZeroHits++
-  }
-  const origAfferents = b.wings.afferents.bind(b.wings)
-  b.wings.afferents = (s, legs, cut) => {
-    if (visualHold) {
-      ;[s.wallL, s.wallR, s.front, env.explore] = visualHold
-      visualHold = null
-    }
-    return origAfferents(s, legs, cut)
-  }
-}
-
 const rows = []
 for (const mode of modesArg) {
   const cfg = scene(1, 1, mode)
-  const w = new Habitat(cfg)
+  const w = new CandidateRoom(cfg)
   const a = w.flies[0]
-  attachUnified(w, a)
   const targetMs = Math.round(hoursArg * 3600 * 1000)
   const t0 = Date.now()
   let lastPrint = t0
@@ -100,7 +44,7 @@ for (const mode of modesArg) {
   const samples = []
   while (w.ms < targetMs && a.alive) {
     w.step()
-    if (w.ms % (600 * 1000) === 0) {
+    if (w.ms % (300 * 1000) === 0) {
       samples.push({
         min: w.ms / 60000,
         alive: a.alive,

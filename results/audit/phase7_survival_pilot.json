@@ -1,0 +1,102 @@
+{
+  "gitHead": "77993f3",
+  "gitDirty": true,
+  "candidateSha256": "45633d9ce3f3b1682e84ebaa24ede3016b38e88c9431c53a019d4b39bf607ee0",
+  "circuitSha256": "e950c292a322618d2180a31d44658cc95ab0f7b190c759b7ce1191820bfcdb71",
+  "timestamp": "2026-12-25T03:04:52.689Z",
+  "note": "Continuous Habitat + UnifiedLocalCircuit pilot; does NOT overwrite frozen results/survival3/.",
+  "rows": [
+    {
+      "mode": "normal",
+      "targetHours": 0.25,
+      "elapsedHours": 0.25,
+      "wallSeconds": 251.28,
+      "est48hHoursWall": 13.4,
+      "alive": true,
+      "cause": null,
+      "startWater": 0.7563,
+      "endWater": 0.7535,
+      "startEnergy": 0.7142,
+      "endEnergy": 0.7107,
+      "foodNL": 0,
+      "waterNL": 0,
+      "flights": 0,
+      "maxError": 1.5833112598784282e-11,
+      "samples": [
+        {
+          "min": 5,
+          "alive": true,
+          "water": 0.7554,
+          "energy": 0.7131,
+          "foodNL": 0,
+          "waterNL": 0,
+          "flights": 0
+        },
+        {
+          "min": 10,
+          "alive": true,
+          "water": 0.7545,
+          "energy": 0.7119,
+          "foodNL": 0,
+          "waterNL": 0,
+          "flights": 0
+        },
+        {
+          "min": 15,
+          "alive": true,
+          "water": 0.7535,
+          "energy": 0.7107,
+          "foodNL": 0,
+          "waterNL": 0,
+          "flights": 0
+        }
+      ]
+    },
+    {
+      "mode": "noFood",
+      "targetHours": 0.25,
+      "elapsedHours": 0.25,
+      "wallSeconds": 254,
+      "est48hHoursWall": 13.55,
+      "alive": true,
+      "cause": null,
+      "startWater": 0.7563,
+      "endWater": 0.7535,
+      "startEnergy": 0.7142,
+      "endEnergy": 0.7107,
+      "foodNL": 0,
+      "waterNL": 0,
+      "flights": 0,
+      "maxError": 1.5833112598784282e-11,
+      "samples": [
+        {
+          "min": 5,
+          "alive": true,
+          "water": 0.7554,
+          "energy": 0.7131,
+          "foodNL": 0,
+          "waterNL": 0,
+          "flights": 0
+        },
+        {
+          "min": 10,
+          "alive": true,
+          "water": 0.7545,
+          "energy": 0.7119,
+          "foodNL": 0,
+          "waterNL": 0,
+          "flights": 0
+        },
+        {
+          "min": 15,
+          "alive": true,
+          "water": 0.7535,
+          "energy": 0.7107,
+          "foodNL": 0,
+          "waterNL": 0,
+          "flights": 0
+        }
+      ]
+    }
+  ]
+}
