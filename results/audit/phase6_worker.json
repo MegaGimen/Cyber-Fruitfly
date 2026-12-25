@@ -1,0 +1,75 @@
+{
+  "htmlSha": "c0bc8ac52163c27a821f5b9d91945a26bc0b449f86208800c1a50dac11cf3839",
+  "workerSha": "dedad24017d084d0890377b182b022571c183720b1d3cf116b389a85249296da",
+  "htmlBytes": 8201038,
+  "workerBytes": 10668339,
+  "rows": [
+    {
+      "key": "pool",
+      "ms": 10000,
+      "waterNL": 34.6286,
+      "foodNL": 0,
+      "bodyWater": 0.60251,
+      "maxLocalActive": 131,
+      "maxMN9Rate": 0.9955,
+      "x": 2.26,
+      "y": -0.42
+    },
+    {
+      "key": "dropSip",
+      "ms": 10000,
+      "waterNL": 0.1111,
+      "foodNL": 0,
+      "bodyWater": 0.59998,
+      "maxLocalActive": 133,
+      "maxMN9Rate": 0.9971,
+      "x": 3.44,
+      "y": -0.05
+    },
+    {
+      "key": "dropHalf",
+      "ms": 10000,
+      "waterNL": 0,
+      "foodNL": 3.3431,
+      "bodyWater": 0.94022,
+      "maxLocalActive": 201,
+      "maxMN9Rate": 0.9968,
+      "x": -2.22,
+      "y": 3.71
+    },
+    {
+      "key": "thirstSolo",
+      "ms": 6000,
+      "waterNL": 0,
+      "foodNL": 0,
+      "bodyWater": 0.58997,
+      "maxLocalActive": 84,
+      "maxMN9Rate": 0,
+      "x": -0.67,
+      "y": -14.85
+    },
+    {
+      "key": "screen",
+      "ms": 5000,
+      "waterNL": 0,
+      "foodNL": 0,
+      "bodyWater": 0.93997,
+      "maxLocalActive": 135,
+      "maxMN9Rate": 0,
+      "x": -0.53,
+      "y": 3.96
+    },
+    {
+      "key": "lay",
+      "ms": 10000,
+      "waterNL": 0,
+      "foodNL": 0,
+      "bodyWater": 0.93998,
+      "maxLocalActive": 125,
+      "maxMN9Rate": 0,
+      "x": 20.66,
+      "y": 7.5
+    }
+  ],
+  "ok": true
+}

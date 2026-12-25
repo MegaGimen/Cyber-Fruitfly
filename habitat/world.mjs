@@ -36,7 +36,6 @@ export const target = (x, y, options = {}) => {
     r = 5.8,
     caloric = true,
     channel = 0,
-    sweetness,
   } = options
   // 1 M sucrose is 342.3 g/liter. Model available energy is normalized to
   // 4.1 J, transfer() multiplies nutrition by .042. Density approximated
@@ -51,8 +50,7 @@ export const target = (x, y, options = {}) => {
     amount: units,
     protein: water ? 0 : protein,
     nutrition: water || !caloric ? 0 : energy / 0.042,
-    sweetness: water ? 0 : (sweetness ?? 1),
-    molarity: water ? 0 : molarity,
+    sweetness: water ? 0 : 1,
     channel,
     aroma: water ? 0 : aroma,
     acv: water ? 0 : acv,

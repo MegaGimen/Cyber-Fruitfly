@@ -1,6 +1,7 @@
 // Criterion C: Active bypass-leakage test with hit counters, step-varying
-// adversarial poisoning of retired variables, positive leak control,
-// and full-frame SHA-256 trajectory/neural/motor hashing.
+// adversarial poisoning of retired variables, UPSTREAM positive leak control
+// (before downstream consumption!), and hash ONLY of independent downstream
+// physical/kinematic/intake observables (excluding the perturbed variable itself).
 import { CandidateRoom } from '../thirst_circuit/candidate.mjs'
 import { prepare } from '../integrated/scenes.mjs'
 import { createHash } from 'node:crypto'
@@ -9,7 +10,6 @@ import { fileURLToPath } from 'node:url'
 import assert from 'node:assert/strict'
 
 function poisonValue(step, salt) {
-  // Deterministic alternating extreme / opposite / pseudo-random values.
   const x = Math.sin(step * 12.9898 + salt * 78.233) * 43758.5453
   const frac = x - Math.floor(x)
   if (step % 3 === 0) return 0.9999
@@ -28,9 +28,32 @@ function runSceneMode(scene, steps, mode) {
     initialTaste: 0,
     spikeDrive: 0,
     janu: 0,
+    sugarTurn: 0,
     moistureContrast: 0,
     waterInput: 0,
     positiveControl: 0,
+  }
+
+  // Wrap downstream hooks so positive-control perturbation executes BEFORE
+  // physical integration and ingestion consume the signal!
+  if (mode === 'positiveControl') {
+    if (scene === 'pool') {
+      const origOral = b.oral.bind(b)
+      b.oral = (s, stretch, cut) => {
+        origOral(s, stretch, cut)
+        b.mouth.pump = Math.min(1, b.mouth.pump + 0.02)
+        b.mouth.hinge = Math.min(1, b.mouth.hinge + 0.02)
+        hitCounts.positiveControl++
+      }
+    } else {
+      const origSense = env.sense.bind(env)
+      env.sense = (s, cut) => {
+        const res = origSense(s, cut)
+        env.turn = Math.max(-1, Math.min(1, env.turn + 0.02))
+        hitCounts.positiveControl++
+        return res
+      }
+    }
   }
 
   for (let t = 0; t < steps; t++) {
@@ -45,28 +68,24 @@ function runSceneMode(scene, steps, mode) {
       }
       env.janu = poisonValue(t, 4)
       hitCounts.janu++
+      // Also poison retired sugarTurn directly; CandidateRoom zeros it inside env.sense
+      // so controller.mjs 1.45*m.sugarTurn*(1-biT*thirst) cannot leak into steering.
+      env.sugarTurn = poisonValue(t, 7)
+      hitCounts.sugarTurn++
       if (env.moisture) {
         env.moisture.contrast = poisonValue(t, 5)
         hitCounts.moistureContrast++
       }
       if (b.water?.input) {
-        const pv = poisonValue(t, 6)
-        b.water.input.fill(pv)
+        b.water.input.fill(poisonValue(t, 6))
         hitCounts.waterInput++
       }
     }
 
     w.step()
 
-    if (mode === 'positiveControl') {
-      if (scene === 'pool') {
-        a.thirstCandidate.oral.mn9 += 1e-4
-      } else {
-        a.thirstCandidate.hygro.turn += 1e-4
-      }
-      hitCounts.positiveControl++
-    }
-
+    // Independent downstream physical/kinematic/intake observables ONLY.
+    // Excludes internal perturbed variables (oral.mn9, hygro.turn, env.turn, b.mouth.pump/hinge)!
     hash.update(
       JSON.stringify([
         a.x,
@@ -75,16 +94,9 @@ function runSceneMode(scene, steps, mode) {
         a.yaw,
         a.stats.foodNL,
         a.stats.waterNL,
-        a.stimulus.sweet,
-        Math.max(...a.stimulus.tarsal),
-        a.stimulus.waterFoot,
-        Math.max(...a.stimulus.waterLips),
-        a.thirstCandidate.oral.mn9,
-        a.thirstCandidate.hygro.turn,
-        a.brain.mouth.pump,
-        a.brain.mouth.hinge,
-        a.brain.mouth.lab[0],
-        a.brain.mouth.lab[1],
+        a.proboscis,
+        a.brain.mouth.open,
+        a.brain.steer,
       ]),
     )
   }
@@ -97,6 +109,8 @@ function runSceneMode(scene, steps, mode) {
     hitCounts,
     waterNL: +a.stats.waterNL.toFixed(6),
     foodNL: +a.stats.foodNL.toFixed(6),
+    endX: +a.x.toFixed(5),
+    endY: +a.y.toFixed(5),
     hash: hash.digest('hex'),
   }
   globalThis.gc?.()
@@ -119,15 +133,17 @@ export function runBypass({ quiet = false } = {}) {
     const hitsOk =
       poisoned.hitCounts.rawMN9 === steps &&
       poisoned.hitCounts.janu === steps &&
+      poisoned.hitCounts.sugarTurn === steps &&
       poisoned.hitCounts.initialTaste === steps &&
       poisoned.hitCounts.spikeDrive === steps
     checks[`${scene}_poisonHitsExecuted`] = hitsOk
     checks[`${scene}_noLeakBitExact`] = poisoned.hash === clean.hash
-    checks[`${scene}_positiveControlDetected`] = positiveControl.hash !== clean.hash
+    checks[`${scene}_positiveControlDetected`] =
+      positiveControl.hitCounts.positiveControl > 0 && positiveControl.hash !== clean.hash
 
     if (!quiet) {
       console.log(
-        `[bypass] ${scene.padEnd(11)} hits=${poisoned.hitCounts.rawMN9}/${steps} leakFree=${poisoned.hash === clean.hash} posCtrl=${positiveControl.hash !== clean.hash} clean=${clean.hash.slice(0, 12)}`,
+        `[bypass] ${scene.padEnd(11)} hits=${poisoned.hitCounts.rawMN9}/${steps} leakFree=${poisoned.hash === clean.hash} posCtrl=${positiveControl.hash !== clean.hash}(n=${positiveControl.hitCounts.positiveControl}) clean=${clean.hash.slice(0, 12)}`,
       )
     }
   }

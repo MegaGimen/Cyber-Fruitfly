@@ -1,6 +1,8 @@
 // Criterion B: Real synaptic projection lesion & reconnect test suite.
 // Preserves original incoming normalization denominator (g.inSum) on every cut.
-import { CandidateRoom } from '../thirst_circuit/candidate.mjs'
+// Includes bilateral LgAG2 -> DNa02 sugar-turning lesion check and static check
+// verifying zero waterClav/water89 shortcuts and zero exp(-3.5*...) explore formula.
+import { CandidateRoom, OralSubcircuit } from '../thirst_circuit/candidate.mjs'
 import { prepare } from '../integrated/scenes.mjs'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
@@ -58,7 +60,6 @@ function runCondition(test, steps = 1000) {
   let edgesZeroed = 0
   let weightZeroed = 0
   if (test === 'reconnect_control') {
-    // Cut LB3a outgoing edges, then restore original graph object before stepping.
     const lesioned = applyCut(originalG, 'noLB3a_all_out')
     c.g = lesioned.graph
     c.g = originalG
@@ -114,6 +115,32 @@ function runCondition(test, steps = 1000) {
   return row
 }
 
+function runSugarTurnLesionProbe() {
+  const probe = (tarsal, cutSide = null) => {
+    const o = new OralSubcircuit()
+    if (cutSide) {
+      o.g = {
+        ...o.g,
+        incoming: o.g.incoming.map((row) =>
+          row.map(([j, x]) =>
+            o.g.nodes[j].type === 'LgAG2' && o.g.nodes[j].side === cutSide ? [j, 0] : [j, x],
+          ),
+        ),
+      }
+    }
+    const s = { thirst: 0, sweet: 0, tarsal, waterLips: [0, 0], waterFoot: 0, crop: 0, native: 1 }
+    const h = { akh: 0.9, insulin: 0.05 }
+    const a = { brain: { alarm: 0 } }
+    for (let i = 0; i < 60; i++) o.step(s, h, a, {}, 0.01)
+    return +o.sugarDNa02Turn.toFixed(5)
+  }
+  const left = probe([0.8, 0, 0.8, 0, 0.8, 0])
+  const right = probe([0, 0.8, 0, 0.8, 0, 0.8])
+  const leftCutL = probe([0.8, 0, 0.8, 0, 0.8, 0], 'L')
+  const rightCutR = probe([0, 0.8, 0, 0.8, 0, 0.8], 'R')
+  return { left, right, leftCutL, rightCutR }
+}
+
 export function runLesions({ steps = 1000, quiet = false } = {}) {
   const results = {}
   for (const test of CONDITIONS) {
@@ -126,9 +153,13 @@ export function runLesions({ steps = 1000, quiet = false } = {}) {
     }
   }
 
+  const sugarTurnProbe = runSugarTurnLesionProbe()
+  if (!quiet) console.log('[lesions] sugarTurnProbe:', JSON.stringify(sugarTurnProbe))
+
   const candSrc = readFileSync(new URL('../thirst_circuit/candidate.mjs', import.meta.url), 'utf8')
   const candCode = candSrc.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '')
   const waterShortcutMatches = ['waterClav', 'water89'].filter((id) => candCode.includes(id))
+  const hasExplorePriorityFormula = candCode.includes('exp(-3.5')
   const sourceHasWaterShortcut = waterShortcutMatches.length > 0
 
   const ctrl = results.control
@@ -140,13 +171,19 @@ export function runLesions({ steps = 1000, quiet = false } = {}) {
     hingeCausal: results.onlyMN9_cut_MN4_MN6_MN7.waterNL === 0,
     reconnectBitExact: results.reconnect_control.hash === ctrl.hash,
     noDirectWaterShortcut: !sourceHasWaterShortcut,
+    noExplorePriorityFormula: !hasExplorePriorityFormula,
+    sugarTurnBilateralCausal:
+      sugarTurnProbe.left > 0 &&
+      sugarTurnProbe.right < 0 &&
+      sugarTurnProbe.leftCutL === 0 &&
+      sugarTurnProbe.rightCutR === 0,
   }
   const allPassed = Object.values(checks).every(Boolean)
   if (!quiet) {
-    console.log('[lesions] waterShortcutMatches:', waterShortcutMatches)
+    console.log('[lesions] waterShortcutMatches:', waterShortcutMatches, 'hasExplorePriorityFormula:', hasExplorePriorityFormula)
     console.log('[lesions] checks:', JSON.stringify(checks))
   }
-  return { results, waterShortcutMatches, sourceHasWaterShortcut, checks, allPassed }
+  return { results, sugarTurnProbe, waterShortcutMatches, hasExplorePriorityFormula, sourceHasWaterShortcut, checks, allPassed }
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

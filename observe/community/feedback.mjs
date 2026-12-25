@@ -212,12 +212,24 @@ export function updateFeedback(which, a) {
     stages.hidden = tasting
     if (tasting) {
       const t = q?.taste
+      const isRate = t?.mode === 'rate'
       for (let k = 0; k < writers.length; k++) {
         const keys = chamberSignals[k][1]
-        writers[k](t ? String(keys.reduce((s, c) => s + t.count[c], 0)) : '—')
+        if (!t) {
+          writers[k]('—')
+          continue
+        }
+        const vals = keys.map((c) => t.count?.[c]).filter((v) => typeof v === 'number' && Number.isFinite(v))
+        if (!vals.length) {
+          writers[k]('—')
+        } else if (isRate) {
+          writers[k]((vals.reduce((s, x) => s + x, 0) / vals.length).toFixed(3))
+        } else {
+          writers[k](String(vals.reduce((s, x) => s + x, 0)))
+        }
       }
-      wetAfferents(t ? (central ? String(t.water) : ratio(t.water / 17)) : '—')
-      caloric(t ? ratio(Math.max(...t.gain)) : '—')
+      wetAfferents(t && Number.isFinite(t.water) ? (central ? String(t.water) : isRate ? ratio(t.water) : ratio(t.water / 17)) : '—')
+      caloric(t && t.gain?.length && Number.isFinite(Math.max(...t.gain)) ? ratio(Math.max(...t.gain)) : '—')
       depth(t?.gap != null ? t.gap.toFixed(3) + ' mm' : '—')
     }
 

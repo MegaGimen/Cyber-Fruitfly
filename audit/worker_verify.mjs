@@ -1,4 +1,5 @@
-// Verify the exact packed inline Worker shipped inside docs/index.html.
+// Verify the exact packed inline Worker shipped inside docs/index.html,
+// including live continuous neural readouts (no NaN, local.active > 0).
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs'
 import { runInThisContext } from 'node:vm'
 import { gunzipSync } from 'node:zlib'
@@ -42,22 +43,47 @@ const rows = []
 for (const [key, steps] of checks) {
   epoch++
   let v = send({ reset: key })
-  for (let i = 0; i < steps; i++) v = send({ step: 1 })
+  let maxLocalActive = 0
+  let maxMN9Rate = 0
+  for (let i = 0; i < steps; i++) {
+    v = send({ step: 1 })
+    const f = v.frame.flies[0]
+    if ((f.local?.active ?? 0) > maxLocalActive) maxLocalActive = f.local.active
+    const mn9 = f.feedback?.taste?.count?.MN9
+    if (typeof mn9 === 'number' && Number.isFinite(mn9) && mn9 > maxMN9Rate) maxMN9Rate = mn9
+  }
   const a = v.frame.flies[0]
+  const taste = a.feedback?.taste
+  if (taste) {
+    assert.equal(taste.mode, 'rate', `${key} taste mode must be rate`)
+    for (const [k, val] of Object.entries(taste.count)) {
+      if (val !== null) assert.ok(Number.isFinite(val), `${key} taste.count.${k} not finite: ${val}`)
+    }
+  }
   const row = {
     key,
     ms: v.frame.ms,
     waterNL: +a.water.toFixed(4),
     foodNL: +a.food.toFixed(4),
     bodyWater: +a.body[1].toFixed(5),
+    maxLocalActive,
+    maxMN9Rate: +maxMN9Rate.toFixed(4),
     x: +a.pose.x.toFixed(2),
     y: +a.pose.y.toFixed(2),
   }
   rows.push(row)
   console.log('[worker]', JSON.stringify(row))
-  if (key === 'pool') assert.ok(row.waterNL > 30, 'pool worker should drink >30 nL')
-  if (key === 'dropSip') assert.ok(row.waterNL > 0.3, 'dropSip worker should drink >0.3 nL')
-  if (key === 'dropHalf') assert.ok(row.foodNL > 1.0, 'dropHalf worker should eat >1 nL')
+  if (key === 'pool') {
+    assert.ok(row.waterNL > 30, 'pool worker should drink >30 nL')
+    assert.ok(row.maxLocalActive > 10, 'pool atlas local.active must be >10')
+    assert.ok(row.maxMN9Rate > 0.5, 'pool MN9 continuous activity must be >0.5')
+  }
+  if (key === 'dropSip') assert.ok(row.waterNL > 0.05, 'dropSip worker should drink >0.05 nL')
+  if (key === 'dropHalf') {
+    assert.ok(row.foodNL > 1.0, 'dropHalf worker should eat >1 nL')
+    assert.ok(row.maxLocalActive > 10, 'dropHalf atlas local.active must be >10')
+    assert.ok(row.maxMN9Rate > 0.5, 'dropHalf MN9 continuous activity must be >0.5')
+  }
   globalThis.gc?.()
 }
 

@@ -1,11 +1,11 @@
 // Priority 4 same-version system audit on CandidateRoom (P1 + P2 + P3 active):
 // 1. All 51 presets startup (12 steps) + conservation check.
-// 2. Learning / conditioning (Forager MB) intact vs frozen plasticity control.
-// 3. Sleep / circadian rhythm (SleepCircuit ER5/ExR1/EPG) intact vs cut.ER5.
-// 4. Egg-laying (w.deposited / w.brood / reproductive ledger) + developmental eclosion
-//    (separated brood -> emerge() -> verify thirstCandidate P1+P2+P3 installed + 1s run).
-// 5. Social encounter / courtship / rivals with honest inventory of connectome-grounded
-//    subcircuits vs remaining scalar behavioral gates.
+// 2. REAL physical split-stream conditioning (w.carrier + physical sucrose floor):
+//    4 arms: paired_0, paired_1 (swapped!), unpaired (no sugar reward), frozen plasticity.
+//    Verifies actual runtime reward/foodNL delivery, opposite preference deltas, and frozen=0.
+// 3. Sleep / circadian rhythm using a REAL CandidateRoom fly's a.sleep instance (intact vs cut.ER5).
+// 4. Egg-laying (w.deposited / w.brood) + separated developmental eclosion (emerge() inherits P1+P2+P3).
+// 5. Social encounter / courtship / rivals with honest inventory of remaining scalar gates.
 import '../unified/native_node.mjs'
 import { execSync } from 'node:child_process'
 import { mkdirSync, writeFileSync } from 'node:fs'
@@ -15,7 +15,8 @@ import assert from 'node:assert/strict'
 import { CandidateRoom } from '../thirst_circuit/candidate.mjs'
 import { presets, prepare } from '../integrated/scenes.mjs'
 import { develop } from '../unified/time.mjs'
-import { SleepCircuit } from '../physiology/sleep.mjs'
+import { receptor } from '../learning/memory.mjs'
+import { odors } from '../learning/experience.mjs'
 
 let gitHead = 'unknown'
 try {
@@ -39,61 +40,93 @@ for (const [key] of presets) {
 }
 console.log(`[p4] startup: ${startup.length}/${presets.length} presets OK`)
 
-// --- 2. Learning / MB plasticity (intact vs frozen control) ---
-function runLearningCase(frozen) {
-  const cfg = prepare('fruit')
-  cfg.memory = true
-  if (frozen) cfg.cut = { ...(cfg.cut ?? {}), frozen: true }
-  const w = new CandidateRoom(cfg, { cut: frozen ? { frozen: true } : {} })
-  const a = w.flies[0]
-  // Apply realistic odor + sugar experience ticks directly through the same Forager MB
-  let yawSum = 0
-  for (let i = 0; i < 1500; i++) {
-    // Provide alternating odor plume / sugar ingestion feedback consistent with foraging
-    if (i >= 100 && i < 600) {
-      a.stimulus.odorL[0] = 0.8
-      a.stimulus.odorR[0] = 0.4
-      a.stimulus.ingestedSugar = 0.7
-    } else if (i >= 700 && i < 1200) {
-      a.stimulus.odorL[1] = 0.7
-      a.stimulus.odorR[1] = 0.5
-      a.stimulus.ingestedSugar = 0
-    }
-    w.step()
-    yawSum += Math.abs(a.yaw)
+// --- 2. REAL physical split-stream conditioning (adapted from integrated/conditioning.mjs) ---
+const dm1 = odors.map((odor) => receptor(odor)[0])
+const air = [
+  [1, 0],
+  [0, 1],
+  [0, 0],
+]
+function runConditioningArm(arm, first, seed = 71643) {
+  const cfg = {
+    seed,
+    food: [{ x: 4000, y: 0, r: 1500, units: 30, molarity: 0.7, aroma: 0 }],
+    flies: [{ sex: 'M', energy: 0.32, water: 0.94, x: -3, y: 0, yaw: 0 }],
   }
+  const w = new CandidateRoom(cfg)
+  if (arm === 'frozen') {
+    w.cut.frozen = true
+    w.dark.frozen = true
+  }
+  const a = w.flies[0]
   const m = a.memory
+  const expose = (ms, l = 2, r = l, sugar = false) => {
+    w.carrier = { left: air[l], right: air[r], dm1 }
+    w.food[0].x = sugar ? 0 : 4000
+    const end = w.ms + ms
+    let rew = 0
+    while (w.ms < end) {
+      const dt = w.stepUntil(end) * 0.001
+      rew += m.reward * dt
+    }
+    return rew
+  }
+  let rewardDelivered = 0
+  // Acquisition: 2 cycles pairing `first` with physical sucrose (unless arm === 'unpaired')
+  for (let k = 0; k < 2; k++) {
+    const rev = !!(k % 2)
+    for (const give of [rev, !rev]) {
+      const l = give ? first : 1 - first
+      expose(750)
+      rewardDelivered += expose(1500, l, l, give && arm !== 'unpaired')
+    }
+  }
+  const p0 = +m.probe(0).toFixed(5)
+  const p1 = +m.probe(1).toFixed(5)
+  const delta0minus1 = +(p0 - p1).toFixed(5)
+  const changed = m.mb.changes().reduce((s, r) => s + r.n, 0)
+  assert.ok(w.maxError < 1e-5, `conditioning ${arm}/${first} maxError=${w.maxError}`)
   const row = {
-    frozen,
-    writes: m?.writes ?? 0,
-    changed: m?.mb ? m.mb.changes().reduce((s, r) => s + r.n, 0) : 0,
-    probe0: m ? +m.probe(0).toFixed(5) : null,
-    probe1: m ? +m.probe(1).toFixed(5) : null,
-    endYaw: +a.yaw.toFixed(5),
-    yawSum: +yawSum.toFixed(4),
+    arm,
+    first,
+    foodNL: +a.stats.foodNL.toFixed(4),
+    rewardDelivered: +rewardDelivered.toFixed(5),
+    writes: m.writes,
+    changed,
+    probe0: p0,
+    probe1: p1,
+    delta0minus1,
     maxError: w.maxError,
   }
   globalThis.gc?.()
   return row
 }
-const learningIntact = runLearningCase(false)
-const learningFrozen = runLearningCase(true)
-console.log('[p4] learning:', JSON.stringify({ intact: learningIntact, frozen: learningFrozen }))
+const paired0 = runConditioningArm('paired', 0)
+const paired1 = runConditioningArm('paired', 1)
+const unpaired = runConditioningArm('unpaired', 0)
+const frozenArm = runConditioningArm('frozen', 0)
+console.log('[p4] learning:', JSON.stringify({ paired0, paired1, unpaired, frozenArm }))
 
-// --- 3. Sleep / circadian rhythm (SleepCircuit ER5/ExR1/EPG) ---
-function runSleepProbe(cutER5) {
-  const sc = new SleepCircuit({ zeitgeber: 0, pressure: 0.75 })
-  for (let i = 0; i < 20; i++) sc.step(60, { light: 0 }, cutER5 ? { ER5: true } : {})
-  return {
+// --- 3. Sleep / circadian rhythm using REAL fly a.sleep inside CandidateRoom ---
+function runSleepOnFly(cutER5) {
+  const cfg = prepare('open')
+  if (cutER5) cfg.cut = { ...(cfg.cut ?? {}), ER5: true }
+  const w = new CandidateRoom(cfg, { cut: cutER5 ? { ER5: true } : {} })
+  const a = w.flies[0]
+  a.sleep.pressure = 0.75
+  for (let i = 0; i < 20; i++) a.sleep.step(60, { light: 0 }, w.cut)
+  const row = {
     cutER5,
-    pressure: +sc.pressure.toFixed(4),
-    ringER5: +sc.ring.toFixed(4),
-    recruitmentEPG: +sc.recruitment.toFixed(4),
-    pressureSignal: +sc.pressureSignal.toFixed(4),
+    pressure: +a.sleep.pressure.toFixed(4),
+    ringER5: +a.sleep.ring.toFixed(4),
+    recruitmentEPG: +a.sleep.recruitment.toFixed(4),
+    pressureSignal: +a.sleep.pressureSignal.toFixed(4),
   }
+  globalThis.gc?.()
+  return row
 }
-const sleepIntact = runSleepProbe(false)
-const sleepCutER5 = runSleepProbe(true)
+const sleepIntact = runSleepOnFly(false)
+const sleepCutER5 = runSleepOnFly(true)
 console.log('[p4] sleep:', JSON.stringify({ intact: sleepIntact, cutER5: sleepCutER5 }))
 
 // --- 4. Egg-laying + separated brood development & adult eclosion (emerge()) ---
@@ -173,14 +206,21 @@ const remainingScalarGates = [
   'endocrine/brain.mjs: P1 (1.38*chem + 0.23*tyramine + 0.25*crz + 0.48*peak + 0.35*dopamine - 1.4*tyrR - 1.3*satiety)',
   'endocrine/brain.mjs: rest, grooming, songMotor, mate, ovi scalar fire() gates',
   'habitat/controller.mjs: advance/brake/landing scalar priority composition',
-  'habitat/controller.mjs: 1.45*m.sugarTurn*(1 - s.biT*s.thirst) mixing weight (sugarTurn itself now comes from oral.sugarRelayActivity)',
   'unified/rivals.mjs: aggression downstream motor circuit unverified (no scripted attack template used)',
   'habitat/gait.mjs: precomputed 273-state leg gait lookup (42-joint realtime muscles remain standalone)',
 ]
 
 const checks = {
   all51PresetsStartAndConserve: startup.length === presets.length && startup.every((r) => r.maxError < 1e-5),
-  learningPlasticityActiveAndFrozenStopsWrites: learningIntact.writes > 0 && learningIntact.changed > 0 && learningFrozen.changed === 0,
+  learningPairingSpecificAndCausal:
+    paired0.foodNL > 0 &&
+    paired1.foodNL > 0 &&
+    paired0.rewardDelivered > 0 &&
+    unpaired.foodNL === 0 &&
+    paired0.delta0minus1 > 0 &&
+    paired1.delta0minus1 < 0 &&
+    Math.abs(unpaired.delta0minus1) < Math.abs(paired0.delta0minus1) &&
+    frozenArm.changed === 0,
   sleepER5CircuitCausal: sleepIntact.recruitmentEPG > sleepCutER5.recruitmentEPG && sleepCutER5.ringER5 === 0,
   eggLayingVerified: eggLaying.deposited >= 1 && eggLaying.broodCount >= 1 && eggLaying.fertilizedAtStart,
   eclosionInheritsAllCircuits: Boolean(
@@ -196,7 +236,7 @@ const report = {
   timestamp: new Date().toISOString(),
   startupCount: startup.length,
   startup,
-  learning: { intact: learningIntact, frozen: learningFrozen },
+  learning: { paired0, paired1, unpaired, frozenArm },
   sleep: { intact: sleepIntact, cutER5: sleepCutER5 },
   eggLaying,
   eclosion,

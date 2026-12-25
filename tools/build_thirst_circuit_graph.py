@@ -135,11 +135,12 @@ def main():
     hygro_nodes.update(desc_set)
     hygro_sub = build_subgraph(hygro_nodes)
 
-    # --- 2. Oral / Thirst / Feeding-initiation subgraph ---
+    # --- 2. Oral / Thirst / Feeding-initiation + bilateral sugar-to-DNa02 subgraph ---
     oral_types = [
         "ISN", "PRW004", "GNG094", "GNG228", "GNG175", "GNG229",
         "GNG588", "GNG232", "GNG108", "GNG143", "GNG353", "GNG468",
         "GNG089", "GNG054", "DNge173", "DNge174",
+        "GNG569", "GNG548", "VES087", "GNG521", "DNa02",
         "LgAG2", "LB3a", "LB3b", "LB3c",
         "MN9", "MN4a", "MN4b", "MN6", "MN7",
     ]

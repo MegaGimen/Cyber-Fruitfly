@@ -111,7 +111,7 @@ function create() {
     canvas.dataset.visible = visible
     if (nearest >= 0) {
       const hit = label(model, dots[nearest])
-      status.textContent = hit.name + ' · #' + hit.body + ' · ' + hit.count + ' 次'
+      status.textContent = hit.name + ' · #' + hit.body + ' · 活动/指数 ' + hit.count
       ctx.strokeStyle = 'white'
       ctx.lineWidth = d
       ctx.beginPath()
@@ -124,7 +124,7 @@ function create() {
           ? visible
             ? '点选亮点查看细胞编号'
             : '亮点在视野外，点复位查看'
-          : '本帧没有放电'
+          : '本帧无显著活动'
   }
   async function open() {
     if (loading || model || error) return
