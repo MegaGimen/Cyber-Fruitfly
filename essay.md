@@ -1976,6 +1976,16 @@ TyrR* = σ(9 × (0.85 × AKHR + 0.35 × DM1 + 0.60 × 味觉 − 0.81 × 酪胺�
 - *论文约束下的生理假设*：`ppk28` 低渗 Hill 曲线（`K_osm = 0.08 M`）、拉乌尔水活度 `55.5/(55.5+M)`、4× 子步膜时间常数（`10–12 ms`）、统一激活曲线（阈值 `0.04`、斜率 `4.2`）、非反转湿度适应（`τ = 4.0 s, k = 0.35`）、`hygroScale = 220` 与 `InR`/`BiT` 终端门控。
 - *尚无充分依据或未替换项*：足部水味 GRN 雄性身份；`P1`/`rest`/`grooming`/`songMotor`/`mate`/`ovi` 标量门控、`advance`/`brake`/`landing` 优先级合成、攻击下游运动回路及 273 组预计算步态查找表。
 
+### 9.178 退回审计六项阻塞修复：双侧糖转向、共享增益适应与实时神经可视化（`3d0da75`）
+
+独立复测（`audit-0e73ed6/`）在 `0e73ed6` 上定位出 6 项阻塞缺陷后，逐一完成修复并重新冻结验证：
+
+1. **恢复冻结清单完整性**：将 `habitat/world.mjs` 还原至 `fec83df`，使 `survival3/report.mjs --complete --check` 恢复通过（`EXIT_CODE=0`），改在 `CandidateRoom` 构造函数内保留显式 `cfg.food[j].sweetness/molarity`。
+2. **撤除残余行为公式**：扩展 MaleCNS `oral` 子图至 **121 节点 / 1,590 边**（补充 `GNG569`、`GNG548`、`VES087`、`GNG521`、`DNa02`），将左右足端甜味分别注入 `LgAG2_L/R` 经真实突触汇聚至 `DNa02`（对称共模基线抵消左右细胞数差异，并在 `dL + dR <= 1e-6` 时静默以避免幽灵转向）；在 `env.sense` 中将 `env.sugarTurn` 恒置为 `0`（彻底失效 `controller.mjs` 中的 `1.45*m.sugarTurn*(1-s.biT*s.thirst)`）。同时将 `env.explore` 中的 `exp(-3.5*(brain.food+brain.goal))` 替换为纯制动调节 `(2.1*arousal + imprecision) * (1 - clip(brain.brake))`。
+3. **双侧共用增益控制适应（Olsen & Wilson 2008 启发）**：将 `HygroSubcircuit` 单侧 `adaptFactor` 改为基于双侧 `meanAdapt` 的共享增益因子 `1 - 0.80 * clip((meanAdapt - 58) / 28)`，既在解析上保证 `d(moistL - moistR)/d(humL - humR) > 0` 绝不反转，又在无回报高湿果汁盘上产生 80% 适应以促发自主离开。整合后综合严格验收 [phase6_full.json](results/audit/phase6_full.json) 达成 **24/24 全部通过**（`4119` 左盘 `51.44 s → 8.27 s`，10 颗开发种子 `8/10` / **`127.743 nL`** > 基线 `123.228 nL`）；提交后全新 10 颗未见留出（`015f383`，[phase6_holdout.json](results/audit/phase6_holdout.json)）录得 `hygro_unit` 5/5（`+0.11302` / `-0.04051`）、含 `boxes` 完整镜像 **3/3 饮纯水**（`4119=2.88 nL`、`104729=34.70 nL`、`501019=94.60 nL`）、未见种子旧 `6/10`（`78.540 nL`，`4.826 s`）vs 新 `5/10`（`74.201 nL`，`0.737 s`；`610271` 由 `48.3 s / 0 nL` 转为 `0.0 s / 170.4 nL`）。
+4. **修复前端 `NaN` 与空间图零活动**：`CandidateObservation` 改为直接从活跃的 121 节点 `oral` 与 123 节点 `hygro` 子图打包 `f.local.dots`（按 `node.idx` 去重并取最大值）与 `f.feedback.taste`（标记 `mode='rate'`，未覆盖群体 `LgLG4` 标 `null` 显示 `—`），同步更新 `feedback.mjs` 与 `atlas.mjs`。无头 Chromium `dropHalf` 第 137 帧（`ate=1.06 nL`）实测 `hasNaN=false`、`atlasVisible=109`、`errs=[]`。
+5. **堵塞验收脚本漏洞**：`bypass.mjs` 改为在下游消费前注入阳性对照、散列排除被扰动变量本身并增测 `env.sugarTurn`；`lesions.mjs` 新增双侧 `LgAG2→DNa02` 糖转向断路（`L=+1, R=-1, cutL=0, cutR=0`）与 `exp(-3.5` 静态检查；`priority4_audit.mjs` 改用真实双气流蔗糖条件化四组对照（`paired0=+0.11251`、`paired1=-0.14839`、`unpaired=0`、`frozen=0`）与真实个体 `a.sleep` `ER5` 断路。
+
 ## 10. 如何复查
 
 [0.4 全部场景和断路试验](results/world/)包含每次试验的种子、时长、外部暗影时刻、气候、运动、实际摄入和脉冲统计。相同输入的试验共用初态。命令 `npm run test:world` 核对已保存结果，`npm run research:world` 从头计算。代码、数据来源、单位和全图符号约定见[关节观察室方法](observe/WORLD.md)。

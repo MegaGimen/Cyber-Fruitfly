@@ -96,8 +96,13 @@ node --expose-gc --max-old-space-size=512 audit/run_all.mjs --strict --out resul
 
 子模块可单独运行：`audit/lesions.mjs`、`audit/bypass.mjs`、`audit/zero_sugar.mjs`、`audit/regression.mjs`、`audit/matched.mjs`、`audit/holdout.mjs`、`audit/visual_steering.mjs`、`audit/priority4_audit.mjs`、`audit/worker_verify.mjs`。
 
-**当前状态（代码提交 `0e73ed6`）**：
-- **Priority 1 & 2（饮食/饮水与湿度导向）**：已在 `a4ede24` 通过 **22/22** 严格验收（`results/audit/phase4_p1p2_fixed.json`：`lesions` 7/7、`bypass` 6/6、`zero_sugar` 2/2、`regression` 5/5、`matched` 2/2，默认 `4119` 由 `51.44 s / 0 nL` 转为 `0.00 s / 156.56 nL`，10 颗开发种子 `9/10`、`151.454 nL`、`degraded=0`），并完成提交后全新未见留出（`e43257c`，`results/audit/phase4_holdout.json`：`hygro_unit` 5/5、10 颗新种子 `7/10` / `112.545 nL`、含 `boxes` 完整镜像、蔗糖 `0–1000 mM`、3×3 饥渴矩阵）。
-- **Priority 3（视觉避障转向 `VisualDrive`）**：已在 `3b20c5c` 通过 `audit/visual_steering.mjs` **18/18**（`results/audit/phase4_p3_visual.json`）；叠加至 `run_all.mjs` 后为 **21/22**（`results/audit/phase4_p1p2p3.json`，如实记录 10 颗开发种子由 `9/10` 波动至 `7/10`、`97.087 nL`、`degraded=2`）。
-- **Priority 4 与统一观察室整合**：`b2a38ec` 完成同版全系统核查 **6/6**（`results/audit/phase4_p4_system.json`）；`0e73ed6` 已将 `CandidateObservation` 接入 `observe/community/integrated-worker.mjs` 并重建 `docs/index.html`（打包 Worker 校验通过、无头 Chromium 零报错）。`IntegratedRoom`（`fec83df`）保留作可复现对照基线。
-- **未清零项**：Priority 4 中 `P1`、`rest`、`grooming`、`songMotor`、`mate`、`ovi`、`advance`/`brake`/`landing`、攻击下游及 273 组步态查找表仍为标量门控或预计算近似，48 小时跨昼夜长测尚未在新回路上重跑。详见 [DELIVERY.md](DELIVERY.md)。
+**当前状态（代码提交 `3d0da75` · 独立留出 `015f383`）**：
+- **针对 `audit-0e73ed6/` 全部 6 项阻塞问题完成修复**：
+  1. 还原 `habitat/world.mjs` 至 `fec83df`，`survival3/report.mjs --complete --check` 恢复通过（`EXIT_CODE=0`）；
+  2. 扩展 MaleCNS `oral` 子图至 121 节点 / 1,590 边（加入 `GNG569`/`GNG548`/`VES087`/`GNG521`/`DNa02`），以真实双侧 `LgAG2 → DNa02` 替换 `env.sugarTurn`（置零 `controller.mjs` 的 `1.45*sugarTurn*(1-biT*thirst)`）；
+  3. 移除 `env.explore` 中的 `exp(-3.5*(brain.food+brain.goal))`，改为 `(2.1*arousal + imprecision) * (1 - clip(brain.brake))`；
+  4. `HygroSubcircuit` 升级为双侧共用 `meanAdapt` 增益控制（`k=0.80`，解析保证非反转），综合验收 [phase6_full.json](results/audit/phase6_full.json) 达成 **`passed=24 / failed=0 / allPassed=true`**（默认 `4119` 左盘 `51.44 s → 8.27 s`；10 颗开发种子旧 `9/10` / `123.228 nL` vs 新 `8/10` / **`127.743 nL`**，`improved=1, degraded=2, bothDrank=7`）；
+  5. 修复 `CandidateObservation`、[feedback.mjs](observe/community/feedback.mjs) 与 [atlas.mjs](observe/community/atlas.mjs) 实时连续活动读出（`mode='rate'`，无 `NaN`，空间图实测 `dropHalf` 第 137 帧 / `1.06 nL` 时 `atlasVisible=109`、`errs=[]`）；
+  6. 修补 [bypass.mjs](audit/bypass.mjs)（下游消费前注入阳性对照，散列仅含独立物理/摄入读数）、[lesions.mjs](audit/lesions.mjs)（新增双侧糖转向断路 `L=+1, R=-1, cutL=0, cutR=0` 与静态公式检查）与 [priority4_audit.mjs](audit/priority4_audit.mjs)（真实双气流蔗糖配对 `paired0=+0.11251` vs `paired1=-0.14839` vs `unpaired=0` vs `frozen=0`，真实个体 `a.sleep` `ER5` 断路）。
+- **提交后全新独立未见留出（`015f383`，[phase6_holdout.json](results/audit/phase6_holdout.json)）**：`hygro_unit` **5/5**（`+0.11302` / `-0.04051`）；含 `boxes` 完整镜像 **3/3 饮纯水**（`4119=2.88 nL`、`104729=34.70 nL`、`501019=94.60 nL`）；10 颗全新未见种子（`501019..664897`）旧 `6/10`（`78.540 nL`，左盘均停 `4.826 s`）vs 新 `5/10`（`74.201 nL`，左盘均停 `0.737 s`；`610271` 由 `48.3 s / 0 nL` 转为 `0.0 s / 170.4 nL`）。
+- **历史记录说明与未清零项**：`npm run test:integrated` 仍指向 `fec83df` 归档散列（故意保留历史记录、未篡改散列），新版打包 Worker 校验使用 `audit/worker_verify.mjs`。Priority 4 中 `P1`/`rest`/`grooming`/`songMotor`/`mate`/`ovi`、`advance`/`brake`/`landing`、攻击下游及 273 组步态查找表仍为标量门控或预计算近似，48 小时跨昼夜长测尚未在 `3d0da75` 上重跑。详见 [DELIVERY.md](DELIVERY.md)。
