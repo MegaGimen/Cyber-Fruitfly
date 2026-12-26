@@ -1,0 +1,279 @@
+{
+  "gitHead": "16761ea",
+  "gitDirty": false,
+  "candidateSha256": "938ac28a7a6b276ea8514abe2cccfd395da6ae84a09c2b66225adac0c1e1ca37",
+  "circuitSha256": "867c44da7d53fb54c8fed38d872598521f88a0149dedac88601b6498f317ca3a",
+  "timestamp": "2026-12-26T05:34:35.739Z",
+  "note": "FIXED P0: 15-min continuous multi-need foraging + true t=0 deprivation controls (e=0.34, water=0.62, 24C/42% RH, 8 scheduled events incl. dust@600s).",
+  "allAlive": true,
+  "nanFree": true,
+  "rows": [
+    {
+      "label": "foraging15m",
+      "mode": "normal",
+      "targetHours": 0.25,
+      "elapsedHours": 0.25,
+      "wallSeconds": 259.45,
+      "alive": true,
+      "cause": null,
+      "nanFree": true,
+      "initialAmounts": [
+        2.2,
+        15,
+        20
+      ],
+      "finalAmounts": [
+        1.072709,
+        15,
+        20
+      ],
+      "initialPure": [
+        false,
+        false,
+        true
+      ],
+      "initialSucroseMM": [
+        1000,
+        1000,
+        0
+      ],
+      "initialEnv": {
+        "temperature": 24,
+        "humidity": 42
+      },
+      "firedScheduledEvents": [
+        {
+          "index": 0,
+          "type": "dust",
+          "atSec": 600,
+          "firedMs": 600000
+        }
+      ],
+      "intakeBySource": [
+        169.0936,
+        0,
+        0
+      ],
+      "startWater": 0.62,
+      "endWater": 0.8216,
+      "startEnergy": 0.34,
+      "endEnergy": 0.5691,
+      "foodNL": 169.094,
+      "waterNL": 0,
+      "sips": 173,
+      "flights": 0,
+      "restFrac": 0,
+      "maxError": 1.5546675058430992e-11,
+      "samples": [
+        {
+          "min": 5,
+          "alive": true,
+          "water": 0.8114,
+          "energy": 0.5378,
+          "foodNL": 169.094,
+          "waterNL": 0,
+          "sips": 173,
+          "flights": 0
+        },
+        {
+          "min": 10,
+          "alive": true,
+          "water": 0.8222,
+          "energy": 0.5664,
+          "foodNL": 169.094,
+          "waterNL": 0,
+          "sips": 173,
+          "flights": 0
+        },
+        {
+          "min": 15,
+          "alive": true,
+          "water": 0.8216,
+          "energy": 0.5691,
+          "foodNL": 169.094,
+          "waterNL": 0,
+          "sips": 173,
+          "flights": 0
+        }
+      ]
+    },
+    {
+      "label": "foraging15m",
+      "mode": "noFood",
+      "targetHours": 0.25,
+      "elapsedHours": 0.25,
+      "wallSeconds": 260.53,
+      "alive": true,
+      "cause": null,
+      "nanFree": true,
+      "initialAmounts": [
+        0,
+        0,
+        20
+      ],
+      "finalAmounts": [
+        0,
+        0,
+        20
+      ],
+      "initialPure": [
+        false,
+        false,
+        true
+      ],
+      "initialSucroseMM": [
+        1000,
+        1000,
+        0
+      ],
+      "initialEnv": {
+        "temperature": 24,
+        "humidity": 42
+      },
+      "firedScheduledEvents": [
+        {
+          "index": 0,
+          "type": "dust",
+          "atSec": 600,
+          "firedMs": 600000
+        }
+      ],
+      "intakeBySource": [
+        0,
+        0,
+        0
+      ],
+      "startWater": 0.62,
+      "endWater": 0.616,
+      "startEnergy": 0.34,
+      "endEnergy": 0.3349,
+      "foodNL": 0,
+      "waterNL": 0,
+      "sips": 0,
+      "flights": 36,
+      "restFrac": 0,
+      "maxError": 1.7247536732156732e-11,
+      "samples": [
+        {
+          "min": 5,
+          "alive": true,
+          "water": 0.6187,
+          "energy": 0.3385,
+          "foodNL": 0,
+          "waterNL": 0,
+          "sips": 0,
+          "flights": 9
+        },
+        {
+          "min": 10,
+          "alive": true,
+          "water": 0.6174,
+          "energy": 0.3367,
+          "foodNL": 0,
+          "waterNL": 0,
+          "sips": 0,
+          "flights": 21
+        },
+        {
+          "min": 15,
+          "alive": true,
+          "water": 0.616,
+          "energy": 0.3349,
+          "foodNL": 0,
+          "waterNL": 0,
+          "sips": 0,
+          "flights": 36
+        }
+      ]
+    },
+    {
+      "label": "foraging15m",
+      "mode": "noWater",
+      "targetHours": 0.25,
+      "elapsedHours": 0.25,
+      "wallSeconds": 258.2,
+      "alive": true,
+      "cause": null,
+      "nanFree": true,
+      "initialAmounts": [
+        2.2,
+        15,
+        0
+      ],
+      "finalAmounts": [
+        1.072949,
+        15,
+        0
+      ],
+      "initialPure": [
+        false,
+        false,
+        true
+      ],
+      "initialSucroseMM": [
+        1000,
+        1000,
+        0
+      ],
+      "initialEnv": {
+        "temperature": 24,
+        "humidity": 42
+      },
+      "firedScheduledEvents": [
+        {
+          "index": 0,
+          "type": "dust",
+          "atSec": 600,
+          "firedMs": 600000
+        }
+      ],
+      "intakeBySource": [
+        169.0577,
+        0,
+        0
+      ],
+      "startWater": 0.62,
+      "endWater": 0.8216,
+      "startEnergy": 0.34,
+      "endEnergy": 0.569,
+      "foodNL": 169.058,
+      "waterNL": 0,
+      "sips": 173,
+      "flights": 0,
+      "restFrac": 0,
+      "maxError": 1.574562702444382e-11,
+      "samples": [
+        {
+          "min": 5,
+          "alive": true,
+          "water": 0.8115,
+          "energy": 0.5379,
+          "foodNL": 169.058,
+          "waterNL": 0,
+          "sips": 173,
+          "flights": 0
+        },
+        {
+          "min": 10,
+          "alive": true,
+          "water": 0.8222,
+          "energy": 0.5664,
+          "foodNL": 169.058,
+          "waterNL": 0,
+          "sips": 173,
+          "flights": 0
+        },
+        {
+          "min": 15,
+          "alive": true,
+          "water": 0.8216,
+          "energy": 0.569,
+          "foodNL": 169.058,
+          "waterNL": 0,
+          "sips": 173,
+          "flights": 0
+        }
+      ]
+    }
+  ]
+}

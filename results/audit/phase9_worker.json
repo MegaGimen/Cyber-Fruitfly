@@ -1,0 +1,82 @@
+{
+  "gitHead": "16761ea",
+  "gitDirty": false,
+  "timestamp": "2026-12-26T04:31:11.128Z",
+  "htmlSha": "0f7c83de680d70cab0476cce169d3e41ca3f3c1095bb0425ea6eb9d75c154423",
+  "workerSha": "48d508c0f541f1bf6af6ff51fa5a8287f100ced561c90f21c42b4f8f2a741038",
+  "htmlBytes": 8226612,
+  "workerBytes": 10780571,
+  "bootCount": 51,
+  "rows": [
+    {
+      "key": "pool",
+      "ms": 10000,
+      "waterNL": 31.4412,
+      "foodNL": 0,
+      "bodyWater": 0.60227,
+      "maxLocalActive": 162,
+      "maxMN9Rate": 0.9454,
+      "x": 2.9,
+      "y": -0.52
+    },
+    {
+      "key": "dropSip",
+      "ms": 10000,
+      "waterNL": 0.3734,
+      "foodNL": 0,
+      "bodyWater": 0.60001,
+      "maxLocalActive": 162,
+      "maxMN9Rate": 0.8996,
+      "x": 3.08,
+      "y": 2.02
+    },
+    {
+      "key": "dropHalf",
+      "ms": 10000,
+      "waterNL": 0,
+      "foodNL": 0.7452,
+      "bodyWater": 0.94005,
+      "maxLocalActive": 224,
+      "maxMN9Rate": 0.9561,
+      "x": 1.59,
+      "y": -2.62
+    },
+    {
+      "key": "thirstSolo",
+      "ms": 6000,
+      "waterNL": 1.6039,
+      "foodNL": 0,
+      "bodyWater": 0.58998,
+      "maxLocalActive": 170,
+      "maxMN9Rate": 0.8979,
+      "x": 8.07,
+      "y": -14.34
+    },
+    {
+      "key": "screen",
+      "ms": 5000,
+      "waterNL": 0,
+      "foodNL": 3.2259,
+      "bodyWater": 0.93999,
+      "maxLocalActive": 212,
+      "maxMN9Rate": 0.9582,
+      "x": 8.21,
+      "y": 3.57
+    },
+    {
+      "key": "lay",
+      "ms": 10000,
+      "waterNL": 0,
+      "foodNL": 0,
+      "bodyWater": 0.93998,
+      "maxLocalActive": 144,
+      "maxMN9Rate": 0,
+      "x": 20.88,
+      "y": 7.99
+    }
+  ],
+  "failures": [
+    "dropHalf foodNL=0.7452 <= 1.0"
+  ],
+  "ok": false
+}
