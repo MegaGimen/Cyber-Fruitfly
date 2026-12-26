@@ -11,6 +11,8 @@ import visMap from '../steering/inputs.json' with { type: 'json' }
 import { IntegratedRoom } from '../integrated/room.mjs'
 import { Observation as BaseObservation } from '../meniscus/record.mjs'
 import { prepare as prepareScene } from '../integrated/scenes.mjs'
+import { assimilate } from '../endocrine/reserves.mjs'
+import { internalState } from '../endocrine/hydration.mjs'
 import { mean, clip } from '../motor/connect.mjs'
 
 const { tanh, exp, expm1, max, min, abs, hypot, PI } = Math
@@ -122,6 +124,12 @@ function buildUnifiedGraph(spec) {
     visualProjLocal: Int32Array.from(spec.visualProjLocal),
     visualRelayLocal: Int32Array.from(spec.visualRelayLocal),
     visualSteerLocal: Int32Array.from(spec.visualSteerLocal),
+    endocrineLocal: {
+      isn: Int32Array.from(spec.endocrineLocal.isn),
+      prwIn: Int32Array.from(spec.endocrineLocal.prwIn),
+      prw: Int32Array.from(spec.endocrineLocal.prw),
+      ipc: Int32Array.from(spec.endocrineLocal.ipc),
+    },
   }
 }
 
@@ -139,6 +147,8 @@ const KIND_BIT = 5
 const KIND_HYGRO_WET_PN = 6
 const KIND_HYGRO_MOIST_PN = 7
 const KIND_HYGRO_RELAY = 8
+const KIND_PRW075 = 9
+const KIND_IPC = 10
 
 const CENTRAL_TONIC_TYPES = new Set([
   'DNa02',
@@ -166,6 +176,7 @@ const NODE_MOD_MASK = new Uint8Array(UNIFIED_G.n) // 1=oral, 2=hygro, 4=vis_proj
     if (nd.mods.includes('visual_proj')) mask |= 4
     if (nd.mods.includes('visual_relay')) mask |= 8
     if (nd.mods.includes('visual_steer')) mask |= 16
+    if (nd.mods.includes('endocrine')) mask |= 32
     NODE_MOD_MASK[i] = mask
 
     if (t === 'ISN' || t === 'LB3a' || t === 'LB3b' || t === 'LB3c' || t === 'LgAG2') {
@@ -179,7 +190,13 @@ const NODE_MOD_MASK = new Uint8Array(UNIFIED_G.n) // 1=oral, 2=hygro, 4=vis_proj
       NODE_TAU_SEC[i] = 0.025
     } else if (t === 'PRW004') {
       NODE_KIND[i] = KIND_BIT
-      NODE_TAU_SEC[i] = 0.010
+      NODE_TAU_SEC[i] = 0.072
+    } else if (t === 'PRW075') {
+      NODE_KIND[i] = KIND_PRW075
+      NODE_TAU_SEC[i] = 0.11
+    } else if (t === 'IPC') {
+      NODE_KIND[i] = KIND_IPC
+      NODE_TAU_SEC[i] = 0.16
     } else if (t === 'VP5+VP3_l2PN') {
       NODE_KIND[i] = KIND_HYGRO_WET_PN
       NODE_TAU_SEC[i] = 0.045
@@ -252,11 +269,19 @@ export class UnifiedLocalCircuit {
 
     // Tick guard so stepForTick runs EXACTLY ONCE per 10 ms simulation step
     this.lastMs = -1
+    this.lastEndoMs = -1
+    this.endoManaged = false
 
     // Index groups (precomputed)
     const bt = this.g.byType
     this.isnIdx = bt.get('ISN') ?? []
     this.bitIdx = bt.get('PRW004') ?? []
+    this.prw75Idx = bt.get('PRW075') ?? []
+    this.ipcIdx = bt.get('IPC') ?? []
+    this.endoIsnLocal = this.g.endocrineLocal.isn
+    this.endoPrwInLocal = this.g.endocrineLocal.prwIn
+    this.endoPrwLocal = this.g.endocrineLocal.prw
+    this.endoIpcLocal = this.g.endocrineLocal.ipc
     this.clavicleIdx = bt.get('GNG228') ?? []
     this.usneaIdx = bt.get('GNG175') ?? []
     this.fdgIdx = bt.get('GNG588') ?? []
@@ -317,12 +342,123 @@ export class UnifiedLocalCircuit {
     this.waterRelayActivity = 0
     this.isnActivity = 0
     this.bitActivity = 0
+    this.ipcActivity = 0
     this.clavicleActivity = 0
     this.fdgActivity = 0
     this.roundupActivity = 0
     this.usneaActivity = 0
     this.visSteps = 0
     this.stepCalls = 0
+  }
+
+  // Seed endocrine nodes (ISN, PRW004/BiT, PRW075, IPC) in the ONE shared state vector `v`.
+  initEndocrine(endo) {
+    this.endoManaged = true
+    const { v, vMean } = this
+    for (let k = 0; k < this.endoIsnLocal.length; k++) {
+      const i = this.endoIsnLocal[k]
+      v[i] = vMean[i] = endo.isn[k]
+    }
+    for (let k = 0; k < this.endoPrwInLocal.length; k++) {
+      const i = this.endoPrwInLocal[k]
+      v[i] = vMean[i] = endo.prwIn[k]
+    }
+    for (let k = 0; k < this.endoPrwLocal.length; k++) {
+      const i = this.endoPrwLocal[k]
+      v[i] = vMean[i] = endo.prw[k]
+    }
+    for (let k = 0; k < this.endoIpcLocal.length; k++) {
+      const i = this.endoIpcLocal[k]
+      v[i] = vMean[i] = endo.ipc[k]
+    }
+    this.isnActivity = meanIdx(v, this.endoIsnLocal)
+    this.bitActivity = meanIdx(v, this.endoPrwInLocal)
+    this.ipcActivity = meanIdx(v, this.endoIpcLocal)
+  }
+
+  // Advance ISN (4), PRW004/BiT (1), PRW075 (4), and IPC (16) EXACTLY ONCE in `this.v`
+  // using the real MaleCNS synaptic weights in UNIFIED_G, then expose views to `endo`.
+  stepEndocrine(a, endo, cut = {}, dt = 0.01) {
+    const { g, v, vMean } = this
+    const { rowPtr, srcIdx, edgeW, nodes } = g
+    const relax = (cur, target, tau) => cur + (target - cur) * -expm1(-dt / tau)
+    const cutBodySet = cut.bodyIds ? (cut.bodyIds instanceof Set ? cut.bodyIds : new Set(cut.bodyIds)) : null
+    const fluid = a?.thermal?.fluid
+
+    // 1. ISN (4 cells)
+    const isnTarget = fluid
+      ? internalState(a.thermal, a.h.akh, cut).isn
+      : cut.ISN
+        ? 0
+        : clip(a.h.akh)
+    for (let k = 0; k < this.endoIsnLocal.length; k++) {
+      const i = this.endoIsnLocal[k]
+      const val = cut.ISN || cutBodySet?.has(nodes[i].bodyId) ? 0 : isnTarget
+      v[i] = vMean[i] = val
+    }
+
+    // Read pre-update currents from v so updates mirror synchronous step in endocrine/feeding.mjs
+    const prwInIdx = this.endoPrwInLocal[0]
+    let nextBit = 0
+    if (!(cut.BiT || cutBodySet?.has(nodes[prwInIdx].bodyId))) {
+      let isnCur = 0
+      let prwCur = 0
+      for (let p = rowPtr[prwInIdx], pe = rowPtr[prwInIdx + 1]; p < pe; p++) {
+        const sNode = srcIdx[p]
+        const st = nodes[sNode].type
+        if (st === 'ISN' && !cut.isnBiT) isnCur += edgeW[p] * v[sNode]
+        else if (st === 'PRW075') prwCur += edgeW[p] * v[sNode]
+      }
+      const isnNorm = isnCur / 442
+      const drive = (fluid ? 1 - isnNorm : isnNorm) + (0.2 * prwCur) / 346
+      nextBit = relax(v[prwInIdx], clip(drive), 0.072)
+    }
+
+    // Update PRW004/BiT first (as endocrine/feeding.mjs line 268 does before PRW075/IPC loops)
+    v[prwInIdx] = vMean[prwInIdx] = nextBit
+
+    // 2. PRW075 (4 cells): receives tonic glucose + inhibitory PRW004/BiT edge
+    for (let k = 0; k < this.endoPrwLocal.length; k++) {
+      const i = this.endoPrwLocal[k]
+      if (cut.PRW075 || cutBodySet?.has(nodes[i].bodyId)) {
+        v[i] = vMean[i] = 0
+        continue
+      }
+      let prwInSigned = 0
+      for (let p = rowPtr[i], pe = rowPtr[i + 1]; p < pe; p++) {
+        const sNode = srcIdx[p]
+        if (nodes[sNode].type === 'PRW004') prwInSigned += edgeW[p] * v[sNode]
+      }
+      const u = 0.23 + 0.78 * endo.glucose + prwInSigned / 350
+      v[i] = vMean[i] = relax(v[i], clip(u), 0.11)
+    }
+
+    // 3. IPC (16 cells): receives excitatory PRW075 + inhibitory PRW004/BiT edges
+    for (let k = 0; k < this.endoIpcLocal.length; k++) {
+      const i = this.endoIpcLocal[k]
+      if (cut.IPC || cutBodySet?.has(nodes[i].bodyId)) {
+        v[i] = vMean[i] = 0
+        continue
+      }
+      let current = 0
+      for (let p = rowPtr[i], pe = rowPtr[i + 1]; p < pe; p++) {
+        const sNode = srcIdx[p]
+        const st = nodes[sNode].type
+        if (st === 'PRW075') current += edgeW[p] * v[sNode]
+        else if (st === 'PRW004') current += edgeW[p] * v[sNode] * 0.68
+      }
+      const gated = clip(current / 134 + 0.15 * endo.glucose)
+      v[i] = vMean[i] = relax(v[i], gated, 0.16)
+    }
+
+    // Mirror the single authoritative state vector back into endocrine arrays
+    for (let k = 0; k < this.endoIsnLocal.length; k++) endo.isn[k] = v[this.endoIsnLocal[k]]
+    for (let k = 0; k < this.endoPrwInLocal.length; k++) endo.prwIn[k] = v[this.endoPrwInLocal[k]]
+    for (let k = 0; k < this.endoPrwLocal.length; k++) endo.prw[k] = v[this.endoPrwLocal[k]]
+    for (let k = 0; k < this.endoIpcLocal.length; k++) endo.ipc[k] = v[this.endoIpcLocal[k]]
+    this.isnActivity = meanIdx(v, this.endoIsnLocal)
+    this.bitActivity = meanIdx(v, this.endoPrwInLocal)
+    this.ipcActivity = meanIdx(v, this.endoIpcLocal)
   }
 
   readRetina(eye, dt) {
@@ -401,7 +537,13 @@ export class UnifiedLocalCircuit {
     const sugarPhasicR = footSweetR * (0.45 + 0.55 * exp(-2.0 * this.sugarAdaptR))
     const sugarPhasicM = 0.5 * (sugarPhasicL + sugarPhasicR)
     const waterGRN = max(lipWater, 0.9 * footWater) * gatePhys
-    const inrGain = cut.InR ? 1.0 : max(0, 1 - 1.2 * insulin)
+    // Presynaptic DopEcR facilitation of sweet GRNs (Marella 2012 Neuron; Inagaki 2012 Cell)
+    // paired with smooth InR modulation (Arntsen 2026 iScience). Strictly positive & smooth
+    // across all metabolic states — ZERO bitGate shortcut, ZERO hard-zeroing cliff.
+    const tyramine = clip(h?.tyramine ?? 0)
+    const dopGain = cut.DopEcR ? 0 : clip(s.dopamineGain ?? akh * (1 - tyramine))
+    const inrGain = cut.InR ? 1.0 : 1 / (1 + 2.0 * insulin)
+    const sweetMod = (0.15 + 0.85 * dopGain) * inrGain
 
     // 4. Hygrosensory inputs with shared bilateral meanAdapt gain control (Olsen & Wilson 2008)
     //    and antennal-lobe lateral contrast normalization (Gaudry et al. 2013) so subtle
@@ -415,7 +557,9 @@ export class UnifiedLocalCircuit {
     }
     const meanHum = 0.5 * (clip(humArr[0] / 100) * 100 + clip(humArr[1] / 100) * 100)
     const meanAdapt = 0.5 * (this.adaptHum[0] + this.adaptHum[1])
-    const adaptFactor = 1 - 0.80 * clip((meanAdapt - 58) / 28)
+    // Deepened peripheral IR68a phasic-tonic static-humidity adaptation (Knecht 2016/2017 eLife;
+    // Enjin 2016 Curr Biol): ambient 50% RH stays at 1.0, prolonged >80% RH adapts to a 6% floor.
+    const adaptFactor = 1 - 0.94 * clip((meanAdapt - 58) / 26)
 
     // Leucokinin / thirst modulation on real VP5/VP4 pathways (Chu et al. 2024 PNAS):
     // - VP5+Z_adPN (moist attraction): enhanced by thirst.
@@ -468,7 +612,7 @@ export class UnifiedLocalCircuit {
 
     // Shared transfer parameters (uniform within each physiological class; zero per-cell hacks)
     const ORAL_THR = 0.02
-    const ORAL_GAIN = 2.55
+    const ORAL_GAIN = 2.65
     const TONIC_BIAS = 0.22
     const CENTRAL_GAIN = 1.15
     const HYGRO_RELAY_GAIN = 1.6
@@ -489,6 +633,10 @@ export class UnifiedLocalCircuit {
       if (cut.DNa01 && t === 'DNa01') return true
       if (cut.disconnect && (t === 'DNa02' || t === 'DNa01')) return true
       if (cut.MN9 && t === 'MN9') return true
+      if (cut.ISN && t === 'ISN') return true
+      if (cut.BiT && t === 'PRW004') return true
+      if (cut.PRW075 && t === 'PRW075') return true
+      if (cut.IPC && t === 'IPC') return true
       if (cutFdg && t === 'GNG588') return true
       if (cutRoundup && t === 'GNG108') return true
       if (cutUsnea && t === 'GNG175') return true
@@ -499,25 +647,35 @@ export class UnifiedLocalCircuit {
     }
 
     const propagate = (stateArr, nextArr, lgL, lgR, vp4In, vp5In, isMainState) => {
-      const bitVal = cut.BiT ? 0 : meanIdx(stateArr, this.bitIdx)
-      const bitGate = max(0, 1 - 1.15 * bitVal)
-      const sugarTerminalGain = clip(inrGain * bitGate * gatePhys)
+      // Removed artificial bitGate = max(0, 1 - 1.15 * bitVal) hard-zero shortcut.
+      // BiT (PRW004) acts via its real PRW004 -> PRW075 / IPC -> insulin neuroendocrine circuit.
+      const sugarTerminalGain = clip(sweetMod * gatePhys)
       nextArr.fill(0)
 
-      // Sensory / interoceptive inputs strictly at receptor-bearing nodes
-      for (const i of this.isnIdx) nextArr[i] = isnTarget
-      for (const i of this.lgag2LIdx) nextArr[i] = lgL * sugarTerminalGain
-      for (const i of this.lgag2RIdx) nextArr[i] = lgR * sugarTerminalGain
-      for (const i of this.lb3aIdx) nextArr[i] = waterGRN
-      for (const i of this.lb3bIdx) nextArr[i] = lipSweet * sugarTerminalGain
-      for (const i of this.lb3cIdx) nextArr[i] = lipSweet * sugarTerminalGain
+      // Sensory cuts apply symmetrically to both `v` and common-mode reference `vMean`
+      // (matching motor/periphery.mjs: "It sees exactly the same total input, including sensory cuts.")
+      const isBlocked = (idx) => cutBodySet !== null && cutBodySet.has(g.nodes[idx].bodyId)
+
+      // Sensory / interoceptive inputs strictly at receptor-bearing nodes (respecting cut.bodyIds!)
+      for (const i of this.isnIdx) {
+        if (this.endoManaged) {
+          nextArr[i] = isCutNode(i, g.nodes[i], isMainState) ? 0 : stateArr[i]
+        } else {
+          nextArr[i] = isBlocked(i) ? 0 : isnTarget
+        }
+      }
+      for (const i of this.lgag2LIdx) nextArr[i] = isBlocked(i) ? 0 : lgL * sugarTerminalGain
+      for (const i of this.lgag2RIdx) nextArr[i] = isBlocked(i) ? 0 : lgR * sugarTerminalGain
+      for (const i of this.lb3aIdx) nextArr[i] = isBlocked(i) ? 0 : waterGRN
+      for (const i of this.lb3bIdx) nextArr[i] = isBlocked(i) ? 0 : lipSweet * sugarTerminalGain
+      for (const i of this.lb3cIdx) nextArr[i] = isBlocked(i) ? 0 : lipSweet * sugarTerminalGain
       for (const i of this.vp4Idx) {
         const sd = sideIdx(g.nodes[i])
-        if (sd >= 0) nextArr[i] = vp4In[sd]
+        if (sd >= 0) nextArr[i] = isBlocked(i) ? 0 : vp4In[sd]
       }
       for (const i of this.vp5Idx) {
         const sd = sideIdx(g.nodes[i])
-        if (sd >= 0) nextArr[i] = vp5In[sd]
+        if (sd >= 0) nextArr[i] = isBlocked(i) ? 0 : vp5In[sd]
       }
       const visProj = g.visualProjLocal
       for (let slot = 0; slot < VIS_PROJ_N; slot++) {
@@ -542,26 +700,33 @@ export class UnifiedLocalCircuit {
           nextArr[i] = 0
           continue
         }
-        const denom = inSum[i]
-        if (!denom) continue
-
-        if (kind === KIND_BIT) {
-          if (cut.BiT) continue
-          let isnCur = 0
-          if (useFastCSR) {
-            for (let p = rowPtr[i], pe = rowPtr[i + 1]; p < pe; p++) {
-              const sNode = srcIdx[p]
-              if (nodes[sNode].type === 'ISN') isnCur += stateArr[sNode] * abs(edgeW[p])
-            }
-          } else {
-            const inc = incoming[i]
-            for (let k = 0; k < inc.length; k++) {
-              if (nodes[inc[k][0]].type === 'ISN') isnCur += stateArr[inc[k][0]] * abs(inc[k][1])
-            }
+        if (kind === KIND_BIT || kind === KIND_PRW075 || kind === KIND_IPC) {
+          if (this.endoManaged) {
+            // Updated ONCE per 10 ms tick in stepEndocrine() with real MaleCNS weights.
+            nextArr[i] = stateArr[i]
+            continue
           }
-          nextArr[i] = clip(0.88 - 0.9 * (isnCur / denom))
+          if (kind === KIND_BIT) {
+            let isnCur = 0
+            if (useFastCSR) {
+              for (let p = rowPtr[i], pe = rowPtr[i + 1]; p < pe; p++) {
+                const sNode = srcIdx[p]
+                if (nodes[sNode].type === 'ISN' && !cut.isnBiT) isnCur += stateArr[sNode] * abs(edgeW[p])
+              }
+            } else {
+              const inc = incoming[i]
+              for (let k = 0; k < inc.length; k++) {
+                if (nodes[inc[k][0]].type === 'ISN' && !cut.isnBiT) isnCur += stateArr[inc[k][0]] * abs(inc[k][1])
+              }
+            }
+            nextArr[i] = clip(0.88 - 0.9 * (isnCur / (inSum[i] || 1)))
+          } else {
+            nextArr[i] = stateArr[i]
+          }
           continue
         }
+        const denom = inSum[i]
+        if (!denom) continue
 
         let cur = 0
         const skipVisDirect = Boolean(cut.noDirect && nd.type === 'DNa02')
@@ -617,6 +782,7 @@ export class UnifiedLocalCircuit {
     // 5. Read out shared descending & motor neuron activities from the ONE state vector `v`
     this.isnActivity = meanIdx(v, this.isnIdx)
     this.bitActivity = meanIdx(v, this.bitIdx)
+    this.ipcActivity = meanIdx(v, this.ipcIdx)
     this.clavicleActivity = meanIdx(v, this.clavicleIdx)
     this.fdgActivity = meanIdx(v, this.fdgIdx)
     this.roundupActivity = meanIdx(v, this.roundupIdx)
@@ -703,6 +869,45 @@ function attachCandidate(w, a, opts) {
   }
   if (!b.channels) b.channels = unified
 
+  // 0. Unify endocrine ISN (4), PRW004/BiT (1), PRW075 (4), and IPC (16) inside
+  //    UnifiedLocalCircuit.v without modifying frozen endocrine/feeding.mjs.
+  const endo = a.endocrine
+  if (endo) {
+    unified.initEndocrine(endo)
+    endo.secrete = (fly, cut = {}, dt = 0.01) => {
+      const relax = (v, x, t) => v + (x - v) * -expm1(-dt / t)
+      const h = fly.h
+      const q = fly.digest
+      const release = fly.thermal ? 139 / fly.thermal.tempo : 0.51
+      const absorbed = q.stored * (1 - exp(-dt / release))
+      q.stored -= absorbed
+      const fluid = fly.thermal?.fluid
+      if (fluid) {
+        assimilate(fly, absorbed, 1 - exp(-dt / release), dt)
+        fly.protein = fly.reserves.proteinGut
+      }
+      q.crop *= exp(-dt / release)
+      q.foregut *= exp(-dt / 0.14)
+      fly.gut *= exp(-dt / 1.3)
+      if (!fluid) fly.protein *= exp(-dt / 3)
+      const available = fluid
+        ? 0.8 * fly.e + 0.2 * clip(fly.reserves.sugar / 0.05)
+        : fly.e - q.stored + (fly.thermal ? 0.28 * clip(q.stored / 0.02) : 0)
+      endo.glucose = relax(endo.glucose, clip((available - 0.36) * 2.2 + (0.85 * absorbed) / dt), 0.12)
+      const akh = clip((0.77 - available) * 2.4 - (1.05 * absorbed) / dt + 0.13 * fly.protein)
+      h.akh = relax(h.akh, cut.AKH ? 0 : akh, 0.31)
+      unified.stepEndocrine(fly, endo, { ...w.cut, ...cut }, dt)
+      endo.insulin = relax(endo.insulin, mean(endo.ipc), 0.13)
+      h.insulin = endo.insulin
+      endo.tdc = relax(endo.tdc, clip((available - 0.35) * 2.3 + (0.66 * absorbed) / dt), 0.18)
+      h.tyramine = relax(h.tyramine, cut.Tdc2 ? 0 : endo.tdc, 0.16)
+      h.dh31 = relax(h.dh31, clip(fly.protein * 2), fluid ? 120 : 0.2)
+      h.sp *= exp(-dt / (fly.thermal ? 86400 : 16))
+      h.satiety *= exp(-dt / (fly.thermal ? 1800 : 12))
+      h.load = relax(h.load, fly.fertile * clip((fly.e - 0.12) * 4), fly.thermal ? 3600 : 0.36)
+    }
+  }
+
   // 1. Replace binary aqueous with continuous hypo-osmotic ppk28 response on every food dish,
   //    AND keep realistic Raoult-law water activity (never zeroing juice humidity!).
   for (const dish of w.food) {
@@ -748,7 +953,9 @@ function attachCandidate(w, a, opts) {
     unified.stepForTick(w, a, s, cut, opts)
     origSense(s, { ...cut, hygro: true, hygroOpponent: true })
     const thermalAvoid = cut.heatBridge ? 0 : env.avoid
-    env.turn = tanh(155 * thermalAvoid + (cut.DNa02 || cut.disconnect ? 0 : unified.dna02Turn))
+    const cutBodySet = cut.bodyIds ? (cut.bodyIds instanceof Set ? cut.bodyIds : new Set(cut.bodyIds)) : null
+    const bothDNa02Cut = cut.DNa02 || cut.disconnect || (cutBodySet?.has(523769) && cutBodySet?.has(10360))
+    env.turn = tanh(155 * thermalAvoid + (bothDNa02Cut ? 0 : unified.dna02Turn))
     env.janu = 0
     env.sugarTurn = 0
     if (opts.scrambleLegacy) {

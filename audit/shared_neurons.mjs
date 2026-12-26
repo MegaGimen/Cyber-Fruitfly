@@ -11,7 +11,8 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { UnifiedLocalCircuit, UNIFIED_G } from '../thirst_circuit/candidate.mjs'
+import { CandidateRoom, UnifiedLocalCircuit, UNIFIED_G } from '../thirst_circuit/candidate.mjs'
+import { prepare } from '../integrated/scenes.mjs'
 import { uniform } from '../steering/field.mjs'
 
 function hashTrace(arr) {
@@ -53,18 +54,35 @@ function runHygro(cut = {}, hum = [80, 55], thirst = 0.9) {
 }
 
 export function runSharedNeuronsAudit({ quiet = false } = {}) {
-  // 1. Deduplication check
+  // 1. Deduplication check (DNa02/DNa03/DNa01 + ISN/BiT/PRW075/IPC each appear exactly once)
   const nodes = UNIFIED_G.nodes
   const uniqueIdx = new Set(nodes.map((n) => n.idx))
   const uniqueBids = new Set(nodes.map((n) => n.bodyId))
   const sharedCounts = {}
-  for (const bid of [523769, 10360, 519624, 10975, 10442, 10760]) {
+  const keyBids = [
+    523769, 10360, // DNa02
+    519624, 10975, // DNa03
+    10442, 10760,  // DNa01
+    131216, 179881, 524875, 184281026, // ISN (4)
+    555259, // PRW004 / BiT (1)
+  ]
+  for (const bid of keyBids) {
     sharedCounts[bid] = nodes.filter((n) => n.bodyId === bid).length
+  }
+  const endoCounts = {
+    ISN: UNIFIED_G.endocrineLocal.isn.length,
+    PRW004: UNIFIED_G.endocrineLocal.prwIn.length,
+    PRW075: UNIFIED_G.endocrineLocal.prw.length,
+    IPC: UNIFIED_G.endocrineLocal.ipc.length,
   }
   const zeroDuplicateBodyIds =
     uniqueIdx.size === nodes.length &&
     uniqueBids.size === nodes.length &&
-    Object.values(sharedCounts).every((cnt) => cnt === 1)
+    Object.values(sharedCounts).every((cnt) => cnt === 1) &&
+    endoCounts.ISN === 4 &&
+    endoCounts.PRW004 === 1 &&
+    endoCounts.PRW075 === 4 &&
+    endoCounts.IPC === 16
 
   // 2. Five-channel polarity via ONE shared DNa02
   const visL = runVisual({}, 1)
@@ -169,8 +187,147 @@ export function runSharedNeuronsAudit({ quiet = false } = {}) {
   const candSrc = readFileSync(new URL('../thirst_circuit/candidate.mjs', import.meta.url), 'utf8')
   const candCode = candSrc.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '')
   const hasLipSweetCutoff = /lipSweet\s*>\s*0\.5|s\.sweet\s*>\s*0\.5/.test(candCode)
+  const hasBitGateShortcut = /\bbitGate\b/.test(candCode)
   const jumpAtHalf = Math.abs(gateScan[3].turn - gateScan[2].turn)
   const noLipSweetCutoffGate = !hasLipSweetCutoff && jumpAtHalf < 1e-4
+
+  // 6. Endocrine-local SINGLE-STATE unity check (reproduces audit-77993f3/idtest.mjs on seed 319421)
+  const endoUnity = (() => {
+    const cfg = prepare('thirstSolo')
+    cfg.seed = 319421
+    const w = new CandidateRoom(cfg)
+    const a = w.flies[0]
+    const c = a.thirstCandidate.circuit
+    let maxBiTDiff = 0, maxSBiTDiff = 0, maxIsnDiff = 0, maxIpcDiff = 0
+    for (let i = 0; i < 600; i++) {
+      w.step()
+      maxBiTDiff = Math.max(maxBiTDiff, Math.abs(c.bitActivity - a.endocrine.prwIn[0]))
+      maxSBiTDiff = Math.max(maxSBiTDiff, Math.abs(c.bitActivity - (a.stimulus.biT ?? 0)))
+      const eIsn = a.endocrine.isn.reduce((s, x) => s + x, 0) / a.endocrine.isn.length
+      const eIpc = a.endocrine.ipc.reduce((s, x) => s + x, 0) / a.endocrine.ipc.length
+      maxIsnDiff = Math.max(maxIsnDiff, Math.abs(c.isnActivity - eIsn))
+      maxIpcDiff = Math.max(maxIpcDiff, Math.abs(c.ipcActivity - eIpc))
+    }
+    return { maxBiTDiff, maxSBiTDiff, maxIsnDiff, maxIpcDiff }
+  })()
+  const endocrineSingleStateUnity =
+    endoUnity.maxBiTDiff < 1e-12 &&
+    endoUnity.maxSBiTDiff < 1e-12 &&
+    endoUnity.maxIsnDiff < 1e-12 &&
+    endoUnity.maxIpcDiff < 1e-12
+
+  // 7. cut.bodyIds completeness on sensory & endocrine nodes (reproduces audit-77993f3/cut.mjs & unit.mjs)
+  const bodyIdsOf = (t) => nodes.filter((n) => n.type === t).map((n) => n.bodyId)
+  const lb3aIds = bodyIdsOf('LB3a')
+  const lgag2Ids = bodyIdsOf('LgAG2')
+  const isnIds = bodyIdsOf('ISN')
+  const ipcIds = bodyIdsOf('IPC')
+
+  const poolCutLB3a = (() => {
+    const w = new CandidateRoom(prepare('pool'), { cut: { bodyIds: lb3aIds } })
+    const a = w.flies[0]
+    const c = a.thirstCandidate.circuit
+    let peakLB = 0, peakMN9 = 0
+    for (let i = 0; i < 600; i++) {
+      w.step()
+      for (const id of c.lb3aIdx) if (c.v[id] > peakLB) peakLB = c.v[id]
+      if (c.mn9 > peakMN9) peakMN9 = c.mn9
+    }
+    return { count: lb3aIds.length, waterNL: +a.stats.waterNL.toFixed(6), peakLB, peakMN9 }
+  })()
+  const unitCutLgAG2 = (() => {
+    const r = runTaste({ bodyIds: lgag2Ids }, true, 0)
+    const c = new UnifiedLocalCircuit()
+    for (let i = 0; i < 60; i++) {
+      c.step({ tarsal: [0.8, 0, 0.8, 0, 0.8, 0], sweet: 0, humidity: [50, 50], thirst: 0 }, { akh: 0.9, tyramine: 0, insulin: 0.05 }, { brain: { alarm: 0 } }, { bodyIds: lgag2Ids }, 0.01)
+    }
+    let peakLg = 0
+    for (const id of [...c.lgag2LIdx, ...c.lgag2RIdx]) if (c.v[id] > peakLg) peakLg = c.v[id]
+    return { count: lgag2Ids.length, peakLg, turn: +r.turn.toFixed(6) }
+  })()
+  const endoCutProbe = (cut) => {
+    const cfg = prepare('thirstSolo')
+    cfg.seed = 319421
+    const w = new CandidateRoom(cfg, { cut })
+    for (let i = 0; i < 200; i++) w.step()
+    const a = w.flies[0]
+    const c = a.thirstCandidate.circuit
+    return {
+      localBiT: +c.bitActivity.toFixed(6),
+      endoBiT: +a.endocrine.prwIn[0].toFixed(6),
+      sBiT: +(a.stimulus.biT ?? 0).toFixed(6),
+      localISN: +c.isnActivity.toFixed(6),
+      endoISN: +(a.endocrine.isn.reduce((s, x) => s + x, 0) / a.endocrine.isn.length).toFixed(6),
+      insulin: +a.h.insulin.toFixed(6),
+      localIPC: +c.ipcActivity.toFixed(6),
+    }
+  }
+  const endoIntact = endoCutProbe({})
+  const endoCutBiT = endoCutProbe({ bodyIds: [555259] })
+  const endoCutIPC = endoCutProbe({ bodyIds: ipcIds })
+  const endoCutISN = (() => {
+    const cfg = prepare('hungrySolo')
+    const w = new CandidateRoom(cfg, { cut: { bodyIds: isnIds } })
+    for (let i = 0; i < 200; i++) w.step()
+    const a = w.flies[0], c = a.thirstCandidate.circuit
+    const wInt = new CandidateRoom(prepare('hungrySolo'))
+    for (let i = 0; i < 200; i++) wInt.step()
+    const aInt = wInt.flies[0], cInt = aInt.thirstCandidate.circuit
+    return {
+      intactISN: +cInt.isnActivity.toFixed(6),
+      intactBiT: +cInt.bitActivity.toFixed(6),
+      cutISN: +c.isnActivity.toFixed(6),
+      cutEndoISN: +(a.endocrine.isn.reduce((s, x) => s + x, 0) / a.endocrine.isn.length).toFixed(6),
+      cutBiT: +c.bitActivity.toFixed(6),
+    }
+  })()
+  const cutBodyIdsComplete =
+    poolCutLB3a.waterNL === 0 &&
+    poolCutLB3a.peakLB === 0 &&
+    poolCutLB3a.peakMN9 === 0 &&
+    unitCutLgAG2.peakLg === 0 &&
+    Math.abs(unitCutLgAG2.turn) < 1e-6 &&
+    endoCutBiT.localBiT === 0 &&
+    endoCutBiT.endoBiT === 0 &&
+    endoCutBiT.sBiT === 0 &&
+    endoCutBiT.insulin > endoIntact.insulin + 0.3 &&
+    endoCutIPC.localIPC === 0 &&
+    endoCutIPC.insulin < endoIntact.insulin - 0.3 &&
+    endoCutISN.cutISN === 0 &&
+    endoCutISN.cutEndoISN === 0 &&
+    endoCutISN.cutBiT > endoCutISN.intactBiT + 0.5
+
+  // 8. Smooth non-hard-zero modulation check (no bitGate shortcut; strictly positive sweet GRN gain)
+  const smoothModProbe = (() => {
+    const c50 = new UnifiedLocalCircuit()
+    const c99 = new UnifiedLocalCircuit()
+    const s = { tarsal: [1, 1, 1, 1, 1, 1], sweet: 1, humidity: [50, 50], thirst: 1 }
+    for (let i = 0; i < 60; i++) {
+      c50.step(s, { akh: 0, tyramine: 1, insulin: 0.5 }, { brain: { alarm: 0 } }, {}, 0.01)
+      c99.step(s, { akh: 0, tyramine: 1, insulin: 0.99 }, { brain: { alarm: 0 } }, {}, 0.01)
+    }
+    const peakLg = (c) => Math.max(...[...c.lgag2LIdx, ...c.lgag2RIdx].map((i) => c.v[i]))
+    return {
+      hasBitGateShortcut,
+      gainAtIns050: +c50.sugarTerminalGain.toFixed(6),
+      lgAtIns050: +peakLg(c50).toFixed(6),
+      mn9AtIns050: +c50.mn9.toFixed(6),
+      gainAtIns099: +c99.sugarTerminalGain.toFixed(6),
+      lgAtIns099: +peakLg(c99).toFixed(6),
+    }
+  })()
+  const noHardZeroModulation =
+    !hasBitGateShortcut &&
+    smoothModProbe.gainAtIns050 > 0.03 &&
+    smoothModProbe.lgAtIns050 > 0.03 &&
+    smoothModProbe.gainAtIns099 > 0.03 &&
+    smoothModProbe.lgAtIns099 > 0.03
+
+  // Honest cross-module overlap inventory (survival3-sealed motor/periphery.mjs remains untouched)
+  const knownFrozenOverlap = {
+    peripheryMjsSealedInSurvival3: true,
+    note: 'motor/periphery.mjs retains sealed thermal TRN_VP2/3a -> dNa02 and LAL073 -> dNa03/dNg13 arrays (hygro disabled via hygro:true, hygroOpponent:true) to keep survival3/report.mjs --complete --check EXIT 0.',
+  }
 
   const checks = {
     zeroDuplicateBodyIds,
@@ -178,20 +335,23 @@ export function runSharedNeuronsAudit({ quiet = false } = {}) {
     unilateralDNa02BlockAffectsAllThree,
     multimodalConflictSingleDNa02,
     noLipSweetCutoffGate,
+    endocrineSingleStateUnity,
+    cutBodyIdsComplete,
+    noHardZeroModulation,
   }
   const allPassed = Object.values(checks).every(Boolean)
   if (!quiet) {
-    console.log('[shared] nodeCount=', nodes.length, 'sharedCounts=', JSON.stringify(sharedCounts))
-    console.log('[shared] channels=', JSON.stringify(channels))
-    console.log('[shared] unilateralBlock=', JSON.stringify(unilateralBlock))
-    console.log('[shared] conflictMoistVis=', JSON.stringify(conflictMoistVis))
-    console.log('[shared] conflictMoistSugar=', JSON.stringify(conflictMoistSugar))
-    console.log('[shared] gateScan=', JSON.stringify(gateScan), 'jumpAtHalf=', jumpAtHalf.toExponential(2), 'hasCutoff=', hasLipSweetCutoff)
+    console.log('[shared] nodeCount=', nodes.length, 'endoCounts=', JSON.stringify(endoCounts))
+    console.log('[shared] endoUnity=', JSON.stringify(endoUnity))
+    console.log('[shared] poolCutLB3a=', JSON.stringify(poolCutLB3a), 'unitCutLgAG2=', JSON.stringify(unitCutLgAG2))
+    console.log('[shared] endoIntact=', JSON.stringify(endoIntact), 'endoCutBiT=', JSON.stringify(endoCutBiT), 'endoCutIPC=', JSON.stringify(endoCutIPC), 'endoCutISN=', JSON.stringify(endoCutISN))
+    console.log('[shared] smoothModProbe=', JSON.stringify(smoothModProbe))
     console.log('[shared] checks=', JSON.stringify(checks))
   }
   return {
     nodeCount: nodes.length,
     sharedCounts,
+    endoCounts,
     channels,
     unilateralBlock,
     conflictMoistVis,
@@ -199,6 +359,15 @@ export function runSharedNeuronsAudit({ quiet = false } = {}) {
     gateScan,
     jumpAtHalf,
     hasLipSweetCutoff,
+    endoUnity,
+    poolCutLB3a,
+    unitCutLgAG2,
+    endoIntact,
+    endoCutBiT,
+    endoCutIPC,
+    endoCutISN,
+    smoothModProbe,
+    knownFrozenOverlap,
     checks,
     allPassed,
   }

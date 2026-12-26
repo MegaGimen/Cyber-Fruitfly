@@ -11,14 +11,19 @@ import { prepare } from '../integrated/scenes.mjs'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 
-export const DEFAULT_HOLDOUT_SEEDS = [
-  701003, 719207, 737411, 755617, 773827, 792031, 810239, 828449, 846653, 864859,
-]
+export const COHORTS = {
+  reg3d0da75: [301037, 319421, 337807, 356197, 374591, 392989, 411383, 429791, 448201, 466607],
+  phase7: [701003, 719207, 737411, 755617, 773827, 792031, 810239, 828449, 846653, 864859],
+  phase8: [901009, 912347, 923459, 934561, 945673, 956789, 967891, 978913, 989123, 998877],
+}
+export const DEFAULT_HOLDOUT_SEEDS = COHORTS.phase8
+const cohortIdx = process.argv.indexOf('--cohort')
+const cohortName = cohortIdx >= 0 && process.argv[cohortIdx + 1] ? process.argv[cohortIdx + 1] : 'phase8'
 const seedsIdx = process.argv.indexOf('--seeds')
 export const HOLDOUT_SEEDS =
   seedsIdx >= 0 && process.argv[seedsIdx + 1]
     ? process.argv[seedsIdx + 1].split(',').map(Number).filter(Number.isFinite)
-    : DEFAULT_HOLDOUT_SEEDS
+    : (COHORTS[cohortName] ?? DEFAULT_HOLDOUT_SEEDS)
 
 function runThirstTrial(Room, variant, seed, { steps = 6000, mirror = false, sucroseMM = null, energy = null, water = null } = {}) {
   const cfg = prepare('thirstSolo')
@@ -220,6 +225,7 @@ for (const energy of [0.25, 0.58, 0.89]) {
 const report = {
   gitHead,
   gitDirty,
+  cohort: seedsIdx >= 0 ? 'custom' : cohortName,
   candidateSha256,
   circuitSha256,
   timestamp: new Date().toISOString(),
