@@ -12,6 +12,7 @@ import { runZeroSugar } from './zero_sugar.mjs'
 import { runRegression } from './regression.mjs'
 import { runMatched } from './matched.mjs'
 import { runHoldoutIntegrity } from './holdout_integrity.mjs'
+import { runLocoFlightSleep } from './loco_flight_sleep.mjs'
 
 const args = process.argv.slice(2)
 const record = args.includes('--record')
@@ -48,6 +49,7 @@ runSection('bypass', () => runBypass())
 runSection('zero_sugar', () => runZeroSugar())
 runSection('regression', () => runRegression())
 runSection('holdout_integrity', () => runHoldoutIntegrity())
+runSection('loco_flight_sleep', () => runLocoFlightSleep())
 if (!quick) {
   runSection('matched', () => runMatched())
 }

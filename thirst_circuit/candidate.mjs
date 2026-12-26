@@ -83,6 +83,7 @@ function buildUnifiedGraph(spec) {
   const incoming = Array.from({ length: n }, () => [])
   const thermIncoming = Array.from({ length: n }, () => [])
   const lalIncoming = Array.from({ length: n }, () => [])
+  const locoIncoming = Array.from({ length: n }, () => [])
   const inSum = new Float64Array(n)
   const coreMask = new Uint8Array(n)
   const thermRecMask = new Uint8Array(n)
@@ -94,6 +95,11 @@ function buildUnifiedGraph(spec) {
   const lalSlot = new Int8Array(n).fill(-1)
   const dna03Mask = new Uint8Array(n)
   const dng13Mask = new Uint8Array(n)
+  const pfl2Mask = new Uint8Array(n)
+  const gng458Mask = new Uint8Array(n)
+  const dng100Mask = new Uint8Array(n)
+  const gng588Mask = new Uint8Array(n)
+  const sleepMask = new Uint8Array(n)
 
   for (let i = 0; i < n; i++) {
     const nd = spec.nodes[i]
@@ -108,9 +114,12 @@ function buildUnifiedGraph(spec) {
     ) {
       coreMask[i] = 1
     }
+    if (nd.type === 'GNG588') gng588Mask[i] = 1
   }
   const tl = spec.thermalLocal
   const pl = spec.premotorLocal
+  const ll = spec.locoLocal
+  const sl = spec.sleepLocal
   for (let j = 0; j < tl.receptors.length; j++) {
     const ni = tl.receptors[j]
     const t = spec.nodes[ni].type
@@ -129,6 +138,16 @@ function buildUnifiedGraph(spec) {
   }
   for (const ni of pl.dna03) dna03Mask[ni] = 1
   for (const ni of pl.dng13) dng13Mask[ni] = 1
+  if (ll) {
+    for (const ni of ll.pfl2) pfl2Mask[ni] = 1
+    for (const ni of ll.gng458) gng458Mask[ni] = 1
+    for (const ni of ll.dng100) dng100Mask[ni] = 1
+  }
+  if (sl) {
+    for (const ni of sl.er5) sleepMask[ni] = 1
+    for (const ni of sl.exr) sleepMask[ni] = 1
+    for (const ni of sl.epg) sleepMask[ni] = 1
+  }
 
   const edgeCount = spec.edges.length
   for (let k = 0; k < edgeCount; k++) {
@@ -148,6 +167,15 @@ function buildUnifiedGraph(spec) {
     }
     if (lalMask[src] && (dna03Mask[dst] || dng13Mask[dst])) {
       lalIncoming[dst].push([src, w * sign])
+    }
+    // Real MaleCNS walking/halting/steering-brake edges (PFL2->LAL073, GNG588->GNG458, GNG458->DNg100, LAL073->DNg100)
+    if (
+      (pfl2Mask[src] && lalMask[dst]) ||
+      (gng588Mask[src] && gng458Mask[dst]) ||
+      (gng458Mask[src] && dng100Mask[dst]) ||
+      (lalMask[src] && dng100Mask[dst])
+    ) {
+      locoIncoming[dst].push([src, w * sign])
     }
   }
   // Flat CSR arrays for fast stepping when un-lesioned
@@ -178,6 +206,7 @@ function buildUnifiedGraph(spec) {
     incoming,
     thermIncoming,
     lalIncoming,
+    locoIncoming,
     thermRecMask,
     thermRecCh,
     thermPnMask,
@@ -187,6 +216,10 @@ function buildUnifiedGraph(spec) {
     lalSlot,
     dna03Mask,
     dng13Mask,
+    pfl2Mask,
+    gng458Mask,
+    dng100Mask,
+    sleepMask,
     inSum,
     rowPtr,
     srcIdx,
@@ -214,6 +247,21 @@ function buildUnifiedGraph(spec) {
       dna03: Int32Array.from(spec.premotorLocal.dna03),
       dng13: Int32Array.from(spec.premotorLocal.dng13),
     },
+    locoLocal: ll
+      ? {
+          pfl2: Int32Array.from(ll.pfl2),
+          lal: Int32Array.from(ll.lal),
+          gng458: Int32Array.from(ll.gng458),
+          dng100: Int32Array.from(ll.dng100),
+        }
+      : { pfl2: new Int32Array(), lal: new Int32Array(), gng458: new Int32Array(), dng100: new Int32Array() },
+    sleepLocal: sl
+      ? {
+          er5: Int32Array.from(sl.er5),
+          exr: Int32Array.from(sl.exr),
+          epg: Int32Array.from(sl.epg),
+        }
+      : { er5: new Int32Array(), exr: new Int32Array(), epg: new Int32Array() },
     peripheryEdges: spec.peripheryEdges,
   }
 }
@@ -238,6 +286,10 @@ const KIND_SENS_THERM = 11
 const KIND_SENS_LAL = 12
 const KIND_THERM_PN = 13
 const KIND_THERM_BR = 14
+const KIND_LOCO_PFL2 = 15
+const KIND_LOCO_GNG458 = 16
+const KIND_LOCO_DNG100 = 17
+const KIND_SLEEP_RING = 18
 
 const CENTRAL_TONIC_TYPES = new Set([
   'DNa02',
@@ -277,7 +329,19 @@ const NODE_MOD_MASK = new Uint8Array(UNIFIED_G.n) // 1=oral, 2=hygro, 4=vis_proj
       NODE_TAU_SEC[i] = 0.005
     } else if (UNIFIED_G.lalMask[i]) {
       NODE_KIND[i] = KIND_SENS_LAL
-      NODE_TAU_SEC[i] = 0.005
+      NODE_TAU_SEC[i] = 0.008
+    } else if (UNIFIED_G.pfl2Mask[i]) {
+      NODE_KIND[i] = KIND_LOCO_PFL2
+      NODE_TAU_SEC[i] = 0.015
+    } else if (UNIFIED_G.gng458Mask[i]) {
+      NODE_KIND[i] = KIND_LOCO_GNG458
+      NODE_TAU_SEC[i] = 0.018
+    } else if (UNIFIED_G.dng100Mask[i]) {
+      NODE_KIND[i] = KIND_LOCO_DNG100
+      NODE_TAU_SEC[i] = 0.025
+    } else if (UNIFIED_G.sleepMask[i]) {
+      NODE_KIND[i] = KIND_SLEEP_RING
+      NODE_TAU_SEC[i] = 0.05
     } else if (!isCoreActive && UNIFIED_G.thermPnMask[i]) {
       NODE_KIND[i] = KIND_THERM_PN
       NODE_TAU_SEC[i] = 0.006
@@ -339,7 +403,7 @@ const AFFERENT_TYPES = new Set([
   'LC33',
   'LLPC1',
 ])
-const EFFERENT_TYPES = new Set(['MN9', 'MN4a', 'MN4b', 'MN6', 'MN7', 'DNa02', 'DNa01', 'DNg13', 'DNa03'])
+const EFFERENT_TYPES = new Set(['MN9', 'MN4a', 'MN4b', 'MN6', 'MN7', 'DNa02', 'DNa01', 'DNg13', 'DNa03', 'DNg100', 'GNG458'])
 
 const DEFAULT_DT_SUB = 0.01 / 4
 const DEFAULT_ALPHAS = new Float64Array(UNIFIED_G.n)
@@ -382,6 +446,28 @@ export class UnifiedLocalCircuit {
     this.dng13L = this.g.byBodyId.get(11074)
     this.dng13R = this.g.byBodyId.get(512006)
     this.dng13 = [0, 0]
+
+    // Unified Phase 11 locomotion / halting / sleep-ring state (inside `this.v`)
+    this.pfl2Idx = this.g.locoLocal.pfl2
+    this.lalIdx = this.g.locoLocal.lal
+    this.gng458Idx = this.g.locoLocal.gng458
+    this.dng100Idx = this.g.locoLocal.dng100
+    this.er5Idx = this.g.sleepLocal.er5
+    this.exrIdx = this.g.sleepLocal.exr
+    this.epgIdx = this.g.sleepLocal.epg
+    this.pfl2 = 0
+    this.lalOut = [0, 0]
+    this.gng458 = 0
+    this.dng100 = 0.55
+    this.sleepRest = 0
+    this.sleepManaged = false
+    this.locoDrive = {
+      arousal: 0.55,
+      arrest: 0,
+      pfl2Drive: 0,
+      wake: 1,
+      sleepDepth: 0,
+    }
 
     // Tick guard so stepForTick runs EXACTLY ONCE per 10 ms simulation step
     this.lastMs = -1
@@ -594,6 +680,43 @@ export class UnifiedLocalCircuit {
       this.dna03[j] = cut.DNa03 || cutBodySet?.has(this.g.nodes[d03Idx[j]].bodyId) ? 0 : this.v[d03Idx[j]]
       this.dng13[j] = cut.DNg13 || cutBodySet?.has(this.g.nodes[d13Idx[j]].bodyId) ? 0 : this.v[d13Idx[j]]
     }
+  }
+
+  // Synchronize slow-timescale ER5 (21), ExR1 (4), EPG (46) ellipsoid-body sleep ring
+  // into the ONE shared state vector `this.v`, respecting ER5/ExR1/EPG/bodyId cuts.
+  syncSleepRing(sleep, cut = {}) {
+    if (!sleep) {
+      this.sleepManaged = false
+      this.sleepRest = 0
+      return
+    }
+    this.sleepManaged = true
+    const { v, vMean, g } = this
+    const cutBodySet = cut.bodyIds ? (cut.bodyIds instanceof Set ? cut.bodyIds : new Set(cut.bodyIds)) : null
+    const nEr5 = min(this.er5Idx.length, sleep.er5.length)
+    for (let k = 0; k < nEr5; k++) {
+      const ni = this.er5Idx[k]
+      const val = cut.ER5 || cutBodySet?.has(g.nodes[ni].bodyId) ? 0 : clip(sleep.er5[k])
+      v[ni] = vMean[ni] = val
+    }
+    const nExr = min(this.exrIdx.length, sleep.exr.length)
+    for (let k = 0; k < nExr; k++) {
+      const ni = this.exrIdx[k]
+      const val = cut.ExR1 || cutBodySet?.has(g.nodes[ni].bodyId) ? 0 : clip(sleep.exr[k])
+      v[ni] = vMean[ni] = val
+    }
+    const nEpg = min(this.epgIdx.length, sleep.epg.length)
+    for (let k = 0; k < nEpg; k++) {
+      const ni = this.epgIdx[k]
+      const val = cut.EPG || cut.sleepEPG || cutBodySet?.has(g.nodes[ni].bodyId) ? 0 : clip(sleep.epg[k])
+      v[ni] = vMean[ni] = val
+    }
+    const er5Mean = meanIdx(v, this.er5Idx)
+    const epgMean = meanIdx(v, this.epgIdx)
+    const wake = cut.ER5 ? 1 : clip(sleep.wake ?? 1)
+    const depth = cut.ER5 ? 0 : clip(sleep.depth ?? 0)
+    const ringSleep = clip(0.55 * depth + 0.45 * (1 - wake) + 0.25 * epgMean * max(0, 1 - wake))
+    this.sleepRest = cut.ER5 || er5Mean === 0 ? 0 : ringSleep
   }
 
   readRetina(eye, dt) {
@@ -835,7 +958,17 @@ export class UnifiedLocalCircuit {
       const plLal = g.premotorLocal.lal
       for (let j = 0; j < plLal.length; j++) {
         const ni = plLal[j]
-        nextArr[ni] = cut.LAL073 || isBlocked(ni) ? 0 : lalIn[j]
+        if (cut.LAL073 || isBlocked(ni)) {
+          nextArr[ni] = 0
+          continue
+        }
+        let pflCur = 0
+        const lInc = g.locoIncoming[ni]
+        for (let k = 0; k < lInc.length; k++) pflCur += stateArr[lInc[k][0]] * lInc[k][1]
+        // Real MaleCNS PFL2 -> LAL073 (24 edges, +1190 total weight).
+        // lalIn[j] is zero during live arena ticks (only used by explicit setLalDrive unit tests).
+        const pflDrive = cut.PFL2 ? 0 : max(0, tanh(pflCur / 440))
+        nextArr[ni] = clip(max(pflDrive, lalIn[j]))
       }
       const visProj = g.visualProjLocal
       for (let slot = 0; slot < VIS_PROJ_N; slot++) {
@@ -851,7 +984,19 @@ export class UnifiedLocalCircuit {
       }
 
       // Single unified graph update loop (zero duplicate neurons, zero re-normalization on lesion)
-      const { rowPtr, srcIdx, edgeW, inSum, incoming, thermIncoming, lalIncoming, nodes, thermPnMask, thermBrMask } = g
+      const {
+        rowPtr,
+        srcIdx,
+        edgeW,
+        inSum,
+        incoming,
+        thermIncoming,
+        lalIncoming,
+        locoIncoming,
+        nodes,
+        thermPnMask,
+        thermBrMask,
+      } = g
       for (let i = 0; i < g.n; i++) {
         const kind = NODE_KIND[i]
         if (
@@ -864,6 +1009,41 @@ export class UnifiedLocalCircuit {
         const nd = nodes[i]
         if (isCutNode(i, nd, isMainState)) {
           nextArr[i] = 0
+          continue
+        }
+        if (kind === KIND_LOCO_PFL2) {
+          nextArr[i] = cut.PFL2 || isBlocked(i) ? 0 : clip(this.locoDrive.pfl2Drive)
+          continue
+        }
+        if (kind === KIND_LOCO_GNG458) {
+          if (cut.GNG458 || cut.halt || isBlocked(i)) {
+            nextArr[i] = 0
+            continue
+          }
+          let gCur = 0
+          const lInc = locoIncoming[i]
+          for (let k = 0; k < lInc.length; k++) gCur += stateArr[lInc[k][0]] * lInc[k][1]
+          // Real MaleCNS GNG588 (Fdg) -> GNG458 (3 edges, +185) + physiological arrest inputs
+          const fdgSyn = max(0, tanh(gCur / 160))
+          nextArr[i] = clip(max(0.75 * fdgSyn, this.locoDrive.arrest))
+          continue
+        }
+        if (kind === KIND_LOCO_DNG100) {
+          if (cut.DNg100 || cut.walk || isBlocked(i)) {
+            nextArr[i] = 0
+            continue
+          }
+          let dCur = 0
+          const lInc = locoIncoming[i]
+          for (let k = 0; k < lInc.length; k++) dCur += stateArr[lInc[k][0]] * lInc[k][1]
+          // Real MaleCNS inhibition: GNG458 -> DNg100 (-2070), LAL073 -> DNg100 (-61)
+          const synInh = dCur / 1200
+          const wakeFactor = this.sleepManaged ? max(0, 1 - this.sleepRest) : 1
+          nextArr[i] = max(0, tanh((this.locoDrive.arousal + synInh) * wakeFactor))
+          continue
+        }
+        if (kind === KIND_SLEEP_RING) {
+          nextArr[i] = this.sleepManaged ? stateArr[i] : 0
           continue
         }
         // Thermal-only PN & bridge nodes: symmetric bodyId lesion + fixed physiological conductance.
@@ -1034,6 +1214,13 @@ export class UnifiedLocalCircuit {
     this.mn4 = clip(0.5 * (meanIdx(v, this.mn4aIdx) + meanIdx(v, this.mn4bIdx)))
     this.labL = meanIdx(v, this.labLIdx)
     this.labR = meanIdx(v, this.labRIdx)
+
+    // Phase 11 locomotion / halting readouts
+    this.pfl2 = meanIdx(v, this.pfl2Idx)
+    this.lalOut[0] = this.lalIdx.length ? v[this.lalIdx[0]] : 0
+    this.lalOut[1] = this.lalIdx.length > 1 ? v[this.lalIdx[1]] : this.lalOut[0]
+    this.gng458 = cut.GNG458 || cut.halt ? 0 : meanIdx(v, this.gng458Idx)
+    this.dng100 = cut.DNg100 || cut.walk ? 0 : meanIdx(v, this.dng100Idx)
     return this.mn9
   }
 
@@ -1234,20 +1421,74 @@ export function installFlyHooks(w, a) {
   }
 
   env.premotor = (brain, s, cut = {}) => {
+    const mergedCut = { ...w.cut, ...cut }
     env.janu = 0
+    unified.syncSleepRing(a.sleep, mergedCut)
+    const physArrest = clip(
+      max(
+        unified.sleepRest,
+        brain.contact,
+        brain.grooming,
+        brain.ovi,
+        brain.pressure,
+        brain.halt,
+        s.waterLips && !mergedCut.perBrake ? brain.mouth.pump : 0,
+      ),
+    )
+    unified.locoDrive.arousal = clip((0.52 + 0.16 * brain.akhr + 0.08 * brain.spontaneous) * (env.vigor ?? 1))
+    unified.locoDrive.arrest = physArrest
+    unified.locoDrive.pfl2Drive = clip(
+      0.12 + 0.50 * abs(brain.steer) + 0.40 * env.offset + 0.25 * (brain.compass?.confidence ?? 0),
+    )
+    unified.locoDrive.wake = mergedCut.ER5 ? 1 : clip(a.sleep?.wake ?? 1)
+    unified.locoDrive.sleepDepth = mergedCut.ER5 ? 0 : clip(a.sleep?.depth ?? 0)
+
     if (iState) {
       env.brake = tc.baseBrake ?? env.brake
       protoPremotor.call(env, brain, s, cut)
-      tc.baseBrake = env.brake
+      tc.baseBrake = clip(unified.gng458)
       env.brake = clip(tc.baseBrake + (1 - tc.baseBrake) * iState.vision.slowing * s.foot)
     } else {
       protoPremotor.call(env, brain, s, cut)
+      env.brake = clip(unified.gng458)
     }
-    unified.setLalDrive(env.lal, { ...w.cut, ...cut })
-    env.inner[0] = unified.dna03[0]
-    env.inner[1] = unified.dna03[1]
-    env.outer[0] = unified.dng13[0]
-    env.outer[1] = unified.dng13[1]
+    // Do NOT copy protoPremotor's old env.lal (which included janu+food+goal+olf^2) into LAL073.
+    // LAL073 is driven strictly by real PFL2 -> LAL073 inside UnifiedLocalCircuit.v.
+    unified.lalDrive.fill(0)
+    const pl = unified.g.premotorLocal
+    const cutBodySet = mergedCut.bodyIds
+      ? mergedCut.bodyIds instanceof Set
+        ? mergedCut.bodyIds
+        : new Set(mergedCut.bodyIds)
+      : null
+    for (let j = 0; j < 2; j++) {
+      env.inner[j] =
+        mergedCut.DNa03 || cutBodySet?.has(unified.g.nodes[pl.dna03[j]].bodyId) ? 0 : unified.v[pl.dna03[j]]
+      env.outer[j] =
+        mergedCut.DNg13 || cutBodySet?.has(unified.g.nodes[pl.dng13[j]].bodyId) ? 0 : unified.v[pl.dng13[j]]
+    }
+    // Mirror single authoritative Phase 11 locomotion/halting readouts to Float64Array environment buffers
+    env.lal[0] = unified.lalOut[0]
+    env.lal[1] = unified.lalOut[1]
+    for (let j = 0; j < env.halt.length; j++) {
+      env.halt[j] =
+        mergedCut.GNG458 || mergedCut.halt
+          ? 0
+          : j < unified.gng458Idx.length
+            ? unified.v[unified.gng458Idx[j]]
+            : unified.gng458
+    }
+    for (let j = 0; j < env.speed.length; j++) {
+      env.speed[j] =
+        mergedCut.DNg100 || mergedCut.walk
+          ? 0
+          : j < unified.dng100Idx.length
+            ? unified.v[unified.dng100Idx[j]]
+            : unified.dng100
+    }
+    // Replace artificial rest/brake gates with unified sleep-ring & GNG458 circuit outputs
+    brain.rest = unified.sleepRest
+    brain.brake = clip(max(unified.gng458, unified.sleepRest, brain.pressure, brain.ovi))
     // Inhibitory LAL073 modulation relative to resting tonic baseline (vRest = tanh(0.22)).
     const dOuter = 0.5 * (min(0, env.outer[0] - V_REST_TONIC) + min(0, env.outer[1] - V_REST_TONIC))
     const dInner = 0.5 * (min(0, env.inner[0] - V_REST_TONIC) + min(0, env.inner[1] - V_REST_TONIC))
@@ -1262,6 +1503,55 @@ export function installFlyHooks(w, a) {
     if (opts.scrambleLegacy) {
       env.janu = 0.9999
       if (env.moisture) env.moisture.contrast = -0.9999
+    }
+  }
+
+  if (env.flight) {
+    env.flight.afferents = (fb, fs, fcut = {}) => {
+      const mergedCut = { ...w.cut, ...fcut }
+      const savedJanu = env.janu
+      const savedFood = fb.food
+      const savedLal0 = env.lal[0]
+      const savedLal1 = env.lal[1]
+      const savedHalt = Float64Array.from(env.halt)
+      env.janu = 0
+      fb.food = 0
+      env.lal[0] = unified.lalOut[0]
+      env.lal[1] = unified.lalOut[1]
+      for (let j = 0; j < env.halt.length; j++) {
+        env.halt[j] =
+          mergedCut.GNG458 || mergedCut.halt
+            ? 0
+            : j < unified.gng458Idx.length
+              ? unified.v[unified.gng458Idx[j]]
+              : unified.gng458
+      }
+      try {
+        return Object.getPrototypeOf(env.flight).afferents.call(env.flight, fb, fs, fcut)
+      } finally {
+        env.janu = savedJanu
+        fb.food = savedFood
+        env.lal[0] = savedLal0
+        env.lal[1] = savedLal1
+        env.halt.set(savedHalt)
+      }
+    }
+  }
+
+  b.wings.recruit = (fb, fs, fcut = {}) => {
+    const mergedCut = { ...w.cut, ...fcut }
+    const wakeFactor = mergedCut.ER5 ? 1 : max(0, 1 - unified.sleepRest)
+    fb.advance = mergedCut.walk || mergedCut.DNg100 ? 0 : clip(unified.dng100 * wakeFactor + fb.alarm)
+    fb.landing = clip(fb.contact + unified.gng458 + (env?.landing ?? 0) + 0.6 * b.wings.reach)
+    const savedGoal = fb.goal
+    const savedFood = fb.food
+    fb.goal = 0
+    fb.food = 0
+    try {
+      return Object.getPrototypeOf(b.wings).recruit.call(b.wings, fb, fs, fcut)
+    } finally {
+      fb.goal = savedGoal
+      fb.food = savedFood
     }
   }
 
@@ -1284,6 +1574,8 @@ export function detachCandidateHooks(w) {
     if (b && Object.hasOwn(b, 'oral')) delete b.oral
     if (b?.environment && Object.hasOwn(b.environment, 'sense')) delete b.environment.sense
     if (b?.environment && Object.hasOwn(b.environment, 'premotor')) delete b.environment.premotor
+    if (b?.environment?.flight && Object.hasOwn(b.environment.flight, 'afferents')) delete b.environment.flight.afferents
+    if (b?.wings && Object.hasOwn(b.wings, 'recruit')) delete b.wings.recruit
     if (b?.wings && Object.hasOwn(b.wings, 'afferents')) delete b.wings.afferents
   }
 }
@@ -1355,12 +1647,18 @@ export class CandidateRoom extends IntegratedRoom {
       }
     }
     this.candidateOptions = options
+    this._dynamicSpawns = []
+    this._inConstructor = true
     if (options.cut) Object.assign(this.cut, options.cut)
     for (const a of this.flies) attachCandidate(this, a, options)
+    this._inConstructor = false
   }
   emerge(initial) {
     const a = super.emerge(initial)
-    if (this.candidateOptions) attachCandidate(this, a, this.candidateOptions)
+    if (this.candidateOptions) {
+      if (!this._inConstructor) this._dynamicSpawns.push(structuredClone(initial))
+      attachCandidate(this, a, this.candidateOptions)
+    }
     return a
   }
 }

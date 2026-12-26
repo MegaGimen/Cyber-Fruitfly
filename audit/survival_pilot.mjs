@@ -1,19 +1,19 @@
 // Reproducible continuous autonomous survival pilot & checkpointed multi-hour runner
-// for CandidateRoom (unified 729-node MaleCNS circuit) on survival3/layout.mjs scenes.
+// for CandidateRoom (unified MaleCNS circuit) on survival3/layout.mjs scenes.
 //
 // Usage examples:
 //   # Default 15-min matched controls (normal, noFood, noWater)
-//   CYBER_CNS_MMAP=1 node --expose-gc --max-old-space-size=512 audit/survival_pilot.mjs --quick --out results/audit/phase10_survival_15m.json
+//   CYBER_CNS_MMAP=1 node --expose-gc --max-old-space-size=512 audit/survival_pilot.mjs --quick --out results/audit/phase11_survival_15m.json
 //   # Reproducible 15-min multi-need foraging state (e=0.34, water=0.62)
-//   CYBER_CNS_MMAP=1 node --expose-gc --max-old-space-size=512 audit/survival_pilot.mjs --foraging --hours 0.25 --out results/audit/phase10_survival_foraging15m.json
-//   # Checkpointed multi-hour run crossing dusk (12h) & scheduled events (auto-resumes if checkpoint exists)
-//   CYBER_CNS_MMAP=1 node --expose-gc --max-old-space-size=512 audit/survival_pilot.mjs --mode normal --hours 15 --checkpoint-dir /tmp/cyber-phase10-ckpt --checkpoint-interval-hours 1 --out results/audit/phase10_survival_long_normal.json
+//   CYBER_CNS_MMAP=1 node --expose-gc --max-old-space-size=512 audit/survival_pilot.mjs --foraging --hours 0.25 --out results/audit/phase11_survival_foraging15m.json
+//   # Explicit cross-process resume with extendable milestones (never resets individual!)
+//   CYBER_CNS_MMAP=1 node --expose-gc --max-old-space-size=256 audit/survival_pilot.mjs --mode normal --resume /tmp/cyber-longrun-b11a2ca/normal_work --checkpoint-dir /tmp/cyber-longrun-b11a2ca/normal_work --milestones 6,15,24,48 --out /tmp/cyber-longrun-b11a2ca/b11a2ca_normal.json
 //
 // Never modifies results/survival3/ or habitat/world.mjs.
 import '../unified/native_node.mjs'
 import { execSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { scene } from '../survival3/layout.mjs'
 import { CandidateRoom } from '../thirst_circuit/candidate.mjs'
@@ -29,12 +29,24 @@ const quickOnly = args.includes('--quick')
 const foraging = args.includes('--foraging')
 const modeArg = flagVal('--mode', 'all')
 const hoursArg = flagVal('--hours')
-const hours = hoursArg !== null ? Number(hoursArg) : quickOnly ? 0.25 : 0.25
+const milestonesArg = flagVal('--milestones')
+const milestones = milestonesArg
+  ? milestonesArg.split(',').map(Number).filter((x) => Number.isFinite(x) && x > 0).sort((a, b) => a - b)
+  : []
+const hours =
+  hoursArg !== null
+    ? Number(hoursArg)
+    : milestones.length
+      ? milestones[milestones.length - 1]
+      : quickOnly
+        ? 0.25
+        : 0.25
 const initEnergyArg = flagVal('--init-energy')
 const initWaterArg = flagVal('--init-water')
 const initEnergy = initEnergyArg !== null ? Number(initEnergyArg) : foraging ? 0.34 : null
 const initWater = initWaterArg !== null ? Number(initWaterArg) : foraging ? 0.62 : null
 const ckptDir = flagVal('--checkpoint-dir')
+const resumePath = flagVal('--resume')
 const ckptIntervalHours = Number(flagVal('--checkpoint-interval-hours', '1'))
 
 if (!Number.isFinite(hours) || hours <= 0) throw Error(`invalid --hours=${hoursArg}`)
@@ -45,6 +57,10 @@ const modes =
     ? ['normal', 'noFood', 'noWater']
     : modeArg.split(',').map((s) => s.trim()).filter(Boolean)
 
+if (resumePath && modes.length !== 1) {
+  throw Error(`--resume requires exactly one --mode (got: ${modes.join(',')})`)
+}
+
 let gitHead = 'unknown'
 let gitDirty = null
 try {
@@ -54,12 +70,22 @@ try {
   }).trim()
   gitDirty = st.length > 0
 } catch {}
-const candidateSha256 = createHash('sha256')
-  .update(readFileSync(new URL('../thirst_circuit/candidate.mjs', import.meta.url)))
-  .digest('hex')
-const circuitSha256 = createHash('sha256')
-  .update(readFileSync(new URL('../thirst_circuit/circuit.json', import.meta.url)))
-  .digest('hex')
+
+const fileSha = (rel) =>
+  createHash('sha256')
+    .update(readFileSync(new URL(rel, import.meta.url)))
+    .digest('hex')
+
+const candidateSha256 = fileSha('../thirst_circuit/candidate.mjs')
+const checkpointSha256 = fileSha('../thirst_circuit/checkpoint.mjs')
+const circuitSha256 = fileSha('../thirst_circuit/circuit.json')
+const worldSha256 = fileSha('../unified/world.mjs')
+
+// Known frozen b11a2ca legacy v1 checkpoint compatibility record (Phase 10 2.00 h archive).
+const LEGACY_B11A2CA = {
+  tag: 'b42bb0bcd7fd4311',
+  gitHead: 'b11a2ca',
+}
 
 function atomicWrite(path, data) {
   const tmp = `${path}.${process.pid}.part`
@@ -74,12 +100,109 @@ function makeCfg(mode) {
   return cfg
 }
 
-function runTrial({ label, mode, hours: targetHours }) {
-  const cfg = makeCfg(mode)
-  const tag = createHash('sha256')
-    .update(JSON.stringify({ gitHead, candidateSha256, mode, initEnergy, initWater }))
+// Version-stable compatibility tag: excludes gitHead (doc commits) and target --hours!
+function makeCompatTag(mode, cfg) {
+  return createHash('sha256')
+    .update(
+      JSON.stringify({
+        format: 'cand-ckpt-v2',
+        node: process.versions.node,
+        candidateSha256,
+        checkpointSha256,
+        circuitSha256,
+        worldSha256,
+        mode,
+        seed: cfg.seed,
+        initEnergy,
+        initWater,
+      }),
+    )
     .digest('hex')
     .slice(0, 16)
+}
+
+function loadResumeHead(pathArg) {
+  if (!existsSync(pathArg)) throw Error(`resume path not found: ${pathArg}`)
+  const st = statSync(pathArg)
+  if (st.isDirectory()) {
+    const headFile = join(pathArg, 'state.json')
+    if (!existsSync(headFile)) throw Error(`resume directory missing state.json: ${pathArg}`)
+    const head = JSON.parse(readFileSync(headFile, 'utf8'))
+    const ckptFile = join(pathArg, head.name)
+    if (!existsSync(ckptFile)) throw Error(`resume checkpoint file missing: ${ckptFile}`)
+    return { dir: pathArg, head, ckptFile }
+  }
+  const dir = dirname(pathArg)
+  const headFile = join(dir, 'state.json')
+  const head = existsSync(headFile) ? JSON.parse(readFileSync(headFile, 'utf8')) : { name: pathArg, tag: null }
+  return { dir, head, ckptFile: pathArg }
+}
+
+function buildRow({ label, mode, tag, compatTag, runCkptDir, targetHours, w, meta, wallSec, startWater, startEnergy }) {
+  const a = w.flies[0]
+  const elapsedHours = +(w.ms / 3600000).toFixed(4)
+  return {
+    label,
+    mode,
+    tag,
+    compatTag,
+    checkpointDir: runCkptDir,
+    initEnergy,
+    initWater,
+    targetHours,
+    elapsedHours,
+    wallSeconds: wallSec,
+    secPerSimHour: +(wallSec / Math.max(1e-4, elapsedHours)).toFixed(2),
+    est48hHoursWall: +((wallSec / Math.max(1e-4, elapsedHours)) * 48 / 3600).toFixed(2),
+    alive: a.alive,
+    cause: a.cause ?? null,
+    nanFree: !meta.nanSeen,
+    startWater: +startWater.toFixed(4),
+    endWater: +a.thermal.water.toFixed(4),
+    startEnergy: +startEnergy.toFixed(4),
+    endEnergy: +a.e.toFixed(4),
+    foodNL: +a.stats.foodNL.toFixed(3),
+    waterNL: +a.stats.waterNL.toFixed(3),
+    sips: a.digest?.sips ?? 0,
+    flights: a.thorax?.air?.total ?? a.stats.flights,
+    restFrac: +(meta.restTicks / Math.max(1, meta.totalTicks)).toFixed(4),
+    dayMs: meta.dayMs,
+    nightMs: meta.nightMs,
+    dayNightTransitions: meta.dayNightTransitions,
+    firedScheduledEvents: w.firedScheduledEvents ?? [],
+    checkpointsSaved: meta.checkpointsSaved,
+    restores: meta.restores,
+    maxError: w.maxError,
+    samples: meta.samples,
+  }
+}
+
+function writeReport(targetPath, rows) {
+  if (!targetPath) return
+  const report = {
+    gitHead,
+    gitDirty,
+    candidateSha256,
+    checkpointSha256,
+    circuitSha256,
+    worldSha256,
+    timestamp: new Date().toISOString(),
+    command: `node audit/survival_pilot.mjs ${args.join(' ')}`.trim(),
+    note: 'Continuous Habitat + UnifiedLocalCircuit autonomous survival pilot with SHA-256 checkpoint/resume; does NOT overwrite frozen results/survival3/.',
+    allAlive: rows.every((r) => r.alive),
+    nanFree: rows.every((r) => r.nanFree),
+    rows,
+  }
+  mkdirSync(dirname(targetPath), { recursive: true })
+  atomicWrite(targetPath, JSON.stringify(report, null, 2) + '\n')
+  console.log('WROTE:', targetPath)
+}
+
+function runTrial({ label, mode, hours: targetHours }) {
+  const cfg = makeCfg(mode)
+  const compatTag = makeCompatTag(mode, cfg)
+  let saveTag = compatTag
+
   const factory = () => ({
     w: new CandidateRoom(cfg),
     meta: {
@@ -94,24 +217,64 @@ function runTrial({ label, mode, hours: targetHours }) {
       checkpointsSaved: 0,
       restores: [],
       wallSecondsPrior: 0,
+      compatTag,
     },
   })
 
-  const runCkptDir = ckptDir ? join(ckptDir, `${label}_${mode}_${tag}`) : null
+  // Stable directory name across extendable --hours (excludes gitHead and --hours).
+  const runCkptDir = resumePath
+    ? (ckptDir || (statSync(resumePath).isDirectory() ? resumePath : dirname(resumePath)))
+    : ckptDir
+      ? join(ckptDir, `${label}_${mode}_${compatTag}`)
+      : null
   const headPath = runCkptDir ? join(runCkptDir, 'state.json') : null
-  let state
+
+  let state = null
   let prevCkptName = null
-  if (runCkptDir) {
+
+  if (resumePath) {
+    const { head, ckptFile } = loadResumeHead(resumePath)
+    if (head.mode && head.mode !== mode) {
+      throw Error(`incompatible checkpoint mode: checkpoint=${head.mode}, requested=${mode}`)
+    }
+    const bytes = readFileSync(ckptFile)
+    if (head.tag === LEGACY_B11A2CA.tag && head.gitHead === LEGACY_B11A2CA.gitHead) {
+      // Explicit legacy v1 checkpoint verification: only allowed if core simulation files match.
+      if (head.compat && (head.compat.candidateSha256 !== candidateSha256 || head.compat.circuitSha256 !== circuitSha256 || head.compat.worldSha256 !== worldSha256)) {
+        throw Error('legacy checkpoint simulation hashes do not match current runtime')
+      }
+      state = restoreCandidate(bytes, factory, LEGACY_B11A2CA.tag)
+      saveTag = compatTag
+      console.log(`[survival] LEGACY-RESUMED ${label}/${mode} at ${(state.w.ms / 3600000).toFixed(4)} h from ${ckptFile} (upgrading saveTag ${LEGACY_B11A2CA.tag} -> ${compatTag})`)
+    } else if (head.tag === compatTag) {
+      state = restoreCandidate(bytes, factory, compatTag)
+      console.log(`[survival] RESUMED ${label}/${mode} at ${(state.w.ms / 3600000).toFixed(4)} h from ${ckptFile}`)
+    } else {
+      throw Error(`incompatible checkpoint tag: checkpoint=${head.tag}, expected=${compatTag} (refusing to restart from zero)`)
+    }
+    prevCkptName = head.name
+    if (!Array.isArray(state.meta.restores)) state.meta.restores = []
+    state.meta.restores.push({ ms: state.w.ms, at: new Date().toISOString(), from: ckptFile, prevTag: head.tag })
+    // Legacy v1 checkpoint saved prior to incrementing checkpointsSaved; repair count honestly only on load if missing.
+    if (head.tag === LEGACY_B11A2CA.tag && state.meta.checkpointsSaved === 0 && state.w.ms >= 3600000) {
+      state.meta.checkpointsSaved = Math.floor(state.w.ms / 3600000)
+    }
+  } else if (runCkptDir) {
     mkdirSync(runCkptDir, { recursive: true })
     if (existsSync(headPath)) {
       const head = JSON.parse(readFileSync(headPath, 'utf8'))
+      if (head.tag !== compatTag) {
+        throw Error(`existing checkpoint in ${runCkptDir} has incompatible tag ${head.tag} !== ${compatTag}`)
+      }
       const bytes = readFileSync(join(runCkptDir, head.name))
-      state = restoreCandidate(bytes, factory, tag)
+      state = restoreCandidate(bytes, factory, compatTag)
       prevCkptName = head.name
-      state.meta.restores.push({ ms: state.w.ms, at: new Date().toISOString() })
-      console.log(`[survival] RESUMED ${label}/${mode} at ${(state.w.ms / 3600000).toFixed(3)} h from ${head.name}`)
+      state.meta.restores.push({ ms: state.w.ms, at: new Date().toISOString(), from: join(runCkptDir, head.name), prevTag: head.tag })
+      console.log(`[survival] AUTO-RESUMED ${label}/${mode} at ${(state.w.ms / 3600000).toFixed(4)} h from ${head.name}`)
     }
   }
+
+  if (runCkptDir) mkdirSync(runCkptDir, { recursive: true })
   if (!state) state = factory()
 
   const { w, meta } = state
@@ -125,9 +288,51 @@ function runTrial({ label, mode, hours: targetHours }) {
   const targetMs = Math.round(targetHours * 3600 * 1000)
   const sampleEveryMs = targetHours > 1 ? 15 * 60 * 1000 : 5 * 60 * 1000
   const ckptEveryMs = Math.round(ckptIntervalHours * 3600 * 1000)
+  const milestoneMsList = milestones.map((h) => ({ h, ms: Math.round(h * 3600 * 1000) })).filter((m) => m.ms > w.ms && m.ms <= targetMs)
+  let nextMilestoneIdx = 0
   let nextCkptMs = runCkptDir ? (Math.floor(w.ms / ckptEveryMs) + 1) * ckptEveryMs : Infinity
+
   const t0 = Date.now()
   let lastPrint = t0
+
+  const saveCheckpointNow = () => {
+    if (!runCkptDir) return null
+    meta.wallSecondsPrior += (Date.now() - t0) / 1000
+    meta.checkpointsSaved++
+    const name = `${w.ms}.v8.gz`
+    const ckptBytes = saveCandidate(state, saveTag)
+    atomicWrite(join(runCkptDir, name), ckptBytes)
+    atomicWrite(
+      headPath,
+      JSON.stringify(
+        {
+          format: 'cand-ckpt-v2',
+          name,
+          ms: w.ms,
+          hours: +(w.ms / 3600000).toFixed(4),
+          tag: saveTag,
+          gitHead,
+          mode,
+          seed: cfg.seed,
+          initEnergy,
+          initWater,
+          checkpointsSaved: meta.checkpointsSaved,
+          compat: { candidateSha256, checkpointSha256, circuitSha256, worldSha256, node: process.versions.node },
+          savedAt: new Date().toISOString(),
+        },
+        null,
+        2,
+      ) + '\n',
+    )
+    if (prevCkptName && prevCkptName !== name) rmSync(join(runCkptDir, prevCkptName), { force: true })
+    prevCkptName = name
+    meta.wallSecondsPrior -= (Date.now() - t0) / 1000
+    console.log(
+      `[survival] CKPT ${label}/${mode} sim=${(w.ms / 3600000).toFixed(4)}h n=${meta.checkpointsSaved} bytes=${ckptBytes.length} light=${w.light} ev=${w.firedScheduledEvents?.length ?? 0}`,
+    )
+    globalThis.gc?.()
+    return ckptBytes.length
+  }
 
   while (w.ms < targetMs && a.alive) {
     w.step()
@@ -161,98 +366,45 @@ function runTrial({ label, mode, hours: targetHours }) {
         eventsFired: w.firedScheduledEvents?.length ?? 0,
       })
     }
-    if (runCkptDir && w.ms >= nextCkptMs && w.ms < targetMs && a.alive) {
-      meta.wallSecondsPrior += (Date.now() - t0) / 1000
-      const name = `${w.ms}.v8.gz`
-      const ckptBytes = saveCandidate(state, tag)
-      meta.checkpointsSaved++
-      atomicWrite(join(runCkptDir, name), ckptBytes)
-      atomicWrite(
-        headPath,
-        JSON.stringify({ name, ms: w.ms, tag, gitHead, mode, savedAt: new Date().toISOString() }, null, 2) + '\n',
-      )
-      if (prevCkptName && prevCkptName !== name) rmSync(join(runCkptDir, prevCkptName), { force: true })
-      prevCkptName = name
-      // Reset wall timer anchor so wallSecondsPrior never double-counts
-      meta.wallSecondsPrior -= (Date.now() - t0) / 1000
-      nextCkptMs += ckptEveryMs
-      console.log(
-        `[survival] CKPT ${label}/${mode} sim=${(w.ms / 3600000).toFixed(2)}h bytes=${ckptBytes.length} light=${w.light} ev=${w.firedScheduledEvents?.length ?? 0}`,
-      )
-      globalThis.gc?.()
+    const atMilestone = nextMilestoneIdx < milestoneMsList.length && w.ms >= milestoneMsList[nextMilestoneIdx].ms
+    if (runCkptDir && (w.ms >= nextCkptMs || atMilestone || w.ms >= targetMs) && a.alive) {
+      saveCheckpointNow()
+      while (nextCkptMs <= w.ms) nextCkptMs += ckptEveryMs
+    }
+    if (atMilestone) {
+      const m = milestoneMsList[nextMilestoneIdx++]
+      const wallSecNow = +(meta.wallSecondsPrior + (Date.now() - t0) / 1000).toFixed(2)
+      const mRow = buildRow({ label, mode, tag: saveTag, compatTag, runCkptDir, targetHours: m.h, w, meta, wallSec: wallSecNow, startWater, startEnergy })
+      if (outPath) {
+        const base = outPath.endsWith('.json') ? outPath.slice(0, -5) : outPath
+        writeReport(`${base}_${m.h}h.json`, [mRow])
+      }
+      console.log(`[survival] MILESTONE ${m.h}h DONE:`, JSON.stringify({ h: m.h, alive: mRow.alive, w: mRow.endWater, e: mRow.endEnergy, fNL: mRow.foodNL, wNL: mRow.waterNL, fl: mRow.flights, light: w.light, ev: mRow.firedScheduledEvents.length, ckpt: mRow.checkpointsSaved }))
     }
     const now = Date.now()
     if (now - lastPrint > 30000) {
       console.log(
-        `[survival] ${label}/${mode} sim=${(w.ms / 60000).toFixed(1)}min (${(w.ms / 3600000).toFixed(2)}h) wall=${((now - t0) / 1000).toFixed(1)}s w=${a.thermal.water.toFixed(3)} e=${a.e.toFixed(3)} fNL=${a.stats.foodNL.toFixed(1)} wNL=${a.stats.waterNL.toFixed(1)} fl=${a.thorax?.air?.total ?? a.stats.flights} light=${w.light}`,
+        `[survival] ${label}/${mode} sim=${(w.ms / 60000).toFixed(1)}min (${(w.ms / 3600000).toFixed(3)}h) wall=${((now - t0) / 1000).toFixed(1)}s w=${a.thermal.water.toFixed(3)} e=${a.e.toFixed(3)} fNL=${a.stats.foodNL.toFixed(1)} wNL=${a.stats.waterNL.toFixed(1)} fl=${a.thorax?.air?.total ?? a.stats.flights} light=${w.light} ev=${w.firedScheduledEvents?.length ?? 0}`,
       )
       lastPrint = now
     }
   }
 
-  const wallSec = +(meta.wallSecondsPrior + (Date.now() - t0) / 1000).toFixed(2)
-  const elapsedHours = +(w.ms / 3600000).toFixed(4)
-  const row = {
-    label,
-    mode,
-    tag,
-    checkpointDir: runCkptDir,
-    initEnergy,
-    initWater,
-    targetHours,
-    elapsedHours,
-    wallSeconds: wallSec,
-    secPerSimHour: +(wallSec / Math.max(1e-4, elapsedHours)).toFixed(2),
-    est48hHoursWall: +((wallSec / Math.max(1e-4, elapsedHours)) * 48 / 3600).toFixed(2),
-    alive: a.alive,
-    cause: a.cause ?? null,
-    nanFree: !meta.nanSeen,
-    startWater: +startWater.toFixed(4),
-    endWater: +a.thermal.water.toFixed(4),
-    startEnergy: +startEnergy.toFixed(4),
-    endEnergy: +a.e.toFixed(4),
-    foodNL: +a.stats.foodNL.toFixed(3),
-    waterNL: +a.stats.waterNL.toFixed(3),
-    sips: a.digest?.sips ?? 0,
-    flights: a.thorax?.air?.total ?? a.stats.flights,
-    restFrac: +(meta.restTicks / Math.max(1, meta.totalTicks)).toFixed(4),
-    dayMs: meta.dayMs,
-    nightMs: meta.nightMs,
-    dayNightTransitions: meta.dayNightTransitions,
-    firedScheduledEvents: w.firedScheduledEvents ?? [],
-    checkpointsSaved: meta.checkpointsSaved,
-    restores: meta.restores,
-    maxError: w.maxError,
-    samples: meta.samples,
+  // Ensure a final checkpoint exists if the fly died before next scheduled checkpoint.
+  if (runCkptDir && (!a.alive || prevCkptName !== `${w.ms}.v8.gz`)) {
+    saveCheckpointNow()
   }
+
+  const wallSec = +(meta.wallSecondsPrior + (Date.now() - t0) / 1000).toFixed(2)
+  const row = buildRow({ label, mode, tag: saveTag, compatTag, runCkptDir, targetHours, w, meta, wallSec, startWater, startEnergy })
   console.log('[survival] DONE:', JSON.stringify(row))
   globalThis.gc?.()
   return row
 }
 
-const label =
-  initEnergy !== null || initWater !== null
-    ? `foraging_${hours}h`
-    : `matched_${hours}h`
+const label = initEnergy !== null || initWater !== null ? 'foraging' : 'matched'
 const rows = []
 for (const mode of modes) {
   rows.push(runTrial({ label, mode, hours }))
 }
-
-const report = {
-  gitHead,
-  gitDirty,
-  candidateSha256,
-  circuitSha256,
-  timestamp: new Date().toISOString(),
-  command: `node audit/survival_pilot.mjs ${args.join(' ')}`.trim(),
-  note: 'Continuous Habitat + UnifiedLocalCircuit autonomous survival pilot with SHA-256 checkpoint/resume; does NOT overwrite frozen results/survival3/.',
-  allAlive: rows.every((r) => r.alive),
-  nanFree: rows.every((r) => r.nanFree),
-  rows,
-}
-if (outPath) {
-  mkdirSync(dirname(outPath), { recursive: true })
-  writeFileSync(outPath, JSON.stringify(report, null, 2) + '\n')
-  console.log('WROTE:', outPath)
-}
+writeReport(outPath, rows)

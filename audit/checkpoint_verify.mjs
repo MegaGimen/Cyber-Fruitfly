@@ -15,13 +15,11 @@ import { CandidateRoom } from '../thirst_circuit/candidate.mjs'
 import { saveCandidate, restoreCandidate } from '../thirst_circuit/checkpoint.mjs'
 
 function stepAndHash(w, steps, hash) {
-  const a = w.flies[0]
-  const c = a.thirstCandidate.circuit
   for (let i = 0; i < steps; i++) {
     w.step()
-    hash.update(
-      JSON.stringify([
-        w.ms,
+    const flyRows = w.flies.map((a) => {
+      const c = a.thirstCandidate.circuit
+      return [
         a.x,
         a.y,
         a.z,
@@ -39,6 +37,9 @@ function stepAndHash(w, steps, hash) {
         c.dna03[1],
         c.dng13[0],
         c.dng13[1],
+        c.dng100,
+        c.gng458,
+        c.sleepRest,
         c.bitActivity,
         c.isnActivity,
         c.ipcActivity,
@@ -47,14 +48,13 @@ function stepAndHash(w, steps, hash) {
         c.adaptHumSlow[0],
         c.adaptHumSlow[1],
         a.thorax?.air?.total ?? a.stats.flights,
-        w.nextEvent ?? 0,
-        w.firedScheduledEvents?.length ?? 0,
-      ]),
-    )
+      ]
+    })
+    hash.update(JSON.stringify([w.ms, w.flies.length, flyRows, w.nextEvent ?? 0, w.firedScheduledEvents?.length ?? 0]))
   }
 }
 
-function runEquivalenceCase({ name, makeCfg, n1, n2 }) {
+function runEquivalenceCase({ name, makeCfg, n1, n2, beforeSave, betweenStep }) {
   const tag = `ckpt-verify-${name}`
   const factory = () => ({ w: new CandidateRoom(makeCfg()) })
 
@@ -62,6 +62,8 @@ function runEquivalenceCase({ name, makeCfg, n1, n2 }) {
   const ref = factory()
   const hashRef = createHash('sha256')
   stepAndHash(ref.w, n1, hashRef)
+  if (beforeSave) beforeSave(ref.w)
+  if (betweenStep) betweenStep(ref.w)
   stepAndHash(ref.w, n2, hashRef)
   const digestRef = hashRef.digest('hex')
 
@@ -69,40 +71,56 @@ function runEquivalenceCase({ name, makeCfg, n1, n2 }) {
   const split = factory()
   const hashSplit = createHash('sha256')
   stepAndHash(split.w, n1, hashSplit)
+  if (beforeSave) beforeSave(split.w)
   const buf = saveCandidate(split, tag)
   const resumed = restoreCandidate(buf, factory, tag)
+  if (betweenStep) betweenStep(resumed.w)
   stepAndHash(resumed.w, n2, hashSplit)
   const digestSplit = hashSplit.digest('hex')
-
-  const aRef = ref.w.flies[0]
-  const aRes = resumed.w.flies[0]
-  const cRef = aRef.thirstCandidate.circuit
-  const cRes = aRes.thirstCandidate.circuit
 
   const checks = {
     traceHashBitExact: digestRef === digestSplit,
     msMatch: ref.w.ms === resumed.w.ms,
+    flyCountMatch: ref.w.flies.length === resumed.w.flies.length,
     maxErrorOk: ref.w.maxError < 1e-5 && resumed.w.maxError < 1e-5,
-    unifiedVecBitExact:
-      cRef.v.every((val, idx) => val === cRes.v[idx]) &&
-      cRef.vMean.every((val, idx) => val === cRes.vMean[idx]),
-    adaptBitExact:
-      cRef.adaptHum[0] === cRes.adaptHum[0] &&
-      cRef.adaptHum[1] === cRes.adaptHum[1] &&
-      cRef.adaptHumSlow[0] === cRes.adaptHumSlow[0] &&
-      cRef.adaptHumSlow[1] === cRes.adaptHumSlow[1],
-    endocrineBitExact:
-      aRef.endocrine.isn.every((v, i) => v === aRes.endocrine.isn[i]) &&
-      aRef.endocrine.prwIn.every((v, i) => v === aRes.endocrine.prwIn[i]) &&
-      aRef.endocrine.prw.every((v, i) => v === aRes.endocrine.prw[i]) &&
-      aRef.endocrine.ipc.every((v, i) => v === aRes.endocrine.ipc[i]),
-    eventsBitExact: JSON.stringify(ref.w.firedScheduledEvents ?? []) === JSON.stringify(resumed.w.firedScheduledEvents ?? []),
+    unifiedVecBitExact: ref.w.flies.every((aRef, fi) => {
+      const aRes = resumed.w.flies[fi]
+      const cRef = aRef.thirstCandidate.circuit
+      const cRes = aRes.thirstCandidate.circuit
+      return (
+        cRef.v.every((val, idx) => val === cRes.v[idx]) &&
+        cRef.vMean.every((val, idx) => val === cRes.vMean[idx])
+      )
+    }),
+    adaptBitExact: ref.w.flies.every((aRef, fi) => {
+      const cRef = aRef.thirstCandidate.circuit
+      const cRes = resumed.w.flies[fi].thirstCandidate.circuit
+      return (
+        cRef.adaptHum[0] === cRes.adaptHum[0] &&
+        cRef.adaptHum[1] === cRes.adaptHum[1] &&
+        cRef.adaptHumSlow[0] === cRes.adaptHumSlow[0] &&
+        cRef.adaptHumSlow[1] === cRes.adaptHumSlow[1]
+      )
+    }),
+    endocrineBitExact: ref.w.flies.every((aRef, fi) => {
+      const aRes = resumed.w.flies[fi]
+      return (
+        aRef.endocrine.isn.every((v, i) => v === aRes.endocrine.isn[i]) &&
+        aRef.endocrine.prwIn.every((v, i) => v === aRes.endocrine.prwIn[i]) &&
+        aRef.endocrine.prw.every((v, i) => v === aRes.endocrine.prw[i]) &&
+        aRef.endocrine.ipc.every((v, i) => v === aRes.endocrine.ipc[i])
+      )
+    }),
+    eventsBitExact:
+      JSON.stringify(ref.w.firedScheduledEvents ?? []) === JSON.stringify(resumed.w.firedScheduledEvents ?? []),
   }
+  const aRef = ref.w.flies[0]
   const allPassed = Object.values(checks).every(Boolean)
   const row = {
     name,
     n1,
     n2,
+    flies: ref.w.flies.length,
     bytes: buf.length,
     digestRef: digestRef.slice(0, 16),
     digestSplit: digestSplit.slice(0, 16),
@@ -143,6 +161,27 @@ export function runCheckpointVerify({ quiet = false } = {}) {
       makeCfg: () => prepare('pool'),
       n1: 250,
       n2: 250,
+    },
+    {
+      name: 'dynamic_emerge_two_flies',
+      makeCfg: () => scene(1, 1, 'normal'),
+      n1: 80,
+      n2: 120,
+      beforeSave: (w) => {
+        w.emerge({ ...scene(1, 1, 'normal').flies[0], x: 8, y: 6 })
+      },
+    },
+    {
+      name: 'day_night_boundary',
+      makeCfg: () => scene(1, 1, 'normal'),
+      n1: 100,
+      n2: 150,
+      betweenStep: (w) => {
+        const a = w.flies[0]
+        a.sleep.pressure = 0.85
+        a.sleep.step(60, { light: 0 }, w.cut)
+        a.sleep.updateRings(w.cut)
+      },
     },
   ]
   const rows = []

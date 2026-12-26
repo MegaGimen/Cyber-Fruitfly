@@ -132,8 +132,17 @@ function applyData(target, payload, ctors) {
     if (row.kind === 'map') {
       const m = hint instanceof Map ? hint : new Map()
       seen.set(id, m)
+      // Preserve reference identity of pre-existing constant array keys (e.g. TasteEndings.phase)
+      const prevKeys = m.size ? Array.from(m.keys()) : []
+      const matchPrevKey = (k) => {
+        if (!Array.isArray(k) || !prevKeys.length) return k
+        for (const pk of prevKeys) {
+          if (Array.isArray(pk) && pk.length === k.length && pk.every((val, i) => val === k[i])) return pk
+        }
+        return k
+      }
       m.clear()
-      for (const [k, val] of row.pairs) m.set(decValue(k, undefined), decValue(val, undefined))
+      for (const [k, val] of row.pairs) m.set(matchPrevKey(decValue(k, undefined)), decValue(val, undefined))
       return m
     }
     const hintOk =
@@ -172,6 +181,34 @@ export function restoreCandidate(bytes, factory, tag) {
   const x = deserialize(data)
   if (x.node !== process.versions.node || x.tag !== tag) throw Error('检查点版本或场景不匹配')
   const target = factory()
+  // Rebuild any dynamically emerged adult flies (added via w.emerge() after construction)
+  // BEFORE applyData so every dynamic fly gets its full real prototype, UnifiedLocalCircuit.g,
+  // TasteEndings, Palate, Integration, and live closures.
+  const payload = x.payload
+  const rootRow = payload.items?.[payload.root?.ref]
+  const wRefField = rootRow?.fields?.find(([k]) => k === 'w')
+  const wRow = wRefField ? payload.items[wRefField[1]?.ref] : null
+  const dynField = wRow?.fields?.find(([k]) => k === '_dynamicSpawns')
+  const dynRow = dynField ? payload.items[dynField[1]?.ref] : null
+  if (dynRow?.kind === 'arr' && dynRow.items.length > 0 && target.w?.emerge) {
+    const reconstructVal = (v) => {
+      if (v === null || typeof v !== 'object' || !('ref' in v)) return v
+      const r = payload.items[v.ref]
+      if (!r) return undefined
+      if (r.kind === 'ta') return new r.view.constructor(r.view)
+      if (r.kind === 'arr') return r.items.map(reconstructVal)
+      if (r.kind === 'obj') {
+        const out = {}
+        for (const [fk, fv] of r.fields) out[fk] = reconstructVal(fv)
+        return out
+      }
+      return undefined
+    }
+    const spawns = dynRow.items.map(reconstructVal)
+    for (let i = target.w._dynamicSpawns?.length ?? 0; i < spawns.length; i++) {
+      target.w.emerge(spawns[i])
+    }
+  }
   const ctors = new Map([
     ['Vector3', Vector3.prototype],
     ['Quaternion', Quaternion.prototype],
@@ -179,5 +216,5 @@ export function restoreCandidate(bytes, factory, tag) {
     ['UnifiedLocalCircuit', UnifiedLocalCircuit.prototype],
   ])
   collectPrototypes(target, ctors)
-  return applyData(target, x.payload, ctors)
+  return applyData(target, payload, ctors)
 }

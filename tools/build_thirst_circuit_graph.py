@@ -30,6 +30,7 @@ ANN = ROOT / "doomfly/connectome_data/malecns_v1/annotations.feather"
 VIS_IN = ROOT / "steering/inputs.json"
 FEED_IN = ROOT / "endocrine/feeding.json"
 PERI_IN = ROOT / "motor/periphery.json"
+SLEEP_IN = ROOT / "physiology/sleep.json"
 OUT = ROOT / "thirst_circuit/circuit.json"
 
 
@@ -137,7 +138,20 @@ def main():
     peri_therm_nodes = set(peri_rec_list) | set(peri_pn_list) | set(peri_bridge_list) | set(peri_dna02_list)
     peri_pre_nodes = set(peri_lal_list) | set(peri_dna03_list) | set(peri_dng13_list)
 
-    # Strict set union of MaleCNS indices across all 5 circuits (zero duplicates)
+    # 6. Walking (DNg100), context-specific halting (GNG458), and CX steering-brake (PFL2)
+    peri_pfl2_list = list(peri["groups"]["pfl2"])
+    peri_halt_list = list(peri["groups"]["halt"])
+    peri_speed_list = list(peri["groups"]["speed"])
+    loco_nodes = set(peri_pfl2_list) | set(peri_lal_list) | set(peri_halt_list) | set(peri_speed_list)
+
+    # 7. Homeostatic sleep-wake ring (ER5, ExR1, EPG) from physiology/sleep.json
+    sleep = json.loads(SLEEP_IN.read_text(encoding="utf-8"))
+    sleep_er5_list = list(sleep["groups"]["er5"])
+    sleep_exr_list = list(sleep["groups"]["exr"])
+    sleep_epg_list = list(sleep["groups"]["epg"])
+    sleep_nodes = set(sleep_er5_list) | set(sleep_exr_list) | set(sleep_epg_list)
+
+    # Strict set union of MaleCNS indices across all 7 circuits (zero duplicates)
     selected = sorted(
         oral_nodes
         | hygro_nodes
@@ -147,12 +161,14 @@ def main():
         | endo_nodes
         | peri_therm_nodes
         | peri_pre_nodes
+        | loco_nodes
+        | sleep_nodes
     )
     loc = {idx: k for k, idx in enumerate(selected)}
 
     # Sensory/input node indices whose dynamics are directly driven by receptors/retina/LAL
     # (their incoming recurrent graph edges are never read during stepping).
-    sensory_types = {"ISN", "LB3a", "LB3b", "LB3c", "LgAG2", "HRN_VP4", "HRN_VP5", "TRN_VP2", "TRN_VP3a", "LAL073"}
+    sensory_types = {"ISN", "LB3a", "LB3b", "LB3c", "LgAG2", "HRN_VP4", "HRN_VP5", "TRN_VP2", "TRN_VP3a"}
     sensory_dst_skip = {
         idx for idx in selected if (types[idx] in sensory_types) or (idx in vis_proj_set)
     }
@@ -178,6 +194,10 @@ def main():
             mods.append("thermal")
         if idx in peri_pre_nodes:
             mods.append("premotor")
+        if idx in loco_nodes:
+            mods.append("loco")
+        if idx in sleep_nodes:
+            mods.append("sleep")
         # Prefer steering/inputs.json side for visual cells where annotations may lack rootSide
         sd = side_of(idx)
         if sd == "U" and str(idx) in vis["cells"]:
@@ -269,7 +289,19 @@ def main():
         return out
     periphery_edges = {
         k: remap_edges(k)
-        for k in ["receptors>pn", "pn>bridge", "bridge>dNa02", "lal>dNa03", "lal>dNg13"]
+        for k in ["receptors>pn", "pn>bridge", "bridge>dNa02", "lal>dNa03", "lal>dNg13", "pfl2>lal", "lal>speed", "halt>speed"]
+    }
+
+    loco_local = {
+        "pfl2": [loc[i] for i in peri_pfl2_list],
+        "lal": [loc[i] for i in peri_lal_list],
+        "gng458": [loc[i] for i in peri_halt_list],
+        "dng100": [loc[i] for i in peri_speed_list],
+    }
+    sleep_local = {
+        "er5": [loc[i] for i in sleep_er5_list],
+        "exr": [loc[i] for i in sleep_exr_list],
+        "epg": [loc[i] for i in sleep_epg_list],
     }
 
     data = {
@@ -288,6 +320,8 @@ def main():
             },
             "thermalLocal": thermal_local,
             "premotorLocal": premotor_local,
+            "locoLocal": loco_local,
+            "sleepLocal": sleep_local,
             "peripheryEdges": periphery_edges,
         },
     }
