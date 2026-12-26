@@ -323,10 +323,80 @@ export function runSharedNeuronsAudit({ quiet = false } = {}) {
     smoothModProbe.gainAtIns099 > 0.03 &&
     smoothModProbe.lgAtIns099 > 0.03
 
-  // Honest cross-module overlap inventory (survival3-sealed motor/periphery.mjs remains untouched)
+  // 9. Thermal + LAL073 single-state unity across 729-node graph (no duplicate DNa02/DNa03/DNg13)
+  const thermPremotorUnity = (() => {
+    const w = new CandidateRoom(prepare('thirstSolo'))
+    const a = w.flies[0]
+    const c = a.thirstCandidate.circuit
+    const env = a.brain.environment
+    let maxD02 = 0, maxD03 = 0, maxD13 = 0
+    for (let i = 0; i < 200; i++) {
+      w.step()
+      maxD02 = Math.max(maxD02, Math.abs(c.dna02[0] - env.sensory.dNa02[0]), Math.abs(c.dna02[1] - env.sensory.dNa02[1]))
+      maxD03 = Math.max(maxD03, Math.abs(c.dna03[0] - env.inner[0]), Math.abs(c.dna03[1] - env.inner[1]))
+      maxD13 = Math.max(maxD13, Math.abs(c.dng13[0] - env.outer[0]), Math.abs(c.dng13[1] - env.outer[1]))
+    }
+    const probeTherm = (temp, cut = {}) => {
+      const rw = new CandidateRoom(prepare('thirstSolo'), { cut })
+      const ra = rw.flies[0]
+      const renv = ra.brain.environment
+      const s = { ...ra.stimulus, temperature: temp, humidity: [50, 50], thirst: 0, tarsal: [0, 0, 0, 0, 0, 0], sweet: 0, waterLips: [0, 0], retina: [0, 0, 0, 0, 0, 0, 0] }
+      for (let i = 0; i < 30; i++) renv.sense(s, cut)
+      return { avoid: +renv.avoid.toFixed(6), turn: +renv.turn.toFixed(4) }
+    }
+    const warmL = probeTherm([32, 24])
+    const warmR = probeTherm([24, 32])
+    const warmLCutL = probeTherm([32, 24], { bodyIds: [523769] })
+    return { maxD02, maxD03, maxD13, warmL, warmR, warmLCutL }
+  })()
+  const thermalPremotorUnified =
+    thermPremotorUnity.maxD02 === 0 &&
+    thermPremotorUnity.maxD03 === 0 &&
+    thermPremotorUnity.maxD13 === 0 &&
+    thermPremotorUnity.warmL.avoid < -0.05 &&
+    thermPremotorUnity.warmR.avoid > 0.05 &&
+    Math.abs(thermPremotorUnity.warmLCutL.avoid) < Math.abs(thermPremotorUnity.warmL.avoid) * 0.5
+
+  // 10. Two-timescale hygrosensory habituation on unrewarded humid patch (no dish/timer logic)
+  const hygroHabituation = (() => {
+    const c = new UnifiedLocalCircuit()
+    // Equilibrate at ambient 50% RH first so slow & fast adaptation start un-adapted.
+    for (let i = 0; i < 10; i++) {
+      c.step({ humidity: [50, 50], thirst: 1.0 }, { akh: 0, tyramine: 1, insulin: 0.5 }, { brain: { alarm: 0 } }, {}, 0.01)
+    }
+    const s = { humidity: [85, 60], thirst: 1.0 }
+    let earlyMoist = 0
+    let lateMoist = 0
+    for (let i = 0; i < 2500; i++) {
+      c.step(s, { akh: 0, tyramine: 1, insulin: 0.5 }, { brain: { alarm: 0 } }, {}, 0.01)
+      if (i === 20) earlyMoist = c.moistDrive
+      if (i === 2499) lateMoist = c.moistDrive
+    }
+    // Brief 2 s exit to lower RH then re-entry: slow AL/VP5 habituation must blunt re-entry spike!
+    for (let i = 0; i < 200; i++) {
+      c.step({ humidity: [55, 55], thirst: 1.0 }, { akh: 0, tyramine: 1, insulin: 0.5 }, { brain: { alarm: 0 } }, {}, 0.01)
+    }
+    for (let i = 0; i < 20; i++) {
+      c.step(s, { akh: 0, tyramine: 1, insulin: 0.5 }, { brain: { alarm: 0 } }, {}, 0.01)
+    }
+    const reentryMoist = c.moistDrive
+    return {
+      earlyMoist: +earlyMoist.toFixed(5),
+      lateMoist: +lateMoist.toFixed(5),
+      reentryMoist: +reentryMoist.toFixed(5),
+      adaptSlowL: +c.adaptHumSlow[0].toFixed(2),
+    }
+  })()
+  const hygroHabituationWorks =
+    hygroHabituation.earlyMoist > 0.25 &&
+    hygroHabituation.lateMoist < hygroHabituation.earlyMoist * 0.5 &&
+    hygroHabituation.reentryMoist < hygroHabituation.earlyMoist * 0.85
+
+  // Honest cross-module overlap inventory
   const knownFrozenOverlap = {
-    peripheryMjsSealedInSurvival3: true,
-    note: 'motor/periphery.mjs retains sealed thermal TRN_VP2/3a -> dNa02 and LAL073 -> dNa03/dNg13 arrays (hygro disabled via hygro:true, hygroOpponent:true) to keep survival3/report.mjs --complete --check EXIT 0.',
+    peripheryMjsSealedOnDiskInSurvival3: true,
+    runtimeUnifiedInCandidateRoom: true,
+    note: 'motor/periphery.mjs remains untouched on disk for survival3 manifest integrity, while CandidateRoom routes thermal TRN_VP2/3a -> DNa02 and LAL073 -> DNa03/DNg13 exclusively through the ONE 729-node UnifiedLocalCircuit.v (maxD02=maxD03=maxD13=0).',
   }
 
   const checks = {
@@ -338,11 +408,15 @@ export function runSharedNeuronsAudit({ quiet = false } = {}) {
     endocrineSingleStateUnity,
     cutBodyIdsComplete,
     noHardZeroModulation,
+    thermalPremotorUnified,
+    hygroHabituationWorks,
   }
   const allPassed = Object.values(checks).every(Boolean)
   if (!quiet) {
     console.log('[shared] nodeCount=', nodes.length, 'endoCounts=', JSON.stringify(endoCounts))
     console.log('[shared] endoUnity=', JSON.stringify(endoUnity))
+    console.log('[shared] thermPremotorUnity=', JSON.stringify(thermPremotorUnity))
+    console.log('[shared] hygroHabituation=', JSON.stringify(hygroHabituation))
     console.log('[shared] poolCutLB3a=', JSON.stringify(poolCutLB3a), 'unitCutLgAG2=', JSON.stringify(unitCutLgAG2))
     console.log('[shared] endoIntact=', JSON.stringify(endoIntact), 'endoCutBiT=', JSON.stringify(endoCutBiT), 'endoCutIPC=', JSON.stringify(endoCutIPC), 'endoCutISN=', JSON.stringify(endoCutISN))
     console.log('[shared] smoothModProbe=', JSON.stringify(smoothModProbe))
@@ -360,6 +434,8 @@ export function runSharedNeuronsAudit({ quiet = false } = {}) {
     jumpAtHalf,
     hasLipSweetCutoff,
     endoUnity,
+    thermPremotorUnity,
+    hygroHabituation,
     poolCutLB3a,
     unitCutLgAG2,
     endoIntact,

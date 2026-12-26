@@ -262,16 +262,33 @@ export class Community extends Habitat {
     brood = [],
     initialMs = 0,
     seed = 4119,
+    env = null,
+    events = null,
+    control = undefined,
+    layout = undefined,
   }) {
-    super(
-      integrate({
-        seed,
-        flies: [],
-        env: defaults,
-        boxes,
-        food: food.map(({ x, y, ...opts }) => target(x, y, opts)),
-      }),
+    const baseEnv = env ? ambient(env) : defaults
+    // Preserve pre-built target() resource objects from survival2/survival3 layouts
+    // (which already carry `amount` and `pure`), while still building raw prepare() specs.
+    const builtFood = food.map((item) =>
+      'amount' in item && 'pure' in item
+        ? structuredClone(item)
+        : (({ x, y, ...opts }) => target(x, y, opts))(item),
     )
+    const cfgIn = {
+      seed,
+      flies: [],
+      env: baseEnv,
+      boxes,
+      food: builtFood,
+    }
+    if (events) cfgIn.events = structuredClone(events)
+    if (control !== undefined) cfgIn.control = control
+    if (layout !== undefined) cfgIn.layout = layout
+    super(integrate(cfgIn))
+    this.baseEnv = baseEnv
+    this.nextEvent = 0
+    this.firedScheduledEvents = []
     this.staticField = Object.assign(Object.create(this), { flies: [], rand: () => this.rand() })
     this.ms = initialMs
     this.t = this.ms / 1000
@@ -315,7 +332,38 @@ export class Community extends Habitat {
     this.ms += ms
     this.t = this.ms / 1000
     this.light = daytime(this.t)
-    this.env = weather(defaults, this.t)
+    this.env = weather(this.baseEnv, this.t)
+    // Expire active looming threat and fire scheduled environmental events exactly once.
+    if (this.threat && this.t - this.threat.start > 0.36) this.threat = null
+    const sched = this.cfg.events
+    if (sched?.length) {
+      while (this.nextEvent < sched.length && this.ms >= sched[this.nextEvent].at * 1000) {
+        const idx = this.nextEvent++
+        const e = sched[idx]
+        if (e.type === 'move') {
+          const f = this.food[e.index]
+          if (f) {
+            f.x = e.x
+            f.y = e.y
+          }
+        } else if (e.type === 'remove') {
+          const f = this.food[e.index]
+          if (f) {
+            f.removed = (f.removed ?? 0) + f.amount
+            f.amount = 0
+          }
+        } else if (e.type === 'dust') {
+          for (const a of this.flies) a.clean?.add(e.load)
+        } else if (e.type === 'shadow') {
+          this.threat = { x: e.x, y: e.y, start: this.t }
+        } else if (e.type === 'vibration') {
+          this.shakeUntil = this.t + (e.duration ?? 0)
+        } else {
+          throw Error('unknown scheduled event: ' + e.type)
+        }
+        this.firedScheduledEvents.push({ index: idx, type: e.type, atSec: e.at, firedMs: this.ms })
+      }
+    }
     for (const a of this.flies) if (a.alive) a.coat.refresh?.(a, dt)
     if (this.flies.length > 1) {
       prepare(this, ms)

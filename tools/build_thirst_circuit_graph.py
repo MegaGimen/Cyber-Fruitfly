@@ -29,6 +29,7 @@ BASE = ROOT / "native_fly/graph"
 ANN = ROOT / "doomfly/connectome_data/malecns_v1/annotations.feather"
 VIS_IN = ROOT / "steering/inputs.json"
 FEED_IN = ROOT / "endocrine/feeding.json"
+PERI_IN = ROOT / "motor/periphery.json"
 OUT = ROOT / "thirst_circuit/circuit.json"
 
 
@@ -124,13 +125,34 @@ def main():
     endo_ipc_list = list(feed["male"]["ipc"])
     endo_nodes = set(endo_isn_list) | set(endo_prwin_list) | set(endo_prw_list) | set(endo_ipc_list)
 
-    # Strict set union of MaleCNS indices across all 4 circuits
-    selected = sorted(oral_nodes | hygro_nodes | vis_proj_set | vis_relay_set | vis_steer_set | endo_nodes)
+    # 5. Thermal sensory->descending & LAL073 premotor cells from motor/periphery.json
+    peri = json.loads(PERI_IN.read_text(encoding="utf-8"))
+    peri_rec_list = list(peri["groups"]["receptors"])
+    peri_pn_list = list(peri["groups"]["pn"])
+    peri_bridge_list = list(peri["groups"]["bridge"])
+    peri_lal_list = list(peri["groups"]["lal"])
+    peri_dna02_list = list(peri["groups"]["dNa02"])
+    peri_dna03_list = list(peri["groups"]["dNa03"])
+    peri_dng13_list = list(peri["groups"]["dNg13"])
+    peri_therm_nodes = set(peri_rec_list) | set(peri_pn_list) | set(peri_bridge_list) | set(peri_dna02_list)
+    peri_pre_nodes = set(peri_lal_list) | set(peri_dna03_list) | set(peri_dng13_list)
+
+    # Strict set union of MaleCNS indices across all 5 circuits (zero duplicates)
+    selected = sorted(
+        oral_nodes
+        | hygro_nodes
+        | vis_proj_set
+        | vis_relay_set
+        | vis_steer_set
+        | endo_nodes
+        | peri_therm_nodes
+        | peri_pre_nodes
+    )
     loc = {idx: k for k, idx in enumerate(selected)}
 
-    # Sensory/input node indices whose dynamics are directly driven by receptors/retina
+    # Sensory/input node indices whose dynamics are directly driven by receptors/retina/LAL
     # (their incoming recurrent graph edges are never read during stepping).
-    sensory_types = {"ISN", "LB3a", "LB3b", "LB3c", "LgAG2", "HRN_VP4", "HRN_VP5"}
+    sensory_types = {"ISN", "LB3a", "LB3b", "LB3c", "LgAG2", "HRN_VP4", "HRN_VP5", "TRN_VP2", "TRN_VP3a", "LAL073"}
     sensory_dst_skip = {
         idx for idx in selected if (types[idx] in sensory_types) or (idx in vis_proj_set)
     }
@@ -152,6 +174,10 @@ def main():
             mods.append("visual_steer")
         if idx in endo_nodes:
             mods.append("endocrine")
+        if idx in peri_therm_nodes:
+            mods.append("thermal")
+        if idx in peri_pre_nodes:
+            mods.append("premotor")
         # Prefer steering/inputs.json side for visual cells where annotations may lack rootSide
         sd = side_of(idx)
         if sd == "U" and str(idx) in vis["cells"]:
@@ -213,6 +239,39 @@ def main():
         assert got == exp, f"endocrine edge mismatch {label}: got={got} expected={exp}"
         print(f"  endocrine check {label}: {got} == {exp}")
 
+    # Map thermal & premotor groups in exact motor/periphery.json order
+    peri_channels = list(peri["channels"])
+    rec_chan_idx = [peri_channels.index(peri["cells"][str(i)][1]) * 2 + peri["cells"][str(i)][2] - 1 for i in peri_rec_list]
+    thermal_local = {
+        "receptors": [loc[i] for i in peri_rec_list],
+        "receptorChannelIdx": rec_chan_idx,
+        "pn": [loc[i] for i in peri_pn_list],
+        "bridge": [loc[i] for i in peri_bridge_list],
+        "dna02": [loc[i] for i in peri_dna02_list],
+    }
+    premotor_local = {
+        "lal": [loc[i] for i in peri_lal_list],
+        "dna03": [loc[i] for i in peri_dna03_list],
+        "dng13": [loc[i] for i in peri_dng13_list],
+    }
+    # Preserve exact periphery.json signed edge triples (dstLocal, srcLocal, signedWeight)
+    # for the thermal and premotor projections so motor/periphery.mjs is never duplicated.
+    def remap_edges(edge_key):
+        src_g, dst_g = edge_key.split(">")
+        src_list = peri["groups"][src_g]
+        dst_list = peri["groups"][dst_g]
+        raw = peri["edges"][edge_key]
+        out = []
+        for k in range(0, len(raw), 3):
+            di, si, w = int(raw[k]), int(raw[k + 1]), float(raw[k + 2])
+            sign = float(peri["cells"][str(src_list[si])][3])
+            out.append([di, si, w * sign])
+        return out
+    periphery_edges = {
+        k: remap_edges(k)
+        for k in ["receptors>pn", "pn>bridge", "bridge>dNa02", "lal>dNa03", "lal>dNg13"]
+    }
+
     data = {
         "specimen": "MaleCNS v1.0",
         "unified": {
@@ -227,6 +286,9 @@ def main():
                 "prw": endo_prw_local,
                 "ipc": endo_ipc_local,
             },
+            "thermalLocal": thermal_local,
+            "premotorLocal": premotor_local,
+            "peripheryEdges": periphery_edges,
         },
     }
     save(OUT, data)

@@ -11,19 +11,43 @@ import { prepare } from '../integrated/scenes.mjs'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 
-export const COHORTS = {
-  reg3d0da75: [301037, 319421, 337807, 356197, 374591, 392989, 411383, 429791, 448201, 466607],
-  phase7: [701003, 719207, 737411, 755617, 773827, 792031, 810239, 828449, 846653, 864859],
-  phase8: [901009, 912347, 923459, 934561, 945673, 956789, 967891, 978913, 989123, 998877],
+function loadFrozenSeeds(relPath, expectedLen = 10) {
+  const data = JSON.parse(readFileSync(new URL(relPath, import.meta.url), 'utf8'))
+  const seeds = data.seeds
+  assert.ok(Array.isArray(seeds) && seeds.length === expectedLen, `${relPath}: expected ${expectedLen} seeds`)
+  assert.equal(new Set(seeds).size, seeds.length, `${relPath}: duplicate seeds`)
+  return seeds
 }
-export const DEFAULT_HOLDOUT_SEEDS = COHORTS.phase8
+export const COHORTS = {
+  reg3d0da75: loadFrozenSeeds('../results/audit/phase7_reg3d0da75.json'),
+  phase7: loadFrozenSeeds('../results/audit/phase7_holdout.json'),
+  phase8: loadFrozenSeeds('../results/audit/phase8_holdout.json'),
+  phase9: [501013, 519227, 537433, 555641, 573851, 592063, 610277, 628489, 646693, 664907],
+}
+// Historical note: phase8_reg3d0da75.json inadvertently substituted these 6 seeds
+// instead of the original 6 from phase7_reg3d0da75.json. Never mix them with reg3d0da75.
+export const PHASE8_SWAPPED_SEEDS = [337807, 356197, 374591, 392989, 411383, 429791]
+// Verify exact disjointness of brand-new unseen phase9 cohort against every prior cohort
+for (const [k, list] of Object.entries(COHORTS)) {
+  if (k === 'phase9') continue
+  for (const s of list) {
+    assert.ok(!COHORTS.phase9.includes(s), `phase9 seed ${s} collides with ${k}`)
+  }
+}
+for (const s of PHASE8_SWAPPED_SEEDS) {
+  assert.ok(!COHORTS.phase9.includes(s), `phase9 seed ${s} collides with PHASE8_SWAPPED_SEEDS`)
+}
+export const DEFAULT_HOLDOUT_SEEDS = COHORTS.phase9
 const cohortIdx = process.argv.indexOf('--cohort')
-const cohortName = cohortIdx >= 0 && process.argv[cohortIdx + 1] ? process.argv[cohortIdx + 1] : 'phase8'
+const cohortName = cohortIdx >= 0 && process.argv[cohortIdx + 1] ? process.argv[cohortIdx + 1] : 'phase9'
+if (!process.argv.includes('--seeds') && !(cohortName in COHORTS)) {
+  throw Error(`unknown --cohort=${cohortName}; expected one of ${Object.keys(COHORTS).join(',')}`)
+}
 const seedsIdx = process.argv.indexOf('--seeds')
 export const HOLDOUT_SEEDS =
   seedsIdx >= 0 && process.argv[seedsIdx + 1]
     ? process.argv[seedsIdx + 1].split(',').map(Number).filter(Number.isFinite)
-    : (COHORTS[cohortName] ?? DEFAULT_HOLDOUT_SEEDS)
+    : COHORTS[cohortName]
 
 function runThirstTrial(Room, variant, seed, { steps = 6000, mirror = false, sucroseMM = null, energy = null, water = null } = {}) {
   const cfg = prepare('thirstSolo')
