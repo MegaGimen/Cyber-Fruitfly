@@ -1,0 +1,54 @@
+{
+  "gitHead": "1609d41",
+  "gitDirty": false,
+  "htmlSha12": "eefd2c264300",
+  "allPassed": true,
+  "results": [
+    {
+      "scene": "thirstSolo",
+      "url": "http://127.0.0.1:8866/?scene=thirstSolo",
+      "panelRequested": "饮食与湿度",
+      "errors": [],
+      "title": "统一果蝇观察室 · Cyber-Fruitfly",
+      "textLen": 1103,
+      "hasNaN": false,
+      "hasRateLabel": true,
+      "canvasCount": 5,
+      "nonEmptyCanvasCount": 5,
+      "found": {
+        "MN9": null,
+        "MN4a": null,
+        "MN6": null,
+        "Fdg": null,
+        "LB3a": null,
+        "唇瓣调制": null,
+        "吞食": "吞食 0.00 · 吞水 0.00 nL 待启动 明期 · 25",
+        "饮水": "饮水 0.00 nL 离地 0 转出精子 0 神经活动 自动 感",
+        "模拟": null
+      }
+    },
+    {
+      "scene": "dropHalf",
+      "url": "http://127.0.0.1:8866/?scene=dropHalf",
+      "panelRequested": "味觉与口器",
+      "errors": [],
+      "title": "统一果蝇观察室 · Cyber-Fruitfly",
+      "textLen": 1072,
+      "hasNaN": false,
+      "hasRateLabel": true,
+      "canvasCount": 5,
+      "nonEmptyCanvasCount": 5,
+      "found": {
+        "MN9": "MN9 — MN4a / b — MN6 / 7 — 水味 LB",
+        "MN4a": "MN4a / b — MN6 / 7 — 水味 LB3a — 唇",
+        "MN6": "MN6 / 7 — 水味 LB3a — 唇瓣调制 — 头胸间隙 ",
+        "Fdg": "Fdg — MN9 — MN4a / b — MN6 / 7 —",
+        "LB3a": "LB3a — 唇瓣调制 — 头胸间隙 — 口中总量 — 本步吞食",
+        "唇瓣调制": "唇瓣调制 — 头胸间隙 — 口中总量 — 本步吞食 — 本步吞水",
+        "吞食": "吞食物 0.000 nL 待启动 明期 · 25.0 °C · ",
+        "饮水": "饮水 0.00 nL 离地 0 转出精子 0 神经活动 自动 感",
+        "模拟": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "gitHead": "1609d41",
+  "gitDirty": false,
+  "candidateSha256": "39b702d84c608ad58f8c7ed34b47eae94c3022a716313046315d91ea6ea2e8c7",
+  "circuitSha256": "b37e81f8623bf38900240a60562295fa2847dc828b205a1e0f33a5922c19855c",
+  "timestamp": "2026-12-26T02:30:03.693Z",
+  "note": "Continuous Habitat + UnifiedLocalCircuit pilot (15m matched default + 60m multi-need foraging/deprivation); does NOT overwrite frozen results/survival3/.",
+  "allAlive": true,
+  "nanFree": true,
+  "rows": [
+    {
+      "label": "matched15m",
+      "mode": "normal",
+      "targetHours": 0.25,
+      "elapsedHours": 0.25,
+      "wallSeconds": 277.23,
+      "est48hHoursWall": 14.79,
+      "alive": true,
+      "cause": null,
+      "nanFree": true,
+      "startWater": 0.7563,
+      "endWater": 0.7533,
+      "startEnergy": 0.7142,
+      "endEnergy": 0.7107,
+      "foodNL": 0,
+      "waterNL": 0,
+      "sips": 0,
+      "flights": 0,
+      "restFrac": 0,
+      "maxError": 1.1210365968850056e-11,
+      "samples": [
+        {
+          "min": 5,
+          "alive": true,
+          "water": 0.7554,
+          "energy": 0.7131,
+          "foodNL": 0,
+          "waterNL": 0,
+          "sips": 0,
+          "flights": 0
+        },
+        {
+          "min": 10,
+          "alive": true,
+          "water": 0.7544,
+          "energy": 0.7119,
+          "foodNL": 0,
+          "waterNL": 0,
+          "sips": 0,
+          "flights": 0
+        },
+        {
+          "min": 15,
+          "alive": true,
+          "water": 0.7533,
+          "energy": 0.7107,
+          "foodNL": 0,
+          "waterNL": 0,
+          "sips": 0,
+          "flights": 0
+        }
+      ]
+    },
+    {
+      "label": "matched15m",
+      "mode": "noFood",
+      "targetHours": 0.25,
+      "elapsedHours": 0.25,
+      "wallSeconds": 257.25,
+      "est48hHoursWall": 13.72,
+      "alive": true,
+      "cause": null,
+      "nanFree": true,
+      "startWater": 0.7563,
+      "endWater": 0.7533,
+      "startEnergy": 0.7142,
+      "endEnergy": 0.7107,
+      "foodNL": 0,
+      "waterNL": 0,
+      "sips": 0,
+      "flights": 0,
+      "restFrac": 0,
+      "maxError": 1.1210365968850056e-11,
+      "samples": [
+        {
+          "min": 5,
+          "alive": true,
+          "water": 0.7554,
+          "energy": 0.7131,
+          "foodNL": 0,
+          "waterNL": 0,
+          "sips": 0,
+          "flights": 0
+        },
+        {
+          "min": 10,
+          "alive": true,
+          "water": 0.7544,
+          "energy": 0.7119,
+          "foodNL": 0,
+          "waterNL": 0,
+          "sips": 0,
+          "flights": 0
+        },
+        {
+          "min": 15,
+          "alive": true,
+          "water": 0.7533,
+          "energy": 0.7107,
+          "foodNL": 0,
+          "waterNL": 0,
+          "sips": 0,
+          "flights": 0
+        }
+      ]
+    },
+    {
+      "label": "matched15m",
+      "mode": "noWater",
+      "targetHours": 0.25,
+      "elapsedHours": 0.25,
+      "wallSeconds": 252.91,
+      "est48hHoursWall": 13.49,
+      "alive": true,
+      "cause": null,
+      "nanFree": true,
+      "startWater": 0.7563,
+      "endWater": 0.7533,
+      "startEnergy": 0.7142,
+      "endEnergy": 0.7107,
+      "foodNL": 0,
+      "waterNL": 0,
+      "sips": 0,
+      "flights": 0,
+      "restFrac": 0,
+      "maxError": 1.1210365968850056e-11,
+      "samples": [
+        {
+          "min": 5,
+          "alive": true,
+          "water": 0.7554,
+          "energy": 0.7131,
+          "foodNL": 0,
+          "waterNL": 0,
+          "sips": 0,
+          "flights": 0
+        },
+        {
+          "min": 10,
+          "alive": true,
+          "water": 0.7544,
+          "energy": 0.7119,
+          "foodNL": 0,
+          "waterNL": 0,
+          "sips": 0,
+          "flights": 0
+        },
+        {
+          "min": 15,
+          "alive": true,
+          "water": 0.7533,
+          "energy": 0.7107,
+          "foodNL": 0,
+          "waterNL": 0,
+          "sips": 0,
+          "flights": 0
+        }
+      ]
+    }
+  ]
+}
