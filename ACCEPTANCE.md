@@ -117,3 +117,9 @@ node --expose-gc --max-old-space-size=512 audit/run_all.mjs --strict --out resul
 - 彻底移除 `bitGate` 硬归零捷径，改为平滑 `DopEcR`（`s.dopamineGain`）+ `InR` 调制 `(0.15 + 0.85*dopGain)/(1 + 2.0*insulin)`，并在 `cut.bodyIds` 中对称阻断所有感觉与内分泌节点（17 `LB3a` → `pool 0 nL`、11 `LgAG2` → `turn=0`、`#555259` → `localBiT=endoBiT=0, insulin 0.489→0.997`）。
 - `phase8_full.json`：**33/34**（`shared_neurons` 8/8、`lesions` 11/11、`bypass` 6/6、`zero_sugar` 2/2、`regression` 5/5、`default4119` 改善；`matched.cohortNoSevereRegression=false` 如实保留）；`phase8_visual.json`：18/18；`phase8_worker.json`：51/51 且 `dropSip=0.3724 nL > 0.3 nL`；`phase8_p4.json`：6/6；`phase8_holdout.json`（全新未见 `901009..998877`）：`7/10`、`120.813 nL` vs 基线 `9/10`、`101.813 nL`。
 - 冻结 `motor/periphery.mjs` 的温度支路（`TRN_VP2/3a → dNa02`、`LAL073 → dNa03/dNg13`）及 48 h 连续生存测试仍明确列为未完成项。详情见 [DELIVERY.md](DELIVERY.md)。
+
+## Phase 9 补充验收记录（冻结提交 `16761ea` · `gitDirty: false`）
+
+- **P0 生存输入与事件链**：新增 `audit/survival_conditions.mjs` 自动化检查 4 种模式、8 个计划事件（单次触发与质量守恒）及全部 51 预设 / 80 盘（[phase9_survival_conditions.json](results/audit/phase9_survival_conditions.json) EXIT 0）；[phase9_survival_foraging15m.json](results/audit/phase9_survival_foraging15m.json) 首次实测 `t=0` 剥夺分化（`noFood` `0 nL`/36 次起飞 vs `normal` `169.094 nL`/0 飞）。
+- **P1 回归集校验**：`audit/holdout.mjs` 改为从冻结 JSON 加载 `reg3d0da75` / `phase7` / `phase8` 并校验唯一性与集合一致，新未见 `phase9`（`501013..664907`）`8/10` 持平基线。
+- **P2 729 节点单状态统一**：合并温度 `TRN_VP2/3a→DNa02` 与 `LAL073→DNa03/DNg13`（`maxD02=maxD03=maxD13=0`），`shared_neurons` 10/10，`phase9_full` 35/36（仅 `matched.cohortNoSevereRegression=false`），`worker_verify` 中 `dropHalf=0.7452 <= 1.0`（修复 500 mM 糖滴假纯水响应，未降门槛）。详见 [ping.md](ping.md)。

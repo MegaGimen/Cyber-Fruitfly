@@ -4,6 +4,13 @@
 
 首页统一采用局部回路、真实接触数和生理近似。以下分项沿用各自的历史试验范围。全图问题保留为独立研究。
 
+## 2026-12-26 Phase 9：生存输入与事件链修复、729 节点统一回路与双时间尺度湿度适应（代码 `16761ea` · 验收 `090c6e1`）
+
+详见 [ping.md](ping.md) 与 [DELIVERY.md](DELIVERY.md)。核心进展：
+- **P0 修复**：`unified/world.mjs`（`Community`）不再重复包装 `target()`，保留 `24°C/42% RH` 环境与 8 个计划事件（[phase9_survival_conditions.json](results/audit/phase9_survival_conditions.json) 全通过：4 模式、8 事件 boundary 仅触发一次、51 预设/80 盘 0 错误）。
+- **15 分钟真实剥夺分化**（[phase9_survival_foraging15m.json](results/audit/phase9_survival_foraging15m.json)，`e=0.34, water=0.62`, `dust@600s` 触发 1 次）：`normal` 取食 `169.094 nL`（0 飞）、`noFood` 取食 **`0.000 nL`**（**36 次起飞**）、`noWater` 取食 `169.058 nL`（食物补水）。[phase9_survival_15m.json](results/audit/phase9_survival_15m.json) 默认初态 3 组均存活无 `NaN`。48 h 连续长测（单只外推 `13.4–13.7 h` CPU）尚未重跑。
+- **P1/P2 验收**：`reg3d0da75` 已恢复原 10 颗种子（`6/10, 98.010 nL, 左盘 8.103 s`）；729 节点统一图（`maxD02=maxD03=maxD13=0`）与双时间尺度湿度适应使 `shared_neurons` 达 **`10/10`**、`phase9_full` **`35/36`**（仅 `matched.cohortNoSevereRegression=false`）、新未见留出 `phase9` **`8/10`**（`103.201 nL`，持平基线）。`worker_verify` 51/51、`pool=31.4412`、`dropSip=0.3734`，`dropHalf=0.7452 <= 1.0`（修复 500 mM 糖滴假纯水响应，未下调门槛）。
+
 ## 2026-12-26 Phase 8：内分泌神经元统一、移除 `bitGate` 与真实反馈回路（代码 `1609d41` · 验收 `9653f8b`）
 
 针对第三轮独立验收（`audit-77993f3/` / `tmp.md`）指出的 `ISN`/`BiT` 双份状态、`bitGate` 与 `inrGain` 硬归零甜味 GRN、`cut.bodyIds` 对感觉节点失效及生存试跑 `gitDirty=true` 问题，已在不修改任何冻结 `survival3` / `integrated` 文件的前提下完成修复与冻结复验：
