@@ -81,10 +81,23 @@ const VIS_PROJ_TYPE = new Array(VIS_PROJ_N)
 function buildUnifiedGraph(spec) {
   const n = spec.nodes.length
   const incoming = Array.from({ length: n }, () => [])
+  const thermIncoming = Array.from({ length: n }, () => [])
+  const lalIncoming = Array.from({ length: n }, () => [])
   const inSum = new Float64Array(n)
   const coreMask = new Uint8Array(n)
+  const thermRecMask = new Uint8Array(n)
+  const thermRecCh = new Int8Array(n).fill(-1)
+  const thermPnMask = new Uint8Array(n)
+  const thermBrMask = new Uint8Array(n)
+  const dna02Mask = new Uint8Array(n)
+  const lalMask = new Uint8Array(n)
+  const lalSlot = new Int8Array(n).fill(-1)
+  const dna03Mask = new Uint8Array(n)
+  const dng13Mask = new Uint8Array(n)
+
   for (let i = 0; i < n; i++) {
-    const mods = spec.nodes[i].mods
+    const nd = spec.nodes[i]
+    const mods = nd.mods
     if (
       mods.includes('oral') ||
       mods.includes('hygro') ||
@@ -96,16 +109,46 @@ function buildUnifiedGraph(spec) {
       coreMask[i] = 1
     }
   }
+  const tl = spec.thermalLocal
+  const pl = spec.premotorLocal
+  for (let j = 0; j < tl.receptors.length; j++) {
+    const ni = tl.receptors[j]
+    const t = spec.nodes[ni].type
+    if (t === 'TRN_VP2' || t === 'TRN_VP3a') {
+      thermRecMask[ni] = 1
+      thermRecCh[ni] = tl.receptorChannelIdx[j]
+    }
+  }
+  for (const ni of tl.pn) thermPnMask[ni] = 1
+  for (const ni of tl.bridge) thermBrMask[ni] = 1
+  for (const ni of tl.dna02) dna02Mask[ni] = 1
+  for (let j = 0; j < pl.lal.length; j++) {
+    const ni = pl.lal[j]
+    lalMask[ni] = 1
+    lalSlot[ni] = j
+  }
+  for (const ni of pl.dna03) dna03Mask[ni] = 1
+  for (const ni of pl.dng13) dng13Mask[ni] = 1
+
   const edgeCount = spec.edges.length
   for (let k = 0; k < edgeCount; k++) {
     const [src, dst, w] = spec.edges[k]
-    // Thermal/premotor-only nodes run via _projectThermalChain / applyLalPremotor;
-    // exclude them from the core oral/hygro/visual CSR loop & inSum denominator so
-    // adding them to the single 729-node graph never dilutes core synaptic drive.
-    if (!coreMask[src] || !coreMask[dst]) continue
     const sign = spec.nodes[src].sign
-    incoming[dst].push([src, w * sign])
-    inSum[dst] += w
+    if (coreMask[src] && coreMask[dst]) {
+      incoming[dst].push([src, w * sign])
+      inSum[dst] += w
+    }
+    // Real MaleCNS thermal & LAL073 premotor directed edges indexed directly by unified node index.
+    if (
+      (thermRecMask[src] && thermPnMask[dst]) ||
+      (thermPnMask[src] && thermBrMask[dst]) ||
+      (thermBrMask[src] && dna02Mask[dst])
+    ) {
+      thermIncoming[dst].push([src, w * sign])
+    }
+    if (lalMask[src] && (dna03Mask[dst] || dng13Mask[dst])) {
+      lalIncoming[dst].push([src, w * sign])
+    }
   }
   // Flat CSR arrays for fast stepping when un-lesioned
   const rowPtr = new Int32Array(n + 1)
@@ -133,6 +176,17 @@ function buildUnifiedGraph(spec) {
     n,
     nodes: spec.nodes,
     incoming,
+    thermIncoming,
+    lalIncoming,
+    thermRecMask,
+    thermRecCh,
+    thermPnMask,
+    thermBrMask,
+    dna02Mask,
+    lalMask,
+    lalSlot,
+    dna03Mask,
+    dng13Mask,
     inSum,
     rowPtr,
     srcIdx,
@@ -180,19 +234,23 @@ const KIND_HYGRO_MOIST_PN = 7
 const KIND_HYGRO_RELAY = 8
 const KIND_PRW075 = 9
 const KIND_IPC = 10
-const KIND_THERM_EXT = 11
+const KIND_SENS_THERM = 11
+const KIND_SENS_LAL = 12
+const KIND_THERM_PN = 13
+const KIND_THERM_BR = 14
 
 const CENTRAL_TONIC_TYPES = new Set([
   'DNa02',
   'DNa03',
   'DNa01',
+  'DNg13',
   'LAL010',
   'SMP245',
   'LHPD2c1',
   'AOTU016_a',
   'LAL030_a',
 ])
-const HYGRO_RELAY_TYPES = new Set(['SMP389_b', 'SLP330', 'AOTU012', 'WED125', 'WED127', 'DNg13'])
+const HYGRO_RELAY_TYPES = new Set(['SMP389_b', 'SLP330', 'AOTU012', 'WED125', 'WED127'])
 const NODE_KIND = new Uint8Array(UNIFIED_G.n)
 const NODE_TAU_SEC = new Float64Array(UNIFIED_G.n)
 const NODE_VIS_PROJ_SLOT = new Int16Array(UNIFIED_G.n).fill(-1)
@@ -214,9 +272,18 @@ const NODE_MOD_MASK = new Uint8Array(UNIFIED_G.n) // 1=oral, 2=hygro, 4=vis_proj
     NODE_MOD_MASK[i] = mask
 
     const isCoreActive = (mask & (1 | 2 | 4 | 8 | 16 | 32)) !== 0
-    if (!isCoreActive && (mask & (64 | 128)) !== 0) {
-      NODE_KIND[i] = KIND_THERM_EXT
-      NODE_TAU_SEC[i] = 0.025
+    if (UNIFIED_G.thermRecMask[i]) {
+      NODE_KIND[i] = KIND_SENS_THERM
+      NODE_TAU_SEC[i] = 0.005
+    } else if (UNIFIED_G.lalMask[i]) {
+      NODE_KIND[i] = KIND_SENS_LAL
+      NODE_TAU_SEC[i] = 0.005
+    } else if (!isCoreActive && UNIFIED_G.thermPnMask[i]) {
+      NODE_KIND[i] = KIND_THERM_PN
+      NODE_TAU_SEC[i] = 0.006
+    } else if (!isCoreActive && UNIFIED_G.thermBrMask[i]) {
+      NODE_KIND[i] = KIND_THERM_BR
+      NODE_TAU_SEC[i] = 0.006
     } else if (t === 'ISN' || t === 'LB3a' || t === 'LB3b' || t === 'LB3c' || t === 'LgAG2') {
       NODE_KIND[i] = KIND_SENS_ORAL
       NODE_TAU_SEC[i] = 0.007
@@ -308,26 +375,18 @@ export class UnifiedLocalCircuit {
     this.sugarAdaptL = 0
     this.sugarAdaptR = 0
 
-    // Thermal & premotor projection buffers (single unified DNa02/DNa03/DNg13 state)
-    const tl = this.g.thermalLocal
-    const pl = this.g.premotorLocal
-    this.thermRecBuf = new Float64Array(tl.receptors.length)
-    this.thermPnBuf = new Float64Array(tl.pn.length)
-    this.thermBridgeBuf = new Float64Array(tl.bridge.length)
-    this.thermDna02Buf = new Float64Array(tl.dna02.length)
-    this.thermPnRef = new Float64Array(tl.pn.length)
-    this.thermBridgeRef = new Float64Array(tl.bridge.length)
-    this.thermDna02Ref = new Float64Array(tl.dna02.length)
-    this.thermalDiff = 0
-    this.lalBuf = new Float64Array(pl.lal.length)
+    // Unified thermal receptor & LAL073 premotor inputs (propagated strictly inside `this.v`
+    // through real MaleCNS edges onto the ONE DNa02 / DNa03 / DNg13 state — zero separate buffers).
+    this.thermRate = new Float64Array(4)
+    this.lalDrive = new Float64Array(2)
     this.dng13L = this.g.byBodyId.get(11074)
     this.dng13R = this.g.byBodyId.get(512006)
     this.dng13 = [0, 0]
-    this.lal03Drive = [0, 0]
-    this.lal13Drive = [0, 0]
 
     // Tick guard so stepForTick runs EXACTLY ONCE per 10 ms simulation step
     this.lastMs = -1
+    this.lastStepSource = ''
+    this.lastThermIn = [NaN, NaN]
     this.lastEndoMs = -1
     this.endoManaged = false
 
@@ -520,102 +579,18 @@ export class UnifiedLocalCircuit {
     this.ipcActivity = meanIdx(v, this.endoIpcLocal)
   }
 
-  // Project a periphery edge list (dst, src, signedWeight) with tanh(sum / gain).
-  _projPeri(edgeKey, src, dst, gain) {
-    dst.fill(0)
-    const list = this.g.peripheryEdges[edgeKey]
-    for (let k = 0; k < list.length; k++) {
-      const e = list[k]
-      dst[e[0]] += src[e[1]] * e[2]
-    }
-    for (let j = 0; j < dst.length; j++) dst[j] = tanh(dst[j] / gain)
-  }
-
-  // Thermal TRN_VP2/TRN_VP3a -> PN -> bridge -> DNa02 projection running inside
-  // the ONE UnifiedLocalCircuit state vector (zero duplicate DNa02 in motor/periphery.mjs).
-  _projectThermalChain(values, balanced, pnBuf, brBuf, dnBuf, cutBodySet, writeMain) {
-    const tl = this.g.thermalLocal
-    const chIdx = tl.receptorChannelIdx
-    const recNodes = tl.receptors
-    const nodes = this.g.nodes
-    for (let j = 0; j < recNodes.length; j++) {
-      const nd = nodes[recNodes[j]]
-      const isTherm = nd.type === 'TRN_VP2' || nd.type === 'TRN_VP3a'
-      if (!isTherm) {
-        this.thermRecBuf[j] = 0
-        continue
-      }
-      if (cutBodySet && cutBodySet.has(nd.bodyId)) {
-        this.thermRecBuf[j] = 0
-        continue
-      }
-      const k = chIdx[j]
-      this.thermRecBuf[j] = balanced ? 0.5 * (values[k & ~1] + values[k | 1]) : values[k]
-    }
-    this._projPeri('receptors>pn', this.thermRecBuf, pnBuf, 780)
-    this._projPeri('pn>bridge', pnBuf, brBuf, 70)
-    this._projPeri('bridge>dNa02', brBuf, dnBuf, 300)
-    if (cutBodySet?.has(523769)) dnBuf[0] = 0
-    if (cutBodySet?.has(10360)) dnBuf[1] = 0
-    if (writeMain) {
-      for (let j = 0; j < recNodes.length; j++) {
-        const nd = nodes[recNodes[j]]
-        if (nd.type === 'TRN_VP2' || nd.type === 'TRN_VP3a') this.v[recNodes[j]] = this.thermRecBuf[j]
-      }
-      for (let j = 0; j < tl.pn.length; j++) {
-        const ni = tl.pn[j]
-        if (NODE_KIND[ni] === KIND_THERM_EXT) this.v[ni] = pnBuf[j]
-      }
-      for (let j = 0; j < tl.bridge.length; j++) {
-        const ni = tl.bridge[j]
-        if (NODE_KIND[ni] === KIND_THERM_EXT) this.v[ni] = brBuf[j]
-      }
-    }
-    return dnBuf[0] - dnBuf[1]
-  }
-
-  // Update thermal avoidance from TRN_VP2/TRN_VP3a through the ONE unified graph.
-  applyThermalDrive(rateVec, spatialVec, kSalience, cut = {}) {
-    const cutBodySet = cut.bodyIds ? (cut.bodyIds instanceof Set ? cut.bodyIds : new Set(cut.bodyIds)) : null
-    if (cut.DNa02 || cut.disconnect || (cutBodySet?.has(523769) && cutBodySet?.has(10360))) {
-      this.thermalDiff = 0
-      return 0
-    }
-    const raw = this._projectThermalChain(rateVec, false, this.thermPnBuf, this.thermBridgeBuf, this.thermDna02Buf, cutBodySet, true)
-    const base = this._projectThermalChain(rateVec, true, this.thermPnRef, this.thermBridgeRef, this.thermDna02Ref, cutBodySet, false)
-    const dyn =
-      this._projectThermalChain(spatialVec, false, this.thermPnBuf, this.thermBridgeBuf, this.thermDna02Buf, cutBodySet, false) -
-      this._projectThermalChain(spatialVec, true, this.thermPnRef, this.thermBridgeRef, this.thermDna02Ref, cutBodySet, false)
-    this.thermalDiff = cut.heatBridge ? 0 : raw - base + kSalience * dyn
-    return this.thermalDiff
-  }
-
-  // Update LAL073 -> DNa03 / DNg13 inside the ONE UnifiedLocalCircuit state vector.
-  applyLalPremotor(lalArr, cut = {}) {
+  // Update LAL073 input vector for the ONE UnifiedLocalCircuit state vector
+  // and mirror the single authoritative DNa03/DNg13 membrane states out.
+  setLalDrive(lalArr, cut = {}) {
     const pl = this.g.premotorLocal
     const cutBodySet = cut.bodyIds ? (cut.bodyIds instanceof Set ? cut.bodyIds : new Set(cut.bodyIds)) : null
     for (let j = 0; j < pl.lal.length; j++) {
       const ni = pl.lal[j]
-      const val = cut.LAL073 || (cutBodySet && cutBodySet.has(this.g.nodes[ni].bodyId)) ? 0 : lalArr[j]
-      this.lalBuf[j] = val
-      this.v[ni] = val
+      this.lalDrive[j] = cut.LAL073 || cutBodySet?.has(this.g.nodes[ni].bodyId) ? 0 : lalArr[j]
     }
-    const d03 = [0, 0]
-    const d13 = [0, 0]
-    const e03 = this.g.peripheryEdges['lal>dNa03']
-    for (let k = 0; k < e03.length; k++) d03[e03[k][0]] += this.lalBuf[e03[k][1]] * e03[k][2]
-    const e13 = this.g.peripheryEdges['lal>dNg13']
-    for (let k = 0; k < e13.length; k++) d13[e13[k][0]] += this.lalBuf[e13[k][1]] * e13[k][2]
-    // Store LAL073 premotor drives for the next unified propagation step (zero ratcheting,
-    // zero wiping of hygro/visual activity in the shared DNa03/DNg13 state vector `this.v`),
-    // and mirror the single authoritative DNa03/DNg13 state out to `this.dna03`/`this.dng13`.
-    const n03L = pl.dna03[0], n03R = pl.dna03[1]
-    const n13L = pl.dng13[0], n13R = pl.dng13[1]
-    const d03Idx = [n03L, n03R]
-    const d13Idx = [n13L, n13R]
+    const d03Idx = [pl.dna03[0], pl.dna03[1]]
+    const d13Idx = [pl.dng13[0], pl.dng13[1]]
     for (let j = 0; j < 2; j++) {
-      this.lal03Drive[j] = cut.DNa03 ? 0 : tanh(d03[j] / 33)
-      this.lal13Drive[j] = cut.DNg13 ? 0 : tanh(d13[j] / 220)
       this.dna03[j] = cut.DNa03 || cutBodySet?.has(this.g.nodes[d03Idx[j]].bodyId) ? 0 : this.v[d03Idx[j]]
       this.dng13[j] = cut.DNg13 || cutBodySet?.has(this.g.nodes[d13Idx[j]].bodyId) ? 0 : this.v[d13Idx[j]]
     }
@@ -708,22 +683,27 @@ export class UnifiedLocalCircuit {
     // 4. Two-timescale hygrosensory adaptation (Olsen & Wilson 2008; Das et al. 2011;
     //    Enjin 2016 Curr Biol; Knecht 2017 eLife) + AL lateral contrast normalization (Gaudry 2013).
     //    Purely a function of local antennal humidity history — zero dish/sugar/timer logic.
+    //    Slow AL/VP5 glomerular habituation accumulates under sustained high humidity (>72% RH)
+    //    and recovers promptly in drier ambient air (<64% RH), preventing moderate-humidity transit
+    //    from blinding long-range water search while attenuating prolonged unrewarded wet-patch bouts.
     const humArr = s.humidity ?? [50, 50]
     const alphaHumFast = 1 - exp(-dt / 4.0)
-    const alphaHumSlow = 1 - exp(-dt / 25.0)
+    const alphaHumBuild = 1 - exp(-dt / 14.0)
+    const alphaHumRec = 1 - exp(-dt / 7.0)
     for (let side = 0; side < 2; side++) {
       const hum = clip(humArr[side] / 100) * 100
       if (!Number.isFinite(this.adaptHum[side])) this.adaptHum[side] = hum
       if (!Number.isFinite(this.adaptHumSlow[side])) this.adaptHumSlow[side] = hum
       this.adaptHum[side] += alphaHumFast * (hum - this.adaptHum[side])
-      this.adaptHumSlow[side] += alphaHumSlow * (hum - this.adaptHumSlow[side])
+      const aSlow = hum > this.adaptHumSlow[side] ? (hum > 72 ? alphaHumBuild : alphaHumFast * 0.25) : alphaHumRec
+      this.adaptHumSlow[side] += aSlow * (hum - this.adaptHumSlow[side])
     }
     const meanHum = 0.5 * (clip(humArr[0] / 100) * 100 + clip(humArr[1] / 100) * 100)
     const meanAdaptFast = 0.5 * (this.adaptHum[0] + this.adaptHum[1])
     const meanAdaptSlow = 0.5 * (this.adaptHumSlow[0] + this.adaptHumSlow[1])
     const effAdapt = max(meanAdaptFast, meanAdaptSlow)
-    // Ambient 50% RH stays at adaptFactor=1.0; prolonged >80% RH habituates smoothly to 6%.
-    const adaptFactor = 1 - 0.94 * clip((effAdapt - 58) / 26)
+    // Ambient 50-62% RH stays near adaptFactor=1.0; prolonged >82% RH habituates smoothly to 6%.
+    const adaptFactor = 1 - 0.94 * clip((effAdapt - 60) / 24)
 
     // Leucokinin / thirst modulation on real VP5/VP4 pathways (Chu et al. 2024 PNAS):
     // - VP5+Z_adPN (moist attraction): enhanced by thirst.
@@ -743,7 +723,7 @@ export class UnifiedLocalCircuit {
       // Smooth sigmoidal AL bilateral contrast normalization (never clips/inverts at large gradients).
       // Purely zero when humidity[0] === humidity[1] or when sacculus is cut.
       const cSig = tanh(220.0 * contra)
-      const transGain = 0.65 + 0.35 * adaptFactor
+      const transGain = 0.35 + 0.65 * adaptFactor
       const moistRaw = clip(
         (0.20 * absH + 0.65 * max(0, absH - 0.40)) * adaptFactor +
           2.5 * max(0, delta) * transGain +
@@ -815,13 +795,13 @@ export class UnifiedLocalCircuit {
       return false
     }
 
-    const propagate = (stateArr, nextArr, lgL, lgR, vp4In, vp5In, isMainState) => {
+    const propagate = (stateArr, nextArr, lgL, lgR, vp4In, vp5In, thermIn, lalIn, isMainState) => {
       // Removed artificial bitGate = max(0, 1 - 1.15 * bitVal) hard-zero shortcut.
       // BiT (PRW004) acts via its real PRW004 -> PRW075 / IPC -> insulin neuroendocrine circuit.
       const sugarTerminalGain = clip(sweetMod * gatePhys)
       nextArr.fill(0)
 
-      // Sensory cuts apply symmetrically to both `v` and common-mode reference `vMean`
+      // Sensory & upstream-relay cuts apply symmetrically to both `v` and common-mode reference `vMean`
       // (matching motor/periphery.mjs: "It sees exactly the same total input, including sensory cuts.")
       const isBlocked = (idx) => cutBodySet !== null && cutBodySet.has(g.nodes[idx].bodyId)
 
@@ -846,6 +826,17 @@ export class UnifiedLocalCircuit {
         const sd = sideIdx(g.nodes[i])
         if (sd >= 0) nextArr[i] = isBlocked(i) ? 0 : vp5In[sd]
       }
+      const tlRec = g.thermalLocal.receptors
+      for (let j = 0; j < tlRec.length; j++) {
+        const ni = tlRec[j]
+        if (!g.thermRecMask[ni]) continue
+        nextArr[ni] = isBlocked(ni) ? 0 : thermIn[g.thermRecCh[ni]]
+      }
+      const plLal = g.premotorLocal.lal
+      for (let j = 0; j < plLal.length; j++) {
+        const ni = plLal[j]
+        nextArr[ni] = cut.LAL073 || isBlocked(ni) ? 0 : lalIn[j]
+      }
       const visProj = g.visualProjLocal
       for (let slot = 0; slot < VIS_PROJ_N; slot++) {
         const idx = visProj[slot]
@@ -860,13 +851,31 @@ export class UnifiedLocalCircuit {
       }
 
       // Single unified graph update loop (zero duplicate neurons, zero re-normalization on lesion)
-      const { rowPtr, srcIdx, edgeW, inSum, incoming, nodes } = g
+      const { rowPtr, srcIdx, edgeW, inSum, incoming, thermIncoming, lalIncoming, nodes, thermPnMask, thermBrMask } = g
       for (let i = 0; i < g.n; i++) {
         const kind = NODE_KIND[i]
-        if (kind === KIND_SENS_ORAL || kind === KIND_SENS_HYGRO || kind === KIND_VIS_PROJ || kind === KIND_THERM_EXT) continue
+        if (
+          kind === KIND_SENS_ORAL ||
+          kind === KIND_SENS_HYGRO ||
+          kind === KIND_VIS_PROJ ||
+          kind === KIND_SENS_THERM ||
+          kind === KIND_SENS_LAL
+        ) continue
         const nd = nodes[i]
         if (isCutNode(i, nd, isMainState)) {
           nextArr[i] = 0
+          continue
+        }
+        // Thermal-only PN & bridge nodes: symmetric bodyId lesion + fixed physiological conductance.
+        if (kind === KIND_THERM_PN || kind === KIND_THERM_BR) {
+          if (isBlocked(i)) {
+            nextArr[i] = 0
+            continue
+          }
+          const tInc = thermIncoming[i]
+          let tCur = 0
+          for (let k = 0; k < tInc.length; k++) tCur += stateArr[tInc[k][0]] * tInc[k][1]
+          nextArr[i] = max(0, tanh(tCur / (kind === KIND_THERM_PN ? 780 : 70)))
           continue
         }
         if (kind === KIND_BIT || kind === KIND_PRW075 || kind === KIND_IPC) {
@@ -894,45 +903,65 @@ export class UnifiedLocalCircuit {
           }
           continue
         }
+        // Shared thermal PNs/bridges also apply bodyId cuts symmetrically across v & vMean
+        if ((thermPnMask[i] || thermBrMask[i]) && isBlocked(i)) {
+          nextArr[i] = 0
+          continue
+        }
         const denom = inSum[i]
-        if (!denom) continue
-
         let cur = 0
-        const skipVisDirect = Boolean(cut.noDirect && nd.type === 'DNa02')
-        const skipVisRelay = Boolean(cut.noRelay && nd.type === 'DNa02')
-        if (useFastCSR) {
-          for (let p = rowPtr[i], pe = rowPtr[i + 1]; p < pe; p++) {
-            const sNode = srcIdx[p]
-            if (skipVisDirect && (NODE_MOD_MASK[sNode] & 4)) continue
-            if (skipVisRelay && (NODE_MOD_MASK[sNode] & 8)) continue
-            cur += stateArr[sNode] * edgeW[p]
-          }
-        } else {
-          const inc = incoming[i]
-          for (let k = 0; k < inc.length; k++) {
-            const sNode = inc[k][0]
-            if (skipVisDirect && (NODE_MOD_MASK[sNode] & 4)) continue
-            if (skipVisRelay && (NODE_MOD_MASK[sNode] & 8)) continue
-            cur += stateArr[sNode] * inc[k][1]
+        if (denom) {
+          const skipVisDirect = Boolean(cut.noDirect && nd.type === 'DNa02')
+          const skipVisRelay = Boolean(cut.noRelay && nd.type === 'DNa02')
+          if (useFastCSR) {
+            for (let p = rowPtr[i], pe = rowPtr[i + 1]; p < pe; p++) {
+              const sNode = srcIdx[p]
+              if (skipVisDirect && (NODE_MOD_MASK[sNode] & 4)) continue
+              if (skipVisRelay && (NODE_MOD_MASK[sNode] & 8)) continue
+              cur += stateArr[sNode] * edgeW[p]
+            }
+          } else {
+            const inc = incoming[i]
+            for (let k = 0; k < inc.length; k++) {
+              const sNode = inc[k][0]
+              if (skipVisDirect && (NODE_MOD_MASK[sNode] & 4)) continue
+              if (skipVisRelay && (NODE_MOD_MASK[sNode] & 8)) continue
+              cur += stateArr[sNode] * inc[k][1]
+            }
           }
         }
-        const synDrive = cur / denom
+        const synDrive = denom ? cur / denom : 0
+
+        // Converging real MaleCNS thermal drive (TRN -> PN -> bridge -> DNa02)
+        let thermExtra = 0
+        if (thermPnMask[i] || thermBrMask[i] || (g.dna02Mask[i] && !cut.heatBridge)) {
+          const tInc = thermIncoming[i]
+          if (tInc.length) {
+            let tCur = 0
+            for (let k = 0; k < tInc.length; k++) tCur += stateArr[tInc[k][0]] * tInc[k][1]
+            const tGain = thermPnMask[i] ? 780 : thermBrMask[i] ? 70 : 1200
+            thermExtra = tCur / tGain
+          }
+        }
 
         if (kind === KIND_HYGRO_WET_PN) {
-          nextArr[i] = max(0, tanh(synDrive * 2.2)) * wetMod
+          nextArr[i] = max(0, tanh(synDrive * 2.2 + thermExtra)) * wetMod
         } else if (kind === KIND_HYGRO_MOIST_PN) {
-          nextArr[i] = max(0, tanh(synDrive * 2.2)) * moistMod
+          nextArr[i] = max(0, tanh(synDrive * 2.2 + thermExtra)) * moistMod
         } else if (kind === KIND_HYGRO_RELAY) {
-          const lalExtra =
-            i === this.dng13L ? this.lal13Drive[0] : i === this.dng13R ? this.lal13Drive[1] : 0
-          nextArr[i] = max(0, tanh(synDrive * HYGRO_RELAY_GAIN + lalExtra))
+          nextArr[i] = max(0, tanh(synDrive * HYGRO_RELAY_GAIN + thermExtra))
         } else if (kind === KIND_CENTRAL_TONIC) {
-          const lalExtra =
-            i === this.dna03L ? this.lal03Drive[0] : i === this.dna03R ? this.lal03Drive[1] : 0
-          nextArr[i] = max(0, tanh(TONIC_BIAS + CENTRAL_GAIN * synDrive + lalExtra))
+          let lalExtra = 0
+          const lInc = lalIncoming[i]
+          if (lInc.length) {
+            let lCur = 0
+            for (let k = 0; k < lInc.length; k++) lCur += stateArr[lInc[k][0]] * lInc[k][1]
+            lalExtra = lCur / (g.dna03Mask[i] ? 33 : 220)
+          }
+          nextArr[i] = max(0, tanh(TONIC_BIAS + CENTRAL_GAIN * synDrive + thermExtra + lalExtra))
         } else {
           // Quiescent oral relays & motor neurons (non-latching threshold + gain)
-          nextArr[i] = max(0, tanh((synDrive - ORAL_THR) * ORAL_GAIN))
+          nextArr[i] = max(0, tanh((synDrive - ORAL_THR) * ORAL_GAIN + thermExtra))
         }
       }
 
@@ -946,10 +975,17 @@ export class UnifiedLocalCircuit {
       return sugarTerminalGain
     }
 
+    const thermMean = [
+      0.5 * (this.thermRate[0] + this.thermRate[1]),
+      0.5 * (this.thermRate[0] + this.thermRate[1]),
+      0.5 * (this.thermRate[2] + this.thermRate[3]),
+      0.5 * (this.thermRate[2] + this.thermRate[3]),
+    ]
+    const lalMean = [0.5 * (this.lalDrive[0] + this.lalDrive[1]), 0.5 * (this.lalDrive[0] + this.lalDrive[1])]
     for (let stepIdx = 0; stepIdx < subSteps; stepIdx++) {
-      this.sugarTerminalGain = propagate(v, next, sugarPhasicL, sugarPhasicR, this.ir40, this.ir68, true)
-      // Common-mode baseline cancels anatomical L/R asymmetry across both sugar and humidity pathways.
-      propagate(vMean, nextMean, sugarPhasicM, sugarPhasicM, [vp4Mean, vp4Mean], [vp5Mean, vp5Mean], false)
+      this.sugarTerminalGain = propagate(v, next, sugarPhasicL, sugarPhasicR, this.ir40, this.ir68, this.thermRate, this.lalDrive, true)
+      // Common-mode baseline cancels anatomical L/R asymmetry across sugar, humidity, thermal, and LAL pathways.
+      propagate(vMean, nextMean, sugarPhasicM, sugarPhasicM, [vp4Mean, vp4Mean], [vp5Mean, vp5Mean], thermMean, lalMean, false)
     }
 
     // 5. Read out shared descending & motor neuron activities from the ONE state vector `v`
@@ -970,6 +1006,7 @@ export class UnifiedLocalCircuit {
     this.dna02 = [dL, dR]
     this.dna03 = [v[this.dna03L], v[this.dna03R]]
     this.dna01 = [v[this.dna01L], v[this.dna01R]]
+    this.dng13 = [v[this.dng13L], v[this.dng13R]]
 
     // ONE SINGLE unified DNa02 steering readout (strictly ipsilateral: L-R > 0 => left turn).
     // ZERO lipSweet > 0.5 cutoff gate, ZERO separate modality turn sums, ZERO R-L sign flips!
@@ -1001,11 +1038,54 @@ export class UnifiedLocalCircuit {
   }
 
   // Ensure the unified circuit updates EXACTLY ONCE per 10 ms world tick
-  stepForTick(w, a, s, cut = {}, opts = {}) {
-    if (this.lastMs === w.ms) return this.mn9
+  // when driven by w.step() (oral -> sense), while still advancing on every call
+  // during standalone env.sense() unit tests.
+  stepForTick(w, a, s, cut = {}, opts = {}, source = 'sense') {
+    const t0 = s.temperature?.[0] ?? NaN
+    const t1 = s.temperature?.[1] ?? NaN
+    const thermChanged = t0 !== this.lastThermIn[0] || t1 !== this.lastThermIn[1]
+    if (source === 'sense' && this.lastMs === w.ms && this.lastStepSource === 'oral' && !thermChanged) return this.mn9
+    if (source === 'oral' && this.lastMs === w.ms && this.lastStepSource === 'oral') return this.mn9
     this.lastMs = w.ms
+    this.lastStepSource = source
+    this.lastThermIn[0] = t0
+    this.lastThermIn[1] = t1
+    // Keep peripheral antennal temperature rates fresh even when b.oral triggers first in a tick.
+    const env = a.brain?.environment
+    if (env && s.temperature) {
+      const mergedCut = { ...w.cut, ...cut }
+      for (let i = 0; i < 2; i++) {
+        const t = s.temperature[i]
+        const x = env.adapt[i]
+        if (!Number.isFinite(x)) {
+          env.adapt[i] = t
+          env.input[i] = t
+        }
+        const inp = env.input[i] + 0.28 * (t - env.input[i])
+        const adp = env.adapt[i] + 0.021 * (inp - env.adapt[i])
+        if (source === 'sense') {
+          env.input[i] = inp
+          env.adapt[i] = adp
+        }
+        const change = inp - adp
+        const warm = 1 / (1 + exp(-(inp - 26) * 1.35))
+        const cold = 1 / (1 + exp(-(21.5 - inp) * 1.15))
+        const leftCut = (!i && mergedCut.leftArista) || (i && mergedCut.rightArista)
+        const wRate = mergedCut.hot || mergedCut.thermo || leftCut ? 0 : clip(0.8 * warm + 0.65 * warm * tanh(3 * change))
+        const cRate = mergedCut.cool || mergedCut.thermo || leftCut ? 0 : clip(0.85 * cold - 0.65 * cold * tanh(3 * change))
+        this.thermRate[i] = wRate
+        this.thermRate[2 + i] = cRate
+        if (source === 'sense') {
+          env.rate[i] = wRate
+          env.rate[2 + i] = cRate
+          env.rate[4 + i] = 0
+          env.rate[6 + i] = 0
+        }
+      }
+    }
     // Apply physical Raoult-law water-activity adjustment before reading s.humidity
-    if (!opts.noWaterActivity && w.food?.length) {
+    // (only for real arena ticks where s === a.stimulus; preserve synthetic probe packets).
+    if (!opts.noWaterActivity && s === a.stimulus && w.food?.length) {
       const co = Math.cos(a.yaw),
         si = Math.sin(a.yaw)
       for (let i = 0; i < 2; i++) {
@@ -1029,24 +1109,21 @@ export class UnifiedLocalCircuit {
   }
 }
 
-// Install the unified single-specimen local circuit on a single fly inside CandidateRoom.
-function attachCandidate(w, a, opts) {
-  const b = a.brain
-  const env = b.environment
-  const unified = new UnifiedLocalCircuit()
-  a.thirstCandidate = {
-    circuit: unified,
-    scrambleLegacy: Boolean(opts.scrambleLegacy),
-    bypassChecks: 0,
-    wallZeroHits: 0,
-  }
-  if (!b.channels) b.channels = unified
+const V_REST_TONIC = tanh(0.22)
 
-  // 0. Unify endocrine ISN (4), PRW004/BiT (1), PRW075 (4), and IPC (16) inside
-  //    UnifiedLocalCircuit.v without modifying frozen endocrine/feeding.mjs.
+// Install / re-install stateless own-property hooks on a single fly (both IntegratedRoom
+// and CandidateRoom hooks) using ONLY serializable state on `a.integration` & `a.thirstCandidate`.
+export function installFlyHooks(w, a) {
+  const b = a.brain
+  const l = b.legs
+  const env = b.environment
+  const p = a.palate
+  const tc = a.thirstCandidate
+  const unified = tc.circuit
+  const opts = tc.opts ?? {}
   const endo = a.endocrine
+
   if (endo) {
-    unified.initEndocrine(endo)
     endo.secrete = (fly, cut = {}, dt = 0.01) => {
       const relax = (v, x, t) => v + (x - v) * -expm1(-dt / t)
       const h = fly.h
@@ -1081,29 +1158,42 @@ function attachCandidate(w, a, opts) {
     }
   }
 
-  // 1. Replace binary aqueous with continuous hypo-osmotic ppk28 response on every food dish,
-  //    AND keep realistic Raoult-law water activity (never zeroing juice humidity!).
-  for (const dish of w.food) {
-    const mol = dish.pure ? 0 : (dish.molarity ?? (dish.sucroseMM ?? 700) / 1000)
-    dish.molarity = mol
-    dish.sucroseMM = Math.round(mol * 1000)
-    dish.aqueous = ppk28Response(mol, w.cut)
-    dish.waterActivity = waterActivity(mol)
-  }
+  // Prototype-bound originals (never capture stale closure wrappers)
+  const protoSample = Object.getPrototypeOf(p).sample
+  const protoTouch = Object.getPrototypeOf(l).touchDrive
+  const protoPremotor = Object.getPrototypeOf(env).premotor
+  const protoAfferents = Object.getPrototypeOf(b.wings).afferents
 
-  // 2. Patch oral(): strictly reads unified circuit motor neurons (zero fallback to old b.oral()).
-  const origSample = a.palate.sample.bind(a.palate)
-  a.palate.sample = (s, cut) => {
-    origSample(s, cut)
-    if (opts.scrambleLegacy) {
-      b.rawMN9 = 0.9999
-      a.integration.initialTaste = 0.9999
-      a.integration.spikeDrive = 0.9999
+  const iState = a.integration
+  if (iState) {
+    p.sample = (s, cut) => {
+      protoSample.call(p, s, cut)
+      iState.initialTaste = b.rawMN9
+      iState.spikeDrive = cut.MN9 ? 0 : clip(p.commands.base)
+      b.rawMN9 = max(b.rawMN9, iState.spikeDrive)
+      iState.samples++
+      if (opts.scrambleLegacy) {
+        b.rawMN9 = 0.9999
+        iState.initialTaste = 0.9999
+        iState.spikeDrive = 0.9999
+      }
+    }
+    l.touchDrive = (s, cut) => {
+      if (iState.tick === w.steps) return
+      iState.tick = w.steps
+      if (iState.vision.observation > 1e-12 && !cut.MDN) {
+        l.touchActive = true
+        const support = cut.tripodGain ? s.foot : clip(2 * s.foot)
+        for (let j = 0; j < l.mdn.length; j++) {
+          l.mdn[j] = clip(l.mdn[j] + (0.27 / 0.73) * iState.vision.backward[j] * support)
+        }
+      }
+      protoTouch.call(l, s, cut)
     }
   }
 
   b.oral = (s, _stretch, cut = {}) => {
-    const mn9 = unified.stepForTick(w, a, s, cut, opts)
+    const mn9 = unified.stepForTick(w, a, s, cut, opts, 'oral')
     b.mn = mn9
     const m = b.mouth
     m.pump = mn9
@@ -1117,47 +1207,23 @@ function attachCandidate(w, a, opts) {
     b.feeding.update(s, m.pump, cut)
     if (opts.scrambleLegacy) {
       b.rawMN9 = 0.987654
-      a.thirstCandidate.bypassChecks++
+      tc.bypassChecks++
     }
   }
 
-  // 3. Patch env.sense(): peripheral warm/cold adaptation runs here; thermal, humidity,
-  //    sugar, and visual steering ALL run through the SINGLE unified 729-node DNa02 state
-  //    (zero duplicate motor/periphery.mjs Chain.dNa02 projections, env.sugarTurn = 0, env.janu = 0).
   env.sense = (s, cut = {}) => {
-    for (let i = 0; i < 2; i++) {
-      const t = s.temperature[i]
-      const x = env.adapt[i]
-      if (!Number.isFinite(x)) {
-        env.adapt[i] = t
-        env.input[i] = t
-      }
-      env.input[i] += 0.28 * (t - env.input[i])
-      env.adapt[i] += 0.021 * (env.input[i] - env.adapt[i])
-      const change = env.input[i] - env.adapt[i]
-      const warm = 1 / (1 + exp(-(env.input[i] - 26) * 1.35))
-      const cold = 1 / (1 + exp(-(21.5 - env.input[i]) * 1.15))
-      const leftCut = (!i && cut.leftArista) || (i && cut.rightArista)
-      env.rate[i] = cut.hot || cut.thermo || leftCut ? 0 : clip(0.8 * warm + 0.65 * warm * tanh(3 * change))
-      env.rate[2 + i] =
-        cut.cool || cut.thermo || leftCut ? 0 : clip(0.85 * cold - 0.65 * cold * tanh(3 * change))
-      env.rate[4 + i] = 0
-      env.rate[6 + i] = 0
-    }
+    unified.stepForTick(w, a, s, cut, opts, 'sense')
     env.hot = 0.5 * (env.rate[0] + env.rate[1])
     env.cool = 0.5 * (env.rate[2] + env.rate[3])
-    const kSalience = env.thermal.update(env.input, env.rate, cut)
-    unified.stepForTick(w, a, s, cut, opts)
-    const thermalAvoid = unified.applyThermalDrive(env.rate, env.thermal.spatial, kSalience, { ...w.cut, ...cut })
-    env.avoid = thermalAvoid
     // Mirror the SINGLE authoritative DNa02 state back into env.sensory.dNa02 (maxDiff === 0)
     env.sensory.dNa02[0] = unified.dna02[0]
     env.sensory.dNa02[1] = unified.dna02[1]
     env.dry = unified.dryDrive
     env.moist = unified.moistDrive
+    env.avoid = unified.dna02Diff
     const cutBodySet = cut.bodyIds ? (cut.bodyIds instanceof Set ? cut.bodyIds : new Set(cut.bodyIds)) : null
     const bothDNa02Cut = cut.DNa02 || cut.disconnect || (cutBodySet?.has(523769) && cutBodySet?.has(10360))
-    env.turn = tanh(155 * thermalAvoid + (bothDNa02Cut ? 0 : unified.dna02Turn))
+    env.turn = bothDNa02Cut ? 0 : unified.dna02Turn
     env.janu = 0
     env.sugarTurn = 0
     if (opts.scrambleLegacy) {
@@ -1167,41 +1233,103 @@ function attachCandidate(w, a, opts) {
     return env.turn
   }
 
-  // 4. Patch env.premotor(): zero static wallR-wallL accumulator during controller.mjs steering sum;
-  //    mirror single unified DNa03/DNg13 state back into env.inner/env.outer;
-  //    add parallel low-gain DNa01 drive. Restore wall values before flight afferents.
-  const origPremotor = env.premotor.bind(env)
-  let visualHold = null
   env.premotor = (brain, s, cut = {}) => {
     env.janu = 0
-    origPremotor(brain, s, cut)
-    unified.applyLalPremotor(env.lal, { ...w.cut, ...cut })
+    if (iState) {
+      env.brake = tc.baseBrake ?? env.brake
+      protoPremotor.call(env, brain, s, cut)
+      tc.baseBrake = env.brake
+      env.brake = clip(tc.baseBrake + (1 - tc.baseBrake) * iState.vision.slowing * s.foot)
+    } else {
+      protoPremotor.call(env, brain, s, cut)
+    }
+    unified.setLalDrive(env.lal, { ...w.cut, ...cut })
     env.inner[0] = unified.dna03[0]
     env.inner[1] = unified.dna03[1]
     env.outer[0] = unified.dng13[0]
     env.outer[1] = unified.dng13[1]
-    env.steerGain = clip(1 + 0.18 * mean(env.outer) + 0.14 * mean(env.inner))
+    // Inhibitory LAL073 modulation relative to resting tonic baseline (vRest = tanh(0.22)).
+    const dOuter = 0.5 * (min(0, env.outer[0] - V_REST_TONIC) + min(0, env.outer[1] - V_REST_TONIC))
+    const dInner = 0.5 * (min(0, env.inner[0] - V_REST_TONIC) + min(0, env.inner[1] - V_REST_TONIC))
+    env.steerGain = clip(1 + 0.18 * dOuter + 0.14 * dInner)
     // Pure tonic locomotor fluctuation modulated only by neural/physical braking.
     // Removes retired exp(-3.5*(brain.food + brain.goal)) priority suppression formula.
     env.explore = (2.1 * env.arousal + env.imprecision) * (1 - clip(brain.brake))
-    visualHold = [s.wallL, s.wallR, s.front, env.explore]
+    tc.visualHold = [s.wallL, s.wallR, s.front, env.explore]
     s.wallL = s.wallR = s.front = 0
     env.explore += unified.dna01Turn + (opts.visualPosControl ? 1e-4 : 0)
-    a.thirstCandidate.wallZeroHits++
+    tc.wallZeroHits++
     if (opts.scrambleLegacy) {
       env.janu = 0.9999
       if (env.moisture) env.moisture.contrast = -0.9999
     }
   }
 
-  const origAfferents = b.wings.afferents.bind(b.wings)
   b.wings.afferents = (s, legs, cut) => {
-    if (visualHold) {
-      ;[s.wallL, s.wallR, s.front, env.explore] = visualHold
-      visualHold = null
+    if (tc.visualHold) {
+      ;[s.wallL, s.wallR, s.front, env.explore] = tc.visualHold
+      tc.visualHold = null
     }
-    return origAfferents(s, legs, cut)
+    return protoAfferents.call(b.wings, s, legs, cut)
   }
+}
+
+export function detachCandidateHooks(w) {
+  if (w.staticField && Object.hasOwn(w.staticField, 'rand')) delete w.staticField.rand
+  for (const a of w.flies) {
+    const b = a.brain
+    if (a.endocrine && Object.hasOwn(a.endocrine, 'secrete')) delete a.endocrine.secrete
+    if (a.palate && Object.hasOwn(a.palate, 'sample')) delete a.palate.sample
+    if (b?.legs && Object.hasOwn(b.legs, 'touchDrive')) delete b.legs.touchDrive
+    if (b && Object.hasOwn(b, 'oral')) delete b.oral
+    if (b?.environment && Object.hasOwn(b.environment, 'sense')) delete b.environment.sense
+    if (b?.environment && Object.hasOwn(b.environment, 'premotor')) delete b.environment.premotor
+    if (b?.wings && Object.hasOwn(b.wings, 'afferents')) delete b.wings.afferents
+  }
+}
+
+export function reattachCandidateHooks(w) {
+  if (w.staticField) w.staticField.rand = () => w.rand()
+  for (const a of w.flies) {
+    if (a.thirstCandidate) installFlyHooks(w, a)
+  }
+}
+
+// Install the unified single-specimen local circuit on a single fly inside CandidateRoom.
+function attachCandidate(w, a, opts) {
+  const b = a.brain
+  const env = b.environment
+  const unified = new UnifiedLocalCircuit()
+  a.thirstCandidate = {
+    circuit: unified,
+    opts: {
+      scrambleLegacy: Boolean(opts.scrambleLegacy),
+      noWaterActivity: Boolean(opts.noWaterActivity),
+      visualPosControl: Boolean(opts.visualPosControl),
+    },
+    scrambleLegacy: Boolean(opts.scrambleLegacy),
+    bypassChecks: 0,
+    wallZeroHits: 0,
+    baseBrake: env.brake,
+    visualHold: null,
+  }
+  if (!b.channels) b.channels = unified
+
+  // 0. Unify endocrine ISN (4), PRW004/BiT (1), PRW075 (4), and IPC (16) inside
+  //    UnifiedLocalCircuit.v without modifying frozen endocrine/feeding.mjs.
+  if (a.endocrine) unified.initEndocrine(a.endocrine)
+
+  // 1. Replace binary aqueous with continuous hypo-osmotic ppk28 response on every food dish,
+  //    AND keep realistic Raoult-law water activity (never zeroing juice humidity!).
+  for (const dish of w.food) {
+    const mol = dish.pure ? 0 : (dish.molarity ?? (dish.sucroseMM ?? 700) / 1000)
+    dish.molarity = mol
+    dish.sucroseMM = Math.round(mol * 1000)
+    dish.aqueous = ppk28Response(mol, w.cut)
+    dish.waterActivity = waterActivity(mol)
+  }
+
+  installFlyHooks(w, a)
 }
 
 export class CandidateRoom extends IntegratedRoom {

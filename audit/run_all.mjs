@@ -11,6 +11,7 @@ import { runBypass } from './bypass.mjs'
 import { runZeroSugar } from './zero_sugar.mjs'
 import { runRegression } from './regression.mjs'
 import { runMatched } from './matched.mjs'
+import { runHoldoutIntegrity } from './holdout_integrity.mjs'
 
 const args = process.argv.slice(2)
 const record = args.includes('--record')
@@ -46,6 +47,7 @@ runSection('lesions', () => runLesions())
 runSection('bypass', () => runBypass())
 runSection('zero_sugar', () => runZeroSugar())
 runSection('regression', () => runRegression())
+runSection('holdout_integrity', () => runHoldoutIntegrity())
 if (!quick) {
   runSection('matched', () => runMatched())
 }

@@ -298,10 +298,10 @@ export class Community extends Habitat {
     this.brood = []
     this.offspring = 0
     this.deposited = 0
-    let k = (seed ^ 0x51a2f347) >>> 0
+    this._drawState = (seed ^ 0x51a2f347) >>> 0
     this.draw = () => {
-      k = (Math.imul(k, 1664525) + 1013904223) >>> 0
-      return (k + 0.5) / 4294967296
+      this._drawState = (Math.imul(this._drawState, 1664525) + 1013904223) >>> 0
+      return (this._drawState + 0.5) / 4294967296
     }
     for (const def of flies) this.emerge(def)
     for (const def of brood) this.brood.push(offspring(def, this.draw))

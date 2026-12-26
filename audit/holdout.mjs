@@ -11,6 +11,9 @@ import { prepare } from '../integrated/scenes.mjs'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 
+import { checkSeedsAgainstHistory, PHASE8_SWAPPED_SEEDS } from './holdout_integrity.mjs'
+export { PHASE8_SWAPPED_SEEDS }
+
 function loadFrozenSeeds(relPath, expectedLen = 10) {
   const data = JSON.parse(readFileSync(new URL(relPath, import.meta.url), 'utf8'))
   const seeds = data.seeds
@@ -18,40 +21,47 @@ function loadFrozenSeeds(relPath, expectedLen = 10) {
   assert.equal(new Set(seeds).size, seeds.length, `${relPath}: duplicate seeds`)
   return seeds
 }
+// Historical cohorts are loaded ONLY from archived result files (never hardcoded unseen arrays).
 export const COHORTS = {
   reg3d0da75: loadFrozenSeeds('../results/audit/phase7_reg3d0da75.json'),
   phase7: loadFrozenSeeds('../results/audit/phase7_holdout.json'),
   phase8: loadFrozenSeeds('../results/audit/phase8_holdout.json'),
-  phase9: [501013, 519227, 537433, 555641, 573851, 592063, 610277, 628489, 646693, 664907],
+  // NOTE: phase9_holdout.json shared 3 seeds (519227, 573851, 592063) with phase6_holdout.json.
+  // Retained strictly as a mixed historical sample, NOT an independent unseen holdout.
+  phase9_mixed: loadFrozenSeeds('../results/audit/phase9_holdout.json'),
 }
-// Historical note: phase8_reg3d0da75.json inadvertently substituted these 6 seeds
-// instead of the original 6 from phase7_reg3d0da75.json. Never mix them with reg3d0da75.
-export const PHASE8_SWAPPED_SEEDS = [337807, 356197, 374591, 392989, 411383, 429791]
-// Verify exact disjointness of brand-new unseen phase9 cohort against every prior cohort
-for (const [k, list] of Object.entries(COHORTS)) {
-  if (k === 'phase9') continue
-  for (const s of list) {
-    assert.ok(!COHORTS.phase9.includes(s), `phase9 seed ${s} collides with ${k}`)
-  }
+export const DEFAULT_HOLDOUT_SEEDS = COHORTS.reg3d0da75
+const manifestIdx = process.argv.indexOf('--manifest')
+const manifestPath = manifestIdx >= 0 && process.argv[manifestIdx + 1] ? process.argv[manifestIdx + 1] : null
+const manifestData = manifestPath ? JSON.parse(readFileSync(manifestPath, 'utf8')) : null
+if (manifestData) {
+  const outIdxCheck = process.argv.indexOf('--out')
+  const excludeFiles = [manifestPath]
+  if (outIdxCheck >= 0 && process.argv[outIdxCheck + 1]) excludeFiles.push(process.argv[outIdxCheck + 1])
+  const seedAudit = checkSeedsAgainstHistory(manifestData.seeds, { excludeFiles })
+  assert.ok(
+    seedAudit.clean,
+    `holdout manifest contaminated or has duplicates: ${JSON.stringify({ duplicates: seedAudit.duplicates, collisions: seedAudit.collisions })}`,
+  )
 }
-for (const s of PHASE8_SWAPPED_SEEDS) {
-  assert.ok(!COHORTS.phase9.includes(s), `phase9 seed ${s} collides with PHASE8_SWAPPED_SEEDS`)
-}
-export const DEFAULT_HOLDOUT_SEEDS = COHORTS.phase9
 const cohortIdx = process.argv.indexOf('--cohort')
-const cohortName = cohortIdx >= 0 && process.argv[cohortIdx + 1] ? process.argv[cohortIdx + 1] : 'phase9'
-if (!process.argv.includes('--seeds') && !(cohortName in COHORTS)) {
+const cohortName = cohortIdx >= 0 && process.argv[cohortIdx + 1] ? process.argv[cohortIdx + 1] : 'reg3d0da75'
+if (!manifestData && !process.argv.includes('--seeds') && !(cohortName in COHORTS)) {
   throw Error(`unknown --cohort=${cohortName}; expected one of ${Object.keys(COHORTS).join(',')}`)
 }
 const seedsIdx = process.argv.indexOf('--seeds')
-export const HOLDOUT_SEEDS =
-  seedsIdx >= 0 && process.argv[seedsIdx + 1]
+export const HOLDOUT_SEEDS = manifestData
+  ? manifestData.seeds
+  : seedsIdx >= 0 && process.argv[seedsIdx + 1]
     ? process.argv[seedsIdx + 1].split(',').map(Number).filter(Number.isFinite)
     : COHORTS[cohortName]
 
-function runThirstTrial(Room, variant, seed, { steps = 6000, mirror = false, sucroseMM = null, energy = null, water = null } = {}) {
+function runThirstTrial(Room, variant, seed, { steps = 6000, mirror = false, shiftY = 0, sucroseMM = null, energy = null, water = null } = {}) {
   const cfg = prepare('thirstSolo')
   cfg.seed = seed
+  if (shiftY !== 0) {
+    cfg.food = cfg.food.map((d) => ({ ...d, y: d.y + shiftY }))
+  }
   if (energy !== null) cfg.flies[0].energy = energy
   if (water !== null) cfg.flies[0].water = water
   if (sucroseMM !== null) {
@@ -214,14 +224,25 @@ const holdoutSummary = summarizePairs(holdoutPairs)
 console.log('[holdout] summary:', JSON.stringify(holdoutSummary))
 
 const mirrorRows = []
-for (const seed of [4119, 104729, HOLDOUT_SEEDS[0]]) {
+const mirrorSeeds = manifestData?.mirrorSeeds ?? [4119, 104729, HOLDOUT_SEEDS[0]]
+for (const seed of mirrorSeeds) {
   const r = runThirstTrial(CandidateRoom, 'new', seed, { mirror: true })
   mirrorRows.push(r)
   console.log(`[mirror] seed=${seed} fields=${r.mirroredFields.join(',')} nearS=[${r.nearMs.map((x) => (x / 1000).toFixed(1)).join(',')}] w=${r.waterNL} f=${r.foodNL}`)
 }
 
+const layoutVariants = []
+if (Array.isArray(manifestData?.layoutShifts)) {
+  for (const shiftY of manifestData.layoutShifts) {
+    const r = runThirstTrial(CandidateRoom, 'new', HOLDOUT_SEEDS[0], { steps: 3000, shiftY })
+    layoutVariants.push({ shiftY, foodNL: r.foodNL, waterNL: r.waterNL, nearMs: r.nearMs })
+    console.log(`[layout] shiftY=${shiftY} f=${r.foodNL} w=${r.waterNL}`)
+  }
+}
+
 const sucroseSweep = []
-for (const mM of [0, 50, 100, 300, 700, 1000]) {
+const sucroseList = manifestData?.sucroseConcentrations ?? [0, 50, 100, 300, 700, 1000]
+for (const mM of sucroseList) {
   const r = runThirstTrial(CandidateRoom, 'new', HOLDOUT_SEEDS[0], { steps: 3000, sucroseMM: mM })
   sucroseSweep.push({ mM, ...r.runtimeDish1, foodNL: r.foodNL, waterNL: r.waterNL, nearMs: r.nearMs })
   console.log(`[sucrose] ${String(mM).padStart(4)}mM sw=${r.runtimeDish1.sweetness} aq=${r.runtimeDish1.aqueous.toFixed(4)} f=${r.foodNL} w=${r.waterNL}`)
@@ -249,7 +270,8 @@ for (const energy of [0.25, 0.58, 0.89]) {
 const report = {
   gitHead,
   gitDirty,
-  cohort: seedsIdx >= 0 ? 'custom' : cohortName,
+  cohort: manifestData ? (manifestData.name ?? 'unseen_manifest') : seedsIdx >= 0 ? 'custom' : cohortName,
+  manifestPath,
   candidateSha256,
   circuitSha256,
   timestamp: new Date().toISOString(),
@@ -258,6 +280,7 @@ const report = {
   holdoutSummary,
   holdoutPairs,
   mirrorRows,
+  layoutVariants,
   sucroseSweep,
   stateGrid,
 }

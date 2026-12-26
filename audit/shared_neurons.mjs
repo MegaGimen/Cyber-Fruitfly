@@ -323,7 +323,12 @@ export function runSharedNeuronsAudit({ quiet = false } = {}) {
     smoothModProbe.gainAtIns099 > 0.03 &&
     smoothModProbe.lgAtIns099 > 0.03
 
-  // 9. Thermal + LAL073 single-state unity across 729-node graph (no duplicate DNa02/DNa03/DNg13)
+  // 9. Thermal + LAL073 TRUE single-state convergence inside ONE 729-node graph
+  //    (reproduces ../audit-16761ea/thermal.mjs & whole.mjs, plus conflict, edge-cut & reconnect)
+  const hasThermalParallelBuf =
+    /\bthermDna02Buf\b/.test(candCode) ||
+    /\b_projectThermalChain\b/.test(candCode) ||
+    /155\s*\*\s*thermalAvoid/.test(candCode)
   const thermPremotorUnity = (() => {
     const w = new CandidateRoom(prepare('thirstSolo'))
     const a = w.flies[0]
@@ -336,26 +341,149 @@ export function runSharedNeuronsAudit({ quiet = false } = {}) {
       maxD03 = Math.max(maxD03, Math.abs(c.dna03[0] - env.inner[0]), Math.abs(c.dna03[1] - env.inner[1]))
       maxD13 = Math.max(maxD13, Math.abs(c.dng13[0] - env.outer[0]), Math.abs(c.dng13[1] - env.outer[1]))
     }
-    const probeTherm = (temp, cut = {}) => {
+
+    const trnIds = UNIFIED_G.thermalLocal.receptors
+      .filter((i) => UNIFIED_G.nodes[i].type === 'TRN_VP2' || UNIFIED_G.nodes[i].type === 'TRN_VP3a')
+      .map((i) => UNIFIED_G.nodes[i].bodyId)
+    const pnIds = [...UNIFIED_G.thermalLocal.pn].map((i) => UNIFIED_G.nodes[i].bodyId)
+    const brIds = [...UNIFIED_G.thermalLocal.bridge].map((i) => UNIFIED_G.nodes[i].bodyId)
+    const lalIds = [...UNIFIED_G.premotorLocal.lal].map((i) => UNIFIED_G.nodes[i].bodyId)
+
+    // Standalone single-modality thermal test with uniform humidity [50, 50] (no food humidity overwrite)
+    const probeStandalone = (temp, cut = {}, { edgeCutBrDn = false, reconnect = false, hum = [50, 50], thirst = 0, retina = [0, 0, 0, 0, 0, 0, 0] } = {}) => {
+      const rw = new CandidateRoom(prepare('thirstSolo'), { cut, noWaterActivity: true })
+      const ra = rw.flies[0]
+      const rc = ra.thirstCandidate.circuit
+      const renv = ra.brain.environment
+      const origG = rc.g
+      if (edgeCutBrDn) {
+        const thermIncoming = origG.thermIncoming.map((row, idx) =>
+          origG.dna02Mask[idx] ? row.map(([s]) => [s, 0]) : row,
+        )
+        rc.g = { ...origG, thermIncoming }
+        if (reconnect) rc.g = origG
+      }
+      const s = { ...ra.stimulus, temperature: temp, humidity: hum, thirst, tarsal: [0, 0, 0, 0, 0, 0], sweet: 0, waterLips: [0, 0], retina }
+      let t1 = null
+      const trace = []
+      for (let i = 1; i <= 30; i++) {
+        renv.sense(s, cut)
+        trace.push([rc.dna02[0], rc.dna02[1], rc.dna02Diff, renv.turn])
+        if (i === 1) t1 = { dL: rc.dna02[0], dR: rc.dna02[1], turn: renv.turn }
+      }
+      return {
+        t1,
+        dL: +rc.dna02[0].toFixed(6),
+        dR: +rc.dna02[1].toFixed(6),
+        diff: +rc.dna02Diff.toFixed(6),
+        turn: +renv.turn.toFixed(6),
+        envEqualsDNa02: renv.turn === (cut.DNa02 || cut.disconnect || (cut.bodyIds?.includes(523769) && cut.bodyIds?.includes(10360)) ? 0 : rc.dna02Turn),
+        hash: hashTrace(trace),
+      }
+    }
+
+    const warmL = probeStandalone([32, 24])
+    const warmR = probeStandalone([24, 32])
+    const warmEq = probeStandalone([28, 28])
+    const coldL = probeStandalone([16, 24])
+    const coldR = probeStandalone([24, 16])
+    const cutTRN = probeStandalone([32, 24], { bodyIds: trnIds })
+    const cutPN = probeStandalone([32, 24], { bodyIds: pnIds })
+    const cutBR = probeStandalone([32, 24], { bodyIds: brIds })
+    const cutDNa02L = probeStandalone([32, 24], { bodyIds: [523769] })
+    const cutHeatBr = probeStandalone([32, 24], { heatBridge: true })
+    const edgeCut = probeStandalone([32, 24], {}, { edgeCutBrDn: true })
+    const edgeReconn = probeStandalone([32, 24], {}, { edgeCutBrDn: true, reconnect: true })
+
+    // Multimodal conflict inside ONE DNa02 pair: warm left (right turn) vs thirsty moist left (left turn)
+    const moistOnly = probeStandalone([24, 24], {}, { hum: [80, 55], thirst: 0.9 })
+    const warmPlusMoist = probeStandalone([32, 24], {}, { hum: [80, 55], thirst: 0.9 })
+    // Warm left (right turn) vs visual right obstacle (left turn)
+    const visRightOnly = probeStandalone([24, 24], {}, { retina: uniform(-1) })
+    const warmPlusVisR = probeStandalone([32, 24], {}, { retina: uniform(-1) })
+
+    // Whole-fly 100-step trajectory divergence (reproduces ../audit-16761ea/whole.mjs)
+    const runWhole = (temp, cut = {}) => {
       const rw = new CandidateRoom(prepare('thirstSolo'), { cut })
       const ra = rw.flies[0]
+      const rc = ra.thirstCandidate.circuit
       const renv = ra.brain.environment
-      const s = { ...ra.stimulus, temperature: temp, humidity: [50, 50], thirst: 0, tarsal: [0, 0, 0, 0, 0, 0], sweet: 0, waterLips: [0, 0], retina: [0, 0, 0, 0, 0, 0, 0] }
-      for (let i = 0; i < 30; i++) renv.sense(s, cut)
-      return { avoid: +renv.avoid.toFixed(6), turn: +renv.turn.toFixed(4) }
+      const origSense = renv.sense.bind(renv)
+      renv.sense = (s, cArg) => origSense({ ...s, temperature: temp }, cArg)
+      let i1 = null
+      for (let i = 1; i <= 100; i++) {
+        rw.step()
+        if (i === 1) i1 = { dL: rc.dna02[0], dR: rc.dna02[1], turn: renv.turn }
+      }
+      return { i1, y: +ra.y.toFixed(4), yaw: +ra.yaw.toFixed(4), steerGain: +renv.steerGain.toFixed(5), dng13: rc.dng13.slice() }
     }
-    const warmL = probeTherm([32, 24])
-    const warmR = probeTherm([24, 32])
-    const warmLCutL = probeTherm([32, 24], { bodyIds: [523769] })
-    return { maxD02, maxD03, maxD13, warmL, warmR, warmLCutL }
+    const wholeWL = runWhole([32, 24])
+    const wholeWR = runWhole([24, 32])
+    const wholeCutPN = runWhole([32, 24], { bodyIds: pnIds })
+    const wholeCutBR = runWhole([32, 24], { bodyIds: brIds })
+    const wholeCutHeat = runWhole([32, 24], { heatBridge: true })
+    const wholeCutLAL = runWhole([24, 24], { bodyIds: lalIds })
+    const wholeIntact24 = runWhole([24, 24])
+
+    return {
+      hasThermalParallelBuf,
+      maxD02,
+      maxD03,
+      maxD13,
+      warmL,
+      warmR,
+      warmEq,
+      coldL,
+      coldR,
+      cutTRN,
+      cutPN,
+      cutBR,
+      cutDNa02L,
+      cutHeatBr,
+      edgeCut,
+      reconnectBitExact: edgeReconn.hash === warmL.hash,
+      conflictWarmMoist: { moistOnly: moistOnly.turn, warmPlusMoist: warmPlusMoist.turn },
+      conflictWarmVisR: { visRightOnly: visRightOnly.turn, warmPlusVisR: warmPlusVisR.turn },
+      wholeWL,
+      wholeWR,
+      wholeCutPN,
+      wholeCutBR,
+      wholeCutHeat,
+      lalEffect: {
+        intactDng13: wholeIntact24.dng13.map((x) => +x.toFixed(4)),
+        cutLalDng13: wholeCutLAL.dng13.map((x) => +x.toFixed(4)),
+        intactSteerGain: wholeIntact24.steerGain,
+        cutLalSteerGain: wholeCutLAL.steerGain,
+      },
+    }
   })()
   const thermalPremotorUnified =
+    !hasThermalParallelBuf &&
     thermPremotorUnity.maxD02 === 0 &&
     thermPremotorUnity.maxD03 === 0 &&
     thermPremotorUnity.maxD13 === 0 &&
-    thermPremotorUnity.warmL.avoid < -0.05 &&
-    thermPremotorUnity.warmR.avoid > 0.05 &&
-    Math.abs(thermPremotorUnity.warmLCutL.avoid) < Math.abs(thermPremotorUnity.warmL.avoid) * 0.5
+    thermPremotorUnity.warmL.envEqualsDNa02 &&
+    thermPremotorUnity.warmR.envEqualsDNa02 &&
+    thermPremotorUnity.warmL.dL !== thermPremotorUnity.warmR.dL &&
+    thermPremotorUnity.warmL.turn < -0.5 &&
+    thermPremotorUnity.warmR.turn > 0.5 &&
+    Math.abs(thermPremotorUnity.warmEq.turn) < 1e-4 &&
+    thermPremotorUnity.coldL.turn < -0.2 &&
+    thermPremotorUnity.coldR.turn > 0.2 &&
+    Math.abs(thermPremotorUnity.cutTRN.turn) < 1e-6 &&
+    Math.abs(thermPremotorUnity.cutPN.turn) < 1e-6 &&
+    Math.abs(thermPremotorUnity.cutBR.turn) < 0.02 &&
+    Math.abs(thermPremotorUnity.cutHeatBr.diff) < Math.abs(thermPremotorUnity.warmL.diff) * 0.05 &&
+    thermPremotorUnity.edgeCut.hash === thermPremotorUnity.cutHeatBr.hash &&
+    thermPremotorUnity.cutDNa02L.dL === 0 &&
+    thermPremotorUnity.reconnectBitExact &&
+    thermPremotorUnity.conflictWarmMoist.warmPlusMoist < thermPremotorUnity.conflictWarmMoist.moistOnly &&
+    thermPremotorUnity.conflictWarmVisR.warmPlusVisR < thermPremotorUnity.conflictWarmVisR.visRightOnly &&
+    thermPremotorUnity.wholeWL.i1.dL !== thermPremotorUnity.wholeWR.i1.dL &&
+    Math.abs(thermPremotorUnity.wholeWL.y - thermPremotorUnity.wholeWR.y) > 0.5 &&
+    Math.abs(thermPremotorUnity.wholeCutPN.i1.turn - thermPremotorUnity.wholeCutHeat.i1.turn) < 1e-4 &&
+    Math.abs(thermPremotorUnity.wholeCutBR.i1.turn - thermPremotorUnity.wholeCutHeat.i1.turn) < 1e-4 &&
+    thermPremotorUnity.lalEffect.cutLalSteerGain > thermPremotorUnity.lalEffect.intactSteerGain
 
   // 10. Two-timescale hygrosensory habituation on unrewarded humid patch (no dish/timer logic)
   const hygroHabituation = (() => {
