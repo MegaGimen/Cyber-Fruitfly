@@ -1,0 +1,106 @@
+{
+  "gitHead": "b11a2ca",
+  "gitDirty": false,
+  "candidateSha256": "fb02c45ae16e82a18566fde413969ba5992d3e6cef69b40884226c003484aa3a",
+  "circuitSha256": "867c44da7d53fb54c8fed38d872598521f88a0149dedac88601b6498f317ca3a",
+  "timestamp": "2026-12-26T09:16:01.917Z",
+  "command": "node audit/survival_pilot.mjs --mode normal --hours 1.05 --checkpoint-dir /tmp/cyber-phase10-ckpt --checkpoint-interval-hours 1 --out results/audit/phase10_survival_ckpt_stage1.json",
+  "note": "Continuous Habitat + UnifiedLocalCircuit autonomous survival pilot with SHA-256 checkpoint/resume; does NOT overwrite frozen results/survival3/.",
+  "allAlive": true,
+  "nanFree": true,
+  "rows": [
+    {
+      "label": "matched_1.05h",
+      "mode": "normal",
+      "tag": "b42bb0bcd7fd4311",
+      "checkpointDir": "/tmp/cyber-phase10-ckpt/matched_1.05h_normal_b42bb0bcd7fd4311",
+      "initEnergy": null,
+      "initWater": null,
+      "targetHours": 1.05,
+      "elapsedHours": 1.05,
+      "wallSeconds": 1116.16,
+      "secPerSimHour": 1063.01,
+      "est48hHoursWall": 14.17,
+      "alive": true,
+      "cause": null,
+      "nanFree": true,
+      "startWater": 0.7563,
+      "endWater": 0.7418,
+      "startEnergy": 0.7142,
+      "endEnergy": 0.7005,
+      "foodNL": 0,
+      "waterNL": 0,
+      "sips": 0,
+      "flights": 0,
+      "restFrac": 0,
+      "dayMs": 3780000,
+      "nightMs": 0,
+      "dayNightTransitions": [],
+      "firedScheduledEvents": [
+        {
+          "index": 0,
+          "type": "dust",
+          "atSec": 600,
+          "firedMs": 600000
+        }
+      ],
+      "checkpointsSaved": 1,
+      "restores": [],
+      "maxError": 1.574207431076502e-11,
+      "samples": [
+        {
+          "min": 15,
+          "hours": 0.25,
+          "light": 1,
+          "alive": true,
+          "water": 0.7529,
+          "energy": 0.711,
+          "foodNL": 0,
+          "waterNL": 0,
+          "sips": 0,
+          "flights": 0,
+          "eventsFired": 1
+        },
+        {
+          "min": 30,
+          "hours": 0.5,
+          "light": 1,
+          "alive": true,
+          "water": 0.7494,
+          "energy": 0.7077,
+          "foodNL": 0,
+          "waterNL": 0,
+          "sips": 0,
+          "flights": 0,
+          "eventsFired": 1
+        },
+        {
+          "min": 45,
+          "hours": 0.75,
+          "light": 1,
+          "alive": true,
+          "water": 0.7459,
+          "energy": 0.7044,
+          "foodNL": 0,
+          "waterNL": 0,
+          "sips": 0,
+          "flights": 0,
+          "eventsFired": 1
+        },
+        {
+          "min": 60,
+          "hours": 1,
+          "light": 1,
+          "alive": true,
+          "water": 0.7424,
+          "energy": 0.7011,
+          "foodNL": 0,
+          "waterNL": 0,
+          "sips": 0,
+          "flights": 0,
+          "eventsFired": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,294 @@
+{
+  "gitHead": "b11a2ca",
+  "gitDirty": false,
+  "timestamp": "2026-12-26T08:13:41.551Z",
+  "modeRows": [
+    {
+      "mode": "normal",
+      "intendedEnv": {
+        "temperature": 24,
+        "humidity": 42
+      },
+      "actualEnv": {
+        "temperature": 24,
+        "humidity": 42
+      },
+      "intendedEvents": 8,
+      "actualEvents": 8,
+      "amounts": [
+        2.2,
+        15,
+        20
+      ],
+      "pure": [
+        false,
+        false,
+        true
+      ],
+      "sucroseMM": [
+        1000,
+        1000,
+        0
+      ],
+      "sweetness": [
+        1,
+        1,
+        0
+      ],
+      "nutrition": [
+        4.919817,
+        4.919817,
+        0
+      ],
+      "waterFraction": [
+        0.787774,
+        0.787774,
+        1
+      ],
+      "maxError": 1.0246828613478393e-14
+    },
+    {
+      "mode": "noFood",
+      "intendedEnv": {
+        "temperature": 24,
+        "humidity": 42
+      },
+      "actualEnv": {
+        "temperature": 24,
+        "humidity": 42
+      },
+      "intendedEvents": 8,
+      "actualEvents": 8,
+      "amounts": [
+        0,
+        0,
+        20
+      ],
+      "pure": [
+        false,
+        false,
+        true
+      ],
+      "sucroseMM": [
+        1000,
+        1000,
+        0
+      ],
+      "sweetness": [
+        1,
+        1,
+        0
+      ],
+      "nutrition": [
+        4.919817,
+        4.919817,
+        0
+      ],
+      "waterFraction": [
+        0.787774,
+        0.787774,
+        1
+      ],
+      "maxError": 4.633836039489789e-14
+    },
+    {
+      "mode": "noWater",
+      "intendedEnv": {
+        "temperature": 24,
+        "humidity": 42
+      },
+      "actualEnv": {
+        "temperature": 24,
+        "humidity": 42
+      },
+      "intendedEvents": 8,
+      "actualEvents": 8,
+      "amounts": [
+        2.2,
+        15,
+        0
+      ],
+      "pure": [
+        false,
+        false,
+        true
+      ],
+      "sucroseMM": [
+        1000,
+        1000,
+        0
+      ],
+      "sweetness": [
+        1,
+        1,
+        0
+      ],
+      "nutrition": [
+        4.919817,
+        4.919817,
+        0
+      ],
+      "waterFraction": [
+        0.787774,
+        0.787774,
+        1
+      ],
+      "maxError": 6.481021773939444e-15
+    },
+    {
+      "mode": "sweetOnly",
+      "intendedEnv": {
+        "temperature": 24,
+        "humidity": 42
+      },
+      "actualEnv": {
+        "temperature": 24,
+        "humidity": 42
+      },
+      "intendedEvents": 8,
+      "actualEvents": 8,
+      "amounts": [
+        2.2,
+        15,
+        20
+      ],
+      "pure": [
+        false,
+        false,
+        true
+      ],
+      "sucroseMM": [
+        1000,
+        1000,
+        0
+      ],
+      "sweetness": [
+        1,
+        1,
+        0
+      ],
+      "nutrition": [
+        0,
+        0,
+        0
+      ],
+      "waterFraction": [
+        0.787774,
+        0.787774,
+        1
+      ],
+      "maxError": 1.0246828613478393e-14
+    }
+  ],
+  "eventChecks": [
+    {
+      "scope": "event_boundary_short_test",
+      "index": 0,
+      "type": "dust",
+      "atSec": 600,
+      "firedBefore": 0,
+      "firedAt": 1,
+      "firedAfter": 1,
+      "effectOk": true,
+      "maxError": 9.458482174568017e-14,
+      "ok": true
+    },
+    {
+      "scope": "event_boundary_short_test",
+      "index": 1,
+      "type": "shadow",
+      "atSec": 7200,
+      "firedBefore": 0,
+      "firedAt": 1,
+      "firedAfter": 1,
+      "effectOk": true,
+      "maxError": 5.1448564375791705e-14,
+      "ok": true
+    },
+    {
+      "scope": "event_boundary_short_test",
+      "index": 2,
+      "type": "move",
+      "atSec": 32400,
+      "firedBefore": 0,
+      "firedAt": 1,
+      "firedAfter": 1,
+      "effectOk": true,
+      "maxError": 2.6073978046103896e-14,
+      "ok": true
+    },
+    {
+      "scope": "event_boundary_short_test",
+      "index": 3,
+      "type": "remove",
+      "atSec": 50400,
+      "firedBefore": 0,
+      "firedAt": 1,
+      "firedAfter": 1,
+      "effectOk": true,
+      "maxError": 2.75425027836812e-14,
+      "ok": true
+    },
+    {
+      "scope": "event_boundary_short_test",
+      "index": 4,
+      "type": "move",
+      "atSec": 93600,
+      "firedBefore": 0,
+      "firedAt": 1,
+      "firedAfter": 1,
+      "effectOk": true,
+      "maxError": 2.7650042086664606e-14,
+      "ok": true
+    },
+    {
+      "scope": "event_boundary_short_test",
+      "index": 5,
+      "type": "dust",
+      "atSec": 108120,
+      "firedBefore": 0,
+      "firedAt": 1,
+      "firedAfter": 1,
+      "effectOk": true,
+      "maxError": 6.258210095977379e-14,
+      "ok": true
+    },
+    {
+      "scope": "event_boundary_short_test",
+      "index": 6,
+      "type": "shadow",
+      "atSec": 118800,
+      "firedBefore": 0,
+      "firedAt": 1,
+      "firedAfter": 1,
+      "effectOk": true,
+      "maxError": 5.1448564375791705e-14,
+      "ok": true
+    },
+    {
+      "scope": "event_boundary_short_test",
+      "index": 7,
+      "type": "move",
+      "atSec": 140400,
+      "firedBefore": 0,
+      "firedAt": 1,
+      "firedAfter": 1,
+      "effectOk": true,
+      "maxError": 4.9484152669573844e-14,
+      "ok": true
+    }
+  ],
+  "presetsSummary": {
+    "presets": 51,
+    "totalDishes": 80,
+    "pureWaterDishes": 28,
+    "errors": []
+  },
+  "checks": {
+    "survivalModesMatchIntended": true,
+    "all8ScheduledEventsFireOnce": true,
+    "all51Presets80DishesOk": true
+  },
+  "issues": [],
+  "allPassed": true
+}

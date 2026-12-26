@@ -1,0 +1,73 @@
+{
+  "gitHead": "b11a2ca",
+  "gitDirty": false,
+  "timestamp": "2026-12-26T08:13:52.188Z",
+  "rows": [
+    {
+      "name": "survival3_foraging",
+      "n1": 200,
+      "n2": 200,
+      "bytes": 832991,
+      "digestRef": "e67170639595a506",
+      "digestSplit": "e67170639595a506",
+      "foodNL": 1.417,
+      "waterNL": 0,
+      "checks": {
+        "traceHashBitExact": true,
+        "msMatch": true,
+        "maxErrorOk": true,
+        "unifiedVecBitExact": true,
+        "adaptBitExact": true,
+        "endocrineBitExact": true,
+        "eventsBitExact": true
+      },
+      "allPassed": true
+    },
+    {
+      "name": "survival3_dust_boundary",
+      "n1": 150,
+      "n2": 150,
+      "bytes": 856107,
+      "digestRef": "e095b091445e6fdb",
+      "digestSplit": "e095b091445e6fdb",
+      "foodNL": 0,
+      "waterNL": 0,
+      "checks": {
+        "traceHashBitExact": true,
+        "msMatch": true,
+        "maxErrorOk": true,
+        "unifiedVecBitExact": true,
+        "adaptBitExact": true,
+        "endocrineBitExact": true,
+        "eventsBitExact": true
+      },
+      "allPassed": true
+    },
+    {
+      "name": "pool_mid_drinking",
+      "n1": 250,
+      "n2": 250,
+      "bytes": 807343,
+      "digestRef": "8b2fb55f8902541f",
+      "digestSplit": "8b2fb55f8902541f",
+      "foodNL": 0,
+      "waterNL": 15.311,
+      "checks": {
+        "traceHashBitExact": true,
+        "msMatch": true,
+        "maxErrorOk": true,
+        "unifiedVecBitExact": true,
+        "adaptBitExact": true,
+        "endocrineBitExact": true,
+        "eventsBitExact": true
+      },
+      "allPassed": true
+    }
+  ],
+  "checks": {
+    "survival3_foraging": true,
+    "survival3_dust_boundary": true,
+    "pool_mid_drinking": true
+  },
+  "allPassed": true
+}
