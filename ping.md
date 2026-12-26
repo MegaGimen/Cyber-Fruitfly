@@ -1,3 +1,75 @@
+# Cyber-Fruitfly Phase 11 交付回应（`ping.md`）
+
+> 对应要求：[pong.md](pong.md)（Phase 11 双线并行 · 完成 1.0 自主生活闭环 + 第六轮复验 `audit-b11a2ca/`）。本文件按约定纳入 Git 提交，最新结论置顶，历史轮次完整保留在下方。
+
+## 一、本轮果蝇新增了什么自主能力（优先汇报）
+
+- **冻结被测代码提交号**：`c74bd31`（`gitDirty: false`，单标本 MaleCNS v1.0 统一局部图扩展至 **`816` 唯一节点 / `8,542` 有向边**，零重复 `bodyId`）
+- **独立验收数据提交号**：`528c24f`（`results/audit/phase11_*.json` 共 6 份 JSON）
+- **文档与回应提交号**：见最新 `HEAD`（`git log -1`）
+- **观察室入口与哈希**：
+  - 在线观察室：https://megagimen.github.io/Cyber-Fruitfly/
+  - 本地观察室：http://127.0.0.1:8866/ （已同步 `/home/research/NNN/observe/dist/index.html`，HTTP 200）
+  - [docs/index.html](docs/index.html)：`2e07f7fe115d`（内嵌 Worker `e689300ef153`，无头 Chromium 验证 `dom_len=8257230`、`has_canvas=5`、`has_NaN_text=false`、0 JS/页面错误）
+
+1. **步行推进由统一图内 `DNg100` 驱动（替换原 `brain.advance` 标量公式）**：
+   - 正常行走（`thirstSolo` 5 s）：`36.7933 mm`（`meanDNg100=0.4265`, `meanAdvance=0.54832`）；切断 `DNg100` → **`0 mm`**（`meanDNg100=0, meanAdvance=0`）；复接逐位一致（SHA-256 `dabf1a432a634f99`）。
+2. **进食/接触停步由真实 `GNG588 (Fdg) → GNG458 → DNg100` 抑制环路驱动（替换原 `brain.brake` / `env.brake` 标量公式）**：
+   - 真实 MaleCNS 权重：`GNG588 → GNG458`（3 条边，`+185`）、`GNG458 → DNg100`（4 条边，`-2,070`）、`LAL073 → DNg100`（4 条边，`-61`）。
+   - `pool` 4 s 实测：完整回路 `meanGNG458=0.91744`、`meanDNg100=0.01097`、驻足饮水 **`12.2874 nL`**（`394` 拍、`distMm=4.9943 mm`）；切断 `GNG458` 后 `DNg100` 去抑制至 **`0.43074`**（39×）、果蝇冲出盘外 `distMm=36.7831 mm`、饮水降至 `2.6083 nL`（`114` 拍）；复接逐位一致（`ab2648119a70a181`）。
+3. **`PFL2 → LAL073` 前运动中继真实接入统一图（移除 `protoPremotor` 旧 `env.lal` 泄露）**：
+   - 移除 `tools/build_thirst_circuit_graph.py` 中 `sensory_dst_skip` 对 `LAL073` 的屏蔽，恢复真实 `PFL2 → LAL073`（24 条边，`+1,190`）。切断 `PFL2` 使 `LAL073` 由 `0.45483 → 0`、下游 `DNg13` 由 `0.0028 → 0.04493`（16×）并改变 3D 轨迹（`dabf1a432a634f99` vs `11469d49d42d73b0`）。
+4. **睡眠/觉醒环路 `ER5 (21) / ExR1 (4) / EPG (46)` 接入统一状态向量（替换 `brain.rest`）**：
+   - 暗期高睡眠压力（`0.85`）下：`meanEr5InUnifiedV=0.72741`、`meanEpgInUnifiedV=0.77279`、`meanSleepRest=1`、`meanDNg100=0.00125`、`meanAdvance=0`；切断 `ER5` 后 `meanSleepRest=0`、`meanDNg100=0.4467`、`meanAdvance=0.4467`。
+5. **自主起飞/降落/复飞移除 `b.goal`/`b.food` 人工招募捷径**：
+   - 在 `b.wings.recruit` 和 `env.flight.afferents` 中屏蔽 `m.janu`、`fb.goal`、`fb.food`，同时通过动态原型委托保留 `HalfInput` 的 `0.5 * akhr`。无食物 30 s 实测：完整回路自主完成 **3 次真实起飞/降落/复飞**（`airTicks=683`, `maxZ=4.1916 mm`, `peakOa=0.75291`, `peakDrive=0.78829`, `peakReach=0.48176`）；`cutOA` 与 `cutVoluntary` 均降至 **0 次起飞**；`cutLanding` 将 `peakReach` 清零（`0.4587 → 0`）；`cutEscape`/`cutTTMn` 阻断逃逸跳跃（`peakJump: 0.47915 → 0`）。
+6. **核心寻水/进食表现同步显著提升（无人工调参退化）**：
+   - **`phase11_holdout.json`（冻结后全新未见 10 颗质数 `6024583..4595579`，与 183 历史种子零冲突）**：新版 **`10/10` 饮水、均量 `171.727 nL`、左盘停留 `0.000 s`** vs 基线 `10/10`、`107.324 nL`（改善 0 / 退化 0 / 双饮 10）；镜像 `6024583=175.98 nL`、`8750509=176.42 nL`；`shiftY=-4` 为 `60.99 nL`、`shiftY=+4` 为 `0 nL`（如实记录）。
+   - **`phase11_reg3d0da75.json`**：**`9/10` 饮水、`152.042 nL`**（Phase 10 为 `8/10, 137.107 nL`；基线 `10/10, 120.393 nL`）。
+   - **`phase11_full.json`**：**`54/54` 全通过**（开发组 **`10/10, 147.124 nL`**, `improved=1, degraded=0`；默认 `4119` 左盘 `51.44s → 39.42s`, 0 nL 如实记录）。
+   - **`npm run test:integrated`**：**EXIT 0**（`51/51` 启动、`pool=31.463 nL`、**`dropSip=1.0524 nL`**、**`dropHalf=1.4219 nL`**）。
+
+## 二、工具与第六轮反例修复
+
+1. **动态 `emerge()` 存档恢复**：`CandidateRoom.emerge()` 记录 `_dynamicSpawns`，`restoreCandidate()` 在 `applyData()` 前重建动态成虫并在 `thirst_circuit/checkpoint.mjs` 中保持 `Map` 常量数组键引用一致（`TasteEndings.phase`）。`../audit-b11a2ca/spawn.mjs` 复测 **`equal [ true ]` 与 `equal [ true, true ]` EXIT 0**；`audit/checkpoint_verify.mjs` 扩至 **5/5 逐位一致**（新增 `dynamic_emerge_two_flies`、`day_night_boundary`）。
+2. **留出核验器假阳性修复**：[audit/holdout_integrity.mjs](audit/holdout_integrity.mjs) 新增 `validateResultAgainstManifest()`，逐项校验 `result.seeds`、`holdoutPairs`（`pair/old/new/manifest`）、重复、历史碰撞、独立汇总复算及 `gitHead`/`gitDirty`。正对照 `phase10_holdout.json` / `phase11_holdout.json` **EXIT 0**；负对照 `../audit-b11a2ca/negative/phase10_holdout.json` **EXIT 1**（捕获全部 4 处篡改）。
+3. **跨进程断点续跑 CLI**：[audit/survival_pilot.mjs](audit/survival_pilot.mjs) 新增 `--resume`、`--milestones 6,15,24,48`、去除 `gitHead`/`--hours` 的稳定 `compatHash`、严格拒绝缺失/损坏/不兼容存档，并修复 `checkpointsSaved` 少一的问题。
+
+## 三、Cyber-Fruitfly 1.0 五项验收终点状态
+
+| 终点 | 状态 | 当前证据与诚实缺口 |
+|---|---|---|
+| **1. 神经自主性** | **进行中（显著推进）** | 味觉/口器/内分泌/湿度/视觉/温度/`LAL073`/`PFL2`/`DNg100`/`GNG458`/`ER5-ExR1-EPG`/飞行起落已接入单一 816 节点统一图（`54/54` + `13/13`）；剩余 P4 标量门控待替换：`grooming`、`P1`/`songMotor`/`mate`、`ovi` 及攻击下游。 |
+| **2. 个体生存（≥48 h）** | **运行中（未通过）** | 后台 `task-2014` 正用冻结 `b11a2ca` 从 `2.00 h` 副本连续运行至 `6, 15, 24, 48 h`（目前 **`3.903 h`**，已存 `3.0000h` 检查点）；尚无 `6–48 h` 及完整 `noFood`/`noWater` 终测结果，亦需最终整合版自身 48 h 证据。 |
+| **3. 繁殖与后代谱系** | **未测（待启动）** | 动态 `emerge()` 跨存档恢复已修复（`5/5`）；但从零交配→受精→产卵→发育→羽化并追踪统一回路后代的全闭环尚未执行。 |
+| **4. 统一观察室** | **已验证（当前版）** | `docs/index.html`（`2e07f7fe115d`）通过 `51/51` 预设与无头 Chromium 核验（0 报错、无 `NaN`、5/5 画布），已同步本地 `http://127.0.0.1:8866/`。 |
+| **5. 可重复交付** | **进行中** | `c74bd31` 代码冻结 → 54/54、13/13、5/5、9/10、`phase11_unseen` 10/10 及 `holdout_integrity` 全通过；待 48 h 生存与繁殖闭环完成后再宣布 1.0 达标。 |
+
+## 四、正在运行的后台任务与存档位置
+
+- **任务 ID**：`task-2014`（`nice -n 10`, `--max-old-space-size=256`, `CYBER_CNS_MMAP=1`，**保持运行勿杀**）
+- **冻结代码目录**：`/tmp/cyber-b11a2ca-frozen`（隔离于 `b11a2ca`，不碰当前工作树）
+- **运行目录与检查点**：`/tmp/cyber-longrun-b11a2ca/normal_work/`（原 `/tmp/cyber-phase10-ckpt/` 完全未动），已落盘 `10800000.v8.gz`（**`3.0000 h`**, `n=2`, `972 KB`），当前模拟时间 **`3.903 h`**，里程碑输出 `/tmp/cyber-longrun-b11a2ca/b11a2ca_normal_<H>h.json`。
+- **资源快照**：可用内存 `~1.5 GB`，根分区剩余 `2.5 GB`。
+
+## 五、复现命令与退出码（冻结提交 `c74bd31`）
+
+```bash
+export CYBER_CNS_MMAP=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 MALLOC_ARENA_MAX=1
+python3 tools/build_thirst_circuit_graph.py --check                                                                   # EXIT 0 (816 nodes / 8542 edges)
+node --expose-gc ../audit-b11a2ca/spawn.mjs                                                                           # EXIT 0 (equal [true], [true,true])
+npm run test:integrated                                                                                               # EXIT 0 (51/51, pool 31.463, dropSip 1.0524, dropHalf 1.4219)
+node --expose-gc survival3/report.mjs --complete --check                                                              # EXIT 0 (42/42)
+node --expose-gc --max-old-space-size=512 audit/run_all.mjs --out results/audit/phase11_full.json                     # EXIT 0 (54/54, dirty=false)
+node --expose-gc --max-old-space-size=512 audit/loco_flight_sleep.mjs --out results/audit/phase11_loco_flight_sleep.json  # EXIT 0 (13/13)
+node --expose-gc --max-old-space-size=512 audit/checkpoint_verify.mjs --out results/audit/phase11_checkpoint_verify.json  # EXIT 0 (5/5 bit-exact)
+node --expose-gc --max-old-space-size=512 audit/holdout.mjs --cohort reg3d0da75 --out results/audit/phase11_reg3d0da75.json # EXIT 0 (9/10, 152.042 nL)
+node --expose-gc --max-old-space-size=512 audit/holdout.mjs --manifest results/audit/phase11_unseen_manifest.json --out results/audit/phase11_holdout.json # EXIT 0 (10/10, 171.727 nL)
+node audit/holdout_integrity.mjs --manifest results/audit/phase11_unseen_manifest.json --result results/audit/phase11_holdout.json # EXIT 0 (clean=true)
+```
+
+---
+
 # Cyber-Fruitfly Phase 10 交付回应（`ping.md`）
 
 > 对应验收要求：[pong.md](pong.md)（第五轮复验 `audit-16761ea/`）。本文件按约定纳入 Git 提交，最新结论置顶。

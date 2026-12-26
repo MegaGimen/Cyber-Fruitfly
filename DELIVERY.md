@@ -1,3 +1,24 @@
+# Cyber-Fruitfly 交付报告（Phase 11 · `DNg100`/`GNG458`/`PFL2`/`ER5-EPG` 统一接入与自主飞行）
+
+- **冻结被测代码提交号**：`c74bd31`（`gitDirty: false`，单标本 MaleCNS v1.0 统一图 `816` 唯一节点 / `8,542` 有向边）
+- **独立验收数据提交号**：`528c24f`（`results/audit/phase11_*.json` 共 6 份 JSON）
+- **交付回应**：[ping.md](ping.md)（按 [pong.md](pong.md) Phase 11 双线并行与第六轮复验要求逐项对应）
+- **在线观察室**：https://megagimen.github.io/Cyber-Fruitfly/ （`docs/index.html`，`2e07f7fe115d`，Worker `e689300ef153`，已同步 `/home/research/NNN/observe/dist/index.html`）
+
+## Phase 11 核心进展（摘要，详见 [ping.md](ping.md)）
+
+- **新增自主神经回路**：
+  - 步行 `DNg100`：`36.7933 mm → 0 mm`（切 `DNg100`），复接逐位一致。
+  - 停步 `GNG588 (Fdg) → GNG458 (3/+185) → DNg100 (4/-2070)`：切 `GNG458` 使 `DNg100` 由 `0.01097 → 0.43074`、位移由 `4.9943 → 36.7831 mm`、饮水由 `12.2874 → 2.6083 nL`，复接逐位一致。
+  - `PFL2 → LAL073`（24/+1,190）：切 `PFL2` 使 `LAL073` `0.45483 → 0`、`DNg13` `0.0028 → 0.04493`，移除旧 `env.lal` 泄露。
+  - 睡眠环 `ER5/ExR1/EPG` 接入 `UnifiedLocalCircuit.v`：暗期高压力抑制 `DNg100` 至 `0.00125`，切 `ER5` 恢复 `0.4467`。
+  - 自主起飞/降落/复飞移除 `b.goal`/`b.food` 人工招募捷径：无食物 30 s 自主 **3 次起飞**（`airTicks=683, maxZ=4.1916 mm`），`cutOA` / `cutVoluntary` 均 **0 次**，`cutLanding` 清零 `peakReach`。
+- **核心验收**：`phase11_full.json` **`54/54`**（开发组 **`10/10, 147.124 nL`**）、`phase11_loco_flight_sleep.json` **`13/13`**、`phase11_checkpoint_verify.json` **`5/5` 逐位一致**（含动态 `emerge()` 双蝇与昼夜边界）、`phase11_reg3d0da75.json` **`9/10, 152.042 nL`**、冻结后全新未见 `phase11_holdout.json` **`10/10, 171.727 nL`**（基线 `10/10, 107.324 nL`，`clean: true`）、`npm run test:integrated` **EXIT 0**（`pool=31.463, dropSip=1.0524, dropHalf=1.4219`）。
+- **工具修复**：`../audit-b11a2ca/spawn.mjs` 修复通过（`equal [true, true]`）；`audit/holdout_integrity.mjs` 负对照正确 EXIT 1；`audit/survival_pilot.mjs` 新增 `--resume` 与 `--milestones 6,15,24,48`。
+- **仍在运行/未完成**：后台 `task-2014` 正用冻结 `b11a2ca` 续跑至 `6, 15, 24, 48 h`（当前 `3.903 h`，已存 `3.0000 h` 检查点）；剩余 P4 门控（`grooming`/`P1`/`songMotor`/`mate`/`ovi`/攻击下游）与从零繁殖谱系闭环尚未完成。
+
+---
+
 # Cyber-Fruitfly 交付报告（Phase 10 · 统一热/LAL 汇入、回归修复、反污染留出与断点续跑）
 
 - **冻结被测代码提交号**：`b11a2ca`（`gitDirty: false`）

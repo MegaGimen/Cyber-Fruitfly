@@ -4,6 +4,13 @@
 
 首页统一采用局部回路、真实接触数和生理近似。以下分项沿用各自的历史试验范围。全图问题保留为独立研究。
 
+## 2026-12-26 Phase 11：`DNg100`/`GNG458`/`PFL2`/`ER5-EPG` 统一接入、自主飞行与后台长测续跑（代码 `c74bd31` · 验收 `528c24f`）
+
+详见 [ping.md](ping.md) 与 [DELIVERY.md](DELIVERY.md)。核心进展：
+- **816 节点统一图与自主行为**：新增 `DNg100` 步行（`36.79→0 mm`）、`GNG588→GNG458→DNg100` 进食停步（切 `GNG458` 去抑制 `0.011→0.431`、`4.99→36.78 mm`）、`PFL2→LAL073`（24 边 / `+1,190`）、`ER5/ExR1/EPG` 睡眠环抑制 `DNg100`（`0.00125→0.4467`），并移除 `b.wings.recruit` / `env.flight.afferents` 中 `b.goal`/`b.food`/`m.janu` 捷径（无食物自主 3 次起飞，`cutOA`/`cutVoluntary`=0）。
+- **冻结验收（`c74bd31`, `gitDirty: false`）**：`phase11_full` **54/54**（开发组 **10/10, 147.124 nL**）、`phase11_loco_flight_sleep` **13/13**、`phase11_checkpoint_verify` **5/5**（含动态 `emerge()` 双蝇与昼夜边界）、`phase11_reg3d0da75` **9/10, 152.042 nL**、冻结后全新未见 `phase11_holdout` **10/10, 171.727 nL**（`clean: true`）、`npm run test:integrated` **EXIT 0**（`dropSip=1.0524, dropHalf=1.4219`）。
+- **长程连续生存（进行中）**：后台 `task-2014` 在隔离目录 `/tmp/cyber-b11a2ca-frozen` 从 `b11a2ca` 的 `2.00 h` 存档副本连续续跑至 `6, 15, 24, 48 h`（当前 **`3.903 h`**，已存 `3.0000h` 检查点）。6–48 h 终测、最终整合版自身 48 h 长测及完整繁殖谱系尚未完成。
+
 ## 2026-12-26 Phase 10：热/LAL 单一状态汇入、回归修复、反污染留出与断点续跑（代码 `b11a2ca` · 验收 `e0e660d`）
 
 详见 [ping.md](ping.md) 与 [DELIVERY.md](DELIVERY.md)。核心进展：
