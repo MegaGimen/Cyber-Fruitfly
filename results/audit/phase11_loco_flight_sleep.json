@@ -1,0 +1,182 @@
+{
+  "gitHead": "c74bd31",
+  "gitDirty": false,
+  "timestamp": "2026-12-26T13:59:47.839Z",
+  "walk": {
+    "intact": {
+      "distMm": 36.7933,
+      "netMm": 24.4219,
+      "meanDNg100": 0.4265,
+      "meanAdvance": 0.54832,
+      "meanGNG458": 0,
+      "meanLAL073": 0.45483,
+      "meanDNa03": 0.22258,
+      "meanDNg13": 0.0028,
+      "hash": "dabf1a432a634f99"
+    },
+    "cutDNg100": {
+      "distMm": 0,
+      "netMm": 0,
+      "meanDNg100": 0,
+      "meanAdvance": 0,
+      "meanGNG458": 0,
+      "meanLAL073": 0.42289,
+      "meanDNa03": 0.22701,
+      "meanDNg13": 0.00283,
+      "hash": "6907ccebb5902bbd"
+    },
+    "reconnect": {
+      "distMm": 36.7933,
+      "netMm": 24.4219,
+      "meanDNg100": 0.4265,
+      "meanAdvance": 0.54832,
+      "meanGNG458": 0,
+      "meanLAL073": 0.45483,
+      "meanDNa03": 0.22258,
+      "meanDNg13": 0.0028,
+      "hash": "dabf1a432a634f99"
+    },
+    "cutPFL2": {
+      "distMm": 36.658,
+      "netMm": 24.5966,
+      "meanDNg100": 0.48454,
+      "meanAdvance": 0.60545,
+      "meanGNG458": 0,
+      "meanLAL073": 0,
+      "meanDNa03": 0.26879,
+      "meanDNg13": 0.04493,
+      "hash": "11469d49d42d73b0"
+    }
+  },
+  "halt": {
+    "intact": {
+      "distMm": 4.9943,
+      "netMm": 4.9849,
+      "meanGNG458": 0.91744,
+      "meanDNg100": 0.01097,
+      "meanAdvance": 0.06055,
+      "waterNL": 12.2874,
+      "feedingTicks": 394,
+      "hash": "ab2648119a70a181"
+    },
+    "cutGNG458": {
+      "distMm": 36.7831,
+      "netMm": 29.317,
+      "meanGNG458": 0,
+      "meanDNg100": 0.43074,
+      "meanAdvance": 0.49016,
+      "waterNL": 2.6083,
+      "feedingTicks": 114,
+      "hash": "d5beed4c869e2b77"
+    },
+    "reconnect": {
+      "distMm": 4.9943,
+      "netMm": 4.9849,
+      "meanGNG458": 0.91744,
+      "meanDNg100": 0.01097,
+      "meanAdvance": 0.06055,
+      "waterNL": 12.2874,
+      "feedingTicks": 394,
+      "hash": "ab2648119a70a181"
+    }
+  },
+  "sleep": {
+    "intact": {
+      "er5Ring": 0.72744,
+      "epgRec": 0.97498,
+      "wakeVal": 0,
+      "meanEr5InUnifiedV": 0.72741,
+      "meanEpgInUnifiedV": 0.77279,
+      "meanSleepRest": 1,
+      "meanDNg100": 0.00125,
+      "meanAdvance": 0,
+      "distMm": 0
+    },
+    "cutER5": {
+      "er5Ring": 0,
+      "epgRec": 0,
+      "wakeVal": 0,
+      "meanEr5InUnifiedV": 0,
+      "meanEpgInUnifiedV": 0,
+      "meanSleepRest": 0,
+      "meanDNg100": 0.4467,
+      "meanAdvance": 0.4467,
+      "distMm": 0
+    }
+  },
+  "flight": {
+    "intact": {
+      "flights": 3,
+      "reportedFlights": 3,
+      "airTicks": 683,
+      "maxZ": 4.1916,
+      "peakDrive": 0.78829,
+      "peakOa": 0.75291,
+      "peakReach": 0.48176
+    },
+    "cutOA": {
+      "flights": 0,
+      "reportedFlights": 0,
+      "airTicks": 0,
+      "maxZ": 0,
+      "peakDrive": 0.1835,
+      "peakOa": 0,
+      "peakReach": 0
+    },
+    "cutVoluntary": {
+      "flights": 0,
+      "reportedFlights": 0,
+      "airTicks": 0,
+      "maxZ": 0,
+      "peakDrive": 0.1835,
+      "peakOa": 0.9257,
+      "peakReach": 0
+    }
+  },
+  "looming": {
+    "intact": {
+      "peakGF": 0,
+      "peakJump": 0.47915,
+      "peakStartle": 0.38332
+    },
+    "cutGF": {
+      "peakGF": 0,
+      "peakJump": 0.47915,
+      "peakStartle": 0.38332
+    },
+    "cutEscape": {
+      "peakGF": 0,
+      "peakJump": 0,
+      "peakStartle": 0
+    },
+    "cutTTMn": {
+      "peakGF": 0,
+      "peakJump": 0,
+      "peakStartle": 0.14514
+    }
+  },
+  "landing": {
+    "intact": {
+      "peakReach": 0.4587
+    },
+    "cutLanding": {
+      "peakReach": 0
+    }
+  },
+  "checks": {
+    "walkIntactMoves": true,
+    "walkDNg100CutSuppresses": true,
+    "walkReconnectBitExact": true,
+    "pfl2CutReducesLalAndChangesTrajectory": true,
+    "haltActiveOnFeeding": true,
+    "haltGng458CutDisinhibitsDNg100": true,
+    "haltReconnectBitExact": true,
+    "sleepSuppressesDNg100AndWalk": true,
+    "flightVoluntaryTakesOffAndReflights": true,
+    "flightOaCutSuppressesTakeoff": true,
+    "flightVolCutSuppressesTakeoff": true,
+    "loomingEscapeTtmnCausal": true,
+    "landingCutZeroesReach": true
+  },
+  "allPassed": true
+}

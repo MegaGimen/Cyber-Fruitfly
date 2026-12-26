@@ -1,0 +1,35 @@
+{
+  "name": "phase11_unseen_post_freeze",
+  "frozenCommit": "c74bd31",
+  "generatedAt": "2026-12-26T14:00:21.248Z",
+  "generationMethod": "SHA-256(phase11-unseen:c74bd31:<counter>) -> next prime in [1e6, 9e6], verified disjoint from all 183 historical seeds",
+  "historicalSeedCountChecked": 183,
+  "seeds": [
+    6024583,
+    8750509,
+    3274409,
+    4008779,
+    8559361,
+    6875513,
+    7831673,
+    3139991,
+    4816681,
+    4595579
+  ],
+  "mirrorSeeds": [
+    6024583,
+    8750509
+  ],
+  "layoutShifts": [
+    -4,
+    4
+  ],
+  "sucroseConcentrations": [
+    0,
+    50,
+    100,
+    300,
+    700,
+    1000
+  ]
+}
