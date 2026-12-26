@@ -110,3 +110,10 @@ node --expose-gc --max-old-space-size=512 audit/run_all.mjs --strict --out resul
   - **独立回归集（[phase7_reg3d0da75.json](results/audit/phase7_reg3d0da75.json)，`301037..466607`，与新留出严格分开）**：旧 `10/10`（`120.393 nL`、`0 s`）vs 新 **`5/10`（`83.728 nL`、`17.461 s`**；较 `3d0da75` 的 `8/10` 出现左盘停留回升，说明移除人工 `lipSweet > 0.5` 截断后，真实接触抑制/无奖糖适应仍待进一步生物学建模）。
   - **连续生存试运行（[phase7_survival_pilot.json](results/audit/phase7_survival_pilot.json)）**：`normal` 与 `noFood` 各连续 15 分钟（`90,000` 步，`maxError=1.58e-11`，均存活）；实测外推单只 **48 h 需 ~13.4–13.55 小时 CPU**，完整 42 场 48 h 长测尚未在新版重跑。
 - **仍存局限**：Priority 4 部分标量门控（`P1`/`rest`/`grooming`/`songMotor`/`mate`/`ovi`、`advance`/`brake`/`landing`、攻击下游及 273 态步态查找表）与完整 48 h 生存重跑尚未完成，详见 [DELIVERY.md](DELIVERY.md)。
+
+## Phase 8 补充验收记录（冻结提交 `1609d41` · `gitDirty: false`）
+
+- 统一局部回路图谱扩展至 **577 节点 / 1,999 有向边**（新增内分泌 `PRW075` 4、`IPC` 16 与口腔反馈 `GNG508` 2、`GNG090` 2、`PRW046` 2；`ISN` 4 与 `PRW004/BiT` `#555259` 由局部回路与 `a.endocrine` 共享单一状态，`maxBiT=maxSBiT=maxISN=maxIPC=0`）。
+- 彻底移除 `bitGate` 硬归零捷径，改为平滑 `DopEcR`（`s.dopamineGain`）+ `InR` 调制 `(0.15 + 0.85*dopGain)/(1 + 2.0*insulin)`，并在 `cut.bodyIds` 中对称阻断所有感觉与内分泌节点（17 `LB3a` → `pool 0 nL`、11 `LgAG2` → `turn=0`、`#555259` → `localBiT=endoBiT=0, insulin 0.489→0.997`）。
+- `phase8_full.json`：**33/34**（`shared_neurons` 8/8、`lesions` 11/11、`bypass` 6/6、`zero_sugar` 2/2、`regression` 5/5、`default4119` 改善；`matched.cohortNoSevereRegression=false` 如实保留）；`phase8_visual.json`：18/18；`phase8_worker.json`：51/51 且 `dropSip=0.3724 nL > 0.3 nL`；`phase8_p4.json`：6/6；`phase8_holdout.json`（全新未见 `901009..998877`）：`7/10`、`120.813 nL` vs 基线 `9/10`、`101.813 nL`。
+- 冻结 `motor/periphery.mjs` 的温度支路（`TRN_VP2/3a → dNa02`、`LAL073 → dNa03/dNg13`）及 48 h 连续生存测试仍明确列为未完成项。详情见 [DELIVERY.md](DELIVERY.md)。

@@ -2010,3 +2010,9 @@ TyrR* = σ(9 × (0.85 × AKHR + 0.35 × DM1 + 0.60 × 味觉 − 0.81 × 酪胺�
 安装步骤见 [README](README.md)。`npm test` 覆盖核心回路、逐帧回看和行为。运行 `npm run research` 重新生成主要表格，`python3 native_fly/compare.py` 重新求解物理实验。前腿原始数据可单独按需下载。数据与第三方许可见 [NOTICE](NOTICE.md)。
 
 版本之间应比较同一刺激下的放电、运动、失败率和未作选择的比例。能重放一次成功轨迹，只能证明这个模型在该条件下产生了该结果。没有经过独立测量的突触效能、感觉转换和运动解码仍可能有其他解释。
+
+## Phase 8（2026-12-26 · 代码 `1609d41`）：统一内分泌神经元、去除 `bitGate` 与真实口腔反馈回路
+
+- **单状态内分泌整合**：在 MaleCNS v1.0 统一局部回路（**577 唯一节点 / 1,999 有向边**）中并入 [endocrine/feeding.json](endocrine/feeding.json) 的 `ISN`（4）、`PRW004/BiT`（1，与口腔共享）、`PRW075`（4）和 `IPC`（16），突触总数严格一致（`ISN→PRW004=442`, `PRW075→PRW004=346`, `PRW004→PRW075=382`, `PRW004→IPC=1330`, `PRW075→IPC=2220`）。依据 González-Segarra et al. (2023, *eLife*, `10.7554/elife.88143.3`) 与 Jourjine et al. (2016, *Cell*, `10.1016/j.cell.2016.06.046`)，BiT 为抑制性谷氨酸能中继，直接投射至 IPC（占 IPC 突触输入约 25%），而非直接将甜味 GRN 乘零。
+- **平滑生理调制与真实反馈神经元**：移除人工 `bitGate = max(0, 1 - 1.15*bitVal)` 硬截断，改用 `DopEcR`（`s.dopamineGain`，Marella 2012 *Neuron*; Inagaki 2012 *Cell*）与平滑 `InR`（Arntsen et al. 2026 *iScience*, `10.1016/j.isci.2026.117524`）：`sweetMod = (0.15 + 0.85*dopGain)/(1 + 2.0*insulin)`。并补入真实 MaleCNS 口腔反馈神经元 **`GNG508`**（抑制性 `→GNG588` −291）、**`GNG090`**（抑制性 `→GNG353` −61）和 **`PRW046`**（兴奋性 `ISN+LgAG2→GNG468`），使统一参数（`ORAL_THR=0.02, ORAL_GAIN=2.65`）同时满足饥饿进食（`0.9639`）、口渴饮水（`0.9455`）、饱足口渴抑糖（`0`）与无味静默（`0`），且不产生硬归零断崖。
+- **外周湿度适应与残余边界**：依据 Knecht et al. (2016/2017, *eLife*) 与 Enjin et al. (2016, *Curr Biol*)，将纯外周 `IR68a` 静态高湿适应下限由 `0.20` 调至 `0.06`。但完整 41 颗 `thirstSolo` 种子中仍有部分样本在左盘停留 35–50 s（`phase8_full` 33/34，仅 `matched.cohortNoSevereRegression=false`），同时 `motor/periphery.mjs`（为 `survival3` 冻结）仍保留独立温度 `TRN_VP2/3a→dNa02` 数组，48 h 长测尚未重跑，详见 [DELIVERY.md](DELIVERY.md)。

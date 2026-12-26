@@ -4,6 +4,14 @@
 
 首页统一采用局部回路、真实接触数和生理近似。以下分项沿用各自的历史试验范围。全图问题保留为独立研究。
 
+## 2026-12-26 Phase 8：内分泌神经元统一、移除 `bitGate` 与真实反馈回路（代码 `1609d41` · 验收 `9653f8b`）
+
+针对第三轮独立验收（`audit-77993f3/` / `tmp.md`）指出的 `ISN`/`BiT` 双份状态、`bitGate` 与 `inrGain` 硬归零甜味 GRN、`cut.bodyIds` 对感觉节点失效及生存试跑 `gitDirty=true` 问题，已在不修改任何冻结 `survival3` / `integrated` 文件的前提下完成修复与冻结复验：
+
+- **577 节点单状态统一图（[tools/build_thirst_circuit_graph.py](tools/build_thirst_circuit_graph.py)）**：合并 `ISN`(4)、`PRW004/BiT`(1)、`PRW075`(4)、`IPC`(16) 及真实 MaleCNS 口腔反馈神经元 `GNG508`（抑制性 `→GNG588`）、`GNG090`（抑制性 `→GNG353`）、`PRW046`（兴奋性），共 `577` 唯一节点 / `1,999` 有向边。`a.endocrine.secrete` 在不修改 `endocrine/feeding.mjs` 下与 `UnifiedLocalCircuit.v` 共享同一状态向量（`maxBiT=maxSBiT=maxISN=maxIPC=0`）。
+- **核心套件与未见留出（均 `gitHead=1609d41, gitDirty=false`）**：[phase8_full.json](results/audit/phase8_full.json) **`33/34`**（`shared_neurons` **8/8**、`lesions` **11/11**、`bypass` **6/6**、`zero_sugar` **2/2**、`regression` **5/5**、`default4119` `0→172.52 nL / 51.44s→0.00s`；仅 `matched.cohortNoSevereRegression=false`：`10` 颗开发种子 `old=9/10, 123.228 nL` vs `new=7/10, 104.909 nL`）。[phase8_visual.json](results/audit/phase8_visual.json) **18/18**；[phase8_worker.json](results/audit/phase8_worker.json) **51/51** 且 **`dropSip=0.3724 nL > 0.3 nL`**；[phase8_p4.json](results/audit/phase8_p4.json) **6/6**；[phase8_browser.json](results/audit/phase8_browser.json) **通过**（0 报错、无 `NaN`、5/5 画布）。全新未见留出 `phase8`（[phase8_holdout.json](results/audit/phase8_holdout.json)，`901009..998877`）：`7/10`、`120.813 nL` vs 基线 `9/10`、`101.813 nL`。
+- **15 分钟连续试跑**：[phase8_survival_15m.json](results/audit/phase8_survival_15m.json) 默认初态 3 组均存活无 `NaN`；[phase8_survival_foraging15m.json](results/audit/phase8_survival_foraging15m.json) 饥渴初态（`e=0.34, water=0.62`）15 min 自主取食 **`161.35 nL`（165 口）**，`energy 0.34→0.4918, water 0.62→0.8290`。前 15 min 尚早于 `survival3/layout.mjs` 的定时剥夺事件，且 48 h 单只外推需 ~13.5–14.8 h CPU，完整 48 h 长测尚未重跑。详见 [DELIVERY.md](DELIVERY.md)。
+
 ## 2026-12-25 统一单状态 MaleCNS 局部回路整合与复验（代码 `77993f3` · 验收 `a34b97c`）
 
 针对第二轮独立验收（`audit-3d0da75/`）发现的 `DNa02`/`DNa03` 三份独立状态、`lipSweet > 0.5` 人工截断、口器自锁、`dropSip` 门槛下调与前端脉冲文案问题，已完成统一重建与冻结复验（`habitat/world.mjs`、`integrated/room.mjs`、`results/integrated/` 与 `results/survival3/` 保持未改）：
