@@ -2,6 +2,8 @@
 
 在目前的观察室中，把果汁放在墙后，四个复测初态都观察到了绕行和吞咽。可是一条成功的轨迹解释不了运动从哪里来。更有用的问题是，切断哪条投射会改变放电？翅膀还在动的时候，去掉空气，身体能离开地面吗？能闻到果香却咽不下食物的时候，能量和胰岛素还会上升吗？
 
+> **2026-12-26 Phase 10 进展（冻结代码 `b11a2ca` · 验收 `e0e660d`）**：已将温度通路（192 条 `TRN→pn`、175 条 `pn→bridge`、89 条 `bridge→DNa02`）与 `LAL073`（3 条抑制边 `→DNa03/DNg13`）直接经 `circuit.json` 真实 MaleCNS 边汇入统一 `UnifiedLocalCircuit.propagate()` 状态向量，移除了独立热缓冲区与 `155 * thermalAvoid` 旁路（`DNg13` 按抑制性相对 `vRest = tanh(0.22)` 调制 `steerGain`，`DNa02` 热电导尺度 `1200`）；细化 `IR68a`/VP5 持续高湿慢适应（`>72% RH`、`tau_build=14 s`；`<64% RH`、`tau_rec=7 s`）；并完成反污染留出校验（扫描 173 历史种子）与就地数据树 SHA-256 断点续跑（3/3 逐位一致）。`phase10_full` **40/40 通过**，`npm run test:integrated` **EXIT 0**（`dropHalf=1.1287 nL`），原 `reg3d0da75` 恢复至 **8/10 (`137.107 nL`)**，冻结后全新未见留出 **4/10 (`53.428 nL`)**（基线 `5/10, 60.448 nL`）。详见 [ping.md](ping.md) 与 [DELIVERY.md](DELIVERY.md)。
+
 当前版的光感受器、跳肌和实测数据参见[第 9.137–9.141 节](#radial)。统一观察室从[第 9.111 节](#community)读起，另有[同场记录](results/unified/README.md)。以下保留 Cyber-Fruitfly 0.4 的实验记录。**先看[第 9 节](#world04)**。那里记录现场运行、再次起飞和气候对照。可按章节查[论文与数据索引](results/world/references.md)。第 2–7 节的旧表按各自的局部模型保留，第 8 节是独立身体实验。不要将不同版本的成功率合并。结论只适用于这个模型。生物实验的结论、单只标本的解剖连接和为了补全回路而增加的方程，下面分开说明。[初版记录](https://github.com/MegaGimen/Cyber-Fruitfly/blob/25fd5206725c65a4199b52560ff3e61130fade89/essay.md)保留了早期控制器和旧测试结果。
 
 ## 1. 我们模拟了多少神经系统

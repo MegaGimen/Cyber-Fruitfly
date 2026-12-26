@@ -4,7 +4,17 @@
 
 首页统一采用局部回路、真实接触数和生理近似。以下分项沿用各自的历史试验范围。全图问题保留为独立研究。
 
+## 2026-12-26 Phase 10：热/LAL 单一状态汇入、回归修复、反污染留出与断点续跑（代码 `b11a2ca` · 验收 `e0e660d`）
+
+详见 [ping.md](ping.md) 与 [DELIVERY.md](DELIVERY.md)。核心进展：
+- **热/LAL 真正汇入单一 `DNa02`/`DNa03`/`DNg13`**：删除 `_projectThermalChain`/`thermDna02Buf`/`155 * thermalAvoid`，`shared_neurons` **10/10**；`../audit-16761ea/thermal.mjs` 与 `whole.mjs` 验证首帧分歧及 `pn`/`bridge` 阻断生效。
+- **综合验收与回归修复**：[phase10_full.json](results/audit/phase10_full.json) **`40/40` 全部通过**（`4119` `0→166.71 nL / 0s`，开发组 `8/10, 116.644 nL`）；`npm run test:integrated` **EXIT 0**（`pool=31.4627`, `dropSip=0.3735`, **`dropHalf=1.1287 > 1.0`**）；原 `reg3d0da75` 恢复至 **`8/10, 137.107 nL, left 3.215 s`**。
+- **冻结后全新未见留出**：[phase10_holdout.json](results/audit/phase10_holdout.json)（与 173 历史种子零冲突，`commitProvenanceOk: true`）**`4/10, 53.428 nL`**（基线 `5/10, 60.448 nL`；镜像 `172.93 / 158.78 nL`）。
+- **断点续跑与连续生存**：[phase10_checkpoint_verify.json](results/audit/phase10_checkpoint_verify.json) **3/3 逐位一致**；可复现 15 min 饥渴三组对照 [phase10_survival_foraging15m.json](results/audit/phase10_survival_foraging15m.json) EXIT 0；`2.05 h` 连续运行 [phase10_survival_2h_ckpt.json](results/audit/phase10_survival_2h_ckpt.json) 触发 `dust@600s` 与 `shadow@7200s`、存活无 `NaN`（`secPerSimHour ≈ 1050 s`）。6–48 h 跨昼夜（`12 h / 24 h`）与完整剥夺终点尚未执行。
+
 ## 2026-12-26 Phase 9：生存输入与事件链修复、729 节点统一回路与双时间尺度湿度适应（代码 `16761ea` · 验收 `090c6e1`）
+
+> 勘误（第五轮核验）：Phase 9 的 `phase9_holdout.json` 中 `519227`、`573851`、`592063` 与 `phase6_holdout.json` 重复，原 `8/10` 为混合样本描述（去重 7 例基线 `7/7`、Phase 9 `6/7`）。`dropHalf` 下降的真实主因为 `applyLalPremotor` 钳死 `steerGain=1.0`。
 
 详见 [ping.md](ping.md) 与 [DELIVERY.md](DELIVERY.md)。核心进展：
 - **P0 修复**：`unified/world.mjs`（`Community`）不再重复包装 `target()`，保留 `24°C/42% RH` 环境与 8 个计划事件（[phase9_survival_conditions.json](results/audit/phase9_survival_conditions.json) 全通过：4 模式、8 事件 boundary 仅触发一次、51 预设/80 盘 0 错误）。

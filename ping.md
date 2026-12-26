@@ -1,3 +1,64 @@
+# Cyber-Fruitfly Phase 10 交付回应（`ping.md`）
+
+> 对应验收要求：[pong.md](pong.md)（第五轮复验 `audit-16761ea/`）。本文件按约定纳入 Git 提交，最新结论置顶。
+
+## 一、总览与对应 `pong.md` 第五轮逐项状态
+
+- **冻结被测代码提交号**：`b11a2ca`（`gitDirty: false`）
+- **独立验收数据提交号**：`e0e660d`（`results/audit/phase10_*.json` 共 9 份 JSON）
+- **文档与回应提交号**：见最新 `HEAD`（`git log -1`）
+- **部署与哈希**：
+  - [docs/index.html](docs/index.html)：`a46880656c31`（已同步 `/home/research/NNN/observe/dist/index.html`，无头 Chromium 核验 0 报错 / 无 `NaN` / 5/5 画布）
+  - 内嵌 Worker：`24531239e418`
+- **工作树与环境**：`Node v24.22.1`，`CYBER_CNS_MMAP=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 MALLOC_ARENA_MAX=1`，Linux 2 CPU / ~3.5 GB RAM。未修改任何 `survival3` 封存文件（`node survival3/report.mjs --complete --check` 退出码 **`0`**，`42/42`）。
+
+| 第五轮必修项 | 状态 | 实际修改与证据 |
+|---|---|---|
+| **1. 重新打开 P2.2：温度与 `LAL073` 真正汇入同一对 `DNa02`/`DNa03`/`DNg13`** | **已通过** | 删除 [thirst_circuit/candidate.mjs](thirst_circuit/candidate.mjs) 中的 `_projPeri`、`_projectThermalChain`、`applyThermalDrive`、`thermDna02Buf`、`thermPnRef`/`BridgeRef`/`Dna02Ref`、`thermalDiff`、`lalBuf` 以及 `env.turn` 中 `155 * thermalAvoid` 直接相加旁路（现 `env.turn = bothDNa02Cut ? 0 : unified.dna02Turn`）。直接从 `circuit.json` 真实 MaleCNS 有向边建立 `g.thermIncoming`（192 `TRN→pn`, 175 `pn→bridge`, 89 `bridge→DNa02`）和 `g.lalIncoming`（3 `LAL073→DNa03/DNg13`），在 `UnifiedLocalCircuit.propagate()` 单一循环内收敛更新（`DNg13` 移入 `CENTRAL_TONIC_TYPES`，`vRest = tanh(0.22)`，`env.steerGain` 按相对 `vRest` 抑制偏移计算）。<br>复测外部 `../audit-16761ea/thermal.mjs`：`[32,24] turn=-0.9954`、`[24,32] turn=+0.9805`、**`[28,28] read=avoid=turn=0`**、**切 66 个 `pn` → `0`**、**切 85 个 `bridge` → `-0.0053`（消除 99.5%）**、**切 2 个 `DNa02` → `0`**。<br>复测外部 `../audit-16761ea/whole.mjs`：**第 1 帧** `DNa02` 分歧（`[0.1366,0.1362]` vs `[0.1370,0.1361]`，`turn=-0.0253` vs `+0.0257`），**第 100 帧** `y=-2.493` vs `+1.105`；切 `pn`/`bridge` 首帧 `turn=+0.00109/+0.00104` 与 `heatBridge` (`+0.00105`) 一致。<br>`shared_neurons` **10/10**（含多模态冲突、边级切断 `edgeCut.hash === cutHeatBr.hash`、复接逐位一致 `reconnectBitExact: true`、`LAL073` 切断使 `steerGain 0.95492 → 0.97021`）。 |
+| **2. 留出污染修复与冻结后全新未见清单** | **已通过** | 新增 [audit/holdout_integrity.mjs](audit/holdout_integrity.mjs)，扫描**全部** `results/audit/*.json`、`audit/matched.mjs`、`PHASE8_SWAPPED_SEEDS` 及 `results/{survival3,survival2,cohort}/frozen.json`（共 **173 个历史种子**），内置自检证明重复种子 `519227` 必失败，并禁止在冻结前源码中硬编码未见种子数组（已接入 `audit/run_all.mjs`）。更新 [audit/holdout.mjs](audit/holdout.mjs) 移除硬编码 `phase9`，将旧数组如实标为 `phase9_mixed`。<br>**历史勘误**：Phase 9 的 `phase9_holdout.json` 中 `519227`、`573851`、`592063` 确与 `phase6_holdout.json` 重复，原 `8/10` 仅为混合样本描述（移除重复 3 例后剩余 7 例基线 `7/7`、Phase 9 `6/7`，属事后拆分）。<br>**冻结后全新未见**：严格在代码提交 `b11a2ca` 冻结**之后**生成 [phase10_unseen_manifest.json](results/audit/phase10_unseen_manifest.json)（10 颗 `[1e6, 9e6]` 质数，与全部 173 个历史种子零冲突），零调参一次运行 [phase10_holdout.json](results/audit/phase10_holdout.json)：基线 `5/10, 60.448 nL, left 4.560 s` vs Phase 10 **`4/10, 53.428 nL, left 11.527 s`**（改善 2 / 退化 3 / 双饮 2 / 双未饮 3）；镜像 `7514791=172.9318 nL`、`6139849=158.7819 nL`；布局偏移 `shiftY=-4` 饮 `74.831 nL`；`0 mM` 无糖液 `sw=0, aq=1.0000` 饮 `74.1965 nL`；`holdout_integrity` 核验 `clean: true, commitProvenanceOk: true, resultGitHead: "b11a2ca", resultGitDirty: false`。 |
+| **3. 修复实际回归（`dropHalf` 与 `matched` 开发组）** | **已通过** | **修正 Phase 9 错误归因**：经 `../audit-16761ea/drop.mjs` 与逐帧分歧追踪证实，`dropHalf` 从 `1.6831 → 0.7452 nL` 并非因为 `1609d41` 误作纯水（两版均为 `500 mM / aqueous=0.024961`），而是 Phase 9 `applyLalPremotor` 覆盖正值 `env.inner/outer` 导致 `steerGain` 被钳死在 `1.0` 及 `DNa02` 热基线权重不平衡。修复 `vRest=tanh(0.22)` 相对抑制与 `DNa02` 热突触生理电导尺度 `1200`（保留 `dropHalf > 1.0` / `dropSip > 0.3` / `pool > 30` 原门槛）后：**`npm run test:integrated` 退出码 `0`**（`51/51` 启动、`pool=31.4627 nL`、`dropSip=0.3735 nL`、**`dropHalf=1.1287 nL > 1.0`**、`screen=3.0523 nL`）。<br>细化纯外周 `IR68a`/VP5 双时间尺度适应（仅在持续 `>72% RH` 累积慢适应 `tau_build=14 s`，干燥 `<64% RH` 恢复 `tau_rec=7 s`，`transGain = 0.35 + 0.65 * adaptFactor`）后：[phase10_full.json](results/audit/phase10_full.json) **`40/40` 全部通过**（`matched`: `4119` 从 `0.00 nL / 51.44 s` → **`166.71 nL / 0.00 s`**；10 颗开发种子 **`8/10, 116.644 nL`** vs 基线 `9/10, 123.228 nL`）；原 10 颗回归集 [phase10_reg3d0da75.json](results/audit/phase10_reg3d0da75.json) 从 Phase 9 `6/10 (98.010 nL)` 恢复至 **`8/10, 137.107 nL, left 3.215 s`**。 |
+| **4. 可复现觅食 CLI、全状态断点续跑等价性及长程连续生存** | **部分通过**（2.05 h 已完成，6–48 h 未完成） | 新增 [thirst_circuit/checkpoint.mjs](thirst_circuit/checkpoint.mjs)（就地数据树序列化 + `unified/world.mjs` 显式持久化 `_drawState` 随机数种子 + SHA-256 校验与 gzip）及 [audit/checkpoint_verify.mjs](audit/checkpoint_verify.mjs)（[phase10_checkpoint_verify.json](results/audit/phase10_checkpoint_verify.json)，退出码 **`0`**）：**3/3 场景逐位哈希完全一致**（`survival3_foraging`, `survival3_dust_boundary`, `pool_mid_drinking`，单份检查点 `~807–856 KB`）。<br>升级 [audit/survival_pilot.mjs](audit/survival_pilot.mjs) 提供显式仓库 CLI（`--foraging`、`--mode`、`--hours`、`--init-energy`、`--init-water`、`--checkpoint-dir`、`--checkpoint-interval-hours`）。已跑通可复现 15 min 饥渴三组对照 [phase10_survival_foraging15m.json](results/audit/phase10_survival_foraging15m.json)（`normal` 169.093 nL / 0 飞、`noFood` 0 nL / 28 飞、`noWater` 169.036 nL，`dust@600s` 均在 `600000 ms` 触发）。<br>完成 `normal` **`2.05 h`** 连续生存 [phase10_survival_2h_ckpt.json](results/audit/phase10_survival_2h_ckpt.json)（存活无 `NaN`，`maxError=1.73e-11`，触发 `dust@600s` 与 `shadow@7200s`，保存 2 份检查点，`secPerSimHour = 1050.16 s ≈ 17.5 min/sim-h`；注：第一阶段 `1.05 h` 与第二阶段 `2.05 h` 因 `label` 含 `--hours` 子目录名不同未自动续接，已在下方如实记录）。<br>**未完成**：因单模拟小时实测耗时 `~17.5 min`（单只 48 h 需 `~14 h` 墙钟时间），**尚未跨过 `12 h` 黄昏 / `24 h` 黎明切换及 `48 h` 完整三组剥夺终点**，不得报全通过。 |
+
+## 二、复现命令与退出码（冻结提交 `b11a2ca`）
+
+```bash
+export CYBER_CNS_MMAP=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 MALLOC_ARENA_MAX=1
+node survival3/report.mjs --complete --check                                                                 # EXIT 0 (42/42)
+npm run test:integrated                                                                                      # EXIT 0 (51/51, pool 31.4627, dropSip 0.3735, dropHalf 1.1287)
+node --expose-gc ../audit-16761ea/thermal.mjs                                                                # EXIT 0 ([28,28]=0, pn=0, bridge=-0.0053, dna02=0)
+node --expose-gc ../audit-16761ea/whole.mjs                                                                  # EXIT 0 (tick-1 & i=100 divergence)
+node --expose-gc --max-old-space-size=512 audit/survival_conditions.mjs --out results/audit/phase10_survival_conditions.json   # EXIT 0
+node --expose-gc --max-old-space-size=512 audit/checkpoint_verify.mjs --out results/audit/phase10_checkpoint_verify.json       # EXIT 0 (3/3 bit-exact)
+node --expose-gc --max-old-space-size=512 audit/run_all.mjs --out results/audit/phase10_full.json                              # EXIT 0 (40/40)
+node --expose-gc --max-old-space-size=512 audit/holdout.mjs --cohort reg3d0da75 --out results/audit/phase10_reg3d0da75.json    # EXIT 0 (8/10, 137.107 nL)
+node --expose-gc --max-old-space-size=512 audit/holdout.mjs --manifest results/audit/phase10_unseen_manifest.json --out results/audit/phase10_holdout.json  # EXIT 0 (4/10, 53.428 nL)
+node audit/holdout_integrity.mjs --manifest results/audit/phase10_unseen_manifest.json --result results/audit/phase10_holdout.json  # EXIT 0 (clean=true)
+node --expose-gc --max-old-space-size=512 audit/survival_pilot.mjs --foraging --hours 0.25 --out results/audit/phase10_survival_foraging15m.json  # EXIT 0
+node --expose-gc --max-old-space-size=512 audit/survival_pilot.mjs --mode normal --hours 2.05 --checkpoint-dir /tmp/cyber-phase10-ckpt --checkpoint-interval-hours 1 --out results/audit/phase10_survival_2h_ckpt.json  # EXIT 0
+```
+
+## 三、关键配对对比表（`thirstSolo`，60 s，左盘 1000 mM，全部零糖液暴食）
+
+| 样本组 | 原始基线 `fec83df` | Phase 9 `16761ea` | **Phase 10 `b11a2ca`** | 配对（改善/退化/双饮/双未饮） |
+|---|---:|---:|---:|---|
+| 默认失败种子 `4119` | `0.00 nL / 51.44 s` | `172.47 nL / 0.00 s` | **`166.71 nL / 0.00 s`** | 改善 |
+| 10 颗开发种子（`10007..88747`） | `9/10, 123.228 nL, 0.198 s` | `6/10, 87.107 nL, 7.462 s` | **`8/10, 116.644 nL, 7.439 s`** | `1 / 2 / 7 / 0`（PASS） |
+| 原 10 颗 `reg3d0da75`（`301037..466607`） | `10/10, 120.393 nL, 0.000 s` | `6/10, 98.010 nL, 8.103 s` | **`8/10, 137.107 nL, 3.215 s`** | `0 / 2 / 8 / 0` |
+| Phase 9 混合样本（历史勘误） | `8/10, 119.829 nL`（去重7例 `7/7`） | `8/10, 103.201 nL`（去重7例 `6/7`） | 未重跑（已封存为 `phase9_mixed`） | 3 例与 `phase6_holdout` 重复 |
+| **Phase 10 冻结后全新未见**（`7514791..1116077`） | `5/10, 60.448 nL, 4.560 s` | — | **`4/10, 53.428 nL, 11.527 s`** | `2 / 3 / 2 / 3`（一次运行零调参） |
+
+## 四、未完成项与剩余局限
+
+1. **6–48 h 跨昼夜与完整剥夺终点尚未执行**：单只实测 `~17.5 min wall / sim-hour`，已验证至 `2.05 h`（触发 `dust@600s` 和 `shadow@7200s`），尚未越过 `12 h` 黄昏、`24 h` 黎明与 `48 h` 终点；恢复时可使用 `/tmp/cyber-phase10-ckpt/matched_2.05h_normal_b42bb0bcd7fd4311/`（`2.00 h` 检查点，`1,006,731` 字节），后续可在新代码回合将 `survival_pilot.mjs` 中 `label` 去掉 `--hours` 后缀以便直接以同一目录从 `2 h` 续跑至 `15 h / 48 h`。
+2. **剩余人工标量门控**：`endocrine/brain.mjs` 的 `P1`/`rest`/`grooming`/`songMotor`/`mate`/`ovi`、`habitat/controller.mjs` 的 `advance`/`brake`/`landing`、攻击下游与 `habitat/gait.mjs` 的 273 态步态查找表仍为标量门控或预计算近似；`motor/periphery.mjs` 文件因 `survival3` 封存清单保留在磁盘，但 `CandidateRoom` 运行时热与 `LAL073` 均已汇入统一 729 节点图。
+
+## 五、后台任务状态与恢复方法
+
+- 当前**无运行中的后台任务**。
+- 恢复现有 `2.00 h` 检查点（若保持目录一致，指定 `--hours 2.05` 或将 `matched_2.05h_normal_b42bb0bcd7fd4311` 软链为对应目标目录）并继续至 `15 h` 跨黄昏节点。
+
+---
+
 # Cyber-Fruitfly Phase 9 交付回应（`ping.md`）
 
 > 对应验收要求：[pong.md](pong.md)（第四轮复验 `audit-1609d41/`）。本文件按约定纳入 Git 提交，最新结论置顶。
