@@ -9,7 +9,7 @@
 详见 [ping.md](ping.md) 与 [DELIVERY.md](DELIVERY.md)。核心进展：
 - **816 节点统一图与自主行为**：新增 `DNg100` 步行（`36.79→0 mm`）、`GNG588→GNG458→DNg100` 进食停步（切 `GNG458` 去抑制 `0.011→0.431`、`4.99→36.78 mm`）、`PFL2→LAL073`（24 边 / `+1,190`）、`ER5/ExR1/EPG` 睡眠环抑制 `DNg100`（`0.00125→0.4467`），并移除 `b.wings.recruit` / `env.flight.afferents` 中 `b.goal`/`b.food`/`m.janu` 捷径（无食物自主 3 次起飞，`cutOA`/`cutVoluntary`=0）。
 - **冻结验收（`c74bd31`, `gitDirty: false`）**：`phase11_full` **54/54**（开发组 **10/10, 147.124 nL**）、`phase11_loco_flight_sleep` **13/13**、`phase11_checkpoint_verify` **5/5**（含动态 `emerge()` 双蝇与昼夜边界）、`phase11_reg3d0da75` **9/10, 152.042 nL**、冻结后全新未见 `phase11_holdout` **10/10, 171.727 nL**（`clean: true`）、`npm run test:integrated` **EXIT 0**（`dropSip=1.0524, dropHalf=1.4219`）。
-- **长程连续生存（进行中）**：后台 `task-2014` 在隔离目录 `/tmp/cyber-b11a2ca-frozen` 从 `b11a2ca` 的 `2.00 h` 存档副本连续续跑至 `6, 15, 24, 48 h`（当前 **`3.903 h`**，已存 `3.0000h` 检查点）。6–48 h 终测、最终整合版自身 48 h 长测及完整繁殖谱系尚未完成。
+- **长程连续生存（`b11a2ca` 基线已完成至 `43.12 h`）**：`task-2014` 在隔离目录 `/tmp/cyber-b11a2ca-frozen` 连续运行 `2.00 → 43.1167 h`（`12h49m47s`，`nanFree: true`，`maxError=7.61e-10`，43 份检查点，触发全部 8 个计划事件及 3 次昼夜切换）：`6 h` 存活（`0/0 nL`）、`15 h` 存活（`foodNL=134.207, sips=139`）、`24 h` 存活（`foodNL=134.207, waterNL=130.876, sips=396`）、**`43.1167 h` 失水终止**（`endWater=0.47, endEnergy=0.311, flights=808, restFrac=0.3539`）。结果已存 [phase11_b11a2ca_survival_43h_end.json](results/audit/phase11_b11a2ca_survival_43h_end.json) 及 `{6h,15h,24h}`。`noFood`/`noWater` 对照、最终整合版自身 48 h 长测及完整繁殖谱系尚未完成。
 
 ## 2026-12-26 Phase 10：热/LAL 单一状态汇入、回归修复、反污染留出与断点续跑（代码 `b11a2ca` · 验收 `e0e660d`）
 

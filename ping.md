@@ -40,17 +40,22 @@
 | 终点 | 状态 | 当前证据与诚实缺口 |
 |---|---|---|
 | **1. 神经自主性** | **进行中（显著推进）** | 味觉/口器/内分泌/湿度/视觉/温度/`LAL073`/`PFL2`/`DNg100`/`GNG458`/`ER5-ExR1-EPG`/飞行起落已接入单一 816 节点统一图（`54/54` + `13/13`）；剩余 P4 标量门控待替换：`grooming`、`P1`/`songMotor`/`mate`、`ovi` 及攻击下游。 |
-| **2. 个体生存（≥48 h）** | **运行中（未通过）** | 后台 `task-2014` 正用冻结 `b11a2ca` 从 `2.00 h` 副本连续运行至 `6, 15, 24, 48 h`（目前 **`3.903 h`**，已存 `3.0000h` 检查点）；尚无 `6–48 h` 及完整 `noFood`/`noWater` 终测结果，亦需最终整合版自身 48 h 证据。 |
+| **2. 个体生存（≥48 h）** | **基线已跑完 43.12 h（未达 48 h）** | 隔离冻结 `b11a2ca` 基线长测（`task-2014`，耗时 `12h49m47s`，`nanFree: true`，`maxError=7.61e-10`，43 份检查点）已完成：`6 h / 15 h / 24 h` 均存活（`foodNL=134.207, waterNL=130.876, sips=396`，跨 `12h` 黄昏 / `24h` 黎明 / `36h` 黄昏及全部 8 个事件），**`43.1167 h` 因失水界限终止**（`endWater=0.47, endEnergy=0.311, flights=808, restFrac=0.3539`）。结果已归档 `results/audit/phase11_b11a2ca_survival_{6h,15h,24h,43h_end}.json`。尚需 `noFood`/`noWater` 对照及**最终整合版（`c74bd31`+）自身的 48 h 长测**。 |
 | **3. 繁殖与后代谱系** | **未测（待启动）** | 动态 `emerge()` 跨存档恢复已修复（`5/5`）；但从零交配→受精→产卵→发育→羽化并追踪统一回路后代的全闭环尚未执行。 |
 | **4. 统一观察室** | **已验证（当前版）** | `docs/index.html`（`2e07f7fe115d`）通过 `51/51` 预设与无头 Chromium 核验（0 报错、无 `NaN`、5/5 画布），已同步本地 `http://127.0.0.1:8866/`。 |
 | **5. 可重复交付** | **进行中** | `c74bd31` 代码冻结 → 54/54、13/13、5/5、9/10、`phase11_unseen` 10/10 及 `holdout_integrity` 全通过；待 48 h 生存与繁殖闭环完成后再宣布 1.0 达标。 |
 
-## 四、正在运行的后台任务与存档位置
+## 四、后台长测已完成结果（`b11a2ca` 基线，`task-2014` 退出码 `0`）
 
-- **任务 ID**：`task-2014`（`nice -n 10`, `--max-old-space-size=256`, `CYBER_CNS_MMAP=1`，**保持运行勿杀**）
-- **冻结代码目录**：`/tmp/cyber-b11a2ca-frozen`（隔离于 `b11a2ca`，不碰当前工作树）
-- **运行目录与检查点**：`/tmp/cyber-longrun-b11a2ca/normal_work/`（原 `/tmp/cyber-phase10-ckpt/` 完全未动），已落盘 `10800000.v8.gz`（**`3.0000 h`**, `n=2`, `972 KB`），当前模拟时间 **`3.903 h`**，里程碑输出 `/tmp/cyber-longrun-b11a2ca/b11a2ca_normal_<H>h.json`。
-- **资源快照**：可用内存 `~1.5 GB`，根分区剩余 `2.5 GB`。
+- **总时长**：`2.0000 h → 43.1167 h`（墙钟 `48280.18 s ≈ 13.4 h`，`nanFree: true`，`maxError=7.6056e-10`，43 份检查点，触发全部 8 个计划事件及 3 次昼夜切换 `12h dusk / 24h dawn / 36h dusk`）。
+- **里程碑**：
+  - `6 h`（存活）：`w=0.6764, e=0.6364`, `foodNL=0, waterNL=0, sips=0, flights=0`, `restFrac=0.0602` → [phase11_b11a2ca_survival_6h.json](results/audit/phase11_b11a2ca_survival_6h.json)
+  - `15 h`（存活，过 `12h` 黄昏）：`w=0.7101, e=0.7083`, `foodNL=134.207, waterNL=0, sips=139`, `restFrac=0.3370` → [phase11_b11a2ca_survival_15h.json](results/audit/phase11_b11a2ca_survival_15h.json)
+  - `24 h`（存活，过 `24h` 黎明）：`w=0.7640, e=0.5937`, **`foodNL=134.207, waterNL=130.876, sips=396`**, `restFrac=0.4831` → [phase11_b11a2ca_survival_24h.json](results/audit/phase11_b11a2ca_survival_24h.json)
+  - **`43.1167 h`（失水终止，`alive: false`）**：`endWater=0.47, endEnergy=0.311`, **`flights=808`**, `restFrac=0.3539`, 全部 8 个事件已触发 → [phase11_b11a2ca_survival_43h_end.json](results/audit/phase11_b11a2ca_survival_43h_end.json)
+- **科学发现**：`24 h` 后食物与水源移位，个体在 `24–43.12 h` 间未再找到水盘并高频飞行（`808` 次），最终先到达 `0.47` 失水线而非耗尽能量（`0.311`）。
+- **存档位置**：`/tmp/cyber-longrun-b11a2ca/normal_work/155219970.v8.gz`（原 `/tmp/cyber-phase10-ckpt/` 完全未动）。
+- **当前运行中任务**：无（`task-2014` 已正常结束）。
 
 ## 五、复现命令与退出码（冻结提交 `c74bd31`）
 
