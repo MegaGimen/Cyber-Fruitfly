@@ -8,14 +8,17 @@
 // motor/water.mjs, motor/periphery.mjs, or habitat/sense.mjs.
 import circuit from './circuit.json' with { type: 'json' }
 import visMap from '../steering/inputs.json' with { type: 'json' }
+import compassDb from '../motor/compass.json' with { type: 'json' }
+import sleepDb from '../physiology/sleep.json' with { type: 'json' }
 import { IntegratedRoom } from '../integrated/room.mjs'
 import { Observation as BaseObservation } from '../meniscus/record.mjs'
 import { prepare as prepareScene } from '../integrated/scenes.mjs'
 import { assimilate } from '../endocrine/reserves.mjs'
 import { internalState } from '../endocrine/hydration.mjs'
-import { mean, clip } from '../motor/connect.mjs'
+import { projectCompass } from '../motor/compass.mjs'
+import { mean, clip, positive } from '../motor/connect.mjs'
 
-const { tanh, exp, expm1, max, min, abs, hypot, PI } = Math
+const { tanh, exp, expm1, max, min, abs, hypot, sqrt, cos, sin, PI } = Math
 
 // Continuous hypo-osmotic ppk28 water-receptor curve (Cameron 2010; Chen 2010).
 // Pure water (0 M) -> 1.0, 100 mM sucrose -> ~0.39, 700 mM sucrose -> ~0.013.
@@ -274,6 +277,54 @@ function buildUnifiedGraph(spec) {
 
 export const UNIFIED_G = buildUnifiedGraph(circuit.unified)
 
+// --- Exact 1-to-1 (bodyId, idx) maps for compass.json (62 shared cells) & sleep.json (71 shared cells) ---
+function mapGroupToUnified(db, groupName) {
+  const idxs = db.groups[groupName]
+  const out = new Int32Array(idxs.length)
+  for (let j = 0; j < idxs.length; j++) {
+    const cellIdx = idxs[j]
+    const bid = db.cells[cellIdx][0]
+    const ni = UNIFIED_G.nodes.findIndex((nd) => nd.bodyId === bid && nd.idx === cellIdx)
+    if (ni < 0) throw Error(`Unified map mismatch for ${groupName}[${j}] bodyId=${bid} idx=${cellIdx}`)
+    out[j] = ni
+  }
+  return out
+}
+const COMPASS_EPG_LOCAL = mapGroupToUnified(compassDb, 'epg')       // 46 EPG
+const COMPASS_PFL2_LOCAL = mapGroupToUnified(compassDb, 'speed')    // 12 PFL2
+const COMPASS_DN_LOCAL = mapGroupToUnified(compassDb, 'dn')         // 4 DNa03_L/R, DNa02_L/R
+const COMPASS_PREF = compassDb.pb.map((g) => (Math.sign(g) * (abs(g) - 0.75) * PI) / 4)
+const COMPASS_PEN_DIR = compassDb.groups.pen.map((i) => (compassDb.cells[i][2] === 1 ? 1 : -1))
+const COMPASS_ANG_GAIN = Float64Array.from(COMPASS_PREF, (t) => cos(t))
+const COMPASS_ANG_SHIFT = Float64Array.from(COMPASS_PREF, (t) => sin(t))
+const COMPASS_PFL2_SLOT = new Int16Array(UNIFIED_G.n).fill(-1)
+for (let j = 0; j < COMPASS_PFL2_LOCAL.length; j++) COMPASS_PFL2_SLOT[COMPASS_PFL2_LOCAL[j]] = j
+const compassCentre = (row) => {
+  const x = mean(row)
+  for (let j = 0; j < row.length; j++) row[j] -= x
+}
+
+const SLEEP_ER5_LOCAL = mapGroupToUnified(sleepDb, 'er5')           // 21 ER5
+const SLEEP_EXR_LOCAL = mapGroupToUnified(sleepDb, 'exr')           // 4 ExR1
+const SLEEP_EPG_LOCAL = mapGroupToUnified(sleepDb, 'epg')           // 46 EPG
+function makeSleepBlock(key) {
+  const [, post] = key.split('>')
+  const x = sleepDb.edges[key]
+  const totals = new Float64Array(sleepDb.groups[post].length)
+  for (let i = 0; i < x.length; i += 3) totals[x[i]] += x[i + 2]
+  const norm = mean(totals)
+  const weight = new Float64Array(x.length / 3)
+  for (let i = 0; i < x.length; i += 3) weight[i / 3] = x[i + 2] / norm
+  return (a, b, gain) => {
+    for (let i = 0, j = 0; i < x.length; i += 3, j++) b[x[i]] += gain * weight[j] * a[x[i + 1]]
+  }
+}
+const SLEEP_RR = makeSleepBlock('er5>er5')
+const SLEEP_RX = makeSleepBlock('er5>exr')
+const SLEEP_XR = makeSleepBlock('exr>er5')
+const SLEEP_RE = makeSleepBlock('er5>epg')
+const SLEEP_XE = makeSleepBlock('exr>epg')
+
 const sideIdx = (node) => (node.side === 'L' ? 0 : node.side === 'R' ? 1 : -1)
 
 // Role / class lookup arrays (precomputed once for zero-allocation stepping)
@@ -467,6 +518,8 @@ export class UnifiedLocalCircuit {
     this.dng100 = 0.55
     this.sleepRest = 0
     this.sleepManaged = false
+    this.compassEpg = new Float64Array(COMPASS_EPG_LOCAL.length)
+    this.compassPfl2 = new Float64Array(COMPASS_PFL2_LOCAL.length)
     this.locoDrive = {
       arousal: 0.55,
       arrest: 0,
@@ -715,7 +768,8 @@ export class UnifiedLocalCircuit {
     const nEpg = min(this.epgIdx.length, sleep.epg.length)
     for (let k = 0; k < nEpg; k++) {
       const ni = this.epgIdx[k]
-      const val = cut.EPG || cut.sleepEPG || cutBodySet?.has(g.nodes[ni].bodyId) ? 0 : clip(sleep.epg[k])
+      const blocked = Boolean(cut.EPG || cut.sleepEPG || cutBodySet?.has(g.nodes[ni].bodyId))
+      const val = blocked ? 0 : max(clip(sleep.epg[k]), this.compassEpg[k] ?? 0)
       v[ni] = vMean[ni] = val
     }
     const wake = clip(sleep.wake ?? 1)
@@ -1020,7 +1074,13 @@ export class UnifiedLocalCircuit {
           continue
         }
         if (kind === KIND_LOCO_PFL2) {
-          nextArr[i] = cut.PFL2 || isBlocked(i) ? 0 : clip(this.locoDrive.pfl2Drive)
+          if (cut.PFL2 || isBlocked(i)) {
+            nextArr[i] = 0
+            continue
+          }
+          const slot = COMPASS_PFL2_SLOT[i]
+          const cVal = slot >= 0 ? this.compassPfl2[slot] : 0
+          nextArr[i] = clip(max(this.locoDrive.pfl2Drive, cVal))
           continue
         }
         if (kind === KIND_LOCO_GNG458) {
@@ -1435,7 +1495,6 @@ export function installFlyHooks(w, a) {
   }
 
   if (a.sleep) {
-    const protoUpdateRings = Object.getPrototypeOf(a.sleep).updateRings
     a.sleep.updateRings = (cut = {}) => {
       const mergedCut = { ...w.cut, ...cut }
       const cutBodySet = mergedCut.bodyIds
@@ -1443,37 +1502,162 @@ export function installFlyHooks(w, a) {
           ? mergedCut.bodyIds
           : new Set(mergedCut.bodyIds)
         : null
-      const er5Idx = unified.er5Idx
-      const exrIdx = unified.exrIdx
-      const epgIdx = unified.epgIdx
-      const nEr5 = min(er5Idx.length, a.sleep.er5.length)
-      const nExr = min(exrIdx.length, a.sleep.exr.length)
-      const nEpg = min(epgIdx.length, a.sleep.epg.length)
-      protoUpdateRings.call(a.sleep, mergedCut)
-      let er5Alive = 0
-      if (cutBodySet) {
-        for (let k = 0; k < nEr5; k++) {
-          if (cutBodySet.has(unified.g.nodes[er5Idx[k]].bodyId)) a.sleep.er5[k] = 0
-          else if (a.sleep.er5[k] > 0) er5Alive++
-        }
-        const er5Frac = nEr5 > 0 ? er5Alive / nEr5 : 0
-        for (let k = 0; k < nExr; k++) {
-          if (cutBodySet.has(unified.g.nodes[exrIdx[k]].bodyId)) a.sleep.exr[k] = 0
-          else a.sleep.exr[k] *= er5Frac
-        }
-        for (let k = 0; k < nEpg; k++) {
-          if (cutBodySet.has(unified.g.nodes[epgIdx[k]].bodyId)) a.sleep.epg[k] = 0
-          else a.sleep.epg[k] *= er5Frac
-        }
-        a.sleep.ring = mean(a.sleep.er5)
-        a.sleep.recruitment = mean(a.sleep.epg)
+      const { er5, exr, epg, tmp } = a.sleep
+      const p = a.sleep.pressure
+      const er5Blocked = (k) => Boolean(mergedCut.ER5 || cutBodySet?.has(UNIFIED_G.nodes[SLEEP_ER5_LOCAL[k]].bodyId))
+      const exrBlocked = (k) => Boolean(mergedCut.ExR1 || cutBodySet?.has(UNIFIED_G.nodes[SLEEP_EXR_LOCAL[k]].bodyId))
+      const epgBlocked = (k) => Boolean(mergedCut.EPG || mergedCut.sleepEPG || cutBodySet?.has(UNIFIED_G.nodes[SLEEP_EPG_LOCAL[k]].bodyId))
+      // Exact 3-pass recurrent MaleCNS propagation (physiology/sleep.mjs:70-84) with per-cell
+      // ablation enforced INSIDE every pass — zero post-hoc er5Frac scaling.
+      for (let pass = 0; pass < 3; pass++) {
+        tmp.fill(p)
+        SLEEP_RR(er5, tmp, -0.28)
+        SLEEP_XR(exr, tmp, 0.17)
+        for (let k = 0; k < er5.length; k++) er5[k] = er5Blocked(k) ? 0 : clip(tmp[k])
+        SLEEP_RX(er5, exr.fill(0), 1)
+        for (let k = 0; k < exr.length; k++) exr[k] = exrBlocked(k) ? 0 : clip(exr[k])
       }
+      epg.fill(0)
+      if (!mergedCut.sleepEPG && !mergedCut.EPG) {
+        if (!mergedCut.ringEPG) SLEEP_RE(er5, epg, 0.8 * (1 + 0.6 * p))
+        SLEEP_XE(exr, epg, 0.15)
+        for (let k = 0; k < epg.length; k++) if (epgBlocked(k)) epg[k] = 0
+      }
+      a.sleep.ring = mean(er5)
+      a.sleep.recruitment = mean(epg)
       // Physiological ER5 -> EPG sleep-homeostat gating (Liu 2016 Cell; Raccuglia 2019 Curr Biol; Andreani 2022 eLife)
       const ringGate = clip(a.sleep.recruitment / 0.35)
       a.sleep.pressureSignal =
         (0.30 * a.sleep.pressure * (mergedCut.dFB ? 0 : 1) + 0.70 * a.sleep.recruitment) *
         (0.25 + 0.75 * ringGate)
+      a.sleep.lastRefresh = 0
       unified.syncSleepRing(a.sleep, mergedCut)
+    }
+  }
+
+  if (b.compass) {
+    // Unify the 62 shared MaleCNS cells (46 EPG, 12 PFL2, 4 DNa02/DNa03) between
+    // motor/compass.mjs and UnifiedLocalCircuit.v so cell-level bodyId lesions act
+    // identically across fast directional heading and slow sleep/locomotor states.
+    b.compass.step = (s, olf, cut = {}) => {
+      const cp = b.compass
+      const mergedCut = { ...w.cut, ...cut }
+      const cutBodySet = mergedCut.bodyIds
+        ? mergedCut.bodyIds instanceof Set
+          ? mergedCut.bodyIds
+          : new Set(mergedCut.bodyIds)
+        : null
+      const { epg, delta, peg, pen, pen2, pfn, h, relay, goal, steer, speed, wind, odor, dn, buf } = cp
+      const { stripe, driftL = 0, driftR = 0 } = s
+      const x = s.pathBearing?.[0] ?? (mergedCut.blind || mergedCut.compassVision ? 0 : (stripe?.[0] ?? 0))
+      const y = s.pathBearing?.[1] ?? (mergedCut.blind || mergedCut.compassVision ? 0 : (stripe?.[1] ?? 0))
+      const omega = tanh((s.rotation || 0) * 0.2)
+      const excite = buf.epg.fill(0)
+      projectCompass('epg>epg', epg, excite, 0.56)
+      projectCompass('delta>epg', delta, excite, 0.5)
+      projectCompass('pen>epg', pen, excite, 0.4)
+      projectCompass('pen2>epg', pen2, excite, 0.24)
+      compassCentre(excite)
+      for (let i = 0; i < epg.length; i++) {
+        const ni = COMPASS_EPG_LOCAL[i]
+        const blocked = Boolean(mergedCut.EPG || cutBodySet?.has(UNIFIED_G.nodes[ni].bodyId))
+        const visual = COMPASS_ANG_GAIN[i] * x + COMPASS_ANG_SHIFT[i] * y
+        const value = clip(0.16 + 0.64 * visual + excite[i])
+        epg[i] = blocked ? 0 : epg[i] + 0.45 * (value - epg[i])
+        unified.compassEpg[i] = epg[i]
+        const sleepVal = a.sleep && !mergedCut.sleepEPG ? clip(a.sleep.epg[i] ?? 0) : 0
+        unified.v[ni] = unified.vMean[ni] = blocked ? 0 : max(sleepVal, epg[i])
+      }
+      projectCompass('epg>delta', epg, delta.fill(0))
+      projectCompass('epg>pen', epg, pen.fill(0.18))
+      projectCompass('epg>peg', epg, peg.fill(0.18))
+      projectCompass('delta>pen', delta, pen, 0.62)
+      projectCompass('delta>peg', delta, peg, 0.62)
+      for (let i = 0; i < pen.length; i++)
+        pen[i] = mergedCut.PEN ? 0 : clip(pen[i] * (1 + 0.6 * COMPASS_PEN_DIR[i] * omega))
+      for (let i = 0; i < peg.length; i++) peg[i] = clip(peg[i])
+      projectCompass('peg>pen2', peg, pen2.fill(0))
+      wind[0] = mergedCut.LNOa ? 0 : driftL
+      wind[1] = mergedCut.LNOa ? 0 : driftR
+      const magnitude = clip(wind[0] + wind[1])
+      projectCompass('epg>pfn', epg, pfn.fill(0), 0.18)
+      projectCompass('delta>pfn', delta, pfn, 0.82)
+      compassCentre(pfn)
+      const inhibition = buf.pfn.fill(0)
+      projectCompass('wind>pfn', wind, inhibition)
+      for (let i = 0; i < pfn.length; i++)
+        pfn[i] = mergedCut.PFNa ? 0 : clip(0.36 + 1.52 * pfn[i]) * clip(magnitude + inhibition[i])
+      const od = clip(tanh(olf * 11))
+      odor.fill(mergedCut.FB5AB ? 0 : od)
+      projectCompass('pfn>h', pfn, h.fill(0))
+      const odorIn = buf.h.fill(0)
+      projectCompass('odor>h', odor, odorIn)
+      for (let i = 0; i < h.length; i++) h[i] = mergedCut.hDeltaC ? 0 : h[i] * odorIn[i]
+      projectCompass('h>relay', h, relay.fill(0))
+      compassCentre(relay)
+      if (mergedCut.hRelay) relay.fill(0)
+      const drive = buf.goal.fill(0)
+      projectCompass('relay>goal', relay, drive, 2.2)
+      projectCompass('h>goal', h, drive, mergedCut.directGoal ? 0 : 0.35)
+      projectCompass('odor>goal', odor, drive, 0.04 * magnitude)
+      compassCentre(drive)
+      for (let i = 0; i < goal.length; i++) {
+        const rate = 0.09 * drive[i] - (0.09 * odor[0] * magnitude + 0.008) * goal[i]
+        goal[i] = mergedCut.FC2 ? 0 : goal[i] + rate
+      }
+      const heading = buf.steer.fill(0)
+      projectCompass('epg>steer', epg, heading, 0.2)
+      projectCompass('delta>steer', delta, heading, 0.8)
+      compassCentre(heading)
+      projectCompass('goal>steer', goal, steer.fill(0))
+      projectCompass('relay>steer', relay, steer, 0.4)
+      compassCentre(steer)
+      let energy = 0
+      for (let i = 0; i < steer.length; i++) {
+        const z = steer[i]
+        energy += z * z
+        steer[i] = mergedCut.PFL3 ? 0 : clip(0.2 + heading[i] * 1.8) * positive(z)
+      }
+      const opposing = buf.speed.fill(0)
+      projectCompass('epg>speed', epg, opposing, 0.2)
+      projectCompass('delta>speed', delta, opposing, 0.8)
+      compassCentre(opposing)
+      projectCompass('goal>speed', goal, speed.fill(0))
+      projectCompass('relay>speed', relay, speed, 0.4)
+      compassCentre(speed)
+      for (let i = 0; i < speed.length; i++) {
+        const ni = COMPASS_PFL2_LOCAL[i]
+        const blocked = Boolean(mergedCut.PFL2 || cutBodySet?.has(UNIFIED_G.nodes[ni].bodyId))
+        speed[i] = blocked ? 0 : clip(0.2 + opposing[i] * 1.8) * positive(speed[i])
+        unified.compassPfl2[i] = speed[i]
+        if (blocked) unified.v[ni] = unified.vMean[ni] = 0
+      }
+      projectCompass('steer>dn', steer, dn.fill(0))
+      projectCompass('speed>dn', speed, dn, 0.35)
+      for (let i = 0; i < dn.length; i++) {
+        const ni = COMPASS_DN_LOCAL[i]
+        const nd = UNIFIED_G.nodes[ni]
+        const blocked = Boolean(
+          cutBodySet?.has(nd.bodyId) ||
+            (nd.type === 'DNa02' &&
+              (mergedCut.DNa02 ||
+                mergedCut.disconnect ||
+                (mergedCut.DNa02_L && nd.bodyId === 523769) ||
+                (mergedCut.DNa02_R && nd.bodyId === 10360))) ||
+            (nd.type === 'DNa03' &&
+              (mergedCut.DNa03 ||
+                (mergedCut.DNa03_L && nd.bodyId === 519624) ||
+                (mergedCut.DNa03_R && nd.bodyId === 10975))),
+        )
+        if (blocked) {
+          dn[i] = 0
+          unified.v[ni] = unified.vMean[ni] = 0
+        }
+      }
+      cp.confidence = clip(9 * sqrt(energy / steer.length))
+      cp.error = tanh(20 * (dn[2] - dn[3] + 0.14 * (dn[0] - dn[1])))
+      cp.turnGain = clip(12 * mean(speed))
+      return cp.error
     }
   }
 
@@ -1619,6 +1803,7 @@ export function detachCandidateHooks(w) {
     if (a.endocrine && Object.hasOwn(a.endocrine, 'secrete')) delete a.endocrine.secrete
     if (a.palate && Object.hasOwn(a.palate, 'sample')) delete a.palate.sample
     if (a.sleep && Object.hasOwn(a.sleep, 'updateRings')) delete a.sleep.updateRings
+    if (b?.compass && Object.hasOwn(b.compass, 'step')) delete b.compass.step
     if (b?.legs && Object.hasOwn(b.legs, 'touchDrive')) delete b.legs.touchDrive
     if (b && Object.hasOwn(b, 'oral')) delete b.oral
     if (b?.environment && Object.hasOwn(b.environment, 'sense')) delete b.environment.sense

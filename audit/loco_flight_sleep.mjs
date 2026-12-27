@@ -8,6 +8,7 @@ import { execSync } from 'node:child_process'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import compassDb from '../motor/compass.json' with { type: 'json' }
 import { CandidateRoom } from '../thirst_circuit/candidate.mjs'
 import { prepare } from '../integrated/scenes.mjs'
 import { scene } from '../survival3/layout.mjs'
@@ -162,10 +163,13 @@ function runSleepTrial({ cut = {}, byEr5Ids = false, wakeMode = null, steps = 40
     w.shakeUntil = w.t + 25
     for (let i = 0; i < 10; i++) a.sleep.step(1, { light: 0, vibration: 0.9 }, w.cut)
   } else if (wakeMode === 'dawn') {
-    // Rested morning state after overnight sleep dissipation at dawn
-    a.sleep.pressure = 0.10
+    // TRUE natural 12 h overnight dissipation starting at dusk (12 h) -> dawn (0 h)
+    // ZERO hand-set morning pressure! Then dawn light-on cue (normal incubator lights-on).
+    a.sleep.phase = 12 * 3600
+    a.sleep.pressure = 0.75
     a.sleep.updateRings(w.cut)
-    for (let i = 0; i < 10; i++) a.sleep.step(2, { light: 1 }, w.cut)
+    for (let i = 0; i < 720; i++) a.sleep.step(60, { light: 0 }, w.cut)
+    a.sleep.step(20, { light: 1, motion: 0.35 }, w.cut)
   }
   const h = createHash('sha256')
   const x0 = a.x,
@@ -195,6 +199,7 @@ function runSleepTrial({ cut = {}, byEr5Ids = false, wakeMode = null, steps = 40
     epgRec,
     endWake: +a.sleep.wake.toFixed(5),
     endRing: +a.sleep.ring.toFixed(5),
+    endPressure: +a.sleep.pressure.toFixed(5),
     meanEr5InUnifiedV: +(er5VSum / steps).toFixed(5),
     meanSleepRest: +(restSum / steps).toFixed(5),
     meanDNg100: +(dngSum / steps).toFixed(5),
@@ -202,6 +207,61 @@ function runSleepTrial({ cut = {}, byEr5Ids = false, wakeMode = null, steps = 40
     distMm: +dist.toFixed(4),
     hash: h.digest('hex').slice(0, 16),
   }
+}
+
+function runPartialSleepRingAblation() {
+  const make = (cut = {}) => {
+    const w = new CandidateRoom(scene(1, 1, 'normal'), { cut })
+    const a = w.flies[0]
+    a.sleep.pressure = 0.85
+    a.sleep.updateRings(w.cut)
+    return { a, c: a.thirstCandidate.circuit }
+  }
+  const intact = make()
+  const halfEr5Ids = [...intact.c.er5Idx].slice(0, 10).map((i) => intact.c.g.nodes[i].bodyId)
+  const partialEr5 = make({ bodyIds: halfEr5Ids })
+  const epgRatios = Array.from(intact.a.sleep.epg, (v, k) => (v > 1e-6 ? partialEr5.a.sleep.epg[k] / v : 1))
+  const minR = Math.min(...epgRatios)
+  const maxR = Math.max(...epgRatios)
+  const halfExrIds = [...intact.c.exrIdx].slice(0, 2).map((i) => intact.c.g.nodes[i].bodyId)
+  const partialExr = make({ bodyIds: halfExrIds })
+  return {
+    intactRing: +intact.a.sleep.ring.toFixed(5),
+    partialEr5Ring: +partialEr5.a.sleep.ring.toFixed(5),
+    epgMinRatio: +minR.toFixed(4),
+    epgMaxRatio: +maxR.toFixed(4),
+    epgRatioSpread: +(maxR - minR).toFixed(4),
+    intactExrMean: +(intact.a.sleep.exr.reduce((s, v) => s + v, 0) / 4).toFixed(5),
+    partialExrMean: +(partialExr.a.sleep.exr.reduce((s, v) => s + v, 0) / 4).toFixed(5),
+  }
+}
+
+function runCompassCrossModuleUnity() {
+  const groups = ['epg', 'speed', 'dn']
+  const ids = groups.flatMap((g) => compassDb.groups[g].map((i) => compassDb.cells[i][0]))
+  const run = (cut) => {
+    const w = new CandidateRoom({ ...prepare('fruit'), env: { windX: 45, windY: 25 } }, cut ? { cut: { bodyIds: ids } } : {})
+    const a = w.flies[0]
+    const c = a.thirstCandidate.circuit
+    const cp = a.brain.compass
+    let peakU = 0, peakC = 0, peakErr = 0
+    for (let i = 0; i < 80; i++) {
+      w.step()
+      cp.step({ stripe: [0.6, 0.4], driftL: 0.8, driftR: 0.2 }, 0.7, w.cut)
+      for (const g of groups) {
+        for (let j = 0; j < compassDb.groups[g].length; j++) {
+          const idx = compassDb.groups[g][j]
+          const bid = compassDb.cells[idx][0]
+          const ni = c.g.nodes.findIndex((x) => x.bodyId === bid && x.idx === idx)
+          if (Math.abs(c.v[ni]) > peakU) peakU = Math.abs(c.v[ni])
+          if (Math.abs(cp[g][j]) > peakC) peakC = Math.abs(cp[g][j])
+        }
+      }
+      if (Math.abs(cp.error) > peakErr) peakErr = Math.abs(cp.error)
+    }
+    return { peakU: +peakU.toFixed(5), peakC: +peakC.toFixed(5), peakErr: +peakErr.toFixed(5) }
+  }
+  return { intact: run(false), cut62Ids: run(true) }
 }
 
 function runFlightTrial(cut = {}, steps = 3000) {
@@ -316,6 +376,8 @@ export function runLocoFlightSleep({ quiet = false } = {}) {
   const sleepCutIds = runSleepTrial({ byEr5Ids: true })
   const sleepWakeVib = runSleepTrial({ wakeMode: 'vibration', steps: 1200 })
   const sleepWakeDawn = runSleepTrial({ wakeMode: 'dawn', steps: 1200 })
+  const partialSleep = runPartialSleepRingAblation()
+  const compassUnity = runCompassCrossModuleUnity()
 
   // 7. Flight / Landing / Reflight + looming escape + landing reach
   const flightIntact = runFlightTrial({}, 3000)
@@ -366,8 +428,18 @@ export function runLocoFlightSleep({ quiet = false } = {}) {
     sleepNaturalArousalResumesWalking:
       sleepWakeVib.endWake > 0.8 &&
       sleepWakeVib.distMm > 5 &&
+      sleepWakeDawn.endPressure < 0.45 &&
       sleepWakeDawn.endWake > 0.8 &&
       sleepWakeDawn.distMm > 5,
+    sleepPartialPerEdgeHeterogeneous:
+      partialSleep.partialEr5Ring < partialSleep.intactRing &&
+      partialSleep.epgRatioSpread > 0.05 &&
+      partialSleep.partialExrMean < partialSleep.intactExrMean,
+    compass62SharedCellsUnified:
+      compassUnity.intact.peakErr > 0.05 &&
+      compassUnity.cut62Ids.peakU === 0 &&
+      compassUnity.cut62Ids.peakC === 0 &&
+      compassUnity.cut62Ids.peakErr === 0,
     flightVoluntaryTakesOffAndReflights:
       Math.max(flightIntact.flights, flightIntact.reportedFlights) >= 2 &&
       flightIntact.peakOa > 0.05 &&
@@ -404,7 +476,9 @@ export function runLocoFlightSleep({ quiet = false } = {}) {
       cutER5Ids: sleepCutIds,
       wakeVibration: sleepWakeVib,
       wakeDawn: sleepWakeDawn,
+      partialPerEdge: partialSleep,
     },
+    compassUnity,
     flight: { intact: flightIntact, cutOA: flightCutOa, cutVoluntary: flightCutVol },
     looming: { intact: loomIntact, cutGF: loomCutGf, cutEscape: loomCutEscape, cutTTMn: loomCutTtmn },
     landing: { intact: reachIntact, cutLanding: reachCutLanding },
