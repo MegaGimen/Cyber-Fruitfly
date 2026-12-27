@@ -1,0 +1,353 @@
+{
+  "gitHead": "8562b73",
+  "gitDirty": false,
+  "timestamp": "2026-12-27T10:29:11.690Z",
+  "walk": {
+    "intact": {
+      "distMm": 36.6495,
+      "netMm": 24.4293,
+      "meanDNg100": 0.41416,
+      "meanAdvance": 0.53654,
+      "meanGNG458": 0.00002,
+      "meanLAL073": 0.45424,
+      "meanDNa03": 0.22265,
+      "meanDNg13": 0.0028,
+      "hash": "46b5a5fef7d17dab"
+    },
+    "cutDNg100": {
+      "distMm": 0,
+      "netMm": 0,
+      "meanDNg100": 0,
+      "meanAdvance": 0,
+      "meanGNG458": 0.00002,
+      "meanLAL073": 0.42288,
+      "meanDNa03": 0.22701,
+      "meanDNg13": 0.00283,
+      "hash": "19474d245d0e803b"
+    },
+    "reconnect": {
+      "distMm": 36.6495,
+      "netMm": 24.4293,
+      "meanDNg100": 0.41416,
+      "meanAdvance": 0.53654,
+      "meanGNG458": 0.00002,
+      "meanLAL073": 0.45424,
+      "meanDNa03": 0.22265,
+      "meanDNg13": 0.0028,
+      "hash": "46b5a5fef7d17dab"
+    },
+    "cutPFL2": {
+      "distMm": 36.5329,
+      "netMm": 24.4614,
+      "meanDNg100": 0.48452,
+      "meanAdvance": 0.60614,
+      "meanGNG458": 0.00002,
+      "meanLAL073": 0,
+      "meanDNa03": 0.2688,
+      "meanDNg13": 0.04499,
+      "hash": "59edc88901f31d43"
+    }
+  },
+  "haltWater": {
+    "intact": {
+      "cutEdgeCount": 0,
+      "distMm": 4.4496,
+      "netMm": 4.4316,
+      "meanGNG458": 0.57231,
+      "meanDNg100": 0.00766,
+      "meanAdvance": 0.0576,
+      "waterNL": 12.2873,
+      "foodNL": 0,
+      "feedingTicks": 394,
+      "hash": "6693a7fcd2159ebf"
+    },
+    "noArrest": {
+      "cutEdgeCount": 0,
+      "distMm": 4.4496,
+      "netMm": 4.4316,
+      "meanGNG458": 0.57231,
+      "meanDNg100": 0.00766,
+      "meanAdvance": 0.0576,
+      "waterNL": 12.2873,
+      "foodNL": 0,
+      "feedingTicks": 394,
+      "hash": "6693a7fcd2159ebf"
+    },
+    "cutFdgEdge": {
+      "cutEdgeCount": 3,
+      "distMm": 4.4544,
+      "netMm": 4.4358,
+      "meanGNG458": 0.56586,
+      "meanDNg100": 0.00773,
+      "meanAdvance": 0.05766,
+      "waterNL": 12.2873,
+      "foodNL": 0,
+      "feedingTicks": 394,
+      "hash": "0ff2246bc31ad1ce"
+    },
+    "cutOralToGng458": {
+      "cutEdgeCount": 30,
+      "distMm": 36.6991,
+      "netMm": 29.1316,
+      "meanGNG458": 0,
+      "meanDNg100": 0.42021,
+      "meanAdvance": 0.47954,
+      "waterNL": 2.6083,
+      "foodNL": 0,
+      "feedingTicks": 114,
+      "hash": "ec24fc27d6e0dbe1"
+    },
+    "cutHaltEdge": {
+      "cutEdgeCount": 4,
+      "distMm": 34.1934,
+      "netMm": 6.3688,
+      "meanGNG458": 0.23205,
+      "meanDNg100": 0.41701,
+      "meanAdvance": 0.50311,
+      "waterNL": 4.4554,
+      "foodNL": 0,
+      "feedingTicks": 171,
+      "hash": "84929daed25ee9b0"
+    },
+    "cutGng458Node": {
+      "cutEdgeCount": 0,
+      "distMm": 36.6991,
+      "netMm": 29.1316,
+      "meanGNG458": 0,
+      "meanDNg100": 0.42021,
+      "meanAdvance": 0.47954,
+      "waterNL": 2.6083,
+      "foodNL": 0,
+      "feedingTicks": 114,
+      "hash": "ec24fc27d6e0dbe1"
+    },
+    "reconnect": {
+      "cutEdgeCount": 0,
+      "distMm": 4.4496,
+      "netMm": 4.4316,
+      "meanGNG458": 0.57231,
+      "meanDNg100": 0.00766,
+      "meanAdvance": 0.0576,
+      "waterNL": 12.2873,
+      "foodNL": 0,
+      "feedingTicks": 394,
+      "hash": "6693a7fcd2159ebf"
+    }
+  },
+  "haltSugar": {
+    "intact": {
+      "cutEdgeCount": 0,
+      "distMm": 76.692,
+      "netMm": 7.98,
+      "meanGNG458": 0.11207,
+      "meanDNg100": 0.39707,
+      "meanAdvance": 0.46023,
+      "waterNL": 0,
+      "foodNL": 3.1794,
+      "feedingTicks": 88,
+      "hash": "7d70430ebefa260b"
+    },
+    "cutUpstream": {
+      "cutEdgeCount": 30,
+      "distMm": 83.4734,
+      "netMm": 6.0775,
+      "meanGNG458": 0,
+      "meanDNg100": 0.53013,
+      "meanAdvance": 0.57215,
+      "waterNL": 0,
+      "foodNL": 1.0825,
+      "feedingTicks": 35,
+      "hash": "0cde84b2fed6c28a"
+    },
+    "reconnect": {
+      "cutEdgeCount": 0,
+      "distMm": 76.692,
+      "netMm": 7.98,
+      "meanGNG458": 0.11207,
+      "meanDNg100": 0.39707,
+      "meanAdvance": 0.46023,
+      "waterNL": 0,
+      "foodNL": 3.1794,
+      "feedingTicks": 88,
+      "hash": "7d70430ebefa260b"
+    }
+  },
+  "stimRemoval": {
+    "duringGng458": 0.59393,
+    "duringDNg100": 0,
+    "afterGng458": 0,
+    "afterDNg100": 0.4337
+  },
+  "sleep": {
+    "intact": {
+      "er5Ring": 0.72744,
+      "epgRec": 0.97498,
+      "endWake": 0,
+      "endRing": 0.72736,
+      "endPressure": 0.80637,
+      "meanEr5InUnifiedV": 0.72741,
+      "meanSleepRest": 0.99865,
+      "meanDNg100": 0.00063,
+      "meanAdvance": 0,
+      "distMm": 0,
+      "hash": "e5c895a3a1b9bbf3"
+    },
+    "cutER5Flag": {
+      "er5Ring": 0,
+      "epgRec": 0,
+      "endWake": 1,
+      "endRing": 0,
+      "endPressure": 0.85834,
+      "meanEr5InUnifiedV": 0,
+      "meanSleepRest": 0,
+      "meanDNg100": 0.42818,
+      "meanAdvance": 0.55165,
+      "distMm": 31.1399,
+      "hash": "fc81086454ede04b"
+    },
+    "cutER5Ids": {
+      "er5Ring": 0,
+      "epgRec": 0,
+      "endWake": 1,
+      "endRing": 0,
+      "endPressure": 0.85834,
+      "meanEr5InUnifiedV": 0,
+      "meanSleepRest": 0,
+      "meanDNg100": 0.42818,
+      "meanAdvance": 0.55165,
+      "distMm": 31.1399,
+      "hash": "fc81086454ede04b"
+    },
+    "wakeVibration": {
+      "er5Ring": 0.72744,
+      "epgRec": 0.97498,
+      "endWake": 1,
+      "endRing": 0.72726,
+      "endPressure": 0.80626,
+      "meanEr5InUnifiedV": 0.72723,
+      "meanSleepRest": 0.37891,
+      "meanDNg100": 0.26872,
+      "meanAdvance": 0.28293,
+      "distMm": 56.6801,
+      "hash": "6e614c9bc83289d6"
+    },
+    "wakeDawn": {
+      "er5Ring": 0.72744,
+      "epgRec": 0.97498,
+      "endWake": 1,
+      "endRing": 0.19226,
+      "endPressure": 0.21315,
+      "meanEr5InUnifiedV": 0.19208,
+      "meanSleepRest": 0.02337,
+      "meanDNg100": 0.4148,
+      "meanAdvance": 0.55538,
+      "distMm": 90.5511,
+      "hash": "9355f79a02a539e4"
+    },
+    "partialPerEdge": {
+      "intactRing": 0.76773,
+      "partialEr5Ring": 0.42477,
+      "epgMinRatio": 0.3058,
+      "epgMaxRatio": 0.8197,
+      "epgRatioSpread": 0.5139,
+      "intactExrMean": 0.76749,
+      "partialExrMean": 0.3383
+    }
+  },
+  "compassUnity": {
+    "intact": {
+      "peakU": 1,
+      "peakC": 1,
+      "peakErr": 0.29685
+    },
+    "cut62Ids": {
+      "peakU": 0,
+      "peakC": 0,
+      "peakErr": 0
+    }
+  },
+  "flight": {
+    "intact": {
+      "flights": 5,
+      "reportedFlights": 3,
+      "airTicks": 1211,
+      "maxZ": 5.9795,
+      "peakDrive": 0.78657,
+      "peakOa": 0.83647,
+      "peakReach": 0.48652
+    },
+    "cutOA": {
+      "flights": 0,
+      "reportedFlights": 0,
+      "airTicks": 0,
+      "maxZ": 0,
+      "peakDrive": 0.17332,
+      "peakOa": 0,
+      "peakReach": 0
+    },
+    "cutVoluntary": {
+      "flights": 0,
+      "reportedFlights": 0,
+      "airTicks": 0,
+      "maxZ": 0,
+      "peakDrive": 0.17332,
+      "peakOa": 0.92531,
+      "peakReach": 0
+    }
+  },
+  "looming": {
+    "intact": {
+      "peakGF": 0,
+      "peakJump": 0.47915,
+      "peakStartle": 0.38332
+    },
+    "cutGF": {
+      "peakGF": 0,
+      "peakJump": 0.47915,
+      "peakStartle": 0.38332
+    },
+    "cutEscape": {
+      "peakGF": 0,
+      "peakJump": 0,
+      "peakStartle": 0
+    },
+    "cutTTMn": {
+      "peakGF": 0,
+      "peakJump": 0,
+      "peakStartle": 0.14514
+    }
+  },
+  "landing": {
+    "intact": {
+      "peakReach": 0.4587
+    },
+    "cutLanding": {
+      "peakReach": 0
+    }
+  },
+  "checks": {
+    "walkIntactMoves": true,
+    "walkDNg100CutSuppresses": true,
+    "walkReconnectBitExact": true,
+    "pfl2CutReducesLalAndChangesTrajectory": true,
+    "waterNoArrestBitExact": true,
+    "waterUpstreamOralToGng458Causal": true,
+    "waterGng458ToDNg100Causal": true,
+    "waterReconnectBitExact": true,
+    "sugarUpstreamOralToGng458Causal": true,
+    "sugarReconnectBitExact": true,
+    "emptyNoRewardGng458Quiet": true,
+    "stimulusRemovalRecoversLocomotion": true,
+    "sleepSuppressesRealWalking": true,
+    "sleepFlagAndIdsUnifiedAndWalk": true,
+    "sleepNaturalArousalResumesWalking": true,
+    "sleepPartialPerEdgeHeterogeneous": true,
+    "compass62SharedCellsUnified": true,
+    "flightVoluntaryTakesOffAndReflights": true,
+    "flightOaCutSuppressesTakeoff": true,
+    "flightVolCutSuppressesTakeoff": true,
+    "loomingEscapeTtmnCausal": true,
+    "landingCutZeroesReach": true
+  },
+  "allPassed": true
+}

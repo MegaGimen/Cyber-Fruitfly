@@ -1,0 +1,934 @@
+{
+  "gitHead": "8562b73",
+  "gitDirty": false,
+  "cohort": "phase13_unseen_post_freeze",
+  "manifestPath": "results/audit/phase13_unseen_manifest.json",
+  "candidateSha256": "313137e03ac598b32c54b8e8ac91544040809426c0cb89f0053cb7b722b5c2f3",
+  "circuitSha256": "a1d19ebb35b4339470c23405be7c836031f9a3d1e5dd9367aeff43d957376c4e",
+  "timestamp": "2026-12-27T11:15:25.229Z",
+  "seeds": [
+    3748651,
+    1688651,
+    4101101,
+    4481707,
+    4667101,
+    3462619,
+    4525117,
+    6516331,
+    4566797,
+    8665633
+  ],
+  "hygroUnit": {
+    "res": {
+      "thirstyMoist": {
+        "turn": 1,
+        "rawDiff": 0.09162
+      },
+      "hydratedWet": {
+        "turn": -0.85619,
+        "rawDiff": -0.01453
+      },
+      "dryAir": {
+        "turn": -0.99944,
+        "rawDiff": -0.0445
+      },
+      "cutHygro": {
+        "turn": 0,
+        "rawDiff": 0
+      },
+      "cutVP_PN": {
+        "turn": 0,
+        "rawDiff": 0
+      },
+      "cutDNa02": {
+        "turn": 0,
+        "rawDiff": 0
+      }
+    },
+    "checks": {
+      "thirstyAttractsMoist": true,
+      "hydratedAvoidsWet": true,
+      "dryAvoidsLeft": true,
+      "cutHygroZero": true,
+      "cutVP_PNZero": true,
+      "cutDNa02Zero": true
+    },
+    "allPassed": true
+  },
+  "holdoutSummary": {
+    "n": 10,
+    "oldDrankCount": 8,
+    "newDrankCount": 7,
+    "improved": 1,
+    "degraded": 2,
+    "bothDrank": 6,
+    "bothDry": 1,
+    "oldMeanWaterNL": 109.625,
+    "newMeanWaterNL": 117.938,
+    "oldMeanLeftDwellS": 0.759,
+    "newMeanLeftDwellS": 8.276,
+    "neverVisitedLeftNew": [
+      1688651,
+      4101101,
+      4481707,
+      4667101,
+      4525117,
+      6516331,
+      4566797,
+      8665633
+    ],
+    "neverVisitedLeftOld": [
+      1688651,
+      4101101,
+      4481707,
+      4667101,
+      3462619,
+      4525117,
+      6516331,
+      8665633
+    ]
+  },
+  "holdoutPairs": [
+    {
+      "seed": 3748651,
+      "old": {
+        "seed": 3748651,
+        "variant": "old",
+        "mirror": false,
+        "mirroredFields": [],
+        "nearMs": [
+          0,
+          1970,
+          51280
+        ],
+        "waterNL": 149.3037,
+        "foodNL": 0,
+        "dWater": 0.06638,
+        "dEnergy": -0.00024,
+        "firstWaterMs": 3040,
+        "leftVisits": 1,
+        "leftLeftDish": false,
+        "peakISN": 0,
+        "peakBiT": 0,
+        "peakMN9": 0,
+        "runtimeDish1": {
+          "molarity": null,
+          "sweetness": 1,
+          "aqueous": 0
+        },
+        "maxError": 1.4935608305677306e-11
+      },
+      "new": {
+        "seed": 3748651,
+        "variant": "new",
+        "mirror": false,
+        "mirroredFields": [],
+        "nearMs": [
+          0,
+          44380,
+          0
+        ],
+        "waterNL": 0,
+        "foodNL": 0,
+        "dWater": -0.00019,
+        "dEnergy": -0.00025,
+        "firstWaterMs": null,
+        "leftVisits": 11,
+        "leftLeftDish": true,
+        "peakISN": 0,
+        "peakBiT": 1,
+        "peakMN9": 0,
+        "runtimeDish1": {
+          "molarity": 1,
+          "sweetness": 1,
+          "aqueous": 0.00636
+        },
+        "maxError": 4.047123747241699e-12
+      }
+    },
+    {
+      "seed": 1688651,
+      "old": {
+        "seed": 1688651,
+        "variant": "old",
+        "mirror": false,
+        "mirroredFields": [],
+        "nearMs": [
+          3210,
+          0,
+          50750
+        ],
+        "waterNL": 147.4109,
+        "foodNL": 0,
+        "dWater": 0.06677,
+        "dEnergy": -0.00024,
+        "firstWaterMs": 2720,
+        "leftVisits": 0,
+        "leftLeftDish": false,
+        "peakISN": 0,
+        "peakBiT": 0,
+        "peakMN9": 0,
+        "runtimeDish1": {
+          "molarity": null,
+          "sweetness": 1,
+          "aqueous": 0
+        },
+        "maxError": 1.830358087318018e-11
+      },
+      "new": {
+        "seed": 1688651,
+        "variant": "new",
+        "mirror": false,
+        "mirroredFields": [],
+        "nearMs": [
+          0,
+          0,
+          57410
+        ],
+        "waterNL": 176.9482,
+        "foodNL": 0,
+        "dWater": 0.06562,
+        "dEnergy": -0.00024,
+        "firstWaterMs": 3480,
+        "leftVisits": 0,
+        "leftLeftDish": false,
+        "peakISN": 0.0393,
+        "peakBiT": 1,
+        "peakMN9": 0.9454,
+        "runtimeDish1": {
+          "molarity": 1,
+          "sweetness": 1,
+          "aqueous": 0.00636
+        },
+        "maxError": 3.936406756110955e-11
+      }
+    },
+    {
+      "seed": 4101101,
+      "old": {
+        "seed": 4101101,
+        "variant": "old",
+        "mirror": false,
+        "mirroredFields": [],
+        "nearMs": [
+          29260,
+          0,
+          14780
+        ],
+        "waterNL": 48.4146,
+        "foodNL": 0,
+        "dWater": 0.00462,
+        "dEnergy": -0.00025,
+        "firstWaterMs": 45990,
+        "leftVisits": 0,
+        "leftLeftDish": false,
+        "peakISN": 0,
+        "peakBiT": 0,
+        "peakMN9": 0,
+        "runtimeDish1": {
+          "molarity": null,
+          "sweetness": 1,
+          "aqueous": 0
+        },
+        "maxError": 1.5049295143398922e-11
+      },
+      "new": {
+        "seed": 4101101,
+        "variant": "new",
+        "mirror": false,
+        "mirroredFields": [],
+        "nearMs": [
+          13150,
+          0,
+          37540
+        ],
+        "waterNL": 117.4317,
+        "foodNL": 0,
+        "dWater": 0.02924,
+        "dEnergy": -0.00024,
+        "firstWaterMs": 23360,
+        "leftVisits": 0,
+        "leftLeftDish": false,
+        "peakISN": 0,
+        "peakBiT": 1,
+        "peakMN9": 0.9454,
+        "runtimeDish1": {
+          "molarity": 1,
+          "sweetness": 1,
+          "aqueous": 0.00636
+        },
+        "maxError": 1.6910917111090384e-11
+      }
+    },
+    {
+      "seed": 4481707,
+      "old": {
+        "seed": 4481707,
+        "variant": "old",
+        "mirror": false,
+        "mirroredFields": [],
+        "nearMs": [
+          53140,
+          0,
+          0
+        ],
+        "waterNL": 0,
+        "foodNL": 0,
+        "dWater": -0.00016,
+        "dEnergy": -0.00026,
+        "firstWaterMs": null,
+        "leftVisits": 0,
+        "leftLeftDish": false,
+        "peakISN": 0,
+        "peakBiT": 0,
+        "peakMN9": 0,
+        "runtimeDish1": {
+          "molarity": null,
+          "sweetness": 1,
+          "aqueous": 0
+        },
+        "maxError": 3.5075067850165453e-12
+      },
+      "new": {
+        "seed": 4481707,
+        "variant": "new",
+        "mirror": false,
+        "mirroredFields": [],
+        "nearMs": [
+          0,
+          0,
+          56740
+        ],
+        "waterNL": 176.3387,
+        "foodNL": 0,
+        "dWater": 0.06466,
+        "dEnergy": -0.00024,
+        "firstWaterMs": 3870,
+        "leftVisits": 0,
+        "leftLeftDish": false,
+        "peakISN": 0.0377,
+        "peakBiT": 1,
+        "peakMN9": 0.9454,
+        "runtimeDish1": {
+          "molarity": 1,
+          "sweetness": 1,
+          "aqueous": 0.00636
+        },
+        "maxError": 3.2173375075217336e-11
+      }
+    },
+    {
+      "seed": 4667101,
+      "old": {
+        "seed": 4667101,
+        "variant": "old",
+        "mirror": false,
+        "mirroredFields": [],
+        "nearMs": [
+          0,
+          0,
+          50650
+        ],
+        "waterNL": 149.04,
+        "foodNL": 0,
+        "dWater": 0.06561,
+        "dEnergy": -0.00024,
+        "firstWaterMs": 3840,
+        "leftVisits": 0,
+        "leftLeftDish": false,
+        "peakISN": 0,
+        "peakBiT": 0,
+        "peakMN9": 0,
+        "runtimeDish1": {
+          "molarity": null,
+          "sweetness": 1,
+          "aqueous": 0
+        },
+        "maxError": 3.339550858072471e-11
+      },
+      "new": {
+        "seed": 4667101,
+        "variant": "new",
+        "mirror": false,
+        "mirroredFields": [],
+        "nearMs": [
+          0,
+          0,
+          57390
+        ],
+        "waterNL": 177.3638,
+        "foodNL": 0,
+        "dWater": 0.06602,
+        "dEnergy": -0.00024,
+        "firstWaterMs": 3210,
+        "leftVisits": 0,
+        "leftLeftDish": false,
+        "peakISN": 0.0399,
+        "peakBiT": 1,
+        "peakMN9": 0.9454,
+        "runtimeDish1": {
+          "molarity": 1,
+          "sweetness": 1,
+          "aqueous": 0.00636
+        },
+        "maxError": 2.1032064978498966e-11
+      }
+    },
+    {
+      "seed": 3462619,
+      "old": {
+        "seed": 3462619,
+        "variant": "old",
+        "mirror": false,
+        "mirroredFields": [],
+        "nearMs": [
+          0,
+          0,
+          57080
+        ],
+        "waterNL": 154.9986,
+        "foodNL": 0,
+        "dWater": 0.06636,
+        "dEnergy": -0.00024,
+        "firstWaterMs": 3300,
+        "leftVisits": 0,
+        "leftLeftDish": false,
+        "peakISN": 0,
+        "peakBiT": 0,
+        "peakMN9": 0,
+        "runtimeDish1": {
+          "molarity": null,
+          "sweetness": 1,
+          "aqueous": 0
+        },
+        "maxError": 2.2950530365051236e-11
+      },
+      "new": {
+        "seed": 3462619,
+        "variant": "new",
+        "mirror": false,
+        "mirroredFields": [],
+        "nearMs": [
+          0,
+          38380,
+          0
+        ],
+        "waterNL": 0,
+        "foodNL": 0,
+        "dWater": -0.00021,
+        "dEnergy": -0.00025,
+        "firstWaterMs": null,
+        "leftVisits": 9,
+        "leftLeftDish": false,
+        "peakISN": 0,
+        "peakBiT": 1,
+        "peakMN9": 0,
+        "runtimeDish1": {
+          "molarity": 1,
+          "sweetness": 1,
+          "aqueous": 0.00636
+        },
+        "maxError": 3.406108728398749e-12
+      }
+    },
+    {
+      "seed": 4525117,
+      "old": {
+        "seed": 4525117,
+        "variant": "old",
+        "mirror": false,
+        "mirroredFields": [],
+        "nearMs": [
+          6840,
+          0,
+          50350
+        ],
+        "waterNL": 147.3493,
+        "foodNL": 0,
+        "dWater": 0.06678,
+        "dEnergy": -0.00024,
+        "firstWaterMs": 2920,
+        "leftVisits": 0,
+        "leftLeftDish": false,
+        "peakISN": 0,
+        "peakBiT": 0,
+        "peakMN9": 0,
+        "runtimeDish1": {
+          "molarity": null,
+          "sweetness": 1,
+          "aqueous": 0
+        },
+        "maxError": 2.0754953311552526e-11
+      },
+      "new": {
+        "seed": 4525117,
+        "variant": "new",
+        "mirror": false,
+        "mirroredFields": [],
+        "nearMs": [
+          0,
+          0,
+          56930
+        ],
+        "waterNL": 176.8311,
+        "foodNL": 0,
+        "dWater": 0.06515,
+        "dEnergy": -0.00024,
+        "firstWaterMs": 3640,
+        "leftVisits": 0,
+        "leftLeftDish": false,
+        "peakISN": 0.0385,
+        "peakBiT": 1,
+        "peakMN9": 0.9454,
+        "runtimeDish1": {
+          "molarity": 1,
+          "sweetness": 1,
+          "aqueous": 0.00636
+        },
+        "maxError": 3.0539126782969106e-11
+      }
+    },
+    {
+      "seed": 6516331,
+      "old": {
+        "seed": 6516331,
+        "variant": "old",
+        "mirror": false,
+        "mirroredFields": [],
+        "nearMs": [
+          0,
+          0,
+          55630
+        ],
+        "waterNL": 152.344,
+        "foodNL": 0,
+        "dWater": 0.06642,
+        "dEnergy": -0.00024,
+        "firstWaterMs": 3410,
+        "leftVisits": 0,
+        "leftLeftDish": false,
+        "peakISN": 0,
+        "peakBiT": 0,
+        "peakMN9": 0,
+        "runtimeDish1": {
+          "molarity": null,
+          "sweetness": 1,
+          "aqueous": 0
+        },
+        "maxError": 1.8182788608100964e-11
+      },
+      "new": {
+        "seed": 6516331,
+        "variant": "new",
+        "mirror": false,
+        "mirroredFields": [],
+        "nearMs": [
+          0,
+          0,
+          57540
+        ],
+        "waterNL": 177.3784,
+        "foodNL": 0,
+        "dWater": 0.06573,
+        "dEnergy": -0.00024,
+        "firstWaterMs": 3350,
+        "leftVisits": 0,
+        "leftLeftDish": false,
+        "peakISN": 0.0394,
+        "peakBiT": 1,
+        "peakMN9": 0.9454,
+        "runtimeDish1": {
+          "molarity": 1,
+          "sweetness": 1,
+          "aqueous": 0.00636
+        },
+        "maxError": 1.9753088054130785e-11
+      }
+    },
+    {
+      "seed": 4566797,
+      "old": {
+        "seed": 4566797,
+        "variant": "old",
+        "mirror": false,
+        "mirroredFields": [],
+        "nearMs": [
+          0,
+          5620,
+          48080
+        ],
+        "waterNL": 147.3925,
+        "foodNL": 0,
+        "dWater": 0.06673,
+        "dEnergy": -0.00024,
+        "firstWaterMs": 2770,
+        "leftVisits": 1,
+        "leftLeftDish": false,
+        "peakISN": 0,
+        "peakBiT": 0,
+        "peakMN9": 0,
+        "runtimeDish1": {
+          "molarity": null,
+          "sweetness": 1,
+          "aqueous": 0
+        },
+        "maxError": 1.9966250874858815e-11
+      },
+      "new": {
+        "seed": 4566797,
+        "variant": "new",
+        "mirror": false,
+        "mirroredFields": [],
+        "nearMs": [
+          0,
+          0,
+          57170
+        ],
+        "waterNL": 177.0841,
+        "foodNL": 0,
+        "dWater": 0.06564,
+        "dEnergy": -0.00024,
+        "firstWaterMs": 3400,
+        "leftVisits": 0,
+        "leftLeftDish": false,
+        "peakISN": 0.0393,
+        "peakBiT": 1,
+        "peakMN9": 0.9454,
+        "runtimeDish1": {
+          "molarity": 1,
+          "sweetness": 1,
+          "aqueous": 0.00636
+        },
+        "maxError": 2.4982682589325123e-11
+      }
+    },
+    {
+      "seed": 8665633,
+      "old": {
+        "seed": 8665633,
+        "variant": "old",
+        "mirror": false,
+        "mirroredFields": [],
+        "nearMs": [
+          56280,
+          0,
+          0
+        ],
+        "waterNL": 0,
+        "foodNL": 0,
+        "dWater": -0.00015,
+        "dEnergy": -0.00026,
+        "firstWaterMs": null,
+        "leftVisits": 0,
+        "leftLeftDish": false,
+        "peakISN": 0,
+        "peakBiT": 0,
+        "peakMN9": 0,
+        "runtimeDish1": {
+          "molarity": null,
+          "sweetness": 1,
+          "aqueous": 0
+        },
+        "maxError": 2.4026752809547247e-12
+      },
+      "new": {
+        "seed": 8665633,
+        "variant": "new",
+        "mirror": false,
+        "mirroredFields": [],
+        "nearMs": [
+          42950,
+          0,
+          0
+        ],
+        "waterNL": 0,
+        "foodNL": 0,
+        "dWater": -0.00018,
+        "dEnergy": -0.00027,
+        "firstWaterMs": null,
+        "leftVisits": 0,
+        "leftLeftDish": false,
+        "peakISN": 0,
+        "peakBiT": 1,
+        "peakMN9": 0,
+        "runtimeDish1": {
+          "molarity": 1,
+          "sweetness": 1,
+          "aqueous": 0.00636
+        },
+        "maxError": 1.7265494589580044e-12
+      }
+    }
+  ],
+  "mirrorRows": [
+    {
+      "seed": 3748651,
+      "variant": "new",
+      "mirror": true,
+      "mirroredFields": [
+        "flies.y",
+        "flies.yaw",
+        "food.y",
+        "boxes.bottom",
+        "boxes.top"
+      ],
+      "nearMs": [
+        7020,
+        0,
+        46140
+      ],
+      "waterNL": 145.7725,
+      "foodNL": 0,
+      "dWater": 0.04396,
+      "dEnergy": -0.00024,
+      "firstWaterMs": 14480,
+      "leftVisits": 0,
+      "leftLeftDish": false,
+      "peakISN": 0.0042,
+      "peakBiT": 1,
+      "peakMN9": 0.9454,
+      "runtimeDish1": {
+        "molarity": 1,
+        "sweetness": 1,
+        "aqueous": 0.00636
+      },
+      "maxError": 3.7616132431139704e-11
+    },
+    {
+      "seed": 1688651,
+      "variant": "new",
+      "mirror": true,
+      "mirroredFields": [
+        "flies.y",
+        "flies.yaw",
+        "food.y",
+        "boxes.bottom",
+        "boxes.top"
+      ],
+      "nearMs": [
+        0,
+        45820,
+        0
+      ],
+      "waterNL": 0,
+      "foodNL": 0,
+      "dWater": -0.00019,
+      "dEnergy": -0.00025,
+      "firstWaterMs": null,
+      "leftVisits": 13,
+      "leftLeftDish": false,
+      "peakISN": 0,
+      "peakBiT": 1,
+      "peakMN9": 0,
+      "runtimeDish1": {
+        "molarity": 1,
+        "sweetness": 1,
+        "aqueous": 0.00636
+      },
+      "maxError": 1.4165890682704685e-12
+    }
+  ],
+  "layoutVariants": [
+    {
+      "shiftY": -4,
+      "foodNL": 0,
+      "waterNL": 77.6646,
+      "nearMs": [
+        0,
+        0,
+        24910
+      ]
+    },
+    {
+      "shiftY": 4,
+      "foodNL": 0,
+      "waterNL": 85.0468,
+      "nearMs": [
+        0,
+        0,
+        27310
+      ]
+    }
+  ],
+  "sucroseSweep": [
+    {
+      "mM": 0,
+      "molarity": 0,
+      "sweetness": 0,
+      "aqueous": 1,
+      "foodNL": 79.9164,
+      "waterNL": 0,
+      "nearMs": [
+        0,
+        25550,
+        0
+      ]
+    },
+    {
+      "mM": 50,
+      "molarity": 0.05,
+      "sweetness": 1,
+      "aqueous": 0.7191,
+      "foodNL": 124.9416,
+      "waterNL": 0,
+      "nearMs": [
+        0,
+        25450,
+        0
+      ]
+    },
+    {
+      "mM": 100,
+      "molarity": 0.1,
+      "sweetness": 1,
+      "aqueous": 0.39024,
+      "foodNL": 0,
+      "waterNL": 0,
+      "nearMs": [
+        0,
+        20830,
+        0
+      ]
+    },
+    {
+      "mM": 300,
+      "molarity": 0.3,
+      "sweetness": 1,
+      "aqueous": 0.06639,
+      "foodNL": 0,
+      "waterNL": 0,
+      "nearMs": [
+        0,
+        21330,
+        0
+      ]
+    },
+    {
+      "mM": 700,
+      "molarity": 0.7,
+      "sweetness": 1,
+      "aqueous": 0.01289,
+      "foodNL": 0,
+      "waterNL": 0,
+      "nearMs": [
+        0,
+        19010,
+        0
+      ]
+    },
+    {
+      "mM": 1000,
+      "molarity": 1,
+      "sweetness": 1,
+      "aqueous": 0.00636,
+      "foodNL": 0,
+      "waterNL": 0,
+      "nearMs": [
+        0,
+        20460,
+        0
+      ]
+    }
+  ],
+  "stateGrid": [
+    {
+      "energy": 0.25,
+      "water": 0.59,
+      "foodNL": 141.0651,
+      "waterNL": 0,
+      "peakISN": 0.5,
+      "peakBiT": 0.9352,
+      "peakMN9": 0.9648,
+      "dWater": 0.02078,
+      "dEnergy": 0.0174
+    },
+    {
+      "energy": 0.25,
+      "water": 0.72,
+      "foodNL": 141.9732,
+      "waterNL": 0,
+      "peakISN": 0.6774,
+      "peakBiT": 0.9165,
+      "peakMN9": 0.9646,
+      "dWater": 0.02088,
+      "dEnergy": 0.01748
+    },
+    {
+      "energy": 0.25,
+      "water": 0.85,
+      "foodNL": 141.9472,
+      "waterNL": 0,
+      "peakISN": 0.8883,
+      "peakBiT": 0.8892,
+      "peakMN9": 0.9642,
+      "dWater": 0.02107,
+      "dEnergy": 0.01764
+    },
+    {
+      "energy": 0.58,
+      "water": 0.59,
+      "foodNL": 0,
+      "waterNL": 0,
+      "peakISN": 0.2281,
+      "peakBiT": 0.8477,
+      "peakMN9": 0.5079,
+      "dWater": -0.00007,
+      "dEnergy": -0.0001
+    },
+    {
+      "energy": 0.58,
+      "water": 0.72,
+      "foodNL": 0,
+      "waterNL": 0,
+      "peakISN": 0.3716,
+      "peakBiT": 0.7112,
+      "peakMN9": 0.0777,
+      "dWater": -0.00007,
+      "dEnergy": -0.00011
+    },
+    {
+      "energy": 0.58,
+      "water": 0.85,
+      "foodNL": 0,
+      "waterNL": 0,
+      "peakISN": 0.5822,
+      "peakBiT": 0.5111,
+      "peakMN9": 0,
+      "dWater": -0.00008,
+      "dEnergy": -0.00013
+    },
+    {
+      "energy": 0.89,
+      "water": 0.59,
+      "foodNL": 0,
+      "waterNL": 0,
+      "peakISN": 0,
+      "peakBiT": 1,
+      "peakMN9": 0,
+      "dWater": -0.0001,
+      "dEnergy": -0.00013
+    },
+    {
+      "energy": 0.89,
+      "water": 0.72,
+      "foodNL": 0,
+      "waterNL": 0,
+      "peakISN": 0.1436,
+      "peakBiT": 1,
+      "peakMN9": 0,
+      "dWater": -0.00011,
+      "dEnergy": -0.00013
+    },
+    {
+      "energy": 0.89,
+      "water": 0.85,
+      "foodNL": 0,
+      "waterNL": 0,
+      "peakISN": 0.3542,
+      "peakBiT": 0.8056,
+      "peakMN9": 0,
+      "dWater": -0.00011,
+      "dEnergy": -0.00013
+    }
+  ]
+}

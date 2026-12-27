@@ -1,0 +1,611 @@
+{
+  "gitHead": "8562b73",
+  "gitDirty": false,
+  "timestamp": "2026-12-27T11:32:10.046Z",
+  "seeds": [
+    3748651,
+    1688651,
+    4101101,
+    4481707,
+    4667101,
+    3462619,
+    4525117,
+    6516331,
+    4566797,
+    8665633
+  ],
+  "strata": {
+    "central": {
+      "oldSummary": {
+        "n": 10,
+        "drankCount": 8,
+        "neverVisitedLeft": 8,
+        "contactedAndLeftToDrink": 0,
+        "contactedAndLeftDry": 0,
+        "prolongedDwell": 0,
+        "meanLeftDwellS": 0.77,
+        "meanFootSweetS": 10.063,
+        "meanWaterNL": 109.625
+      },
+      "newSummary": {
+        "n": 10,
+        "drankCount": 7,
+        "neverVisitedLeft": 8,
+        "contactedAndLeftToDrink": 0,
+        "contactedAndLeftDry": 0,
+        "prolongedDwell": 2,
+        "meanLeftDwellS": 8.669,
+        "meanFootSweetS": 7.608,
+        "meanWaterNL": 117.938
+      },
+      "pairs": [
+        {
+          "seed": 3748651,
+          "old": {
+            "seed": 3748651,
+            "stratum": "central",
+            "visitedLeft": true,
+            "leftDwellS": 2.03,
+            "footSweetS": 1.35,
+            "lipSweetS": 0,
+            "waterNL": 149.304,
+            "foodNL": 0,
+            "drank": true,
+            "outcome": "visitedAndDrank"
+          },
+          "new": {
+            "seed": 3748651,
+            "stratum": "central",
+            "visitedLeft": true,
+            "leftDwellS": 46.87,
+            "footSweetS": 23.87,
+            "lipSweetS": 0,
+            "waterNL": 0,
+            "foodNL": 0,
+            "drank": false,
+            "outcome": "prolongedDwell"
+          }
+        },
+        {
+          "seed": 1688651,
+          "old": {
+            "seed": 1688651,
+            "stratum": "central",
+            "visitedLeft": false,
+            "leftDwellS": 0,
+            "footSweetS": 1.62,
+            "lipSweetS": 0,
+            "waterNL": 147.411,
+            "foodNL": 0,
+            "drank": true,
+            "outcome": "neverVisitedLeft"
+          },
+          "new": {
+            "seed": 1688651,
+            "stratum": "central",
+            "visitedLeft": false,
+            "leftDwellS": 0,
+            "footSweetS": 0,
+            "lipSweetS": 0,
+            "waterNL": 176.948,
+            "foodNL": 0,
+            "drank": true,
+            "outcome": "neverVisitedLeft"
+          }
+        },
+        {
+          "seed": 4101101,
+          "old": {
+            "seed": 4101101,
+            "stratum": "central",
+            "visitedLeft": false,
+            "leftDwellS": 0,
+            "footSweetS": 17.35,
+            "lipSweetS": 0,
+            "waterNL": 48.415,
+            "foodNL": 0,
+            "drank": true,
+            "outcome": "neverVisitedLeft"
+          },
+          "new": {
+            "seed": 4101101,
+            "stratum": "central",
+            "visitedLeft": false,
+            "leftDwellS": 0,
+            "footSweetS": 7.38,
+            "lipSweetS": 0,
+            "waterNL": 117.432,
+            "foodNL": 0,
+            "drank": true,
+            "outcome": "neverVisitedLeft"
+          }
+        },
+        {
+          "seed": 4481707,
+          "old": {
+            "seed": 4481707,
+            "stratum": "central",
+            "visitedLeft": false,
+            "leftDwellS": 0,
+            "footSweetS": 32.89,
+            "lipSweetS": 0,
+            "waterNL": 0,
+            "foodNL": 0,
+            "drank": false,
+            "outcome": "neverVisitedLeft"
+          },
+          "new": {
+            "seed": 4481707,
+            "stratum": "central",
+            "visitedLeft": false,
+            "leftDwellS": 0,
+            "footSweetS": 0,
+            "lipSweetS": 0,
+            "waterNL": 176.339,
+            "foodNL": 0,
+            "drank": true,
+            "outcome": "neverVisitedLeft"
+          }
+        },
+        {
+          "seed": 4667101,
+          "old": {
+            "seed": 4667101,
+            "stratum": "central",
+            "visitedLeft": false,
+            "leftDwellS": 0,
+            "footSweetS": 0,
+            "lipSweetS": 0,
+            "waterNL": 149.04,
+            "foodNL": 0,
+            "drank": true,
+            "outcome": "neverVisitedLeft"
+          },
+          "new": {
+            "seed": 4667101,
+            "stratum": "central",
+            "visitedLeft": false,
+            "leftDwellS": 0,
+            "footSweetS": 0,
+            "lipSweetS": 0,
+            "waterNL": 177.364,
+            "foodNL": 0,
+            "drank": true,
+            "outcome": "neverVisitedLeft"
+          }
+        },
+        {
+          "seed": 3462619,
+          "old": {
+            "seed": 3462619,
+            "stratum": "central",
+            "visitedLeft": false,
+            "leftDwellS": 0,
+            "footSweetS": 0,
+            "lipSweetS": 0,
+            "waterNL": 154.999,
+            "foodNL": 0,
+            "drank": true,
+            "outcome": "neverVisitedLeft"
+          },
+          "new": {
+            "seed": 3462619,
+            "stratum": "central",
+            "visitedLeft": true,
+            "leftDwellS": 39.82,
+            "footSweetS": 20.89,
+            "lipSweetS": 0,
+            "waterNL": 0,
+            "foodNL": 0,
+            "drank": false,
+            "outcome": "prolongedDwell"
+          }
+        },
+        {
+          "seed": 4525117,
+          "old": {
+            "seed": 4525117,
+            "stratum": "central",
+            "visitedLeft": false,
+            "leftDwellS": 0,
+            "footSweetS": 4.97,
+            "lipSweetS": 0,
+            "waterNL": 147.349,
+            "foodNL": 0,
+            "drank": true,
+            "outcome": "neverVisitedLeft"
+          },
+          "new": {
+            "seed": 4525117,
+            "stratum": "central",
+            "visitedLeft": false,
+            "leftDwellS": 0,
+            "footSweetS": 0,
+            "lipSweetS": 0,
+            "waterNL": 176.831,
+            "foodNL": 0,
+            "drank": true,
+            "outcome": "neverVisitedLeft"
+          }
+        },
+        {
+          "seed": 6516331,
+          "old": {
+            "seed": 6516331,
+            "stratum": "central",
+            "visitedLeft": false,
+            "leftDwellS": 0,
+            "footSweetS": 0,
+            "lipSweetS": 0,
+            "waterNL": 152.344,
+            "foodNL": 0,
+            "drank": true,
+            "outcome": "neverVisitedLeft"
+          },
+          "new": {
+            "seed": 6516331,
+            "stratum": "central",
+            "visitedLeft": false,
+            "leftDwellS": 0,
+            "footSweetS": 0,
+            "lipSweetS": 0,
+            "waterNL": 177.378,
+            "foodNL": 0,
+            "drank": true,
+            "outcome": "neverVisitedLeft"
+          }
+        },
+        {
+          "seed": 4566797,
+          "old": {
+            "seed": 4566797,
+            "stratum": "central",
+            "visitedLeft": true,
+            "leftDwellS": 5.67,
+            "footSweetS": 3.68,
+            "lipSweetS": 0,
+            "waterNL": 147.392,
+            "foodNL": 0,
+            "drank": true,
+            "outcome": "visitedAndDrank"
+          },
+          "new": {
+            "seed": 4566797,
+            "stratum": "central",
+            "visitedLeft": false,
+            "leftDwellS": 0,
+            "footSweetS": 0,
+            "lipSweetS": 0,
+            "waterNL": 177.084,
+            "foodNL": 0,
+            "drank": true,
+            "outcome": "neverVisitedLeft"
+          }
+        },
+        {
+          "seed": 8665633,
+          "old": {
+            "seed": 8665633,
+            "stratum": "central",
+            "visitedLeft": false,
+            "leftDwellS": 0,
+            "footSweetS": 38.77,
+            "lipSweetS": 0,
+            "waterNL": 0,
+            "foodNL": 0,
+            "drank": false,
+            "outcome": "neverVisitedLeft"
+          },
+          "new": {
+            "seed": 8665633,
+            "stratum": "central",
+            "visitedLeft": false,
+            "leftDwellS": 0,
+            "footSweetS": 23.94,
+            "lipSweetS": 0,
+            "waterNL": 0,
+            "foodNL": 0,
+            "drank": false,
+            "outcome": "neverVisitedLeft"
+          }
+        }
+      ]
+    },
+    "nearLeft": {
+      "oldSummary": {
+        "n": 10,
+        "drankCount": 2,
+        "neverVisitedLeft": 0,
+        "contactedAndLeftToDrink": 2,
+        "contactedAndLeftDry": 0,
+        "prolongedDwell": 8,
+        "meanLeftDwellS": 47.274,
+        "meanFootSweetS": 27.441,
+        "meanWaterNL": 21.692
+      },
+      "newSummary": {
+        "n": 10,
+        "drankCount": 3,
+        "neverVisitedLeft": 0,
+        "contactedAndLeftToDrink": 3,
+        "contactedAndLeftDry": 0,
+        "prolongedDwell": 7,
+        "meanLeftDwellS": 39.892,
+        "meanFootSweetS": 21.127,
+        "meanWaterNL": 21.378
+      },
+      "pairs": [
+        {
+          "seed": 3748651,
+          "old": {
+            "seed": 3748651,
+            "stratum": "nearLeft",
+            "visitedLeft": true,
+            "leftDwellS": 49.69,
+            "footSweetS": 28.46,
+            "lipSweetS": 0,
+            "waterNL": 0,
+            "foodNL": 0,
+            "drank": false,
+            "outcome": "prolongedDwell"
+          },
+          "new": {
+            "seed": 3748651,
+            "stratum": "nearLeft",
+            "visitedLeft": true,
+            "leftDwellS": 46.05,
+            "footSweetS": 23.7,
+            "lipSweetS": 0,
+            "waterNL": 0,
+            "foodNL": 0,
+            "drank": false,
+            "outcome": "prolongedDwell"
+          }
+        },
+        {
+          "seed": 1688651,
+          "old": {
+            "seed": 1688651,
+            "stratum": "nearLeft",
+            "visitedLeft": true,
+            "leftDwellS": 57.93,
+            "footSweetS": 32.6,
+            "lipSweetS": 0,
+            "waterNL": 0,
+            "foodNL": 0,
+            "drank": false,
+            "outcome": "prolongedDwell"
+          },
+          "new": {
+            "seed": 1688651,
+            "stratum": "nearLeft",
+            "visitedLeft": true,
+            "leftDwellS": 47.08,
+            "footSweetS": 23.44,
+            "lipSweetS": 0,
+            "waterNL": 0,
+            "foodNL": 0,
+            "drank": false,
+            "outcome": "prolongedDwell"
+          }
+        },
+        {
+          "seed": 4101101,
+          "old": {
+            "seed": 4101101,
+            "stratum": "nearLeft",
+            "visitedLeft": true,
+            "leftDwellS": 45.77,
+            "footSweetS": 29.97,
+            "lipSweetS": 0,
+            "waterNL": 0,
+            "foodNL": 0,
+            "drank": false,
+            "outcome": "prolongedDwell"
+          },
+          "new": {
+            "seed": 4101101,
+            "stratum": "nearLeft",
+            "visitedLeft": true,
+            "leftDwellS": 40.39,
+            "footSweetS": 21.01,
+            "lipSweetS": 0,
+            "waterNL": 0,
+            "foodNL": 0,
+            "drank": false,
+            "outcome": "prolongedDwell"
+          }
+        },
+        {
+          "seed": 4481707,
+          "old": {
+            "seed": 4481707,
+            "stratum": "nearLeft",
+            "visitedLeft": true,
+            "leftDwellS": 51.29,
+            "footSweetS": 27.84,
+            "lipSweetS": 0,
+            "waterNL": 0,
+            "foodNL": 0,
+            "drank": false,
+            "outcome": "prolongedDwell"
+          },
+          "new": {
+            "seed": 4481707,
+            "stratum": "nearLeft",
+            "visitedLeft": true,
+            "leftDwellS": 46.11,
+            "footSweetS": 24.99,
+            "lipSweetS": 0,
+            "waterNL": 0,
+            "foodNL": 0,
+            "drank": false,
+            "outcome": "prolongedDwell"
+          }
+        },
+        {
+          "seed": 4667101,
+          "old": {
+            "seed": 4667101,
+            "stratum": "nearLeft",
+            "visitedLeft": true,
+            "leftDwellS": 9.92,
+            "footSweetS": 5.96,
+            "lipSweetS": 0,
+            "waterNL": 145.542,
+            "foodNL": 0,
+            "drank": true,
+            "outcome": "contactedAndLeftToDrink"
+          },
+          "new": {
+            "seed": 4667101,
+            "stratum": "nearLeft",
+            "visitedLeft": true,
+            "leftDwellS": 43.35,
+            "footSweetS": 22.88,
+            "lipSweetS": 0,
+            "waterNL": 0,
+            "foodNL": 0,
+            "drank": false,
+            "outcome": "prolongedDwell"
+          }
+        },
+        {
+          "seed": 3462619,
+          "old": {
+            "seed": 3462619,
+            "stratum": "nearLeft",
+            "visitedLeft": true,
+            "leftDwellS": 55.9,
+            "footSweetS": 35.16,
+            "lipSweetS": 0,
+            "waterNL": 0,
+            "foodNL": 0,
+            "drank": false,
+            "outcome": "prolongedDwell"
+          },
+          "new": {
+            "seed": 3462619,
+            "stratum": "nearLeft",
+            "visitedLeft": true,
+            "leftDwellS": 50.73,
+            "footSweetS": 27.95,
+            "lipSweetS": 0,
+            "waterNL": 0,
+            "foodNL": 0,
+            "drank": false,
+            "outcome": "prolongedDwell"
+          }
+        },
+        {
+          "seed": 4525117,
+          "old": {
+            "seed": 4525117,
+            "stratum": "nearLeft",
+            "visitedLeft": true,
+            "leftDwellS": 35.16,
+            "footSweetS": 20.24,
+            "lipSweetS": 0,
+            "waterNL": 71.376,
+            "foodNL": 0,
+            "drank": true,
+            "outcome": "contactedAndLeftToDrink"
+          },
+          "new": {
+            "seed": 4525117,
+            "stratum": "nearLeft",
+            "visitedLeft": true,
+            "leftDwellS": 23.02,
+            "footSweetS": 12.45,
+            "lipSweetS": 0,
+            "waterNL": 86.752,
+            "foodNL": 0,
+            "drank": true,
+            "outcome": "contactedAndLeftToDrink"
+          }
+        },
+        {
+          "seed": 6516331,
+          "old": {
+            "seed": 6516331,
+            "stratum": "nearLeft",
+            "visitedLeft": true,
+            "leftDwellS": 51.6,
+            "footSweetS": 26.31,
+            "lipSweetS": 0,
+            "waterNL": 0,
+            "foodNL": 0,
+            "drank": false,
+            "outcome": "prolongedDwell"
+          },
+          "new": {
+            "seed": 6516331,
+            "stratum": "nearLeft",
+            "visitedLeft": true,
+            "leftDwellS": 27.17,
+            "footSweetS": 14.56,
+            "lipSweetS": 0,
+            "waterNL": 64.13,
+            "foodNL": 0,
+            "drank": true,
+            "outcome": "contactedAndLeftToDrink"
+          }
+        },
+        {
+          "seed": 4566797,
+          "old": {
+            "seed": 4566797,
+            "stratum": "nearLeft",
+            "visitedLeft": true,
+            "leftDwellS": 56.94,
+            "footSweetS": 34.6,
+            "lipSweetS": 0,
+            "waterNL": 0,
+            "foodNL": 0,
+            "drank": false,
+            "outcome": "prolongedDwell"
+          },
+          "new": {
+            "seed": 4566797,
+            "stratum": "nearLeft",
+            "visitedLeft": true,
+            "leftDwellS": 42.81,
+            "footSweetS": 24.26,
+            "lipSweetS": 0,
+            "waterNL": 0,
+            "foodNL": 0,
+            "drank": false,
+            "outcome": "prolongedDwell"
+          }
+        },
+        {
+          "seed": 8665633,
+          "old": {
+            "seed": 8665633,
+            "stratum": "nearLeft",
+            "visitedLeft": true,
+            "leftDwellS": 58.54,
+            "footSweetS": 33.27,
+            "lipSweetS": 0,
+            "waterNL": 0,
+            "foodNL": 0,
+            "drank": false,
+            "outcome": "prolongedDwell"
+          },
+          "new": {
+            "seed": 8665633,
+            "stratum": "nearLeft",
+            "visitedLeft": true,
+            "leftDwellS": 32.21,
+            "footSweetS": 16.03,
+            "lipSweetS": 0,
+            "waterNL": 62.895,
+            "foodNL": 0,
+            "drank": true,
+            "outcome": "contactedAndLeftToDrink"
+          }
+        }
+      ]
+    }
+  }
+}
