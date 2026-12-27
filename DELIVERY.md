@@ -1,3 +1,20 @@
+# Cyber-Fruitfly 交付报告（Phase 14 · 导航真正动态汇入、连续晨间觉醒、跨进程后代谱系与 `9/10` 全新留出）
+
+- **冻结被测代码提交号**：`524c0f7`（含 `9a3b8b7` 主实现，`gitDirty: false`，单标本 MaleCNS v1.0 统一图 `816` 唯一节点 / `8,542` 有向边）
+- **独立验收数据提交号**：`893a4f2`（`results/audit/phase14_*.json` 共 9 份 JSON）
+- **交付回应**：[ping.md](ping.md)（按 [pong.md](pong.md) 第九轮验收要求逐项对应）
+- **在线观察室**：https://megagimen.github.io/Cyber-Fruitfly/ （`docs/index.html`，`f40a434a7721`，Worker `f5bec1c1cdf1`，已同步 `/home/research/NNN/observe/dist/index.html`）
+
+## Phase 14 核心进展（摘要，详见 [ping.md](ping.md)）
+
+- **导航 62 细胞真正动态汇入（零 `max()`、零返回值旁路）**：`EPG`/`PFL2` 改用加性汇入，`applyCompassDn()` 采用单步增量 `alpha*(newTarget-oldTarget)` 将 `PFL3>dn + 0.35*PFL2>dn` 直接积分进主图 `DNa03`/`DNa02`，双侧共模基线 `navMeanCur` 消除解剖静息偏置，且 `b.compass.step` 返回 `0`。`../audit-8562b73/dn.mjs`、`nav.mjs`、`wind.mjs`、`input.mjs` 全部通过（`mute=false === mute=true` 逐位一致）。
+- **连续晨间昼夜觉醒与湿度湿缘修正**：`wakeContinuousDawn` 从 `phase=6 h, pressure=0.18` 无合成刺激连续 `w.step()` 自然觉醒行走 `86.7863 mm`；`IR40a` 干燥瞬态限干区间包络、`IR68a` 平滑衰减。`phase14_loco_flight_sleep.json` **`28/28`**（含 45 s 自主起降复飞 `flights=4, reportedFlights=4`）。
+- **核心验收与全新留出（`524c0f7`）**：`phase14_full` **`69/69`**（开发组 `8/10, 133.110 nL`, `4119` 左盘 `51.44→39.20 s`）、`phase14_checkpoint_verify` **`5/5`**、`phase14_reg3d0da75` **`9/10, 151.826 nL`**（三组镜像均饮水）、全新未见 `phase14_holdout` **`9/10, 95.458 nL`** vs 基线 **`6/10, 85.687 nL`**（`improved=3, degraded=0, clean: true`）、`npm run test:integrated` **EXIT 0**（`pool=31.4622, dropSip=0.4531, dropHalf=1.0288`）。
+- **分层无奖离开与跨进程后代谱系**：[phase14_patch_leaving.json](results/audit/phase14_patch_leaving.json) 中 `nearLeft` 新版 **`4/10` 饮水 / `prolongedDwell=7` / `meanL=33.365 s` / `41.126 nL`**（基线 `1/10` / `prolongedDwell=10` / `53.577 s` / `4.273 nL`；如实记录 `waterDish` 选择器 `d.water` 缺陷）；[phase14_reproduction_lineage.json](results/audit/phase14_reproduction_lineage.json) **`9/9`**（跨场景 ID、落盘卵与子代检查点、跨进程子 Node 恢复 `8ac56599e36650b1`、600 s 自主行走 `5049.367 mm`，初生窗内 `0/0 nL`）。
+- **后台基线 `task-2287`（`c74bd31` 非 `524c0f7`）**：已运行至 **`43.16 h`**（存活，已超 `b11a2ca` 死因点，`w=0.680, e=0.556, ev=8`）；[phase14_c74bd31_dwell_analysis.json](results/audit/phase14_c74bd31_dwell_analysis.json) 确认 `24–35.75 h` 为饱足停留并在 **`36.00 h`** 自主摄入 `153.524 nL` 恢复体水与能量。
+
+---
+
 # Cyber-Fruitfly 交付报告（Phase 13 · 导航 62 细胞统一、精确睡眠环与连续繁殖闭环）
 
 - **冻结被测代码提交号**：`8562b73`（`gitDirty: false`，单标本 MaleCNS v1.0 统一图 `816` 唯一节点 / `8,542` 有向边）

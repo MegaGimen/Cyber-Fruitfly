@@ -4,6 +4,13 @@
 
 首页统一采用局部回路、真实接触数和生理近似。以下分项沿用各自的历史试验范围。全图问题保留为独立研究。
 
+## 2026-12-28 Phase 14：导航真汇合、无合成刺激晨间觉醒、跨进程后代谱系与 `c74bd31` 43 h 存活分析（代码 `524c0f7` · 验收 `893a4f2`）
+
+详见 [ping.md](ping.md) 与 [DELIVERY.md](DELIVERY.md)。核心进展：
+- **导航与湿度/睡眠修正**：62 个导航重叠细胞真汇入（零 `max()`、零 `cp.step` 返回值旁路），`IR40a`/`IR68a` 湿缘生理修正；`phase14_full` **`69/69`**、`phase14_loco_flight_sleep` **`28/28`**（无合成刺激晨间觉醒 `86.79 mm`，45 s 起降复飞 `4` 次）、全新未见留出 `phase14_holdout` **`9/10`（`95.458 nL`）** vs 基线 `6/10`（`improved=3, degraded=0, clean: true`）、`phase14_patch_leaving` 中 `nearLeft` 新版 **`4/10` 饮水 / `meanL=33.365 s` / `41.126 nL`**（基线 `1/10` / `53.577 s` / `4.273 nL`）。
+- **跨进程后代谱系**：[phase14_reproduction_lineage.json](results/audit/phase14_reproduction_lineage.json) **`9/9`**（跨场景 ID、卵/子代存档落盘、跨进程子 Node 恢复 `8ac56599e36650b1`、600 s 自主行走 `5049.367 mm`，初生饱足窗 `0/0 nL`）。
+- **后台基线 `task-2287`（`c74bd31` 非 `524c0f7`）**：已过 **`43.16 h`**（**存活，超过 `b11a2ca` 43.12 h 失水终点**，`w=0.680, e=0.556, fNL=288.4, wNL=109.4, fl=0, ev=8`）；[phase14_c74bd31_dwell_analysis.json](results/audit/phase14_c74bd31_dwell_analysis.json) 证实 `24–35.75 h` 为饱足停留并于 **`36.00 h`** 自主摄入 `153.524 nL` 食物恢复能量与体水。`524c0f7` 自身 48 h 正常与剥夺对照尚未执行。
+
 ## 2026-12-27 Phase 13：导航 62 细胞统一、精确 3-pass 睡眠环、连续繁殖闭环与分层无奖离开（代码 `8562b73` · 验收 `79d814d`）
 
 详见 [ping.md](ping.md) 与 [DELIVERY.md](DELIVERY.md)。核心进展：

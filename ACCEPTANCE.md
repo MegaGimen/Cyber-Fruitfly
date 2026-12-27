@@ -34,6 +34,8 @@
 
 ## 新版验收补充：独立验收标准与自动化判据
 
+> **Phase 14 更新（冻结代码 `524c0f7` · 验收 `893a4f2`）**：移除 `EPG`/`PFL2` 的 `max()` 合并与 `cp.step` 并行返回值旁路（`return 0`），经单步增量 `applyCompassDn()` 与双侧共模基线 `navMeanCur` 将 `PFL3/PFL2` 真正动态积分进主图 `DNa02/DNa03`（`../audit-8562b73/dn.mjs` 与 `nav.mjs` 逐位零旁路）；`audit/loco_flight_sleep.mjs` 扩至 **`28/28`**（新增 6 项导航汇合 + 无合成刺激连续晨间觉醒 `wakeContinuousDawn`），`audit/run_all.mjs` -> **`69/69`**；`audit/patch_leaving.mjs` 改为按盘有序事件并将 `prolongedDwell` 与 `drank` 完全解耦；`audit/reproduction_lineage.mjs --full` 新增跨场景全局 ID、落盘卵/子代检查点、跨进程子 Node 恢复与最长 600 s 连续观察（**`9/9`**）。
+
 > **Phase 13 更新（冻结代码 `8562b73` · 验收 `79d814d`）**：合并共享 `motor/compass.json` 全部 62 个重叠细胞（`46 EPG + 12 PFL2 + 4 DNa02/DNa03`，`../audit-2a42ced/wind.mjs` 与 `input.mjs` 切断均 `0/0/0`）；将 `a.sleep.updateRings` 改为精确 3-pass 逐 `bodyId` 递归 `physiology/sleep.mjs` 环与自然 12 h 夜间消散觉醒（`audit/loco_flight_sleep.mjs` 扩至 **`22/22`**、`audit/run_all.mjs` -> **`63/63`**）；升级 `audit/reproduction_lineage.mjs --full` 为同版本连续未预受精亲代→射精→产卵→同卵五阶段羽化→816 节点后代步行与存档续跑（**`9/9`**）；新增按接触机会分层的无奖区域离开基准 [audit/patch_leaving.mjs](audit/patch_leaving.mjs)（`central` vs `nearLeft`）。
 
 > **Phase 12 更新（冻结代码 `2a42ced` · 验收 `4342988`）**：彻底移除 `GNG458` 的 `locoDrive.arrest` 人工旁路，由全部图内真实 MaleCNS 口腔/味觉边驱动；统一 `ER5/ExR1/EPG` 逐 `bodyId` 睡眠环与自然唤醒行走；`audit/loco_flight_sleep.mjs` 扩至 **`20/20`**（接入 `audit/run_all.mjs` -> **`61/61`**）；新增 `audit/reproduction_lineage.mjs`（**`6/6`** 分段验证）；`audit/survival_pilot.mjs` 修复 `a.vital.cause`、严格拒绝缺 `compat` 的旧版 v1 存档并加入分时间段遥测。
