@@ -1,3 +1,20 @@
+# Cyber-Fruitfly 交付报告（Phase 12 · 真实上游 `GNG458` 停步、统一睡眠觉醒与谱系羽化）
+
+- **冻结被测代码提交号**：`2a42ced`（`gitDirty: false`，单标本 MaleCNS v1.0 统一图 `816` 唯一节点 / `8,542` 有向边）
+- **独立验收数据提交号**：`4342988`（`results/audit/phase12_*.json` 共 7 份 JSON）
+- **交付回应**：[ping.md](ping.md)（按 [pong.md](pong.md) 第七轮验收要求逐项对应）
+- **在线观察室**：https://megagimen.github.io/Cyber-Fruitfly/ （`docs/index.html`，`edc4ffc27b39`，Worker `8918e78ff4fe`，已同步 `/home/research/NNN/observe/dist/index.html`）
+
+## Phase 12 核心进展（摘要，详见 [ping.md](ping.md)）
+
+- **真实上游停步（零 `locoDrive.arrest`）**：`locoIncoming[GNG458]` 接入全部图内真实 MaleCNS 口腔/味觉边（`GNG588/Fdg +185`, `GNG468 +115`, `GNG143 +104`, `GNG508 -112` 等），抑制/兴奋电导比 `0.35`（`tanh(gCur/36)`），`tau_on=5ms / tau_off=120ms`，`GNG458→DNg100` 尺度对齐 `520`。`noArrest` 与完整组逐位一致（`6693a7fcd2159ebf`），水/糖切上游 30 边均显著打破停步。
+- **统一睡眠/觉醒与自然唤醒**：`a.sleep.updateRings` 按 `bodyId` 逐细胞联动并引入生理性 `ER5→EPG` 门控；`cut.ER5` 与 21 个 `ER5 bodyId` 逐位一致恢复 `31.14 mm` 行走，持续震动（`56.68 mm`）与晨间复明（`90.03 mm`）均自然觉醒行走。
+- **繁殖与后代羽化（分段诚实证明）**：[audit/reproduction_lineage.mjs](audit/reproduction_lineage.mjs) **6/6**（处女配对求偶交配锁 `0.57 s`, `cut.P1=0`；真实自主产卵 5 阶段羽化为 `816` 节点成虫行走 `24.09 mm` 并逐位存档恢复）。
+- **核心验收**：`phase12_full.json` **`61/61`**（`4119` 自然恢复 `134.42 nL / 9.71 s`；开发组 `8/10, 134.765 nL`）、`phase12_loco_flight_sleep.json` **`20/20`**、`phase12_reproduction_lineage.json` **`6/6`**、`phase12_checkpoint_verify.json` **`5/5`**、`phase12_reg3d0da75.json` **`9/10, 150.588 nL`**、冻结后新留出 `phase12_holdout.json` **`10/10, 167.747 nL`**（基线 `10/10, 135.236 nL`, `clean: true`）、`npm run test:integrated` **EXIT 0**（`pool=31.454, dropSip=2.218, dropHalf=3.179, screen=7.151`）。
+- **工具修复与长测**：`audit/survival_pilot.mjs` 修复 `a.vital.cause`、严格拒绝缺 `compat` 的旧版 v1 存档并新增分时间段遥测；后台 `task-2287` 正跑冻结 `c74bd31` 48 h 基线（已存 `2.0000 h` 检查点）。
+
+---
+
 # Cyber-Fruitfly 交付报告（Phase 11 · `DNg100`/`GNG458`/`PFL2`/`ER5-EPG` 统一接入与自主飞行）
 
 - **冻结被测代码提交号**：`c74bd31`（`gitDirty: false`，单标本 MaleCNS v1.0 统一图 `816` 唯一节点 / `8,542` 有向边）

@@ -4,6 +4,13 @@
 
 首页统一采用局部回路、真实接触数和生理近似。以下分项沿用各自的历史试验范围。全图问题保留为独立研究。
 
+## 2026-12-27 Phase 12：真实上游 `GNG458` 停步、统一睡眠觉醒、繁殖羽化审计与 `c74bd31` 长测启动（代码 `2a42ced` · 验收 `4342988`）
+
+详见 [ping.md](ping.md) 与 [DELIVERY.md](DELIVERY.md)。核心进展：
+- **去旁路与统一控制**：移除 `locoDrive.arrest`，由全部真实 MaleCNS 口腔/味觉→`GNG458`→`DNg100` 边驱动（`noArrest` 逐位一致）；统一 `ER5/ExR1/EPG` 睡眠环（`cut.ER5 === cut.bodyIds` 恢复 `31.14 mm` 行走，震动 `56.68 mm` 与复明 `90.03 mm` 自然觉醒）。
+- **冻结验收（`2a42ced`, `gitDirty: false`）**：`phase12_full` **61/61**（`4119` 自然恢复 `134.42 nL / 9.71 s`；开发组 `8/10, 134.765 nL`）、`phase12_loco_flight_sleep` **20/20**、`phase12_reproduction_lineage` **6/6**、`phase12_checkpoint_verify` **5/5**、`phase12_reg3d0da75` **9/10, 150.588 nL**、冻结后新留出 `phase12_holdout` **10/10, 167.747 nL**（基线 `10/10, 135.236 nL`）、`npm run test:integrated` **EXIT 0**（`dropSip=2.218, dropHalf=3.179`）。
+- **长程生存（`task-2287` 运行中）**：隔离冻结 `c74bd31` 48 h 基线已开启分时间段接近/足触/唇触/饮水/飞行遥测与 `a.vital.cause`，当前已存 **`2.0000 h`** 检查点（`n=2, ev=2`）。`6–48 h` 终测、剥夺对照、最终整合版自身 48 h 及实时 1 h 繁殖闭环尚未完成。
+
 ## 2026-12-26 Phase 11：`DNg100`/`GNG458`/`PFL2`/`ER5-EPG` 统一接入、自主飞行与后台长测续跑（代码 `c74bd31` · 验收 `528c24f`）
 
 详见 [ping.md](ping.md) 与 [DELIVERY.md](DELIVERY.md)。核心进展：

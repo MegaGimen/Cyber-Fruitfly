@@ -34,6 +34,8 @@
 
 ## 新版验收补充：独立验收标准与自动化判据
 
+> **Phase 12 更新（冻结代码 `2a42ced` · 验收 `4342988`）**：彻底移除 `GNG458` 的 `locoDrive.arrest` 人工旁路，由全部图内真实 MaleCNS 口腔/味觉边驱动；统一 `ER5/ExR1/EPG` 逐 `bodyId` 睡眠环与自然唤醒行走；`audit/loco_flight_sleep.mjs` 扩至 **`20/20`**（接入 `audit/run_all.mjs` -> **`61/61`**）；新增 `audit/reproduction_lineage.mjs`（**`6/6`** 分段验证）；`audit/survival_pilot.mjs` 修复 `a.vital.cause`、严格拒绝缺 `compat` 的旧版 v1 存档并加入分时间段遥测。
+
 > **Phase 11 更新（冻结代码 `c74bd31` · 验收 `528c24f`）**：统一单标本 MaleCNS v1.0 局部图扩至 `816` 节点 / `8,542` 边，新增 `audit/loco_flight_sleep.mjs`（**13/13**，已接入 `audit/run_all.mjs` -> **`54/54`**）覆盖 `DNg100` 步行、`GNG588→GNG458→DNg100` 进食停步、`PFL2→LAL073`、`ER5/ExR1/EPG` 睡眠抑制与移除 `b.goal`/`b.food` 捷径后的自主起落复飞；`audit/checkpoint_verify.mjs` 扩至 **5/5**（新增动态 `emerge()` 双蝇与昼夜边界）；`audit/holdout_integrity.mjs` 修复假阳性（负对照 EXIT 1，冻结后新留出 `phase11_holdout.json` **10/10, 171.727 nL**, `clean: true`）。
 
 > 以下补充适用于自 `fec83df` 之后开展的局部真实回路替换工作；上面关于已发布 `fec83df` 基线的记录和原判据保持不变。标准整合自独立验收报告（`audit-thirst/`）与项目核心目标。
