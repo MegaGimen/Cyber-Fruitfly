@@ -41,9 +41,9 @@
      - `nearLeft`（`neverTouchedLeft=0`）：基线 `1/10` 饮水（`prolongedDwell=10, meanLeftDwellS=53.577 s, meanWaterNL=4.273 nL`）vs 新版 **`4/10` 饮水**（**`prolongedDwell=7`, `meanLeftDwellS=33.365 s`, `meanLeftFootTouchS=16.455 s`, `meanWaterNL=41.126 nL`**）。
      - **如实勘误（工具小缺陷）**：这 4 只饮水个体（`5492287, 3896923, 2654059, 6292177`）均在 `0.25–0.26 s` 真实足触左盘并在 `1.64–8.45 s` 离开后饮水 `74.8–155.0 nL`，但因脚本内 `w.food.find(d => d.water)` 未匹配 `thirstSolo` 纯水盘的 `molarity === 0` 属性，导致 `firstWaterDrinkSec` 记为 `null`、`orderedLeaveAndDrinkCount` 记为 `0`（原始 JSON 保留未改，下一轮修复选择器）。
 
-## 二、后台 `c74bd31` 48 h 基线进度与 24–43 h 停留分析（非 `524c0f7` 证据）
+## 二、后台 `c74bd31` 48 h 基线已完成（非 `524c0f7` 证据）
 
-- **后台作业 `task-2287`**（`nice -n 10`, `--max-old-space-size=256`, `CYBER_CNS_MMAP=1`，隔离目录 `/tmp/cyber-c74bd31-frozen` → `/tmp/cyber-longrun-c74bd31/`，**全程未中断或改动**）：当前已达 **`43.16 h`**（存活，**已超过 `b11a2ca` 的 `43.1167 h` 失水终点**，`w=0.680, e=0.556, fNL=288.4, wNL=109.4, fl=0, light=0, ev=8`）。
+- **后台作业 `task-2287` 已正常完成（EXIT 0，耗时 `18h19m29s`）**：隔离冻结 `c74bd31` normal 组连续运行至 **`48.00 h` 存活**（对比 `b11a2ca` 在 `43.1167 h` 失水终止 `vital.cause=water`）：`alive=true, cause=null, nanFree=true, endWater=0.6202, endEnergy=0.4968, foodNL=288.373, waterNL=109.421, sips=516, flights=0, restFrac=0.4973, maxError=9.537e-10, checkpointsSaved=48, sampleCount=192, eventsFired=8`。完整归档：[phase14_c74bd31_survival_48h.json](results/audit/phase14_c74bd31_survival_48h.json)。
 - 只读归档 [phase14_c74bd31_dwell_analysis.json](results/audit/phase14_c74bd31_dwell_analysis.json)（`43 h` 检查点，`76` 个 15 分钟窗口）：
   - **24–35.75 h 停留原因定位**：该阶段果蝇能量与体水仍充足（`e: 0.591 → 0.438, w: 0.733 → 0.592`），在 `1000 mM` 食物盘边缘处于饱足停歇/轻度徘徊，未触发唇瓣接触；
   - **`36.00 h` 自主恢复取食**：当能量降至 `~0.438` 后，果蝇自主触发唇瓣接触（`lipTouchTicks=2948`）并摄入 **`153.524 nL`** 食物，将能量恢复至 `0.5948`（`36.17 h` 达 `0.643`）、体水恢复至 `0.752`（`36.17 h` 达 `0.774`）。因此 `24–34 h` 零摄入并非神经失效或卡死。
