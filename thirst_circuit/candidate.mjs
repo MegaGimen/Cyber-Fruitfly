@@ -1332,6 +1332,8 @@ export class UnifiedLocalCircuit {
     const { v, vMean, g } = this
     const cutBodySet = cut.bodyIds ? (cut.bodyIds instanceof Set ? cut.bodyIds : new Set(cut.bodyIds)) : null
     for (let k = 0; k < COMPASS_DN_LOCAL.length; k++) {
+      const prevNav = this.compassDnDrive[k]
+      const prevNavMean = this.compassDnMeanDrive[k]
       this.compassDnDrive[k] = navCur[k]
       this.compassDnMeanDrive[k] = navMeanCur[k]
       const ni = COMPASS_DN_LOCAL[k]
@@ -1354,10 +1356,13 @@ export class UnifiedLocalCircuit {
         continue
       }
       const alpha = 1 - exp(-dt / NODE_TAU_SEC[ni])
-      const target = max(0, tanh(this.lastDnBaseDrive[k] + navCur[k] * COMPASS_DN_GAIN))
-      const targetMean = max(0, tanh(this.lastDnBaseMeanDrive[k] + navMeanCur[k] * COMPASS_DN_GAIN))
-      v[ni] += alpha * (target - v[ni])
-      vMean[ni] += alpha * (targetMean - vMean[ni])
+      // Exact single-tick incremental target correction (ZERO double-integration!)
+      const oldTarget = max(0, tanh(this.lastDnBaseDrive[k] + prevNav * COMPASS_DN_GAIN))
+      const newTarget = max(0, tanh(this.lastDnBaseDrive[k] + navCur[k] * COMPASS_DN_GAIN))
+      const oldTargetMean = max(0, tanh(this.lastDnBaseMeanDrive[k] + prevNavMean * COMPASS_DN_GAIN))
+      const newTargetMean = max(0, tanh(this.lastDnBaseMeanDrive[k] + navMeanCur[k] * COMPASS_DN_GAIN))
+      v[ni] = max(0, v[ni] + alpha * (newTarget - oldTarget))
+      vMean[ni] = max(0, vMean[ni] + alpha * (newTargetMean - oldTargetMean))
     }
     const dL = v[this.dna02L]
     const dR = v[this.dna02R]
@@ -1559,6 +1564,7 @@ export function installFlyHooks(w, a) {
     const cutBodySet = cut.bodyIds ? (cut.bodyIds instanceof Set ? cut.bodyIds : new Set(cut.bodyIds)) : null
     const bothDNa02Cut = cut.DNa02 || cut.disconnect || (cutBodySet?.has(523769) && cutBodySet?.has(10360))
     env.turn = bothDNa02Cut ? 0 : unified.dna02Turn
+    tc.lastSenseTurn = env.turn
     env.janu = 0
     env.sugarTurn = 0
     if (opts.scrambleLegacy) {
@@ -1713,20 +1719,20 @@ export function installFlyHooks(w, a) {
       const navCur = new Float64Array(4)
       projectCompass('steer>dn', steer, navCur)
       projectCompass('speed>dn', speed, navCur, 0.35)
-      // Common-mode reference cancels anatomical PFL2->DNa02_L(0) vs DNa02_R(5) resting offset
-      const speedRest = new Float64Array(speed.length)
-      const pfl2Rest = clip(tanh(0.85 * unified.locoDrive.pfl2Drive))
+      // Common-mode reference cancels anatomical resting synapse asymmetries in BOTH
+      // steer>dn (DNa02_L=356 vs DNa02_R=380) and speed>dn (DNa02_L=0 vs DNa02_R=5),
+      // while preserving 100% of directional wind/goal asymmetry.
+      const steerMeanVal = mean(steer)
+      const steerMeanArr = new Float64Array(steer.length).fill(steerMeanVal)
+      const speedMeanVal = mean(speed)
+      const speedMeanArr = new Float64Array(speed.length)
       for (let i = 0; i < speed.length; i++) {
         const ni = COMPASS_PFL2_LOCAL[i]
-        speedRest[i] = mergedCut.PFL2 || cutBodySet?.has(UNIFIED_G.nodes[ni].bodyId) ? 0 : pfl2Rest
+        speedMeanArr[i] = mergedCut.PFL2 || cutBodySet?.has(UNIFIED_G.nodes[ni].bodyId) ? 0 : speedMeanVal
       }
       const navMeanCur = new Float64Array(4)
-      projectCompass('speed>dn', speedRest, navMeanCur, 0.35)
-      navMeanCur[0] = 0.5 * (navCur[0] + navCur[1])
-      navMeanCur[1] = navMeanCur[0]
-      const d2Avg = 0.5 * ((navCur[2] - navMeanCur[2]) + (navCur[3] - navMeanCur[3]))
-      navMeanCur[2] += d2Avg
-      navMeanCur[3] += d2Avg
+      projectCompass('steer>dn', steerMeanArr, navMeanCur)
+      projectCompass('speed>dn', speedMeanArr, navMeanCur, 0.35)
       unified.applyCompassDn(navCur, navMeanCur, mergedCut, 0.01)
       for (let i = 0; i < dn.length; i++) {
         dn[i] = unified.v[COMPASS_DN_LOCAL[i]]
@@ -1741,7 +1747,9 @@ export function installFlyHooks(w, a) {
       const bothDNa02Cut = Boolean(
         mergedCut.DNa02 || mergedCut.disconnect || (cutBodySet?.has(523769) && cutBodySet?.has(10360)),
       )
-      env.turn = bothDNa02Cut ? 0 : unified.dna02Turn
+      const newTurn = bothDNa02Cut ? 0 : unified.dna02Turn
+      env.turn = bothDNa02Cut ? 0 : max(-1, min(1, env.turn + (newTurn - (tc.lastSenseTurn ?? env.turn))))
+      tc.lastSenseTurn = newTurn
       cp.confidence = clip(9 * sqrt(energy / steer.length))
       cp.error = tanh(20 * (dn[2] - dn[3] + 0.14 * (dn[0] - dn[1])))
       cp.turnGain = clip(12 * mean(speed))
