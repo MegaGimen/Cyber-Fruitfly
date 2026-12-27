@@ -1,0 +1,76 @@
+{
+  "gitHead": "2a42ced",
+  "gitDirty": false,
+  "timestamp": "2026-12-27T02:55:10.798Z",
+  "virginCourtship": {
+    "intact": {
+      "initialBrood": 0,
+      "initialSperm": 0,
+      "peakP1": 0.99951,
+      "peakSong": 0.65884,
+      "lockedAtSec": 0.57,
+      "lockTicks": 544,
+      "engagedAtEnd": true,
+      "maleCircuitNodes": 816,
+      "femaleCircuitNodes": 816
+    },
+    "cutP1": {
+      "initialBrood": 0,
+      "initialSperm": 0,
+      "peakP1": 0,
+      "peakSong": 0,
+      "lockedAtSec": null,
+      "lockTicks": 0,
+      "engagedAtEnd": false,
+      "maleCircuitNodes": 816,
+      "femaleCircuitNodes": 816
+    }
+  },
+  "offspringEclosion": {
+    "provenance": "results/unified/contact/life.json egg[0] (autonomously deposited at t=3686.05 s; no manual emerge())",
+    "eggLaidAtSec": 3686.05,
+    "transitions": [
+      {
+        "age": 69212.67818519846,
+        "stage": 1
+      },
+      {
+        "age": 167716.67594948167,
+        "stage": 2
+      },
+      {
+        "age": 282432.45965278277,
+        "stage": 3
+      },
+      {
+        "age": 494632.34028382256,
+        "stage": 4
+      },
+      {
+        "age": 874049.3003360372,
+        "stage": 5
+      }
+    ],
+    "birthTimeSec": 877739.341,
+    "phaseErr": 2e-9,
+    "offspringSex": "M",
+    "offspringCircuitNodes": 816,
+    "matchesUnifiedNodeCount": true,
+    "dist3sMm": 24.0881,
+    "alive": true,
+    "ckptBytes": 793304,
+    "refHash": "97acf0d8e76d1655",
+    "resHash": "97acf0d8e76d1655",
+    "ckptBitExact": true
+  },
+  "checks": {
+    "virginPairUsesUnifiedCircuit": true,
+    "intactCourtshipAndCopulationLock": true,
+    "cutP1BlocksCourtshipAndLock": true,
+    "offspringAutonomouslyEclosed": true,
+    "offspringWalksAutonomously": true,
+    "offspringCheckpointBitExact": true
+  },
+  "allPassed": true,
+  "honestGap": "Live continuous 1 h CandidateRoom run from virgin pair -> ejaculation (~1315 s) -> egg deposition (~3686 s) not yet executed in this version; offspring rearing uses the recorded autonomously deposited orchard egg."
+}
