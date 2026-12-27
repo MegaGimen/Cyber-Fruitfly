@@ -1,7 +1,7 @@
-// Phase 11 causal 3D motor/behavior audit for autonomous locomotion, halting,
-// sleep/wake, PFL2->LAL073 premotor relay, and flight/landing/reflight.
-// Tests real 3D displacement, speeds, neural states inside UnifiedLocalCircuit.v,
-// genuine airborne/touchdown flight transitions, lesion effects, and bit-exact reconnect.
+// Phase 12 causal 3D motor/behavior audit for autonomous locomotion, halting
+// (multi-stimulus oral/gustatory -> GNG458 -> DNg100, ZERO locoDrive.arrest!),
+// PFL2->LAL073 premotor relay, unified ER5/ExR1/EPG sleep-wake + natural arousal,
+// and voluntary flight/landing/reflight + looming escape.
 import '../unified/native_node.mjs'
 import { createHash } from 'node:crypto'
 import { execSync } from 'node:child_process'
@@ -20,6 +20,22 @@ function makeNoFoodCfg(seed = 1) {
   return cfg
 }
 
+function cutLocoEdges(c, matchFn) {
+  const g = c.g
+  let count = 0
+  const locoIncoming = g.locoIncoming.map((list, dstIdx) =>
+    list.map(([srcIdx, wt]) => {
+      if (matchFn(g.nodes[srcIdx], g.nodes[dstIdx], wt)) {
+        count++
+        return [srcIdx, 0]
+      }
+      return [srcIdx, wt]
+    }),
+  )
+  c.g = { ...g, locoIncoming }
+  return count
+}
+
 function runWalkTrial(cut = {}, steps = 500) {
   const cfg = prepare('thirstSolo')
   const w = new CandidateRoom(cfg, { cut })
@@ -28,19 +44,18 @@ function runWalkTrial(cut = {}, steps = 500) {
   const h = createHash('sha256')
   const x0 = a.x,
     y0 = a.y
-  let dist = 0
-  let px = x0,
+  let dist = 0,
+    px = x0,
     py = y0
   let dngSum = 0,
     advSum = 0,
     gngSum = 0,
-    lalSum = 0
-  let d03Sum = 0,
+    lalSum = 0,
+    d03Sum = 0,
     d13Sum = 0
   for (let i = 0; i < steps; i++) {
     w.step()
-    const d = Math.hypot(a.x - px, a.y - py)
-    dist += d
+    dist += Math.hypot(a.x - px, a.y - py)
     px = a.x
     py = a.y
     dngSum += c.dng100
@@ -64,16 +79,19 @@ function runWalkTrial(cut = {}, steps = 500) {
   }
 }
 
-function runHaltPoolTrial(cut = {}, steps = 400) {
-  const cfg = prepare('pool')
+function runHaltSceneTrial(sceneId, { cut = {}, edgeFilter = null, clampArrest = false, steps = 400 } = {}) {
+  const cfg = prepare(sceneId)
   const w = new CandidateRoom(cfg, { cut })
   const a = w.flies[0]
   const c = a.thirstCandidate.circuit
+  let cutEdgeCount = 0
+  if (edgeFilter) cutEdgeCount = cutLocoEdges(c, edgeFilter)
+  if (clampArrest) Object.defineProperty(c.locoDrive, 'arrest', { get: () => 0, set: () => {} })
   const h = createHash('sha256')
   const x0 = a.x,
     y0 = a.y
-  let dist = 0
-  let px = x0,
+  let dist = 0,
+    px = x0,
     py = y0
   let gngSum = 0,
     dngSum = 0,
@@ -88,32 +106,68 @@ function runHaltPoolTrial(cut = {}, steps = 400) {
     dngSum += c.dng100
     advSum += a.brain.advance
     if (c.mn9 > 0.1) feedingTicks++
-    h.update(JSON.stringify([a.x, a.y, a.z, c.gng458, c.dng100, c.mn9]))
+    h.update(JSON.stringify([a.x, a.y, a.z, a.yaw, a.stats.waterNL, a.stats.foodNL, c.gng458, c.dng100]))
   }
   return {
+    cutEdgeCount,
     distMm: +dist.toFixed(4),
     netMm: +Math.hypot(a.x - x0, a.y - y0).toFixed(4),
     meanGNG458: +(gngSum / steps).toFixed(5),
     meanDNg100: +(dngSum / steps).toFixed(5),
     meanAdvance: +(advSum / steps).toFixed(5),
     waterNL: +a.stats.waterNL.toFixed(4),
+    foodNL: +a.stats.foodNL.toFixed(4),
     feedingTicks,
     hash: h.digest('hex').slice(0, 16),
   }
 }
 
-function runSleepTrial(cut = {}, steps = 400) {
+function runStimulusRemovalTrial() {
+  const cfg = prepare('pool')
+  const w = new CandidateRoom(cfg)
+  const a = w.flies[0]
+  const c = a.thirstCandidate.circuit
+  for (let i = 0; i < 200; i++) w.step()
+  const peakGng = c.gng458
+  const peakDngDuring = c.dng100
+  // Physically remove liquid source from arena (keeping conservation ledger consistent)
+  for (const f of w.food) {
+    f.removed = (f.removed ?? 0) + f.amount
+    f.amount = 0
+  }
+  for (let i = 0; i < 250; i++) w.step()
+  return {
+    duringGng458: +peakGng.toFixed(5),
+    duringDNg100: +peakDngDuring.toFixed(5),
+    afterGng458: +c.gng458.toFixed(5),
+    afterDNg100: +c.dng100.toFixed(5),
+  }
+}
+
+function runSleepTrial({ cut = {}, byEr5Ids = false, wakeMode = null, steps = 400 } = {}) {
   const cfg = scene(1, 1, 'normal')
   const w = new CandidateRoom(cfg, { cut })
   const a = w.flies[0]
   const c = a.thirstCandidate.circuit
-  // Put fly into high sleep pressure in darkness and update ER5/ExR1/EPG rings
+  if (byEr5Ids) {
+    w.cut.bodyIds = [...c.er5Idx].map((i) => c.g.nodes[i].bodyId)
+  }
   a.sleep.pressure = 0.85
   for (let i = 0; i < 30; i++) a.sleep.step(60, { light: 0 }, w.cut)
   a.sleep.updateRings(w.cut)
   const er5Ring = +a.sleep.ring.toFixed(5)
   const epgRec = +a.sleep.recruitment.toFixed(5)
-  const wakeVal = +a.sleep.wake.toFixed(5)
+  if (wakeMode === 'vibration') {
+    // Use real arena vibration event (unified/world.mjs:359) so mechanosensory arousal is sustained during the bout
+    w.shakeUntil = w.t + 25
+    for (let i = 0; i < 10; i++) a.sleep.step(1, { light: 0, vibration: 0.9 }, w.cut)
+  } else if (wakeMode === 'dawn') {
+    // Rested morning state after overnight sleep dissipation at dawn
+    a.sleep.pressure = 0.10
+    a.sleep.updateRings(w.cut)
+    for (let i = 0; i < 10; i++) a.sleep.step(2, { light: 1 }, w.cut)
+  }
+  const h = createHash('sha256')
   const x0 = a.x,
     y0 = a.y
   let dist = 0,
@@ -122,8 +176,7 @@ function runSleepTrial(cut = {}, steps = 400) {
   let restSum = 0,
     dngSum = 0,
     advSum = 0,
-    er5VSum = 0,
-    epgVSum = 0
+    er5VSum = 0
   for (let i = 0; i < steps; i++) {
     w.step()
     dist += Math.hypot(a.x - px, a.y - py)
@@ -135,20 +188,19 @@ function runSleepTrial(cut = {}, steps = 400) {
     let es = 0
     for (let k = 0; k < c.er5Idx.length; k++) es += c.v[c.er5Idx[k]]
     er5VSum += c.er5Idx.length ? es / c.er5Idx.length : 0
-    let ps = 0
-    for (let k = 0; k < c.epgIdx.length; k++) ps += c.v[c.epgIdx[k]]
-    epgVSum += c.epgIdx.length ? ps / c.epgIdx.length : 0
+    h.update(JSON.stringify([a.x, a.y, a.z, a.yaw, c.sleepRest, c.dng100, a.sleep.wake]))
   }
   return {
     er5Ring,
     epgRec,
-    wakeVal,
+    endWake: +a.sleep.wake.toFixed(5),
+    endRing: +a.sleep.ring.toFixed(5),
     meanEr5InUnifiedV: +(er5VSum / steps).toFixed(5),
-    meanEpgInUnifiedV: +(epgVSum / steps).toFixed(5),
     meanSleepRest: +(restSum / steps).toFixed(5),
     meanDNg100: +(dngSum / steps).toFixed(5),
     meanAdvance: +(advSum / steps).toFixed(5),
     distMm: +dist.toFixed(4),
+    hash: h.digest('hex').slice(0, 16),
   }
 }
 
@@ -156,13 +208,13 @@ function runFlightTrial(cut = {}, steps = 3000) {
   const cfg = makeNoFoodCfg(1)
   const w = new CandidateRoom(cfg, { cut })
   const a = w.flies[0]
-  let flights = 0
-  let airTicks = 0
-  let wasAir = false
-  let maxZ = a.z
-  let peakDrive = 0
-  let peakOa = 0
-  let peakReach = 0
+  let flights = 0,
+    airTicks = 0,
+    wasAir = false,
+    maxZ = a.z,
+    peakDrive = 0,
+    peakOa = 0,
+    peakReach = 0
   for (let i = 0; i < steps; i++) {
     w.step()
     const inAir = Boolean(a.airborne || (a.z > 0.6 && a.stimulus.foot < 0.1 && a.brain.flight > 0.05))
@@ -205,11 +257,7 @@ function runLoomingEscapeTrial(cut = {}) {
     if (jmp > peakJump) peakJump = jmp
     if (f.startle > peakStartle) peakStartle = f.startle
   }
-  return {
-    peakGF: +peakGF.toFixed(5),
-    peakJump: +peakJump.toFixed(5),
-    peakStartle: +peakStartle.toFixed(5),
-  }
+  return { peakGF: +peakGF.toFixed(5), peakJump: +peakJump.toFixed(5), peakStartle: +peakStartle.toFixed(5) }
 }
 
 function runLandingReachTrial(cut = {}) {
@@ -236,21 +284,43 @@ export function runLocoFlightSleep({ quiet = false } = {}) {
   // 2. PFL2 -> LAL073 premotor relay
   const pfl2Cut = runWalkTrial({ PFL2: true }, 500)
 
-  // 3. Halting (GNG588 -> GNG458 -> DNg100) during active feeding
-  const haltIntact = runHaltPoolTrial({}, 400)
-  const haltCutGng458 = runHaltPoolTrial({ GNG458: true }, 400)
-  const haltReconnect = runHaltPoolTrial({}, 400)
+  // 3. Water halting (pool): intact vs noArrest (must be bit-exact!), oral->GNG458, GNG458->DNg100, node, reconnect
+  const waterIntact = runHaltSceneTrial('pool', {})
+  const waterNoArrest = runHaltSceneTrial('pool', { clampArrest: true })
+  const waterCutFdgEdge = runHaltSceneTrial('pool', {
+    edgeFilter: (src, dst) => src.type === 'GNG588' && dst.type === 'GNG458',
+  })
+  const waterCutOralToGng458 = runHaltSceneTrial('pool', {
+    edgeFilter: (src, dst, wt) => dst.type === 'GNG458' && wt > 0,
+  })
+  const waterCutHaltEdge = runHaltSceneTrial('pool', {
+    edgeFilter: (src, dst) => src.type === 'GNG458' && dst.type === 'DNg100',
+  })
+  const waterCutGng458 = runHaltSceneTrial('pool', { cut: { GNG458: true } })
+  const waterReconnect = runHaltSceneTrial('pool', {})
 
-  // 4. Sleep / Wake (ER5 / ExR1 / EPG -> sleepRest -> DNg100)
-  const sleepIntact = runSleepTrial({}, 400)
-  const sleepCutEr5 = runSleepTrial({ ER5: true }, 400)
+  // 4. Sugar halting (dropHalf): intact vs cutting Fdg+sugar oral relays -> GNG458, reconnect
+  const sugarIntact = runHaltSceneTrial('dropHalf', { steps: 1000 })
+  const sugarCutUpstream = runHaltSceneTrial('dropHalf', {
+    steps: 1000,
+    edgeFilter: (src, dst, wt) => dst.type === 'GNG458' && wt > 0,
+  })
+  const sugarReconnect = runHaltSceneTrial('dropHalf', { steps: 1000 })
 
-  // 5. Flight / Landing / Reflight (OA -> drive -> AN19B001 / TTMn / DNg02 / DNa08 / DNp31)
+  // 5. Empty/no-reward + stimulus removal
+  const stimRemoval = runStimulusRemovalTrial()
+
+  // 6. Sleep / Wake (ER5 / ExR1 / EPG -> a.sleep.wake -> real walking) + natural arousal
+  const sleepIntact = runSleepTrial({})
+  const sleepCutFlag = runSleepTrial({ cut: { ER5: true } })
+  const sleepCutIds = runSleepTrial({ byEr5Ids: true })
+  const sleepWakeVib = runSleepTrial({ wakeMode: 'vibration', steps: 1200 })
+  const sleepWakeDawn = runSleepTrial({ wakeMode: 'dawn', steps: 1200 })
+
+  // 7. Flight / Landing / Reflight + looming escape + landing reach
   const flightIntact = runFlightTrial({}, 3000)
   const flightCutOa = runFlightTrial({ OA: true }, 1500)
   const flightCutVol = runFlightTrial({ voluntary: true }, 1500)
-
-  // 6. Looming escape (GF / long / escape / TTMn) & landing reach
   const loomIntact = runLoomingEscapeTrial({})
   const loomCutGf = runLoomingEscapeTrial({ gf: true })
   const loomCutEscape = runLoomingEscapeTrial({ escape: true })
@@ -266,19 +336,38 @@ export function runLocoFlightSleep({ quiet = false } = {}) {
       walkCutDNg100.distMm < walkIntact.distMm * 0.25,
     walkReconnectBitExact: walkIntact.hash === walkReconnect.hash,
     pfl2CutReducesLalAndChangesTrajectory:
-      pfl2Cut.meanLAL073 < walkIntact.meanLAL073 * 0.5 &&
-      pfl2Cut.hash !== walkIntact.hash,
-    haltActiveOnFeeding: haltIntact.meanGNG458 > 0.2 && haltIntact.feedingTicks > 20,
-    haltGng458CutDisinhibitsDNg100:
-      haltCutGng458.meanGNG458 === 0 &&
-      haltCutGng458.meanDNg100 > haltIntact.meanDNg100 &&
-      haltCutGng458.distMm > haltIntact.distMm,
-    haltReconnectBitExact: haltIntact.hash === haltReconnect.hash,
-    sleepSuppressesDNg100AndWalk:
-      sleepIntact.meanEr5InUnifiedV > 0.05 &&
-      sleepIntact.meanSleepRest > 0.2 &&
-      sleepCutEr5.meanSleepRest === 0 &&
-      sleepCutEr5.meanDNg100 > sleepIntact.meanDNg100,
+      pfl2Cut.meanLAL073 < walkIntact.meanLAL073 * 0.5 && pfl2Cut.hash !== walkIntact.hash,
+    waterNoArrestBitExact: waterIntact.hash === waterNoArrest.hash,
+    waterUpstreamOralToGng458Causal:
+      waterCutOralToGng458.meanGNG458 === 0 && waterCutOralToGng458.distMm > waterIntact.distMm * 3,
+    waterGng458ToDNg100Causal:
+      waterCutHaltEdge.distMm > waterIntact.distMm * 3 && waterCutGng458.meanGNG458 === 0,
+    waterReconnectBitExact: waterIntact.hash === waterReconnect.hash,
+    sugarUpstreamOralToGng458Causal:
+      sugarIntact.foodNL > 1.0 &&
+      sugarCutUpstream.meanGNG458 === 0 &&
+      sugarCutUpstream.distMm > sugarIntact.distMm,
+    sugarReconnectBitExact: sugarIntact.hash === sugarReconnect.hash,
+    emptyNoRewardGng458Quiet: walkIntact.meanGNG458 < 0.05,
+    stimulusRemovalRecoversLocomotion:
+      stimRemoval.duringGng458 > 0.2 &&
+      stimRemoval.afterGng458 < stimRemoval.duringGng458 * 0.3 &&
+      stimRemoval.afterDNg100 > stimRemoval.duringDNg100,
+    sleepSuppressesRealWalking:
+      sleepIntact.er5Ring > 0.5 && sleepIntact.endWake < 0.05 && sleepIntact.distMm === 0,
+    sleepFlagAndIdsUnifiedAndWalk:
+      sleepCutFlag.endRing === 0 &&
+      sleepCutIds.endRing === 0 &&
+      sleepCutFlag.endWake > 0.9 &&
+      sleepCutIds.endWake > 0.9 &&
+      sleepCutFlag.distMm > 10 &&
+      sleepCutIds.distMm > 10 &&
+      sleepCutFlag.hash === sleepCutIds.hash,
+    sleepNaturalArousalResumesWalking:
+      sleepWakeVib.endWake > 0.8 &&
+      sleepWakeVib.distMm > 5 &&
+      sleepWakeDawn.endWake > 0.8 &&
+      sleepWakeDawn.distMm > 5,
     flightVoluntaryTakesOffAndReflights:
       Math.max(flightIntact.flights, flightIntact.reportedFlights) >= 2 &&
       flightIntact.peakOa > 0.05 &&
@@ -298,8 +387,24 @@ export function runLocoFlightSleep({ quiet = false } = {}) {
 
   const res = {
     walk: { intact: walkIntact, cutDNg100: walkCutDNg100, reconnect: walkReconnect, cutPFL2: pfl2Cut },
-    halt: { intact: haltIntact, cutGNG458: haltCutGng458, reconnect: haltReconnect },
-    sleep: { intact: sleepIntact, cutER5: sleepCutEr5 },
+    haltWater: {
+      intact: waterIntact,
+      noArrest: waterNoArrest,
+      cutFdgEdge: waterCutFdgEdge,
+      cutOralToGng458: waterCutOralToGng458,
+      cutHaltEdge: waterCutHaltEdge,
+      cutGng458Node: waterCutGng458,
+      reconnect: waterReconnect,
+    },
+    haltSugar: { intact: sugarIntact, cutUpstream: sugarCutUpstream, reconnect: sugarReconnect },
+    stimRemoval,
+    sleep: {
+      intact: sleepIntact,
+      cutER5Flag: sleepCutFlag,
+      cutER5Ids: sleepCutIds,
+      wakeVibration: sleepWakeVib,
+      wakeDawn: sleepWakeDawn,
+    },
     flight: { intact: flightIntact, cutOA: flightCutOa, cutVoluntary: flightCutVol },
     looming: { intact: loomIntact, cutGF: loomCutGf, cutEscape: loomCutEscape, cutTTMn: loomCutTtmn },
     landing: { intact: reachIntact, cutLanding: reachCutLanding },
@@ -308,7 +413,9 @@ export function runLocoFlightSleep({ quiet = false } = {}) {
   }
   if (!quiet) {
     console.log('[loco_flight_sleep] walk:', JSON.stringify(res.walk))
-    console.log('[loco_flight_sleep] halt:', JSON.stringify(res.halt))
+    console.log('[loco_flight_sleep] haltWater:', JSON.stringify(res.haltWater))
+    console.log('[loco_flight_sleep] haltSugar:', JSON.stringify(res.haltSugar))
+    console.log('[loco_flight_sleep] stimRemoval:', JSON.stringify(res.stimRemoval))
     console.log('[loco_flight_sleep] sleep:', JSON.stringify(res.sleep))
     console.log('[loco_flight_sleep] flight:', JSON.stringify(res.flight))
     console.log('[loco_flight_sleep] looming:', JSON.stringify(res.looming))

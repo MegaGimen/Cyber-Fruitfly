@@ -168,10 +168,16 @@ function buildUnifiedGraph(spec) {
     if (lalMask[src] && (dna03Mask[dst] || dng13Mask[dst])) {
       lalIncoming[dst].push([src, w * sign])
     }
-    // Real MaleCNS walking/halting/steering-brake edges (PFL2->LAL073, GNG588->GNG458, GNG458->DNg100, LAL073->DNg100)
+    // Real MaleCNS walking/halting/steering-brake edges:
+    // - PFL2 -> LAL073 (24, +1190)
+    // - ALL real in-graph oral/gustatory/feedback core edges -> GNG458 (incl. GNG588/Fdg +185,
+    //   GNG468 +115, GNG143 +104, GNG521 +32, GNG228 +26, GNG353 +20, GNG232 +14, DNge173 +10,
+    //   PRW046 +27, GNG508 -112, VES087 -72, GNG094 -47)
+    // - GNG458 -> DNg100 (4, -2070)
+    // - LAL073 -> DNg100 (4, -61)
     if (
       (pfl2Mask[src] && lalMask[dst]) ||
-      (gng588Mask[src] && gng458Mask[dst]) ||
+      (coreMask[src] && gng458Mask[dst]) ||
       (gng458Mask[src] && dng100Mask[dst]) ||
       (lalMask[src] && dng100Mask[dst])
     ) {
@@ -683,7 +689,8 @@ export class UnifiedLocalCircuit {
   }
 
   // Synchronize slow-timescale ER5 (21), ExR1 (4), EPG (46) ellipsoid-body sleep ring
-  // into the ONE shared state vector `this.v`, respecting ER5/ExR1/EPG/bodyId cuts.
+  // into the ONE shared state vector `this.v`. Zero cut.ER5 special-case override —
+  // sleep.wake and sleep.depth are computed directly from the unified ER5/ExR1/EPG ring.
   syncSleepRing(sleep, cut = {}) {
     if (!sleep) {
       this.sleepManaged = false
@@ -711,12 +718,9 @@ export class UnifiedLocalCircuit {
       const val = cut.EPG || cut.sleepEPG || cutBodySet?.has(g.nodes[ni].bodyId) ? 0 : clip(sleep.epg[k])
       v[ni] = vMean[ni] = val
     }
-    const er5Mean = meanIdx(v, this.er5Idx)
-    const epgMean = meanIdx(v, this.epgIdx)
-    const wake = cut.ER5 ? 1 : clip(sleep.wake ?? 1)
-    const depth = cut.ER5 ? 0 : clip(sleep.depth ?? 0)
-    const ringSleep = clip(0.55 * depth + 0.45 * (1 - wake) + 0.25 * epgMean * max(0, 1 - wake))
-    this.sleepRest = cut.ER5 || er5Mean === 0 ? 0 : ringSleep
+    const wake = clip(sleep.wake ?? 1)
+    const depth = clip(sleep.depth ?? 0)
+    this.sleepRest = clip(0.55 * depth + 0.45 * (1 - wake))
   }
 
   readRetina(eye, dt) {
@@ -892,6 +896,10 @@ export class UnifiedLocalCircuit {
     // matches motor/periphery.mjs asymmetric tarsal kinetics): fast onset, ~35 ms decay.
     const alphaLB3aOn = 1 - exp(-dtSub / 0.005)
     const alphaLB3aOff = 1 - exp(-dtSub / 0.035)
+    // Asymmetric GNG458 halting kinetics (Sapkal 2024 Nature halting persistence;
+    // matches motor/periphery.mjs brake tau ~70 ms): fast arrest onset, ~120 ms release.
+    const alphaGng458On = 1 - exp(-dtSub / 0.005)
+    const alphaGng458Off = 1 - exp(-dtSub / 0.120)
 
     const isCutNode = (i, nd, isMainState) => {
       const t = nd.type
@@ -1022,10 +1030,13 @@ export class UnifiedLocalCircuit {
           }
           let gCur = 0
           const lInc = locoIncoming[i]
-          for (let k = 0; k < lInc.length; k++) gCur += stateArr[lInc[k][0]] * lInc[k][1]
-          // Real MaleCNS GNG588 (Fdg) -> GNG458 (3 edges, +185) + physiological arrest inputs
-          const fdgSyn = max(0, tanh(gCur / 160))
-          nextArr[i] = clip(max(0.75 * fdgSyn, this.locoDrive.arrest))
+          for (let k = 0; k < lInc.length; k++) {
+            const wt = lInc[k][1]
+            // Real MaleCNS oral/gustatory/feedback -> GNG458 synaptic sum (ZERO artificial arrest shortcut!).
+            // Inhibitory feedback synapses (GNG094, GNG508, VES087) use uniform 0.35 shunting conductance ratio.
+            gCur += stateArr[lInc[k][0]] * (wt < 0 ? 0.35 * wt : wt)
+          }
+          nextArr[i] = max(0, tanh(gCur / 36))
           continue
         }
         if (kind === KIND_LOCO_DNG100) {
@@ -1037,7 +1048,8 @@ export class UnifiedLocalCircuit {
           const lInc = locoIncoming[i]
           for (let k = 0; k < lInc.length; k++) dCur += stateArr[lInc[k][0]] * lInc[k][1]
           // Real MaleCNS inhibition: GNG458 -> DNg100 (-2070), LAL073 -> DNg100 (-61)
-          const synInh = dCur / 1200
+          // Matches motor/periphery.mjs:182 physiological conductance scale (520).
+          const synInh = dCur / 520
           const wakeFactor = this.sleepManaged ? max(0, 1 - this.sleepRest) : 1
           nextArr[i] = max(0, tanh((this.locoDrive.arousal + synInh) * wakeFactor))
           continue
@@ -1149,6 +1161,8 @@ export class UnifiedLocalCircuit {
         let aStep = alphas[i]
         if (NODE_KIND[i] === KIND_SENS_ORAL && g.nodes[i].type === 'LB3a') {
           aStep = nextArr[i] > stateArr[i] ? alphaLB3aOn : alphaLB3aOff
+        } else if (NODE_KIND[i] === KIND_LOCO_GNG458) {
+          aStep = nextArr[i] > stateArr[i] ? alphaGng458On : alphaGng458Off
         }
         stateArr[i] += aStep * (nextArr[i] - stateArr[i])
       }
@@ -1420,28 +1434,60 @@ export function installFlyHooks(w, a) {
     return env.turn
   }
 
+  if (a.sleep) {
+    const protoUpdateRings = Object.getPrototypeOf(a.sleep).updateRings
+    a.sleep.updateRings = (cut = {}) => {
+      const mergedCut = { ...w.cut, ...cut }
+      const cutBodySet = mergedCut.bodyIds
+        ? mergedCut.bodyIds instanceof Set
+          ? mergedCut.bodyIds
+          : new Set(mergedCut.bodyIds)
+        : null
+      const er5Idx = unified.er5Idx
+      const exrIdx = unified.exrIdx
+      const epgIdx = unified.epgIdx
+      const nEr5 = min(er5Idx.length, a.sleep.er5.length)
+      const nExr = min(exrIdx.length, a.sleep.exr.length)
+      const nEpg = min(epgIdx.length, a.sleep.epg.length)
+      protoUpdateRings.call(a.sleep, mergedCut)
+      let er5Alive = 0
+      if (cutBodySet) {
+        for (let k = 0; k < nEr5; k++) {
+          if (cutBodySet.has(unified.g.nodes[er5Idx[k]].bodyId)) a.sleep.er5[k] = 0
+          else if (a.sleep.er5[k] > 0) er5Alive++
+        }
+        const er5Frac = nEr5 > 0 ? er5Alive / nEr5 : 0
+        for (let k = 0; k < nExr; k++) {
+          if (cutBodySet.has(unified.g.nodes[exrIdx[k]].bodyId)) a.sleep.exr[k] = 0
+          else a.sleep.exr[k] *= er5Frac
+        }
+        for (let k = 0; k < nEpg; k++) {
+          if (cutBodySet.has(unified.g.nodes[epgIdx[k]].bodyId)) a.sleep.epg[k] = 0
+          else a.sleep.epg[k] *= er5Frac
+        }
+        a.sleep.ring = mean(a.sleep.er5)
+        a.sleep.recruitment = mean(a.sleep.epg)
+      }
+      // Physiological ER5 -> EPG sleep-homeostat gating (Liu 2016 Cell; Raccuglia 2019 Curr Biol; Andreani 2022 eLife)
+      const ringGate = clip(a.sleep.recruitment / 0.35)
+      a.sleep.pressureSignal =
+        (0.30 * a.sleep.pressure * (mergedCut.dFB ? 0 : 1) + 0.70 * a.sleep.recruitment) *
+        (0.25 + 0.75 * ringGate)
+      unified.syncSleepRing(a.sleep, mergedCut)
+    }
+  }
+
   env.premotor = (brain, s, cut = {}) => {
     const mergedCut = { ...w.cut, ...cut }
     env.janu = 0
     unified.syncSleepRing(a.sleep, mergedCut)
-    const physArrest = clip(
-      max(
-        unified.sleepRest,
-        brain.contact,
-        brain.grooming,
-        brain.ovi,
-        brain.pressure,
-        brain.halt,
-        s.waterLips && !mergedCut.perBrake ? brain.mouth.pump : 0,
-      ),
-    )
     unified.locoDrive.arousal = clip((0.52 + 0.16 * brain.akhr + 0.08 * brain.spontaneous) * (env.vigor ?? 1))
-    unified.locoDrive.arrest = physArrest
+    unified.locoDrive.arrest = 0
     unified.locoDrive.pfl2Drive = clip(
       0.12 + 0.50 * abs(brain.steer) + 0.40 * env.offset + 0.25 * (brain.compass?.confidence ?? 0),
     )
-    unified.locoDrive.wake = mergedCut.ER5 ? 1 : clip(a.sleep?.wake ?? 1)
-    unified.locoDrive.sleepDepth = mergedCut.ER5 ? 0 : clip(a.sleep?.depth ?? 0)
+    unified.locoDrive.wake = clip(a.sleep?.wake ?? 1)
+    unified.locoDrive.sleepDepth = clip(a.sleep?.depth ?? 0)
 
     if (iState) {
       env.brake = tc.baseBrake ?? env.brake
@@ -1486,9 +1532,10 @@ export function installFlyHooks(w, a) {
             ? unified.v[unified.dng100Idx[j]]
             : unified.dng100
     }
-    // Replace artificial rest/brake gates with unified sleep-ring & GNG458 circuit outputs
+    // Replace artificial rest/brake gates with unified sleep-ring & GNG458 circuit outputs.
+    // Non-oral embodied postural restraints (contact, grooming, pressure, ovi) stay strictly at the motor brake layer.
     brain.rest = unified.sleepRest
-    brain.brake = clip(max(unified.gng458, unified.sleepRest, brain.pressure, brain.ovi))
+    brain.brake = clip(max(unified.gng458, unified.sleepRest, brain.contact, brain.grooming, brain.pressure, brain.ovi))
     // Inhibitory LAL073 modulation relative to resting tonic baseline (vRest = tanh(0.22)).
     const dOuter = 0.5 * (min(0, env.outer[0] - V_REST_TONIC) + min(0, env.outer[1] - V_REST_TONIC))
     const dInner = 0.5 * (min(0, env.inner[0] - V_REST_TONIC) + min(0, env.inner[1] - V_REST_TONIC))
@@ -1540,8 +1587,9 @@ export function installFlyHooks(w, a) {
 
   b.wings.recruit = (fb, fs, fcut = {}) => {
     const mergedCut = { ...w.cut, ...fcut }
-    const wakeFactor = mergedCut.ER5 ? 1 : max(0, 1 - unified.sleepRest)
-    fb.advance = mergedCut.walk || mergedCut.DNg100 ? 0 : clip(unified.dng100 * wakeFactor + fb.alarm)
+    const wakeFactor = max(0, 1 - unified.sleepRest)
+    const bodyRestraint = clip(max(fb.contact, fb.grooming, fb.ovi, fb.pressure))
+    fb.advance = mergedCut.walk || mergedCut.DNg100 ? 0 : clip(unified.dng100 * wakeFactor * (1 - bodyRestraint) + fb.alarm)
     fb.landing = clip(fb.contact + unified.gng458 + (env?.landing ?? 0) + 0.6 * b.wings.reach)
     const savedGoal = fb.goal
     const savedFood = fb.food
@@ -1570,6 +1618,7 @@ export function detachCandidateHooks(w) {
     const b = a.brain
     if (a.endocrine && Object.hasOwn(a.endocrine, 'secrete')) delete a.endocrine.secrete
     if (a.palate && Object.hasOwn(a.palate, 'sample')) delete a.palate.sample
+    if (a.sleep && Object.hasOwn(a.sleep, 'updateRings')) delete a.sleep.updateRings
     if (b?.legs && Object.hasOwn(b.legs, 'touchDrive')) delete b.legs.touchDrive
     if (b && Object.hasOwn(b, 'oral')) delete b.oral
     if (b?.environment && Object.hasOwn(b.environment, 'sense')) delete b.environment.sense

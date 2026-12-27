@@ -155,7 +155,7 @@ function buildRow({ label, mode, tag, compatTag, runCkptDir, targetHours, w, met
     secPerSimHour: +(wallSec / Math.max(1e-4, elapsedHours)).toFixed(2),
     est48hHoursWall: +((wallSec / Math.max(1e-4, elapsedHours)) * 48 / 3600).toFixed(2),
     alive: a.alive,
-    cause: a.cause ?? null,
+    cause: a.vital?.cause ?? a.cause ?? null,
     nanFree: !meta.nanSeen,
     startWater: +startWater.toFixed(4),
     endWater: +a.thermal.water.toFixed(4),
@@ -218,6 +218,7 @@ function runTrial({ label, mode, hours: targetHours }) {
       restores: [],
       wallSecondsPrior: 0,
       compatTag,
+      win: null,
     },
   })
 
@@ -239,14 +240,35 @@ function runTrial({ label, mode, hours: targetHours }) {
     }
     const bytes = readFileSync(ckptFile)
     if (head.tag === LEGACY_B11A2CA.tag && head.gitHead === LEGACY_B11A2CA.gitHead) {
-      // Explicit legacy v1 checkpoint verification: only allowed if core simulation files match.
-      if (head.compat && (head.compat.candidateSha256 !== candidateSha256 || head.compat.circuitSha256 !== circuitSha256 || head.compat.worldSha256 !== worldSha256)) {
-        throw Error('legacy checkpoint simulation hashes do not match current runtime')
+      // Explicit legacy v1 checkpoint verification: REQUIRE head.compat AND matching core hashes before restore.
+      if (!head.compat) {
+        throw Error('refusing to load checkpoint without verified compat hashes (legacy v1 missing compat metadata)')
+      }
+      if (
+        head.compat.candidateSha256 !== candidateSha256 ||
+        head.compat.checkpointSha256 !== checkpointSha256 ||
+        head.compat.circuitSha256 !== circuitSha256 ||
+        head.compat.worldSha256 !== worldSha256 ||
+        (head.compat.node && head.compat.node !== process.versions.node)
+      ) {
+        throw Error('refusing to load checkpoint: compat hashes or node version do not match current runtime')
       }
       state = restoreCandidate(bytes, factory, LEGACY_B11A2CA.tag)
       saveTag = compatTag
       console.log(`[survival] LEGACY-RESUMED ${label}/${mode} at ${(state.w.ms / 3600000).toFixed(4)} h from ${ckptFile} (upgrading saveTag ${LEGACY_B11A2CA.tag} -> ${compatTag})`)
     } else if (head.tag === compatTag) {
+      if (!head.compat) {
+        throw Error('refusing to load checkpoint without verified compat hashes')
+      }
+      if (
+        head.compat.candidateSha256 !== candidateSha256 ||
+        head.compat.checkpointSha256 !== checkpointSha256 ||
+        head.compat.circuitSha256 !== circuitSha256 ||
+        head.compat.worldSha256 !== worldSha256 ||
+        (head.compat.node && head.compat.node !== process.versions.node)
+      ) {
+        throw Error('refusing to load checkpoint: compat hashes or node version do not match current runtime')
+      }
       state = restoreCandidate(bytes, factory, compatTag)
       console.log(`[survival] RESUMED ${label}/${mode} at ${(state.w.ms / 3600000).toFixed(4)} h from ${ckptFile}`)
     } else {
@@ -334,9 +356,50 @@ function runTrial({ label, mode, hours: targetHours }) {
     return ckptBytes.length
   }
 
+  const resetWin = () => ({
+    ticks: 0,
+    nearWaterTicks: 0,
+    nearFoodTicks: 0,
+    footWaterTicks: 0,
+    footSweetTicks: 0,
+    lipTouchTicks: 0,
+    airTicks: 0,
+    wakeSum: 0,
+    er5Sum: 0,
+    startWater: a.thermal.water,
+    startEnergy: a.e,
+    startWaterNL: a.stats.waterNL,
+    startFoodNL: a.stats.foodNL,
+    startFlights: a.thorax?.air?.total ?? a.stats.flights,
+  })
+  if (!meta.win) meta.win = resetWin()
+
   while (w.ms < targetMs && a.alive) {
     w.step()
     meta.totalTicks++
+    const win = meta.win
+    win.ticks++
+    if (w.food?.length) {
+      let nearW = false, nearF = false
+      for (let j = 0; j < w.food.length; j++) {
+        const f = w.food[j]
+        if (!(f.amount > 0)) continue
+        const edgeDist = Math.hypot(a.x - f.x, a.y - f.y) - (f.r ?? 0)
+        if (edgeDist <= 3) {
+          if (f.pure) nearW = true
+          else nearF = true
+        }
+      }
+      if (nearW) win.nearWaterTicks++
+      if (nearF) win.nearFoodTicks++
+    }
+    if ((a.stimulus.waterFoot ?? 0) > 0.05) win.footWaterTicks++
+    const tars = a.stimulus.tarsal
+    if (tars && Math.max(tars[0], tars[1], tars[2], tars[3], tars[4], tars[5]) > 0.05) win.footSweetTicks++
+    if ((a.stimulus.lipTouch?.[0] ?? 0) + (a.stimulus.lipTouch?.[1] ?? 0) > 0) win.lipTouchTicks++
+    if (a.airborne || (a.z > 0.6 && (a.stimulus.foot ?? 1) < 0.1 && (a.brain.flight ?? 0) > 0.05)) win.airTicks++
+    win.wakeSum += a.sleep?.wake ?? 1
+    win.er5Sum += a.sleep?.ring ?? 0
     if ((a.stimulus.wake ?? 1) < 0.5) meta.restTicks++
     if (w.light) meta.dayMs += 10
     else meta.nightMs += 10
@@ -352,6 +415,8 @@ function runTrial({ label, mode, hours: targetHours }) {
     }
     if (!Number.isFinite(a.x) || !Number.isFinite(a.e) || !Number.isFinite(a.thermal.water)) meta.nanSeen = true
     if (w.ms % sampleEveryMs === 0) {
+      const flNow = a.thorax?.air?.total ?? a.stats.flights
+      const wt = Math.max(1, win.ticks)
       meta.samples.push({
         min: w.ms / 60000,
         hours: +(w.ms / 3600000).toFixed(3),
@@ -362,9 +427,23 @@ function runTrial({ label, mode, hours: targetHours }) {
         foodNL: +a.stats.foodNL.toFixed(3),
         waterNL: +a.stats.waterNL.toFixed(3),
         sips: a.digest?.sips ?? 0,
-        flights: a.thorax?.air?.total ?? a.stats.flights,
+        flights: flNow,
         eventsFired: w.firedScheduledEvents?.length ?? 0,
+        nearWaterTicks: win.nearWaterTicks,
+        nearFoodTicks: win.nearFoodTicks,
+        footWaterTicks: win.footWaterTicks,
+        footSweetTicks: win.footSweetTicks,
+        lipTouchTicks: win.lipTouchTicks,
+        waterIntakeDeltaNL: +(a.stats.waterNL - win.startWaterNL).toFixed(3),
+        foodIntakeDeltaNL: +(a.stats.foodNL - win.startFoodNL).toFixed(3),
+        waterDelta: +(a.thermal.water - win.startWater).toFixed(4),
+        energyDelta: +(a.e - win.startEnergy).toFixed(4),
+        airTicks: win.airTicks,
+        flightDelta: flNow - win.startFlights,
+        wakeMean: +(win.wakeSum / wt).toFixed(4),
+        er5Mean: +(win.er5Sum / wt).toFixed(4),
       })
+      meta.win = resetWin()
     }
     const atMilestone = nextMilestoneIdx < milestoneMsList.length && w.ms >= milestoneMsList[nextMilestoneIdx].ms
     if (runCkptDir && (w.ms >= nextCkptMs || atMilestone || w.ms >= targetMs) && a.alive) {
