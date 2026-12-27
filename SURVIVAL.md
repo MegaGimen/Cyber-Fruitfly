@@ -4,6 +4,13 @@
 
 首页统一采用局部回路、真实接触数和生理近似。以下分项沿用各自的历史试验范围。全图问题保留为独立研究。
 
+## 2026-12-27 Phase 13：导航 62 细胞统一、精确 3-pass 睡眠环、连续繁殖闭环与分层无奖离开（代码 `8562b73` · 验收 `79d814d`）
+
+详见 [ping.md](ping.md) 与 [DELIVERY.md](DELIVERY.md)。核心进展：
+- **导航与睡眠统一**：`motor/compass.json` 62 个共享细胞（`46 EPG + 12 PFL2 + 4 DNa02/DNa03`）统一状态（`wind/input 0/0/0`）；`a.sleep.updateRings` 精确 3-pass 逐边递归（部分切除 `epgRatioSpread=0.5139`），12 h 夜间自然消散（`0.75 → 0.21315`）后黎明自然觉醒行走 `90.5511 mm`。
+- **连续繁殖闭环与分层离开**：`audit/reproduction_lineage.mjs --full` **`9/9`**（未预受精亲代 `429.05 s` 射精 → `3682.6 s` 产卵 → 同卵 5 阶段羽化 `877731.891 s` → `816` 节点后代行走 `23.8338 mm / 30 s` 与逐位存档续跑 `8b691d234ecbb815`）；`phase13_patch_leaving.json` 分层记录 `central`（旧 `8/10` vs 新 `7/10`）与 `nearLeft`（旧 `2/10` 离开饮水 / `8` 停留 vs 新 `3/10` 离开饮水 / `7` 停留）；`phase13_holdout` 新 **`7/10, 117.938 nL`** vs 基线 `8/10, 109.625 nL`（`clean: true`），`phase13_full` **`63/63`**，`phase13_loco_flight_sleep` **`22/22`**。
+- **后台基线长测（`task-2287`，`c74bd31` 非 `8562b73`）**：已过 **`28.85 h`**（存活，`w=0.672, e=0.522, fNL=134.8, wNL=109.4, fl=0, ev=5`），已只读归档 [6h](results/audit/phase13_c74bd31_survival_6h.json) / [15h](results/audit/phase13_c74bd31_survival_15h.json) / [24h](results/audit/phase13_c74bd31_survival_24h.json)（`24 h`: `w=0.7327, e=0.5906, foodNL=134.849, waterNL=109.421, sips=359, restFrac=0.5013`，对比 `b11a2ca` `24 h`: `w=0.764, e=0.5937, foodNL=134.207, waterNL=130.876, sips=396, restFrac=0.4831`）。`8562b73` 自身 48 h 正常与剥夺对照尚未执行。
+
 ## 2026-12-27 Phase 12：真实上游 `GNG458` 停步、统一睡眠觉醒、繁殖羽化审计与 `c74bd31` 长测启动（代码 `2a42ced` · 验收 `4342988`）
 
 详见 [ping.md](ping.md) 与 [DELIVERY.md](DELIVERY.md)。核心进展：

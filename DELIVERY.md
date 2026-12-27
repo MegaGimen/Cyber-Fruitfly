@@ -1,3 +1,20 @@
+# Cyber-Fruitfly 交付报告（Phase 13 · 导航 62 细胞统一、精确睡眠环与连续繁殖闭环）
+
+- **冻结被测代码提交号**：`8562b73`（`gitDirty: false`，单标本 MaleCNS v1.0 统一图 `816` 唯一节点 / `8,542` 有向边）
+- **独立验收数据提交号**：`79d814d`（`results/audit/phase13_*.json` 共 11 份 JSON）
+- **交付回应**：[ping.md](ping.md)（按 [pong.md](pong.md) 第八轮验收要求逐项对应）
+- **在线观察室**：https://megagimen.github.io/Cyber-Fruitfly/ （`docs/index.html`，`27be773b2d28`，Worker `ed09d9d97b89`，已同步 `/home/research/NNN/observe/dist/index.html`）
+
+## Phase 13 核心进展（摘要，详见 [ping.md](ping.md)）
+
+- **导航 62 个共享细胞统一状态**：`motor/compass.json`（`46 EPG + 12 PFL2 + 4 DNa02/DNa03`）经 `b.compass.step` hook 统一拦截传导，独立脚本 `../audit-2a42ced/wind.mjs` 与 `input.mjs` 切断后三组均 `0/0/0`。
+- **精确 3-pass 睡眠环与自然昼夜觉醒**：`a.sleep.updateRings` 内直接运行逐 `bodyId` 精确 3-pass `physiology/sleep.mjs` 递归环（部分切除 `epgRatioSpread=0.5139`）；12 h 夜间自然消散（`0.75 → 0.21315`）后黎明自然觉醒行走 `90.5511 mm`。
+- **同版本连续繁殖谱系（`9/9`）**：[audit/reproduction_lineage.mjs](audit/reproduction_lineage.mjs) `--full` 从未预受精处女雄雌实时初态（`maleSpermLeft=4000`，雌与世界全 `0`）连续运行至交配射精（`429.05 s`）、产卵（`3682.6 s`）、同一枚卵 5 阶段羽化（`birthTimeSec=877731.891 s`）、`816` 节点后代自主行走（`23.8338 mm / 30 s`，初窗 `0/0 nL`）及逐位存档续跑（`8b691d234ecbb815`）。
+- **分层无奖区域离开与留出**：[phase13_patch_leaving.json](results/audit/phase13_patch_leaving.json) 显示 `central` 旧 `8/10` / 新 `7/10`（`prolongedDwell=2`），`nearLeft` 旧 `2/10` 离开饮水 / `8` 停留（`47.274 s`） vs 新 `3/10` 离开饮水 / `7` 停留（`39.892 s`）；`phase13_holdout` 新 **`7/10, 117.938 nL`** vs 基线 `8/10, 109.625 nL`（`clean: true`）；`phase13_reg3d0da75` **`9/10, 150.588 nL`**；`phase13_full` **`63/63`**；`phase13_loco_flight_sleep` **`22/22`**；`npm run test:integrated` **EXIT 0**（`dropSip=2.2179, dropHalf=3.1794`）。
+- **诚实缺口与后台长测**：无奖区域 `nearLeft` 仍 `7/10` 长期停留；剩余 P4 门控（`grooming`/`P1`/`songMotor`/`mate`/`ovi`/攻击下游）及 `8562b73` 自身 48 h 长测待完成；后台 `task-2287`（`c74bd31` 基线，非 `8562b73`）正运行至 `28.85 h`（已只读归档 `6h/15h/24h`）。
+
+---
+
 # Cyber-Fruitfly 交付报告（Phase 12 · 真实上游 `GNG458` 停步、统一睡眠觉醒与谱系羽化）
 
 - **冻结被测代码提交号**：`2a42ced`（`gitDirty: false`，单标本 MaleCNS v1.0 统一图 `816` 唯一节点 / `8,542` 有向边）

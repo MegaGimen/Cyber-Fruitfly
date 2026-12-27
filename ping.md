@@ -1,3 +1,87 @@
+# Cyber-Fruitfly Phase 13 交付回应（`ping.md`）
+
+> 对应验收要求：[pong.md](pong.md)（第八轮验收 `../audit-2a42ced/` 及 Phase 11 起五项 1.0 终点）。本文件按约定纳入 Git 提交，最新结论置顶，历史轮次完整保留在下方。
+
+## 一、本轮果蝇新增了什么自主能力（优先汇报）
+
+- **冻结被测代码提交号**：`8562b73`（`gitDirty: false`，单标本 MaleCNS v1.0 统一图 **`816` 唯一节点 / `8,542` 有向边**）
+- **独立验收数据提交号**：`79d814d`（`results/audit/phase13_*.json` 共 11 份 JSON）
+- **文档与回应提交号**：见最新 `HEAD`（`git log -1`）
+- **观察室入口与哈希**：
+  - 在线观察室：https://megagimen.github.io/Cyber-Fruitfly/
+  - 本地观察室：http://127.0.0.1:8866/ （已同步 `/home/research/NNN/observe/dist/index.html`，HTTP 200）
+  - [docs/index.html](docs/index.html)：`27be773b2d28`（内嵌 Worker `ed09d9d97b89`，无头 Chromium 验证 `has_canvas=5`、`has_NaN_text=false`、`NO_JS_ERRORS`）
+
+1. **导航与统一图 62 个重叠细胞合并共享状态（`46 EPG + 12 PFL2 + 4 DNa02/DNa03`）**：
+   - 将 `motor/compass.json` 与 `UNIFIED_G` 按 `(bodyId, idx)` 一一对应的全部 62 个共享细胞通过 `b.compass.step` hook 统一拦截与传导（`detachCandidateHooks` 对称清理），在所有上下游投射前强制执行逐 `bodyId` 切除。
+   - 独立脚本 `../audit-2a42ced/wind.mjs` 与 `input.mjs` 复测：三组（`epg`、`speed`、`dn`）按 `bodyId` 全部切断后 **`peakInUnified=0, peakInCompass=0, compassError=0`**，彻底消除此前导航环路漏电。
+2. **睡眠慢环路逐边/逐细胞精确 3-pass 递归计算 + 自然 12 h 昼夜消散觉醒**：
+   - 移除此前先算完整环再按幸存比例缩放的做法，在 `a.sleep.updateRings` 内直接运行精确 3-pass `physiology/sleep.mjs` 递归环，每轮递归均执行逐 `bodyId` 切除。
+   - [phase13_loco_flight_sleep.json](results/audit/phase13_loco_flight_sleep.json)（**`22/22`**）：部分切除 `sleepPartialPerEdgeHeterogeneous` 呈现真实的异质下游分布（`epgMinRatio=0.3058, epgMaxRatio=0.8197, epgRatioSpread=0.5139`）；整夜 12 h 黑暗自然昼夜消散（不手设晨间低压力）下睡眠压力从 **`0.75 → 0.21315`**，黎明复明后自然觉醒行走 **`distMm=90.5511 mm`**（`endWake=1`）。
+3. **同版本连续实时繁殖谱系闭环（零历史 `life.json` 卵、零手动 `emerge()`）**：
+   - [phase13_reproduction_lineage.json](results/audit/phase13_reproduction_lineage.json)（**`9/9`**, `gitHead=8562b73, gitDirty=false`, wall `6453.5 s`）：
+     - 实时读取未预受精处女雄雌初态账本：`maleSpermLeft=4000`，`femaleSpermReceived/Stored/Used/Ovulated/EggsArrayLen` 与 `worldDeposited/BroodLen/Offspring` 全部为 `0`（双亲均运行 `816` 节点统一图）。
+     - `cut.P1` 因果阻断：`peakP1=0, peakSong=0, lockTicks=0`。
+     - 完整组自主求偶锁定并完成交配→射精→受精→产卵：`peakP1=0.99957, peakSong=0.8414, lockedAtSec=0.57 s, spermTransferAtSec=429.05 s, unlockedAtSec=1314.81 s, stored=972, used=1, ovul=1, laidAtSec=3682.6 s`（`worldDeposited=1, worldBroodLen=1`）。
+     - 本轮亲代产出的同一枚卵 `w.brood[0]` 经 5 阶段发育羽化为成虫（`transitions: 69212.7s / 167716.7s / 282432.5s / 494632.3s / 874049.3s`，精确 **`birthTimeSec=877731.891 s`**, `phaseErr=0`），新生 `offspringId=1 (M)` 接入 **`816` 节点**统一图，自主行走 **`23.8338 mm / 30 s`**，通过逐位 SHA-256 存档续跑（`8b691d234ecbb815`）。
+     - **诚实记录**：新生儿初始 30 s 饱足观察窗内 `foodNL=0, waterNL=0, flights=0`，尚需更长窗验证新生后代自主觅食摄入。
+4. **按接触机会分层的无奖区域离开基准与冻结后新留出**：
+   - 新增 [audit/patch_leaving.mjs](audit/patch_leaving.mjs)（`phase13_unseen_manifest` 10 颗全新质数，与全部 203 历史种子零冲突），结果存 [phase13_patch_leaving.json](results/audit/phase13_patch_leaving.json)：
+     - **`central` 分层**（中心起点）：基线 `8/10` 饮水（`neverVisitedLeft=8, prolongedDwell=0, meanL=0.770 s`）vs 新版 `7/10` 饮水（`neverVisitedLeft=8, prolongedDwell=2, meanL=8.669 s, meanWaterNL=117.938`）。
+     - **`nearLeft` 分层**（强接触机会，`neverVisitedLeft=0`）：基线 `2/10` 接触后离开饮水、`8/10` 长期停留（`meanL=47.274 s, footSweet=27.441 s, meanWaterNL=21.692`）vs 新版 **`3/10` 接触后离开饮水、`7/10` 长期停留**（`meanL=39.892 s, footSweet=21.127 s, meanWaterNL=21.378`）。**诚实缺口**：无奖区域长期停留仍未根本解决（新版仍有 `7/10` 在 `nearLeft` 停留），不按单种子调参。
+   - 综合与回归（均 `gitHead=8562b73, gitDirty=false`）：
+     - `npm run test:integrated`：**EXIT 0**（`51/51`, `pool=31.4543, dropSip=2.2179, dropHalf=3.1794, screen=7.1507`）。
+     - [phase13_full.json](results/audit/phase13_full.json)：**`63/63`**（默认 `4119` 饮水 `134.42 nL / 9.71 s`；开发组 `8/10, 134.765 nL`）。
+     - [phase13_checkpoint_verify.json](results/audit/phase13_checkpoint_verify.json)：**`5/5` 逐位一致**；`../audit-b11a2ca/spawn.mjs` 通过（`equal [true],[true,true]`）。
+     - [phase13_reg3d0da75.json](results/audit/phase13_reg3d0da75.json)：**`9/10, 150.588 nL`**（基线 `10/10, 120.393 nL`；仅 `319421` 未饮，`46.0 s`）。
+     - [phase13_holdout.json](results/audit/phase13_holdout.json)（`holdout_integrity` **EXIT 0, `clean: true`**）：新版 **`7/10, 117.938 nL`** vs 基线 **`8/10, 109.625 nL`**（`improved=1, degraded=2, bothDrank=6, bothDry=1`；`3748651` `44.4 s`、`3462619` `38.4 s` 停留左盘附近）。
+
+## 二、后台 `c74bd31` 48 h 基线进度（与 `b11a2ca` 对照，非 `8562b73` 证据）
+
+- **后台作业 `task-2287`**（`nice -n 10`, `--max-old-space-size=256`, `CYBER_CNS_MMAP=1`，隔离目录 `/tmp/cyber-c74bd31-frozen` → `/tmp/cyber-longrun-c74bd31/`，**全程未中断或改动**）：当前已过 **`28.85 h`**（存活，`w=0.672, e=0.522, fNL=134.8, wNL=109.4, fl=0, ev=5`）。
+- 已只读归档里程碑：[6h](results/audit/phase13_c74bd31_survival_6h.json) / [15h](results/audit/phase13_c74bd31_survival_15h.json) / [24h](results/audit/phase13_c74bd31_survival_24h.json)：
+
+| 版本（均非 `8562b73`） | 时刻 | 存活/死因 | `water` | `energy` | `foodNL` | `waterNL` | `sips` | `flights` | `restFrac` | `maxError` |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `b11a2ca`（`2297156`） | `24 h` | 存活 | `0.764` | `0.5937` | `134.207` | `130.876` | `396` | `0` | `0.4831` | `6.90e-10` |
+| `b11a2ca`（`2297156`） | `43.12 h` | 死亡（`vital.cause=water`） | `0.470` | `0.3110` | `134.207` | `130.876` | `396` | `808` | `0.3539` | `7.61e-10` |
+| **`c74bd31`（`task-2287`）** | `6 h` | 存活 | `0.6773` | `0.6345` | `0` | `0` | `0` | `0` | `0.0607` | `3.11e-11` |
+| **`c74bd31`（`task-2287`）** | `15 h` | 存活 | `0.7208` | `0.7069` | `134.849` | `0` | `139` | `0` | `0.3377` | `2.43e-10` |
+| **`c74bd31`（`task-2287`）** | `24 h` | 存活 | `0.7327` | `0.5906` | `134.849` | `109.421` | `359` | `0` | `0.5013` | `7.11e-10` |
+
+## 三、Cyber-Fruitfly 1.0 五项验收终点状态
+
+| 终点 | 状态 | 当前证据与诚实缺口 |
+|---|---|---|
+| **1. 神经自主性** | **进行中** | 62 个导航重叠细胞统一共享状态（`wind/input 0/0/0`），睡眠环精确 3-pass 逐边切除与自然 12 h 昼夜觉醒通过（`63/63` + `22/22`）；剩余 P4 标量门控待替换：`grooming`、`P1`/`songMotor`/`mate`、`ovi`、攻击下游；`nearLeft` 无奖停留仍有 `7/10`。 |
+| **2. 个体生存（≥48 h）** | **后台基线运行中（未通过）** | `c74bd31` 基线 `task-2287` 已至 `28.85 h`（未中断）；**`8562b73` 自身 48 h 正常与剥夺对照尚未执行**。 |
+| **3. 繁殖与后代谱系** | **连续闭环已验证（单代短期）** | `audit/reproduction_lineage.mjs --full` **`9/9`**：未预受精亲代→交配射精 `429.05 s`→产卵 `3682.6 s`→同卵 5 阶段羽化 `877731.891 s`→`816` 节点成虫行走 `23.83 mm` 与逐位存档续跑；新生儿 30 s 内尚未觅食摄入。 |
+| **4. 统一观察室** | **已验证（当前版）** | `docs/index.html`（`27be773b2d28`）通过 `51/51` 预设与无头 Chromium 核验（`has_canvas=5, has_NaN_text=false, NO_JS_ERRORS`），已同步 `http://127.0.0.1:8866/`。 |
+| **5. 可重复交付** | **进行中** | `8562b73` 冻结 → `63/63`、`22/22`、`9/9`、`5/5`、`9/10`、`phase13_holdout 7/10`、`patch_leaving` 与 `holdout_integrity clean: true` 全归档；待 `8562b73` 自身 48 h 与剩余 P4 门控完成后再宣布 1.0。 |
+
+## 四、复现命令与退出码（冻结提交 `8562b73`）
+
+```bash
+export CYBER_CNS_MMAP=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 MALLOC_ARENA_MAX=1
+node --expose-gc ../audit-2a42ced/wind.mjs                                                                                     # EXIT 0 (0/0/0)
+node --expose-gc ../audit-2a42ced/input.mjs                                                                                    # EXIT 0 (0/0/0)
+node --expose-gc ../audit-c74bd31/arrest.mjs noArrest                                                                          # EXIT 0 (b012c91ab367b112)
+node --expose-gc ../audit-c74bd31/test.mjs sleep sleepFlag sleepIds fly flyOA flyVol                                           # EXIT 0
+node --expose-gc ../audit-b11a2ca/spawn.mjs                                                                                    # EXIT 0 (equal [true],[true,true])
+npm run test:integrated                                                                                                        # EXIT 0 (51/51, dropSip 2.2179, dropHalf 3.1794)
+node --expose-gc survival3/report.mjs --complete --check                                                                       # EXIT 0 (42/42)
+node --expose-gc --max-old-space-size=512 audit/loco_flight_sleep.mjs --out results/audit/phase13_loco_flight_sleep.json       # EXIT 0 (22/22)
+node --expose-gc --max-old-space-size=512 audit/checkpoint_verify.mjs --out results/audit/phase13_checkpoint_verify.json       # EXIT 0 (5/5)
+node --expose-gc --max-old-space-size=512 audit/run_all.mjs --out results/audit/phase13_full.json                              # EXIT 0 (63/63)
+node --expose-gc --max-old-space-size=512 audit/holdout.mjs --cohort reg3d0da75 --out results/audit/phase13_reg3d0da75.json    # EXIT 0 (9/10, 150.588 nL)
+node --expose-gc --max-old-space-size=512 audit/holdout.mjs --manifest results/audit/phase13_unseen_manifest.json --out results/audit/phase13_holdout.json # EXIT 0 (7/10, 117.938 nL)
+node audit/holdout_integrity.mjs --manifest results/audit/phase13_unseen_manifest.json --result results/audit/phase13_holdout.json # EXIT 0 (clean=true)
+node --expose-gc --max-old-space-size=512 audit/patch_leaving.mjs --manifest results/audit/phase13_unseen_manifest.json --out results/audit/phase13_patch_leaving.json # EXIT 0
+node --expose-gc --max-old-space-size=512 audit/reproduction_lineage.mjs --full --out results/audit/phase13_reproduction_lineage.json # EXIT 0 (9/9)
+```
+
+---
+
 # Cyber-Fruitfly Phase 12 交付回应（`ping.md`）
 
 > 对应验收要求：[pong.md](pong.md)（第七轮验收 `../audit-c74bd31/` 及 Phase 11 起五项 1.0 终点）。本文件按约定纳入 Git 提交，最新结论置顶，历史轮次完整保留在下方。

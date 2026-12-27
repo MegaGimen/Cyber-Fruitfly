@@ -34,6 +34,8 @@
 
 ## 新版验收补充：独立验收标准与自动化判据
 
+> **Phase 13 更新（冻结代码 `8562b73` · 验收 `79d814d`）**：合并共享 `motor/compass.json` 全部 62 个重叠细胞（`46 EPG + 12 PFL2 + 4 DNa02/DNa03`，`../audit-2a42ced/wind.mjs` 与 `input.mjs` 切断均 `0/0/0`）；将 `a.sleep.updateRings` 改为精确 3-pass 逐 `bodyId` 递归 `physiology/sleep.mjs` 环与自然 12 h 夜间消散觉醒（`audit/loco_flight_sleep.mjs` 扩至 **`22/22`**、`audit/run_all.mjs` -> **`63/63`**）；升级 `audit/reproduction_lineage.mjs --full` 为同版本连续未预受精亲代→射精→产卵→同卵五阶段羽化→816 节点后代步行与存档续跑（**`9/9`**）；新增按接触机会分层的无奖区域离开基准 [audit/patch_leaving.mjs](audit/patch_leaving.mjs)（`central` vs `nearLeft`）。
+
 > **Phase 12 更新（冻结代码 `2a42ced` · 验收 `4342988`）**：彻底移除 `GNG458` 的 `locoDrive.arrest` 人工旁路，由全部图内真实 MaleCNS 口腔/味觉边驱动；统一 `ER5/ExR1/EPG` 逐 `bodyId` 睡眠环与自然唤醒行走；`audit/loco_flight_sleep.mjs` 扩至 **`20/20`**（接入 `audit/run_all.mjs` -> **`61/61`**）；新增 `audit/reproduction_lineage.mjs`（**`6/6`** 分段验证）；`audit/survival_pilot.mjs` 修复 `a.vital.cause`、严格拒绝缺 `compat` 的旧版 v1 存档并加入分时间段遥测。
 
 > **Phase 11 更新（冻结代码 `c74bd31` · 验收 `528c24f`）**：统一单标本 MaleCNS v1.0 局部图扩至 `816` 节点 / `8,542` 边，新增 `audit/loco_flight_sleep.mjs`（**13/13**，已接入 `audit/run_all.mjs` -> **`54/54`**）覆盖 `DNg100` 步行、`GNG588→GNG458→DNg100` 进食停步、`PFL2→LAL073`、`ER5/ExR1/EPG` 睡眠抑制与移除 `b.goal`/`b.food` 捷径后的自主起落复飞；`audit/checkpoint_verify.mjs` 扩至 **5/5**（新增动态 `emerge()` 双蝇与昼夜边界）；`audit/holdout_integrity.mjs` 修复假阳性（负对照 EXIT 1，冻结后新留出 `phase11_holdout.json` **10/10, 171.727 nL**, `clean: true`）。
