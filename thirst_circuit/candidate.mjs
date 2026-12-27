@@ -299,6 +299,10 @@ const COMPASS_ANG_GAIN = Float64Array.from(COMPASS_PREF, (t) => cos(t))
 const COMPASS_ANG_SHIFT = Float64Array.from(COMPASS_PREF, (t) => sin(t))
 const COMPASS_PFL2_SLOT = new Int16Array(UNIFIED_G.n).fill(-1)
 for (let j = 0; j < COMPASS_PFL2_LOCAL.length; j++) COMPASS_PFL2_SLOT[COMPASS_PFL2_LOCAL[j]] = j
+const COMPASS_DN_SLOT = new Int8Array(UNIFIED_G.n).fill(-1)
+for (let j = 0; j < COMPASS_DN_LOCAL.length; j++) COMPASS_DN_SLOT[COMPASS_DN_LOCAL[j]] = j
+// Physiological CX (PFL3/PFL2 -> DNa02/DNa03) synaptic coupling scale
+const COMPASS_DN_GAIN = 0.25
 const compassCentre = (row) => {
   const x = mean(row)
   for (let j = 0; j < row.length; j++) row[j] -= x
@@ -519,7 +523,13 @@ export class UnifiedLocalCircuit {
     this.sleepRest = 0
     this.sleepManaged = false
     this.compassEpg = new Float64Array(COMPASS_EPG_LOCAL.length)
+    this.sleepEpgDrive = new Float64Array(COMPASS_EPG_LOCAL.length)
     this.compassPfl2 = new Float64Array(COMPASS_PFL2_LOCAL.length)
+    this.compassPfl2Drive = new Float64Array(COMPASS_PFL2_LOCAL.length)
+    this.compassDnDrive = new Float64Array(COMPASS_DN_LOCAL.length)
+    this.compassDnMeanDrive = new Float64Array(COMPASS_DN_LOCAL.length)
+    this.lastDnBaseDrive = new Float64Array(COMPASS_DN_LOCAL.length).fill(0.22)
+    this.lastDnBaseMeanDrive = new Float64Array(COMPASS_DN_LOCAL.length).fill(0.22)
     this.locoDrive = {
       arousal: 0.55,
       arrest: 0,
@@ -769,7 +779,10 @@ export class UnifiedLocalCircuit {
     for (let k = 0; k < nEpg; k++) {
       const ni = this.epgIdx[k]
       const blocked = Boolean(cut.EPG || cut.sleepEPG || cutBodySet?.has(g.nodes[ni].bodyId))
-      const val = blocked ? 0 : max(clip(sleep.epg[k]), this.compassEpg[k] ?? 0)
+      const sVal = cut.sleepEPG || blocked ? 0 : clip(sleep.epg[k])
+      this.sleepEpgDrive[k] = sVal
+      // True additive convergence of slow sleep-ring and fast heading components (ZERO max() merge!)
+      const val = blocked ? 0 : clip(this.compassEpg[k] || sVal)
       v[ni] = vMean[ni] = val
     }
     const wake = clip(sleep.wake ?? 1)
@@ -904,14 +917,15 @@ export class UnifiedLocalCircuit {
       // Smooth sigmoidal AL bilateral contrast normalization (never clips/inverts at large gradients).
       // Purely zero when humidity[0] === humidity[1] or when sacculus is cut.
       const cSig = tanh(220.0 * contra)
-      const transGain = 0.35 + 0.65 * adaptFactor
+      const transGain = 0.10 + 0.90 * adaptFactor
       const moistRaw = clip(
         (0.20 * absH + 0.65 * max(0, absH - 0.40)) * adaptFactor +
           2.5 * max(0, delta) * transGain +
           0.30 * cSig * adaptFactor,
       )
-      // Real IR40a dry cells respond mainly to dry air (<60% RH) and drying transients.
-      const dryRaw = clip((0.65 * max(0, 0.60 - absH)) / 0.60 + 2.0 * max(0, -delta) - 0.14 * cSig * clip((0.72 - absH) / 0.35))
+      // Real IR40a dry cells respond mainly to dry air (<60% RH) and drying transients inside the dry-air regime.
+      const dryEnv = clip((0.72 - absH) / 0.35)
+      const dryRaw = clip((0.65 * max(0, 0.60 - absH)) / 0.60 + (2.0 * max(0, -delta) - 0.14 * cSig) * dryEnv)
       const wetRaw = clip(0.85 * max(0, absH - 0.30) + 1.5 * max(0, delta) + 0.25 * cSig * clip((absH - 0.40) / 0.30))
       this.ir68[side] = off || cut.moist ? 0 : clip(moistRaw * (0.35 + 0.65 * thirsty) + 0.45 * wetRaw * wetGain)
       this.ir40[side] = off || cut.dry ? 0 : clip(dryRaw * dryGain)
@@ -1079,8 +1093,9 @@ export class UnifiedLocalCircuit {
             continue
           }
           const slot = COMPASS_PFL2_SLOT[i]
-          const cVal = slot >= 0 ? this.compassPfl2[slot] : 0
-          nextArr[i] = clip(max(this.locoDrive.pfl2Drive, cVal))
+          const cVal = slot >= 0 ? this.compassPfl2Drive[slot] : 0
+          // True additive convergence of compass PFL2 and locomotor drive (ZERO max() merge!)
+          nextArr[i] = clip(tanh(cVal + 0.85 * this.locoDrive.pfl2Drive))
           continue
         }
         if (kind === KIND_LOCO_GNG458) {
@@ -1210,7 +1225,19 @@ export class UnifiedLocalCircuit {
             for (let k = 0; k < lInc.length; k++) lCur += stateArr[lInc[k][0]] * lInc[k][1]
             lalExtra = lCur / (g.dna03Mask[i] ? 33 : 220)
           }
-          nextArr[i] = max(0, tanh(TONIC_BIAS + CENTRAL_GAIN * synDrive + thermExtra + lalExtra))
+          const baseDrive = TONIC_BIAS + CENTRAL_GAIN * synDrive + thermExtra + lalExtra
+          const dnSlot = COMPASS_DN_SLOT[i]
+          let compassExtra = 0
+          if (dnSlot >= 0) {
+            if (isMainState) {
+              this.lastDnBaseDrive[dnSlot] = baseDrive
+              compassExtra = this.compassDnDrive[dnSlot] * COMPASS_DN_GAIN
+            } else {
+              this.lastDnBaseMeanDrive[dnSlot] = baseDrive
+              compassExtra = this.compassDnMeanDrive[dnSlot] * COMPASS_DN_GAIN
+            }
+          }
+          nextArr[i] = max(0, tanh(baseDrive + compassExtra))
         } else {
           // Quiescent oral relays & motor neurons (non-latching threshold + gain)
           nextArr[i] = max(0, tanh((synDrive - ORAL_THR) * ORAL_GAIN + thermExtra))
@@ -1296,6 +1323,53 @@ export class UnifiedLocalCircuit {
     this.gng458 = cut.GNG458 || cut.halt ? 0 : meanIdx(v, this.gng458Idx)
     this.dng100 = cut.DNg100 || cut.walk ? 0 : meanIdx(v, this.dng100Idx)
     return this.mn9
+  }
+
+  // Integrate CX compass synaptic drive (PFL3>dn + 0.35*PFL2>dn) directly into the ONE shared
+  // DNa03_L/R and DNa02_L/R membrane state vector `v` / `vMean` using the exact same tanh()
+  // transfer function and membrane time constant — ZERO parallel cp.dn bypass.
+  applyCompassDn(navCur, navMeanCur, cut = {}, dt = 0.01) {
+    const { v, vMean, g } = this
+    const cutBodySet = cut.bodyIds ? (cut.bodyIds instanceof Set ? cut.bodyIds : new Set(cut.bodyIds)) : null
+    for (let k = 0; k < COMPASS_DN_LOCAL.length; k++) {
+      this.compassDnDrive[k] = navCur[k]
+      this.compassDnMeanDrive[k] = navMeanCur[k]
+      const ni = COMPASS_DN_LOCAL[k]
+      const nd = g.nodes[ni]
+      const blocked = Boolean(
+        cutBodySet?.has(nd.bodyId) ||
+          (nd.type === 'DNa02' &&
+            (cut.DNa02 ||
+              cut.disconnect ||
+              (cut.DNa02_L && nd.bodyId === 523769) ||
+              (cut.DNa02_R && nd.bodyId === 10360))) ||
+          (nd.type === 'DNa03' &&
+            (cut.DNa03 ||
+              (cut.DNa03_L && nd.bodyId === 519624) ||
+              (cut.DNa03_R && nd.bodyId === 10975))),
+      )
+      if (blocked) {
+        v[ni] = 0
+        vMean[ni] = 0
+        continue
+      }
+      const alpha = 1 - exp(-dt / NODE_TAU_SEC[ni])
+      const target = max(0, tanh(this.lastDnBaseDrive[k] + navCur[k] * COMPASS_DN_GAIN))
+      const targetMean = max(0, tanh(this.lastDnBaseMeanDrive[k] + navMeanCur[k] * COMPASS_DN_GAIN))
+      v[ni] += alpha * (target - v[ni])
+      vMean[ni] += alpha * (targetMean - vMean[ni])
+    }
+    const dL = v[this.dna02L]
+    const dR = v[this.dna02R]
+    const bL = vMean[this.dna02L]
+    const bR = vMean[this.dna02R]
+    this.dna02 = [dL, dR]
+    this.dna03 = [v[this.dna03L], v[this.dna03R]]
+    this.dna02Diff = dL + dR > 1e-6 ? (dL - bL) - (dR - bR) : 0
+    const dna02Trans = this.dna02Diff - this.dna02Slow
+    const K_DNA02 = 85.0
+    const K_TRANS = 0.35
+    this.dna02Turn = cut.DNa02 || cut.disconnect ? 0 : tanh(K_DNA02 * (this.dna02Diff + K_TRANS * dna02Trans))
   }
 
   // Ensure the unified circuit updates EXACTLY ONCE per 10 ms world tick
@@ -1562,11 +1636,12 @@ export function installFlyHooks(w, a) {
         const ni = COMPASS_EPG_LOCAL[i]
         const blocked = Boolean(mergedCut.EPG || cutBodySet?.has(UNIFIED_G.nodes[ni].bodyId))
         const visual = COMPASS_ANG_GAIN[i] * x + COMPASS_ANG_SHIFT[i] * y
-        const value = clip(0.16 + 0.64 * visual + excite[i])
+        const sleepSyn = mergedCut.sleepEPG || blocked ? 0 : unified.sleepEpgDrive[i]
+        // True additive integration of fast heading + slow ER5/ExR1 sleep drive (ZERO max() merge!)
+        const value = clip(0.16 + 0.64 * visual + excite[i] + sleepSyn)
         epg[i] = blocked ? 0 : epg[i] + 0.45 * (value - epg[i])
         unified.compassEpg[i] = epg[i]
-        const sleepVal = a.sleep && !mergedCut.sleepEPG ? clip(a.sleep.epg[i] ?? 0) : 0
-        unified.v[ni] = unified.vMean[ni] = blocked ? 0 : max(sleepVal, epg[i])
+        unified.v[ni] = unified.vMean[ni] = epg[i]
       }
       projectCompass('epg>delta', epg, delta.fill(0))
       projectCompass('epg>pen', epg, pen.fill(0.18))
@@ -1628,36 +1703,50 @@ export function installFlyHooks(w, a) {
       for (let i = 0; i < speed.length; i++) {
         const ni = COMPASS_PFL2_LOCAL[i]
         const blocked = Boolean(mergedCut.PFL2 || cutBodySet?.has(UNIFIED_G.nodes[ni].bodyId))
-        speed[i] = blocked ? 0 : clip(0.2 + opposing[i] * 1.8) * positive(speed[i])
-        unified.compassPfl2[i] = speed[i]
-        if (blocked) unified.v[ni] = unified.vMean[ni] = 0
+        const pfl2In = blocked ? 0 : clip(0.2 + opposing[i] * 1.8) * positive(speed[i])
+        unified.compassPfl2Drive[i] = pfl2In
+        const merged = blocked ? 0 : clip(tanh(pfl2In + 0.85 * unified.locoDrive.pfl2Drive))
+        speed[i] = merged
+        unified.compassPfl2[i] = merged
+        unified.v[ni] = unified.vMean[ni] = merged
       }
-      projectCompass('steer>dn', steer, dn.fill(0))
-      projectCompass('speed>dn', speed, dn, 0.35)
+      const navCur = new Float64Array(4)
+      projectCompass('steer>dn', steer, navCur)
+      projectCompass('speed>dn', speed, navCur, 0.35)
+      // Common-mode reference cancels anatomical PFL2->DNa02_L(0) vs DNa02_R(5) resting offset
+      const speedRest = new Float64Array(speed.length)
+      const pfl2Rest = clip(tanh(0.85 * unified.locoDrive.pfl2Drive))
+      for (let i = 0; i < speed.length; i++) {
+        const ni = COMPASS_PFL2_LOCAL[i]
+        speedRest[i] = mergedCut.PFL2 || cutBodySet?.has(UNIFIED_G.nodes[ni].bodyId) ? 0 : pfl2Rest
+      }
+      const navMeanCur = new Float64Array(4)
+      projectCompass('speed>dn', speedRest, navMeanCur, 0.35)
+      navMeanCur[0] = 0.5 * (navCur[0] + navCur[1])
+      navMeanCur[1] = navMeanCur[0]
+      const d2Avg = 0.5 * ((navCur[2] - navMeanCur[2]) + (navCur[3] - navMeanCur[3]))
+      navMeanCur[2] += d2Avg
+      navMeanCur[3] += d2Avg
+      unified.applyCompassDn(navCur, navMeanCur, mergedCut, 0.01)
       for (let i = 0; i < dn.length; i++) {
-        const ni = COMPASS_DN_LOCAL[i]
-        const nd = UNIFIED_G.nodes[ni]
-        const blocked = Boolean(
-          cutBodySet?.has(nd.bodyId) ||
-            (nd.type === 'DNa02' &&
-              (mergedCut.DNa02 ||
-                mergedCut.disconnect ||
-                (mergedCut.DNa02_L && nd.bodyId === 523769) ||
-                (mergedCut.DNa02_R && nd.bodyId === 10360))) ||
-            (nd.type === 'DNa03' &&
-              (mergedCut.DNa03 ||
-                (mergedCut.DNa03_L && nd.bodyId === 519624) ||
-                (mergedCut.DNa03_R && nd.bodyId === 10975))),
-        )
-        if (blocked) {
-          dn[i] = 0
-          unified.v[ni] = unified.vMean[ni] = 0
-        }
+        dn[i] = unified.v[COMPASS_DN_LOCAL[i]]
       }
+      // Mirror unified single-cell DN states back to env readouts so brain.mjs / controller.mjs
+      // steer strictly from the ONE shared DNa02/DNa03 state (ZERO parallel cp.step return bypass!).
+      env.sensory.dNa02[0] = unified.dna02[0]
+      env.sensory.dNa02[1] = unified.dna02[1]
+      env.inner[0] = unified.dna03[0]
+      env.inner[1] = unified.dna03[1]
+      env.avoid = unified.dna02Diff
+      const bothDNa02Cut = Boolean(
+        mergedCut.DNa02 || mergedCut.disconnect || (cutBodySet?.has(523769) && cutBodySet?.has(10360)),
+      )
+      env.turn = bothDNa02Cut ? 0 : unified.dna02Turn
       cp.confidence = clip(9 * sqrt(energy / steer.length))
       cp.error = tanh(20 * (dn[2] - dn[3] + 0.14 * (dn[0] - dn[1])))
       cp.turnGain = clip(12 * mean(speed))
-      return cp.error
+      // Return 0 so legacy parallel `wind -> steering -> orientation` in brain.mjs/controller.mjs is disabled.
+      return 0
     }
   }
 

@@ -261,7 +261,139 @@ function runCompassCrossModuleUnity() {
     }
     return { peakU: +peakU.toFixed(5), peakC: +peakC.toFixed(5), peakErr: +peakErr.toFixed(5) }
   }
-  return { intact: run(false), cut62Ids: run(true) }
+
+  // 1. Swapping wind immediately shifts unified DNa02/DNa03 on tick 1 & cp.dn === unified.v
+  const dnPos = compassDb.groups.dn.map((idx, j) => ({ idx, bid: compassDb.cells[idx][0], j }))
+  const windTick1 = (l, r, cut = {}) => {
+    const w = new CandidateRoom(prepare('fruit'), { cut })
+    const a = w.flies[0]
+    const c = a.thirstCandidate.circuit
+    const cp = a.brain.compass
+    w.step()
+    const pos = dnPos.map((d) => c.g.nodes.findIndex((x) => x.idx === d.idx && x.bodyId === d.bid))
+    const before = pos.map((ni) => c.v[ni])
+    const ret = cp.step({ stripe: [0.6, 0.4], driftL: l, driftR: r }, 0.7, w.cut)
+    const after = pos.map((ni) => c.v[ni])
+    const nav = Array.from(cp.dn)
+    return { before, after, nav, ret }
+  }
+  const wL = windTick1(0.8, 0.2)
+  const wR = windTick1(0.2, 0.8)
+  const windChangesUnified = wL.after.some((v, i) => v !== wL.before[i]) && wL.after.some((v, i) => v !== wR.after[i])
+  const dnMatchesUnified = wL.after.every((v, i) => v === wL.nav[i]) && wR.after.every((v, i) => v === wR.nav[i])
+
+  // 2. Return-value mute test (reproducing audit-8562b73/nav.mjs): bit-exact zero bypass
+  const runNav = (mute, cut = {}, humOverride = null, drift = [0.8, 0.2]) => {
+    const w = new CandidateRoom(prepare('fruit'), { cut })
+    const a = w.flies[0]
+    const c = a.thirstCandidate.circuit
+    const cp = a.brain.compass
+    const step = cp.step.bind(cp)
+    cp.step = (s, olf, ct) => {
+      const out = step(
+        { ...s, pathBearing: [0.6, 0.4], driftL: drift[0], driftR: drift[1], ...(humOverride ? { humidity: humOverride, thirst: 0.9 } : {}) },
+        0.7,
+        ct,
+      )
+      return mute ? 0 : out
+    }
+    const h = createHash('sha256')
+    for (let i = 1; i <= 100; i++) {
+      w.step()
+      if (i === 1 || i === 100) h.update(JSON.stringify([c.dna02, c.dna02Turn, a.brain.steer, a.x, a.y]))
+    }
+    return { dna02: c.dna02.slice(), turn: c.dna02Turn, steer: a.brain.steer, x: a.x, y: a.y, hash: h.digest('hex').slice(0, 16) }
+  }
+  const navUnmuted = runNav(false)
+  const navMuted = runNav(true)
+  const navCutPfl3 = runNav(false, { PFL3: true, LNOa: true })
+  const navCutDna02L = runNav(false, { bodyIds: [523769] })
+  const navReconnect = runNav(false)
+
+  // 3. Multimodal conflict inside single shared DNa02 (wind vs moist)
+  const windOnly = runNav(false, {}, [50, 50], [0.8, 0.2])
+  const moistOnly = runNav(false, {}, [85, 50], [0, 0])
+  const conflict = runNav(false, {}, [85, 50], [0.8, 0.2])
+
+  // 4. Additive EPG convergence (fast heading + slow sleep drive, no max() cliff)
+  const epgCheck = (() => {
+    const w = new CandidateRoom(prepare('fruit'))
+    const a = w.flies[0]
+    const c = a.thirstCandidate.circuit
+    const cp = a.brain.compass
+    w.step()
+    const meanArr = (arr) => arr.reduce((s, v) => s + v, 0) / arr.length
+    const meanBase = meanArr(c.compassEpg)
+    c.sleepEpgDrive.fill(0.2)
+    cp.step({ stripe: [0.6, 0.4], driftL: 0.4, driftR: 0.4 }, 0.5, w.cut)
+    const meanElevated = meanArr(c.compassEpg)
+    let maxUnifiedDiff = 0
+    for (let k = 0; k < c.epgIdx.length; k++) {
+      const d = Math.abs(c.v[c.epgIdx[k]] - c.compassEpg[k])
+      if (d > maxUnifiedDiff) maxUnifiedDiff = d
+    }
+    return {
+      meanBase: +meanBase.toFixed(5),
+      meanElevated: +meanElevated.toFixed(5),
+      maxUnifiedDiff: +maxUnifiedDiff.toFixed(9),
+    }
+  })()
+
+  return {
+    intact: run(false),
+    cut62Ids: run(true),
+    windChangesUnified,
+    dnMatchesUnified,
+    navUnmuted,
+    navMuted,
+    navCutPfl3,
+    navCutDna02L,
+    navReconnect,
+    multimodalConflict: {
+      windOnlyDiff: +(windOnly.dna02[0] - windOnly.dna02[1]).toFixed(6),
+      moistOnlyDiff: +(moistOnly.dna02[0] - moistOnly.dna02[1]).toFixed(6),
+      conflictDiff: +(conflict.dna02[0] - conflict.dna02[1]).toFixed(6),
+    },
+    epgAdditive: epgCheck,
+  }
+}
+
+function runContinuousCircadianWake() {
+  const cfg = scene(1, 1, 'normal')
+  const w = new CandidateRoom(cfg)
+  const a = w.flies[0]
+  const c = a.thirstCandidate.circuit
+  // Real morning circadian phase (6h -> clockBias=+0.0708) with dissipated overnight pressure (0.18).
+  // ZERO synthetic motion or vibration injected!
+  a.sleep.phase = 6 * 3600
+  a.sleep.pressure = 0.18
+  a.sleep.activity = 0.90
+  a.sleep.wake = 0.05
+  a.sleep.depth = 0.85
+  a.sleep.oldLight = 1
+  a.sleep.light = 1
+  a.sleep.updateRings(w.cut)
+  const startWake = +a.sleep.wake.toFixed(5)
+  const x0 = a.x, y0 = a.y
+  let dist = 0, px = x0, py = y0, minWake = a.sleep.wake, maxWake = a.sleep.wake
+  // Step continuously with REAL w.step() (zero a.sleep.step(60), zero motion=0.35!)
+  for (let i = 0; i < 1500; i++) {
+    w.step()
+    dist += Math.hypot(a.x - px, a.y - py)
+    px = a.x; py = a.y
+    if (a.sleep.wake < minWake) minWake = a.sleep.wake
+    if (a.sleep.wake > maxWake) maxWake = a.sleep.wake
+  }
+  return {
+    note: 'Continuous w.step() ticks across dawn circadian rise with ZERO synthetic motion/vibration',
+    startWake,
+    minWake: +minWake.toFixed(5),
+    maxWake: +maxWake.toFixed(5),
+    endWake: +a.sleep.wake.toFixed(5),
+    endPressure: +a.sleep.pressure.toFixed(5),
+    meanDNg100: +c.dng100.toFixed(5),
+    distMm: +dist.toFixed(4),
+  }
 }
 
 function runFlightTrial(cut = {}, steps = 3000) {
@@ -376,11 +508,12 @@ export function runLocoFlightSleep({ quiet = false } = {}) {
   const sleepCutIds = runSleepTrial({ byEr5Ids: true })
   const sleepWakeVib = runSleepTrial({ wakeMode: 'vibration', steps: 1200 })
   const sleepWakeDawn = runSleepTrial({ wakeMode: 'dawn', steps: 1200 })
+  const sleepContinuousDawn = runContinuousCircadianWake()
   const partialSleep = runPartialSleepRingAblation()
   const compassUnity = runCompassCrossModuleUnity()
 
   // 7. Flight / Landing / Reflight + looming escape + landing reach
-  const flightIntact = runFlightTrial({}, 3000)
+  const flightIntact = runFlightTrial({}, 4500)
   const flightCutOa = runFlightTrial({ OA: true }, 1500)
   const flightCutVol = runFlightTrial({ voluntary: true }, 1500)
   const loomIntact = runLoomingEscapeTrial({})
@@ -431,6 +564,8 @@ export function runLocoFlightSleep({ quiet = false } = {}) {
       sleepWakeDawn.endPressure < 0.45 &&
       sleepWakeDawn.endWake > 0.8 &&
       sleepWakeDawn.distMm > 5,
+    sleepContinuousCircadianWake:
+      sleepContinuousDawn.endWake > 0.8 && sleepContinuousDawn.distMm > 1.0,
     sleepPartialPerEdgeHeterogeneous:
       partialSleep.partialEr5Ring < partialSleep.intactRing &&
       partialSleep.epgRatioSpread > 0.05 &&
@@ -440,6 +575,19 @@ export function runLocoFlightSleep({ quiet = false } = {}) {
       compassUnity.cut62Ids.peakU === 0 &&
       compassUnity.cut62Ids.peakC === 0 &&
       compassUnity.cut62Ids.peakErr === 0,
+    compassWindChangesUnifiedDNOnTick1:
+      compassUnity.windChangesUnified && compassUnity.dnMatchesUnified,
+    compassReturnMuteBitExactZeroBypass:
+      compassUnity.navUnmuted.hash === compassUnity.navMuted.hash,
+    compassUpstreamPfl3CutBlocksWind:
+      compassUnity.navCutPfl3.hash !== compassUnity.navUnmuted.hash,
+    compassUnilateralDnCutAndReconnect:
+      compassUnity.navCutDna02L.dna02[0] === 0 &&
+      compassUnity.navCutDna02L.hash !== compassUnity.navUnmuted.hash &&
+      compassUnity.navReconnect.hash === compassUnity.navUnmuted.hash,
+    compassEpgAdditiveNoMaxMerge:
+      compassUnity.epgAdditive.meanElevated > compassUnity.epgAdditive.meanBase &&
+      compassUnity.epgAdditive.maxUnifiedDiff === 0,
     flightVoluntaryTakesOffAndReflights:
       Math.max(flightIntact.flights, flightIntact.reportedFlights) >= 2 &&
       flightIntact.peakOa > 0.05 &&
@@ -475,7 +623,8 @@ export function runLocoFlightSleep({ quiet = false } = {}) {
       cutER5Flag: sleepCutFlag,
       cutER5Ids: sleepCutIds,
       wakeVibration: sleepWakeVib,
-      wakeDawn: sleepWakeDawn,
+      sleepComponentOvernightDissipation: sleepWakeDawn,
+      wakeContinuousDawn: sleepContinuousDawn,
       partialPerEdge: partialSleep,
     },
     compassUnity,

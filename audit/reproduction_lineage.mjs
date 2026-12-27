@@ -14,9 +14,9 @@
 // 4. Causal lesion control (cut.P1) on the virgin pair (6 s) proving courtship & lock drop to 0.
 import '../unified/native_node.mjs'
 import { createHash } from 'node:crypto'
-import { execSync } from 'node:child_process'
-import { mkdirSync, writeFileSync } from 'node:fs'
-import { dirname, resolve } from 'node:path'
+import { execFileSync, execSync } from 'node:child_process'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { CandidateRoom, UNIFIED_G } from '../thirst_circuit/candidate.mjs'
 import { saveCandidate, restoreCandidate } from '../thirst_circuit/checkpoint.mjs'
@@ -62,12 +62,15 @@ function runLesionControlP1(steps = 600) {
   return { initialLedgers, peakP1: +peakP1.toFixed(5), peakSong: +peakSong.toFixed(5), lockTicks }
 }
 
-function runFullLineage({ maxSimSec = 7200, quiet = false } = {}) {
+function runFullLineage({ maxSimSec = 7200, maxOffspringSec = 600, artifactDir = null, quiet = false } = {}) {
   const w = new CandidateRoom(setup('orchard'))
   const initialLedgers = readLedgers(w)
   const m = w.flies.find((f) => f.sex === 'M')
   const f = w.flies.find((f) => f.sex === 'F')
   const link = w.links[0]
+  const lineageId = `phase14-lin-${Date.now()}`
+  const fatherGlobalId = `${lineageId}:P0-M-${m.id}`
+  const motherGlobalId = `${lineageId}:P0-F-${f.id}`
 
   let peakP1 = 0,
     peakSong = 0,
@@ -108,7 +111,12 @@ function runFullLineage({ maxSimSec = 7200, quiet = false } = {}) {
 
   const postLayLedgers = readLedgers(w)
   const eggRecord = w.brood[0] ? structuredClone(w.brood[0]) : null
+  const eggUuid = eggRecord ? `${lineageId}:EGG-0-from-${f.id}@${laidAtSec}` : null
   const parentSummary = {
+    lineageId,
+    fatherGlobalId,
+    motherGlobalId,
+    eggUuid,
     initialLedgers,
     postLayLedgers,
     maleCircuitNodes: m.thirstCandidate?.circuit?.g?.n ?? 0,
@@ -146,13 +154,29 @@ function runFullLineage({ maxSimSec = 7200, quiet = false } = {}) {
   // Record birthTimeSec ON THE EXACT ECLOSION TICK BEFORE stepping the offspring!
   const birthTimeSec = +n.t.toFixed(3)
   const child = n.flies[0]
+  const offspringGlobalId = `${lineageId}:F1-${child.sex}-${child.id}@${birthTimeSec}`
   const phaseErr = +Math.abs(child.sleep.phase - (n.t % day)).toFixed(9)
+  const e0 = child.e
+  const w0 = child.thermal.water
   const x0 = child.x,
     y0 = child.y
-  for (let j = 0; j < 3000; j++) n.step()
-  const dist30sMm = +Math.hypot(child.x - x0, child.y - y0).toFixed(4)
 
-  const tag = 'phase13-same-version-lineage'
+  // Save t=0 offspring checkpoint BEFORE stepping, for true cross-process resume verification!
+  const tag = 'phase14-same-version-lineage'
+  const t0Bytes = saveCandidate({ w: n }, tag)
+  const t0Sha256 = createHash('sha256').update(t0Bytes).digest('hex')
+  let eggFile = null, eggSha256 = null, t0File = null, endFile = null, endSha256 = null
+  if (artifactDir) {
+    mkdirSync(artifactDir, { recursive: true })
+    eggFile = join(artifactDir, 'egg.json')
+    const eggJson = JSON.stringify({ lineageId, fatherGlobalId, motherGlobalId, eggUuid, laidAtSec, eggRecord }, null, 2) + '\n'
+    writeFileSync(eggFile, eggJson)
+    eggSha256 = createHash('sha256').update(eggJson).digest('hex')
+    t0File = join(artifactDir, 'offspring_t0.v8.gz')
+    writeFileSync(t0File, t0Bytes)
+  }
+
+  // Real cross-process resume check (child Node process loads offspring_t0.v8.gz from disk)
   const hashOf = (room, steps) => {
     const h = createHash('sha256')
     for (let i = 0; i < steps; i++) {
@@ -163,13 +187,79 @@ function runFullLineage({ maxSimSec = 7200, quiet = false } = {}) {
     }
     return h.digest('hex').slice(0, 16)
   }
-  const bytes = saveCandidate({ w: n }, tag)
-  const restored = restoreCandidate(bytes, factory, tag).w
   const refHash = hashOf(n, 100)
-  const resHash = hashOf(restored, 100)
+  const crossProcScript = `
+    import { readFileSync } from 'node:fs'
+    import { createHash } from 'node:crypto'
+    import './unified/native_node.mjs'
+    import { CandidateRoom } from './thirst_circuit/candidate.mjs'
+    import { restoreCandidate } from './thirst_circuit/checkpoint.mjs'
+    import { setup } from './unified/scenes.mjs'
+    const bytes = readFileSync(process.argv[1])
+    const factory = () => ({ w: new CandidateRoom({ ...setup('nursery'), seed: 340171, brood: [] }) })
+    const room = restoreCandidate(bytes, factory, process.argv[2]).w
+    const h = createHash('sha256')
+    for (let i = 0; i < 100; i++) {
+      room.step()
+      const a = room.flies[0]
+      const c = a.thirstCandidate.circuit
+      h.update(JSON.stringify([room.ms, a.x, a.y, a.z, a.yaw, a.e, a.thermal.water, c.dng100, c.gng458, c.mn9]))
+    }
+    process.stdout.write(h.digest('hex').slice(0, 16))
+  `
+  const crossProcInput = t0File ?? (() => {
+    const tmpDir = '/tmp/cyber-phase14-lineage-tmp'
+    mkdirSync(tmpDir, { recursive: true })
+    const p = join(tmpDir, 'offspring_t0.v8.gz')
+    writeFileSync(p, t0Bytes)
+    return p
+  })()
+  const crossProcHash = execFileSync(process.execPath, ['--input-type=module', '-e', crossProcScript, crossProcInput, tag], {
+    cwd: resolve(dirname(fileURLToPath(import.meta.url)), '..'),
+    encoding: 'utf8',
+    env: { ...process.env, CYBER_CNS_MMAP: '1' },
+  }).trim()
+
+  // Continue observing the SAME living offspring up to maxOffspringSec (already stepped 1 s = 100 ticks above)
+  const targetTicks = Math.max(3000, Math.round(maxOffspringSec * 100))
+  let distMm = 0, px = x0, py = y0, firstIntakeSec = null, dist30sMm = 0
+  let curTick = 100
+  distMm += Math.hypot(child.x - px, child.y - py)
+  px = child.x; py = child.y
+  for (; curTick < targetTicks; curTick++) {
+    n.step()
+    distMm += Math.hypot(child.x - px, child.y - py)
+    px = child.x; py = child.y
+    if (curTick === 2999) dist30sMm = +Math.hypot(child.x - x0, child.y - y0).toFixed(4)
+    if (firstIntakeSec === null && (child.stats.foodNL + child.stats.waterNL) > 0.1) {
+      firstIntakeSec = +(n.t - birthTimeSec).toFixed(2)
+    }
+    if ((child.stats.foodNL + child.stats.waterNL) > 0.5 && curTick >= 3000) break
+  }
+  // Read ALL final metrics BEFORE any extra hash steps!
+  const offspringObservedSec = +((curTick + 1) * 0.01).toFixed(2)
+  const foodNL = +child.stats.foodNL.toFixed(4)
+  const waterNL = +child.stats.waterNL.toFixed(4)
+  const eEnd = +child.e.toFixed(6)
+  const wEnd = +child.thermal.water.toFixed(6)
+  const cropEnd = +(child.digest?.crop ?? 0).toFixed(6)
+  const storedEnd = +(child.digest?.stored ?? 0).toFixed(6)
+  const flights = child.thorax?.air?.total ?? 0
+  const alive = child.alive
+  if (artifactDir) {
+    const endBytes = saveCandidate({ w: n }, tag)
+    endFile = join(artifactDir, 'offspring_end.v8.gz')
+    writeFileSync(endFile, endBytes)
+    endSha256 = createHash('sha256').update(endBytes).digest('hex')
+  }
 
   const offspringEclosion = {
     provenance: 'SAME-RUN parent egg w.brood[0] (ZERO historical life.json, ZERO manual emerge())',
+    lineageId,
+    fatherGlobalId,
+    motherGlobalId,
+    eggUuid,
+    offspringGlobalId,
     motherId: eggRecord.mother,
     laidAtSec,
     transitions: egg.history,
@@ -179,22 +269,33 @@ function runFullLineage({ maxSimSec = 7200, quiet = false } = {}) {
     offspringSex: child.sex,
     offspringCircuitNodes: child.thirstCandidate?.circuit?.g?.n ?? 0,
     matchesUnifiedNodeCount: child.thirstCandidate?.circuit?.g?.n === UNIFIED_G.n,
+    offspringObservedSec,
     dist30sMm,
-    foodNL: +child.stats.foodNL.toFixed(4),
-    waterNL: +child.stats.waterNL.toFixed(4),
-    flights: child.thorax?.air?.total ?? 0,
-    alive: child.alive,
-    ckptBytes: bytes.length,
+    distMm: +distMm.toFixed(4),
+    e0: +e0.toFixed(6),
+    eEnd,
+    w0: +w0.toFixed(6),
+    wEnd,
+    cropEnd,
+    storedEnd,
+    firstIntakeSec,
+    foodNL,
+    waterNL,
+    flights,
+    alive,
+    artifacts: { eggFile, eggSha256, t0File, t0Sha256, endFile, endSha256 },
+    ckptBytes: t0Bytes.length,
     refHash,
-    resHash,
-    ckptBitExact: refHash === resHash,
+    resHash: crossProcHash,
+    crossProcessResume: true,
+    ckptBitExact: refHash === crossProcHash,
   }
   return { parentSummary, offspringEclosion }
 }
 
-export function runReproductionLineage({ full = true, maxSimSec = 7200, quiet = false } = {}) {
+export function runReproductionLineage({ full = true, maxSimSec = 7200, maxOffspringSec = 600, artifactDir = null, quiet = false } = {}) {
   const cutP1 = runLesionControlP1(600)
-  const lineage = runFullLineage({ maxSimSec: full ? maxSimSec : 6, quiet })
+  const lineage = runFullLineage({ maxSimSec: full ? maxSimSec : 6, maxOffspringSec, artifactDir, quiet })
   const p = lineage.parentSummary
   const o = lineage.offspringEclosion
   const checks = {
@@ -241,6 +342,10 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const fast = args.includes('--fast')
   const outIdx = args.indexOf('--out')
   const outPath = outIdx >= 0 ? args[outIdx + 1] : null
+  const artIdx = args.indexOf('--artifact-dir')
+  const artifactDir = artIdx >= 0 ? args[artIdx + 1] : null
+  const offIdx = args.indexOf('--offspring-sec')
+  const maxOffspringSec = offIdx >= 0 ? Number(args[offIdx + 1]) : 600
   let gitHead = 'unknown'
   let gitDirty = null
   try {
@@ -250,7 +355,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
         encoding: 'utf8',
       }).trim().length > 0
   } catch {}
-  const res = runReproductionLineage({ full: !fast })
+  const res = runReproductionLineage({ full: !fast, maxOffspringSec, artifactDir })
   if (outPath) {
     mkdirSync(dirname(outPath), { recursive: true })
     writeFileSync(

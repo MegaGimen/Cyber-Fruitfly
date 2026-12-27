@@ -28,49 +28,111 @@ function runStratumTrial(Room, seed, stratum, steps = 6000) {
   const w = new Room(cfg)
   const a = w.flies[0]
   const leftDish = w.food.reduce((d1, d2) => (d1.x < d2.x ? d1 : d2))
+  const waterDish = w.food.find((d) => d.water) ?? w.food.reduce((d1, d2) => (d1.x > d2.x ? d1 : d2))
+  const onDish = (dish, x, y, pad = 0) => (x - dish.x) ** 2 + (y - dish.y) ** 2 <= (dish.r + pad) ** 2
+  const anyFootOnDish = (dish) => {
+    const co = Math.cos(a.yaw), si = Math.sin(a.yaw)
+    const legs = [[0.55, 0.35], [0.55, -0.35], [0, 0.5], [0, -0.5], [-0.55, 0.35], [-0.55, -0.35]]
+    for (let k = 0; k < 6; k++) {
+      const fx = a.x + co * legs[k][0] - si * legs[k][1]
+      const fy = a.y + si * legs[k][0] + co * legs[k][1]
+      if (onDish(dish, fx, fy, 0.0)) return true
+    }
+    return false
+  }
   let leftDwellTicks = 0
-  let footSweetTicks = 0
-  let lipSweetTicks = 0
-  let visitedLeft = false
-  let leftAfterContact = false
-  let wasNear = false
+  let leftFootTouchTicks = 0
+  let leftLipTouchTicks = 0
+  let waterTouchTicks = 0
+  let firstLeftApproachSec = null
+  let firstLeftFootTouchSec = null
+  let firstLeftLipTouchSec = null
+  let firstLeftLeaveAfterTouchSec = null
+  let firstWaterTouchSec = null
+  let firstWaterDrinkSec = null
+  let leftRevisitCount = 0
+  let prevWaterNL = a.stats.waterNL
+  let prevFoodNL = a.stats.foodNL
+  let leftFoodIntakeNL = 0
+  let leftWaterIntakeNL = 0
+  let wasNearLeft = false
   for (let i = 0; i < steps; i++) {
     w.step()
-    const dLeft = Math.hypot(a.x - leftDish.x, a.y - leftDish.y) - (leftDish.r ?? 0)
-    const isNear = dLeft <= 3.5
-    if (isNear) {
+    const tSec = +(w.t).toFixed(2)
+    const nearLeft = onDish(leftDish, a.x, a.y, 3.5)
+    if (nearLeft) {
       leftDwellTicks++
-      visitedLeft = true
-    } else if (wasNear && visitedLeft) {
-      leftAfterContact = true
+      if (firstLeftApproachSec === null) firstLeftApproachSec = tSec
+      if (!wasNearLeft && firstLeftFootTouchSec !== null && firstLeftLeaveAfterTouchSec !== null) leftRevisitCount++
+    } else if (wasNearLeft && firstLeftFootTouchSec !== null && firstLeftLeaveAfterTouchSec === null) {
+      firstLeftLeaveAfterTouchSec = tSec
     }
-    wasNear = isNear
+    wasNearLeft = nearLeft
+
+    const leftFoot = anyFootOnDish(leftDish)
     const tars = a.stimulus.tarsal
-    if (tars && Math.max(tars[0], tars[1], tars[2], tars[3], tars[4], tars[5]) > 0.05) footSweetTicks++
-    if ((a.stimulus.sweet ?? 0) > 0.05) lipSweetTicks++
+    const hasTarsalSweet = Boolean(tars && Math.max(tars[0], tars[1], tars[2], tars[3], tars[4], tars[5]) > 0.05)
+    if (leftFoot && hasTarsalSweet) {
+      leftFootTouchTicks++
+      if (firstLeftFootTouchSec === null) firstLeftFootTouchSec = tSec
+    }
+    if (onDish(leftDish, a.x, a.y, 1.0) && (a.stimulus.sweet ?? 0) > 0.05) {
+      leftLipTouchTicks++
+      if (firstLeftLipTouchSec === null) firstLeftLipTouchSec = tSec
+    }
+    const dFood = a.stats.foodNL - prevFoodNL
+    const dWater = a.stats.waterNL - prevWaterNL
+    if (dFood > 0 && onDish(leftDish, a.x, a.y, 1.5)) leftFoodIntakeNL += dFood
+    if (dWater > 0) {
+      if (onDish(leftDish, a.x, a.y, 1.5)) leftWaterIntakeNL += dWater
+      if (firstWaterDrinkSec === null && onDish(waterDish, a.x, a.y, 1.5)) firstWaterDrinkSec = tSec
+    }
+    if (anyFootOnDish(waterDish)) {
+      waterTouchTicks++
+      if (firstWaterTouchSec === null) firstWaterTouchSec = tSec
+    }
+    prevFoodNL = a.stats.foodNL
+    prevWaterNL = a.stats.waterNL
   }
   const leftDwellS = +(leftDwellTicks * 0.01).toFixed(2)
-  const footSweetS = +(footSweetTicks * 0.01).toFixed(2)
+  const leftFootTouchS = +(leftFootTouchTicks * 0.01).toFixed(2)
   const waterNL = +a.stats.waterNL.toFixed(3)
   const drank = waterNL > 0.1
-  let outcome = 'neverVisitedLeft'
-  if (visitedLeft) {
-    if (leftDwellS >= 25 && !drank) outcome = 'prolongedDwell'
-    else if (leftAfterContact && drank) outcome = 'contactedAndLeftToDrink'
-    else if (leftAfterContact && !drank) outcome = 'contactedAndLeftDry'
-    else if (drank) outcome = 'visitedAndDrank'
-    else outcome = 'visitedDry'
+  const prolongedDwell = leftDwellS >= 25
+  const orderedLeaveAndDrink =
+    firstLeftFootTouchSec !== null &&
+    firstLeftLeaveAfterTouchSec !== null &&
+    firstWaterDrinkSec !== null &&
+    firstLeftFootTouchSec < firstLeftLeaveAfterTouchSec &&
+    firstLeftLeaveAfterTouchSec < firstWaterDrinkSec
+  let outcome = 'neverTouchedLeft'
+  if (firstLeftFootTouchSec !== null) {
+    if (orderedLeaveAndDrink) outcome = 'touchedLeft_left_thenDrankWater'
+    else if (firstLeftLeaveAfterTouchSec !== null) outcome = 'touchedLeft_left_noDrink'
+    else outcome = 'touchedLeft_neverLeft'
   }
   return {
     seed,
     stratum,
-    visitedLeft,
+    visitedLeft: firstLeftApproachSec !== null,
+    firstLeftApproachSec,
+    firstLeftFootTouchSec,
+    firstLeftLipTouchSec,
+    firstLeftLeaveAfterTouchSec,
+    leftRevisitCount,
     leftDwellS,
-    footSweetS,
-    lipSweetS: +(lipSweetTicks * 0.01).toFixed(2),
+    leftFootTouchS,
+    leftLipTouchS: +(leftLipTouchTicks * 0.01).toFixed(2),
+    leftFoodIntakeNL: +leftFoodIntakeNL.toFixed(3),
+    leftWaterIntakeNL: +leftWaterIntakeNL.toFixed(3),
+    firstWaterTouchSec,
+    firstWaterDrinkSec,
+    waterTouchS: +(waterTouchTicks * 0.01).toFixed(2),
     waterNL,
     foodNL: +a.stats.foodNL.toFixed(3),
     drank,
+    prolongedDwell,
+    orderedLeaveAndDrink,
     outcome,
   }
 }
@@ -81,12 +143,13 @@ function summarize(rows) {
   return {
     n: rows.length,
     drankCount: rows.filter((r) => r.drank).length,
-    neverVisitedLeft: count('neverVisitedLeft'),
-    contactedAndLeftToDrink: count('contactedAndLeftToDrink'),
-    contactedAndLeftDry: count('contactedAndLeftDry'),
-    prolongedDwell: count('prolongedDwell'),
+    neverTouchedLeftCount: count('neverTouchedLeft'),
+    orderedLeaveAndDrinkCount: count('touchedLeft_left_thenDrankWater'),
+    touchedLeftAndLeftNoDrinkCount: count('touchedLeft_left_noDrink'),
+    touchedLeftNeverLeftCount: count('touchedLeft_neverLeft'),
+    prolongedDwellCount: rows.filter((r) => r.prolongedDwell).length,
     meanLeftDwellS: mean((r) => r.leftDwellS),
-    meanFootSweetS: mean((r) => r.footSweetS),
+    meanLeftFootTouchS: mean((r) => r.leftFootTouchS),
     meanWaterNL: mean((r) => r.waterNL),
   }
 }
@@ -103,7 +166,7 @@ export function runPatchLeaving(seeds, { quiet = false } = {}) {
       newRows.push(n)
       if (!quiet) {
         console.log(
-          `[patch_leaving] ${stratum.padEnd(8)} seed=${seed} old(w=${o.waterNL.toFixed(1)},L=${o.leftDwellS.toFixed(1)}s,ft=${o.footSweetS.toFixed(1)}s,${o.outcome}) new(w=${n.waterNL.toFixed(1)},L=${n.leftDwellS.toFixed(1)}s,ft=${n.footSweetS.toFixed(1)}s,${n.outcome})`,
+          `[patch_leaving] ${stratum.padEnd(8)} seed=${seed} old(w=${o.waterNL.toFixed(1)},L=${o.leftDwellS.toFixed(1)}s,ft=${o.leftFootTouchS.toFixed(1)}s,pDwell=${o.prolongedDwell},${o.outcome}) new(w=${n.waterNL.toFixed(1)},L=${n.leftDwellS.toFixed(1)}s,ft=${n.leftFootTouchS.toFixed(1)}s,pDwell=${n.prolongedDwell},${n.outcome})`,
         )
       }
       globalThis.gc?.()
