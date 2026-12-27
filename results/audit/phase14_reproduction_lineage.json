@@ -1,0 +1,149 @@
+{
+  "gitHead": "524c0f7",
+  "gitDirty": false,
+  "timestamp": "2026-12-27T19:26:23.969Z",
+  "mode": "full_continuous_lineage",
+  "cutP1": {
+    "initialLedgers": {
+      "t": 0,
+      "maleId": 1,
+      "femaleId": 2,
+      "maleSpermLeft": 4000,
+      "femaleSpermReceived": 0,
+      "femaleSpermStored": 0,
+      "femaleSpermUsed": 0,
+      "femaleOvulated": 0,
+      "femaleEggsArrayLen": 0,
+      "worldDeposited": 0,
+      "worldBroodLen": 0,
+      "worldOffspring": 0
+    },
+    "peakP1": 0,
+    "peakSong": 0,
+    "lockTicks": 0
+  },
+  "parentSummary": {
+    "lineageId": "phase14-lin-1798392910533",
+    "fatherGlobalId": "phase14-lin-1798392910533:P0-M-1",
+    "motherGlobalId": "phase14-lin-1798392910533:P0-F-2",
+    "eggUuid": "phase14-lin-1798392910533:EGG-0-from-2@3682.61",
+    "initialLedgers": {
+      "t": 0,
+      "maleId": 1,
+      "femaleId": 2,
+      "maleSpermLeft": 4000,
+      "femaleSpermReceived": 0,
+      "femaleSpermStored": 0,
+      "femaleSpermUsed": 0,
+      "femaleOvulated": 0,
+      "femaleEggsArrayLen": 0,
+      "worldDeposited": 0,
+      "worldBroodLen": 0,
+      "worldOffspring": 0
+    },
+    "postLayLedgers": {
+      "t": 3682.61,
+      "maleId": 1,
+      "femaleId": 2,
+      "maleSpermLeft": 0,
+      "femaleSpermReceived": 4000,
+      "femaleSpermStored": 972,
+      "femaleSpermUsed": 1,
+      "femaleOvulated": 1,
+      "femaleEggsArrayLen": 1,
+      "worldDeposited": 1,
+      "worldBroodLen": 1,
+      "worldOffspring": 0
+    },
+    "maleCircuitNodes": 816,
+    "femaleCircuitNodes": 816,
+    "peakP1": 0.99964,
+    "peakSong": 0.83671,
+    "lockedAtSec": 0.58,
+    "unlockedAtSec": 1314.82,
+    "lockTicks": 131424,
+    "spermTransferAtSec": 429.06,
+    "laidAtSec": 3682.61,
+    "eggProducedByThisRun": true,
+    "eggMotherMatchesFemale": true,
+    "eggFertilizedStage0": true,
+    "wallSec": 6424.27
+  },
+  "offspringEclosion": {
+    "provenance": "SAME-RUN parent egg w.brood[0] (ZERO historical life.json, ZERO manual emerge())",
+    "lineageId": "phase14-lin-1798392910533",
+    "fatherGlobalId": "phase14-lin-1798392910533:P0-M-1",
+    "motherGlobalId": "phase14-lin-1798392910533:P0-F-2",
+    "eggUuid": "phase14-lin-1798392910533:EGG-0-from-2@3682.61",
+    "offspringGlobalId": "phase14-lin-1798392910533:F1-M-1@877731.901",
+    "motherId": 2,
+    "laidAtSec": 3682.61,
+    "transitions": [
+      {
+        "age": 69212.67818519846,
+        "stage": 1
+      },
+      {
+        "age": 167716.67594948167,
+        "stage": 2
+      },
+      {
+        "age": 282432.45965278277,
+        "stage": 3
+      },
+      {
+        "age": 494632.34028382256,
+        "stage": 4
+      },
+      {
+        "age": 874049.3003360372,
+        "stage": 5
+      }
+    ],
+    "birthTimeSec": 877731.901,
+    "phaseErr": 0,
+    "offspringId": 1,
+    "offspringSex": "M",
+    "offspringCircuitNodes": 816,
+    "matchesUnifiedNodeCount": true,
+    "offspringObservedSec": 600.01,
+    "dist30sMm": 18.6012,
+    "distMm": 5049.367,
+    "e0": 0.64,
+    "eEnd": 0.637526,
+    "w0": 0.86,
+    "wEnd": 0.858402,
+    "cropEnd": 0,
+    "storedEnd": 0,
+    "firstIntakeSec": null,
+    "foodNL": 0,
+    "waterNL": 0,
+    "flights": 0,
+    "alive": true,
+    "artifacts": {
+      "eggFile": "/tmp/cyber-phase14-lineage/egg.json",
+      "eggSha256": "5c95db8b6255c71c8079656ddeb572605748cc48786968937cf498eacde0e2fe",
+      "t0File": "/tmp/cyber-phase14-lineage/offspring_t0.v8.gz",
+      "t0Sha256": "f9a0fc32df91675a069efc306b06b8409bfdbdb1e3fab6713caddd281af2990c",
+      "endFile": "/tmp/cyber-phase14-lineage/offspring_end.v8.gz",
+      "endSha256": "28dc1cf4218ff14151210189cea14fd2b70e656e9f950165bc50a69684b5423d"
+    },
+    "ckptBytes": 113160,
+    "refHash": "8ac56599e36650b1",
+    "resHash": "8ac56599e36650b1",
+    "crossProcessResume": true,
+    "ckptBitExact": true
+  },
+  "checks": {
+    "initialLedgersLiveZero": true,
+    "virginPairUsesUnifiedCircuit": true,
+    "intactCourtshipAndLock": true,
+    "cutP1BlocksCourtshipAndLock": true,
+    "spermTransferredAndStored": true,
+    "fertilizedEggDepositedBySameParents": true,
+    "offspringEclosedFromSameRunEgg": true,
+    "offspringWalksAutonomously": true,
+    "offspringCheckpointBitExact": true
+  },
+  "allPassed": true
+}

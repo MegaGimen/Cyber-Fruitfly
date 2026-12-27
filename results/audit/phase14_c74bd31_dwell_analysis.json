@@ -1,0 +1,73 @@
+{
+  "note": "READ-ONLY diagnostic of isolated frozen c74bd31 normal 48h baseline (task-2287). NOT Phase 14 (524c0f7) evidence.",
+  "sourceCheckpoint": "/tmp/cyber-longrun-c74bd31/normal_work/matched_normal_e910d7b6e5752446/154800000.v8.gz",
+  "checkpointHours": 43,
+  "alive": true,
+  "vitalCause": null,
+  "pos": {
+    "x": 21.413,
+    "y": -6.731,
+    "z": 0,
+    "yaw": -0.8003
+  },
+  "energy": 0.5583,
+  "water": 0.6822,
+  "totalFoodNL": 288.373,
+  "totalWaterNL": 109.421,
+  "totalFlights": 0,
+  "dishes": [
+    {
+      "index": 0,
+      "x": 30,
+      "y": 11,
+      "r": 5.8,
+      "molarity": 1,
+      "water": false,
+      "amount": 0
+    },
+    {
+      "index": 1,
+      "x": 26,
+      "y": -9,
+      "r": 5.8,
+      "molarity": 1,
+      "water": false,
+      "amount": 13.9765
+    },
+    {
+      "index": 2,
+      "x": -12,
+      "y": 17,
+      "r": 5.8,
+      "molarity": 0,
+      "water": false,
+      "amount": 19.2705
+    }
+  ],
+  "post24hSummary": {
+    "windowCount": 76,
+    "nearFoodHours": 17.858,
+    "footSweetHours": 11.241,
+    "lipTouchTicks": 2948,
+    "foodIntakeDeltaNL": 153.524,
+    "nearWaterTicks": 0,
+    "waterIntakeDeltaNL": 0
+  },
+  "feedingRecoveryWindows": [
+    {
+      "hours": 36,
+      "water": 0.752,
+      "energy": 0.5948,
+      "light": 0,
+      "wakeMean": 0.463,
+      "er5Mean": 0.546,
+      "nearWaterTicks": 0,
+      "nearFoodTicks": 89320,
+      "footSweetTicks": 73039,
+      "lipTouchTicks": 2948,
+      "waterIntakeDeltaNL": 0,
+      "foodIntakeDeltaNL": 153.524,
+      "flightDelta": 0
+    }
+  ]
+}
