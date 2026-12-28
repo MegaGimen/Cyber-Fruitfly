@@ -1,3 +1,9 @@
+# Phase 15Q–S · 社交听觉、运动视觉和相遇
+
+- [x] 同伴声源有[可切断的接收效果](results/audit/phase15qs_pair.json)，[复眼画面](results/audit/phase15s_target.json)可引起方向相反的转身。
+- [ ] [脉冲偏好](results/audit/phase15q_receiver.json)、[最敏感视角](results/audit/phase15s_detection.json)、持续跟踪和[亲代接合](results/audit/phase15r_extended.json)未通过。尚无完整同版新谱系。
+- [ ] 历史对照的 [F1 第 7 小时](results/audit/survival-phase15/f1-25200/record.json)还活着，无摄入。
+
 # Phase 15O–P · 单次飞行与同版自主补给
 
 - [x] aea6688 [食物和纯水](results/audit/phase15p_packed-life-12000.json)前 120 秒实际摄入与吸收，未喝纯水。

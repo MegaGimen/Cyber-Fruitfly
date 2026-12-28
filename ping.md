@@ -1,3 +1,11 @@
+# Phase 15Q–S · 雌蝇能收到对方的翅振，左右移动的暗盘能引起异向转身
+
+1. **神经自主性部分通过。** [同场两只](results/audit/phase15qs_pair.json)中，雌蝇触角收到雄蝇实际产生的声音，生殖板有微小活动。切断雌蝇的听觉输入后，声源仍在，开度归零。[同一只模拟果蝇](results/audit/phase15s_target.json)只有复眼可见暗盘，1 秒分别转 +17.0° 和 −10.0°。[旧版](results/audit/phase15r_oldTarget.json)没有相应方向差异。声音偏好、感受野峰值、真实持续追逐、落地停翅与小糖滴摄入尚未通过。
+2. **连续生活未通过。** 524c0f7 正常组已超过 19 小时，仍未补给，且有旧版恢复缺陷。aea6688 已从零连续超过 9 分钟，食物 24.8 nL，纯水 0。不可混用。
+3. **谱系未通过。** 4cc6381 [14 秒相遇](results/audit/phase15r_extended.json)中雄性弯腹足够强时双方已错开，未接合。早期版本同一 [F1 到 7 小时](results/audit/survival-phase15/f1-25200/record.json)，未摄入。两条实验相互独立。
+4. **观察室部分通过。** [公开预览](https://megagimen.github.io/Cyber-Fruitfly/autonomous.html?scene=life&v=bc4b139)仍为下节的 aea6688，Q–S 尚未重打包上线。
+5. **复现部分通过。** [接触中途恢复](results/audit/phase15r_contact_restore.json)逐步一致。Q 5538cee，修正测量 ddba6cb，R 4cc6381，S efd22be。见 [交付](DELIVERY.md)的命令。旧版失败、新的阴性对照、拟合与另一个速度的检验分开保留。最终同版留出尚未做。
+
 # Phase 15O · 视觉引发的飞行已复现，触地停止未通过
 
 1. **神经自主性部分通过。** c72df5e [自由运动](results/audit/phase15o_loom.json)中仅加快箱外暗盘，正前、左右均能引发持续飞行。LC4、长通路、AN19B001、动力肌任一断路后该次飞行消失。静止、远离和原速保留阴性。切掉巨纤维或跳肌没有影响。[触地停止](results/audit/phase15o_tether.json)和[巨纤维电位](results/audit/phase15voltage_voltage.json)未通过。

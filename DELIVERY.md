@@ -1,3 +1,22 @@
+# Phase 15Q–S · 同伴声音和无标签目标
+
+雌蝇能通过 JO 接收同伴翅振并产生有限的生殖板运动。雄性 aSP22 出现连续放电和弯腹，但在本次相遇中时机与位置不合。新视觉分支能区分左右移动的物体，转身分别为 +17.0° 和 −10.0°。追逐与交配尚未通过。论文、假设、拟合边界与逐例结果在 [essay.md](essay.md) 末三节。[当前网页](https://megagimen.github.io/Cyber-Fruitfly/autonomous.html?scene=loomFast&v=bc4b139)仍为 P。
+
+在干净的对应提交目录执行，结果写到仓库外。需要相同的连接组数据及已有的原生扩展。首次播放用 5538cee，配对检查用 ddba6cb，雄性干预用 4cc6381，视野与移动目标用 efd22be。旧版视觉对照在 S 目录运行最后一条命令时另加 `--source /path/to/4cc6381`。
+
+```bash
+export CYBER_CNS_MMAP=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+out=$(mktemp -d)
+node audit/receiver.mjs --out "$out/receiver.json"
+node --import ./tools/retina/preload.mjs --import ./tools/cord/preload.mjs audit/paired_sound.mjs --out "$out/pair.json"
+node --import ./tools/retina/preload.mjs --import ./tools/cord/preload.mjs audit/court_integration.mjs --mode founder --out "$out/founder.json"
+node --import ./tools/retina/preload.mjs --import ./tools/cord/preload.mjs audit/court_integration.mjs --mode extended --ticks 1400 --out "$out/extended.json"
+node --import ./tools/retina/preload.mjs audit/retinal_motion.mjs --out "$out/fields.json"
+node --import ./tools/retina/preload.mjs audit/retina_recipient.mjs --out "$out/target.json"
+```
+
+各命令独立运行。生理或行为没有达标的试验可在完整写出结果后非零退出。详见 [证据和缺口](ping.md)。
+
 # Phase 15O–P · 视觉引发飞行
 
 [快速逼近](https://megagimen.github.io/Cyber-Fruitfly/autonomous.html?scene=loomFast&v=bc4b139) · [食物和纯水](https://megagimen.github.io/Cyber-Fruitfly/autonomous.html?scene=life&v=bc4b139) · [无纯水对照](https://megagimen.github.io/Cyber-Fruitfly/autonomous.html?scene=lifeNoWater&v=bc4b139) · [同场两只](https://megagimen.github.io/Cyber-Fruitfly/autonomous.html?scene=lifeShared&v=bc4b139)

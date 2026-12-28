@@ -1,3 +1,11 @@
+# Phase 15T 接手点 · 2026-12-28 上海时间 17 时 40 分
+
+原验收方已接手，继续做至下文“1.0 的五项验收终点”。先看 ping.md 顶部和 git status。保留工作区中不相关的观察室源码、senses 与未跟踪结果。不得打断既有试验，禁止拼接不同版本的时间。P=/home/research/NNN/phase15。内存、交换区和硬盘紧张，单进程小批量验证优先，CYBER_CNS_MMAP=1。
+
+- 公开页面仍是下节 aea6688。Q 5538cee 真实翅振到雌性听觉，R 4cc6381 雄性求偶回路，S efd22be 复眼运动感受野已接通，具体结果在 ping 及 essay。继续核对 P/test15r 和 P/test15s 目录的 status、loom、long、gustation、engagement。尚无真正接合，不能改机械门槛强行实现。用 P/work/save_audit.py 核对冻结提交和干净状态，再归档所有阴性和阳性结果。
+- 当前重点为糖滴。P/work/drop-tongueS.json 中左前足长时间接触，MN9 左右极不对称且伸展不足。查看 P/work/sugarMap.py 和 log、thirst_circuit/candidate.mjs、labella 与 unified/skin_pose.mjs。需查论文与真实突触，核对 MN4、6、7、9 到肌肉的独立贡献，保留原有切断约束、物质守恒与饮水试验。不得凭场景开口、改接触范围或设饮食策略。
+- 当前正常组见 P/test15p/normal.log，连续到 3 小时，未受精亲代见同目录 lineage-180.log。旧版对照见 P/logs/{normal,child,noFood,noWater}.log、P/test15fix/normal-1.log、P/test15e/normal.log。历史 524c0f7 正常组已过 19 小时，下一份原始存档为 24 小时。后代已过 7 小时，留取 8 小时。P/work/keep.py 与 packMilestones.py 按原时间及版本校验后再提交。各目录独立。按下文交付约定分批提交、推送。
+
 # Phase 15Q 正在做雌蝇听觉和生殖 · 2026-12-28 上海时间 16 时
 
 接手者请先看本节、下一节及“1.0 的五项验收终点”，再看 ping.md。用户已让验收方直接做。不要更改已运行进程的冻结代码。P=/home/research/NNN/phase15，内存和交换空间偏紧。做好工作区隔离，保留初始不相关修改。
