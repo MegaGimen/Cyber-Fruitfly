@@ -1,0 +1,34 @@
+{
+  "node": "24.22.1",
+  "digest": "522bc2742a1a733bac2bee91cfb7152ee52c0115842d0ef63d92979bce011618",
+  "accelerated": 48,
+  "reports": [
+    {
+      "key": "recurrent",
+      "windows": 11,
+      "count": 207,
+      "visits": 621,
+      "sha256": "daf4a5918ca207b3fc3d34d1b637bca0aabe70e09855dfee4410ef2cc3bc7276",
+      "jsMs": 106.56637299999988,
+      "nativeMs": 29.385686000000078
+    },
+    {
+      "key": "branches_and_long_decay",
+      "windows": 23,
+      "count": 81,
+      "visits": 4,
+      "sha256": "1a3f8a50ba343db880befe10859619cfb58bd0c031614fd08879d117adb627d6",
+      "jsMs": 61.05380799999989,
+      "nativeMs": 7.161657999999761
+    },
+    {
+      "key": "malecns",
+      "windows": 14,
+      "count": 6185,
+      "visits": 446709,
+      "sha256": "bbe484855f5fd9d33d4041444fe0dca398c907a48f98791769417003abed321d",
+      "jsMs": 1764.8228150000105,
+      "nativeMs": 327.04566399999385
+    }
+  ]
+}

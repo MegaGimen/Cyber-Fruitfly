@@ -1,0 +1,254 @@
+{
+  "commit": "524c0f7e7595d7fa83a7d29ebb7bc2070dc60d9c",
+  "node": "24.22.1",
+  "rows": [
+    {
+      "mode": "normal",
+      "sourceSha256": "79fa77a017369831f3d7a8abcce378a54ba8d84713352e70423a6f361526733c",
+      "original": {
+        "start": 2700000,
+        "hooks": [
+          [],
+          []
+        ],
+        "calls": 120,
+        "violations": 0,
+        "trajectory": "34d0a803133d16328d0223dfa0b5dd7464bc1619adffb2dd839b3af4197a93b4",
+        "neural": "7865adff06fd2990d45dc9fe7bb83437540df9acd1a43848b7a8ada8957dfee5"
+      },
+      "anchored": {
+        "start": 2700000,
+        "hooks": [
+          [
+            "afferents"
+          ],
+          [
+            "add"
+          ]
+        ],
+        "calls": 120,
+        "violations": 0,
+        "trajectory": "34d0a803133d16328d0223dfa0b5dd7464bc1619adffb2dd839b3af4197a93b4",
+        "neural": "7865adff06fd2990d45dc9fe7bb83437540df9acd1a43848b7a8ada8957dfee5"
+      },
+      "same": true
+    },
+    {
+      "mode": "normal",
+      "sourceSha256": "ef9dfe53af0b22cc428b45d6ac1ffb7b4ac0d8861b27487474bc0a1434fca847",
+      "original": {
+        "start": 10800000,
+        "hooks": [
+          [],
+          []
+        ],
+        "calls": 120,
+        "violations": 0,
+        "trajectory": "1c7b2e57f0e1656b65030fec1dd3e7d72f9a39e8138494a44defa0548696e605",
+        "neural": "9965caea98c96c81d9d4c5234e5fae4cc36f6fad306758b805b19af2fde56698"
+      },
+      "anchored": {
+        "start": 10800000,
+        "hooks": [
+          [
+            "afferents"
+          ],
+          [
+            "add"
+          ]
+        ],
+        "calls": 120,
+        "violations": 0,
+        "trajectory": "1c7b2e57f0e1656b65030fec1dd3e7d72f9a39e8138494a44defa0548696e605",
+        "neural": "9965caea98c96c81d9d4c5234e5fae4cc36f6fad306758b805b19af2fde56698"
+      },
+      "same": true
+    },
+    {
+      "mode": "normal",
+      "sourceSha256": "e3b51b8dd0c12cba73d2be17320486c8d5b24372e8fbee4175f8bf4651892dc6",
+      "original": {
+        "start": 21600000,
+        "hooks": [
+          [],
+          []
+        ],
+        "calls": 120,
+        "violations": 0,
+        "trajectory": "f537adea9951c80c7f020a0aa4ffed4b88cbb46a488308cb549c1dc00bc0a004",
+        "neural": "e44ea2681d6b8e3a7745ea4d6d94ccb720c459eddcb4f588ed15e119f033f6ee"
+      },
+      "anchored": {
+        "start": 21600000,
+        "hooks": [
+          [
+            "afferents"
+          ],
+          [
+            "add"
+          ]
+        ],
+        "calls": 120,
+        "violations": 0,
+        "trajectory": "f537adea9951c80c7f020a0aa4ffed4b88cbb46a488308cb549c1dc00bc0a004",
+        "neural": "e44ea2681d6b8e3a7745ea4d6d94ccb720c459eddcb4f588ed15e119f033f6ee"
+      },
+      "same": true
+    },
+    {
+      "mode": "noFood",
+      "sourceSha256": "04410a55e32f82408a83cd150143c8edfe52204212eb6f353bb386225d5048c9",
+      "original": {
+        "start": 900000,
+        "hooks": [
+          [],
+          []
+        ],
+        "calls": 120,
+        "violations": 0,
+        "trajectory": "0c6d38c825638dc6f5e712deee7471205a54dcb529d15d9181051c3a7b5f7986",
+        "neural": "56df52afec01eb308cc337d3ccbcc5e5ba76b5c5e14c27ed8aa5b05da2e46bca"
+      },
+      "anchored": {
+        "start": 900000,
+        "hooks": [
+          [
+            "afferents"
+          ],
+          [
+            "add"
+          ]
+        ],
+        "calls": 120,
+        "violations": 0,
+        "trajectory": "0c6d38c825638dc6f5e712deee7471205a54dcb529d15d9181051c3a7b5f7986",
+        "neural": "56df52afec01eb308cc337d3ccbcc5e5ba76b5c5e14c27ed8aa5b05da2e46bca"
+      },
+      "same": true
+    },
+    {
+      "mode": "noWater",
+      "sourceSha256": "85b4690647465f1cef15a2f65bfcc4c95a656f866ea6504dd40d9e49219c3b1d",
+      "original": {
+        "start": 900000,
+        "hooks": [
+          [],
+          []
+        ],
+        "calls": 120,
+        "violations": 0,
+        "trajectory": "7b9b1e446a99bab3d64c2a2aab3e58677142438e9e38f46d5d021fa5a44d95d5",
+        "neural": "318627505d5872dd0abc046e195caf9fbaff12cbde741d6bc0a181d5dd7788b4"
+      },
+      "anchored": {
+        "start": 900000,
+        "hooks": [
+          [
+            "afferents"
+          ],
+          [
+            "add"
+          ]
+        ],
+        "calls": 120,
+        "violations": 0,
+        "trajectory": "7b9b1e446a99bab3d64c2a2aab3e58677142438e9e38f46d5d021fa5a44d95d5",
+        "neural": "318627505d5872dd0abc046e195caf9fbaff12cbde741d6bc0a181d5dd7788b4"
+      },
+      "same": true
+    },
+    {
+      "mode": "F1",
+      "sourceSha256": "28dc1cf4218ff14151210189cea14fd2b70e656e9f950165bc50a69684b5423d",
+      "original": {
+        "start": 878331901,
+        "hooks": [
+          [],
+          []
+        ],
+        "calls": 120,
+        "violations": 0,
+        "trajectory": "0ae5f21515648e9e22f9973b1ff2d244672883ab08ea60380f8310402f7a7394",
+        "neural": "5dd4a2840cf8684f1ab56068a0fb611f0f329793da327aecb41a4f243e8b3482"
+      },
+      "anchored": {
+        "start": 878331901,
+        "hooks": [
+          [
+            "afferents"
+          ],
+          [
+            "add"
+          ]
+        ],
+        "calls": 120,
+        "violations": 0,
+        "trajectory": "0ae5f21515648e9e22f9973b1ff2d244672883ab08ea60380f8310402f7a7394",
+        "neural": "5dd4a2840cf8684f1ab56068a0fb611f0f329793da327aecb41a4f243e8b3482"
+      },
+      "same": true
+    },
+    {
+      "mode": "F1",
+      "sourceSha256": "c9f63ea1254a2a933fff73e8fefb86edeb50d23fb2a04279e0dbb91bc134c2a7",
+      "original": {
+        "start": 880131901,
+        "hooks": [
+          [],
+          []
+        ],
+        "calls": 120,
+        "violations": 0,
+        "trajectory": "ee7e8eef5e609d01d7791a5a852053951f5b35aa20aef841f0ff4461ed2333ad",
+        "neural": "58d5cbf7f3286698da0e5bfac8dd313af0328da19aa9b21537c57d509bb97a92"
+      },
+      "anchored": {
+        "start": 880131901,
+        "hooks": [
+          [
+            "afferents"
+          ],
+          [
+            "add"
+          ]
+        ],
+        "calls": 120,
+        "violations": 0,
+        "trajectory": "ee7e8eef5e609d01d7791a5a852053951f5b35aa20aef841f0ff4461ed2333ad",
+        "neural": "58d5cbf7f3286698da0e5bfac8dd313af0328da19aa9b21537c57d509bb97a92"
+      },
+      "same": true
+    },
+    {
+      "mode": "F1",
+      "sourceSha256": "e40c18ec94ad04a69936f1d728d63560fb4a04671375c089d1f44c41472af125",
+      "original": {
+        "start": 888531901,
+        "hooks": [
+          [],
+          []
+        ],
+        "calls": 120,
+        "violations": 0,
+        "trajectory": "72cdcaaf3a3cc45dbf83da41fd05f84b12d2845536406b5bf2b2443a14d8f2a6",
+        "neural": "56232656fe34931661e13c54272b92eb416814b769e08c4e708a752d64035508"
+      },
+      "anchored": {
+        "start": 888531901,
+        "hooks": [
+          [
+            "afferents"
+          ],
+          [
+            "add"
+          ]
+        ],
+        "calls": 120,
+        "violations": 0,
+        "trajectory": "72cdcaaf3a3cc45dbf83da41fd05f84b12d2845536406b5bf2b2443a14d8f2a6",
+        "neural": "56232656fe34931661e13c54272b92eb416814b769e08c4e708a752d64035508"
+      },
+      "same": true
+    }
+  ]
+}

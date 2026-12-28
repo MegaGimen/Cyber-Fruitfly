@@ -1,0 +1,520 @@
+{
+  "gitHead": "b356bf5",
+  "gitDirty": false,
+  "sourceSha256": "ac785a41166ccb54d0807afce6866622d9851940d8ac75cf0f2fb73fc15d2ed1",
+  "checks": {
+    "physicalRemoval": true,
+    "emptyNoCleaning": true,
+    "headSpecific": true,
+    "backSpecific": true,
+    "brkHoldsBodyNotSweeps": true,
+    "bodyIdSameAsBrkCut": true,
+    "ascendingInhibition": true,
+    "anteriorDriveMatters": true,
+    "hindRecruitment": true,
+    "motorRequired": true,
+    "rubbingRequired": true,
+    "legacySignalUnused": true,
+    "restartIdentical": false,
+    "reconnectIdentical": true,
+    "movementResumes": true
+  },
+  "results": {
+    "mixed": {
+      "key": "dustMixed",
+      "mode": "intact",
+      "ms": 3500,
+      "onsetMs": 500,
+      "front": 225,
+      "hind": 301,
+      "overlap": 225,
+      "loaded": 301,
+      "travelDuringMm": 0.4297815677479072,
+      "travelAfter8sMm": 0,
+      "peak": {
+        "front": 0.9999999999999999,
+        "hind": 0.9999999999999998,
+        "brk": 0.9742817131696316,
+        "adn": 0.9757093187190954,
+        "sweep": 0.9692233454241067,
+        "mid": 0.011816121147749908,
+        "posterior": 0.39924399714997394
+      },
+      "cleared": [
+        0.43704624770698314,
+        0,
+        0.31156759550060187
+      ],
+      "remaining": [
+        0.4129537522930175,
+        0,
+        0.33843240449939815
+      ],
+      "meanHeadRemovalSoFar": 0.24951498788037899,
+      "hash": "b8e2253364aec52b8c0d828316b7bb1937a4292126ea0a6ff10a1baccbe5a0c6"
+    },
+    "clean": {
+      "key": "openFed",
+      "mode": "intact",
+      "ms": 3500,
+      "onsetMs": null,
+      "front": 0,
+      "hind": 0,
+      "overlap": 0,
+      "loaded": 0,
+      "travelDuringMm": 17.710386934933346,
+      "travelAfter8sMm": 0,
+      "peak": {
+        "front": 0,
+        "hind": 0,
+        "brk": 0,
+        "adn": 0,
+        "sweep": 0,
+        "mid": 0,
+        "posterior": 0
+      },
+      "cleared": [
+        0,
+        0,
+        0
+      ],
+      "remaining": [
+        0,
+        0,
+        0
+      ],
+      "meanHeadRemovalSoFar": 0,
+      "hash": "3a8d40cb51c7a6bca664dc4629cd4fefcf5d633dfda0edf4f84b423fd85c2675"
+    },
+    "head": {
+      "key": "dustHead",
+      "mode": "intact",
+      "ms": 3500,
+      "onsetMs": 500,
+      "front": 225,
+      "hind": 0,
+      "overlap": 0,
+      "loaded": 301,
+      "travelDuringMm": 2.3323825014238886,
+      "travelAfter8sMm": 0,
+      "peak": {
+        "front": 0.9999999999999999,
+        "hind": 0,
+        "brk": 0.9742817139042251,
+        "adn": 0.9757093186112308,
+        "sweep": 0.9692233490531502,
+        "mid": 0.008877563460019082,
+        "posterior": 0.03479659151401406
+      },
+      "cleared": [
+        0.4370438560370164,
+        0,
+        0
+      ],
+      "remaining": [
+        0.41295614396298447,
+        0,
+        0
+      ],
+      "meanHeadRemovalSoFar": 0.24951441505623437,
+      "hash": "4b8d46d9eb219e6696e5ef7944e1944f26a1229455f4ad03341c95d763adbe45"
+    },
+    "back": {
+      "key": "dustBack",
+      "mode": "intact",
+      "ms": 3500,
+      "onsetMs": 500,
+      "front": 0,
+      "hind": 301,
+      "overlap": 0,
+      "loaded": 301,
+      "travelDuringMm": 0.478668934710391,
+      "travelAfter8sMm": 0,
+      "peak": {
+        "front": 0.0006284102564879625,
+        "hind": 0.9999999999999998,
+        "brk": 0.8797922104857446,
+        "adn": 0,
+        "sweep": 0,
+        "mid": 0.019143467655833732,
+        "posterior": 0.8784300747854759
+      },
+      "cleared": [
+        0,
+        0.3115605444020714,
+        0.31156936809722224
+      ],
+      "remaining": [
+        0,
+        0.33843945559792943,
+        0.3384306319027781
+      ],
+      "meanHeadRemovalSoFar": 0,
+      "hash": "06951dcfe929b491b6735e191d65eefb371b39b32221d6bd8c84ede08b94a89b"
+    },
+    "brk": {
+      "key": "dustMixed",
+      "mode": "intact",
+      "ms": 3500,
+      "onsetMs": 500,
+      "front": 225,
+      "hind": 301,
+      "overlap": 225,
+      "loaded": 0,
+      "travelDuringMm": 17.709071712873136,
+      "travelAfter8sMm": 0,
+      "peak": {
+        "front": 0.9999999999999999,
+        "hind": 0.9999999999999998,
+        "brk": 0,
+        "adn": 0.9757093183061419,
+        "sweep": 0.9692233760047547,
+        "mid": 0,
+        "posterior": 0
+      },
+      "cleared": [
+        0.4369766282005107,
+        0,
+        0.3115642137614742
+      ],
+      "remaining": [
+        0.41302337179949,
+        0,
+        0.338435786238526
+      ],
+      "meanHeadRemovalSoFar": 0.24949968211157836,
+      "hash": "90d9119c82cb34134ea452a006b64d0dc6162bbefb6b0add70065a94ced0e2d7"
+    },
+    "brkIds": {
+      "key": "dustMixed",
+      "mode": "intact",
+      "ms": 3500,
+      "onsetMs": 500,
+      "front": 225,
+      "hind": 301,
+      "overlap": 225,
+      "loaded": 0,
+      "travelDuringMm": 17.709071712873136,
+      "travelAfter8sMm": 0,
+      "peak": {
+        "front": 0.9999999999999999,
+        "hind": 0.9999999999999998,
+        "brk": 0,
+        "adn": 0.9757093183061419,
+        "sweep": 0.9692233760047547,
+        "mid": 0,
+        "posterior": 0
+      },
+      "cleared": [
+        0.4369766282005107,
+        0,
+        0.3115642137614742
+      ],
+      "remaining": [
+        0.41302337179949,
+        0,
+        0.338435786238526
+      ],
+      "meanHeadRemovalSoFar": 0.24949968211157836,
+      "hash": "90d9119c82cb34134ea452a006b64d0dc6162bbefb6b0add70065a94ced0e2d7"
+    },
+    "relay": {
+      "key": "dustMixed",
+      "mode": "intact",
+      "ms": 3500,
+      "onsetMs": 500,
+      "front": 225,
+      "hind": 301,
+      "overlap": 225,
+      "loaded": 301,
+      "travelDuringMm": 5.199668410335079,
+      "travelAfter8sMm": 0,
+      "peak": {
+        "front": 0.9999999999999999,
+        "hind": 0.9999999999999998,
+        "brk": 0.9742817141421907,
+        "adn": 0.9757093187229264,
+        "sweep": 0.9692233502594008,
+        "mid": 0.011787094795310569,
+        "posterior": 0.3992439971461996
+      },
+      "cleared": [
+        0.4370321568420299,
+        0,
+        0.31156690662205005
+      ],
+      "remaining": [
+        0.4129678431579708,
+        0,
+        0.33843309337795
+      ],
+      "meanHeadRemovalSoFar": 0.24951186627377633,
+      "hash": "524ea6b52044f80f523e336bce9d9d62b4a68f49b8d106c85383e408c85ccccb"
+    },
+    "frontSubset": {
+      "key": "dustMixed",
+      "mode": "intact",
+      "ms": 3500,
+      "onsetMs": 500,
+      "front": 300,
+      "hind": 301,
+      "overlap": 300,
+      "loaded": 301,
+      "travelDuringMm": 0.8151424684693359,
+      "travelAfter8sMm": 0,
+      "peak": {
+        "front": 0.9999985239308872,
+        "hind": 0.9999999999999998,
+        "brk": 0.8360420686245759,
+        "adn": 0,
+        "sweep": 0,
+        "mid": 0.0002464872256857452,
+        "posterior": 0.42042563476655015
+      },
+      "cleared": [
+        0.06893197367527497,
+        0,
+        0.3115677703471363
+      ],
+      "remaining": [
+        0.7810680263247249,
+        0,
+        0.33843222965286374
+      ],
+      "meanHeadRemovalSoFar": 0.05781019451787967,
+      "hash": "5e03a0f9d43ba67a22d23ca253ed962564d2843e9a4abb4f8bd6ea97d46b6da2"
+    },
+    "thorax": {
+      "key": "dustMixed",
+      "mode": "intact",
+      "ms": 3500,
+      "onsetMs": 500,
+      "front": 225,
+      "hind": 0,
+      "overlap": 0,
+      "loaded": 301,
+      "travelDuringMm": 2.3323825014238886,
+      "travelAfter8sMm": 0,
+      "peak": {
+        "front": 0.9999999999999999,
+        "hind": 0,
+        "brk": 0.9742817139042251,
+        "adn": 0.9757093186112308,
+        "sweep": 0.9692233490531502,
+        "mid": 0.008877563460019082,
+        "posterior": 0.03479659151401406
+      },
+      "cleared": [
+        0.4370438560370164,
+        0,
+        0
+      ],
+      "remaining": [
+        0.41295614396298447,
+        0,
+        0.65
+      ],
+      "meanHeadRemovalSoFar": 0.24951441505623437,
+      "hash": "c346926209355854dcd56fd72376046cba80be2660393ce746a617d3ea7fac0d"
+    },
+    "legs": {
+      "key": "dustMixed",
+      "mode": "intact",
+      "ms": 3500,
+      "onsetMs": null,
+      "front": 0,
+      "hind": 0,
+      "overlap": 0,
+      "loaded": 301,
+      "travelDuringMm": 0,
+      "travelAfter8sMm": 0,
+      "peak": {
+        "front": 0,
+        "hind": 0,
+        "brk": 0.9755474196934621,
+        "adn": 0.9899783417649486,
+        "sweep": 0.9803447663717956,
+        "mid": 0.005773997367411347,
+        "posterior": 0.39810308305159486
+      },
+      "cleared": [
+        0,
+        0,
+        0
+      ],
+      "remaining": [
+        0.85,
+        0,
+        0.65
+      ],
+      "meanHeadRemovalSoFar": 0,
+      "hash": "38ac2d40b349c2cc4845253aaa4db29677469c647fdb2417a8482d97f4998981"
+    },
+    "noFriction": {
+      "key": "dustMixed",
+      "mode": "intact",
+      "ms": 3500,
+      "onsetMs": 500,
+      "front": 301,
+      "hind": 301,
+      "overlap": 301,
+      "loaded": 301,
+      "travelDuringMm": 0.42978071911303106,
+      "travelAfter8sMm": 0,
+      "peak": {
+        "front": 0.9999999999999999,
+        "hind": 0.9999999999999998,
+        "brk": 0.9752722102899839,
+        "adn": 0.9863604083202082,
+        "sweep": 0.9771338176214487,
+        "mid": 0.011713744705832509,
+        "posterior": 0.39881319938728876
+      },
+      "cleared": [
+        0,
+        0,
+        0
+      ],
+      "remaining": [
+        0.85,
+        0,
+        0.65
+      ],
+      "meanHeadRemovalSoFar": 0,
+      "hash": "744767196b8876e6505f77500408f9a00b7923a8844755e93301f5ceb1411b34"
+    },
+    "poison": {
+      "key": "dustMixed",
+      "mode": "legacy",
+      "ms": 3500,
+      "onsetMs": 500,
+      "front": 225,
+      "hind": 301,
+      "overlap": 225,
+      "loaded": 301,
+      "travelDuringMm": 0.4297815677479072,
+      "travelAfter8sMm": 0,
+      "peak": {
+        "front": 0.9999999999999999,
+        "hind": 0.9999999999999998,
+        "brk": 0.9742817131696316,
+        "adn": 0.9757093187190954,
+        "sweep": 0.9692233454241067,
+        "mid": 0.011816121147749908,
+        "posterior": 0.39924399714997394
+      },
+      "cleared": [
+        0.43704624770698314,
+        0,
+        0.31156759550060187
+      ],
+      "remaining": [
+        0.4129537522930175,
+        0,
+        0.33843240449939815
+      ],
+      "meanHeadRemovalSoFar": 0.24951498788037899,
+      "hash": "b8e2253364aec52b8c0d828316b7bb1937a4292126ea0a6ff10a1baccbe5a0c6"
+    },
+    "restart": {
+      "key": "dustMixed",
+      "mode": "restart",
+      "ms": 3500,
+      "onsetMs": 500,
+      "front": 228,
+      "hind": 82,
+      "overlap": 82,
+      "loaded": 65,
+      "travelDuringMm": 24.067784201990765,
+      "travelAfter8sMm": 0,
+      "peak": {
+        "front": 0.9999999999999999,
+        "hind": 0.9999999715231137,
+        "brk": 0.9742817131696316,
+        "adn": 0.9757093187190954,
+        "sweep": 0.9692233454241067,
+        "mid": 0.0087726578248829,
+        "posterior": 0.39924399714997394
+      },
+      "cleared": [
+        0.4338988296556444,
+        0,
+        0.07061638930421885
+      ],
+      "remaining": [
+        0.41610117034435634,
+        0,
+        0.579383610695781
+      ],
+      "meanHeadRemovalSoFar": 0.2489631263247772,
+      "hash": "8b40a9e0887e90332de8ff6ba1cb43a3d64222cab5f3761519e1b415445ea099"
+    },
+    "reconnect": {
+      "key": "dustMixed",
+      "mode": "intact",
+      "ms": 3500,
+      "onsetMs": 500,
+      "front": 225,
+      "hind": 301,
+      "overlap": 225,
+      "loaded": 301,
+      "travelDuringMm": 0.4297815677479072,
+      "travelAfter8sMm": 0,
+      "peak": {
+        "front": 0.9999999999999999,
+        "hind": 0.9999999999999998,
+        "brk": 0.9742817131696316,
+        "adn": 0.9757093187190954,
+        "sweep": 0.9692233454241067,
+        "mid": 0.011816121147749908,
+        "posterior": 0.39924399714997394
+      },
+      "cleared": [
+        0.43704624770698314,
+        0,
+        0.31156759550060187
+      ],
+      "remaining": [
+        0.4129537522930175,
+        0,
+        0.33843240449939815
+      ],
+      "meanHeadRemovalSoFar": 0.24951498788037899,
+      "hash": "b8e2253364aec52b8c0d828316b7bb1937a4292126ea0a6ff10a1baccbe5a0c6"
+    },
+    "recovery": {
+      "key": "dustHead",
+      "mode": "intact",
+      "ms": 11000,
+      "onsetMs": 500,
+      "front": 477,
+      "hind": 0,
+      "overlap": 0,
+      "loaded": 1051,
+      "travelDuringMm": 2.3323825014238886,
+      "travelAfter8sMm": 27.18316798729146,
+      "peak": {
+        "front": 0.9999999999999999,
+        "hind": 0,
+        "brk": 0.9742817139042251,
+        "adn": 0.9757093186112308,
+        "sweep": 0.9692233490531502,
+        "mid": 0.008877563460019082,
+        "posterior": 0.03479659151401406
+      },
+      "cleared": [
+        0.4370438560370164,
+        0,
+        0
+      ],
+      "remaining": [
+        0.41295614396298447,
+        0,
+        0
+      ],
+      "meanHeadRemovalSoFar": 0.3773753975431264,
+      "hash": "7eee45368f3a7c199a0a42de22e7ef96a4ee4d049db504ebb45737a8bf4b650c"
+    }
+  },
+  "allPassed": false
+}

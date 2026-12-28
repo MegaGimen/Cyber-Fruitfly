@@ -1,0 +1,148 @@
+{
+  "gitHead": "b356bf5",
+  "gitDirty": false,
+  "timestamp": "2026-12-28T03:57:57.373Z",
+  "rows": [
+    {
+      "name": "groom_mid_sweep",
+      "n1": 90,
+      "n2": 135,
+      "flies": 1,
+      "bytes": 729043,
+      "digestRef": "694a05d85bc60572",
+      "digestSplit": "0aca7ddd6aa353c0",
+      "foodNL": 0,
+      "waterNL": 0,
+      "checks": {
+        "traceHashBitExact": false,
+        "msMatch": true,
+        "flyCountMatch": true,
+        "maxErrorOk": true,
+        "unifiedVecBitExact": false,
+        "adaptBitExact": true,
+        "endocrineBitExact": false,
+        "eventsBitExact": true
+      },
+      "allPassed": false
+    },
+    {
+      "name": "survival3_foraging",
+      "n1": 200,
+      "n2": 200,
+      "flies": 1,
+      "bytes": 876281,
+      "digestRef": "e112af8b388c1f55",
+      "digestSplit": "8ab07d816f18ac4f",
+      "foodNL": 0,
+      "waterNL": 0,
+      "checks": {
+        "traceHashBitExact": false,
+        "msMatch": true,
+        "flyCountMatch": true,
+        "maxErrorOk": true,
+        "unifiedVecBitExact": false,
+        "adaptBitExact": false,
+        "endocrineBitExact": true,
+        "eventsBitExact": true
+      },
+      "allPassed": false
+    },
+    {
+      "name": "survival3_dust_boundary",
+      "n1": 150,
+      "n2": 150,
+      "flies": 1,
+      "bytes": 998685,
+      "digestRef": "5dc6515da367b8b7",
+      "digestSplit": "29ace1e2f8729503",
+      "foodNL": 0,
+      "waterNL": 0,
+      "checks": {
+        "traceHashBitExact": false,
+        "msMatch": true,
+        "flyCountMatch": true,
+        "maxErrorOk": true,
+        "unifiedVecBitExact": false,
+        "adaptBitExact": false,
+        "endocrineBitExact": false,
+        "eventsBitExact": true
+      },
+      "allPassed": false
+    },
+    {
+      "name": "pool_mid_drinking",
+      "n1": 250,
+      "n2": 250,
+      "flies": 1,
+      "bytes": 827891,
+      "digestRef": "9b8ba69f18f77316",
+      "digestSplit": "070445b971e6de43",
+      "foodNL": 0,
+      "waterNL": 15.3035,
+      "checks": {
+        "traceHashBitExact": false,
+        "msMatch": true,
+        "flyCountMatch": true,
+        "maxErrorOk": true,
+        "unifiedVecBitExact": false,
+        "adaptBitExact": false,
+        "endocrineBitExact": true,
+        "eventsBitExact": true
+      },
+      "allPassed": false
+    },
+    {
+      "name": "dynamic_emerge_two_flies",
+      "n1": 80,
+      "n2": 120,
+      "flies": 2,
+      "bytes": 882824,
+      "digestRef": "b4cac18c167296fb",
+      "digestSplit": "bb31444bf01458ab",
+      "foodNL": 0,
+      "waterNL": 0,
+      "checks": {
+        "traceHashBitExact": false,
+        "msMatch": true,
+        "flyCountMatch": true,
+        "maxErrorOk": true,
+        "unifiedVecBitExact": false,
+        "adaptBitExact": false,
+        "endocrineBitExact": false,
+        "eventsBitExact": true
+      },
+      "allPassed": false
+    },
+    {
+      "name": "day_night_boundary",
+      "n1": 100,
+      "n2": 150,
+      "flies": 1,
+      "bytes": 880740,
+      "digestRef": "db229ebd6a6c987f",
+      "digestSplit": "d30fff2ee9905599",
+      "foodNL": 0,
+      "waterNL": 0,
+      "checks": {
+        "traceHashBitExact": false,
+        "msMatch": true,
+        "flyCountMatch": true,
+        "maxErrorOk": true,
+        "unifiedVecBitExact": false,
+        "adaptBitExact": true,
+        "endocrineBitExact": true,
+        "eventsBitExact": true
+      },
+      "allPassed": false
+    }
+  ],
+  "checks": {
+    "groom_mid_sweep": false,
+    "survival3_foraging": false,
+    "survival3_dust_boundary": false,
+    "pool_mid_drinking": false,
+    "dynamic_emerge_two_flies": false,
+    "day_night_boundary": false
+  },
+  "allPassed": false
+}
