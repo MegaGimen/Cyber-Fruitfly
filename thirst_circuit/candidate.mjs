@@ -1,3 +1,4 @@
+import {bindCycle,unbindCycle,senseContext} from './cycle.mjs'
 import {bindDirection, unbindDirection, integrateDirection, descending} from './direction.mjs'
 import {bindStride, unbindStride} from './stride.mjs'
 import {updateDisplay,displayReadout}from './display.mjs'
@@ -1455,7 +1456,6 @@ export class UnifiedLocalCircuit {
   }
 }
 
-const V_REST_TONIC = tanh(0.22)
 
 // Install / re-install stateless own-property hooks on a single fly (both IntegratedRoom
 // and CandidateRoom hooks) using ONLY serializable state on `a.integration` & `a.thirstCandidate`.
@@ -1475,6 +1475,7 @@ export function installFlyHooks(w, a) {
   bindSegmental(a)
   bindStride(a)
   bindDirection(a)
+  bindCycle(a)
   const endo = a.endocrine
 
   if (endo) {
@@ -1515,7 +1516,6 @@ export function installFlyHooks(w, a) {
   // Prototype-bound originals (never capture stale closure wrappers)
   const protoSample = Object.getPrototypeOf(p).sample
   const protoTouch = Object.getPrototypeOf(l).touchDrive
-  const protoPremotor = Object.getPrototypeOf(env).premotor
   const protoAfferents = Object.getPrototypeOf(b.wings).afferents
 
   const iState = a.integration
@@ -1797,17 +1797,8 @@ export function installFlyHooks(w, a) {
     unified.locoDrive.wake = clip(a.sleep?.wake ?? 1)
     unified.locoDrive.sleepDepth = clip(a.sleep?.depth ?? 0)
 
-    if (iState) {
-      env.brake = tc.baseBrake ?? env.brake
-      protoPremotor.call(env, brain, s, cut)
-      tc.baseBrake = clip(unified.gng458)
-      env.brake = clip(tc.baseBrake + (1 - tc.baseBrake) * iState.vision.slowing * s.foot)
-    } else {
-      protoPremotor.call(env, brain, s, cut)
-      env.brake = clip(unified.gng458)
-    }
-    // Do NOT copy protoPremotor's old env.lal (which included janu+food+goal+olf^2) into LAL073.
-    // LAL073 is driven strictly by real PFL2 -> LAL073 inside UnifiedLocalCircuit.v.
+    senseContext(env,brain,s)
+    env.brake=unified.gng458
     unified.lalDrive.fill(0)
     const pl = unified.g.premotorLocal
     const cutBodySet = mergedCut.bodyIds
@@ -1844,16 +1835,9 @@ export function installFlyHooks(w, a) {
     // BRK reaches DNg100 via measured contacts and acts on stance separately.
     brain.rest = unified.sleepRest
     brain.brake = clip(max(unified.gng458, unified.sleepRest, brain.contact, brain.pressure, brain.ovi))
-    // Inhibitory LAL073 modulation relative to resting tonic baseline (vRest = tanh(0.22)).
-    const dOuter = 0.5 * (min(0, env.outer[0] - V_REST_TONIC) + min(0, env.outer[1] - V_REST_TONIC))
-    const dInner = 0.5 * (min(0, env.inner[0] - V_REST_TONIC) + min(0, env.inner[1] - V_REST_TONIC))
-    env.steerGain = clip(1 + 0.18 * dOuter + 0.14 * dInner)
-    // Pure tonic locomotor fluctuation modulated only by neural/physical braking.
-    // Removes retired exp(-3.5*(brain.food + brain.goal)) priority suppression formula.
-    env.explore = (2.1 * env.arousal + env.imprecision) * (1 - clip(brain.brake))
-    tc.visualHold = [s.wallL, s.wallR, s.front, env.explore]
-    s.wallL = s.wallR = s.front = 0
-    env.explore += unified.dna01Turn
+    env.explore=0
+    env.steerGain=1
+    env.vigor=1
     tc.wallZeroHits++
     if (opts.scrambleLegacy) {
       env.janu = 0.9999
@@ -1887,10 +1871,6 @@ export function installFlyHooks(w, a) {
   }
 
   b.wings.afferents = (s, legs, cut) => {
-    if (tc.visualHold) {
-      ;[s.wallL, s.wallR, s.front, env.explore] = tc.visualHold
-      tc.visualHold = null
-    }
     return protoAfferents.call(b.wings, s, legs, cut)
   }
 }
@@ -1901,6 +1881,7 @@ export function detachCandidateHooks(w) {
     const b = a.brain
     detachMaintenance(a)
     unbindEngagement(a)
+    unbindCycle(a)
     unbindDirection(a)
     unbindStride(a)
     delete a.brain.legs.motor
@@ -1942,8 +1923,7 @@ function attachCandidate(w, a, opts) {
     scrambleLegacy: Boolean(opts.scrambleLegacy),
     bypassChecks: 0,
     wallZeroHits: 0,
-    baseBrake: env.brake,
-    visualHold: null,
+
   }
   if (!b.channels) b.channels = unified
 

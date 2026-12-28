@@ -18,8 +18,7 @@ import { CandidateRoom } from '../thirst_circuit/candidate.mjs'
 import {presets,prepare,living} from '../integrated/room_catalog.mjs'
 import {presets as historical} from '../integrated/scenes.mjs'
 import { develop } from '../unified/time.mjs'
-import { receptor } from '../learning/memory.mjs'
-import { odors } from '../learning/experience.mjs'
+import {runConditioningArm} from './conditioning_arm.mjs'
 
 let gitHead = 'unknown'
 let gitDirty = null
@@ -55,94 +54,6 @@ for (const [key] of presets) {
 console.log(`[p4] startup: ${startup.length}/${presets.length} presets OK`)
 
 // --- 2. REAL physical split-stream conditioning (with matched-reward unpaired arm + behavioral turn test) ---
-const dm1 = odors.map((odor) => receptor(odor)[0])
-const air = [
-  [1, 0],
-  [0, 1],
-  [0, 0],
-]
-const mean = (arr) => arr.reduce((s, x) => s + x, 0) / arr.length
-function runConditioningArm(arm, first, seed = 71643) {
-  const cfg = {
-    seed,
-    food: [{ x: 4000, y: 0, r: 1500, units: 30, molarity: 0.7, aroma: 0 }],
-    flies: [{ sex: 'M', energy: 0.32, water: 0.94, x: -3, y: 0, yaw: 0 }],
-  }
-  const w = new CandidateRoom(cfg)
-  if (arm === 'frozen') {
-    w.cut.frozen = true
-    w.dark.frozen = true
-  }
-  const a = w.flies[0]
-  const m = a.memory
-  const expose = (ms, l = 2, r = l, sugar = false) => {
-    w.carrier = { left: air[l], right: air[r], dm1 }
-    w.food[0].x = sugar ? 0 : 4000
-    const end = w.ms + ms
-    let rew = 0
-    let yaw = 0
-    let steer = 0
-    while (w.ms < end) {
-      const dt = w.stepUntil(end) * 0.001
-      rew += m.reward * dt
-      yaw += a.turn * dt
-      steer += a.brain.steer * dt
-    }
-    return { rew, yaw, steer }
-  }
-  let rewardDelivered = 0
-  for (let k = 0; k < 2; k++) {
-    const rev = !!(k % 2)
-    for (const give of [rev, !rev]) {
-      const l = give ? first : 1 - first
-      if (arm === 'unpaired_matched') {
-        // Equal sugar reward duration delivered strictly in odor-free clean air (temporal offset!)
-        expose(750, 2, 2, false)
-        if (give) {
-          rewardDelivered += expose(1500, 2, 2, true).rew
-          expose(750, 2, 2, false)
-        }
-        expose(1500, l, l, false)
-      } else {
-        expose(750)
-        rewardDelivered += expose(1500, l, l, give && arm !== 'unpaired_no_reward').rew
-      }
-    }
-  }
-  const p0 = +m.probe(0).toFixed(5)
-  const p1 = +m.probe(1).toFixed(5)
-  const delta0minus1 = +(p0 - p1).toFixed(5)
-  // Unrewarded split-stream behavioral turn test (left/right counterbalanced)
-  const pairTurn = []
-  for (const flank of [0, 1]) {
-    expose(690, 2, 2, false)
-    const l = flank ? 1 - first : first
-    const t = expose(590, l, 1 - l, false)
-    const polarity = flank ? -1 : 1
-    pairTurn.push({ left: l, turnTowardFirst: +(t.yaw * polarity).toFixed(5), steerTowardFirst: +(t.steer * polarity).toFixed(5) })
-  }
-  const meanTurnTowardFirst = +mean(pairTurn.map((x) => x.turnTowardFirst)).toFixed(5)
-  const meanSteerTowardFirst = +mean(pairTurn.map((x) => x.steerTowardFirst)).toFixed(5)
-  const changed = m.mb.changes().reduce((s, r) => s + r.n, 0)
-  assert.ok(w.maxError < 1e-5, `conditioning ${arm}/${first} maxError=${w.maxError}`)
-  const row = {
-    arm,
-    first,
-    foodNL: +a.stats.foodNL.toFixed(4),
-    rewardDelivered: +rewardDelivered.toFixed(5),
-    writes: m.writes,
-    changed,
-    probe0: p0,
-    probe1: p1,
-    delta0minus1,
-    meanTurnTowardFirst,
-    meanSteerTowardFirst,
-    pairTurn,
-    maxError: w.maxError,
-  }
-  globalThis.gc?.()
-  return row
-}
 const paired0 = runConditioningArm('paired', 0)
 const paired1 = runConditioningArm('paired', 1)
 const unpairedMatched = runConditioningArm('unpaired_matched', 0)
@@ -249,11 +160,12 @@ const social = { court: runSocial('court'), rivals: runSocial('rivals') }
 console.log('[p4] social (15s conservation check):', JSON.stringify(social))
 
 const remainingScalarGates = [
-  'endocrine/brain.mjs: P1 (1.38*chem + 0.23*tyramine + 0.25*crz + 0.48*peak + 0.35*dopamine - 1.4*tyrR - 1.3*satiety)',
-  'endocrine/brain.mjs: rest, grooming, songMotor, mate, ovi scalar fire() gates',
-  'habitat/controller.mjs: advance/brake/landing scalar priority composition',
-  'unified/rivals.mjs: aggression downstream motor circuit unverified (no scripted attack template used)',
-  'habitat/gait.mjs: precomputed 273-state leg gait lookup (42-joint realtime muscles remain standalone)',
+  'cycle.mjs retains estimated receptor modulation, pCd and dopamine, pressure and arousal time constants.',
+  'The combined flight inhibition, landing and mechanical gain still use aggregate currents.',
+  'BANC and abdominal reflex circuits still include rate and transmitter estimates.',
+  'Wing coordination, aggression and intromission require separate causal and physiological tests.',
+  'Mixed-modality common-mode signals and the foreleg water response are candidate mechanisms.',
+  'The archived Brain.update and gait lookup are excluded in the live candidate, see live_cycle and stride_pathway.',
 ]
 
 const checks = {
