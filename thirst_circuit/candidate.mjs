@@ -22,6 +22,7 @@ import { attachCourt, detachCourt, updateCourt, reportCourt, courtReadout, court
 import { attachMaintenance, detachMaintenance, supportInput, sharedInput, maintenanceDots } from './maintenance.mjs'
 import circuit from './circuit.json' with { type: 'json' }
 import afferents from './afferents.json' with { type: 'json' }
+import { addLegTaste, legCurrents, legTasteBase } from './leg_taste.mjs'
 import visMap from '../steering/inputs.json' with { type: 'json' }
 import compassDb from '../motor/compass.json' with { type: 'json' }
 import sleepDb from '../physiology/sleep.json' with { type: 'json' }
@@ -307,7 +308,7 @@ function oralAfferents(core) {
   return { ...core, nodes, edges: core.edges.concat(afferents.edges) }
 }
 
-export const UNIFIED_G = buildUnifiedGraph(oralAfferents(circuit.unified))
+export const UNIFIED_G = buildUnifiedGraph(addLegTaste(oralAfferents(circuit.unified)))
 
 // --- Exact 1-to-1 (bodyId, idx) maps for compass.json (62 shared cells) & sleep.json (71 shared cells) ---
 function mapGroupToUnified(db, groupName) {
@@ -441,7 +442,7 @@ const NODE_MOD_MASK = new Uint8Array(UNIFIED_G.n) // 1=oral, 2=hygro, 4=vis_proj
     } else if (!isCoreActive && UNIFIED_G.thermBrMask[i]) {
       NODE_KIND[i] = KIND_THERM_BR
       NODE_TAU_SEC[i] = 0.006
-    } else if (t === 'ISN' || t === 'LB3a' || t === 'LB3b' || t === 'LB3c' || t === 'LgAG2') {
+    } else if (t === 'ISN' || t === 'LB3a' || t === 'LB3b' || t === 'LB3c' || t === 'LgAG2' || t === 'LgLG4') {
       NODE_KIND[i] = KIND_SENS_ORAL
       NODE_TAU_SEC[i] = 0.007
     } else if (t === 'HRN_VP4' || t === 'HRN_VP5') {
@@ -489,6 +490,7 @@ const AFFERENT_TYPES = new Set([
   'LB3b',
   'LB3c',
   'LgAG2',
+  'LgLG4',
   'HRN_VP4',
   'HRN_VP5',
   'ISN',
@@ -998,7 +1000,9 @@ export class UnifiedLocalCircuit {
       if (cut.DNa01 && t === 'DNa01') return true
       if (cut.disconnect && (t === 'DNa02' || t === 'DNa01')) return true
       if (cut.MN2 && t.startsWith('MN2')) return true
-      if (i >= afferents.base && (cut.oralAfferents || cutBodySet?.has(nd.bodyId))) return true
+      if (i >= afferents.base && cutBodySet?.has(nd.bodyId)) return true
+      if (i >= afferents.base && i < legTasteBase && cut.oralAfferents) return true
+      if (i >= legTasteBase && cut.segmentRelays) return true
       if ((NODE_MOD_MASK[i] & 1) && (cut[t] || (cut.tasteBranch && nd.mods.includes('tasteBranch')))) return true
       if (cut.MN9 && t === 'MN9') return true
       if (cut.ISN && t === 'ISN') return true
@@ -1034,6 +1038,7 @@ export class UnifiedLocalCircuit {
         }
       }
       tasteCurrents(this, nextArr, cut, isBlocked, isMainState)
+      legCurrents(this, nextArr, cut, isBlocked, isMainState)
       for (const i of this.vp4Idx) {
         const sd = sideIdx(g.nodes[i])
         if (sd >= 0) nextArr[i] = isBlocked(i) ? 0 : vp4In[sd]
@@ -1943,8 +1948,10 @@ function attachCandidate(w, a, opts) {
     const mol = dish.pure ? 0 : (dish.molarity ?? (dish.sucroseMM ?? 700) / 1000)
     dish.molarity = mol
     dish.sucroseMM = Math.round(mol * 1000)
-    dish.aqueous = ppk28Response(mol, w.cut)
-    dish.waterActivity = waterActivity(mol)
+    // An explicitly dry substrate can activate a sugar sensillum but
+    // contains no liquid to draw and is not a source of water vapour.
+    dish.aqueous = dish.dry ? 0 : ppk28Response(mol, w.cut)
+    dish.waterActivity = dish.dry ? 0 : waterActivity(mol)
   }
 
   installFlyHooks(w, a)
@@ -1959,6 +1966,7 @@ export class CandidateRoom extends IntegratedRoom {
       const src = cfg.food?.[j]
       if (!src) continue
       const f = this.food[j]
+      if (src.dry === true) f.dry = true
       if ('amount' in src && 'pure' in src) {
         const mol = f.pure
           ? 0

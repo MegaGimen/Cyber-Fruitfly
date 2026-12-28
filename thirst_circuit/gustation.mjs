@@ -28,6 +28,8 @@ if (nodes.some((n, i) => n.type === 'LgAG2' && (leg[i] < 0 || leg[i] >= 6 || leg
 export function tasteState() {
   return {
     adapt: new Float64Array(6),
+    fourthAdapt: new Float64Array(6),
+    segments: new Float64Array(12),
     lipAdapt: new Float64Array(2),
     tarsal: new Float64Array(6),
     water: new Float64Array(2),
@@ -82,6 +84,12 @@ export function transduce(q, s, cut, gate, dt, dopamine, insulin) {
     const firing = i < 2 ? 0.918 : 0.495
     const fraction = exposure(q.adapt, i, raw, s.distalMM?.[i] ?? 100 * raw, dt, rest, cut.legAdaptation)
     q.tarsal[i] = firing * raw * fraction
+    // Local taste afferents on tarsomeres 4 and 5 share the same
+    // physical sample as the pad ledger. They adapt separately.
+    const mm = s.fourthMM?.[i] ?? 0
+    const proximal = cut.taste || cut.tarsus ? 0 : clip(mm / 100)
+    q.segments[i] = proximal * exposure(q.fourthAdapt, i, proximal, mm, dt, rest, cut.legAdaptation)
+    q.segments[i + 6] = raw * fraction
   }
   const mod = dopamine * (1 - insulin)
   const peak = gate * response(1000, mod, cut.InR)
@@ -104,7 +112,7 @@ export function tasteCurrents(c, out, cut, blocked, real) {
   for (const i of c.lgag2Idx) {
     const f = leg[i]
     const r = real ? q.tarsal[f] : 0.5 * (q.tarsal[f] + q.tarsal[f ^ 1])
-    out[i] = blocked(i) || cut.LgAG2 ? 0 : r
+    out[i] = blocked(i) || cut.LgAG2 || cut.atGRN ? 0 : r
   }
   for (const i of c.lb3aIdx)
     out[i] = blocked(i) || cut.LB3a ? 0 : real ? q.water[side[i]] : 0.5 * (q.water[0] + q.water[1])

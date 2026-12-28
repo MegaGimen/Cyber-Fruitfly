@@ -7,6 +7,7 @@ import clean from './maintenance.json' with { type: 'json' }
 import raw from '../motor/projections.json' with { type: 'json' }
 import { Legs } from '../motor/legs.mjs'
 import { clip } from '../motor/connect.mjs'
+import { tasteToStride } from './leg_taste.mjs'
 const { max, tanh } = Math
 const slots = core.unified.locoLocal.dng100
 const { units, edges, sources } = db
@@ -55,6 +56,7 @@ function crossing(a, q, cut) {
     c = t.circuit,
     l = a.brain.legs
   const sum = q.current.fill(0)
+  if (!cut.strideCrossings) tasteToStride(c, sum, strideRefHz * gain, cut)
   const display = t.court?.display
   if (!cut.strideCrossings)
     for (const group of bridges) {

@@ -69,9 +69,12 @@ export class TarsalSurface {
       // Distal (5th tarsomere) sensilla, not merely a nearby capsule.
       // Keep segment 4 in the generic contact ledger for other afferents.
       s.distalMM ??= new Float64Array(count)
+      s.fourthMM ??= new Float64Array(count)
       for (let j = 0; j < count; j++) {
         const f = w.food[hit[j * 2 + 1]]
         s.distalMM[j] = f && f.sweetness > 0 ? f.sucroseMM : 0
+        const proximal = w.food[hit[j * 2]]
+        s.fourthMM[j] = proximal && proximal.sweetness > 0 ? proximal.sucroseMM : 0
       }
       for (let j = 2; j < count; j++) {
         const x = w.food[hit[2 * j]],

@@ -2,6 +2,7 @@
 // populations and leg pools live on a.clean. Do not instantiate another copy.
 import { readSweep } from './segmental.mjs'
 import { cleanCopies } from './recruitment.mjs'
+import { tasteToSupport } from './leg_taste.mjs'
 import front from '../motor/grooming.json' with { type: 'json' }
 import back from '../motor/thoracic-groom.json' with { type: 'json' }
 import extra from './maintenance.json' with { type: 'json' }
@@ -166,15 +167,18 @@ function notum(clean, s, m, cut, ids) {
   n.stimulus = max(...n.mgt)
 }
 
-function support(clean, m, cut, ids) {
+function support(clean, m, cut, ids, c) {
   const g = clean.care,
     n = clean.back,
     b = m.sum
   b.brk.fill(0)
-  for (const name of ['adn', 'sweep', 'vpre', 'vint', 'inh', 'mgt', 'one', 'two', 'three']) {
-    const source = m[name] ?? g[name] ?? n[name]
-    E[name + '>brk'](source, b.brk, 1 / 105)
+  if (clean.active) {
+    for (const name of ['adn', 'sweep', 'vpre', 'vint', 'inh', 'mgt', 'one', 'two', 'three']) {
+      const source = m[name] ?? g[name] ?? n[name]
+      E[name + '>brk'](source, b.brk, 1 / 105)
+    }
   }
+  tasteToSupport(c, b.brk, 1 / 105, cut)
   advance('brk', m.brk, b.brk, 0.4, ids, cut, cut.BRK)
   E['brk>off'](m.brk, b.off.fill(0), 1 / 180)
   advance('off', m.off, b.off, 0.4, ids, cut, cut.brkRelay)
@@ -200,14 +204,16 @@ export function attachMaintenance(a, c) {
   g.buf.premotor = m.sum.vpre
   g.buf.inter = m.sum.vint
   clean.sense = (s, cut, dt) => {
+    const ids = cut.bodyIds instanceof Set ? cut.bodyIds : cut.bodyIds ? new Set(cut.bodyIds) : null
     if (!clean.active) {
+      // The segmental cells and their synapses persist on a clean cuticle.
+      support(clean, m, cut, ids, c)
       if(g.launch)for(const [,slot]of cleanCopies)g.launch.scrub[slot]=0
       // A shared IN06B047 can still receive VNC input on clean cuticle.
       if (m.songIN) {
         const {index:j,current,blocked}=m.songIN
         const cell=cells[groups.vpre[j]]
-        const ids=cut.bodyIds
-        const silent=blocked || cut[cell[1]] || (ids instanceof Set?ids.has(cell[0]):ids?.includes(cell[0]))
+        const silent=blocked || cut[cell[1]] || ids?.has(cell[0])
         m.vpre[j]=silent?0:m.vpre[j]+.49*(tanh(current)-m.vpre[j])
       }
       return
@@ -224,10 +230,9 @@ export function attachMaintenance(a, c) {
     }
     s.bristleSensitivity = clean.sensitivity
     s.dust = clean.head * clean.sensitivity[0]
-    const ids = cut.bodyIds instanceof Set ? cut.bodyIds : cut.bodyIds ? new Set(cut.bodyIds) : null
     head(clean, s, c, m, cut, ids)
     notum(clean, s, m, cut, ids)
-    support(clean, m, cut, ids)
+    support(clean, m, cut, ids, c)
     // Aggregate for observation only. The anterior and posterior effectors below
     // never read this scalar, the food signal, or the current goal.
     clean.drive = max(g.strength, ...n.efferent)
@@ -260,8 +265,9 @@ export function detachMaintenance(a) {
 
 export function maintenanceDots(a, emit) {
   const m = a.thirstCandidate?.circuit?.maintenance
-  if (!m || !a.clean?.active) return
+  if (!m) return
   for (const key of auxiliary) {
+    if (!a.clean?.active && key !== 'brk' && key !== 'off') continue
     const list = groups[key]
     for (let j = 0; j < list.length; j++) {
       const value = m[key][j]
