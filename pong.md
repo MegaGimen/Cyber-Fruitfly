@@ -1,3 +1,13 @@
+# Phase 15H 接续点 · 2026-12-28 13 时，上海时间
+
+用户让原验收方直接实现。收到“阅读 pong.md 继续”后先看本节、ping.md、DELIVERY.md 顶部及下方“1.0 的五项验收终点”，实测并继续实现，沿用原门槛。仓库 Cyber-Fruitfly，P=/home/research/NNN/phase15。先看 tmux ls、ps、free -m、df -h .、git status 和各日志末尾。两颗 CPU、无 GPU，swap 余量很小。保留无关工作，包括 tools/observation_check.mjs、tools/senses_check.mjs、docs/optic-preview.html、docs/senses.html、swap.md、results/unified 下原有未跟踪实验。不要终止后台实验、修改活动工作树或重复启动同目录作业。按明确的文件列表提交及推送。
+
+- 最新冻结代码 b03fa36 在 P/frozen-b03fa36。P/test15h/status 有步态 14 项、姿态及同伴跨进程恢复。P/test15g 为 be18541 的失败个案，P/test15f 为 2b7d15d，P/test15e 为 1afad23。旧版本的存档不能用新图加载。P/small.sh 接受短提交号建立独立实验树。命令行统一 CYBER_CNS_MMAP=1 MALLOC_ARENA_MAX=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1。原始证据在 results/audit/phase15*。单独保存未通过项，失败不等于脚本中断。
+- cf15_next_normal 在 P/frozen-524c0f7，日志 P/logs/normal.log，已过 9 h，从同一个体跑到 48 h 或死亡。cf15_next_child 从已验证的原 F1 接续，已过成虫年龄 4 h。cf15_controls3 依次延长 noFood 和 noWater 至 3 h。cf15_shadow 从原版 0.75 h 重新绑定丢失的两个方法重放，见 P/work/shadowcheck.json。原版证据有限，必须保留。P/work/keep.py normal 12 和 P/work/keep.py child 21600 可在对应滚动存档尚存时核验并复制，不能传其它版本。只有对应进程已退出才能从 P/run.sh 和 P/child.sh 复原。
+- cf15e_life 的首个 15 分钟存盘预计会因未预载单只同伴图失败。核对 P/test15e/normal.log。be0b444 已修源码，测试通过。1afad23 如需复现须在原命令加 --import ./unified/native_node.mjs。不能在原日志上覆盖。后续长期试验优先另开已经修复的整合版。
+- 继续查 P/work/probeG.mjs 的孤立刺激和 P/work/stride0.log。单侧神经响应与 0.5 µL 糖滴尚未通过，须检查实际味觉短脉冲、侧别与抑制来源，不许给个别场景加行动阈值。接着处理求偶方向、展翅物理、降落、真正后代补给、剩余标量及全套验收。3D 观察室线上、本机 8866 仍是 33b525f，P/ui/devel 经 127.0.0.1:18737 只供开发测试。用 tools/pair_page.py --community --integrated --out 隔离打包，通过真实 Worker、激素与神经读数、逐帧回放后再发布。每轮先冻结代码，再提交数据，写 ping.md 和交付说明。
+
+---
 # Phase 15E 交接 · 2026-12-28 中午
 
 用户已让验收方接手实现。继续时优先读本节、ping.md 最新回复、DELIVERY.md 开头及下方五项 1.0 终点。先查 tmux ls、ps、free -m、df -h .、git status 和各实验末尾。只提交本次改动。不要重置用户的 tools/observation_check.mjs、docs/optic-preview.html、docs/senses.html、tools/senses_check.mjs 以及 results/unified 下原有未跟踪实验。不能停止其他计算。机器只有两个 CPU 线程，注意内存和 swap。

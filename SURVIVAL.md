@@ -1,3 +1,11 @@
+# Phase 15H 生存证据
+
+- [x] 留存 524c0f7 [正常组 9 h](results/audit/survival-phase15/normal-9/state.json)与 [F1 成虫第 4 小时](results/audit/survival-phase15/f1-14400/record.json)两份原始存档。无吞咽。两只个体相互独立，旧版存在已披露的恢复风险。
+- [x] 单独核查 [DNg100 左右输出和步态](results/audit/phase15h_stride_pathway.json)。切断两侧时地面测试位移为零。
+- [ ] [接触选择与吞咽](results/audit/phase15g_gustation.json)仍有小糖滴、单侧水味及左右偏转未通过。[亲代 180 s](results/audit/phase15e_lineage-180.json)未转移精子。[展翅对照](results/audit/phase15f_display_pathway.json)未证明自然威胁动作。
+- [ ] 最终个体的同版 48 h、资源剥夺、同一谱系 F1 补给和新版观察室尚未共同通过。
+
+---
 # Phase 15 生存证据索引
 
 - [x] 已独立归档 [524c0f7 的六小时存活记录](results/audit/survival-phase15/normal-6/run_6h.json)及[F1 三小时状态](results/audit/survival-phase15/f1-10800/record.json)。两份数据属于不同个体，旧版恢复风险详见 DELIVERY.md。

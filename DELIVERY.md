@@ -1,3 +1,38 @@
+# Phase 15H · 走路、品尝与互动仍在整合
+
+同一对 DNg100 现在分别驱动胸部节律网络。b03fa36 的 [14 项行走检查](results/audit/phase15h_stride_pathway.json)全部通过。1.5 s 无飞行地面试验中，完整个体走 13.744 mm。篡改旧的前进标量，肌肉和身体逐帧不变。切左、切右分别走 8.275 和 6.801 mm。按两个 bodyId 或按类型双切，位移均为 0。切腿部运动神经也不再发生位移。这是行走强度输入的改进。剩余的方向、降落、动机竞争和繁殖动作还要核查。
+
+不同冻结点的证据不能相加。以下结果均保留失败。
+
+| 版本 | 获得的证据 | 仍有的缺口 |
+|---|---|---|
+| 1afad23 | [六例 60 s](results/audit/phase15e_resources.json)都喝到纯水，4119 为 149.63 nL。319421 接触左盘后离开，喝到 116.11 nL。[接合刺激](results/audit/phase15e_engagement_pathway.json)、[步态](results/audit/phase15e_stance.json)和[存档](results/audit/phase15e_checkpoint_verify.json)分别通过。 | [自然亲代 180 s](results/audit/phase15e_lineage-180.json)有接触和鸣唱，未接合、未转移精子。未载入同伴图的单只存盘失败，修正为 be0b444。 |
+| 2b7d15d | [姿态 10/10](results/audit/phase15f_stance.json)、[清洁 15/15](results/audit/phase15f_maintenance.json)。[20 次同伴与刺激对照](results/audit/phase15f_display_pathway.json)的 13 个神经、身体、复接和守恒项通过。 | 未达威胁展翅和翅泵标准。切断 AIP 会改变轨迹，不足以判定打斗。 |
+| be18541 | [各足、两唇和口器侧向干预](results/audit/phase15g_gustation.json)中，0.6 µL 水滴在 10 s 吞入 30.637 nL，未发现干抽液。断前足水味代理，2 s 内未吞入。 | 0.5 µL 糖滴 10 s 零吞入。单右唇水刺激、单前足糖刺激偏向和单侧唇糖的 MN9 优势都未完全符合预期。去掉味觉后零抽液，MN9 尚有小响应，严格零活动项失败。 |
+| b03fa36 | 同一求解器读取 358 个上游细胞，新增 816 条跨区连接。地面实验通过。 | 1.5 s 的小糖滴仍未吞入，地面实验中 DNb08 没有放电。 |
+
+### 长程和观察室
+
+正常组 [9 小时存档](results/audit/survival-phase15/normal-9/state.json)和独立 [F1 4 小时状态](results/audit/survival-phase15/f1-14400/record.json)属于 524c0f7 的不同个体。二者存活，均未摄食、饮水或离地。旧版曾因存档别名问题丢失两处起飞输入绑定。只把这些作为条件性观察，不能拼接成新模型的生存证据。线上和本机观察室仍保留验证过的 33b525f 版本。新面板在实验页打包检查，尚未发布。
+
+### 分版本复查
+
+在干净工作树分别检出表中版本，按下列示例操作。输出保存在仓库外，保留非零退出码。可选的 CPU 内核使用 --import ./tools/retina/preload.mjs 和 --import ./tools/cord/preload.mjs。用图原件重建需要本机的 MaleCNS 文件。
+
+```bash
+export CYBER_CNS_MMAP=1 MALLOC_ARENA_MAX=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+node --expose-gc audit/resource_replay.mjs /tmp/replay-e.json 4119 319421 5492287 3896923 2654059 6292177
+node --expose-gc audit/display_pathway.mjs --out /tmp/display-f.json
+node --test audit/ground_balance.test.mjs audit/solitary_restore.test.mjs
+node --expose-gc audit/gustation.mjs --out /tmp/gustation-g.json
+node --expose-gc audit/stride_pathway.mjs --out /tmp/stride-h.json
+python tools/build_thirst_circuit_graph.py --check
+python tools/build_stride.py --check
+```
+
+详见 [科学依据与假设](essay.md#phase-15f--脚的作用点和同伴展翅)和 [当前进度](ping.md)。
+
+---
 # Phase 15C–E · 同一个体的飞行、步态、求偶和存档
 
 这是一份阶段记录。线上与本机观察室仍在已验证的 33b525f，不能从这个页面看到后续实验版本的全部变化。五个 1.0 终点尚未同时通过。
