@@ -122,6 +122,7 @@ export function bindDirection(a) {
       neutral: vec(4),
       generation: -1,
       lastRead: false,
+      memoryMask: '',
       raw: vec(6),
       rate: vec(6),
       slow: vec(2),
@@ -170,6 +171,22 @@ export function shareContact(a, d) {
 // Normalize synaptic conductance by type, identical for both sides. No
 // sign is assigned on the basis of approach or avoidance. APL is driven
 // by the same KCs that supply the individual MBON synapses.
+// The antennae provide a new KC sample at their own cadence. A lesion
+// elsewhere in the animal must not turn the MBON readout into a different
+// integrator. Cache only by masks that can change this read, including
+// their removal, even when the caller mutates a Set in place.
+const memoryAddresses = new Set([...mushroom.ids.kc, ...cells.learnt.map(c=>c[0]), ...cells.apl.map(c=>c[0])])
+const memoryTypes = [...new Set([...cells.learnt, ...cells.apl].map(c=>c[1]))]
+function memoryMask(cut, ids) {
+  let key = cut.KCtoMBON32 ? 'K' : ''
+  for (const type of memoryTypes) if(cut[type]) key += '/' + type
+  if (ids?.size) {
+    const local = []
+    for (const id of ids) if (memoryAddresses.has(id)) local.push(id)
+    if(local.length) key += ':' + local.sort((a,b)=>a-b).join(',')
+  }
+  return key
+}
 function memoryInput(x, kc, mb, cut, ids) {
   const y = x.rate.learnt
   if (!kc || cut.smell || cut.read || cut.MB) {
@@ -262,7 +279,9 @@ export function integrateDirection(a, cut) {
   const m = a.memory,
     ant = m?.antennae,
     active = !(cut.smell || cut.read || cut.MB)
-  if (ant && (d.generation !== ant.generation || active !== d.lastRead || ids)) {
+  const mask = memoryMask(cut, ids)
+  if (ant && (d.generation !== ant.generation || active !== d.lastRead || mask !== d.memoryMask)) {
+    d.memoryMask = mask
     d.generation = ant.generation
     d.lastRead = active
     memoryInput(d.real, m.kc, m.mb, cut, ids)
