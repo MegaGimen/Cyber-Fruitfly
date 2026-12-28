@@ -1,3 +1,24 @@
+# Phase 15Y–Z · 观察入口与独立复查
+
+[现有研究页](https://megagimen.github.io/Cyber-Fruitfly/autonomous.html?scene=life&v=bc4b139) · [本轮结果](ping.md) · [文献与未通过项](essay.md) · [原始断路](results/audit/phase15v_late_noOral.json)
+
+公开研究页仍为 P。当前研发目标是统一观察室中局部回路驱动的自主生活。单体场景不启动整图脉冲传播。多蝇场景中，旧的[雄性上游感觉输入](unified/rivals.mjs)仍用 MaleCNS 完整边表按事件传播，接到[局部求偶回路](thirst_circuit/social.mjs)，局部接管的节点会被屏蔽。未把全脑重建、拟合整脑参数或达到指定任务成功率加入验收。
+
+原始成像提取需要 results/neural/female.tsv，以及 [sources](audit/bit_measurement.json) 所列四份公开源文件。TABLES 指向源文件目录。SRC 依次指向 3b633e4 和 843ce1e 的干净源码工作树。完整观察室入口在通过后才更新。
+
+```bash
+python tools/measure_satiation.py --tables "$TABLES" --check
+export CYBER_CNS_MMAP=1 MALLOC_ARENA_MAX=1
+out=$(mktemp -d)
+for mode in electrode bench free sated
+do
+  node --import "$SRC/tools/retina/preload.mjs" --expose-gc audit/ingestion_state.mjs \
+    --source "$SRC" --mode "$mode" --out "$out/$mode.json" || echo "Inspect $mode"
+done
+```
+
+初次未稳定的 electrode 使用 c498449 的核查脚本，后续使用 295f98d。bench 只测神经，输出 allPassed=false 表示未判定行为。free 与 sated 严格检验实际摄入。
+
 # Phase 15V–Y · 长时独处、升行反馈、触地和听觉
 
 [本轮概览](ping.md) · [阶段门槛](ACCEPTANCE.md) · [3 分钟原始存档](results/audit/survival-phase15/v-180s) · [历史 24 小时](results/audit/survival-phase15/normal-24) · [成品失败项](results/audit/phase15v_worker.json)

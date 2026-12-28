@@ -1,3 +1,11 @@
+# Phase 15Y–Z · 口器的因果对照和饮水调节实验
+
+1. **神经自主性部分通过。** [V 只断求偶到口器](results/audit/phase15v_late_noOral.json)仍吃完 330 nL，首次抽取推迟 6.47 秒。[切断整个升行组](results/audit/phase15v_late_noAN.json)改变路线，180 秒内没有吸入食物。Y 独处 360 秒无误放电，但[相遇](results/audit/phase15y_long.json)也没有触发 aSP22。843ce1e 加入 19 颗饮水调节中继，已验证电流方向。自由行为仍待检验。
+2. **连续生活未通过。** [Y 六分钟](results/audit/survival-phase15/y-360s/run_0.1h.json)吞入纯水 199.36 nL，无食物摄入。[1afad23 的首小时](results/audit/survival-phase15/e-1/run_1h.json)确认飞行 42 次，未补给。旧版 524c0f7 已过 26 小时。不同版本不合并。
+3. **繁殖未通过。** 旧谱系[子代第 10 小时](results/audit/survival-phase15/f1-36000/record.json)存活，尚无摄入。[X 双个体](results/audit/phase15x_pair.json)声音、受器和复接均可核查，仍未接合。
+4. **观察室部分通过。** V [打包页逐步复核](results/audit/phase15v_packed-exact-life-12000.json)12,000 步和裸模拟一致。水池阈值与行为问题仍在，公开研究页保留 P。
+5. **复现部分通过。** [原始表](audit/bit_measurement.json)保留未匹配编号、空白对照与两个计时方法。[离体刺激](results/audit/phase15z_electrode.json)只判定信号方向，行为另算。
+
 # Phase 15V–Y · 发现长时独处的错误输入，新支路从零开始复测
 
 1. **神经自主性部分通过。** V 的[原 40 对唇瓣断路](results/audit/phase15v_lesions.json)恢复，六种独处初态前 3 秒都没有 aSP22 脉冲。但同版[第 180 秒](results/audit/survival-phase15/v-180s)两个细胞累计 880 和 644 次放电，持续激活口器。3b633e4 已接入 10 个升行细胞的 5,572 个有符号接触，正从零验证。

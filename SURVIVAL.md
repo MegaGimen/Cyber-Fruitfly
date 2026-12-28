@@ -1,3 +1,9 @@
+# Phase 15Y–Z · 同一口器的两条支路
+
+- [x] V 的[连续重放](results/audit/phase15v_late.json)通过输入分解、来源守恒和复原核对，仅去掉求偶支路仍能摄食。Y 的[360 秒](results/audit/survival-phase15/y-360s/run_0.1h.json)持续观察不再出现独处放电。
+- [ ] 同版仍需在真正相遇时有相应的神经招募。在缺水与饱水、缺能与饱食条件下分别复测，保留无反应与过量摄入，单次饮水不足以证明稳态。
+- [ ] 原 524c0f7 已超过 26 小时。旧谱系[子代](results/audit/survival-phase15/f1-36000/record.json)羽化后第 10 小时还活着但未摄入。新的未受精亲代与同版长测仍需独立完成。
+
 # Phase 15V–Y · 延迟放电与真实收支
 
 - [x] 历史 524c0f7 的[一天轨迹](results/audit/survival-phase15/normal-24/run_24h.json)及[进餐前](results/audit/survival-phase15/normal-22.5)、[进餐后](results/audit/survival-phase15/normal-23)已归档。第 22 小时 32 分才从第二份食物取食，累计 154.615 nL。24 小时体水 0.6612，能量 0.6229，无纯水摄入及飞行。已知旧版恢复问题单列。

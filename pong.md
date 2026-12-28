@@ -1,3 +1,11 @@
+# Phase 15Z 接手点 · 2026-12-28 上海时间约 21 时 06 分
+
+用户明确要求局部神经回路自主生活。先读本节及后面“1.0 的五项验收终点”、ping.md 顶部。扫描完整解剖表只为找连接、统计真实传入负荷及折算视野。不把全脑重建或逐个拟合突触作为任务。多蝇场景保留有完整边表的上游感觉脉冲实现，局部接管的神经元不能再开第二份状态。非神经的身体模型可以保留，严禁人工公式选动作。用户的观察室、senses 和旧未跟踪结果都保持原样。按明确路径分批提交自己的代码、正反结果与交付，推送 origin/main。
+
+- Y 3b633e4 的 6 分钟独处通过，14 秒相遇也无 aSP22 脉冲，不能以此算解决。Z 843ce1e 实现 PRW075 的真实口器投射，有局部刺激增强，仍需看自由饮用时长和连续生活。P=/home/research/NNN/phase15。检查 tmux ls、P/logs/{child,normal,noFood,noWater}.log、P/test15{t,v,p,y,z}/normal.log 及各自 status，不要改正在跑的冻结目录。内存、交换和硬盘紧张，小批量慢跑。P/work/save_audit.py 先验证，再收录 x:long、y:sated、z:free、z:sated 和各套断路。
+- 下一步核查真实相遇及正前方视觉输入。原论文图 4 在 P/papers/PMC12636603-f4.jpg。已从真实视觉分层和视柱计算 59 颗投射细胞的局部输入映射，脚本 tools/frontal_fields.py，原始表和中间文件在 P/papers/front。P/work/frontPaths.log 是入口分配线索，留意 3 颗 LoVP18 已在 court_inputs.middle 内。勿让视觉层直接读对方位置、距离、性别和场景。要测试无同伴、静止、视觉及接触断路、摄食、复接，保留未通过项。
+- 524c0f7 的 26 小时里程点已在 P/milestones，子代已交付 36,000 秒，后续用 P/work/keep.py 备份。最终版本的 48 小时、对照、未受精亲代到独立子代和前端同版验证仍欠缺。独处与同伴实验均应复核。
+
 # Phase 15Y 接手点 · 2026-12-28 上海时间约 20 时 24 分
 
 用户要求原验收方亲自实现。继续时先读 ping.md 顶部、本文“1.0 的五项验收终点”、git status、tmux ls 及内存。工作目录 /home/research/NNN/Cyber-Fruitfly。P=/home/research/NNN/phase15。分阶段提交自身改动并推送 origin/main。保留用户未提交的观察室和 senses 等文件，不改动后台正在使用的冻结源码目录，不拼接不同版本。
