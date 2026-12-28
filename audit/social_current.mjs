@@ -12,7 +12,8 @@ const vec = (v) => Array.from(v, round)
 export function monitor(repo, world, m, f, report) {
   const graph = raw(repo, 'thirst_circuit/frontal_network'),
     central = raw(repo, 'thirst_circuit/court_inputs')
-  const male = raw(repo, 'reproduction/male'),
+  const male = raw(repo, 'reproduction/male')
+  const hz = raw(repo, 'thirst_circuit/engagement').reference.referenceHz,
     anData = raw(repo, 'thirst_circuit/song_feedback')
   const a = m.thirstCandidate,
     z = a.court,
@@ -91,11 +92,19 @@ export function monitor(repo, world, m, f, report) {
       const up = addProjection('an>engage', e.an),
         loop = addProjection('engage>engage', previous)
       for (let i = 0; i < 2; i++) {
-        const reconstructed = e.p1Current[i] + up[i] + loop[i] + b.synaptic[i]
+        let pulses = 0
+        if (b.packets?.steps) {
+          pulses = b.packets.arrivals[i].reduce((sum,x)=>sum+x,0)/(0.01*hz)
+          assert.ok(abs(pulses-b.eventCurrent[i]) < 1e-8)
+          const imbalance = b.packets.emitted[i]-b.packets.arrived[i]-b.packets.remaining[i]
+          r.integrity.maxEventError = max(r.integrity.maxEventError??0,abs(imbalance))
+        }
+        const reconstructed = e.p1Current[i] + up[i] + loop[i] + b.synaptic[i] + pulses
         r.integrity.maxCurrentError = max(r.integrity.maxCurrentError, abs(b.asp[i] - reconstructed))
       }
       const metrics = {
         total: peak(b.asp),
+        ...(b.eventCurrent ? { pulses: peak(b.eventCurrent), inhibition: min(...b.eventCurrent) } : {}),
         upper: peak(e.p1Current),
         sensory: peak(b.synaptic),
         ascending: peak(up),
@@ -164,6 +173,7 @@ export function monitor(repo, world, m, f, report) {
         an: vec(up),
         recurrent: vec(loop),
         net: vec(b.asp),
+        eventCurrent: b.eventCurrent ? vec(b.eventCurrent) : undefined,
         topology: vec(b.ascending),
         rate: vec(e.an),
         aspVM: vec(b.spiking.vm),
@@ -190,6 +200,11 @@ export function monitor(repo, world, m, f, report) {
     },
     finish() {
       assert.ok(r.integrity.maxCurrentError < 1e-8)
+      if(b.packets) {
+        assert.ok((r.integrity.maxEventError??0)<1e-7)
+        r.packetCount=vec(b.packets.events)
+        r.packetContacts=vec(b.packets.arrived)
+      }
       assert.equal(r.exposure, report.contactMS)
       assert.equal(q.steps, d.steps)
       r.steps = q.steps

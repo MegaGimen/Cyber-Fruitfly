@@ -1,3 +1,4 @@
+import { useCourtEvents } from './court_events.mjs'
 import { restraintIds } from './restraint.mjs'
 import { returnIDs } from './oral_returns.mjs'
 import { PeerCord } from './peer_cord.mjs'
@@ -231,7 +232,11 @@ export function updateCourt(a, cut) {
   b.pip = mean(w.pip)
   z.songActivity = b.songMotor = w.pressure
   const e = I.engage
-  e.set(extension.engage)
+  // The measured middle and frontal contacts reach DNa12 through the
+  // delayed spike queue when their source timing is available. Never
+  // add the same contacts a second time as a graded projection.
+  if (useCourtEvents(cut)) e.fill(0)
+  else e.set(extension.engage)
   P['pc>engage'](z.pc, e)
   P['relay>engage'](z.relay, e)
   P['mal>engage'](z.mal, e, z.inhArea)

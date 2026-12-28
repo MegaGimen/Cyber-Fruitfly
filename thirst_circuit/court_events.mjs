@@ -80,3 +80,6 @@ export function deliver(z, court, cut) {
   }
   z.steps++
 }
+// The graded relays and the legacy solver remain independent audit arms.
+// Every unperturbed animal advances both pulse banks exactly once per tick.
+export const useCourtEvents = cut => !cut.gradedASP && !cut.gradedIntermediates && !cut.filteredASP

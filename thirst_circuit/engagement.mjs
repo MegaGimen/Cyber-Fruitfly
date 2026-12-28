@@ -1,6 +1,7 @@
+import { newPackets, deliver, useCourtEvents } from './court_events.mjs'
 import { chargeOwner } from './oral_returns.mjs'
 import { updateFeedback } from './song_feedback.mjs'
-import { makeBank, integrateRelease, filterReleases } from './release_bank.mjs'
+import { makeBank, integrateRelease, integrateTimed, filterReleases } from './release_bank.mjs'
 // Terminal currents of the two aSP22 descending neurons. The three traces
 // are PSPs with the integration times estimated by McKellar et al. (2019),
 // Figure 4 and STAR Methods. No action probabilities or latencies are read.
@@ -35,6 +36,8 @@ export function blank() {
     ...fields([...names, 'asp', 'arm', 'jaw', 'joint', 'oral', 'fore']),
     sums: fields(['arm', 'jaw', 'joint', 'oral', 'fore']),
     spiking: makeBank(2),
+    packets: newPackets(),
+    eventCurrent: newPair(),
     phase: newPair(),
     events: newPair(),
     firing: newPair(),
@@ -186,16 +189,23 @@ function update(a, b, w, s, cut, dt) {
   cord['an>engage'](e.an, buf)
   cord['engage>engage'](e.engage, buf)
   if (dt !== 0.01) throw Error('aSP22 input interval')
+  const pulses = useCourtEvents(cut) && tc.court?.convergence && tc.court.front
+  if (pulses) deliver(z.packets,tc.court,cut)
   for (let i = 0; i < 2; i++) {
     const contacts = buf[i] + extra[i]
     const off = cut.aSP22 || silence('engage', i, cut, bodyIds)
-    z.asp[i] = contacts
+    // Equivalent rate for the observation panel only. The membrane uses
+    // the time of each synaptic impulse, not this frame-average value.
+    z.eventCurrent[i] = pulses ? z.packets.contacts[i] / (dt * maxHz) : 0
+    z.asp[i] = contacts + z.eventCurrent[i]
     if (cut.gradedASP) {
       e.engage[i] = off ? 0 : mix(e.engage[i], max(0, tanh(contacts / 620)), 0.089, dt)
       continue
     }
     const bank = z.spiking
-    const n = integrateRelease(bank, i, contacts, maxHz, off)
+    const n = pulses
+      ? integrateTimed(bank,i,contacts,maxHz,z.packets.arrivals[i],off)
+      : integrateRelease(bank, i, contacts, maxHz, off)
     e.engage[i] = off ? 0 : filterReleases(bank, i, e.engage[i], 0.089, maxHz)
     z.total[i] += n
     z.events[i] = n
@@ -225,6 +235,8 @@ export function bindEngagement(a) {
     c = a.thirstCandidate.circuit
   e.terminal ??= blank()
   e.terminal.ascending ??= new Float64Array(e.an.length)
+  e.terminal.packets ??= newPackets()
+  e.terminal.eventCurrent ??= newPair()
   c.aspDrive ??= new Float64Array(c.g.n)
   e.update = update.bind(e, a)
 }

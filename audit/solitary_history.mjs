@@ -188,10 +188,11 @@ while (w.ms < r.end.ms && a.alive) {
   P['an>engage'](e.an, an.fill(0))
   P['engage>engage'](previous, loop.fill(0))
   for (let i = 0; i < 2; i++) {
-    const excitation = e.p1Current[i] + z.synaptic[i] + an[i] + loop[i]
+    const averaged = e.p1Current[i] + (z.eventCurrent?.[i]??0)
+    const excitation = averaged + z.synaptic[i] + an[i] + loop[i]
     r.maxInputError = max(r.maxInputError, abs(excitation - z.asp[i]))
-    bins[i].positive += max(0, e.p1Current[i])
-    bins[i].negative += min(0, e.p1Current[i])
+    bins[i].positive += max(0, averaged)
+    bins[i].negative += min(0, averaged)
     bins[i].an += an[i]
     bins[i].feedback += loop[i]
     bins[i].sensory += z.synaptic[i]
