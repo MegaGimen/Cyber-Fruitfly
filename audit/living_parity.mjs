@@ -19,7 +19,10 @@ assert.ok(
   'raw --root DIR --out FILE, then packed --html FILE --ref FILE --out FILE',
 )
 const sceneId = arg('--scene', 'life')
-assert.ok(['life', 'loomFast', 'loom', 'loomStill'].includes(sceneId))
+const droplet = ['dropHalf', 'dropFruit', 'dropSmall', 'dropSip', 'dropTaste', 'dropWater', 'dropDry'].includes(
+  sceneId,
+)
+assert.ok(droplet || ['life', 'loomFast', 'loom', 'loomStill'].includes(sceneId))
 const over = arg('--steps', '12000')
 const count = Number(over)
 assert.ok(Number.isInteger(count) && count > 0)
@@ -44,11 +47,17 @@ const report = {
   done: 0,
   complete: false,
   scope:
-    (sceneId === 'life' ? 'Matched normal release 1/1.' : 'Free-body disk comparison.') +
+    (droplet
+      ? 'Free droplet trial.'
+      : sceneId === 'life'
+        ? 'Matched normal release 1/1.'
+        : 'Free-body disk comparison.') +
     ' Continuous 10 ms records include pose, hormone variables, actual transfers, absorption, left and right MN9 and walking rates. No episode is skipped.',
   series: [],
   seekChecks: 0,
   firstMeal: null,
+  firstDrink: null,
+  firstHydration: null,
   firstFlight: null,
   firstRecovery: null,
 }
@@ -64,8 +73,9 @@ if (direct) {
   const { scene } = await load('survival3/layout.mjs')
   const { CandidateRoom } = await load('thirst_circuit/candidate.mjs')
   const { diskLab } = await load('radial/disk.mjs')
-  const cfg =
-    sceneId === 'life'
+  const cfg = droplet
+    ? (await load('meniscus/scenes.mjs')).prepare(sceneId)
+    : sceneId === 'life'
       ? scene(1, 1, 'normal')
       : diskLab({ rv: sceneId === 'loomFast' ? 20 : 40, still: sceneId === 'loomStill' })
   const w = new CandidateRoom(cfg)
@@ -125,7 +135,7 @@ if (direct) {
   advance = () => w.step()
 } else {
   ref = JSON.parse(readFileSync(arg('--ref')))
-  assert.ok(ref.complete && ref.steps === count && !ref.gitDirty)
+  assert.ok(ref.complete && ref.steps === count && !ref.gitDirty && ref.gitHead === report.gitHead)
   report.referenceCommit = ref.gitHead
   const html = readFileSync(arg('--html'), 'utf8')
   const bundle = JSON.parse(html.split('<script>window.assets=')[1].split('</script>')[0])
@@ -218,22 +228,31 @@ for (let i = 1; i <= count; i++) {
   )
   h.update(JSON.stringify(q) + '\n')
   const meal = q.foodNL > 0 && report.firstMeal === null
+  const drink = q.waterNL > 0 && report.firstDrink === null
+  if (drink) report.firstDrink = q.ms
+  if (q.cells[15] > 0 && q.water > report.initial.water) report.firstHydration ??= q.ms
   if (meal) report.firstMeal = q.ms
   if (q.flights > 0) report.firstFlight ??= q.ms
   if (q.foodNL > 0 && q.energy > report.initial.energy && q.water > report.initial.water && q.cells[15] > 0)
     report.firstRecovery ??= q.ms
   if (
     replay &&
-    (meal || q.ms === report.firstFlight || i === 1 || i % 1000 === 0 || (sceneId !== 'life' && i % 25 === 0))
+    (meal ||
+      drink ||
+      q.ms === report.firstHydration ||
+      q.ms === report.firstFlight ||
+      i === 1 ||
+      i % 1000 === 0 ||
+      (sceneId !== 'life' && i % 25 === 0))
   )
     replay(previous, q)
-  if (i % 100 === 0 || meal || i === count) {
+  if (i % 100 === 0 || meal || drink || q.ms === report.firstHydration || i === count) {
     const digest = seen()
     const row = { ...q, digest }
     const compare = ref?.series[report.series.length]
     report.series.push(row)
     report.done = i
-    if (i % 1000 === 0 || meal || i === count) {
+    if (i % 1000 === 0 || meal || drink || i === count) {
       save()
       console.log(mode, i, q.foodNL, q.waterNL, q.energy, q.water, q.cells[15], q.flights)
     }
@@ -249,6 +268,10 @@ report.complete = true
 report.same = ref
   ? report.digest === ref.digest &&
     report.firstMeal === ref.firstMeal &&
+    report.firstDrink === ref.firstDrink &&
+    report.firstHydration === ref.firstHydration &&
+    report.firstFlight === ref.firstFlight &&
+    report.series.length === ref.series.length &&
     report.firstRecovery === ref.firstRecovery
   : null
 report.recovered = report.firstRecovery !== null
