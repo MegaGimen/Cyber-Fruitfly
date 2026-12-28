@@ -1,0 +1,15 @@
+headroom 1039
+### Browser `cf15alcheck` opened with pid 388297.
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:18742/?scene=orchard');
+```
+### Page
+- Page URL: http://127.0.0.1:18742/?scene=orchard
+- Page Title: 统一果蝇观察室 · Cyber-Fruitfly
+### Snapshot r1
+- [Snapshot](.playwright-cli/page-2026-12-28T17-15-42-131Z.yml)
+low memory, stopping own browser test 348
+### Error
+locator.count: Target page, context or browser has been closed
+Browser 'cf15alcheck' closed
