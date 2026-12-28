@@ -1,0 +1,27 @@
+Opt-in visual projections 5357463c66b34287abfcf8eae6799609e2e9251631cd53ea7521e79ceb2c36a2 AVX-512F
+✔ Measured inhibitory contacts contribute once at full activity, continuously between zero and full (105.94127ms)
+✔ Real loads, terminal release and non-GABA inputs do not change when the feedback neurons become silent (52.155937ms)
+✔ A compact state for every afferent or readout, no duplicate actuator (3.90391ms)
+✔ Afferent addresses and output raster identify original cells and respect a sensory cut (424.742214ms)
+✔ Single male and two-fly observation use the same preparation without initialising the old graph (9704.866699ms)
+✔ Observation.next records every registered afferent and wing sensor on actual display frames (4204.8564ms)
+✔ All new postsynaptic scales use the matching body, exclude peripheral terminals and avoid duplicate shunts (86.447245ms)
+✔ Silent registered axons exactly preserve the original input scale up to roundoff (16.986895ms)
+✔ Signed mixed currents and open conductances agree with independent edge sums including shuffled lesions (283.555001ms)
+✔ Every reciprocal contact is either in the incoming matrix or in the returning conductance, once (144.610279ms)
+✔ An inactive feedback partner gives zero current and shunt. All active paths enter with their own sign (49.813471ms)
+✔ GNG552 and VES043 receive both sets of signals on their existing membranes (133.762707ms)
+✔ The four touch views keep the exact canonical membrane value in a free encounter (13103.460907ms)
+✔ a solitary fly restores without loading the peer graph or losing flight and visual bindings (11390.666551ms)
+✔ Incoming loads, axons, previous 89 cell pairs and both polarities (25.386609ms)
+✔ All AN to AN contacts use the old state, lesions do not rescale remaining inputs (99.593071ms)
+✔ Solitary observer is passive and measures mouth withdrawal before delayed swallowing (8844.65357ms)
+✔ Compatibility tag scope includes secondary neural modules and the trace, excludes published results (0.72867ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 59990.00741

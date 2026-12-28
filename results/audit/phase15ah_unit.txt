@@ -1,0 +1,53 @@
+Opt-in visual projections 5357463c66b34287abfcf8eae6799609e2e9251631cd53ea7521e79ceb2c36a2 AVX-512F
+✔ Measured inhibitory contacts contribute once at full activity, continuously between zero and full (118.476869ms)
+✔ Real loads, terminal release and non-GABA inputs do not change when the feedback neurons become silent (18.138836ms)
+✔ Central terminal dynamics converge at rest and scale with the exact integrated rate under sustained activation (219.766719ms)
+✔ A coincident refill and conductance pole stays finite and agrees with independent quadrature (11.749278ms)
+✔ Every reciprocal branch is restricted to its receiver. No change at feedforward axons or in the paired reference (93.936854ms)
+✔ A compact state for every afferent or readout, no duplicate actuator (38.776584ms)
+✔ Afferent addresses and output raster identify original cells and respect a sensory cut (363.509415ms)
+✔ Single male and two-fly observation use the same preparation without initialising the old graph (9020.941494ms)
+✔ Observation.next records every registered afferent and wing sensor on actual display frames (2950.446298ms)
+✔ All new postsynaptic scales use the matching body, exclude peripheral terminals and avoid duplicate shunts (45.356157ms)
+✔ Silent registered axons exactly preserve the original input scale up to roundoff (23.115606ms)
+✔ Signed mixed currents and open conductances agree with independent edge sums including shuffled lesions (511.728675ms)
+✔ Every reciprocal contact is either in the incoming matrix or in the returning conductance, once (182.086657ms)
+✔ An inactive feedback partner gives zero current and shunt. All active paths enter with their own sign (28.522637ms)
+✔ GNG552 and VES043 receive both sets of signals on their existing membranes (118.912061ms)
+✔ The four touch views keep the exact canonical membrane value in a free encounter (14505.690136ms)
+✔ a solitary fly restores without loading the peer graph or losing flight and visual bindings (21227.511677ms)
+✔ Incoming loads, axons, previous 89 cell pairs and both polarities (43.950988ms)
+✔ All AN to AN contacts use the old state, lesions do not rescale remaining inputs (167.17115ms)
+✖ Solitary observer is passive and measures mouth withdrawal before delayed swallowing (15407.518569ms)
+✔ Compatibility tag scope includes secondary neural modules and the trace, excludes published results (18.405654ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 20
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 75838.572659
+
+✖ failing tests:
+
+test at audit/song_feedback.test.mjs:75:1
+✖ Solitary observer is passive and measures mouth withdrawal before delayed swallowing (15407.518569ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+    assert.ok(m.solitary.sourceNL[1] > 0)
+
+      at TestContext.<anonymous> (file:///home/research/NNN/phase15/frozen-4ba37e9/audit/song_feedback.test.mjs:87:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
