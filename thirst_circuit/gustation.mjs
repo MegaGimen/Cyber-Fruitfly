@@ -1,4 +1,5 @@
 import { lipTransmission, prolegTransmission } from './sulfakinin.mjs'
+import sustained from './sustained_taste.json' with { type: 'json' }
 import spikeRates from '../sap/rates.json' with { type: 'json' }
 import { terminal } from '../sap/terminal.mjs'
 // The same sensory surface sampled by the camera and both inlet checks.
@@ -72,31 +73,53 @@ export function adaptationAt(mm, age) {
   const p = clip(Math.log(Math.max(1, mm) / 100) / Math.log(5))
   return a + p * (b - a)
 }
-function exposure(bank, j, activity, mm, dt, rest, off) {
+// The two preparations have different onset rates. Use the dimensionless
+// fraction of each preparation's own first bin. The seven short bins are
+// still used exactly, including in the original seven-second control.
+const shortEnd = trains[0].length - 0.5
+const sustainedAge = sustained.rows.map(row => row.startS + sustained.binSeconds / 2)
+const sustainedRatio = sustained.rows.map(row => row.hz / sustained.rows[0].hz)
+sustainedAge[0] = shortEnd
+sustainedRatio[0] = trains[1].at(-1)
+const endAge = sustainedAge.at(-1)
+export function sustainedAdaptationAt(mm, age) {
+  if (age <= shortEnd || mm <= 100) return adaptationAt(mm, age)
+  const t = Math.min(endAge, age)
+  let j = 1
+  while (j < sustainedAge.length - 1 && t > sustainedAge[j]) j++
+  const w = (t - sustainedAge[j - 1]) / (sustainedAge[j] - sustainedAge[j - 1])
+  const high = sustainedRatio[j - 1] + w * (sustainedRatio[j] - sustainedRatio[j - 1])
+  const low = trains[0].at(-1)
+  return low + clip(Math.log(mm / 100) / Math.log(5)) * (high - low)
+}
+function exposure(bank, j, activity, mm, dt, rest, off, short) {
   if (activity === 0 || off) {
     bank[j] *= rest
     return 1
   }
-  const response = adaptationAt(mm, bank[j] + 0.5 * dt)
-  bank[j] = Math.min(trains[0].length, bank[j] + dt)
+  const extended = !short && mm > 100
+  const response = (extended ? sustainedAdaptationAt : adaptationAt)(mm, bank[j] + 0.5 * dt)
+  bank[j] = Math.min(extended ? endAge : trains[0].length, bank[j] + dt)
   return response
 }
 export function transduce(q, s, cut, gate, dt, dopamine, insulin, dsk) {
   const rest = exp(-dt * recovery)
+  const shortLeg = cut.shortL4 || cut.shortTarsal
+  const shortLip = cut.shortL4 || cut.shortLabellar
   for (let i = 0; i < 6; i++) {
     // Ling et al. f5v, 100 mM sucrose, 200–700 ms: 91.8 Hz (T1),
     // 49.5 Hz (T2). T3 borrows the T2 recording. Lower doses use the
     // same linear interpolation used by the spiking reconstruction.
     const raw = cut.taste || cut.tarsus ? 0 : clip(s.distalMM ? s.distalMM[i] / 100 : (s.tarsal?.[i] ?? 0))
     const firing = i < 2 ? 0.918 : 0.495
-    const fraction = exposure(q.adapt, i, raw, s.distalMM?.[i] ?? 100 * raw, dt, rest, cut.legAdaptation)
+    const fraction = exposure(q.adapt, i, raw, s.distalMM?.[i] ?? 100 * raw, dt, rest, cut.legAdaptation, shortLeg)
     const availability=prolegTransmission(i,dsk,cut)
     q.tarsal[i] = firing * raw * fraction * availability
     // Local taste afferents on tarsomeres 4 and 5 share the same
     // physical sample as the pad ledger. They adapt separately.
     const mm = s.fourthMM?.[i] ?? 0
     const proximal = cut.taste || cut.tarsus ? 0 : clip(mm / 100)
-    q.segments[i] = availability * proximal * exposure(q.fourthAdapt, i, proximal, mm, dt, rest, cut.legAdaptation)
+    q.segments[i] = availability * proximal * exposure(q.fourthAdapt, i, proximal, mm, dt, rest, cut.legAdaptation, shortLeg)
     q.segments[i + 6] = raw * fraction * availability
   }
   const mod = dopamine * (1 - insulin)
@@ -107,7 +130,7 @@ export function transduce(q, s, cut, gate, dt, dopamine, insulin, dsk) {
     q.water[i] = cut.taste || cut.ppk28 ? 0 : max(lip, 0.9 * probe) * gate
     const level = cut.taste || cut.labellar ? 0 : clip(s.sweetLips?.[i] ?? s.sweet ?? 0)
     const concentration = Math.min(1000, Math.max(0, s.sweetLipsMM?.[i] ?? 1000))
-    const fraction = exposure(q.lipAdapt, i, concentration * level, concentration, dt, rest, cut.lipAdaptation)
+    const fraction = exposure(q.lipAdapt, i, concentration * level, concentration, dt, rest, cut.lipAdaptation, shortLip)
     q.sweet[i] =
       level *
       fraction *
