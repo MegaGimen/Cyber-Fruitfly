@@ -1,3 +1,4 @@
+import { recurrentPartners, newCholinergicState, advanceTerminals, terminalView, restoreView } from './oral_ach.mjs'
 import { registerRecipients, recipientDrive } from './recipient_loads.mjs'
 import { addReciprocalRelays, registerReturns, newReturnSignals, sampleReturnInputs, returnBase, returnEnd } from './oral_returns.mjs'
 import { bindRetina, unbindRetina } from './social_vision.mjs'
@@ -323,6 +324,7 @@ installFeedbackLoads(UNIFIED_G)
 registerReturns(UNIFIED_G)
 registerShunts(UNIFIED_G)
 registerRecipients(UNIFIED_G)
+const ORAL_RECIPROCAL = recurrentPartners(UNIFIED_G)
 
 // --- Exact 1-to-1 (bodyId, idx) maps for compass.json (62 shared cells) & sleep.json (71 shared cells) ---
 function mapGroupToUnified(db, groupName) {
@@ -525,7 +527,7 @@ function meanIdx(arr, idxs) {
   return s / idxs.length
 }
 
-// --- Unified 551-node Single-Specimen MaleCNS Local Circuit ---
+// --- Unified single-specimen MaleCNS local circuit ---
 export class UnifiedLocalCircuit {
   constructor() {
     this.g = UNIFIED_G
@@ -533,6 +535,8 @@ export class UnifiedLocalCircuit {
     this.next = new Float64Array(this.g.n)
     this.vMean = new Float64Array(this.g.n)
     this.nextMean = new Float64Array(this.g.n)
+    this.oralACh = newCholinergicState(this.g.n)
+    this.meanACh = newCholinergicState(this.g.n)
     this.moistureInput = new Float64Array(this.g.n)
     this.visDrive = new Float64Array(VIS_PROJ_N)
     this.frame = new Float64Array(21)
@@ -1064,6 +1068,7 @@ export class UnifiedLocalCircuit {
       tasteCurrents(this, nextArr, cut, isBlocked, isMainState)
       legCurrents(this, nextArr, cut, isBlocked, isMainState)
       terminalRelease(this, stateArr, nextArr, cut, isBlocked)
+      const terminals = advanceTerminals(isMainState ? this.oralACh : this.meanACh, stateArr, dtSub, cut)
       for (const i of this.vp4Idx) {
         const sd = sideIdx(g.nodes[i])
         if (sd >= 0) nextArr[i] = isBlocked(i) || cut.HRN_VP4 ? 0 : vp4In[sd]
@@ -1228,7 +1233,9 @@ export class UnifiedLocalCircuit {
           nextArr[i] = 0
           continue
         }
-        const denom = currentLoad(g,i,stateArr,useFastCSR)
+        const partners = ORAL_RECIPROCAL[i]
+        const transmitted = terminalView(terminals, partners, stateArr)
+        const denom = currentLoad(g,i,transmitted,useFastCSR)
         let cur = this.moistureInput[i]
         if (denom) {
           const skipVisDirect = Boolean(cut.noDirect && nd.type === 'DNa02')
@@ -1238,7 +1245,7 @@ export class UnifiedLocalCircuit {
               const sNode = srcIdx[p]
               if (skipVisDirect && (NODE_MOD_MASK[sNode] & 4)) continue
               if (skipVisRelay && (NODE_MOD_MASK[sNode] & 8)) continue
-              cur += stateArr[sNode] * edgeW[p]
+              cur += transmitted[sNode] * edgeW[p]
             }
           } else {
             const inc = incoming[i]
@@ -1246,12 +1253,13 @@ export class UnifiedLocalCircuit {
               const sNode = inc[k][0]
               if (skipVisDirect && (NODE_MOD_MASK[sNode] & 4)) continue
               if (skipVisRelay && (NODE_MOD_MASK[sNode] & 8)) continue
-              cur += stateArr[sNode] * inc[k][1]
+              cur += transmitted[sNode] * inc[k][1]
             }
           }
         }
         const current = cur+(nav?.[i]??0)+(this.displayCurrent?.[i]??0)
-        const central = recipientDrive(this,stateArr,i,current,denom,useFastCSR,cut)
+        const central = recipientDrive(this,transmitted,i,current,denom,useFastCSR,cut)
+        restoreView(terminals, partners, stateArr)
         const synDrive = central + (this.launchDrive?.[i]??0) + (this.aspDrive?.[i]??0) + this.oralReturns.touch[i]
 
         // Converging real MaleCNS thermal drive (TRN -> PN -> bridge -> DNa02)

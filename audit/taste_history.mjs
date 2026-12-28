@@ -206,8 +206,28 @@ if (g.returnRows) {
     finalRestore: {},
   })
 }
+const terminalModel = existsSync(resolve(repo, 'thirst_circuit/oral_ach.json'))
+if (terminalModel) {
+  r.kinetics = 'Compare matched central ACh kinetics with availability held at one, with the slower nerve-stimulation recovery model, or without either kinetic component. All cells and sensory adaptation retained.'
+  Object.assign(plan, {
+    noDepletion: { cut: { noAChDepletion: true } },
+    evoked: { cut: { evokedACh: true } },
+    previous: { cut: { instantCentral: true } },
+    previousAged: { ms: 1100, late: true, cut: { instantCentral: true } },
+    noDepletionAged: { ms: 1100, late: true, cut: { noAChDepletion: true } },
+    evokedAged: { ms: 1100, late: true, cut: { evokedACh: true } },
+    kineticsRestore: {},
+  })
+}
 for (const [key, cond] of Object.entries(plan)) trial(key, cond)
 const v = r.trials
+if (terminalModel) {
+  r.checks.releaseRestore = v.kineticsRestore.digest === v.history.digest
+  r.checks.releaseMatched = [v.noDepletion, v.previous, v.evoked].every(
+    (x) => x.peak.rawFoot === v.history.peak.rawFoot && x.steady.rawFoot === v.history.steady.rawFoot,
+  )
+  r.checks.releasePost = [v.water, v.sugar, v.raw, v.aged].every(x => x.post.MN9 < 0.02)
+}
 if (g.returnRows) {
   r.checks.waterRestore = v.water.digest === v.waterReturnRestore.digest
   r.checks.finalRestore = v.history.digest === v.finalRestore.digest
