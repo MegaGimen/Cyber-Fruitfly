@@ -22,7 +22,8 @@ const cutCell = (idx, cut, bodyIds) => bodyIds?.has(idx[0]) || cut[idx[1]]
 const block = (k, j, cut, bodyIds) => cutCell(cells[g[k][j]], cut, bodyIds)
 const silence = (k, j, cut, bodyIds) => cutCell(m.cells[m.groups[k][j]], cut, bodyIds)
 const seconds = { jaw: exp(-1.5), abd: exp(-0.7), arm: exp(-0.8) }
-const maxHz = 160
+const maxHz = db.reference.referenceHz
+const transmission = db.reference.abdGain
 const newPair = () => new Float64Array(2)
 const channels = Object.keys(seconds)
 export const terminalCells = [...g.arm, ...g.jaw, ...g.joint, ...m.groups.relay, ...m.groups.motor]
@@ -51,16 +52,16 @@ export function terminalStep(z, rate, dt = 0.01) {
   for (let i = 0; i < 2; i++) {
     const hz = rate[i] * maxHz
     const phase = z.phase[i]
-    const n = floor(phase + dt * hz)
+    const n = floor(phase + dt * hz + 1e-12)
     z.total[i] += n
     z.events[i] = n
     z.firing[i] = hz
-    z.phase[i] = phase + dt * hz - n
+    z.phase[i] = max(0, phase + dt * hz - n)
     for (const k of channels) {
       const tau = seconds[k],
         w = z.weighted[k]
       w[i] *= exp(-dt / tau)
-      for (let j = 1; j <= n; j++) w[i] += exp(-(dt - (j - phase) / hz) / tau)
+      for (let j = 1; j <= n; j++) w[i] += exp(-max(0, dt - (j - phase) / hz) / tau)
       z.trace[k][i] = w[i] / (tau * maxHz)
     }
     z.common[i] = (z.trace.arm[i] + z.trace.jaw[i]) * 0.5
@@ -73,21 +74,21 @@ const abdominalMax = (() => {
   const d = Float64Array.of(1, 1),
     i = new Float64Array(m.groups.relay.length),
     o = new Float64Array(m.groups.motor.length)
-  cord['engage>relay'](d, i)
+  cord['engage>relay'](d, i, transmission)
   for (let j = 0; j < i.length; j++) i[j] = max(0, tanh(i[j] / 10))
   cord['relay>motor'](i, o)
-  cord['engage>motor'](d, o)
+  cord['engage>motor'](d, o, transmission)
   return mean(o.map((x) => max(0, tanh(x / 20))))
 })()
 function abdomen(e, z, cut, bodyIds, dt) {
   const { relay, motor, buf } = e
   const v = z.trace.abd
-  cord['engage>relay'](v, buf.fill(0))
+  cord['engage>relay'](v, buf.fill(0), transmission)
   for (let j = 0; j < relay.length; j++)
     relay[j] =
       cut.terminalIN || silence('relay', j, cut, bodyIds) ? 0 : mix(relay[j], max(0, tanh(buf[j] / 10)), 0.026, dt)
   cord['relay>motor'](relay, buf.fill(0))
-  cord['engage>motor'](v, buf)
+  cord['engage>motor'](v, buf, transmission)
   for (let j = 0; j < motor.length; j++)
     motor[j] =
       cut.abdominalMN || silence('motor', j, cut, bodyIds)
@@ -102,7 +103,7 @@ export function transmit(e, z, cut, bodyIds, dt = 0.01) {
   for (const k of ['arm', 'jaw', 'joint']) {
     const current = z.sums[k].fill(0)
     const sample = k === 'joint' ? z.common : z.trace[k]
-    P['asp>' + k](sample, current)
+    P['asp>' + k](sample, current, k === 'arm' || k === 'fore' ? db.reference.foreGain : 1)
     for (let j = 0; j < current.length; j++) {
       const shut = cut.aspRelay || block(k, j, cut, bodyIds)
       z[k][j] = shut ? 0 : mix(z[k][j], max(0, tanh(current[j] / 130)), 0.025, dt)
@@ -111,7 +112,7 @@ export function transmit(e, z, cut, bodyIds, dt = 0.01) {
   for (const k of ['oral', 'fore']) {
     const current = z.sums[k].fill(0)
     const sample = k === 'fore' ? z.trace.arm : z.trace.jaw
-    if (!cut.aspDirect) P['asp>' + k](sample, current)
+    if (!cut.aspDirect) P['asp>' + k](sample, current, k === 'arm' || k === 'fore' ? db.reference.foreGain : 1)
     for (const pre of ['arm', 'jaw', 'joint']) P[pre + '>' + k](z[pre], current)
     for (let j = 0; j < current.length; j++) {
       z[k][j] = cut[k === 'fore' ? 'aspFore' : 'aspOral'] || block(k, j, cut, bodyIds) ? 0 : current[j]

@@ -129,7 +129,99 @@ side = {i: proj["cells"][str(i)][2] for i in front}
 cells = {
     i: [ids[i], types[i], side.get(i, 0), float(sign[i])] for i in sum(g.values(), [])
 }
+
+
+def abdominal_conductance():
+    # Reference from the ex-vivo spike-count fit in McKellar et al. 2019.
+    # This is a calibration of one presynaptic current scale, not the
+    # fitted behavioural response function. No trajectory is used.
+    graph = read("reproduction/male.json")
+
+    def matrix(a, b):
+        u = np.zeros((len(graph["groups"][b]), len(graph["groups"][a])))
+        edges = np.array(graph["edges"][a + ">" + b]).reshape(-1, 3)
+        for j, k, n in edges:
+            ix = graph["groups"][a][k]
+            u[j, k] = n * graph["cells"][str(ix)][2]
+        return u
+
+    axon = matrix("engage", "relay").sum(axis=1)
+    direct = matrix("engage", "motor").sum(axis=1)
+    vnc = matrix("relay", "motor")
+
+    def recruitment(x):
+        r = np.tanh(np.maximum(0, x * axon / 10))
+        return np.tanh(np.maximum(0, (vnc @ r + x * direct) / 20)).mean()
+
+    # Identify the smallest common presynaptic gain with half-maximal
+    # motor recruitment at the published integrated midpoint.
+    ratio = 22 / (160 * np.exp(-0.7))
+
+    def fraction(gain):
+        return recruitment(gain * ratio) / recruitment(gain)
+
+    lo, hi = 0.0001, 1.0
+    assert fraction(lo) < 0.5 < fraction(hi)
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        if fraction(mid) > 0.5:
+            hi = mid
+        else:
+            lo = mid
+    return {
+        "abdGain": round(float(mid), 9),
+        "referenceHz": 160,
+        "integratedPulses": 22,
+        "before": round(float(fraction(1)), 6),
+        "after": round(float(fraction(mid)), 6),
+    }
+
+
+def foreleg_conductance():
+    # Use the steady-state response of the measured bilateral T1 pathways
+    # and the pre-existing unit transfer to estimate a common terminal gain.
+    def weights(a, b):
+        v = np.zeros((len(g[b]), len(g[a])))
+        for j, k, n in np.array(edges[a + ">" + b]).reshape(-1, 3):
+            v[j, k] = n * float(sign[g[a][k]])
+        return v
+
+    arms = ["arm", "jaw", "joint"]
+    aff = {k: weights("asp", k).sum(axis=1) for k in arms}
+    out = {k: weights(k, "fore") for k in arms}
+    direct = weights("asp", "fore").sum(axis=1)
+    ratio = 42 / (160 * np.exp(-0.8))
+    sizes = np.array([max(0.1, proj["cells"][str(i)][4]) for i in m["legMN"]])
+    med = sorted(sizes)[len(sizes) // 2]
+    comp = np.clip(np.sqrt(med / sizes[maps["fore"]]), 0.5, 2)
+    left = np.array([side[i] == 1 for i in front])
+
+    def force(scale):
+        v = direct * ratio * scale
+        for k in arms:
+            x = aff[k] * ratio * (scale if k == "arm" else 1)
+            v += out[k] @ np.tanh(np.maximum(x, 0) / 130)
+        rate = 60 * np.tanh(np.maximum(0, 35 * v * comp / 110 - 1) / 60)
+        return np.mean([np.tanh(rate[sel].mean() / 15) for sel in [left, ~left]])
+
+    lo, hi = 0.001, 10
+    assert force(lo) < 0.5 < force(hi)
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        if force(mid) > 0.5:
+            hi = mid
+        else:
+            lo = mid
+    return {
+        "foreGain": round(float(mid), 9),
+        "integratedFore": 42,
+        "foreBefore": round(float(force(1)), 6),
+        "foreAfter": round(float(force(mid)), 6),
+    }
+
+
 result = {
+    "reference": {**abdominal_conductance(), **foreleg_conductance()},
     "specimen": "MaleCNS v1.0",
     "groups": g,
     "cells": cells,

@@ -185,7 +185,7 @@ function decide(w, a) {
   if (a.jaw) a.mouthSource = a.jaw.sample(w, a, s)
   s.panorama = verticalImage(0, a.panorama, (2 * PI * a.z) / (14 * w.cfg.stripes))
   social(w, a, s)
-  samplePeerMouth(w,a,s)
+  samplePeerMouth(w, a, s)
   rivalry(a, s, dt, cut, w.light, w.flies.length > 1)
   a.clean.sense(s, cut, dt)
   s.groomReflex = a.clean.drive
@@ -202,7 +202,15 @@ function decide(w, a) {
   a.thorax.feedback(a, s, cut)
   if (a.deployment) a.deployment.sweep(collision, w, a, dt, cut)
   else collision(w, a, dt, cut)
-  a.oral.input(s, cut)
+  // Cuticle can deflect the labellar bristles too. Never write this contact
+  // back into the food-only lipTouch, waterLips, sweet or source ledger.
+  const peerLip = r.engagement?.terminal?.lipHits
+  if (peerLip && !cut.peerBristles && (peerLip[0] || peerLip[1])) {
+    a.oral.input(
+      { bolus: s.bolus, lipTouch: [max(s.lipTouch[0], peerLip[0]), max(s.lipTouch[1], peerLip[1])] },
+      cut,
+    )
+  } else a.oral.input(s, cut)
   b.environment.flight.maintenance.seconds = dt
   // The shared pursuit and feeding competition in Brain.update also calls
   // the mushroom body, compass, tarsal CPG and flight circuitry.
