@@ -22,6 +22,7 @@ import { bindLaunch,launchStep,syncTouch,steerIds,flightReadout,flightDots } fro
 import { attachCourt, detachCourt, updateCourt, reportCourt, courtReadout, courtDots } from './social.mjs'
 import { attachMaintenance, detachMaintenance, supportInput, sharedInput, maintenanceDots } from './maintenance.mjs'
 import circuit from './circuit.json' with { type: 'json' }
+import { addStateRelays, includeStateLoads, stateRelayBase, stateRelayEnd } from './state_relays.mjs'
 import afferents from './afferents.json' with { type: 'json' }
 import { addLegTaste, legCurrents, legTasteBase } from './leg_taste.mjs'
 import { addHumidityInputs, dendriticLoads, humidityInputBase, readHumidityInputs } from './humidity_inputs.mjs'
@@ -310,8 +311,9 @@ function oralAfferents(core) {
   return { ...core, nodes, edges: core.edges.concat(afferents.edges) }
 }
 
-export const UNIFIED_G = buildUnifiedGraph(addHumidityInputs(addLegTaste(oralAfferents(circuit.unified))))
+export const UNIFIED_G = buildUnifiedGraph(addStateRelays(addHumidityInputs(addLegTaste(oralAfferents(circuit.unified)))))
 UNIFIED_G.dendriticLoad = dendriticLoads(UNIFIED_G)
+includeStateLoads(UNIFIED_G)
 
 // --- Exact 1-to-1 (bodyId, idx) maps for compass.json (62 shared cells) & sleep.json (71 shared cells) ---
 function mapGroupToUnified(db, groupName) {
@@ -712,7 +714,7 @@ export class UnifiedLocalCircuit {
     // Read pre-update currents from v so updates mirror synchronous step in endocrine/feeding.mjs
     const prwInIdx = this.endoPrwInLocal[0]
     let nextBit = 0
-    if (!(cut.BiT || cutBodySet?.has(nodes[prwInIdx].bodyId))) {
+    if (!(cut.BiT || cut.PRW004 || cutBodySet?.has(nodes[prwInIdx].bodyId))) {
       let isnCur = 0
       let prwCur = 0
       for (let p = rowPtr[prwInIdx], pe = rowPtr[prwInIdx + 1]; p < pe; p++) {
@@ -1009,12 +1011,13 @@ export class UnifiedLocalCircuit {
       if (cut.MN2 && t.startsWith('MN2')) return true
       if (i >= afferents.base && i < legTasteBase && cut.oralAfferents) return true
       if (i >= legTasteBase && i < humidityInputBase && cut.segmentRelays) return true
-      if (i >= humidityInputBase && cut.humidityInputs) return true
+      if (i >= humidityInputBase && i < stateRelayBase && cut.humidityInputs) return true
+      if (i >= stateRelayBase && i < stateRelayEnd && cut.stateRelays) return true
       if ((NODE_MOD_MASK[i] & 2) && cut[t]) return true
       if ((NODE_MOD_MASK[i] & 1) && (cut[t] || (cut.tasteBranch && nd.mods.includes('tasteBranch')))) return true
       if (cut.MN9 && t === 'MN9') return true
       if (cut.ISN && t === 'ISN') return true
-      if (cut.BiT && t === 'PRW004') return true
+      if ((cut.BiT || cut.PRW004) && t === 'PRW004') return true
       if (cut.PRW075 && t === 'PRW075') return true
       if (cut.IPC && t === 'IPC') return true
       if (cutFdg && t === 'GNG588') return true
@@ -1028,7 +1031,7 @@ export class UnifiedLocalCircuit {
 
     const propagate = (stateArr, nextArr, vp4In, vp5In, thermIn, lalIn, isMainState) => {
       // Removed artificial bitGate = max(0, 1 - 1.15 * bitVal) hard-zero shortcut.
-      // BiT (PRW004) acts via its real PRW004 -> PRW075 / IPC -> insulin neuroendocrine circuit.
+      // BiT and PRW075 share one state between endocrine and central afferents.
       const sugarTerminalGain = labellarGain
       const nav = isMainState?this.directionDrive:this.directionReference
       nextArr.fill(0)
