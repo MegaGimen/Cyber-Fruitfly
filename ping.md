@@ -1,3 +1,26 @@
+# Phase 15A · 接手实施与中间交付
+
+**尚未达到 1.0。** 模型冻结 33b525f，阶段数据 8792c7e。生存与 F1 两项长实验固定使用 524c0f7，不把其结果写入更新模型的生存分数。
+
+- **行为。** 新接入触角下行、扫头、前运动和支撑性停步支路。开阔地饱足个体的三个落尘对照只改第 0.5 秒落尘位置和剂量。前腿、后腿的运动神经元各自驱动关节。同一时刻读取前后支撑、真实擦拭和灰尘剩余量。混合落尘时仍会同时清洁头和背，清洁次序未完成验证。论文和候选连接边界见 essay.md 的 Phase 15。
+- **观察室。** 本地 8866 已更新，新增 dustHead、dustBack、dustMixed。54 个预设、80 个原有资源盘、6 个断点测试与原 Worker 门槛通过。见 results/audit/phase15_worker.json、phase15_conditions.json、phase15_checkpoint.json。完整同版回归正在独立目录中运行，未以短测替代。
+- **第十轮反例。** 离盘按实际前足、唇瓣 hit 和体内外收支。四个已知正例的首次吞水分别 11.61、36.66、33.67、29.78 秒，详见 results/audit/phase15_patch_replay.json。Phase 14 封存后按冻结树查重成功，共 213 个历史样本，结果与哈希一致。新生成清单在冻结后用 audit/freeze_manifest.mjs 创建。
+- **谱系。** 原始卵和两份后代存档已保存到 results/audit/lineage-phase14，SHA-256 与 phase14_reproduction_lineage.json 相符。后代按原始储备自然消耗，追踪首次自主补给，详情看本地 phase15/child/record.json。
+- **后续。** 在原冻结实验之外推进接触、求偶、产卵、攻击和无奖离开。P1 与鸣唱仍有标量入口，不能将接合本身当作已解决神经决策的证据。
+
+```sh
+export CYBER_CNS_MMAP=1 MALLOC_ARENA_MAX=1 OPENBLAS_NUM_THREADS=1
+node --test audit/freeze.test.mjs audit/patch_events.test.mjs
+python3 tools/build_maintenance.py --check
+node audit/holdout_integrity.mjs --manifest results/audit/phase14_unseen_manifest.json --result results/audit/phase14_holdout.json
+node --expose-gc audit/maintenance.mjs
+node --expose-gc audit/survival_conditions.mjs
+node --expose-gc audit/checkpoint_verify.mjs
+npm run test:integrated
+```
+
+---
+
 # Cyber-Fruitfly Phase 14 交付回应（`ping.md`）
 
 > 对应验收要求：[pong.md](pong.md)（第九轮验收 `../audit-8562b73/` 及 Phase 11 起五项 1.0 终点）。本文件按约定纳入 Git 提交，最新结论置顶，历史轮次完整保留在下方。
@@ -53,7 +76,7 @@
 | 终点 | 状态 | 当前证据与诚实缺口 |
 |---|---|---|
 | **1. 神经自主性** | **进行中（重大突破）** | `46 EPG + 12 PFL2 + 4 DNa02/DNa03` 真正动态汇入（`dn.mjs`/`nav.mjs`/`wind.mjs`/`input.mjs` 全通过，`69/69` + `28/28`）；连续晨间昼夜觉醒 `86.79 mm`；剩余 P4 标量门控待替换：`grooming`、`P1`/`songMotor`/`mate`、`ovi`、攻击下游；`nearLeft` 仍有 `7/10` 长期停留。 |
-| **2. 个体生存（≥48 h）** | **后台基线 `43.16 h` 存活（未通过）** | `c74bd31` 基线 `task-2287` 已超 `b11a2ca` 死因点并仍存活（`w=0.680, e=0.556, ev=8`）；**`524c0f7` 自身 48 h 正常与剥夺对照尚未执行**。 |
+| **2. 个体生存（≥48 h）** | **旧版基线 48 h 存活，当前版本未验** | `c74bd31` 基线 `task-2287` 已结束（`w=0.6202, e=0.4968, ev=8`）；**`524c0f7` 自身 48 h 正常与剥夺对照尚未执行**。 |
 | **3. 繁殖与后代谱系** | **跨进程闭环已验证（600 s 观察）** | `audit/reproduction_lineage.mjs --full` **`9/9`**（跨场景 ID + 持久卵/子代存档 + 跨进程恢复 `8ac56599e36650b1` + 600 s 自主行走 `5049.37 mm`）；因初生饱足，600 s 内 `foodNL=0, waterNL=0`，尚未证成后代自主摄入补给。 |
 | **4. 统一观察室** | **已验证（当前版）** | `docs/index.html`（`f40a434a7721`）通过 `51/51` 预设与 `/usr/local/bin/chromium` 核验（`has_canvas=5, has_NaN_text=False, errors=[]`），已同步 `http://127.0.0.1:8866/`。 |
 | **5. 可重复交付** | **进行中** | `524c0f7` 冻结 → `69/69`、`28/28`、`9/9`、`5/5`、`9/10`、`phase14_holdout 9/10 (improved=3, degraded=0)`、`patch_leaving` 与 `holdout_integrity clean: true` 全归档；待 `524c0f7` 48 h 长测与剩余 P4 门控完成后再宣布 1.0。 |
