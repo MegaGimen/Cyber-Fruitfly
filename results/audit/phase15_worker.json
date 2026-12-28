@@ -1,0 +1,128 @@
+{
+  "gitHead": "33b525f",
+  "gitDirty": false,
+  "timestamp": "2026-12-28T01:46:52.576Z",
+  "htmlSha": "3ec2161b9273b2d0bc81694c271da0639f61ae22dd3510fc1b0b95ade00eb181",
+  "workerSha": "43f25bcfd7096187019d8770b1d0b9a43e9ea86cc3d0814a02a95c66b1af3705",
+  "htmlBytes": 8340408,
+  "workerBytes": 11072576,
+  "bootCount": 54,
+  "rows": [
+    {
+      "key": "pool",
+      "ms": 10000,
+      "waterNL": 31.4622,
+      "foodNL": 0,
+      "bodyWater": 0.60227,
+      "maxLocalActive": 231,
+      "maxMN9Rate": 0.9455,
+      "x": 1.38,
+      "y": -0.68
+    },
+    {
+      "key": "dropSip",
+      "ms": 10000,
+      "waterNL": 0.4531,
+      "foodNL": 0,
+      "bodyWater": 0.60001,
+      "maxLocalActive": 229,
+      "maxMN9Rate": 0.9052,
+      "x": 0.36,
+      "y": -0.53
+    },
+    {
+      "key": "dropHalf",
+      "ms": 10000,
+      "waterNL": 0,
+      "foodNL": 1.0288,
+      "bodyWater": 0.94009,
+      "maxLocalActive": 288,
+      "maxMN9Rate": 0.9451,
+      "x": -1.26,
+      "y": 0.19
+    },
+    {
+      "key": "thirstSolo",
+      "ms": 6000,
+      "waterNL": 0,
+      "foodNL": 0,
+      "bodyWater": 0.58998,
+      "maxLocalActive": 211,
+      "maxMN9Rate": 0,
+      "x": -29.68,
+      "y": -15.92
+    },
+    {
+      "key": "screen",
+      "ms": 5000,
+      "waterNL": 0,
+      "foodNL": 8.1383,
+      "bodyWater": 0.94005,
+      "maxLocalActive": 287,
+      "maxMN9Rate": 0.9633,
+      "x": 2.91,
+      "y": 0.51
+    },
+    {
+      "key": "lay",
+      "ms": 10000,
+      "waterNL": 0,
+      "foodNL": 0,
+      "bodyWater": 0.93998,
+      "maxLocalActive": 218,
+      "maxMN9Rate": 0,
+      "x": 19.73,
+      "y": 4.59
+    },
+    {
+      "key": "dustHead",
+      "ms": 1200,
+      "waterNL": 0,
+      "foodNL": 0,
+      "bodyWater": 0.93999,
+      "maxLocalActive": 1451,
+      "maxMN9Rate": 0,
+      "x": -7.48,
+      "y": -0.48,
+      "sweepFrames": 71,
+      "removed": [
+        0.10463010682184769,
+        0
+      ]
+    },
+    {
+      "key": "dustBack",
+      "ms": 1200,
+      "waterNL": 0,
+      "foodNL": 0,
+      "bodyWater": 0.93999,
+      "maxLocalActive": 209,
+      "maxMN9Rate": 0,
+      "x": -7.44,
+      "y": -0.49,
+      "sweepFrames": 71,
+      "removed": [
+        0,
+        0.13902722886878538
+      ]
+    },
+    {
+      "key": "dustMixed",
+      "ms": 1200,
+      "waterNL": 0,
+      "foodNL": 0,
+      "bodyWater": 0.93999,
+      "maxLocalActive": 1451,
+      "maxMN9Rate": 0,
+      "x": -7.48,
+      "y": -0.48,
+      "sweepFrames": 71,
+      "removed": [
+        0.10463011213163877,
+        0.0695162072598494
+      ]
+    }
+  ],
+  "failures": [],
+  "ok": true
+}
