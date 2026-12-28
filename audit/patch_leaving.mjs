@@ -1,7 +1,7 @@
-// Phase 13 stratified unrewarded-patch leaving benchmark.
+// Phase 15 stratified unrewarded-patch leaving benchmark.
 // Compares IntegratedRoom (baseline) vs CandidateRoom across TWO strata on identical seeds:
 //   - central: standard thirstSolo starting pose
-//   - nearLeft: thirsty fly placed near & facing the 1000 mM left juice dish (guarantees approach/tarsal contact)
+//   - nearLeft: thirsty fly placed near & facing the 1000 mM left juice dish (contact is measured, never assumed)
 // Reports neverVisitedLeft, contactedAndLeftToDrink, contactedAndLeftDry, prolongedDwell (>= 25 s),
 // meanLeftDwellS, meanFootSweetS, and meanWaterNL. Zero per-seed tuning, zero forced drinking.
 import '../unified/native_node.mjs'
@@ -13,7 +13,10 @@ import { IntegratedRoom } from '../integrated/room.mjs'
 import { CandidateRoom } from '../thirst_circuit/candidate.mjs'
 import { prepare } from '../integrated/scenes.mjs'
 
-function runStratumTrial(Room, seed, stratum, steps = 6000) {
+import { patchObserver } from './patch_events.mjs'
+import assert from 'node:assert/strict'
+
+export function runStratumTrial(Room, seed, stratum, steps = 6000) {
   const cfg = prepare('thirstSolo')
   cfg.seed = seed
   if (stratum === 'nearLeft') {
@@ -28,113 +31,15 @@ function runStratumTrial(Room, seed, stratum, steps = 6000) {
   const w = new Room(cfg)
   const a = w.flies[0]
   const leftDish = w.food.reduce((d1, d2) => (d1.x < d2.x ? d1 : d2))
-  const waterDish = w.food.find((d) => d.water) ?? w.food.reduce((d1, d2) => (d1.x > d2.x ? d1 : d2))
-  const onDish = (dish, x, y, pad = 0) => (x - dish.x) ** 2 + (y - dish.y) ** 2 <= (dish.r + pad) ** 2
-  const anyFootOnDish = (dish) => {
-    const co = Math.cos(a.yaw), si = Math.sin(a.yaw)
-    const legs = [[0.55, 0.35], [0.55, -0.35], [0, 0.5], [0, -0.5], [-0.55, 0.35], [-0.55, -0.35]]
-    for (let k = 0; k < 6; k++) {
-      const fx = a.x + co * legs[k][0] - si * legs[k][1]
-      const fy = a.y + si * legs[k][0] + co * legs[k][1]
-      if (onDish(dish, fx, fy, 0.0)) return true
-    }
-    return false
-  }
-  let leftDwellTicks = 0
-  let leftFootTouchTicks = 0
-  let leftLipTouchTicks = 0
-  let waterTouchTicks = 0
-  let firstLeftApproachSec = null
-  let firstLeftFootTouchSec = null
-  let firstLeftLipTouchSec = null
-  let firstLeftLeaveAfterTouchSec = null
-  let firstWaterTouchSec = null
-  let firstWaterDrinkSec = null
-  let leftRevisitCount = 0
-  let prevWaterNL = a.stats.waterNL
-  let prevFoodNL = a.stats.foodNL
-  let leftFoodIntakeNL = 0
-  let leftWaterIntakeNL = 0
-  let wasNearLeft = false
+  const recorder = patchObserver(w, a, w.food.indexOf(leftDish))
   for (let i = 0; i < steps; i++) {
     w.step()
-    const tSec = +(w.t).toFixed(2)
-    const nearLeft = onDish(leftDish, a.x, a.y, 3.5)
-    if (nearLeft) {
-      leftDwellTicks++
-      if (firstLeftApproachSec === null) firstLeftApproachSec = tSec
-      if (!wasNearLeft && firstLeftFootTouchSec !== null && firstLeftLeaveAfterTouchSec !== null) leftRevisitCount++
-    } else if (wasNearLeft && firstLeftFootTouchSec !== null && firstLeftLeaveAfterTouchSec === null) {
-      firstLeftLeaveAfterTouchSec = tSec
-    }
-    wasNearLeft = nearLeft
-
-    const leftFoot = anyFootOnDish(leftDish)
-    const tars = a.stimulus.tarsal
-    const hasTarsalSweet = Boolean(tars && Math.max(tars[0], tars[1], tars[2], tars[3], tars[4], tars[5]) > 0.05)
-    if (leftFoot && hasTarsalSweet) {
-      leftFootTouchTicks++
-      if (firstLeftFootTouchSec === null) firstLeftFootTouchSec = tSec
-    }
-    if (onDish(leftDish, a.x, a.y, 1.0) && (a.stimulus.sweet ?? 0) > 0.05) {
-      leftLipTouchTicks++
-      if (firstLeftLipTouchSec === null) firstLeftLipTouchSec = tSec
-    }
-    const dFood = a.stats.foodNL - prevFoodNL
-    const dWater = a.stats.waterNL - prevWaterNL
-    if (dFood > 0 && onDish(leftDish, a.x, a.y, 1.5)) leftFoodIntakeNL += dFood
-    if (dWater > 0) {
-      if (onDish(leftDish, a.x, a.y, 1.5)) leftWaterIntakeNL += dWater
-      if (firstWaterDrinkSec === null && onDish(waterDish, a.x, a.y, 1.5)) firstWaterDrinkSec = tSec
-    }
-    if (anyFootOnDish(waterDish)) {
-      waterTouchTicks++
-      if (firstWaterTouchSec === null) firstWaterTouchSec = tSec
-    }
-    prevFoodNL = a.stats.foodNL
-    prevWaterNL = a.stats.waterNL
+    recorder.tick()
   }
-  const leftDwellS = +(leftDwellTicks * 0.01).toFixed(2)
-  const leftFootTouchS = +(leftFootTouchTicks * 0.01).toFixed(2)
-  const waterNL = +a.stats.waterNL.toFixed(3)
-  const drank = waterNL > 0.1
-  const prolongedDwell = leftDwellS >= 25
-  const orderedLeaveAndDrink =
-    firstLeftFootTouchSec !== null &&
-    firstLeftLeaveAfterTouchSec !== null &&
-    firstWaterDrinkSec !== null &&
-    firstLeftFootTouchSec < firstLeftLeaveAfterTouchSec &&
-    firstLeftLeaveAfterTouchSec < firstWaterDrinkSec
-  let outcome = 'neverTouchedLeft'
-  if (firstLeftFootTouchSec !== null) {
-    if (orderedLeaveAndDrink) outcome = 'touchedLeft_left_thenDrankWater'
-    else if (firstLeftLeaveAfterTouchSec !== null) outcome = 'touchedLeft_left_noDrink'
-    else outcome = 'touchedLeft_neverLeft'
-  }
-  return {
-    seed,
-    stratum,
-    visitedLeft: firstLeftApproachSec !== null,
-    firstLeftApproachSec,
-    firstLeftFootTouchSec,
-    firstLeftLipTouchSec,
-    firstLeftLeaveAfterTouchSec,
-    leftRevisitCount,
-    leftDwellS,
-    leftFootTouchS,
-    leftLipTouchS: +(leftLipTouchTicks * 0.01).toFixed(2),
-    leftFoodIntakeNL: +leftFoodIntakeNL.toFixed(3),
-    leftWaterIntakeNL: +leftWaterIntakeNL.toFixed(3),
-    firstWaterTouchSec,
-    firstWaterDrinkSec,
-    waterTouchS: +(waterTouchTicks * 0.01).toFixed(2),
-    waterNL,
-    foodNL: +a.stats.foodNL.toFixed(3),
-    drank,
-    prolongedDwell,
-    orderedLeaveAndDrink,
-    outcome,
-  }
+  assert.ok(w.maxError < 1e-5 && a.alive, 'invalid short trial')
+  const result = recorder.finish()
+  assert.ok(result.unattributedPureNL < 1e-6, 'unattributed pure water')
+  return { seed, stratum, ...result }
 }
 
 function summarize(rows) {
@@ -155,6 +60,7 @@ function summarize(rows) {
 }
 
 export function runPatchLeaving(seeds, { quiet = false } = {}) {
+  assert.ok(seeds.length && seeds.every(Number.isSafeInteger) && new Set(seeds).size === seeds.length)
   const strata = {}
   for (const stratum of ['central', 'nearLeft']) {
     const oldRows = []

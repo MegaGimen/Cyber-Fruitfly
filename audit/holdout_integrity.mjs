@@ -3,7 +3,9 @@
 // and frozen survival archives so no unseen holdout cohort can accidentally reuse
 // any previously seen seed or be hardcoded in source prior to code freeze.
 import { readdirSync, readFileSync, existsSync } from 'node:fs'
-import { resolve, basename } from 'node:path'
+import { resolve } from 'node:path'
+import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import { DEFAULT_SEED, COHORT_SEEDS } from './matched.mjs'
 
@@ -16,67 +18,106 @@ function addSeed(map, seed, source) {
   map.get(seed).add(source)
 }
 
-export function collectHistoricalSeeds({ excludeFiles = [] } = {}) {
-  const excluded = new Set(excludeFiles.map((f) => basename(f)))
+const git = (...argv) =>
+  execFileSync('git', ['-C', ROOT, ...argv], { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 })
+const sha = (data) => createHash('sha256').update(data).digest('hex')
+
+// Freeze the comparison universe BEFORE drawing test samples. This does not
+// exempt siblings by basename: every artifact in the frozen tree is included.
+export function frozenHistory(manifest) {
+  const rev = manifest.frozenCommit
+  if (!/^[0-9a-f]{7,40}$/.test(rev)) throw Error('invalid freeze commit')
+  const commit = git('rev-parse', '--verify', rev + '^{commit}').trim()
+  git('merge-base', '--is-ancestor', commit, 'HEAD')
+  const generated = Date.parse(manifest.generatedAt)
+  if (!Number.isFinite(generated) || generated < Number(git('show', '-s', '--format=%ct', commit)) * 1000)
+    throw Error('manifest was not generated after freeze')
+  const history = collectHistoricalSeeds({ commit })
+  return {
+    commit,
+    history,
+    candidateSha256: sha(git('show', commit + ':thirst_circuit/candidate.mjs')),
+    circuitSha256: sha(git('show', commit + ':thirst_circuit/circuit.json')),
+    historyDigest: sha(JSON.stringify([...history.keys()].sort((a, b) => a - b))),
+  }
+}
+
+export function collectHistoricalSeeds({ commit } = {}) {
+  const files = commit
+    ? git(
+        'ls-tree',
+        '-r',
+        '--name-only',
+        commit,
+        '--',
+        'results/audit',
+        'results/survival3/frozen.json',
+        'results/survival2/frozen.json',
+        'results/cohort/frozen.json',
+      )
+        .trim()
+        .split('\n')
+    : readdirSync(resolve(ROOT, 'results/audit')).map((name) => 'results/audit/' + name)
+  const get = (rel) =>
+    JSON.parse(commit ? git('show', commit + ':' + rel) : readFileSync(resolve(ROOT, rel), 'utf8'))
   const seen = new Map()
 
-  addSeed(seen, DEFAULT_SEED, 'audit/matched.mjs:DEFAULT_SEED')
-  for (const s of COHORT_SEEDS) addSeed(seen, s, 'audit/matched.mjs:COHORT_SEEDS')
+  // Archived verification must not import later changes to the development seed list.
+  const matched = commit ? git('show', commit + ':audit/matched.mjs') : ''
+  const devSeed = commit ? Number(matched.match(/export const DEFAULT_SEED\s*=\s*(\d+)/)?.[1]) : DEFAULT_SEED
+  const devCohort = commit
+    ? JSON.parse(matched.match(/export const COHORT_SEEDS\s*=\s*(\[[^\]]+\])/)?.[1])
+    : COHORT_SEEDS
+  if (!Number.isSafeInteger(devSeed)) throw Error('Invalid development seed list')
+  addSeed(seen, devSeed, 'audit/matched.mjs:DEFAULT_SEED')
+  for (const s of devCohort) addSeed(seen, s, 'audit/matched.mjs:COHORT_SEEDS')
   for (const s of PHASE8_SWAPPED_SEEDS) addSeed(seen, s, 'audit/holdout_integrity.mjs:PHASE8_SWAPPED_SEEDS')
 
-  const auditDir = resolve(ROOT, 'results/audit')
-  if (existsSync(auditDir)) {
-    for (const file of readdirSync(auditDir).filter((f) => f.endsWith('.json')).sort()) {
-      if (excluded.has(file)) continue
-      const full = resolve(auditDir, file)
-      let d
-      try {
-        d = JSON.parse(readFileSync(full, 'utf8'))
-      } catch {
-        continue
-      }
-      if (Array.isArray(d.seeds)) for (const s of d.seeds) addSeed(seen, s, `results/audit/${file}:seeds`)
-      if (Array.isArray(d.devSeeds)) for (const s of d.devSeeds) addSeed(seen, s, `results/audit/${file}:devSeeds`)
-      if (Array.isArray(d.holdoutPairs)) {
-        for (const p of d.holdoutPairs) addSeed(seen, p?.seed, `results/audit/${file}:holdoutPairs`)
-      }
-      if (Array.isArray(d.mirrorRows)) {
-        for (const r of d.mirrorRows) addSeed(seen, r?.seed, `results/audit/${file}:mirrorRows`)
-      }
-      if (Array.isArray(d.pairs)) {
-        for (const p of d.pairs) addSeed(seen, p?.seed, `results/audit/${file}:pairs`)
-      }
-      if (Array.isArray(d.matched?.pairs)) {
-        for (const p of d.matched.pairs) addSeed(seen, p?.seed, `results/audit/${file}:matched.pairs`)
-      }
-      if (Array.isArray(d.matched?.cohortPairs)) {
-        for (const p of d.matched.cohortPairs) addSeed(seen, p?.seed, `results/audit/${file}:matched.cohortPairs`)
-      }
-      if (d.matched?.defaultPair?.seed !== undefined) {
-        addSeed(seen, d.matched.defaultPair.seed, `results/audit/${file}:matched.defaultPair`)
-      }
+  for (const rel of files.sort()) {
+    if (!rel.startsWith('results/audit/') || !rel.endsWith('.json')) continue
+    const file = rel.slice('results/audit/'.length)
+    const d = get(rel)
+    if (Array.isArray(d.seeds)) for (const s of d.seeds) addSeed(seen, s, `results/audit/${file}:seeds`)
+    if (Array.isArray(d.devSeeds)) for (const s of d.devSeeds) addSeed(seen, s, `results/audit/${file}:devSeeds`)
+    if (Array.isArray(d.holdoutPairs)) {
+      for (const p of d.holdoutPairs) addSeed(seen, p?.seed, `results/audit/${file}:holdoutPairs`)
+    }
+    if (Array.isArray(d.mirrorRows)) {
+      for (const r of d.mirrorRows) addSeed(seen, r?.seed, `results/audit/${file}:mirrorRows`)
+    }
+    if (Array.isArray(d.pairs)) {
+      for (const p of d.pairs) addSeed(seen, p?.seed, `results/audit/${file}:pairs`)
+    }
+    if (Array.isArray(d.matched?.pairs)) {
+      for (const p of d.matched.pairs) addSeed(seen, p?.seed, `results/audit/${file}:matched.pairs`)
+    }
+    if (Array.isArray(d.matched?.cohortPairs)) {
+      for (const p of d.matched.cohortPairs) addSeed(seen, p?.seed, `results/audit/${file}:matched.cohortPairs`)
+    }
+    if (d.matched?.defaultPair?.seed !== undefined) {
+      addSeed(seen, d.matched.defaultPair.seed, `results/audit/${file}:matched.defaultPair`)
     }
   }
 
-  for (const rel of ['results/survival3/frozen.json', 'results/survival2/frozen.json', 'results/cohort/frozen.json']) {
-    const full = resolve(ROOT, rel)
-    if (!existsSync(full)) continue
-    try {
-      const d = JSON.parse(readFileSync(full, 'utf8'))
-      if (Array.isArray(d.cases)) {
-        for (const c of d.cases) addSeed(seen, c?.cfg?.seed, `${rel}:cases`)
-      }
-    } catch {}
+  for (const rel of [
+    'results/survival3/frozen.json',
+    'results/survival2/frozen.json',
+    'results/cohort/frozen.json',
+  ]) {
+    if (commit ? !files.includes(rel) : !existsSync(resolve(ROOT, rel))) continue
+    const d = get(rel)
+    if (Array.isArray(d.cases)) {
+      for (const c of d.cases) addSeed(seen, c?.cfg?.seed, rel + ':cases')
+    }
   }
-
   return seen
 }
 
-export function checkSeedsAgainstHistory(seeds, { excludeFiles = [] } = {}) {
-  const history = collectHistoricalSeeds({ excludeFiles })
+export function checkSeedsAgainstHistory(seeds, { history = collectHistoricalSeeds() } = {}) {
   const dupes = []
   const uniqueSet = new Set()
   for (const s of seeds) {
+    if (!Number.isSafeInteger(s) || s < 0 || s > 0xffffffff) throw Error('invalid seed')
     if (uniqueSet.has(s)) dupes.push(s)
     uniqueSet.add(s)
   }
@@ -96,7 +137,7 @@ export function checkSeedsAgainstHistory(seeds, { excludeFiles = [] } = {}) {
   }
 }
 
-export function validateResultAgainstManifest(manifest, res, history, excludeSet = new Set()) {
+export function validateResultAgainstManifest(manifest, res, history, freeze = null) {
   const errors = []
   const mSeeds = manifest?.seeds
   if (!Array.isArray(mSeeds) || mSeeds.length === 0) {
@@ -107,7 +148,8 @@ export function validateResultAgainstManifest(manifest, res, history, excludeSet
     errors.push(`result.seeds length mismatch: got=${rSeeds?.length} expected=${mSeeds.length}`)
   } else {
     for (let i = 0; i < mSeeds.length; i++) {
-      if (rSeeds[i] !== mSeeds[i]) errors.push(`result.seeds[${i}] mismatch: got=${rSeeds[i]} expected=${mSeeds[i]}`)
+      if (rSeeds[i] !== mSeeds[i])
+        errors.push(`result.seeds[${i}] mismatch: got=${rSeeds[i]} expected=${mSeeds[i]}`)
       if (history.has(rSeeds[i])) errors.push(`result.seeds[${i}]=${rSeeds[i]} collides with history`)
     }
   }
@@ -122,12 +164,20 @@ export function validateResultAgainstManifest(manifest, res, history, excludeSet
       const p = pairs[i]
       const exp = mSeeds[i]
       if (!p || p.seed !== exp || p.old?.seed !== exp || p.new?.seed !== exp) {
-        errors.push(`holdoutPairs[${i}] seed mismatch: pair=${p?.seed} old=${p?.old?.seed} new=${p?.new?.seed} expected=${exp}`)
+        errors.push(
+          `holdoutPairs[${i}] seed mismatch: pair=${p?.seed} old=${p?.old?.seed} new=${p?.new?.seed} expected=${exp}`,
+        )
       }
       if (seenPair.has(p?.seed)) errors.push(`holdoutPairs duplicate seed: ${p?.seed}`)
       seenPair.add(p?.seed)
       if (p?.seed != null && history.has(p.seed)) errors.push(`holdoutPairs[${i}]=${p.seed} collides with history`)
     }
+    for (const p of pairs)
+      for (const arm of ['old', 'new']) {
+        const amount = p?.[arm]?.waterNL
+        if (!Number.isFinite(amount) || amount < 0) errors.push('invalid waterNL')
+      }
+    if (!res?.holdoutSummary) errors.push('missing holdout summary')
     // Recompute summary independently from raw pairs
     if (res?.holdoutSummary) {
       const mean = (arr) => arr.reduce((s, x) => s + x, 0) / (arr.length || 1)
@@ -151,10 +201,21 @@ export function validateResultAgainstManifest(manifest, res, history, excludeSet
   }
 
   if (!manifest.frozenCommit || res?.gitHead !== manifest.frozenCommit || res?.gitDirty !== false) {
-    errors.push(`provenance mismatch: manifest.frozenCommit=${manifest.frozenCommit} result.gitHead=${res?.gitHead} result.gitDirty=${res?.gitDirty}`)
+    errors.push(
+      `provenance mismatch: manifest.frozenCommit=${manifest.frozenCommit} result.gitHead=${res?.gitHead} result.gitDirty=${res?.gitDirty}`,
+    )
   }
   if (!res?.candidateSha256 || !res?.circuitSha256) {
     errors.push('result missing candidateSha256 or circuitSha256')
+  }
+  if (freeze) {
+    for (const key of ['circuitSha256', 'candidateSha256'])
+      if (res?.[key] !== freeze[key]) errors.push('frozen source mismatch: ' + key)
+    if (
+      Date.parse(res.timestamp) < Date.parse(manifest.generatedAt) ||
+      !Number.isFinite(Date.parse(res.timestamp))
+    )
+      errors.push('invalid result timestamp')
   }
   return { ok: errors.length === 0, errors }
 }
@@ -180,7 +241,17 @@ export function runHoldoutIntegrity({ manifestPath = null, resultPath = null, qu
       { seed: 9999901, old: { seed: 9999901, waterNL: 10 }, new: { seed: 9999901, waterNL: 20 } },
       { seed: 9999907, old: { seed: 9999907, waterNL: 0 }, new: { seed: 9999907, waterNL: 0 } },
     ],
-    holdoutSummary: { n: 2, oldDrankCount: 1, newDrankCount: 1, improved: 0, degraded: 0, bothDrank: 1, bothDry: 1, oldMeanWaterNL: 5, newMeanWaterNL: 10 },
+    holdoutSummary: {
+      n: 2,
+      oldDrankCount: 1,
+      newDrankCount: 1,
+      improved: 0,
+      degraded: 0,
+      bothDrank: 1,
+      bothDry: 1,
+      oldMeanWaterNL: 5,
+      newMeanWaterNL: 10,
+    },
   }
   const tamperSeed = structuredClone(fakeGoodRes)
   tamperSeed.seeds[0] = 519227
@@ -208,25 +279,29 @@ export function runHoldoutIntegrity({ manifestPath = null, resultPath = null, qu
   let commitProvenanceOk = true
   if (manifestPath) {
     const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'))
-    const exclude = [basename(manifestPath)]
-    if (resultPath) exclude.push(basename(resultPath))
-    const historyEx = collectHistoricalSeeds({ excludeFiles: exclude })
-    const seedCheck = checkSeedsAgainstHistory(manifest.seeds ?? [], { excludeFiles: exclude })
+    const freeze = frozenHistory(manifest)
+    const historyEx = freeze.history
+    const seedCheck = checkSeedsAgainstHistory(manifest.seeds ?? [], { history: historyEx })
     manifestCheck = {
       manifestPath,
       frozenCommit: manifest.frozenCommit ?? null,
+      frozenTree: freeze.commit,
+      historyDigest: freeze.historyDigest,
       ...seedCheck,
     }
-    manifestClean = Array.isArray(manifest.seeds) && manifest.seeds.length > 0 && seedCheck.clean
+    manifestClean =
+      Array.isArray(manifest.seeds) &&
+      manifest.seeds.length > 0 &&
+      seedCheck.clean &&
+      manifest.historicalSeedCountChecked === historyEx.size &&
+      (!manifest.historyDigest || manifest.historyDigest === freeze.historyDigest)
     if (resultPath) {
       const res = JSON.parse(readFileSync(resultPath, 'utf8'))
-      const resCheck = validateResultAgainstManifest(manifest, res, historyEx)
+      const resCheck = validateResultAgainstManifest(manifest, res, historyEx, freeze)
       resultIntegrityOk = resCheck.ok
       manifestCheck.resultErrors = resCheck.errors
       commitProvenanceOk =
-        Boolean(manifest.frozenCommit) &&
-        res.gitHead === manifest.frozenCommit &&
-        res.gitDirty === false
+        Boolean(manifest.frozenCommit) && res.gitHead === manifest.frozenCommit && res.gitDirty === false
       manifestCheck.resultGitHead = res.gitHead ?? null
       manifestCheck.resultGitDirty = res.gitDirty ?? null
     }

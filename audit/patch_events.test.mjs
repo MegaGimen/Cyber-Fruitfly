@@ -1,0 +1,83 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { patchObserver } from './patch_events.mjs'
+
+function trial() {
+  // Pure water deliberately on the left; two juice sources. Index 2 is the tested patch.
+  const w = { ms: 0, food: [-10, 10, 0].map((x, i) => ({ x, y: 0, r: 1, pure: i === 0 })) }
+  const a = {
+    x: 0,
+    y: 0,
+    pads: {},
+    jaw: {},
+    digest: { volume: 0, pureNL: 0 },
+    stats: { foodNL: 0, waterNL: 0, intakeBySource: [0, 0, 0] },
+  }
+  const rec = patchObserver(w, a, 2)
+  function take(x, { foot = -1, lip = -1, draw = 0, gulp = 0, at = w.ms } = {}) {
+    a.x = x
+    a.pads.last = { at, hit: [foot, -1, -1, -1] }
+    a.jaw.last = lip >= 0 ? { at, hit: [-1, lip] } : null
+    if (draw > 0) {
+      a.stats.intakeBySource[lip] += draw
+      a.digest.pureNL += draw
+    }
+    a.stats.waterNL += gulp
+    a.digest.pureNL -= gulp
+    w.ms += 10
+    rec.tick()
+  }
+  return { take, finish: rec.finish }
+}
+
+test('a fly-over, stale hit and touch on a different dish do not count', () => {
+  const { take, finish } = trial()
+  take(0)
+  take(0, { foot: 2, at: 0 })
+  take(10, { foot: 1, lip: 1 })
+  take(-10, { lip: 0, draw: 1, gulp: 1 })
+  const r = finish()
+  assert.equal(r.visitedLeft, true)
+  assert.equal(r.outcome, 'neverTouchedLeft')
+  assert.equal(r.drank, true)
+  assert.equal(r.firstWaterTouchSec, null)
+  assert.equal(r.firstWaterLipSec, 0.04)
+})
+test('left contact followed by exit, water draw, then swallowing off the dish', () => {
+  const { take, finish } = trial()
+  take(0, { foot: 2 })
+  take(6)
+  take(-10, { foot: 0, lip: 0, draw: 2 })
+  take(-4, { gulp: 2 })
+  const r = finish()
+  assert.equal(r.firstLeftFootTouchSec, 0.01)
+  assert.equal(r.firstLeftLeaveAfterTouchSec, 0.02)
+  assert.equal(r.firstWaterTouchSec, 0.03)
+  assert.equal(r.firstWaterDrinkSec, 0.04)
+  assert.equal(r.dishes[0].swallowedNL, 2)
+  assert.equal(r.orderedLeaveAndDrink, true)
+})
+test('a drink before contact is not a successful departure', () => {
+  const { take, finish } = trial()
+  take(-10, { lip: 0, draw: 2, gulp: 2 })
+  take(0, { lip: 2 })
+  take(8)
+  const r = finish()
+  assert.equal(r.firstLeftFootTouchSec, null)
+  assert.equal(r.firstLeftTouchSec, 0.02)
+  assert.equal(r.orderedLeaveAndDrink, false)
+  assert.equal(r.drank, true)
+})
+test('dwell and drinking can both occur; a revisit does not erase the first exit', () => {
+  const { take, finish } = trial()
+  for (let i = 0; i < 2500; i++) take(0, { foot: 2 })
+  take(8)
+  take(0)
+  take(7)
+  take(-10, { lip: 0, draw: 2, gulp: 2 })
+  const r = finish()
+  assert.equal(r.prolongedDwell, true)
+  assert.equal(r.orderedLeaveAndDrink, true)
+  assert.equal(r.leftRevisitCount, 1)
+  assert.equal(r.firstLeftLeaveAfterTouchSec, 25.01)
+})

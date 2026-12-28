@@ -11,7 +11,7 @@ import { prepare } from '../integrated/scenes.mjs'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 
-import { checkSeedsAgainstHistory, PHASE8_SWAPPED_SEEDS } from './holdout_integrity.mjs'
+import { frozenHistory, checkSeedsAgainstHistory, PHASE8_SWAPPED_SEEDS } from './holdout_integrity.mjs'
 export { PHASE8_SWAPPED_SEEDS }
 
 function loadFrozenSeeds(relPath, expectedLen = 10) {
@@ -29,16 +29,20 @@ export const COHORTS = {
   // NOTE: phase9_holdout.json shared 3 seeds (519227, 573851, 592063) with phase6_holdout.json.
   // Retained strictly as a mixed historical sample, NOT an independent unseen holdout.
   phase9_mixed: loadFrozenSeeds('../results/audit/phase9_holdout.json'),
+  ...Object.fromEntries([10,11,12,13,14].map(n=>['phase'+n,loadFrozenSeeds('../results/audit/phase'+n+'_holdout.json')])),
+
 }
 export const DEFAULT_HOLDOUT_SEEDS = COHORTS.reg3d0da75
 const manifestIdx = process.argv.indexOf('--manifest')
 const manifestPath = manifestIdx >= 0 && process.argv[manifestIdx + 1] ? process.argv[manifestIdx + 1] : null
 const manifestData = manifestPath ? JSON.parse(readFileSync(manifestPath, 'utf8')) : null
 if (manifestData) {
-  const outIdxCheck = process.argv.indexOf('--out')
-  const excludeFiles = [manifestPath]
-  if (outIdxCheck >= 0 && process.argv[outIdxCheck + 1]) excludeFiles.push(process.argv[outIdxCheck + 1])
-  const seedAudit = checkSeedsAgainstHistory(manifestData.seeds, { excludeFiles })
+  const freeze = frozenHistory(manifestData)
+  assert.equal(freeze.commit,execSync('git rev-parse HEAD',{encoding:'utf8'}).trim(),
+    'Run simulations from the frozen checkout; use holdout_integrity.mjs to validate archives at a newer HEAD')
+  assert.equal(manifestData.historicalSeedCountChecked,freeze.history.size)
+  if (manifestData.historyDigest) assert.equal(manifestData.historyDigest,freeze.historyDigest)
+  const seedAudit = checkSeedsAgainstHistory(manifestData.seeds, {history:freeze.history})
   assert.ok(
     seedAudit.clean,
     `holdout manifest contaminated or has duplicates: ${JSON.stringify({ duplicates: seedAudit.duplicates, collisions: seedAudit.collisions })}`,

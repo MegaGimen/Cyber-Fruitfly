@@ -5,9 +5,9 @@
 ## 正在进行的同版试验
 
 - 工作根目录 /home/research/NNN/phase15（下称 P）。模型固定在 P/frozen-524c0f7，是 git detached worktree，Node 24.22.1。24 小时内优先完成正常组和 F1，按可用算力加做 noFood / noWater 配对。仍需按预登记标准报告没有完成的样本，不用单只活满时长代替完整 42 场。
-- tmux 会话 cf15_normal 正常组目标 48 h，P/logs/normal.log，P/normal/state.json 和分段结果，15 仿真分钟滚动保存。**仅在进程已退出、检查上次日志之后**，执行 bash /home/research/NNN/phase15/run.sh normal 48 自动续跑。每个分组独立锁。正常组和后代使用不同存档格式。
+- tmux 会话 cf15_normal 正常组目标 48 h，P/logs/normal.log，P/normal/matched_normal_dd1ce89a518cabdf/state.json 和分段结果，15 仿真分钟滚动保存。**仅在进程已退出、检查上次日志之后**，执行 bash /home/research/NNN/phase15/run.sh normal 48 自动续跑。每个分组独立锁。正常组和后代使用不同存档格式。
 - cf15_child 从 Phase 14 原后代 600 秒存档副本继续，无强制饥渴或场景变化。P/artifacts 的三份输入已用原报告 SHA-256 验证；P/child/state.json 和轮换存档每 300 仿真秒保存。日志 P/logs/child.log。如果中断，在同版本用 bash /home/research/NNN/phase15/child.sh 继续。首次显著体内恢复后再观察至少 300 秒，或到成虫年龄 24 h 上限。0.01 储备增幅是此次观测标记，勿替代已有协议。
-- 检查 tmux ls、ps、free -m、P 下各输出目录和日志。首次写档之前若中断只能从输入重放。检查点及运行脚本保留至验收完毕。当前代码下个优先事项为真实按盘离开/摄入统计、冻结前查重，接着在独立回路对照中推进生命行为，遵守后文不以行为公式或过拟合达标的要求。关键证据、命令与剩余问题写入 ping.md，按阶段提交。
+- 检查 tmux ls、ps、free -m、P 下各输出目录和日志。首次写档之前若中断只能从输入重放。检查点及运行脚本保留至验收完毕。已实现按盘离开及冻结历史核验，另有 cf15_controls 按低优先级依次运行 noFood 与 noWater 首批 0.25 h 控制，在 P/noFood 和 P/noWater 下各自续算。P/logs/contact-replay.log 为四个阳性试例复验。下一步推进独立神经回路及行为审计，遵守后文不以行为公式或过拟合达标的要求。关键证据、命令与剩余问题写入 ping.md，按阶段提交。
 
 ---
 
