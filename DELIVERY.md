@@ -1,3 +1,34 @@
+# Phase 15V–Y · 长时独处、升行反馈、触地和听觉
+
+[本轮概览](ping.md) · [阶段门槛](ACCEPTANCE.md) · [3 分钟原始存档](results/audit/survival-phase15/v-180s) · [历史 24 小时](results/audit/survival-phase15/normal-24) · [成品失败项](results/audit/phase15v_worker.json)
+
+口器复测源版本 4bcd008，飞行 436c3d4，触角 553d14f，升行反馈 3b633e4。公开研究页仍保留 aea6688。交付按阶段验证，尚未达到 1.0。
+
+在仓库根目录，V 指向 4bcd008 的干净源码目录，根目录需包含已提交的两份存档及最新核查脚本。为每次执行创建新的临时目录。出现晚发脉冲等情况时脚本按预期非零退出，核对 integrity 和 specificity 两组字段。
+
+```bash
+export CYBER_CNS_MMAP=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+out=$(mktemp -d)
+for branch in control songAN aspOral
+do
+  cut=()
+  if [ "$branch" != control ]; then cut=(--cuts "$branch"); fi
+  node --import "$V/tools/retina/preload.mjs" audit/solitary_history.mjs --source "$V" \
+    --start results/audit/survival-phase15/v-72s --end results/audit/survival-phase15/v-180s \
+    --out "$out/$branch.json" "${cut[@]}" || echo "Inspect $branch"
+done
+```
+
+以下在完整的 3b633e4 干净目录执行。提取器需要本机 MaleCNS 原始图及极性表。已提交的投射表可直接用于模拟。
+
+```bash
+python tools/build_song_feedback.py --check
+node --import ./tools/retina/preload.mjs --test audit/song_feedback.test.mjs
+node --import ./tools/retina/preload.mjs --expose-gc audit/survival_pilot.mjs --mode normal \
+  --hours 0.25 --milestones 0.01,0.02,0.05,0.1,0.15,0.167,0.25 \
+  --checkpoint-dir "$out/y" --checkpoint-interval-hours 0.05 --out "$out/living.json"
+```
+
 # Phase 15U–V · 复核同一只在不同需求之间的转换
 
 [连续 120 秒](results/audit/phase15t_raw-life-12000.json) · [24 个试验逐例比较](results/audit/phase15t_compare.md) · [口器异常](results/audit/phase15t_lesions.json) · [求偶和饮水共用输入](results/audit/phase15t_motor.json) · [旧版 15 分钟](results/audit/survival-phase15/current-15m/run_0.25h.json) · [公开观察室](https://megagimen.github.io/Cyber-Fruitfly/autonomous.html?scene=life&v=bc4b139)

@@ -1,3 +1,12 @@
+# Phase 15Y 接手点 · 2026-12-28 上海时间约 20 时 24 分
+
+用户要求原验收方亲自实现。继续时先读 ping.md 顶部、本文“1.0 的五项验收终点”、git status、tmux ls 及内存。工作目录 /home/research/NNN/Cyber-Fruitfly。P=/home/research/NNN/phase15。分阶段提交自身改动并推送 origin/main。保留用户未提交的观察室和 senses 等文件，不改动后台正在使用的冻结源码目录，不拼接不同版本。
+
+- V 的六个短独处通过，3 分钟后却有持续 aSP22 和口器输出。P/test15v/late*.json 对应冻结 4bcd008 的第 72→180 秒，对照必须与连续模拟读数一致。见 DELIVERY.md 的命令。另起 songAN 和 aspOral 两个干预，只做定位。P/test15v/packed-exact-life-12000 与 raw 需对齐。Worker 的池水 <30 nL，保留失败。
+- 3b633e4 承接 W 的真实足触中继和 X 的 10 kHz 触角。Y 新增升行反馈传入，P/test15y/normal.log 从零跑 15 分钟。查看 normal/run_*.json 的 rows[0].solitary 及存档。真同伴不可被同时静默。继续跑 P/work/runSources y orientation motor source solo 和 P/test15y/run.sh pair、lesions、nutrition、motor。按可用内存轮流跑。结果用 P/work/save_audit.py 核对版本完整性后按路径提交。
+- 同时关注持续过饮和溢出、触地停翼、复飞、雌性受器间隔选择、真正相遇与接合。先核对相关实测论文和实际输入、信号、接触与物质账，再处理神经层缺口。禁按场景、目标、同伴存在与否或时钟给动作。公开研究页先保持 P。
+- 旧 524c0f7 是历史基线，第 24 小时及进食前后均已封存。P/logs/{normal,child,noFood,noWater}.log 仍在跑。后代每 300 秒滚动，下一次目标 36,000 秒。P/work/keep.py 和 packMilestones.py 先按源版本和时点校验。保留原标准和阴性对照。
+
 # Phase 15V 接手点 · 2026-12-28 上海时间约 19 时
 
 原验收方在执行。按下文“1.0 的五项验收终点”推进。先看 ping.md 顶部和 git status。本机 P=/home/research/NNN/phase15。保留已有观察室、senses 和未跟踪结果。不要改后台进程所用的冻结目录。当前代码 V 为 4bcd008。口器异常是发布阻塞，已有研究页仍是 P。不要把不同提交的生活轨迹拼接。

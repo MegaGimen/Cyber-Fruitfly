@@ -1,3 +1,9 @@
+# Phase 15V–Y · 延迟放电与真实收支
+
+- [x] 历史 524c0f7 的[一天轨迹](results/audit/survival-phase15/normal-24/run_24h.json)及[进餐前](results/audit/survival-phase15/normal-22.5)、[进餐后](results/audit/survival-phase15/normal-23)已归档。第 22 小时 32 分才从第二份食物取食，累计 154.615 nL。24 小时体水 0.6612，能量 0.6229，无纯水摄入及飞行。已知旧版恢复问题单列。
+- [ ] V [未换场景喝水再进食](results/audit/survival-phase15/v-180s/run_0.05h.json)仅为观察。独处时求偶口器被招募，且第一盘已空。第六分钟又饮水，体水和能量均达到上限。待区分接触、摄入、吸收和过量外排。Y 的连续验证重新起算。
+- [ ] 旧谱系[同一后代 9 小时](results/audit/survival-phase15/f1-32400/record.json)仍无饮食。未预置受精的完整繁殖、最终同版 48 小时及其对照尚未通过。
+
 # Phase 15U–V · 同一只的饮水和进食
 
 - [x] [T 两分钟记录](results/audit/phase15t_raw-life-12000.json)中先有纯水，再有食物，体水和能量均回升。仅是该次短测。

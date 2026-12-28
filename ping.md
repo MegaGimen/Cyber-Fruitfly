@@ -1,3 +1,11 @@
+# Phase 15V–Y · 发现长时独处的错误输入，新支路从零开始复测
+
+1. **神经自主性部分通过。** V 的[原 40 对唇瓣断路](results/audit/phase15v_lesions.json)恢复，六种独处初态前 3 秒都没有 aSP22 脉冲。但同版[第 180 秒](results/audit/survival-phase15/v-180s)两个细胞累计 880 和 644 次放电，持续激活口器。3b633e4 已接入 10 个升行细胞的 5,572 个有符号接触，正从零验证。
+2. **生活未通过。** V [第 120 秒](results/audit/phase15v_raw-exact-life-12000.json)前先有纯水吞咽，后有营养摄入。第 180 秒第一份食物已经耗尽，不能当作饱足。历史 524c0f7 [第 24 小时](results/audit/survival-phase15/normal-24/run_24h.json)仍活，进食 154.615 nL，尚无纯水及确认飞行。这条线有旧恢复缺陷，不能跨版本计时。
+3. **繁殖未通过。** [V 雌雄相遇](results/audit/phase15v_long.json)有放电，无接合。[X 听觉](results/audit/phase15x_receiver.json)到神经末端，但间隔和开度未通过。旧谱系[羽化后第 9 小时](results/audit/survival-phase15/f1-32400/record.json)仍无自主摄入。
+4. **观察室部分通过。** V 的[成品 Worker](results/audit/phase15v_worker.json)能启动 60 个场景，水池 10 秒 27.59 nL 未过 30 nL。未替换[公开研究页 P](https://megagimen.github.io/Cyber-Fruitfly/autonomous.html?scene=life&v=bc4b139)。
+5. **复现部分通过。** [W 系留触地](results/audit/phase15w_substrate.json)未能停翅。[X](results/audit/phase15x_tuning.json)消除 500 Hz 漏采和 800 Hz 混叠，音调峰值与测量仍有出入。新增[延迟放电核查](audit/solitary_history.mjs)及[逐步观察器](audit/survival_trace.mjs)，保留阴性结果。
+
 # Phase 15U–V · 同一只个体先喝水后进食，发现口器共用输入问题
 
 1. **神经自主性部分通过。** [24 次配对初态](results/audit/phase15t_compare.md)中，0.5 µL 糖滴有三次从无变有，0.5 µL 水滴有一次反向变化。9402be3 [第四、第五跗节](results/audit/phase15u_pulse.json)有分开的细胞响应。[八套对应](results/audit/phase15u_transfer.json)未能证明阻断局部味觉足以恢复行走和转身。
