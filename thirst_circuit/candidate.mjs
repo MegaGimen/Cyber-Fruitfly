@@ -21,6 +21,7 @@ import { bindLaunch,launchStep,syncTouch,steerIds,flightReadout,flightDots } fro
 import { attachCourt, detachCourt, updateCourt, reportCourt, courtReadout, courtDots } from './social.mjs'
 import { attachMaintenance, detachMaintenance, supportInput, sharedInput, maintenanceDots } from './maintenance.mjs'
 import circuit from './circuit.json' with { type: 'json' }
+import afferents from './afferents.json' with { type: 'json' }
 import visMap from '../steering/inputs.json' with { type: 'json' }
 import compassDb from '../motor/compass.json' with { type: 'json' }
 import sleepDb from '../physiology/sleep.json' with { type: 'json' }
@@ -293,7 +294,20 @@ function buildUnifiedGraph(spec) {
   }
 }
 
-export const UNIFIED_G = buildUnifiedGraph(circuit.unified)
+// Preserve all existing slots, cell identities, signs and directed counts. A
+// local recipient must also see its other measured inputs: otherwise an
+// endocrine projection can account for most of its retained dendritic load.
+function oralAfferents(core) {
+  if (core.nodes.length !== afferents.base) throw Error('Oral afferent index mismatch')
+  for (const target of afferents.targets)
+    if (core.nodes[target.node].bodyId !== target.id) throw Error('Oral recipient mismatch')
+  const nodes = core.nodes.concat(afferents.nodes)
+  for (const key of ['idx', 'bodyId'])
+    if (new Set(nodes.map((n) => n[key])).size !== nodes.length) throw Error('Duplicate oral neuron')
+  return { ...core, nodes, edges: core.edges.concat(afferents.edges) }
+}
+
+export const UNIFIED_G = buildUnifiedGraph(oralAfferents(circuit.unified))
 
 // --- Exact 1-to-1 (bodyId, idx) maps for compass.json (62 shared cells) & sleep.json (71 shared cells) ---
 function mapGroupToUnified(db, groupName) {
@@ -984,6 +998,7 @@ export class UnifiedLocalCircuit {
       if (cut.DNa01 && t === 'DNa01') return true
       if (cut.disconnect && (t === 'DNa02' || t === 'DNa01')) return true
       if (cut.MN2 && t.startsWith('MN2')) return true
+      if (i >= afferents.base && (cut.oralAfferents || cutBodySet?.has(nd.bodyId))) return true
       if ((NODE_MOD_MASK[i] & 1) && (cut[t] || (cut.tasteBranch && nd.mods.includes('tasteBranch')))) return true
       if (cut.MN9 && t === 'MN9') return true
       if (cut.ISN && t === 'ISN') return true
