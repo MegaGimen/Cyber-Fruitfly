@@ -23,6 +23,7 @@ import { attachMaintenance, detachMaintenance, supportInput, sharedInput, mainte
 import circuit from './circuit.json' with { type: 'json' }
 import afferents from './afferents.json' with { type: 'json' }
 import { addLegTaste, legCurrents, legTasteBase } from './leg_taste.mjs'
+import { addHumidityInputs, dendriticLoads, humidityInputBase, readHumidityInputs } from './humidity_inputs.mjs'
 import visMap from '../steering/inputs.json' with { type: 'json' }
 import compassDb from '../motor/compass.json' with { type: 'json' }
 import sleepDb from '../physiology/sleep.json' with { type: 'json' }
@@ -308,7 +309,8 @@ function oralAfferents(core) {
   return { ...core, nodes, edges: core.edges.concat(afferents.edges) }
 }
 
-export const UNIFIED_G = buildUnifiedGraph(addLegTaste(oralAfferents(circuit.unified)))
+export const UNIFIED_G = buildUnifiedGraph(addHumidityInputs(addLegTaste(oralAfferents(circuit.unified))))
+UNIFIED_G.dendriticLoad = dendriticLoads(UNIFIED_G)
 
 // --- Exact 1-to-1 (bodyId, idx) maps for compass.json (62 shared cells) & sleep.json (71 shared cells) ---
 function mapGroupToUnified(db, groupName) {
@@ -466,7 +468,7 @@ const NODE_MOD_MASK = new Uint8Array(UNIFIED_G.n) // 1=oral, 2=hygro, 4=vis_proj
     } else if (t === 'VP5+Z_adPN') {
       NODE_KIND[i] = KIND_HYGRO_MOIST_PN
       NODE_TAU_SEC[i] = 0.045
-    } else if (HYGRO_RELAY_TYPES.has(t)) {
+    } else if (HYGRO_RELAY_TYPES.has(t) || nd.mods.includes('humidityInput')) {
       NODE_KIND[i] = KIND_HYGRO_RELAY
       NODE_TAU_SEC[i] = 0.045
     } else if (CENTRAL_TONIC_TYPES.has(t)) {
@@ -519,6 +521,7 @@ export class UnifiedLocalCircuit {
     this.next = new Float64Array(this.g.n)
     this.vMean = new Float64Array(this.g.n)
     this.nextMean = new Float64Array(this.g.n)
+    this.moistureInput = new Float64Array(this.g.n)
     this.visDrive = new Float64Array(VIS_PROJ_N)
     this.frame = new Float64Array(21)
     this.lastEye = new Float64Array(7)
@@ -871,6 +874,7 @@ export class UnifiedLocalCircuit {
   step(s, h, a, cut = {}, dt = 0.01) {
     const { g, v, next, vMean, nextMean } = this
     const useFastCSR = g === UNIFIED_G
+    readHumidityInputs(this, a?.thirstCandidate, cut)
     this.stepCalls++
 
     // 1. Retinal preprocessing (visual projection neurons receive direct retinal drive)
@@ -945,8 +949,8 @@ export class UnifiedLocalCircuit {
       const dryEnv = clip((0.72 - absH) / 0.35)
       const dryRaw = clip((0.65 * max(0, 0.60 - absH)) / 0.60 + (2.0 * max(0, -delta) - 0.14 * cSig) * dryEnv)
       const wetRaw = clip(0.85 * max(0, absH - 0.30) + 1.5 * max(0, delta) + 0.25 * cSig * clip((absH - 0.40) / 0.30))
-      this.ir68[side] = off || cut.moist ? 0 : clip(moistRaw * (0.35 + 0.65 * thirsty) + 0.45 * wetRaw * wetGain)
-      this.ir40[side] = off || cut.dry ? 0 : clip(dryRaw * dryGain)
+      this.ir68[side] = off || cut.moist || cut.IR68a ? 0 : clip(moistRaw * (0.35 + 0.65 * thirsty) + 0.45 * wetRaw * wetGain)
+      this.ir40[side] = off || cut.dry || cut.IR40a ? 0 : clip(dryRaw * dryGain)
       this.ir8[side] = off || cut.IR8a ? 0 : clip(wetRaw * wetMod)
     }
     this.moistDrive = 0.5 * (this.ir68[0] + this.ir68[1])
@@ -989,7 +993,9 @@ export class UnifiedLocalCircuit {
 
     const isCutNode = (i, nd, isMainState) => {
       const t = nd.type
-      if (isMainState && cutBodySet && cutBodySet.has(nd.bodyId)) return true
+      // A physical lesion must not leave its membrane in the bilateral
+      // common-mode computation when the matching type would be silent.
+      if (cutBodySet && cutBodySet.has(nd.bodyId)) return true
       if (isMainState && cut.DNa02_L && nd.bodyId === 523769) return true
       if (isMainState && cut.DNa02_R && nd.bodyId === 10360) return true
       if (isMainState && cut.DNa03_L && nd.bodyId === 519624) return true
@@ -1000,9 +1006,10 @@ export class UnifiedLocalCircuit {
       if (cut.DNa01 && t === 'DNa01') return true
       if (cut.disconnect && (t === 'DNa02' || t === 'DNa01')) return true
       if (cut.MN2 && t.startsWith('MN2')) return true
-      if (i >= afferents.base && cutBodySet?.has(nd.bodyId)) return true
       if (i >= afferents.base && i < legTasteBase && cut.oralAfferents) return true
-      if (i >= legTasteBase && cut.segmentRelays) return true
+      if (i >= legTasteBase && i < humidityInputBase && cut.segmentRelays) return true
+      if (i >= humidityInputBase && cut.humidityInputs) return true
+      if ((NODE_MOD_MASK[i] & 2) && cut[t]) return true
       if ((NODE_MOD_MASK[i] & 1) && (cut[t] || (cut.tasteBranch && nd.mods.includes('tasteBranch')))) return true
       if (cut.MN9 && t === 'MN9') return true
       if (cut.ISN && t === 'ISN') return true
@@ -1041,11 +1048,11 @@ export class UnifiedLocalCircuit {
       legCurrents(this, nextArr, cut, isBlocked, isMainState)
       for (const i of this.vp4Idx) {
         const sd = sideIdx(g.nodes[i])
-        if (sd >= 0) nextArr[i] = isBlocked(i) ? 0 : vp4In[sd]
+        if (sd >= 0) nextArr[i] = isBlocked(i) || cut.HRN_VP4 ? 0 : vp4In[sd]
       }
       for (const i of this.vp5Idx) {
         const sd = sideIdx(g.nodes[i])
-        if (sd >= 0) nextArr[i] = isBlocked(i) ? 0 : vp5In[sd]
+        if (sd >= 0) nextArr[i] = isBlocked(i) || cut.HRN_VP5 ? 0 : vp5In[sd]
       }
       const tlRec = g.thermalLocal.receptors
       for (let j = 0; j < tlRec.length; j++) {
@@ -1203,8 +1210,8 @@ export class UnifiedLocalCircuit {
           nextArr[i] = 0
           continue
         }
-        const denom = inSum[i]
-        let cur = 0
+        const denom = g.dendriticLoad[i] || inSum[i]
+        let cur = this.moistureInput[i]
         if (denom) {
           const skipVisDirect = Boolean(cut.noDirect && nd.type === 'DNa02')
           const skipVisRelay = Boolean(cut.noRelay && nd.type === 'DNa02')
