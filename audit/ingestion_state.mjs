@@ -60,7 +60,10 @@ function measure(prot, source, cut) {
   const data = measurements.records.find(
     (r) => r.protocol === prot && r.source === source && r.target === 'CCHa2R-RA',
   )
-  const record = { source, prot, cut, frames: [], windows: [] }
+  // The continuous body has a history. Start the isolated preparation
+  // at its unstimulated fixed point so its transient cannot bias the LED blank.
+  const record = { source, prot, cut, frames: [], windows: [], preparationSeconds: 20 }
+  for (let tick = 0; tick < record.preparationSeconds * 100; tick++) c.stepEndocrine(a, endo, cut)
   // With other endocrine fields clamped, this input touches only ISN.
   // 0.94 water, AKH 0→1 takes ISN from 0.5 to 1. No sweet or water receptors.
   let j = 0
