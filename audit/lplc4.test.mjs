@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {anatomy} from '../radial/motion.mjs'
+import {newLaminaState,readLamina} from '../thirst_circuit/frontal_vision.mjs'
 import {freshVisual,sampleMotion} from '../thirst_circuit/retinal_motion.mjs'
 import {lplcState,advanceLPLC4,writeLPLC4} from '../thirst_circuit/lplc4.mjs'
 import {newPackets,deliver} from '../thirst_circuit/court_events.mjs'
@@ -92,4 +93,18 @@ test('LPLC4 reaches flight in both sexes. The same PLP092 signal reaches launch 
       }
     }
   }
+})
+
+test('Both gray-to-extreme flashes use the original recording units without changing steady luminance',()=>{
+ const gray=new Float64Array(anatomy.left.length).fill(.5)
+ for(const end of [0,1]){
+   const image=new Float64Array(gray.length).fill(end)
+   const ref=newLaminaState(), live=newLaminaState()
+   readLamina(live,gray,gray,true)
+   assert.ok(live.prev.every(x=>!x))
+   readLamina(live,image,gray,true)
+   readLamina(ref,image,gray,true,{rawLuminance:true})
+   assert.ok(live.prev.every(x=>x===2*end-1))
+   assert.ok(ref.prev.every((x,i)=>2*x===live.prev[i]))
+ }
 })

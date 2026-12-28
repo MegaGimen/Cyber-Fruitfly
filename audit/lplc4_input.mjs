@@ -69,6 +69,9 @@ run('lamina','white',{L1:true,L2:true,L3:true})
 run('cells','white',{LPLC4:true})
 run('ids','white',{},new Set(hemis))
 run('noFeedback','white',{lplc4Recurrent:true})
+run('rawLoom','loom',{rawLuminance:true})
+run('rawLateral','lateral',{rawLuminance:true})
+run('rawWhite','white',{rawLuminance:true})
 run('restore','white')
 const x=d.trials
 d.checks={
@@ -77,6 +80,8 @@ d.checks={
   independent:['blind','lamina','cells','ids','noFeedback','restore'].every(k=>x[k].images===x.white.images),
   cuts:['blind','lamina','cells','ids'].every(k=>!x[k].first&&x[k].peakRate===0),
   restore:x.restore.voltage===x.white.voltage,
+  matched:x.rawLoom.images===x.loom.images&&x.rawLateral.images===x.lateral.images&&x.rawWhite.images===x.white.images,
+  twoUnits:Math.abs(x.white.peak-2*x.rawWhite.peak)<1e-10&&Math.abs(x.loom.negative-2*x.rawLoom.negative)<1e-10,
   stable:clean()&&git('rev-parse','HEAD')===d.gitHead}
 d.integrity=Object.values(d.checks).every(Boolean)
 d.responses={approach:x.loom.during>0,lateral:x.lateral.during>0,moving:x.bar.during>0||x.darkBar.during>0}

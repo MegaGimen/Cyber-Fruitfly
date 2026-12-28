@@ -103,10 +103,14 @@ export function readLamina(q, pixels, background, ready, cut = {}, ids = null) {
   // Register the same causal contrast reference used by the original
   // optic motion cells, sampled before the reference itself is advanced.
   const off = cut.blind || cut.motionNull || cut.frontalRetina
+  // Pang et al. used unit Weber flashes on mid-gray. On the existing
+  // 0..1 display intensity axis the full span is two contrast units.
+  // The dynamic retinal baseline still tracks the scene illumination.
+  const units = cut.rawLuminance ? 1 : 2
   for (let i = 0; i < N; i++) {
     q.delay[i] = 0.33 * q.prev[i] + 0.67 * q.older[i]
     q.older[i] = q.prev[i]
-    q.prev[i] = !ready || off ? 0 : pixels[i] - background[i]
+    q.prev[i] = !ready || off ? 0 : units * (pixels[i] - background[i])
   }
   updateLamina(q.fast, q.delay, 0.0127, 0.165, 8, 0.0277, 0.6379487052, 1.3620512948)
   updateLamina(q.slow, q.delay, 0.0131, 0.561, 12.7, 0.169, 0.7504794731, 1.2495205269)
