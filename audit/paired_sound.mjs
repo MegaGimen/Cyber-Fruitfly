@@ -55,6 +55,9 @@ function run(key, cut) {
     maxAbsError: 0,
     maxRmsError: 0,
     coincident: 0,
+    firstAtSourceMS: null,
+    firstReturnedToSourceScaleMS: null,
+    maxDelayedRmsError: 0,
     locked: 0,
     received: 0,
     steps: 0,
@@ -64,10 +67,18 @@ function run(key, cut) {
   const names = report.columns.split(' ')
   for (let j = 0; j < ticks; j++) {
     const d = Math.hypot(m.x - f.x, m.y - f.y, m.z - f.z)
+    const priorSong = m.muscle.song ?? 0
     const expected = source.wave.map((z) => z * Math.exp(-d / 7))
     const prior = sumsq(expected)
     w.step()
     const acoustic = f.stimulus.acoustic
+    // The emitter is normalized RMS. The ear receives mm/s at a
+    // distance. Undo the common physical conversion before comparing
+    // crossings. The pointwise signed waveform check remains independent.
+    const atSource = sumsq(acoustic) / (10 * Math.exp(-d / 7))
+    response.maxDelayedRmsError = Math.max(response.maxDelayedRmsError, Math.abs(atSource - priorSong))
+    if (m.muscle.song > 1e-6) response.firstAtSourceMS ??= w.ms
+    if (atSource > 1e-6) response.firstReturnedToSourceScaleMS ??= w.ms
     const err = Math.max(...expected.map((v, i) => Math.abs(v - acoustic[i])))
     response.maxAbsError = Math.max(response.maxAbsError, err)
     response.maxRmsError = Math.max(response.maxRmsError, Math.abs(sumsq(source.wave) - 10 * m.muscle.song))
@@ -142,12 +153,20 @@ for (const [k, cut] of Object.entries({ intact: {}, receptorsOff: { joA: true, j
 const { intact: A, receptorsOff: B, restore: C } = report.arms
 report.checks = {
   transmission: Object.values(report.arms).every((r) => r.maxAbsError < 1e-10 && r.maxRmsError < 1e-10),
-  emission: A.peak.songRMS > 0 && A.peak.currentRMS > 0 && A.first.currentRMS > A.first.songRMS,
+  emission: Object.values(report.arms).every(
+    (r) =>
+      r.peak.songRMS > 0 &&
+      r.peak.currentRMS > 0 &&
+      r.maxDelayedRmsError < 1e-10 &&
+      r.firstAtSourceMS !== null &&
+      r.firstReturnedToSourceScaleMS === r.firstAtSourceMS + 10,
+  ),
   receptorDependency: A.peak.joA > 0 && A.peak.joB > 0 && B.peak.joA === 0 && B.peak.joB === 0,
   neuralDependency: A.hashes[2] !== B.hashes[2],
   physicalDependency: A.hashes[3] !== B.hashes[3],
   restore: A.hashes.every((h, j) => h === C.hashes[j]),
 }
+report.differentUnitsCrossing = A.first.currentRMS > A.first.songRMS
 report.phenotype = {
   jointOpening: A.coincident > 0,
   engagement: A.locked > 0,
