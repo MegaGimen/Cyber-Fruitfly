@@ -6,6 +6,7 @@
 // exactly ONE dynamic membrane state updated ONCE per 10 ms tick.
 // Does NOT modify integrated/room.mjs, habitat/world.mjs, endocrine/brain.mjs,
 // motor/water.mjs, motor/periphery.mjs, or habitat/sense.mjs.
+import { bindStance, unbindStance, supportFeedback } from './stance.mjs'
 import { bindLaunch,launchStep,syncTouch,steerIds } from './recruitment.mjs'
 import { attachCourt, detachCourt, updateCourt, reportCourt, courtReadout, courtDots } from './social.mjs'
 import { attachMaintenance, detachMaintenance, supportInput, sharedInput, maintenanceDots } from './maintenance.mjs'
@@ -1467,6 +1468,7 @@ export function installFlyHooks(w, a) {
   attachMaintenance(a,unified)
   attachCourt(a)
   bindLaunch(a)
+  bindStance(a)
   const endo = a.endocrine
 
   if (endo) {
@@ -1527,6 +1529,7 @@ export function installFlyHooks(w, a) {
     l.touchDrive = (s, cut) => {
       if (iState.tick === w.steps) return
       iState.tick = w.steps
+      supportFeedback(a,s)
       if (iState.vision.observation > 1e-12 && !cut.MDN) {
         l.touchActive = true
         const support = cut.tripodGain ? s.foot : clip(2 * s.foot)
@@ -1880,6 +1883,7 @@ export function detachCandidateHooks(w) {
   for (const a of w.flies) {
     const b = a.brain
     detachMaintenance(a)
+    unbindStance(a)
     detachCourt(a)
     if (a.endocrine && Object.hasOwn(a.endocrine, 'secrete')) delete a.endocrine.secrete
     if (a.palate && Object.hasOwn(a.palate, 'sample')) delete a.palate.sample

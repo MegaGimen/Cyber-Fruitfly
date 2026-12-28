@@ -9,8 +9,17 @@ export function skinPose(a) {
     m = a.mech,
     t = r.tract
   const leg = new Float32Array(32)
-  const step = clip(u.gait ?? 0)
+  const live = a.thirstCandidate?.liveStance ? b.legs : null
+  const step = live ? live.activity : clip(u.gait ?? 0)
   for (let i = 0; i < 6; i++) {
+    if (live) {
+      leg[i] = live.phase[i]
+      leg[i + 6] = live.recruit[i]
+      leg[i + 12] = live.stride[i]
+      leg[i + 18] = Math.max(a.thorax.flex, live.extension[i])
+      leg[i + 26] = clip(1.075 * live.rev[i])
+      continue
+    }
     leg[i] = m.swing + ([1, 2, 5].includes(i) ? PI : 0)
     leg[i + 6] = step
     leg[i + 12] = clip(1 - 0.48 * (i & 1 ? -1 : 1) * ((u.left ?? 0) - (u.right ?? 0)), 0.45, 1.4)
@@ -54,10 +63,11 @@ export function skinPose(a) {
       pose.notumDust = [...a.clean.back.load]
     }
     if (a.clean?.reach >= 0.001) {
-      const target = new Float32Array(42), pads = new Float32Array(6).fill(1)
+      const target = new Float32Array(42),
+        pads = new Float32Array(6).fill(1)
       a.clean.care.reach(target, pads)
       a.clean.back.reach(target, pads)
-      pose.wipe = {target, pads}
+      pose.wipe = { target, pads }
     }
   }
   a.jaw?.orient(pose, a)
