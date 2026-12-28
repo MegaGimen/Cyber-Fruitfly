@@ -6,6 +6,7 @@
 // exactly ONE dynamic membrane state updated ONCE per 10 ms tick.
 // Does NOT modify integrated/room.mjs, habitat/world.mjs, endocrine/brain.mjs,
 // motor/water.mjs, motor/periphery.mjs, or habitat/sense.mjs.
+import { bindLaunch,launchStep,syncTouch,steerIds } from './recruitment.mjs'
 import { attachCourt, detachCourt, updateCourt, reportCourt, courtReadout, courtDots } from './social.mjs'
 import { attachMaintenance, detachMaintenance, supportInput, sharedInput, maintenanceDots } from './maintenance.mjs'
 import circuit from './circuit.json' with { type: 'json' }
@@ -978,6 +979,7 @@ export class UnifiedLocalCircuit {
       if (isMainState && cut.DNa02_R && nd.bodyId === 10360) return true
       if (isMainState && cut.DNa03_L && nd.bodyId === 519624) return true
       if (isMainState && cut.DNa03_R && nd.bodyId === 10975) return true
+      if (cut.OA && (t === 'OA-VUMa8' || t === 'OA-ASM3')) return true
       if (cut.DNa02 && t === 'DNa02') return true
       if (cut.DNa03 && t === 'DNa03') return true
       if (cut.DNa01 && t === 'DNa01') return true
@@ -1045,8 +1047,7 @@ export class UnifiedLocalCircuit {
         for (let k = 0; k < lInc.length; k++) pflCur += stateArr[lInc[k][0]] * lInc[k][1]
         // Real MaleCNS PFL2 -> LAL073 (24 edges, +1190 total weight).
         // lalIn[j] is zero during live arena ticks (only used by explicit setLalDrive unit tests).
-        const pflDrive = cut.PFL2 ? 0 : max(0, tanh(pflCur / 440))
-        nextArr[ni] = clip(max(pflDrive, lalIn[j]))
+        nextArr[ni] = clip(max(0,tanh((cut.PFL2 ? 0 : pflCur/440)+(this.launchDrive?.[ni]??0))) + lalIn[j])
       }
       const visProj = g.visualProjLocal
       for (let slot = 0; slot < VIS_PROJ_N; slot++) {
@@ -1097,7 +1098,7 @@ export class UnifiedLocalCircuit {
           const slot = COMPASS_PFL2_SLOT[i]
           const cVal = slot >= 0 ? this.compassPfl2Drive[slot] : 0
           // True additive convergence of compass PFL2 and locomotor drive (ZERO max() merge!)
-          nextArr[i] = clip(tanh(cVal + 0.85 * this.locoDrive.pfl2Drive))
+          nextArr[i] = clip(tanh(cVal + 0.85 * this.locoDrive.pfl2Drive+(this.launchDrive?.[i]??0)))
           continue
         }
         if (kind === KIND_LOCO_GNG458) {
@@ -1144,7 +1145,7 @@ export class UnifiedLocalCircuit {
           const tInc = thermIncoming[i]
           let tCur = 0
           for (let k = 0; k < tInc.length; k++) tCur += stateArr[tInc[k][0]] * tInc[k][1]
-          nextArr[i] = max(0, tanh(tCur / (kind === KIND_THERM_PN ? 780 : 70) + sharedInput(this,i)))
+          nextArr[i] = max(0, tanh(tCur / (kind === KIND_THERM_PN ? 780 : 70) + sharedInput(this,i)+(this.launchDrive?.[i]??0)))
           continue
         }
         if (kind === KIND_BIT || kind === KIND_PRW075 || kind === KIND_IPC) {
@@ -1199,7 +1200,7 @@ export class UnifiedLocalCircuit {
             }
           }
         }
-        const synDrive = denom ? cur / denom : 0
+        const synDrive = (denom ? cur / denom : 0) + (this.launchDrive?.[i]??0)
 
         // Converging real MaleCNS thermal drive (TRN -> PN -> bridge -> DNa02)
         let thermExtra = 0
@@ -1465,6 +1466,7 @@ export function installFlyHooks(w, a) {
   const opts = tc.opts ?? {}
   attachMaintenance(a,unified)
   attachCourt(a)
+  bindLaunch(a)
   const endo = a.endocrine
 
   if (endo) {
@@ -1533,6 +1535,7 @@ export function installFlyHooks(w, a) {
         }
       }
       protoTouch.call(l, s, cut)
+      syncTouch(a,cut)
     }
   }
 
@@ -1700,9 +1703,9 @@ export function installFlyHooks(w, a) {
       compassCentre(steer)
       let energy = 0
       for (let i = 0; i < steer.length; i++) {
-        const z = steer[i]
+        const z = steer[i] + (tc.launch?.compass[i]??0)
         energy += z * z
-        steer[i] = mergedCut.PFL3 ? 0 : clip(0.2 + heading[i] * 1.8) * positive(z)
+        steer[i] = mergedCut.PFL3 || cutBodySet?.has(steerIds[i]) ? 0 : clip(0.2 + heading[i] * 1.8) * positive(z)
       }
       const opposing = buf.speed.fill(0)
       projectCompass('epg>speed', epg, opposing, 0.2)
@@ -1716,7 +1719,7 @@ export function installFlyHooks(w, a) {
         const blocked = Boolean(mergedCut.PFL2 || cutBodySet?.has(UNIFIED_G.nodes[ni].bodyId))
         const pfl2In = blocked ? 0 : clip(0.2 + opposing[i] * 1.8) * positive(speed[i])
         unified.compassPfl2Drive[i] = pfl2In
-        const merged = blocked ? 0 : clip(tanh(pfl2In + 0.85 * unified.locoDrive.pfl2Drive))
+        const merged = blocked ? 0 : clip(tanh(pfl2In + 0.85 * unified.locoDrive.pfl2Drive + (unified.launchDrive?.[ni]??0)))
         speed[i] = merged
         unified.compassPfl2[i] = merged
         unified.v[ni] = unified.vMean[ni] = merged
@@ -1842,35 +1845,7 @@ export function installFlyHooks(w, a) {
   }
 
   if (env.flight) {
-    env.flight.afferents = (fb, fs, fcut = {}) => {
-      const mergedCut = { ...w.cut, ...fcut }
-      const savedJanu = env.janu
-      const savedFood = fb.food
-      const savedLal0 = env.lal[0]
-      const savedLal1 = env.lal[1]
-      const savedHalt = Float64Array.from(env.halt)
-      env.janu = 0
-      fb.food = 0
-      env.lal[0] = unified.lalOut[0]
-      env.lal[1] = unified.lalOut[1]
-      for (let j = 0; j < env.halt.length; j++) {
-        env.halt[j] =
-          mergedCut.GNG458 || mergedCut.halt
-            ? 0
-            : j < unified.gng458Idx.length
-              ? unified.v[unified.gng458Idx[j]]
-              : unified.gng458
-      }
-      try {
-        return Object.getPrototypeOf(env.flight).afferents.call(env.flight, fb, fs, fcut)
-      } finally {
-        env.janu = savedJanu
-        fb.food = savedFood
-        env.lal[0] = savedLal0
-        env.lal[1] = savedLal1
-        env.halt.set(savedHalt)
-      }
-    }
+    env.flight.afferents = (_fb,fs,fcut={})=>launchStep(a,fs,{...w.cut,...fcut})
   }
 
   b.wings.recruit = (fb, fs, fcut = {}) => {

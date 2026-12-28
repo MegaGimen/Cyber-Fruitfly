@@ -102,6 +102,10 @@ const mapped = (target, source, index) => {
 // Slow population currents update synchronously on the 10-ms body clock.
 // Pre-existing VA1v calibration is retained. Magnitudes are raw contact counts
 // times presynaptic polarity. Divisors are estimated population conductances.
+function extra(z, key, v, scale = 1) {
+  const ext = z.afferent?.[key]
+  if (ext) for (let j = 0; j < ext.length; j++) v[j] += scale * ext[j]
+}
 export function updateCourt(a, cut) {
   const b = a.brain,
     z = a.thirstCandidate.court
@@ -114,11 +118,12 @@ export function updateCourt(a, cut) {
   const n = a.rival.core
   const co = a.scentRelay
   // A quiescent, isolated sensory preparation has no synaptic drive.
-  if (!n && !z.active && !(b.retina > 0)) {
+  if (!n && !z.active && !(b.retina > 0) && !z.extraActive) {
     b.P1 = b.pip = b.songMotor = b.mate = 0
     return
   }
   z.active = 1
+  z.wing.beforeMotorWrite = true
   z.inhArea = cut.equalArea ? 1 : 5.4 / 2
   for (let i = 0; i < z.va.length; i++)
     z.va[i] = cut.pheromone || cut.Or47b || cut.smell || silence('va', i, blocked, cut) ? 0 : co.rates[i]
@@ -126,6 +131,7 @@ export function updateCourt(a, cut) {
   rates('da', z.da, n, daReferenceHz, blocked, cut, cut.cVA || cut.Or67d || cut.smell)
   rates('tarsal', z.tarsal, n, contactHz, blocked, cut, cut.taste || cut.ppk23)
   P['lc>vis'](z.lc, I.vis.fill(0))
+  extra(z, 'vis', I.vis, 85)
   stepPool('vis', z.vis, I.vis, 85, 0.025, cut, blocked)
   ppnSensory(z.tarsal, I.ppn, cut.predictedPpnSign || cut.predictedTasteSign)
   stepPool('ppn', z.ppn, I.ppn, 800, 0.035, cut, blocked, cut.PPN1)
@@ -138,6 +144,7 @@ export function updateCourt(a, cut) {
   P['vab>mal'](z.vab, I.mal.fill(0), rawVab || cut.predictedMalSign ? 1 : -1)
   P['ppn>mal'](z.ppn, I.mal)
   olfactory(z, 'mal', I.mal, 1)
+  extra(z, 'mal', I.mal, 120)
   stepPool('mal', z.mal, I.mal, 120, 0.035, cut, blocked, cut.mAL)
   // DC1 and LC1 both receive DA1_lPN axons, including silencing of
   // some pC1 targets by LC1. Recurrence uses previous-step activity.
@@ -155,8 +162,10 @@ export function updateCourt(a, cut) {
       ['aspK', z.aspK],
     ])
   }
+  extra(z, 'aspK', I.aspK)
   for (const key of lobes) stepPool(key, z[key], I[key], 1, 0.035, cut, blocked, cut[lobeCut[key]])
   const current = I.pc.fill(0)
+  extra(z, 'pc', current)
   P['va>pc'](z.va, current, 0.65 / 5)
   P['lc>pc'](z.lc, current, 1 / 85)
   P['da>pc'](z.da, current, 1 / 85)
@@ -194,6 +203,7 @@ export function updateCourt(a, cut) {
   olfactory(z, 'relay', I.relay, 1)
   for (let j = 0; j < I.relay.length; j++) I.relay[j] /= 38
   recurrent(z, 'relay', I.relay, [['an', an]])
+  extra(z, 'relay', I.relay, 1)
   stepPool('relay', z.relay, I.relay, 1, 0.035, cut, blocked)
   const shunt = 1 / (1 + 12 * b.pressure + 2 * b.alarm)
   for (const key of ['pip', 'pmp']) {

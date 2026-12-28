@@ -1,5 +1,6 @@
 // Head and notum grooming in the same MaleCNS preparation. The tactile
 // populations and leg pools live on a.clean. Do not instantiate another copy.
+import { cleanCopies } from './recruitment.mjs'
 import front from '../motor/grooming.json' with { type: 'json' }
 import back from '../motor/thoracic-groom.json' with { type: 'json' }
 import extra from './maintenance.json' with { type: 'json' }
@@ -80,6 +81,10 @@ function head(clean, s, c, m, cut, ids) {
     m.eye[j] = cut.eyeBristle || cut.bristle || ids?.has(cells[groups.eye[j]][0]) ? 0 : dust
   F['sensory>central'](g.sensory, b.central.fill(0), 1 / 180)
   advance('central', g.central, b.central, 0.42, ids, cut)
+  if(g.launch)for(const [j,slot] of cleanCopies){
+    g.launch.scrub[slot]=b.central[j]
+    g.central[j]=g.launch.rate[slot]
+  }
   for (const [j, ni] of shared) {
     // These five interneurons belong to the thermal circuit too. Their
     // tactile input joins the main update; no second integrator or max().
@@ -202,6 +207,7 @@ export function attachMaintenance(a, c) {
   g.buf.inter = m.sum.vint
   clean.sense = (s, cut, dt) => {
     if (!clean.active) {
+      if(g.launch)for(const [,slot]of cleanCopies)g.launch.scrub[slot]=0
       // A shared IN06B047 can still receive VNC input on clean cuticle.
       if (m.songIN) {
         const {index:j,current,blocked}=m.songIN

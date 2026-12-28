@@ -68,7 +68,8 @@ export function bindWing(a) {
   if (Object.hasOwn(f, 'write')) throw Error('unexpected motor writer')
   const original = f.write
   f.write = (u) => {
-    if (s.pending) {
+    if (s.pending && s.beforeMotorWrite) {
+      s.beforeMotorWrite = false
       for (const [q, [name, j, i]] of mappedMotors.entries()) {
         const base = f.buf.steerMN[i],
           input = s.block[q] ? 0 : s.input[name][j]

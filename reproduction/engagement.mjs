@@ -123,7 +123,7 @@ export class CourtshipFilter {
     project['pcAll>ppm'](pcAll, recurrence.fill(0))
     project['an>ppm'](feedback.an, recurrence)
     for (let k = 0; k < ppm.length; k++) {
-      ppm[k] = cut.PPM12 ? 0 : clip(this.progress + 0.12 * recurrence[k])
+      ppm[k] = cut.PPM12 ? 0 : clip(this.progress + 0.12 * recurrence[k] + (this.sensory?.[k]??0))
     }
     // Treat the measured 16 contacts as sites of release. Dop2R sign
     // comes from recordings. Diffusion to neighboring terminals is an
