@@ -1,0 +1,45 @@
+{
+  "publication": "https://doi.org/10.1016/j.cub.2022.06.019",
+  "source": "https://raw.githubusercontent.com/rkp8000/7UN3_1N_DR0P_0U7/55043df906be08cefe212753b7a991b2e2c99f3d/plots/cb_ms/cell_tuning_model_table.csv",
+  "sha256": "74fb55e990e24c539154d4a96859ead8eb51766f844b316a662bcb8268ff3314",
+  "rows": 306,
+  "B1_repeated_rows": {
+    "B1-1": 12,
+    "B1-2": 16,
+    "B1-3": 8
+  },
+  "independent_curves": 1,
+  "ipi_ms": {
+    "values": [
+      16,
+      36,
+      56,
+      76,
+      96
+    ],
+    "observed": [
+      17.39566239261251,
+      12.325216633392715,
+      9.665815323985155,
+      7.353774070440401,
+      4.987436491293817
+    ]
+  },
+  "tone_hz": {
+    "values": [
+      100,
+      200,
+      300,
+      500,
+      800
+    ],
+    "observed": [
+      1.939132977336841,
+      8.138647505541018,
+      17.854711813148224,
+      -4.823556549891937,
+      -3.9683100502967164
+    ]
+  },
+  "note": "The exported column is 76 ms. The article methods say 79 ms. Report the sensitivity to that discrepancy. Integrated calcium responses are not spike counts."
+}
