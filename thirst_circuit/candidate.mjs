@@ -1,4 +1,5 @@
-import { addReciprocalRelays, registerReturns, newReturnSignals, sampleReturnInputs, returnedDrive, returnBase, returnEnd } from './oral_returns.mjs'
+import { registerRecipients, recipientDrive } from './recipient_loads.mjs'
+import { addReciprocalRelays, registerReturns, newReturnSignals, sampleReturnInputs, returnBase, returnEnd } from './oral_returns.mjs'
 import { bindRetina, unbindRetina } from './social_vision.mjs'
 import {bindHearing,unbindHearing} from './hearing.mjs'
 import {bindWingPower,unbindWingPower} from './wing_power.mjs'
@@ -321,6 +322,7 @@ includeStateLoads(UNIFIED_G)
 installFeedbackLoads(UNIFIED_G)
 registerReturns(UNIFIED_G)
 registerShunts(UNIFIED_G)
+registerRecipients(UNIFIED_G)
 
 // --- Exact 1-to-1 (bodyId, idx) maps for compass.json (62 shared cells) & sleep.json (71 shared cells) ---
 function mapGroupToUnified(db, groupName) {
@@ -1249,7 +1251,7 @@ export class UnifiedLocalCircuit {
           }
         }
         const current = cur+(nav?.[i]??0)+(this.displayCurrent?.[i]??0)
-        const central = g.returnRows[i] ? returnedDrive(this,stateArr,i,current,denom,cut) : (denom ? current/denom : 0)
+        const central = recipientDrive(this,stateArr,i,current,denom,useFastCSR,cut)
         const synDrive = central + (this.launchDrive?.[i]??0) + (this.aspDrive?.[i]??0) + this.oralReturns.touch[i]
 
         // Converging real MaleCNS thermal drive (TRN -> PN -> bridge -> DNa02)

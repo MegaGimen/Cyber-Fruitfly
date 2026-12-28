@@ -24,6 +24,9 @@ const data = existsSync(feedbackFile) ? JSON.parse(readFileSync(feedbackFile)) :
 const initial = g.inSum.slice()
 const oldWeights = g.edgeW.slice()
 const stateModel = process.argv.includes('--relay-factorial')
+const recipientModel = process.argv.includes('--recipient-factorial')
+if (recipientModel) assert.ok(g.recipientLoads && !stateModel)
+const registered = g.recipientLoads
 const added = stateModel ? JSON.parse(readFileSync(resolve(repo, 'thirst_circuit/state_relays.json'))) : null
 // Change anatomical estimates only in this isolated reader. Check the
 // same preparation twice to detect accidental mutation of the control.
@@ -131,7 +134,7 @@ const fields = [
   ...layers,
 ]
 report.columns = ['ms', ...fields]
-const compare = (name, cut = {}, originalLoad = false, fixedFeedbackLoad = false, terminal = null) => {
+const compare = (name, cut = {}, originalLoad = false, fixedFeedbackLoad = false, terminal = null, reference = 'registered') => {
   assert.ok(g.inSum.every((n, i) => n === initial[i]))
   const w = new CandidateRoom(structuredClone(config), { cut }),
     a = w.flies[0],
@@ -139,6 +142,17 @@ const compare = (name, cut = {}, originalLoad = false, fixedFeedbackLoad = false
   assert.equal(g, c.g)
   const factor = terminal ? swapTerminals(terminal) : undefined
   const previousShunts = g.gustatoryShunts
+  if (registered) {
+    assert.equal(g.recipientLoads, registered)
+    // Historical controls explicitly select both scale and shunt rules.
+    if (originalLoad || fixedFeedbackLoad || reference === 'prior') g.recipientLoads = null
+    if (reference === 'local')
+      g.recipientLoads = registered.map((r) => r && { ...r, full: r.core })
+    if (reference === 'silent') {
+      assert.ok(cut.tasteFeedbackCells && cut.noOralReturn)
+      for (const r of registered) if (r) for (const p of r.rows) g.edgeW[p] = 0
+    }
+  }
   if ((originalLoad || fixedFeedbackLoad) && previousShunts) g.gustatoryShunts = Array(g.n).fill(null)
   if (originalLoad) {
     assert.ok(cut.tasteFeedbackCells)
@@ -155,6 +169,7 @@ const compare = (name, cut = {}, originalLoad = false, fixedFeedbackLoad = false
     cut,
     factor,
     originalLoad,
+    recipientModel: registered ? (originalLoad || fixedFeedbackLoad ? 'prior' : reference) : undefined,
     fixedFeedbackLoad,
     first: {},
     last: {},
@@ -226,6 +241,7 @@ const compare = (name, cut = {}, originalLoad = false, fixedFeedbackLoad = false
     g.inSum.set(initial)
     g.edgeW.set(oldWeights)
     if (previousShunts) g.gustatoryShunts = previousShunts
+    if (registered) g.recipientLoads = registered
   }
   report.trials[name] = r
   console.log(
@@ -239,7 +255,20 @@ const compare = (name, cut = {}, originalLoad = false, fixedFeedbackLoad = false
   global.gc?.()
 }
 compare('intact')
-if (stateModel) {
+if (recipientModel) {
+  report.factorial =
+    'One control removes the central state/feedback/reciprocal input currents, inhibiting sensory feedback too. The other controls are scale models, not biological lesions. Reconnect repeats the intact model.'
+  compare('noAddedInput', { tasteFeedbackCells: true, noOralReturn: true }, false, false, null, 'silent')
+  compare('prior', {}, false, false, null, 'prior')
+  compare('static', {}, false, true)
+  compare('openLocal', {}, false, false, null, 'local')
+  compare('noRecurrentReturn', { noOralReturn: true })
+  compare('noFeedback', { tasteFeedbackCells: true })
+  compare('reconnect')
+  report.checks.unchanged =
+    g.recipientLoads === registered && g.edgeW.every((x, i) => x === oldWeights[i]) &&
+    g.inSum.every((v, i) => v === initial[i])
+} else if (stateModel) {
   report.factorial =
     'Hold the initial stimulus and preparation fixed. In Z, separate removing synaptic currents from removing terms in the normalization load. Only the first is an axon lesion.'
   for (const group of ['all', 'direct', 'relay']) {
