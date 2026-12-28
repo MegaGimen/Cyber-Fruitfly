@@ -10,10 +10,20 @@
 | 44.70 s | 首次吞食。此时累计吞食约 0.040 nL。 |
 | 49.26 s | 首次在进食后同时恢复到高于初始的体水及能量，并有实际水分吸收。 |
 | 120 s | 累计吞食 232.415 nL，纯水 0 nL。累计吸收水 74.606 nL，消化道待吸收水 108.485 nL。体水 0.7563 → 0.8705，能量 0.7142 → 0.8106。 |
+| 900 s | [正常组从零连续运行](results/audit/survival-phase15/preview-15m/run_0.25h.json)，第 600 s 落尘。吞食量仍为 232.415 nL，纯水 0 nL，气动力支持的飞行共 1 次，体水 0.9998，能量 1。 |
 
 **如何理解预览。** [85bcd3b 的浏览器记录](results/audit/phase15j_browser.json)验证了三维界面、激素和神经同时显示、四个明细面板与逐帧回放。[打包 Worker](results/audit/phase15j_worker_verify.json)的 59 个场景和 78 个个体初始帧通过，0.6 µL 水滴吞入 30.795 nL，但 0.5 µL 糖滴吞入 0 nL、MN9 峰值仅 0.0754，两个原有断言均失败。[原有全系统检查](results/audit/phase15j_priority4_audit.json)通过 5/6，未通过学习。产卵试验预置受精状态，不能代替亲代相遇开始的完整谱系。后续 ffb1f09 只改变极小输入下的力分配，对照没有跨版本挪用。
 
 **修复的中断。** b03fa36 和 85bcd3b 共用的腿部算法，在正常时间线约第 600 s 的落尘中断。第 72 s 的存档副本提前施加相同落尘，旧版第 3 帧出现无效电流，修复版通过后续两秒。[原存档](results/audit/survival-phase15/h-72/state.json) · [单项干预](results/audit/survival-phase15/h-72/recovery.json)。预览代码 ffb1f09，页面 c233b94，已核验线上和本机的 HTML SHA-256 均为 9a2b1287e923ea1f076f9997250f0d8810ad03b897d6370cc8ca59c913773a27。不得将提前落尘的对照时间计入生存长测。
+
+ffb1f09 的 [900 s 存档](results/audit/survival-phase15/preview-15m/state.json)已用新进程从第 900 s 继续。只核对了网页和独立模拟的前 120 s。15 分钟记录来自独立模拟，不能当作网页连续回放已测满 15 分钟。复现时在干净的 ffb1f09 目录运行，使用包含结果提交 66b463b 的同一仓库。下面的命令复制一份存档再续跑，以免滚动保存覆盖原件。
+
+```bash
+work=$(mktemp -d)
+git archive 66b463b results/audit/survival-phase15/preview-15m | tar -xf - -C "$work"
+copy="$work/results/audit/survival-phase15/preview-15m"
+CYBER_CNS_MMAP=1 node --import ./tools/retina/preload.mjs --expose-gc --max-old-space-size=190 --max-semi-space-size=4 audit/survival_pilot.mjs --mode normal --hours 1 --milestones 0.5,0.75,1 --checkpoint-dir "$copy" --checkpoint-interval-hours 0.05 --resume "$copy" --out "$copy/result.json"
+```
 
 ## 尚未发布的机制实验
 
@@ -21,6 +31,10 @@
 - 3f1c600 的成年控制器直接走局部回路，[禁用旧更新方法](results/audit/phase15l_live_cycle.json)后前 120 帧的身体序列不变。原有 1.38 等常数生成 P1 的逻辑在当前工作模型中不再执行。P1 类别和编号切断在雌性活动上仍有差异，独处有微弱声压。求偶、接合、转移及产卵还未同版贯通。
 - ce155af 修正雌性沿用雄性特有细胞的问题。按版本化 BANC 编号取 10 个 pC1 的 113 条投射，映射到同类型、同侧、两边均唯一的候选功能位置。[单雌 8 项](results/audit/phase15m_female_link.json)通过。跨标本对应仍是假设。翼角使用一致的胸部与翼尖几何。运动能达到某个角度，不代表会自主选择威胁或单侧鸣唱。
 - 4cfddba 按时间窗使用已发表的受器记录及预印本中的相对衰减，分开六足和两唇的刺激史。加入逐盘连续足触无唇触、持续接触无取液检查，保留原左盘指标。不能把唇瓣的时间常数当作已实测的足端常数。
+
+[足端与唇瓣四组对照](results/audit/phase15n_access.json)中，口渴个体 4119 在右侧果汁盘 5.04 s 足触、10.12 s 唇触并取液、10.22 s 吞咽。30 s 内两处都适应时摄入 108.546 nL，关闭唇瓣适应摄入 107.681 nL，单独或同时关闭足端适应均为零。四组纯水均为零。未发生唇触的两组在结束时仍踩着果汁，24.93 s 是尚未结束的一段接触的下界。不能认定已脱离。用 4cfddba 运行 `audit/receptor_access.mjs --out /tmp/access.json` 和 `audit/gustation.mjs --out /tmp/taste.json` 均应保留未通过的退出状态。
+
+[其他未通过结果](results/audit/phase15n_gustation.json)包括单侧水刺激、足部偏侧性、糖滴与去味觉的 MN9 严格归零检查。味觉断开后口器仍有 0.01527 的 MN9 峰值，取液为零。另见 b172a47 [六起点原始对照](results/audit/phase15k_resource.json)及 ce155af [同伴展翅](results/audit/phase15m_display.json)，六个起点有三个吃到食物，没有一个喝到纯水，自然威胁也未通过。
 
 见 [回路、数据和文献](essay.md#phase-15j--生活场景中的实际补给)。原 524c0f7 的[正常组 12 h](results/audit/survival-phase15/normal-12/run_12h.json)进入暗期，体水 0.6064、能量 0.5480。另一个体为 [F1 成虫 5 h](results/audit/survival-phase15/f1-18000/record.json)。两者均无摄食和补水，旧版的存档风险仍须保留。此前不同版本的存活不能合并。1.0 未通过。
 

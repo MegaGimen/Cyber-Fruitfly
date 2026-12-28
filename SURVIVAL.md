@@ -1,5 +1,8 @@
 # Phase 15J–N 最新证据
 
+- [x] ffb1f09 同一个体[从零连续经过第 600 秒落尘至 900 秒](results/audit/survival-phase15/preview-15m/run_0.25h.json)，飞行 1 次。前两分钟后没有新增摄入。已从存档恢复。
+- [x] [4119 足端适应消融](results/audit/phase15n_access.json)可分离该个体的足触、唇触、取液及吞食。独立找水仍未通过。
+- [x] 524c0f7 [无食组 1 小时](results/audit/survival-phase15/noFood-1/run_1h.json)已留存，尚无摄入。与新回路分列。
 - [x] 同一初态独立模拟与[公开实验页](https://megagimen.github.io/Cyber-Fruitfly/autonomous.html?scene=life&v=ffb1f09) 12,000 个 10 ms 步的所测指标逐帧一致，[实际吞食与吸收](results/audit/phase15j_fixed_120s.json)成立。
 - [x] [双侧转向汇合](results/audit/phase15k_direction_pathway.json)、[跨进程相遇恢复](results/audit/phase15k_contact_restore.json)、[单雌性专属神经投射](results/audit/phase15m_female_link.json)均有实验记录。
 - [x] 旧版[正常组进入暗期](results/audit/survival-phase15/normal-12/run_12h.json)，独立[后代成虫 5 h](results/audit/survival-phase15/f1-18000/record.json)。两者都存活，均无摄入。旧版恢复问题仍限制证据效力。
