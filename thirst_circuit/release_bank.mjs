@@ -82,3 +82,26 @@ export function filterReleases(z, i, activity, tau, referenceHz) {
     rate += exp((-(100 - z.time[5 * i + j]) * 0.0001) / tau) / (tau * referenceHz)
   return rate
 }
+
+// Exact impulse input superimposed on the existing graded current.
+// Index t is the END of the t'th 0.1-ms interval. Delayed events at 100
+// change the synaptic current immediately but affect voltage next frame.
+// In contrast to a filtered-rate input, one spike contributes 0.275 mV
+// per signed contact once, without a second 35-ms smoothing constant.
+export function integrateTimed(z, i, contacts, referenceHz, arrivals, off = false, exact = false) {
+  if (off || !arrivals) return integrateRelease(z, i, contacts, referenceHz, off, exact)
+  const target = contacts * referenceHz * releaseScale
+  z.count[i] = 0
+  let from = 0
+  for (let t = 1; t <= 100; t++) {
+    const w = arrivals[t]
+    if (!w && t !== delayed && t !== 100) continue
+    advance(z, i, from < delayed ? z.previous[i] : target, from, t - from, exact)
+    z.current[i] += w * 0.275
+    from = t
+  }
+  z.previous[i] = target
+  z.total[i] += z.count[i]
+  return z.count[i]
+}
+export const axonalDelaySteps = delayed
