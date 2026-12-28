@@ -22,6 +22,39 @@ const config = prepare(scene)
 const feedbackFile = resolve(repo, 'thirst_circuit/taste_feedback.json')
 const data = existsSync(feedbackFile) ? JSON.parse(readFileSync(feedbackFile)) : null
 const initial = g.inSum.slice()
+const oldWeights = g.edgeW.slice()
+const stateModel = process.argv.includes('--relay-factorial')
+const added = stateModel ? JSON.parse(readFileSync(resolve(repo, 'thirst_circuit/state_relays.json'))) : null
+// Change anatomical estimates only in this isolated reader. Check the
+// same preparation twice to detect accidental mutation of the control.
+function swapTerminals(options) {
+  const { group, disconnect, subtract } = options
+  // The experiment applies only to the first registration of PRW075
+  // feedback, before the newer phasic shunts were introduced.
+  assert.ok(!g.gustatoryShunts && !g.returnRows)
+  let changed = 0,
+    charge = 0
+  const targets = new Set()
+  for (const [pre, post, n] of added.edges) {
+    if (post >= added.base) continue
+    const direct = pre < added.base
+    if ((group === 'direct' && !direct) || (group === 'relay' && direct)) continue
+    const i = g.srcIdx.subarray(g.rowPtr[post], g.rowPtr[post + 1]).indexOf(pre)
+    assert.ok(i >= 0)
+    const address = i + g.rowPtr[post]
+    assert.equal(g.edgeW[address], n * g.nodes[pre].sign)
+    if (disconnect) g.edgeW[address] = 0
+    if (subtract) {
+      g.inSum[post] -= n
+      assert.ok(g.inSum[post] >= 0)
+    }
+    changed++
+    charge += n
+    targets.add(post)
+  }
+  assert.ok(changed > 0)
+  return { group, disconnect, subtract, changed, charge, receivers: targets.size }
+}
 const digest = () => createHash('sha256')
 const report = {
   gitHead: git('rev-parse', 'HEAD'),
@@ -98,12 +131,13 @@ const fields = [
   ...layers,
 ]
 report.columns = ['ms', ...fields]
-const compare = (name, cut = {}, originalLoad = false, fixedFeedbackLoad = false) => {
+const compare = (name, cut = {}, originalLoad = false, fixedFeedbackLoad = false, terminal = null) => {
   assert.ok(g.inSum.every((n, i) => n === initial[i]))
   const w = new CandidateRoom(structuredClone(config), { cut }),
     a = w.flies[0],
     c = a.thirstCandidate.circuit
   assert.equal(g, c.g)
+  const factor = terminal ? swapTerminals(terminal) : undefined
   const previousShunts = g.gustatoryShunts
   if ((originalLoad || fixedFeedbackLoad) && previousShunts) g.gustatoryShunts = Array(g.n).fill(null)
   if (originalLoad) {
@@ -119,6 +153,7 @@ const compare = (name, cut = {}, originalLoad = false, fixedFeedbackLoad = false
   const r = {
     name,
     cut,
+    factor,
     originalLoad,
     fixedFeedbackLoad,
     first: {},
@@ -189,6 +224,7 @@ const compare = (name, cut = {}, originalLoad = false, fixedFeedbackLoad = false
     r.digest = sig.digest('hex')
   } finally {
     g.inSum.set(initial)
+    g.edgeW.set(oldWeights)
     if (previousShunts) g.gustatoryShunts = previousShunts
   }
   report.trials[name] = r
@@ -203,7 +239,22 @@ const compare = (name, cut = {}, originalLoad = false, fixedFeedbackLoad = false
   global.gc?.()
 }
 compare('intact')
-if (data && !process.argv.includes('--single')) {
+if (stateModel) {
+  report.factorial =
+    'Hold the initial stimulus and preparation fixed. In Z, separate removing synaptic currents from removing terms in the normalization load. Only the first is an axon lesion.'
+  for (const group of ['all', 'direct', 'relay']) {
+    for (const [key, disconnect, subtract] of [
+      ['zero', true, false],
+      ['preLoad', false, true],
+      ['neither', true, true],
+    ]) {
+      compare(group + '_' + key, {}, false, false, { group, disconnect, subtract })
+    }
+  }
+  compare('reconnect')
+  report.checks.unchanged =
+    g.edgeW.every((x, i) => x === oldWeights[i]) && g.inSum.every((v, i) => v === initial[i])
+} else if (data && !process.argv.includes('--single')) {
   compare('noReturn', { noTasteReturn: true })
   compare('noFeedback', { tasteFeedbackCells: true })
   compare('previousLoad', { tasteFeedbackCells: true }, true)
