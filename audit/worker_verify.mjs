@@ -87,8 +87,8 @@ async function ensureGraph() {
     assert.equal(networkHandshake.source, 'peripheral')
     assert.equal(networkHandshake.downloaded, 0)
     assert.deepEqual(networkHandshake.stats, {
-      cells: 1575, compartments: 4, edges: 86602, contacts: 867315,
-      inputs: 1185, readouts: 448, extra: 235,
+      cells: 1585, compartments: 4, edges: 87860, contacts: 879908,
+      inputs: 1185, readouts: 448, extra: 224,
     })
   }
   graphLoaded = true
@@ -106,6 +106,10 @@ for (const [key, , cfg] of presets) {
     assert.ok(Number.isFinite(f.pose.x) && Number.isFinite(f.pose.y) && Number.isFinite(f.pose.z), `non-finite pose in ${key}`)
     assert.ok(f.flightCells?.length===24 && f.flightCells.every(Number.isFinite), 'leg and flight readouts '+key)
     if(f.pose.sex==='M'){
+      if(db.sensory==='peripheral'){
+        assert.ok(f.peripheralOnly,'embedded neural preparation '+key)
+        if(f.feedback)for(const group of ['LgLG2','WG1','AN05B102d','ANXXX151','LHAV4a4','DA1_lPN','v2LN36','VA1v_adPN'])assert.ok(Number.isFinite(f.feedback.counts?.[group]),'unmapped input '+key+' '+group)
+      }
       assert.ok(f.court?.length===31 && f.court.every(Number.isFinite),'courtship readouts '+key)
       assert.ok(f.displayCells?.length===15 && f.displayCells.every(Number.isFinite),'display readouts '+key)
     }

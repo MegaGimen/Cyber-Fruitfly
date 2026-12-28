@@ -28,7 +28,7 @@ function sensory(w, f) {
           Object.entries(probes).map(([tag, group]) => [
             tag,
             group.reduce((sum, [j, body]) => {
-              if (n.graph.ids[j] !== body) throw Error('触角或翅部观察编号不符')
+              if ((n.localInputs ? n.bodyId(j) : n.graph.ids[j]) !== body) throw Error('触角或翅部观察编号不符')
               return sum + n.spikes[j]
             }, 0),
           ]),

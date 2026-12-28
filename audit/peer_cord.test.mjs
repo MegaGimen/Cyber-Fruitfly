@@ -6,14 +6,15 @@ import { prepare } from '../integrated/room_catalog.mjs'
 import { preparedGraph } from '../unified/rivals.mjs'
 import social from '../thirst_circuit/social.json' with { type: 'json' }
 import display from '../thirst_circuit/display.json' with { type: 'json' }
+import probes from '../perception/panel.json' with { type: 'json' }
 import ir52 from '../unified/ir52_ids.json' with { type: 'json' }
 import sensors from '../unified/foreleg_ids.json' with { type: 'json' }
 
 test('A compact state for every afferent or readout, no duplicate actuator', () => {
   assert.throws(() => preparedGraph(), /MaleCNS/)
-  assert.equal(inputGraph.n, 1579)
+  assert.equal(inputGraph.n, 1589)
   assert.equal(inputGraph.n, inputStats.cells + inputStats.compartments)
-  assert.equal(inputGraph.ptr[inputStats.cells + 4], 86602)
+  assert.equal(inputGraph.ptr[inputStats.cells + 4], 87860)
   assert.equal(inputGraph.motor.some(Boolean), false)
   for (let i = 0; i < inputGraph.n; i++) assert.equal(inputIndex(inputOrigin(i)), i)
   for (const g of [
@@ -25,11 +26,13 @@ test('A compact state for every afferent or readout, no duplicate actuator', () 
   ]) {
     assert.ok(g.every((i) => inputIndex(i) >= 0))
   }
+  const cord = new PeerCord()
+  for (const group of Object.values(probes)) for (const [j, body] of group) assert.equal(cord.bodyId(j), body)
   const ir = ir52.indices.flat()
-  assert.equal(new Set(ir).size,226)
+  assert.equal(new Set(ir).size, 226)
   for (const i of ir) {
-   const j=inputIndex(i)
-   assert.ok(j>=0 && inputGraph.sensory[j] && !inputGraph.motor[j])
+    const j = inputIndex(i)
+    assert.ok(j >= 0 && inputGraph.sensory[j] && !inputGraph.motor[j])
   }
   for (const k of ['pc', 'vab', 'ppn', 'mal', 'pip', 'engage', 'an'])
     assert.ok(social.groups[k].every((i) => inputIndex(i) === -1))
@@ -70,6 +73,19 @@ test('Single male and two-fly observation use the same preparation without initi
     assert.equal(a.rival.core.clock, 600)
     assert.equal(a.rival.steps, 6)
     assert.ok(world.flies.every((a) => Number.isFinite(a.x + a.y + a.z)))
+  }
+  assert.throws(() => preparedGraph(), /MaleCNS/)
+})
+
+test('Observation.next records every registered afferent and wing sensor on actual display frames', () => {
+  for (const key of ['life', 'orchard', 'rivals']) {
+    const obs = new CandidateObservation(key)
+    obs.next()
+    obs.next()
+    const a = obs.frame.flies.find((q) => q.pose.sex === 'M')
+    assert.ok(a.feedback?.counts)
+    for (const tag of Object.keys(probes)) assert.ok(Number.isFinite(a.feedback.counts[tag]), tag)
+    assert.ok(a.peripheralOnly)
   }
   assert.throws(() => preparedGraph(), /MaleCNS/)
 })

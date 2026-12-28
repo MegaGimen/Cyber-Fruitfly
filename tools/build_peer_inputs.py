@@ -64,6 +64,11 @@ ports = union(
 )
 assert set(dsp["seven"] + social["tarsal"]).issubset(afferent)
 required = afferent | ports | union(va.values()) | union(ant.values())
+panel = read("perception/panel")
+watch = {idx: bid for rows in panel.values() for idx, bid in rows}
+if "--initial-assay" not in sys.argv and "--before-panel" not in sys.argv:
+    required.update(watch)
+
 assert set(region["parents"]).issubset(required)
 owners = set()
 for k in [
@@ -119,6 +124,7 @@ ptr, post, counts = [
 ]
 assert np.array_equal(ptr, np.frombuffer(nodes, offset=12, dtype="<u4", count=N + 1))
 assert not any(motor[i] for i in required)
+assert all(int(labels[i]) == bid for i, bid in watch.items())
 full = np.zeros(N, dtype=np.int64)
 for b in range(0, len(post), 120000):
     h = slice(b, b + 120000)
@@ -255,7 +261,13 @@ if "--initial-assay" in sys.argv:
         sha256(text.encode()).hexdigest()
         == "1361d0e5bb9dce93dd85c5fd9404d9557dabe1ec231dc6d2e3f49b00dc03966f"
     )
+elif "--before-panel" in sys.argv:
+    assert (
+        sha256(text.encode()).hexdigest()
+        == "1dcf84af26aa6066768c21a89b083d6c36c404ecc6c8e7da92a584817d18e9b7"
+    )
 elif "--check" in sys.argv:
     assert path.read_text() == text
 else:
-    path.write_text(text)
+    dest = Path(sys.argv[sys.argv.index("--out") + 1]) if "--out" in sys.argv else path
+    dest.write_text(text)

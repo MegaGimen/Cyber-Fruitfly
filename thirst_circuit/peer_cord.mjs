@@ -50,6 +50,7 @@ export class PeerCord {
     // read and mask global IDs, so the mapping remains one-to-one.
     this.spikes = new Uint16Array(slot.length)
     this.silent = new Uint8Array(slot.length)
+    this.emitted = new Uint32Array(n)
   }
   get graph() {
     return this.bank.graph
@@ -94,6 +95,7 @@ export class PeerCord {
     const count = n.advance(steps)
     for (let j = 0; j < n.nEmitted; j++) {
       const i = n.emitted[j]
+      this.emitted[j] = original[i]
       sp[original[i]] = n.spikes[i]
     }
     return count
@@ -102,6 +104,10 @@ export class PeerCord {
     const dots = this.bank.raster()
     for (let j = 0; j < dots.length; j++) dots[j] = (dots[j] & ~mask) | original[dots[j] & mask]
     return dots
+  }
+  bodyId(i) {
+    const j = inputIndex(i)
+    return j < 0 ? null : inputGraph.ids[j]
   }
   includes(i) {
     return inputIndex(i) >= 0
