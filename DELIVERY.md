@@ -1,3 +1,40 @@
+# Phase 15C–E · 同一个体的飞行、步态、求偶和存档
+
+这是一份阶段记录。线上与本机观察室仍在已验证的 33b525f，不能从这个页面看到后续实验版本的全部变化。五个 1.0 终点尚未同时通过。
+
+| 冻结点 | 观察结果 | 限制 |
+|---|---|---|
+| 33b525f | [综合检查 84/84](results/audit/phase15a_full.json) | 4119 在左盘附近 38.23 s，纯水 0 nL。分数只说明通过已有门槛。 |
+| 0a9f209 | [求偶干预 17/18](results/audit/phase15b_social.json)。切断 pIP10 和 pMP2 后声压归零。 | 翅肌仍活动，展翅峰值 0.123。保留严格的翼肌静息反例。完整对照里 527 个展翅帧有 429 帧双翅同时抬起，单侧选择证据不足。 |
+| 88c9e83 | [起飞 15/15](results/audit/phase15c_launch.json)及[原运动睡眠 28/28](results/audit/phase15c_loco.json)。45 s 无食物低能量试验在 1.41、39.94、43.65 s 三次离地。 | 仍在使用原先的周期平均步态。这一段不能当作下个版本的复飞证据。 |
+| b356bf5 | [实时腿部检查 10/10](results/audit/phase15d_stance.json)。2.2 s 完整走 19.10 mm，断腿部运动神经位移零。左右前腿分别切断，净偏转约 +2.89 和 −4.14 rad。 | [复飞复测](results/audit/phase15d_refly.json)只飞一次，离地 43.60 s。[恢复 0/6](results/audit/phase15d_checkpoint.json)，[清洁 14/15](results/audit/phase15d_maintenance.json)也因恢复后轨迹变化未通过。 |
+| 81f6db1、1afad23 | 接入 aSP22 的脉冲积分、口器与前腿，按生理数据校准。在 1afad23 修复存档的首次引用问题。 | 早期未校准的配对曾在 3.46 s 接合，但单独雄蝇也出现过强弯腹。不能用这次接合证明校准版能繁殖。 |
+
+### 已知的六个饮水案例
+
+[b356bf5 逐盘记录](results/audit/phase15d_resources.json)保持原始布局，全部运行 60 s。4119 在 33.99 s 足触、34.17 s 唇触、34.31 s 开始吞咽，累计 82.132 nL。319421 在 17.09 s 足触左盘，18.68 s 离开，21.17 s 开始吞入纯水，累计 124.067 nL。另四个种子 5492287、3896923、2654059、6292177 依次为 166.107、164.760、4.217、162.411 nL。六个例子均有摄入，不代表新样本的成功率。2654059 先饮水再访问左盘，不能计作离开左盘后饮水。
+
+### 长期证据与恢复风险
+
+524c0f7 的正常组[六小时记录](results/audit/survival-phase15/normal-6/run_6h.json)存活，体水 0.6730、能量 0.6248，摄食、饮水和离地都为零。第 3–6 小时在食盘附近 10425.20 s，足端甜味 6113.27 s。[最初样本与三小时分支](results/audit/survival-phase15/README.md)及[F1 三小时状态](results/audit/survival-phase15/f1-10800/record.json)分开存放。无食物与无独立水源首个 15 分钟均已完成，后续从各自存档延长。
+
+旧存档会先遇到启动后才出现的 wings.ltct 引用，导致先重建一个没有自定义方法的对象，再赋给 environment.flight。原来的 afferents 和维持模块上的 add 可能丢失。**所有受影响的续跑先作为条件性观察**。[八组旧状态配对](results/audit/phase15_legacy_alias.json)中，每组恢复后 120 帧的神经及运动记录吻合，但绑定确有差异，短窗相同不能外推到后面的视觉刺激。新版先索引构造器创建的实例，并对延迟加载的同伴神经网络单独验证图指纹。配对恢复直接验证两个进程的运动及神经状态。
+
+### 复算
+
+在相应的冻结版本上运行。较新的工具通过显式的冻结树路径读取旧版。CPU 可选加速的条件和核对方法见 [retina](tools/retina/) 和 [事件内核](tools/cord/)。
+
+```sh
+export CYBER_CNS_MMAP=1 MALLOC_ARENA_MAX=1
+node --expose-gc audit/launch_pathway.mjs --out /tmp/launch.json
+node --expose-gc audit/stance.mjs --out /tmp/stance.json
+node --expose-gc audit/resource_replay.mjs /tmp/resources.json 4119 319421 5492287 3896923 2654059 6292177
+node --expose-gc audit/engagement_pathway.mjs --out /tmp/terminals.json
+node --expose-gc audit/social_pathway.mjs --out /tmp/social.json
+node --expose-gc audit/checkpoint_verify.mjs --out /tmp/state.json
+```
+
+---
 # Cyber-Fruitfly 交付报告（Phase 14 · 导航真正动态汇入、连续晨间觉醒、跨进程后代谱系与 `9/10` 全新留出）
 
 - **冻结被测代码提交号**：`524c0f7`（含 `9a3b8b7` 主实现，`gitDirty: false`，单标本 MaleCNS v1.0 统一图 `816` 唯一节点 / `8,542` 有向边）

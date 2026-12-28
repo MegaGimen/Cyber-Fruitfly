@@ -1,3 +1,13 @@
+# Phase 15 核查补记
+
+原有门槛和失败样本保留。后续在同一冻结版本上报告以下实际结果，不能将体水、运动、求偶等的早期通过分别拼合。
+
+- 运动使用 audit/launch_pathway.mjs、audit/stance.mjs 以及原有 audit/loco_flight_sleep.mjs。记录真实离地和落地、相应运动输出、群体和编号切断、旧标量扰动、复接。足端动作与接触姿态应逐条腿相符。
+- 进水用 audit/resource_replay.mjs 复查六个已知样本，单列未使用的新样本。左右位置、停留、实际碰撞、抽液与吞入分别统计。原 25 秒门槛保留。
+- 同伴用 audit/social_pathway.mjs、audit/engagement_pathway.mjs、audit/reproduction_lineage.mjs。保留两条鸣唱下行神经全部断开时翅肌未归零的反例。比较额外的视觉和姿态轴突干预，分别记录声压和展翅。不能删掉旧断路项，也不能仅凭人工刺激通过完整繁殖。
+- 恢复除 audit/checkpoint_verify.mjs 和清洁中段外，补做同一对正在接触的个体在另一个进程恢复。活动感受器图、延迟队列及膜状态都需核查。见 tools/cord/README.md。卡在构造器引用问题的旧实验仅报告受影响区间的实测结果。
+
+---
 # 统一观察室的验收范围
 
 [启动观察室](https://megagimen.github.io/Cyber-Fruitfly/) · [本版结果](results/integrated/) · [事前实验条件](integrated/PLAN.md) · [各能力的历史依据](SURVIVAL.md) · [原全图实验页记录](CENTRAL-ARCHIVE.md)

@@ -1,3 +1,14 @@
+# Phase 15E 交接 · 2026-12-28 中午
+
+用户已让验收方接手实现。继续时优先读本节、ping.md 最新回复、DELIVERY.md 开头及下方五项 1.0 终点。先查 tmux ls、ps、free -m、df -h .、git status 和各实验末尾。只提交本次改动。不要重置用户的 tools/observation_check.mjs、docs/optic-preview.html、docs/senses.html、tools/senses_check.mjs 以及 results/unified 下原有未跟踪实验。不能停止其他计算。机器只有两个 CPU 线程，注意内存和 swap。
+
+1. 主要工作目录 P=/home/research/NNN/phase15。当前实验代码 1afad23，真实六腿步态、37 颗 OA 分开积分、aSP22 与口器和前腿接通，修复同伴的迟加载神经与起飞输入在存档后的绑定。P/test15e/status 记录 cf15e_suite，依次验证同伴跨进程恢复、通常存档、人工刺激、步态、清洁、六个已知饮水案例和社会回路。逐个看退出码及结果。1afad23 的跨进程 75 帧恢复已通过。B、C、D 分别用 0a9f209、88c9e83、b356bf5，已有结果入库 2ef3f8c，保留四版所有失败，不能相互代替。
+2. cf15e_parent 用 P/test15e/parents.sh 180 从未授精果园开始，次序为先做 6 秒 P1 切断阴性，再启动正常对。看 P/test15e/lineage-180.log 与 parent/state.json，阶段终点仍执行完整门槛，无受精卵时退出 1 属未通过。第一次在 6 s、其后每 30 s 及重要事件写档，只有在确认进程结束并核查结果后才可用同一脚本将 180 延长。参数是模拟总秒数。不要降体水、送到目标或操纵姿态。记录接合时长、转移、产卵、同谱系后代。原 81f6db1 脉冲尺度偏大，3.46 s 的一次接合不是本次结果。P/work/engtrace2.log 是前一开发快照，仅供定位。
+3. cf15e_life 从零运行当前 1afad23 正常组首个 1 小时，P/test15e/normal.log，独立目录 P/test15e/normal。确认停止后 bash "$P/test15e/life.sh" normal 3 可延长。本版还需同版长测、剥夺、复飞、留出、完整观察室验证。不可把旧版数据插入新轨迹。P/small.sh 可给新版本建立隔离的精简 worktree，图数据用 CYBER_CNS_MMAP=1。勿对活动版本改文件或重复跑同一目录。
+4. 保留 524c0f7 的三类原作业。cf15_next_normal 正常组已过 6 h，cf15_next_child 为同一真实 F1 延长，cf15_controls3 依次从本组 0.25 h 存档延长 noFood、noWater 到 3 h。看 P/logs 与 P/milestones。发现旧存档恢复会丢失环境中启动回路的两个方法，8 个 120 帧配对未见神经和身体差异，但不能作全程证明。cf15_shadow 从 0.75 h 的备份按正确绑定重放至 2.01 h 或首个不同下行响应，P/work/shadowcheck.log、shadowcheck.json。若有差异，旧轨迹仅作条件性观察。未经明确原因不要停原实验。旧版恢复方法须先检查这一风险。
+5. 观察室当前仍为 33b525f。cf15_suite 全套记录在 P/test15，all.json 通过 84 项，继续查 p4 和 visual。旧分支服务器 8866 指向 /home/research/NNN/observe/dist，Pages 用 docs/index.html。先验证当前版本再更新入口。下阶段要把求偶、展翅和起飞显示为当前真实神经活动，复验热区、实际口器接触、逐帧回放和表现。继续处理未覆盖的神经竞争、学习、攻击、产卵及激素与肌肉的检验，不强制完成动作，不要求全脑。所有门槛和未完成项见下方。每阶段分别冻结代码、提交原始证据和说明，更新 ping.md，提交并推送。
+
+---
 # Phase 15B 接续点 · 2026-12-28 上午
 
 原验收方已接手执行。继续时先看这里及本页后面的“第十轮独立验收”和“1.0 的五项验收终点”，读 ping.md 顶部，同时查看 git status 和本机作业。在该仓库内继续实测与修改。无需全脑，允许基于论文的感觉转换、激素、神经元动力学和身体模型。不可用行为公式选动作，不能用单一场景或种子调参。保留用户尚未提交的观察室 / senses 等改动，不重置工作区。每阶段分开提交代码、原始记录和 ping.md 等交付说明。

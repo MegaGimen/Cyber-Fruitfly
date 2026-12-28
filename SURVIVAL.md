@@ -1,3 +1,10 @@
+# Phase 15 生存证据索引
+
+- [x] 已独立归档 [524c0f7 的六小时存活记录](results/audit/survival-phase15/normal-6/run_6h.json)及[F1 三小时状态](results/audit/survival-phase15/f1-10800/record.json)。两份数据属于不同个体，旧版恢复风险详见 DELIVERY.md。
+- [x] [b356bf5 的实时步态](results/audit/phase15d_stance.json)及[既有六例饮水](results/audit/phase15d_resources.json)完成逐例记录。
+- [ ] 同一最终模型的原始完整生活、对照和跨代验收仍未通过。校准版的接合与受精、现有全部生理和神经输入、重叠单元、攻击和产卵通路、恢复与整合观察室还须分别核查。
+
+---
 # 数字果蝇自主生存追踪清单
 
 [统一观察室验收](ACCEPTANCE.md) · [同版本完整记录](results/integrated/) · [全图历史对照](CENTRAL-ARCHIVE.md)
