@@ -1,0 +1,237 @@
+{
+  "gitHead": "4bcd0085b0c5f1b88d8f1ce1b9ce4048147c2120",
+  "gitDirty": false,
+  "complete": true,
+  "results": {
+    "control": {
+      "test": "control",
+      "edgesZeroed": 0,
+      "weightZeroed": 0,
+      "firstWaterMs": 250,
+      "waterNL": 27.587523,
+      "peaks": {
+        "LB3a": 0.998469,
+        "GNG228": 0.448207,
+        "GNG089": 0.013303,
+        "GNG108": 0.731365,
+        "MN9": 0.897613,
+        "MN4a": 0.890428,
+        "MN4b": 0.899781,
+        "MN6": 0.93382,
+        "MN7": 0.158978
+      },
+      "maxError": 5.552891479965183e-12,
+      "hash": "8f151bbd3c4292a76eec6b22c59ea02cff77c789d61968edc4b7b44e26d464be"
+    },
+    "ppk28_off": {
+      "test": "ppk28_off",
+      "edgesZeroed": 0,
+      "weightZeroed": 0,
+      "firstWaterMs": null,
+      "waterNL": 0,
+      "peaks": {
+        "LB3a": 0,
+        "GNG228": 0,
+        "GNG089": 0.01151,
+        "GNG108": 0.048559,
+        "MN9": 0.930099,
+        "MN4a": 0.359774,
+        "MN4b": 0.012265,
+        "MN6": 0.688787,
+        "MN7": 0.906255
+      },
+      "maxError": 7.35765615100803e-13,
+      "hash": "6e0cc389c9f3a0d45c7ccdeb4251ae56634b36090da0efb150869d130dc15b2d"
+    },
+    "noDirect_LB3a_to_Clav_089": {
+      "test": "noDirect_LB3a_to_Clav_089",
+      "edgesZeroed": 29,
+      "weightZeroed": 214,
+      "firstWaterMs": null,
+      "waterNL": 0,
+      "peaks": {
+        "LB3a": 0.898622,
+        "GNG228": 0,
+        "GNG089": 0.011568,
+        "GNG108": 0.048629,
+        "MN9": 0.939189,
+        "MN4a": 0.360464,
+        "MN4b": 0.016512,
+        "MN6": 0.694083,
+        "MN7": 0.917573
+      },
+      "maxError": 4.938133235654618e-13,
+      "hash": "7ea9fc54f3dc98c757a2411eda1e30c25d1b403d7f103de282a9ef3441a58b60"
+    },
+    "noLB3a_all_out": {
+      "test": "noLB3a_all_out",
+      "edgesZeroed": 306,
+      "weightZeroed": 2032,
+      "firstWaterMs": null,
+      "waterNL": 0,
+      "peaks": {
+        "LB3a": 0.898622,
+        "GNG228": 0,
+        "GNG089": 0.011414,
+        "GNG108": 0.048371,
+        "MN9": 0.935377,
+        "MN4a": 0.358937,
+        "MN4b": 0.014308,
+        "MN6": 0.694067,
+        "MN7": 0.913579
+      },
+      "maxError": 9.612328294439365e-13,
+      "hash": "4ac4f44bd4693366758473111ddcedec7dc107754e41503fa69f78f4e6d0aaff"
+    },
+    "noClavicle": {
+      "test": "noClavicle",
+      "edgesZeroed": 59,
+      "weightZeroed": 443,
+      "firstWaterMs": null,
+      "waterNL": 0,
+      "peaks": {
+        "LB3a": 0.898622,
+        "GNG228": 0,
+        "GNG089": 0.013303,
+        "GNG108": 0.049366,
+        "MN9": 0.939257,
+        "MN4a": 0.364376,
+        "MN4b": 0.016512,
+        "MN6": 0.693371,
+        "MN7": 0.917867
+      },
+      "maxError": 1.2212453270876722e-12,
+      "hash": "86791161a80b086808308214acbd8d3fe0c7d0ccaf48b39f3243a998a2d6cf55"
+    },
+    "noRoundup": {
+      "test": "noRoundup",
+      "edgesZeroed": 39,
+      "weightZeroed": 1017.047,
+      "firstWaterMs": null,
+      "waterNL": 0,
+      "peaks": {
+        "LB3a": 0.898622,
+        "GNG228": 0.405806,
+        "GNG089": 0.013303,
+        "GNG108": 0,
+        "MN9": 0,
+        "MN4a": 0,
+        "MN4b": 0,
+        "MN6": 0.010686,
+        "MN7": 0
+      },
+      "maxError": 6.589867540540695e-13,
+      "hash": "149ce255b9c6e222a100a42cbd481eeef083c58b60c0a59c6fef42842229827b"
+    },
+    "noLab_MN6_MN7": {
+      "test": "noLab_MN6_MN7",
+      "edgesZeroed": 40,
+      "weightZeroed": 616.35,
+      "firstWaterMs": null,
+      "waterNL": 0,
+      "peaks": {
+        "LB3a": 0.998469,
+        "GNG228": 0.447624,
+        "GNG089": 0.013303,
+        "GNG108": 0.705902,
+        "MN9": 0.870589,
+        "MN4a": 0.879997,
+        "MN4b": 0.883404,
+        "MN6": 0,
+        "MN7": 0
+      },
+      "maxError": 1.1325059813549476e-12,
+      "hash": "a2f4d13161dc3bf9b3633eb8f09b8a0e18e8384ac6fda3b01170e19624ae4e31"
+    },
+    "onlyMN9_cut_MN4_MN6_MN7": {
+      "test": "onlyMN9_cut_MN4_MN6_MN7",
+      "edgesZeroed": 92,
+      "weightZeroed": 962.317,
+      "firstWaterMs": null,
+      "waterNL": 0,
+      "peaks": {
+        "LB3a": 0.898622,
+        "GNG228": 0.406136,
+        "GNG089": 0.013303,
+        "GNG108": 0.67316,
+        "MN9": 0.789193,
+        "MN4a": 0,
+        "MN4b": 0,
+        "MN6": 0,
+        "MN7": 0
+      },
+      "maxError": 1.1342858076412998e-12,
+      "hash": "227f813299fd6907601c4842a959133bf5a4d4fa3e8052b94af3bad4f4b318ed"
+    },
+    "reconnect_control": {
+      "test": "reconnect_control",
+      "edgesZeroed": 0,
+      "weightZeroed": 0,
+      "firstWaterMs": 250,
+      "waterNL": 27.587523,
+      "peaks": {
+        "LB3a": 0.998469,
+        "GNG228": 0.448207,
+        "GNG089": 0.013303,
+        "GNG108": 0.731365,
+        "MN9": 0.897613,
+        "MN4a": 0.890428,
+        "MN4b": 0.899781,
+        "MN6": 0.93382,
+        "MN7": 0.158978
+      },
+      "maxError": 5.552891479965183e-12,
+      "hash": "8f151bbd3c4292a76eec6b22c59ea02cff77c789d61968edc4b7b44e26d464be"
+    }
+  },
+  "sugarTurnProbe": {
+    "left": {
+      "turn": 0.99755,
+      "gng353L": 0.83162,
+      "gng353R": 0
+    },
+    "right": {
+      "turn": -1,
+      "gng353L": 0.08096,
+      "gng353R": 0.57527
+    },
+    "leftCutL": {
+      "turn": 0.99903,
+      "gng353L": 0.08079,
+      "gng353R": 0
+    },
+    "rightCutR": {
+      "turn": -0.99998,
+      "gng353L": 0.08081,
+      "gng353R": 0
+    },
+    "tasteOff": {
+      "turn": 0,
+      "gng353L": 0.08081,
+      "gng353R": 0
+    }
+  },
+  "oralLatch": {
+    "onMN9": 0.8917,
+    "off250ms": 0.0917,
+    "off350ms": 0
+  },
+  "waterShortcutMatches": [],
+  "hasExplorePriorityFormula": false,
+  "hasLipSweetCutoff": false,
+  "sourceHasWaterShortcut": false,
+  "checks": {
+    "intactDrinks": true,
+    "ppk28Causal": true,
+    "lb3aCausal": true,
+    "labellaCausal": true,
+    "hingeCausal": true,
+    "reconnectBitExact": true,
+    "noDirectWaterShortcut": true,
+    "noExplorePriorityFormula": true,
+    "noLipSweetCutoff": true,
+    "oralNoSelfLatch": true,
+    "sugarTurnBilateralCausal": true
+  },
+  "allPassed": true
+}
