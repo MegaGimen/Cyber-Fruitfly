@@ -1,3 +1,10 @@
+# 15AL–AO 跟踪
+
+- [x] AM 同一只个体从自由起点依次喝纯水与糖液。摄入由内部咽泵和实际可用液量决定。已有[网页](results/audit/phase15am_worker.json)及[连续记录](results/audit/survival-phase15/am-900s/run_0.25h.json)。
+- [ ] 有余量下自主止餐和后续饥饿再摄入。AL 加量后仍在进食，AM 15 分钟溢出约 1.51 µL。不能以储备饱和或盘空判定成功。
+- [ ] 同版 48 小时、独立对照、飞行和复飞。旧 524c0f7 第 35 小时存活，有复飞，纯水仍为零。
+- [ ] 未预先受精的双亲完成真实接合、转精及后代再次自主取食。AO 相遇时单次脉冲仅能证明相关通路有活动。旧版分段 F1 14 小时未摄入。
+
 # 15AJ–AK 生活复查
 
 [AJ 同体三分钟](results/audit/survival-phase15/aj-180s/)先饮水后摄入，食物在 173 秒耗尽。后续转向第二盘，是否会在尚有余量时停止仍待验证。AE/Dsk 为[存档条件干预](results/audit/phase15ae_lateDSK.json)。AK 有[一次自然下行脉冲](results/audit/phase15ak_long.json)，没有抓握或精子转移。旧 524c0f7 的 [32 小时](results/audit/survival-phase15/normal-32/) 和 [F1 13 小时](results/audit/survival-phase15/f1-46800/)分别归档，不得串联视为新整合成功。

@@ -2442,3 +2442,25 @@ AI 的[静息对照](results/audit/phase15ai_history.json)按现有 160 Hz 尺�
 [身体实际接收事件](results/audit/phase15ak_long.json)后，14 秒相遇仍是一次放电，读出帧为 9.23 秒。弯腹峰值约 0.01084，抓握约 0.01048。没有接合或精子转移。改回[原平滑输入](results/audit/phase15ak_filtered.json)后不放电，神经、执行器与几何散列和 [AJ 原轨迹](results/audit/phase15aj_long.json)一致。事件到达时并无接触证据，不能将单次脉冲认定为交配决定。
 
 [独处 14 秒](results/audit/phase15ak_isolation.json)与[双雄 4.3 秒](results/audit/phase15ak_rivals.json)的实际闭环均未见 aSP22 发放。AJ 的[打包 Worker](results/audit/phase15aj_worker.json)启动 60 个场景，半微升糖滴和水滴原检查通过，水池只有 27.48 nL，仍未通过。AE 的[三分钟亲代实验](results/audit/phase15ae_long180.json)有约 13.3 秒身体接触，但没有交配。无论是这次阴性还是 AK 的单个脉冲，均不能说明已经解决了求偶链条。
+
+## Phase 15AL · 将缓慢的营养调制交还给已登记的 DSK 神经元
+
+[Guo 等 2021](https://journals.plos.org/plosgenetics/article?id=10.1371/journal.pgen.1009724)图 5E 的 ArcLight 波动变化、图 7G 唇部 100 mM 蔗糖响应和图 8 的受体阳性数提供三个不同约束。[原始取数与分组](audit/dsk_measurement.json)保留每个重复。用同标本 instance 认出 10504、10724 两颗 MP1B 及四颗 MP3。前两者原来分别在腿部和求偶中继表中，现在只推进一份膜状态。登记 1203 对传入，MP3 投向 MP1B 有 139 个接触。两颗 MP1A 尚未定位。MP1B 额外营养输入以复食前后波动差与复食波动之比约 0.191 作尺度。利用既有葡萄糖变量代表营养状态是建模假设，不能据此断言 MP1B 直接感知葡萄糖。
+
+用 MP1B 的增量活动驱动慢释放。实验的 30 分钟刺激、90 分钟复食是处理时长，故 1800 秒和对照 5400 秒都只是释放时间尺度的候选。按图 8 每侧阳性数与候选总数之比估算接收比例。唇部已使用饥饱整体现象，需从标定终点扣除已解释部分。把图 7G 从唇部迁移到前足存在部位与性别外推，详见[约束与反例](audit/DSK_RESPONSE.md)。使用 `python tools/build_sulfakinin.py --instances "$P/papers/front/instances.txt" --check` 核对构表。[38 项测试](results/audit/phase15al_unit.txt)未解决自由进食过多的问题。
+
+[原存量](results/audit/phase15al_supply2-original-72-180.json)和[增加存量](results/audit/phase15al_supply2-large-72-240.json)从同一 72 秒起点继续。大盘到第 240 秒已摄入约 507 nL，仍在取食。AJ 和 AL 有不同的运动轨迹，不用两次小盘吃干时间之差估算 DSK 的因果效应。AJ 配对分支的 beforeExhaustionHash 包含首次裁剪，不能直接当作前 172 秒的比较结果。
+
+## Phase 15AM · 通过咽泵而非进食决策标定摄入速率
+
+[Qin 等 2024 图 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC11616994/#fig1)的 w1118 雌蝇饮水参考约 6.47 Hz、1.49 nL 每泵，另读出 9.94 nL/s 作为检查。Dryad 直接下载受限，使用原图柱高。原图散列、分辨率、单独的相位读数与脚本见[物理标定](audit/CIBARIUM.md)。[原值](results/audit/phase15al_standard.json)只有 5.23 Hz、0.54 nL 每泵，且余液明显。用归一化充盈体积分数 0.844 反推有效腔容 1.767 nL，拟合共同流导倍率 3.426。液体黏度依[蔗糖溶液表](https://www.govinfo.gov/content/pkg/GOVPUB-C13-460ee4bd09700cede94e020c588b4326/pdf/GOVPUB-C13-460ee4bd09700cede94e020c588b4326.pdf)随浓度和温度变化，流量与黏度成反比。未用场景的饮水下限标定。可执行 `node tools/calibrate_cibarium.mjs --check`。
+
+[水和糖液对照](results/audit/phase15am_pulse.json)中雌性完整泵周 6.478 Hz、1.488 nL、充盈 96.48 ms、排空 57.90 ms。完整泵周速率 9.64 nL/s，含起始过程四秒均值 9.30 nL/s。无刺激、断 ppk28、MN11 或 MN12 均无摄入。高浓度糖液保留黏度后明显减速。该准备固定接触，不等同自主进食。真实位置由身体决定的[自由试验](results/audit/survival-phase15/am-900s/run_0.25h.json)中，15 分钟体液溢出已约 1507 nL，必须继续查明持续取食输入、嗉囊膨胀反馈和液体周转。泵读数正确不能替代饱足验证。
+
+## Phase 15AN–AO · 视野进入共享中继与真实相遇
+
+[独处](results/audit/phase15am_source-normal-3600.json)的 28.498 秒和[相遇](results/audit/phase15am_source-orchard-1400.json)的 9.226 秒两次 aSP22 脉冲，都有 PLP092 的主要贡献。核对[标本](https://reiserlab.org/celltype-explorer-drosophila-male-cns/types/PLP092.html)发现 10866 只供起飞使用，11637 只供相遇使用。恢复 10866 通向两颗 aSP22 的 69 和 95 个接触，保留 11637 的 74 和 76 个接触，双向 26 和 32 个接触由同一对神经元接收。具体配准见[检查项](audit/PLP092.md)。按 [DNp03 研究](https://pmc.ncbi.nlm.nih.gov/articles/PMC12977095/)及[视叶分层](https://elifesciences.org/articles/21022)，由 1771 个视柱亮度与分层 L1/L2/L3 投射得到 97 颗 LPLC4 的光输入。保留 2137 对群内回返及完整传入负荷。分层投影、符号和触点数约束输入，仍不能测出每条突触的生理电导。
+
+[复原原视觉和单侧中继](results/audit/phase15an_original.json)与 AM 的 14 秒状态摘要一致，仍有一次放电。若[只保留原膨胀近似](results/audit/phase15an_priorVision.json)并接上双侧，则为左右 10、14 次，仍未抓握。AN [复眼](results/audit/phase15an_optic.json)在正面暗盘逼近期间没有放电，必须把消失后的响应分开。[Pang 等原始记录](https://pmc.ncbi.nlm.nih.gov/articles/PMC11071408/)以灰底表示明暗两端的单位对比度。换算亮度差量纲后，[四组闪光拟合](audit/lamina_units.json)都有改善，动态参照保留自然序列的形状相关。AO [刺激](results/audit/phase15ao_optic.json)在正面逼近期间有七次放电，消失后另有 21 次。侧方逼近的在场响应仍为零。用 `python tools/build_plp_pair.py --check`、`python tools/compare_lamina_units.py "$P/papers/pang" --check` 复核。没有将屏幕消失响应算成避障成功。
+
+[AO 相遇](results/audit/phase15ao_source-orchard-1400.json)的 936.4 ms 时，雌蝇处于雄蝇朝向偏约 15 度，中心距约 2.73 mm，已有接触。LoVP18 对这一时刻膜电位贡献约 6.57 mV。位置和角度均为事后计算。[切断 LoVP18](results/audit/phase15ao_noLo.json)的前三秒仍有 2060 ms 接触，aSP22 零放电。[独处 32 秒](results/audit/phase15ao_source-normal-3200.json)无同类放电。以上仅约束这一刺激下的短时因果关系。没有证明长期对象选择或转精。

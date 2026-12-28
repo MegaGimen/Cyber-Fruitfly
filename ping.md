@@ -1,3 +1,11 @@
+# 15AL–AO · 能饮水进食，但仍有过量摄入，交配尚未成立
+
+1. **神经自主性部分通过。** AL 共享 DSKMP1B 及四颗 MP3，AM 改进咽泵，AN 共享 PLP092，AO 校核视网膜输入量纲。AO [14 秒相遇](results/audit/phase15ao_source-orchard-1400.json)中，雄蝇 aSP22 在 936.4 ms 放电一次，LoVP18 在该时刻贡献约 6.57 mV。[独处 32 秒](results/audit/phase15ao_source-normal-3200.json)为零。短期有针对性，缺少持续控制的证据。
+2. **生活未通过。** AM [连续 15 分钟](results/audit/survival-phase15/am-900s/run_0.25h.json)存活，纯水 164.18 nL，果汁 2165 nL，明显过量。旧 524c0f7 [35 小时存档](results/audit/survival-phase15/normal-35/)累计摄食 298.4 nL，已复飞，纯水 0。这两组不能拼成一次验证。
+3. **谱系未通过。** 尚未观察到双方自主接合及转精。独立旧 F1 [14 小时](results/audit/survival-phase15/f1-50400/record.json)无摄入。
+4. **观察室部分通过。** 65bb70b 的 [公开局部版](https://megagimen.github.io/Cyber-Fruitfly/local.html?scene=life&v=65bb70b)和[本机](http://127.0.0.1:8867/local.html?scene=life&v=65bb70b)已核对文件内容。[实际打包程序](results/audit/phase15am_worker.json)启动 60 个场景，通过 79 项帧检查。[浏览器实测](results/audit/phase15am_browser.json)包括前后逐帧。默认首页保留，未拿该网页替 AN、AO 验收。
+5. **复现部分通过。** [AN 46 项](results/audit/phase15an_unit.txt)和 [AO 47 项](results/audit/phase15ao_unit.txt)单测通过，AO [接触恢复](results/audit/phase15ao_resume.json)一致。仍缺全项同版生活、对照、谱系与冻结后新样本。
+
 # 15AJ–AK · 同一只先喝水、再吃小盘，雄性短时相遇出现一次实际下行脉冲
 
 1. **神经自主性部分通过。** [咽部侧支](results/audit/phase15aj_shortSugar.json)由同标本传入接到 GNG014 和 MN11，能改变肌肉输入，短时间总摄入差异很小。AE [左前足干预](results/audit/phase15ae_lateDSK.json)可终止当时进食。该次干预借用 DSK 实验幅度，不能算生理状态自发调制。[AK](results/audit/phase15ak_long.json)让 346 条有脉冲的投射按实际发放时刻传到同一对 aSP22，在 14 秒相遇中出现一次脉冲和微小弯腹。原[平滑对照](results/audit/phase15ak_filtered.json)、[独处](results/audit/phase15ak_isolation.json)和[双雄](results/audit/phase15ak_rivals.json)均为零。

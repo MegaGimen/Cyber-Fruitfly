@@ -1,3 +1,7 @@
+# 15AL–AO 验收增量
+
+沿用原有五项终点及其失败例。检查饱足时采用[同一时刻原盘](results/audit/phase15al_supply2-original-72-180.json)与[只增余量](results/audit/phase15al_supply2-large-72-240.json)，液体耗尽、入口离开和神经活动减弱分开记录。在首次库存裁剪前逐秒比较读数，不能把包括首次裁剪帧的哈希当成同一段刺激。检查泵时独立核对泵频、单泵体积、均速和相位，另做无刺激、断 ppk28、断 MN11、断 MN12 与复接。检查复眼时单列刺激在场、撤刺激、侧方和小目标。检查求偶时把视觉电压、放电、姿态、接合与精子转移分开判定。当前 [AO](results/audit/phase15ao_optic.json) 正前方有在场响应，侧方仍缺。尚无连续自主繁殖证明。网页检验限于 AM。
+
 # 15AJ–AK · 口器与求偶的独立边界
 
 - 实验方案见 [DSK 证据区分](audit/DSK_RESPONSE.md)、[aSP22 时序](audit/ASP_TIMING.md)和[口器投射](audit/ORAL_TRANSFER.md)。必须保留时序和速率两组真实作用结果。14 秒内仅一次放电，接合未通过。

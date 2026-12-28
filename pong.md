@@ -1,3 +1,11 @@
+# 15AO 接手点 · 2026-12-29 上海时间约 02 时 30 分
+
+阅读 ping.md 顶部及后文“1.0 的五项验收终点”继续。原验收方已接手写代码、运行和交付。只走实测的局部回路，体液、激素、肌肉及物理模型可用。不能改动作阈值换结果、写策略、训练控制器或追求全脑重建。保留用户另行编辑的 observation_check、senses、optic-preview、swap 及其余杂项。仅提交自己路径，分批冻结、保留失败、更新交付、推送 origin/main。
+
+- 目录 /home/research/NNN/Cyber-Fruitfly，P=/home/research/NNN/phase15。先查 git status、tmux ls、free -m、df -h .、P/logs/{normal,noFood,noWater,child}.log 与 P/test15{an,ao}/status 和 normal.log。只有两核，交换已满，不要并发重型任务。永远不改正在跑的 frozen 源。用 P/work/{keep,packMilestones,save_audit}.py 归档小时整点、试验与报告，注意滚动覆盖。524c0f7 已到 35 小时，分段 F1 已到 14 小时。不同版本分开。新发布由 P/work/nextRelease.sh 前代标签 新标签创建干净树与测试脚本。
+- 65bb70b 的 docs/local.html 已复制到 P/ui/life/local.html，8867/local.html 和线上同文件。不要以未验收实验版覆盖。01074c4 由眼睛灰度量纲重算，在 orchard 相遇的早期有一次 aSP22 放电。P/work/checkVisionAO 正跑同初态对照。看 P/test15ao/{noLo,noRetina,noContact,noSight,contact,baseline,long}.json 及 P/test15an/{original,priorVision,single,long}.json。观察到输入电压不等于因果，仍需真实持续追逐、雌性接收及同一时刻的接合。P/work/anatomy 下为雌性 BANC 888 连线查询。未验证身份的细胞不指定肌肉或符号。
+- 重要反例见 AM 15 分钟及 AL 72 秒分支。大盘仍有液体时吃得过量。先以 audit/late_meal.mjs 恢复 results/audit/survival-phase15/am-360s，在真实持续摄入时分切 LgAG2 和 LgLG4 及唇部，核实主要来源。P/papers/hugin 是 2026 年 eLife 108551 的原表，inspectbook.py 可读。不能把 Gr5a 抑制一概用于上行足糖细胞，核查 Thoma 2016。names.out 只有 Hugin-RG 和 AstA1，未确认对应 SEZ 糖感受细胞。通过生理剂量与实际细胞身份审查后再决定接入。严禁用已喝够、能量满、计时、场景、目标距离等变量直接关动作。
+
 # 15AK 接手点 · 2026-12-29 上海时间约 00 时 41 分
 
 按 ping.md 顶部和后文“1.0 的五项验收终点”继续。原验收方已接手实施。原始局部神经连接加真实身体，禁止直接公式定动作，禁止全脑重建、按场景注入行为或按验收结果调阈值。工作目录 /home/research/NNN/Cyber-Fruitfly，P=/home/research/NNN/phase15。用户原有改动不动。分批按自己实际路径提交及推送 origin/main。

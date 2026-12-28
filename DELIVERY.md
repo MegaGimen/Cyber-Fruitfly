@@ -1,3 +1,25 @@
+# 15AL–AO · 观察室可复查喝水和取食，饱足与持续求偶仍在实验中
+
+当前对外核验版本为 65bb70b。打开[生活场景](https://megagimen.github.io/Cyber-Fruitfly/local.html?scene=life&v=65bb70b)点启动即可。该场景会先喝水，再接触糖液。切到[水池](https://megagimen.github.io/Cyber-Fruitfly/local.html?scene=pool&v=65bb70b)或[小滴](https://megagimen.github.io/Cyber-Fruitfly/local.html?scene=dropSip&v=65bb70b)可以检查局部摄入。已在浏览器核对实际画面和回放。[打包数据](results/audit/phase15am_worker.json)中水池十秒约 95.22 nL，半微升糖滴 103.51 nL，小滴 93.73 nL。此前 [AL](results/audit/phase15al_worker.json) 水池为 27.48 nL，未过原标准。两次早期内存保护中断也保留了日志。没有用能喝证明会适时停止。
+
+AL bde8565、AM 65bb70b、AN 64a8a1d、AO 01074c4。分别在对应干净工作树执行下列命令，使用未占用的仓库外输出。其他历史结果和默认入口保留。源码重建的原图、原表参数与限制见 [essay.md](essay.md) 和所列审计文件。
+
+```bash
+export MALLOC_ARENA_MAX=1 CYBER_CNS_MMAP=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+# AM，接触制备和浏览器独立核对
+node --expose-gc --import ./tools/retina/preload.mjs audit/capillary.mjs "$PWD" /tmp/pump-am.json F-4-intact-water M-5-intact-water F-5-MN11-water F-5-MN12-water F-5-ppk28-water F-4-intact-blank F-4-intact-syrup F-4-fixedViscosity-syrup F-4-oldCibarium-water F-4-restore-water
+# AM 下使用发布后提取的相同 HTML
+git show b4df8c1:docs/local.html > /tmp/am-preview.html
+sha256sum /tmp/am-preview.html
+node --expose-gc --import ./tools/retina/preload.mjs audit/worker_verify.mjs --html /tmp/am-preview.html --require-local --require-dsk --out /tmp/am-worker.json
+# AO
+node audit/lplc4_input.mjs /tmp/optic-ao.json
+node --expose-gc --import ./tools/retina/preload.mjs audit/court_sources.mjs "$PWD" orchard 1400 /tmp/encounter-ao.json
+node --expose-gc --import ./tools/retina/preload.mjs audit/court_sources.mjs "$PWD" normal 3200 /tmp/alone-ao.json
+```
+
+预览 SHA-256 为 `4976576597df541caa6c4f71f9b50dfdd80f8742fcd6b17f1ea56d9b6dc0183a`。AN 和 AO 当前用于定位放电来源。零摄入、过量摄入、缺少接合或响应仅在画面消失后出现均单独保留。
+
 # 15AJ–AK · 传入和时序对照
 
 新证据与未通过项见 [ping](ping.md) 与 [essay](essay.md)。本地已验证可操作的旧 AE 页为 [8867/local.html](http://127.0.0.1:8867/local.html?scene=life)。AJ 的 Worker 只有水池失败。AK 的实际闭环仍未接合。提交 010ce98 对应 AJ，ee4ca08 对应 AK。从当前仓库执行，D 指向已装依赖的对应干净版本，以下临时结果不能已存在。P 为本机保留了冻结目录和输入表的目录。
