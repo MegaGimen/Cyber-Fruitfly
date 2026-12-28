@@ -4,6 +4,7 @@
 import init from '../motor/initiation.json' with { type: 'json' }
 import jump from '../motor/jump-map.json' with { type: 'json' }
 import { projectors } from '../motor/subgraph.mjs'
+import { addFeedback, blockFlightCells } from './flight_feedback.mjs'
 import { side, gain, mean, project, settle, positive } from '../motor/connect.mjs'
 const { max, tanh } = Math
 const { P: launch, relax, groups, cells } = projectors(init)
@@ -26,7 +27,9 @@ export function liftPool(a, b, s, cut, ids) {
   P['drive>inhibit'](drive, buf.inhibit.fill(0), 1 / 500)
   this.terminal?.add('inhibit', f.long, buf.inhibit, cut)
   P['inhibit>inhibit'](inhibit, buf.inhibit, 1 / 65)
+  addFeedback(a.thirstCandidate.wingPower.feedback, 'inhibit', buf.inhibit, 1 / 500)
   relax(inhibit, buf.inhibit, 0.17, cut.AN05B006)
+  blockFlightCells('inhibit', inhibit, cut, ids)
   P['drive>upper'](drive, buf.upper.fill(0), 1 / 230)
   P['inhibit>upper'](inhibit, buf.upper, 1 / 330)
 
@@ -86,6 +89,7 @@ export function musclePool(a, scale, cut) {
   // The nervous system and ThoraxTransfer both request the same interval.
   if (q.integrations === q.efferentSteps) return
   if (q.integrations !== q.efferentSteps + 1) throw Error('Missing wing integration')
+  const ids = cut.bodyIds ? (cut.bodyIds instanceof Set ? cut.bodyIds : new Set(cut.bodyIds)) : null
   const P = project,
     upper = a.brain.environment.flight.upper
   const { buf, drive, boost, tect, restrict, swerve, wingCS, vertical } = this
@@ -94,7 +98,9 @@ export function musclePool(a, scale, cut) {
   P['wingCS>restrict'](wingCS, buf.restrict, 1 / 225)
   P['swerve>restrict'](swerve, buf.restrict, 1 / 60)
   if (!cut.upperToTect) launch['upper>restrict'](upper, buf.restrict, 1 / 100)
+  addFeedback(q.feedback, 'restrict', buf.restrict, 1 / 225)
   settle(restrict, buf.restrict, 0.36, cut.restrict ? 0 : 1, gain.restrict)
+  blockFlightCells('restrict', restrict, cut, ids)
   P['drive>tect'](drive, buf.tect.fill(0), 1 / 95)
   P['saccade>tect'](this.saccade, buf.tect, 1 / 95)
   P['boost>tect'](boost, buf.tect, 1 / 65)
@@ -103,13 +109,18 @@ export function musclePool(a, scale, cut) {
   P['tect>tect'](tect, buf.tect, 1 / 320)
   P['restrict>tect'](restrict, buf.tect, 1 / 340)
   if (!cut.upperToTect) launch['upper>tect'](upper, buf.tect, 1 / 95)
+  addFeedback(q.feedback, 'tect', buf.tect, 1 / 320)
   settle(tect, buf.tect, 0.47, cut.tect ? 0 : 1, gain.tect)
+  blockFlightCells('tect', tect, cut, ids)
   P['vertical>dvmIN'](vertical, buf.dvmIN.fill(0), 1 / 180)
   settle(this.dvmIN, buf.dvmIN, 0.58)
+  blockFlightCells('dvmIN', this.dvmIN, cut, ids)
   P['vertical>steerIN'](vertical, buf.steerIN.fill(0), 1 / 62)
   settle(this.steerIN, buf.steerIN, 0.51)
   P['raise>wingsIN'](this.raise, buf.wingsIN.fill(0), 1 / 205)
+  addFeedback(q.feedback, 'wingsIN', buf.wingsIN, 1 / 205)
   settle(this.wingsIN, buf.wingsIN, 0.58)
+  blockFlightCells('wingsIN', this.wingsIN, cut, ids)
   const power = buf.ifm.fill(0)
   P['wingsIN>ifm'](this.wingsIN, power, 1 / 1100)
   P['drive>ifm'](drive, power, cut.direct ? 0 : 1 / 245)

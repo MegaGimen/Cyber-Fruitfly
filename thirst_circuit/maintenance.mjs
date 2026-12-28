@@ -3,6 +3,7 @@
 import { readSweep } from './segmental.mjs'
 import { cleanCopies } from './recruitment.mjs'
 import { tasteToSupport } from './leg_taste.mjs'
+import { sharedFlightCell } from './flight_feedback.mjs'
 import front from '../motor/grooming.json' with { type: 'json' }
 import back from '../motor/thoracic-groom.json' with { type: 'json' }
 import extra from './maintenance.json' with { type: 'json' }
@@ -63,6 +64,7 @@ function advance(name, x, current, alpha, ids, cut, off = false, bias = 0, signe
   const idx = groups[name]
   for (let j = 0; j < x.length; j++) {
     if (name === 'central' && shared.has(j)) continue
+    if (name === 'vpre' && sharedFlightCell(j)) continue
     const nd = cells[idx[j]]
     const blocked = off || cut[nd[1]] || ids?.has(nd[0])
     const target = tanh(current[j] - bias)
@@ -267,9 +269,9 @@ export function maintenanceDots(a, emit) {
   const m = a.thirstCandidate?.circuit?.maintenance
   if (!m) return
   for (const key of auxiliary) {
-    if (!a.clean?.active && key !== 'brk' && key !== 'off') continue
     const list = groups[key]
     for (let j = 0; j < list.length; j++) {
+      if (!a.clean?.active && key !== 'brk' && key !== 'off' && !(key === 'vpre' && sharedFlightCell(j))) continue
       const value = m[key][j]
       if (value > 0.02) emit(list[j], value, key === 'eye', key === 'brk' || key === 'adn' || key === 'sweep')
     }

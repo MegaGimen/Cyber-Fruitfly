@@ -1,6 +1,7 @@
 import { bindRetina, unbindRetina } from './social_vision.mjs'
 import {bindHearing,unbindHearing} from './hearing.mjs'
 import {bindWingPower,unbindWingPower} from './wing_power.mjs'
+import { landingDots } from './flight_feedback.mjs'
 import {bindCycle,unbindCycle,senseContext} from './cycle.mjs'
 import {bindDirection, unbindDirection, integrateDirection} from './direction.mjs'
 import {bindStride, unbindStride} from './stride.mjs'
@@ -2044,6 +2045,7 @@ export class CandidateObservation extends BaseObservation {
         }
         maintenanceDots(a,addCell)
         courtDots(a,addCell)
+        landingDots(a,addCell)
         flightDots(a,addCell)
         f.flightCells=flightReadout(a)
         f.oralCells=oralReadout(a)

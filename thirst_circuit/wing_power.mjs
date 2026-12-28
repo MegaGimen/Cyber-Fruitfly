@@ -1,4 +1,5 @@
 import { liftPool, musclePool } from './elevator.mjs'
+import { includeInputLoad, feedbackState, feedbackStep, addFeedback } from './flight_feedback.mjs'
 import jump from '../motor/jump-map.json' with { type: 'json' }
 // Sensory and descending activity enters each efferent before relaxation.
 // No contact flag, desired altitude, landing request, clock, trial name
@@ -42,6 +43,7 @@ for (const name of convergent) {
     e = thorax.edges[name]
   for (let i = 0; i < e.length; i += 3) incoming[target][e[i]] += e[i + 2]
 }
+includeInputLoad(incoming)
 const metadata = Object.fromEntries(Object.entries(groups).map(([k, v]) => [k, v.map((i) => cells[i])]))
 const average = new Map()
 const counts = new Map()
@@ -138,6 +140,7 @@ function receive(key, q, source, cut) {
     if (cut.postureFeedback && (pre === 'ifm' || pre === 'drive' || pre === 'boost')) continue
     add(source[pre], x)
   }
+  if (key === 'raise' || key === 'relay' || key === 'ifm') addFeedback(q.feedback, key, x)
   return x
 }
 function advance(q, f, key, mask, cut, ids, alpha) {
@@ -174,6 +177,7 @@ function recruit(a, b, s, cut = {}) {
   // Moonlander cells and the visual landing neurons still extend the legs.
   f.arrest = 0
   strain(a, cut, ids)
+  feedbackStep(t, f, b.environment.flight, a.clean, cut, ids)
   const extraRaise = receive(
     'raise',
     state,
@@ -226,6 +230,7 @@ export function bindWingPower(a) {
     start: vec('start'),
     u: pool(),
     raiseAtPower: vec('ifm'),
+    feedback: feedbackState(),
     disabled: new Uint8Array(groups.ifm.length),
     integrations: 0,
     efferentSteps: 0,
