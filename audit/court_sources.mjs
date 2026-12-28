@@ -29,7 +29,7 @@ assert.ok(!meta.gitDirty)
 const edges=[]
 const side=z.convergence.plp
 if(side){
- const pair=graph('plp_pair')
+ const pair=db('plp_pair')
  for(const [dest,weight] of pair.output[0].entries())
   edges.push({dest,slot:0,weight,contacts:weight,body:pair.sites[0][1],type:'PLP092',group:'paired'})
 }
