@@ -353,8 +353,12 @@ function show() {
       'atlas',
       'circuit',
       'maintenance',
+      'flightCells',
+      'court',
+      'displayCells',
     ].includes(item.value)
-    item.disabled = item.hidden = !local && !canSee
+    const lacksSignal=['flightCells','court','displayCells'].includes(item.value)&&!a?.[item.value]
+    item.disabled = item.hidden = lacksSignal || (!local && !canSee)
   }
   if (channel.selectedOptions[0]?.disabled) channel.value = 'auto'
   if (closeUp && channel.value === 'auto') suggestedPanel = assets.drops ? 'taste' : 'drinking'
@@ -362,7 +366,9 @@ function show() {
   const probe = f.rails.length > 0 || f.disks.length > 0
   const which =
     assets.integrated && channel.value === 'auto' && !suggestedPanel && !probe
-      ? ($('scene').value.startsWith('dust') ? 'maintenance' : 'circuit')
+      ? ($('scene').value.startsWith('dust') ? 'maintenance'
+        : a?.court && f.flies.length>1 ? (f.flies.some(v=>v!==a && v.pose?.sex==='M')?'displayCells':'court')
+        : 'circuit')
       : channel.value === 'auto'
         ? (suggestedPanel ?? (probe ? 'optic' : 'auto'))
         : channel.value
@@ -479,7 +485,10 @@ async function init() {
     $('notes').classList.add('hasDrops')
     if (assets.integrated) {
       $('channel').add(new Option('感觉与运动', 'circuit'), 1)
-      $('channel').add(new Option('清洁与姿态', 'maintenance'), 2)
+      $('channel').add(new Option('六足与飞行', 'flightCells'), 2)
+      $('channel').add(new Option('求偶与接合', 'court'), 3)
+      $('channel').add(new Option('同伴与展翅', 'displayCells'), 4)
+      $('channel').add(new Option('清洁与姿态', 'maintenance'), 5)
       $('channel').add(new Option('局部神经空间图（连续活动）', 'atlas'), 2)
       document.querySelector('.dropsHelp p').textContent =
         presets.length + ' 个场景共用同一个体模型，每步 10 毫秒。局部神经图显示连续活动，数值不等于放电次数。点「怎么看」查看本场景的刺激和观察指标。灰尘、食物和水只有在发生实际接触后才可能转移。'

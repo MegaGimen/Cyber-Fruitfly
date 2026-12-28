@@ -21,7 +21,8 @@ try {
   gitDirty = st.length > 0
 } catch {}
 
-const html = readFileSync(new URL('../docs/index.html', import.meta.url), 'utf8')
+const source=process.argv.includes('--html')?process.argv[process.argv.indexOf('--html')+1]:new URL('../docs/index.html',import.meta.url)
+const html = readFileSync(source, 'utf8')
 const htmlSha = createHash('sha256').update(html).digest('hex')
 const db = JSON.parse(html.split('<script>window.assets=')[1].split('</script>')[0])
 assert.ok(db.integrated && db.drops && !db.central)
@@ -77,6 +78,7 @@ async function ensureGraph() {
 
 // 1. Verify all 54 presets boot (2 steps) inside the packed Worker
 let bootCount = 0
+let frameChecks = 0
 for (const [key, , cfg] of presets) {
   if ((cfg?.flies?.length ?? 1) > 1) await ensureGraph()
   epoch++
@@ -84,6 +86,12 @@ for (const [key, , cfg] of presets) {
   const v = send({ step: 2 })
   for (const f of v.frame.flies) {
     assert.ok(Number.isFinite(f.pose.x) && Number.isFinite(f.pose.y) && Number.isFinite(f.pose.z), `non-finite pose in ${key}`)
+    assert.ok(f.flightCells?.length===16 && f.flightCells.every(Number.isFinite), 'leg and flight readouts '+key)
+    if(f.pose.sex==='M'){
+      assert.ok(f.court?.length===31 && f.court.every(Number.isFinite),'courtship readouts '+key)
+      assert.ok(f.displayCells?.length===15 && f.displayCells.every(Number.isFinite),'display readouts '+key)
+    }
+    frameChecks++
     assert.ok(f.local?.mode === 'rate' && f.local?.unified === true, `expected unified rate mode in ${key}`)
   }
   bootCount++
@@ -180,6 +188,7 @@ const report = {
   workerSha,
   htmlBytes: html.length,
   workerBytes: js.length,
+  frameChecks,
   bootCount,
   rows,
   failures,

@@ -111,6 +111,9 @@ elif name == "community" and "--labella" in sys.argv:
     out = repo / "docs" / "labella.html"
 elif name == "community" and "--preview" in sys.argv:
     out = repo / "docs" / "optic-preview.html"
+if "--out" in sys.argv:
+    out = Path(sys.argv[sys.argv.index("--out")+1]).resolve()
+    out.parent.mkdir(parents=True, exist_ok=True)
 if "--check" in sys.argv:
     assert page == out.read_text(), out
 else:

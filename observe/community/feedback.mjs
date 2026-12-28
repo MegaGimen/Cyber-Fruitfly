@@ -198,7 +198,47 @@ const maintenanceLines = [
   '头部累计清除', '背部累计清除',
 ].map((name) => line(maintenance, name, '连续活动或归一化负荷'))
 if (window.assets.integrated) $('moisture').before(maintenance)
+// Only the selected 10-ms frame is read. No back-calculation from
+// camera position, captions or scene identity.
+const localPanels={
+ flightCells:[
+   '章鱼胺 OA 均值','OA 峰值','PAM 受体占用','起飞下行均值','展翅 AN19B001','起跳 AN18B001','跳肌神经','翼行程','足端承重',
+   '左前足 mm/s','右前足 mm/s','左中足 mm/s','右中足 mm/s','左后足 mm/s','右后足 mm/s','累计飞行次数',
+ ],
+ court:[
+   ['嗅觉 VA1v',0],['接触上行 vAB3',1],['抑制 mAL',2],['pC1 14a',5],['pC1 16a',6],['pIP10 左',8],['pIP10 右',9],
+   ['左翅伸展',18],['右翅伸展',19],['声压代理',20],['aSP22 模型 Hz',21],['伸喙积分',22],['弯腹积分',23],['抬腿积分',24],
+   ['口器伸展',25],['左唇触同伴',28],['右唇触同伴',29],['腹部弯曲',17],['接合压力',30],
+ ],
+ displayCells:['足端 7-T 通路','触毛输入','MBON11','CRE021','Tk 候选','AIP / CL062','AVLP491','AVLP710m','DNpe050','DNp60','IN19B007','步行电流 1','步行电流 2','左翼力矩代理','右翼力矩代理'],
+}
+const detailPanels=Object.entries(localPanels).map(([key,labels])=>{
+  const host=document.createElement('div')
+  host.id=key
+  host.className='read'
+  host.hidden=true
+  const render=labels.map((value,i)=>{
+    const [label,index]=Array.isArray(value)?value:[value,i]
+    const tip=key==='displayCells'?'候选回路活动。数值不能单独判定攻击。':key==='court'?'积分为衰减加权脉冲数。接触与接合分开记录。':'足端为带方向的速度输入。其他数值为本帧的模型活动和身体状态。'
+    const write=line(host,label,tip)
+    return row=>write(key==='flightCells'&&i===15 ? String(row[index]) : ratio(row[index]))
+  })
+  if(window.assets.integrated)$('moisture').before(host)
+  return {host,key,render}
+})
 export function updateFeedback(which, a) {
+  let showing=false
+  for(const {host,key,render} of detailPanels){
+    host.hidden=!(which===key&&a?.[key])
+    if(!host.hidden){
+      showing=true
+      for(const write of render)write(a[key])
+    }
+  }
+  if(showing){
+    maintenance.hidden=circuit.hidden=$('moisture').hidden=$('margin').hidden=shared.hidden=true
+    return true
+  }
   maintenance.hidden = !(which === 'maintenance' && a?.maintenance)
   if (!maintenance.hidden) {
     circuit.hidden = $('moisture').hidden = $('margin').hidden = shared.hidden = true
