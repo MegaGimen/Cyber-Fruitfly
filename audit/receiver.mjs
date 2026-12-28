@@ -46,8 +46,9 @@ function play({ hz = 232, ipi = 35, peak = 1, rms = null, sp = 0, cut = {}, lega
   const fly = { brain: { banc: b }, stimulus: s, thirstCandidate: {} }
   bindHearing(fly)
   const x = fly.thirstCandidate.hearing
-  const samples = Float64Array.from({ length: 1000 }, (_, i) => {
-    const t = ipi === 0 ? i : i % ipi
+  const sub = s.acoustic.length / 10
+  const samples = Float64Array.from({ length: 1000 * sub }, (_, i) => {
+    const t = ipi === 0 ? i / sub : (i % (ipi * sub)) / sub
     return ipi !== 0 && t >= 12 ? 0 : Math.sin((2 * Math.PI * t * hz) / 1000)
   })
   const power = Math.sqrt(mean(samples.map((v) => v * v)))
@@ -61,7 +62,7 @@ function play({ hz = 232, ipi = 35, peak = 1, rms = null, sp = 0, cut = {}, lega
   for (let i = 0; i < 240; i++) {
     const t = i * 10 - 800
     const segment = s.acoustic.fill(0)
-    if (t >= 0 && t < 1000) segment.set(samples.subarray(t, t + 10))
+    if (t >= 0 && t < 1000) segment.set(samples.subarray(t * sub, (t + 10) * sub))
     // Legacy scalar bypass test. Neither hunger nor the old audio mean
     // is a replacement for displacement of the antenna.
     if (legacy) {

@@ -2,11 +2,12 @@
 // waveform in chronological order. Within a millisecond every connection
 // reads the same presynaptic interval. No interval labels, song types,
 // partner attributes, angular positions or mating scores enter this graph.
+import { acousticPerMs, receiverState, transduceSound } from './arista.mjs'
 import net from './auditory.json' with { type: 'json' }
 import base from '../reproduction/banc.json' with { type: 'json' }
 import { mean } from '../motor/connect.mjs'
 const { cells, edges, groups } = net
-const { min, max, abs, tanh, expm1, sqrt, PI } = Math
+const { min, max, abs, tanh, expm1, sqrt } = Math
 const ears = ['JO-A', 'JO-B']
 const existing = ['vpo', 'vpoEN', 'pC2l', 'reject', 'pC1']
 for (const key of existing) {
@@ -79,13 +80,8 @@ const alpha = (seconds) => -expm1(-0.001 / seconds)
 // scale. Delays for other cells remain estimates, as in the original BANC.
 const tau = { relay: 0.01, parallel: 0.01, vpoEN: 0.01, pC2l: 0.01, vpo: 0.19, reject: 0.07 }
 const leak = Object.fromEntries(output.map((k) => [k, alpha(tau[k])]))
-const adapt = alpha(0.025)
-// A high-pass and a low-pass estimate about the A/B subdivision.
-// Use broad bands, no detector matched to a target pulse interval.
-const freq = 100
-const bandwidth = -expm1(-2 * PI * freq * 0.001)
-const bandDC = -expm1(-2 * PI * 10 * 0.001)
-const quiet = new Float64Array(10)
+const samples = 10 * acousticPerMs
+const quiet = new Float64Array(samples)
 const sensory = ears.concat('relay', 'parallel')
 export function auditoryState() {
   return {
@@ -95,31 +91,21 @@ export function auditoryState() {
     voltage: buffers(output),
     mask: buffers(Object.keys(groups)),
     activity: new Float64Array(2),
-    variance: new Float64Array(2),
-    dc: 0,
-    low: 0,
+    receiver: receiverState(),
     power: 0,
     steps: 0,
   }
 }
-function receptor(x, v, cut) {
-  x.dc += bandDC * (v - x.dc)
-  const signal = v - x.dc
-  x.low += bandwidth * (signal - x.low)
+function receptor(x, wave, offset, cut) {
+  const power = transduceSound(x.receiver, wave, offset, cut)
   for (let c = 0; c < 2; c++) {
-    const amplitude = c === 0 ? signal - x.low : x.low
-    const value = amplitude * amplitude
-    x.variance[c] += adapt * (value - x.variance[c])
-    // Divisive intensity adaptation. Particle speed and the half-saturation
-    // are indirect physical estimates, not an acoustic calibration.
-    const floor = 0.1
-    const current = abs(amplitude) / sqrt(floor * floor + (cut.joStatic ? 0 : x.variance[c]))
-    const y = tanh(current)
+    const y = x.receiver.current[c]
     const key = ears[c],
       rates = x.rate[key],
       mask = x.mask[key]
     for (let j = 0; j < rates.length; j++) rates[j] = mask[j] ? 0 : y
   }
+  return power
 }
 // A conductance-based, graded approximation. Use the existing
 // connectome LIF reference for the 7 mV depolarisation, 5 ms synaptic
@@ -195,19 +181,17 @@ function lesions(x, cut) {
 export function listen(b, x, wave, cut = {}, dt = 0.01) {
   const steps = Math.round(dt * 1000)
   const segment = wave ?? quiet
-  if (segment.length !== steps || steps < 1 || abs(steps - dt * 1000) > 1e-9)
-    throw Error('Expected one auditory sample per ms')
+  if (segment.length !== steps * acousticPerMs || steps < 1 || abs(steps - dt * 1000) > 1e-9)
+    throw Error('Acoustic field is missing substeps')
   const src = { ...x.rate, vpo: b.vpo, vpoEN: b.vpoEN, pC2l: b.pC2l, reject: b.reject, pC1: b.pC1 }
   lesions(x, cut)
   let sum = 0
   for (let t = 0; t < steps; t++) {
-    const v = cut.hearing ? 0 : segment[t]
-    sum += v * v
-    receptor(x, v, cut)
+    sum += receptor(x, segment, t * acousticPerMs, cut)
     advance(x, src, cut)
   }
   for (let j = 0; j < ears.length; j++) x.activity[j] = mean(x.rate[ears[j]])
-  x.power = sqrt(sum / steps)
+  x.power = sqrt(sum / segment.length)
   x.steps += steps
   b.envelope = mean(x.activity)
 }
@@ -215,10 +199,10 @@ export function bindHearing(a) {
   const t = a.thirstCandidate
   if (a.brain.banc) {
     t.hearing ??= auditoryState()
-    a.stimulus.acoustic ??= new Float64Array(10)
+    a.stimulus.acoustic ??= new Float64Array(samples)
     a.brain.banc.receiveSound = (s, cut, dt) => listen(a.brain.banc, t.hearing, s.acoustic, cut, dt)
   } else {
-    t.source ??= { wave: new Float64Array(10), pending: new Float64Array(10) }
+    t.source ??= { wave: new Float64Array(samples), pending: new Float64Array(samples) }
   }
 }
 export function unbindHearing(a) {

@@ -248,10 +248,11 @@ function decide(w, a) {
     }
     let rms = 0
     const source = a.thirstCandidate?.source
-    for (let i = 0; i < 10; i++) {
-      const movement = r.song.vibration(0.001, a.thermal.wbf)
+    const samples = source?.pending.length ?? 10
+    for (let i = 0; i < samples; i++) {
+      const movement = r.song.vibration(dt / samples, a.thermal.wbf)
       if (source) source.pending[i] = movement
-      rms += movement ** 2 / 10
+      rms += movement ** 2 / samples
     }
     a.nextSong = clip(Math.sqrt(rms) * max(r.song.left, r.song.right) * 4.5) * clip(1 - a.body.stroke * 1.6)
     if (source) {
