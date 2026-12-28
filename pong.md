@@ -1,3 +1,13 @@
+# Phase 15P 接续点 · 2026-12-28 上海时间约 16 时
+
+用户授权原验收方直接接手。按后面的“1.0 的五项验收终点”持续做，先读本节及 ping.md 顶部。P=/home/research/NNN/phase15。保留已有后台作业，勿把不同代码的时间或表现相加。尽量少占内存。
+
+- c72df5e 已把飞行驱动从旧行为合成公式切到单细胞和肌肉。d3fea01 复验真实视觉引发飞行。见 results/audit/phase15o_{loom,tether,pulse,contact_restore}.json。20 ms 轨迹从约第 280 ms 离地，第 460 ms 确认，5 秒内飞了 4.72 秒。正常慢速没有飞行，试验不包含复飞成功。离地后停止振翅有缺口，禁用翼部反馈后放电衰减。6ead454 提取了论文原始数据和电压对照。P/papers/PMC12350164.zip 是原工作簿压缩包，审查不同仰角、时间响应，勿拿已见行为调参。
+- aea6688 单独冻结了快速逼近观察室，P/test15p/run.sh 负责构建 P/ui/fast/index.html 和核对 loomFast、loomStill、loom、life 的原始与打包结果，见 P/test15p/status。检查脚本按段退出码。继续做 worker 模式、真实浏览器、同版预览与限内存检查。未证实时不覆盖公开实验页。首页仍保留旧稳定版本。
+- P/test15n/resource.json 是足部甜味适应的六样本。P/test15o/free.json 是无干预基线，已归档。继续归档 N 六样本。P 三组暗盘及浏览器证据也已归档，核对 12000 帧生活组、worker 报告后再换预览。P/test15fix/normal-1.log 是 ffb1f09 从 900 s 续到 1 h。P/test15e/normal.log 为 1afad23 的另一个个体，分别保留。
+- P/logs/normal.log 历史 524c0f7 连续记录至 15 h 已归档，继续到 24、48 或死亡。P/logs/child.log 是同一只旧版 F1，P/logs/noFood.log 和 noWater.log 为剥夺组。小时和 300 s 滚动存档须趁尚未覆盖用 python "$P/work/keep.py" normal 24 或 child 21600 保存，已存档的切勿覆盖。旧版只作历史对照。检查 cf15_shadow 是否诊断到旧版恢复缺陷对真实启动细胞的影响。
+- 正在验证第三腋片肌候选 IN06B019 → iii1，P/work/ax-1.json 初测有足部信号但切断 Moonlander 后近似不变。工作区的 axillary 文件暂用于读数，切勿把预期的停止动作直接写回模型。接下来继续飞行与接触解除、觅食补水、学习偏好和亲代生殖。每次按明确路径分提交，勿夹带原有不相关改动。复现实验用 bash "$P/small.sh" 短提交号，打包页还需把 docs/classic.html、results/integrated/orbit.json、guide-trials.json 加入稀疏检出。
+
 # Phase 15N 接手点 · 2026-12-28 下午
 
 用户已让原验收方负责实现。收到“阅读 pong.md 继续”后立即接着做，先看本节和后面的“1.0 的五项验收终点”、ping.md、DELIVERY.md 开头，再核对实际作业。最新工作在 /home/research/NNN/Cyber-Fruitfly，P=/home/research/NNN/phase15。只提交本次改动。保留 tools/observation_check.mjs、tools/senses_check.mjs、docs/optic-preview.html、docs/senses.html、swap.md 以及原先 results/unified 下未跟踪的文件。不能重置工作区，不停用户或并行实验。先看 tmux ls、ps、free -m、df -h .、git status 和各作业日志末尾。仅两个 CPU 线程，内存 3.5 GB，swap 常接近满，不要并行堆重任务。精简工作树用 bash $P/small.sh 短提交号。程序统一使用 CYBER_CNS_MMAP=1 MALLOC_ARENA_MAX=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1。命令按当前版本和状态调整，不要重复启动。

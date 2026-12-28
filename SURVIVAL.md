@@ -1,3 +1,12 @@
+# Phase 15O–P · 只确认单次视觉引发的飞行
+
+- [x] [快速正前及侧方暗盘](results/audit/phase15o_loom.json)能引起持续飞行，完成视觉和胸部断路对照。无人工动作输入。
+- [x] [打包观察室](results/audit/phase15p_packed-loomFast-500.json)与独立运行同为 460 ms 确认飞行。静止和正常较慢对照均未起飞。
+- [ ] [触地终止](results/audit/phase15o_tether.json)、自由场景落地后复飞和持续觅食未通过。[巨纤维](results/audit/phase15voltage_voltage.json)的电位梯度也有偏差。
+- [ ] [旧版正常组 15 小时](results/audit/survival-phase15/normal-15/run_15h.json)仍存活，未进食、饮水或确认飞行，不能替代新回路的 48 小时验证。
+
+---
+
 # Phase 15J–N 最新证据
 
 - [x] ffb1f09 同一个体[从零连续经过第 600 秒落尘至 900 秒](results/audit/survival-phase15/preview-15m/run_0.25h.json)，飞行 1 次。前两分钟后没有新增摄入。已从存档恢复。

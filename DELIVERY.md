@@ -1,3 +1,32 @@
+# Phase 15O–P · 视觉引发飞行
+
+**同一只果蝇有一次由外部暗影引起的持续飞行。** 结果来自冻结版 c72df5e，脚本 d3fea01。原场景暗盘速度从 3,200 改为 6,400 mm/s，其余初态相同。没有向神经元注入兴奋，没有写入何时起飞。前 5 s 中，自第 460 ms 确认，按原始观察器回计满足空气动力支撑的飞行 4.72 s，最高 20.07 mm。[全部 21 组原始对照](results/audit/phase15o_loom.json)包含较慢刺激和未起飞个案。这是探索性试验，尚未完成独立留出。
+
+| 按同一初态改变的条件 | 1 秒内确认飞行 | 结果解释 |
+|---|---|---|
+| 正前快速逼近、左右方位各 30° | 3/3 | 首次确认分别在 460、480、490 ms |
+| 原速、半速、静止、远离 | 0/4 | 不能从看见物体推断一定离地 |
+| 快速逼近，分别切断 LC4、长通路、AN19B001 或动力肌 | 0/4 | 复接后身体、肌肉和网络序列逐帧一致 |
+| 快速逼近，分别切断巨纤维或跳肌 | 2/2 | 身体轨迹均保持不变。该次不依赖蹬腿或巨纤维 |
+| 快速逼近，切断 22 个候选启动细胞 | 1/1 | 依然飞行，峰值高度下降 |
+
+[100 ms 的启动细胞刺激](results/audit/phase15o_pulse.json)只用于验证神经到肌肉的关系。[系留试验](results/audit/phase15o_tether.json)中落脚后没有可靠停止振翅。[巨纤维电位](results/audit/phase15voltage_voltage.json)未恢复上方比中央更强的响应，详见 [essay](essay.md)。旧版 524c0f7 [15 小时正常组](results/audit/survival-phase15/normal-15/run_15h.json)一直没有进食、饮水或持续飞行。上述情形不能互相补作生存证据。
+
+[同版另五个初态](results/audit/phase15o_free.json)都未确认飞行。生活组前 30 秒摄入 24.787 nL 食物，未摄入纯水。不能由威胁诱发的单次飞行推断日常活动频率。
+
+aea6688 新增快速逼近初态，保留前 59 个开场。浏览器加载[60 个选项与真实回放](results/audit/phase15p_browser.json)。独立模拟与打包 Worker 比对[快速 500 帧](results/audit/phase15p_packed-loomFast-500.json)、[静止 120 帧](results/audit/phase15p_packed-loomStill-120.json)、[原速 120 帧](results/audit/phase15p_packed-loom-120.json)，所测的身体、激素、口器、神经、胸部振动和气动力均逐帧相符。快速组有 22 次前后帧检查。该版尚待生活场景长对照和发布。下方 ffb1f09 为前一版预览记录。
+
+复现从当前仓库执行，先用 `git worktree add --detach /tmp/cyber-15o c72df5e` 准备不含局部修改的目录。在原仓库执行第一条，后两条在该目录执行。系留试验保留落地失败的非零返回码。
+
+```bash
+node --expose-gc audit/loom_power.mjs --source /tmp/cyber-15o --out /tmp/visual-approach.json
+cd /tmp/cyber-15o
+node --expose-gc audit/wing_physiology.mjs --mode pulse --out /tmp/dn-pulse.json
+node --expose-gc audit/wing_physiology.mjs --mode tether --out /tmp/tether.json
+```
+
+---
+
 # Phase 15J–N · 自主摄食、转向与当前缺口
 
 [打开自主生活预览](https://megagimen.github.io/Cyber-Fruitfly/autonomous.html?scene=life&v=ffb1f09)。本机服务在 0.0.0.0 的 8867 端口。选择「自主生活 · 食物和纯水」，点「启动」。可以通过「怎么看」切换成相同基线的无水、无食、甜液无热量及两只同场对照。原 Pages 首页和 8866 端口仍在旧版。最新实验代码的证据独立列在下方。
