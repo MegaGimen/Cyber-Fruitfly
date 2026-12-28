@@ -1,0 +1,1463 @@
+{
+  "gitHead": "606c08202586132ccc45d02d401f27ec869195ae",
+  "gitDirty": false,
+  "scene": "rivals",
+  "ticks": 340,
+  "complete": true,
+  "harness": "334fc8494d0d339dd402ccdea9d782c345bd3410ace718975f78aead81a07ffa",
+  "table": "1361d0e5bb9dce93dd85c5fd9404d9557dabe1ec231dc6d2e3f49b00dc03966f",
+  "anatomy": {
+    "cells": 1343,
+    "compartments": 4,
+    "edges": 76584,
+    "contacts": 816364,
+    "inputs": 959,
+    "readouts": 448,
+    "extra": 229
+  },
+  "scope": "Compare the same antenna, tarsal chemosensory and bristle current vectors during a freely moving encounter. Reference controls all actions. No visual current is passed to this small sensory preparation. Full optics remain in the original body.",
+  "signals": {
+    "va": {
+      "cells": 8,
+      "reference": 0,
+      "local": 0,
+      "differing": 0,
+      "absError": 0,
+      "firstDifference": null,
+      "maximumError": 0
+    },
+    "da": {
+      "cells": 13,
+      "reference": 264,
+      "local": 264,
+      "differing": 0,
+      "absError": 0,
+      "firstDifference": null,
+      "maximumError": 0
+    },
+    "tarsal": {
+      "cells": 136,
+      "reference": 0,
+      "local": 0,
+      "differing": 0,
+      "absError": 0,
+      "firstDifference": null,
+      "maximumError": 0
+    },
+    "tactile": {
+      "cells": 266,
+      "reference": 0,
+      "local": 0,
+      "differing": 0,
+      "absError": 0,
+      "firstDifference": null,
+      "maximumError": 0
+    },
+    "seven": {
+      "cells": 25,
+      "reference": 0,
+      "local": 0,
+      "differing": 0,
+      "absError": 0,
+      "firstDifference": null,
+      "maximumError": 0
+    },
+    "ornVA": {
+      "cells": 130,
+      "reference": 1561,
+      "local": 1561,
+      "differing": 0,
+      "absError": 0,
+      "firstDifference": null,
+      "maximumError": 0
+    },
+    "ornDA": {
+      "cells": 204,
+      "reference": 4146,
+      "local": 4146,
+      "differing": 0,
+      "absError": 0,
+      "firstDifference": null,
+      "maximumError": 0
+    }
+  },
+  "checks": {
+    "retained": true,
+    "passive": true,
+    "positive": false,
+    "exact": true
+  },
+  "frames": [
+    {
+      "frame": 10,
+      "sample": {
+        "va": [
+          0,
+          0,
+          0
+        ],
+        "da": [
+          0,
+          0,
+          0
+        ],
+        "tarsal": [
+          0,
+          0,
+          0
+        ],
+        "tactile": [
+          0,
+          0,
+          0
+        ],
+        "seven": [
+          0,
+          0,
+          0
+        ],
+        "ornVA": [
+          4,
+          4,
+          0
+        ],
+        "ornDA": [
+          12,
+          12,
+          0
+        ]
+      }
+    },
+    {
+      "frame": 20,
+      "sample": {
+        "va": [
+          0,
+          0,
+          0
+        ],
+        "da": [
+          0,
+          0,
+          0
+        ],
+        "tarsal": [
+          0,
+          0,
+          0
+        ],
+        "tactile": [
+          0,
+          0,
+          0
+        ],
+        "seven": [
+          0,
+          0,
+          0
+        ],
+        "ornVA": [
+          5,
+          5,
+          0
+        ],
+        "ornDA": [
+          14,
+          14,
+          0
+        ]
+      }
+    },
+    {
+      "frame": 30,
+      "sample": {
+        "va": [
+          0,
+          0,
+          0
+        ],
+        "da": [
+          0,
+          0,
+          0
+        ],
+        "tarsal": [
+          0,
+          0,
+          0
+        ],
+        "tactile": [
+          0,
+          0,
+          0
+        ],
+        "seven": [
+          0,
+          0,
+          0
+        ],
+        "ornVA": [
+          2,
+          2,
+          0
+        ],
+        "ornDA": [
+          10,
+          10,
+          0
+        ]
+      }
+    },
+    {
+      "frame": 40,
+      "sample": {
+        "va": [
+          0,
+          0,
+          0
+        ],
+        "da": [
+          0,
+          0,
+          0
+        ],
+        "tarsal": [
+          0,
+          0,
+          0
+        ],
+        "tactile": [
+          0,
+          0,
+          0
+        ],
+        "seven": [
+          0,
+          0,
+          0
+        ],
+        "ornVA": [
+          1,
+          1,
+          0
+        ],
+        "ornDA": [
+          16,
+          16,
+          0
+        ]
+      }
+    },
+    {
+      "frame": 50,
+      "sample": {
+        "va": [
+          0,
+          0,
+          0
+        ],
+        "da": [
+          1,
+          1,
+          0
+        ],
+        "tarsal": [
+          0,
+          0,
+          0
+        ],
+        "tactile": [
+          0,
+          0,
+          0
+        ],
+        "seven": [
+          0,
+          0,
+          0
+        ],
+        "ornVA": [
+          7,
+          7,
+          0
+        ],
+        "ornDA": [
+          9,
+          9,
+          0
+        ]
+      }
+    },
+    {
+      "frame": 60,
+      "sample": {
+        "va": [
+          0,
+          0,
+          0
+        ],
+        "da": [
+          0,
+          0,
+          0
+        ],
+        "tarsal": [
+          0,
+          0,
+          0
+        ],
+        "tactile": [
+          0,
+          0,
+          0
+        ],
+        "seven": [
+          0,
+          0,
+          0
+        ],
+        "ornVA": [
+          7,
+          7,
+          0
+        ],
+        "ornDA": [
+          13,
+          13,
+          0
+        ]
+      }
+    },
+    {
+      "frame": 70,
+      "sample": {
+        "va": [
+          0,
+          0,
+          0
+        ],
+        "da": [
+          0,
+          0,
+          0
+        ],
+        "tarsal": [
+          0,
+          0,
+          0
+        ],
+        "tactile": [
+          0,
+          0,
+          0
+        ],
+        "seven": [
+          0,
+          0,
+          0
+        ],
+        "ornVA": [
+          7,
+          7,
+          0
+        ],
+        "ornDA": [
+          11,
+          11,
+          0
+        ]
+      }
+    },
+    {
+      "frame": 80,
+      "sample": {
+        "va": [
+          0,
+          0,
+          0
+        ],
+        "da": [
+          0,
+          0,
+          0
+        ],
+        "tarsal": [
+          0,
+          0,
+          0
+        ],
+        "tactile": [
+          0,
+          0,
+          0
+        ],
+        "seven": [
+          0,
+          0,
+          0
+        ],
+        "ornVA": [
+          6,
+          6,
+          0
+        ],
+        "ornDA": [
+          9,
+          9,
+          0
+        ]
+      }
+    },
+    {
+      "frame": 90,
+      "sample": {
+        "va": [
+          0,
+          0,
+          0
+        ],
+        "da": [
+          0,
+          0,
+          0
+        ],
+        "tarsal": [
+          0,
+          0,
+          0
+        ],
+        "tactile": [
+          0,
+          0,
+          0
+        ],
+        "seven": [
+          0,
+          0,
+          0
+        ],
+        "ornVA": [
+          6,
+          6,
+          0
+        ],
+        "ornDA": [
+          14,
+          14,
+          0
+        ]
+      }
+    },
+    {
+      "frame": 100,
+      "sample": {
+        "va": [
+          0,
+          0,
+          0
+        ],
+        "da": [
+          3,
+          3,
+          0
+        ],
+        "tarsal": [
+          0,
+          0,
+          0
+        ],
+        "tactile": [
+          0,
+          0,
+          0
+        ],
+        "seven": [
+          0,
+          0,
+          0
+        ],
+        "ornVA": [
+          7,
+          7,
+          0
+        ],
+        "ornDA": [
+          8,
+          8,
+          0
+        ]
+      }
+    },
+    {
+      "frame": 110,
+      "sample": {
+        "va": [
+          0,
+          0,
+          0
+        ],
+        "da": [
+          0,
+          0,
+          0
+        ],
+        "tarsal": [
+          0,
+          0,
+          0
+        ],
+        "tactile": [
+          0,
+          0,
+          0
+        ],
+        "seven": [
+          0,
+          0,
+          0
+        ],
+        "ornVA": [
+          5,
+          5,
+          0
+        ],
+        "ornDA": [
+          14,
+          14,
+          0
+        ]
+      }
+    },
+    {
+      "frame": 120,
+      "sample": {
+        "va": [
+          0,
+          0,
+          0
+        ],
+        "da": [
+          0,
+          0,
+          0
+        ],
+        "tarsal": [
+          0,
+          0,
+          0
+        ],
+        "tactile": [
+          0,
+          0,
+          0
+        ],
+        "seven": [
+          0,
+          0,
+          0
+        ],
+        "ornVA": [
+          5,
+          5,
+          0
+        ],
+        "ornDA": [
+          13,
+          13,
+          0
+        ]
+      }
+    },
+    {
+      "frame": 130,
+      "sample": {
+        "va": [
+          0,
+          0,
+          0
+        ],
+        "da": [
+          0,
+          0,
+          0
+        ],
+        "tarsal": [
+          0,
+          0,
+          0
+        ],
+        "tactile": [
+          0,
+          0,
+          0
+        ],
+        "seven": [
+          0,
+          0,
+          0
+        ],
+        "ornVA": [
+          4,
+          4,
+          0
+        ],
+        "ornDA": [
+          11,
+          11,
+          0
+        ]
+      }
+    },
+    {
+      "frame": 140,
+      "sample": {
+        "va": [
+          0,
+          0,
+          0
+        ],
+        "da": [
+          0,
+          0,
+          0
+        ],
+        "tarsal": [
+          0,
+          0,
+          0
+        ],
+        "tactile": [
+          0,
+          0,
+          0
+        ],
+        "seven": [
+          0,
+          0,
+          0
+        ],
+        "ornVA": [
+          6,
+          6,
+          0
+        ],
+        "ornDA": [
+          12,
+          12,
+          0
+        ]
+      }
+    },
+    {
+      "frame": 150,
+      "sample": {
+        "va": [
+          0,
+          0,
+          0
+        ],
+        "da": [
+          0,
+          0,
+          0
+        ],
+        "tarsal": [
+          0,
+          0,
+          0
+        ],
+        "tactile": [
+          0,
+          0,
+          0
+        ],
+        "seven": [
+          0,
+          0,
+          0
+        ],
+        "ornVA": [
+          3,
+          3,
+          0
+        ],
+        "ornDA": [
+          11,
+          11,
+          0
+        ]
+      }
+    },
+    {
+      "frame": 160,
+      "sample": {
+        "va": [
+          0,
+          0,
+          0
+        ],
+        "da": [
+          0,
+          0,
+          0
+        ],
+        "tarsal": [
+          0,
+          0,
+          0
+        ],
+        "tactile": [
+          0,
+          0,
+          0
+        ],
+        "seven": [
+          0,
+          0,
+          0
+        ],
+        "ornVA": [
+          9,
+          9,
+          0
+        ],
+        "ornDA": [
+          11,
+          11,
+          0
+        ]
+      }
+    },
+    {
+      "frame": 170,
+      "sample": {
+        "va": [
+          0,
+          0,
+          0
+        ],
+        "da": [
+          0,
+          0,
+          0
+        ],
+        "tarsal": [
+          0,
+          0,
+          0
+        ],
+        "tactile": [
+          0,
+          0,
+          0
+        ],
+        "seven": [
+          0,
+          0,
+          0
+        ],
+        "ornVA": [
+          2,
+          2,
+          0
+        ],
+        "ornDA": [
+          12,
+          12,
+          0
+        ]
+      }
+    },
+    {
+      "frame": 180,
+      "sample": {
+        "va": [
+          0,
+          0,
+          0
+        ],
+        "da": [
+          0,
+          0,
+          0
+        ],
+        "tarsal": [
+          0,
+          0,
+          0
+        ],
+        "tactile": [
+          0,
+          0,
+          0
+        ],
+        "seven": [
+          0,
+          0,
+          0
+        ],
+        "ornVA": [
+          5,
+          5,
+          0
+        ],
+        "ornDA": [
+          11,
+          11,
+          0
+        ]
+      }
+    },
+    {
+      "frame": 190,
+      "sample": {
+        "va": [
+          0,
+          0,
+          0
+        ],
+        "da": [
+          0,
+          0,
+          0
+        ],
+        "tarsal": [
+          0,
+          0,
+          0
+        ],
+        "tactile": [
+          0,
+          0,
+          0
+        ],
+        "seven": [
+          0,
+          0,
+          0
+        ],
+        "ornVA": [
+          4,
+          4,
+          0
+        ],
+        "ornDA": [
+          11,
+          11,
+          0
+        ]
+      }
+    },
+    {
+      "frame": 200,
+      "sample": {
+        "va": [
+          0,
+          0,
+          0
+        ],
+        "da": [
+          0,
+          0,
+          0
+        ],
+        "tarsal": [
+          0,
+          0,
+          0
+        ],
+        "tactile": [
+          0,
+          0,
+          0
+        ],
+        "seven": [
+          0,
+          0,
+          0
+        ],
+        "ornVA": [
+          2,
+          2,
+          0
+        ],
+        "ornDA": [
+          11,
+          11,
+          0
+        ]
+      }
+    },
+    {
+      "frame": 210,
+      "sample": {
+        "va": [
+          0,
+          0,
+          0
+        ],
+        "da": [
+          0,
+          0,
+          0
+        ],
+        "tarsal": [
+          0,
+          0,
+          0
+        ],
+        "tactile": [
+          0,
+          0,
+          0
+        ],
+        "seven": [
+          0,
+          0,
+          0
+        ],
+        "ornVA": [
+          1,
+          1,
+          0
+        ],
+        "ornDA": [
+          10,
+          10,
+          0
+        ]
+      }
+    },
+    {
+      "frame": 220,
+      "sample": {
+        "va": [
+          0,
+          0,
+          0
+        ],
+        "da": [
+          1,
+          1,
+          0
+        ],
+        "tarsal": [
+          0,
+          0,
+          0
+        ],
+        "tactile": [
+          0,
+          0,
+          0
+        ],
+        "seven": [
+          0,
+          0,
+          0
+        ],
+        "ornVA": [
+          7,
+          7,
+          0
+        ],
+        "ornDA": [
+          11,
+          11,
+          0
+        ]
+      }
+    },
+    {
+      "frame": 230,
+      "sample": {
+        "va": [
+          0,
+          0,
+          0
+        ],
+        "da": [
+          0,
+          0,
+          0
+        ],
+        "tarsal": [
+          0,
+          0,
+          0
+        ],
+        "tactile": [
+          0,
+          0,
+          0
+        ],
+        "seven": [
+          0,
+          0,
+          0
+        ],
+        "ornVA": [
+          7,
+          7,
+          0
+        ],
+        "ornDA": [
+          12,
+          12,
+          0
+        ]
+      }
+    },
+    {
+      "frame": 240,
+      "sample": {
+        "va": [
+          0,
+          0,
+          0
+        ],
+        "da": [
+          0,
+          0,
+          0
+        ],
+        "tarsal": [
+          0,
+          0,
+          0
+        ],
+        "tactile": [
+          0,
+          0,
+          0
+        ],
+        "seven": [
+          0,
+          0,
+          0
+        ],
+        "ornVA": [
+          8,
+          8,
+          0
+        ],
+        "ornDA": [
+          11,
+          11,
+          0
+        ]
+      }
+    },
+    {
+      "frame": 250,
+      "sample": {
+        "va": [
+          0,
+          0,
+          0
+        ],
+        "da": [
+          0,
+          0,
+          0
+        ],
+        "tarsal": [
+          0,
+          0,
+          0
+        ],
+        "tactile": [
+          0,
+          0,
+          0
+        ],
+        "seven": [
+          0,
+          0,
+          0
+        ],
+        "ornVA": [
+          6,
+          6,
+          0
+        ],
+        "ornDA": [
+          11,
+          11,
+          0
+        ]
+      }
+    },
+    {
+      "frame": 260,
+      "sample": {
+        "va": [
+          0,
+          0,
+          0
+        ],
+        "da": [
+          0,
+          0,
+          0
+        ],
+        "tarsal": [
+          0,
+          0,
+          0
+        ],
+        "tactile": [
+          0,
+          0,
+          0
+        ],
+        "seven": [
+          0,
+          0,
+          0
+        ],
+        "ornVA": [
+          4,
+          4,
+          0
+        ],
+        "ornDA": [
+          9,
+          9,
+          0
+        ]
+      }
+    },
+    {
+      "frame": 270,
+      "sample": {
+        "va": [
+          0,
+          0,
+          0
+        ],
+        "da": [
+          1,
+          1,
+          0
+        ],
+        "tarsal": [
+          0,
+          0,
+          0
+        ],
+        "tactile": [
+          0,
+          0,
+          0
+        ],
+        "seven": [
+          0,
+          0,
+          0
+        ],
+        "ornVA": [
+          7,
+          7,
+          0
+        ],
+        "ornDA": [
+          12,
+          12,
+          0
+        ]
+      }
+    },
+    {
+      "frame": 280,
+      "sample": {
+        "va": [
+          0,
+          0,
+          0
+        ],
+        "da": [
+          0,
+          0,
+          0
+        ],
+        "tarsal": [
+          0,
+          0,
+          0
+        ],
+        "tactile": [
+          0,
+          0,
+          0
+        ],
+        "seven": [
+          0,
+          0,
+          0
+        ],
+        "ornVA": [
+          4,
+          4,
+          0
+        ],
+        "ornDA": [
+          11,
+          11,
+          0
+        ]
+      }
+    },
+    {
+      "frame": 290,
+      "sample": {
+        "va": [
+          0,
+          0,
+          0
+        ],
+        "da": [
+          0,
+          0,
+          0
+        ],
+        "tarsal": [
+          0,
+          0,
+          0
+        ],
+        "tactile": [
+          0,
+          0,
+          0
+        ],
+        "seven": [
+          0,
+          0,
+          0
+        ],
+        "ornVA": [
+          5,
+          5,
+          0
+        ],
+        "ornDA": [
+          12,
+          12,
+          0
+        ]
+      }
+    },
+    {
+      "frame": 300,
+      "sample": {
+        "va": [
+          0,
+          0,
+          0
+        ],
+        "da": [
+          0,
+          0,
+          0
+        ],
+        "tarsal": [
+          0,
+          0,
+          0
+        ],
+        "tactile": [
+          0,
+          0,
+          0
+        ],
+        "seven": [
+          0,
+          0,
+          0
+        ],
+        "ornVA": [
+          4,
+          4,
+          0
+        ],
+        "ornDA": [
+          9,
+          9,
+          0
+        ]
+      }
+    },
+    {
+      "frame": 310,
+      "sample": {
+        "va": [
+          0,
+          0,
+          0
+        ],
+        "da": [
+          2,
+          2,
+          0
+        ],
+        "tarsal": [
+          0,
+          0,
+          0
+        ],
+        "tactile": [
+          0,
+          0,
+          0
+        ],
+        "seven": [
+          0,
+          0,
+          0
+        ],
+        "ornVA": [
+          6,
+          6,
+          0
+        ],
+        "ornDA": [
+          10,
+          10,
+          0
+        ]
+      }
+    },
+    {
+      "frame": 320,
+      "sample": {
+        "va": [
+          0,
+          0,
+          0
+        ],
+        "da": [
+          0,
+          0,
+          0
+        ],
+        "tarsal": [
+          0,
+          0,
+          0
+        ],
+        "tactile": [
+          0,
+          0,
+          0
+        ],
+        "seven": [
+          0,
+          0,
+          0
+        ],
+        "ornVA": [
+          4,
+          4,
+          0
+        ],
+        "ornDA": [
+          10,
+          10,
+          0
+        ]
+      }
+    },
+    {
+      "frame": 330,
+      "sample": {
+        "va": [
+          0,
+          0,
+          0
+        ],
+        "da": [
+          2,
+          2,
+          0
+        ],
+        "tarsal": [
+          0,
+          0,
+          0
+        ],
+        "tactile": [
+          0,
+          0,
+          0
+        ],
+        "seven": [
+          0,
+          0,
+          0
+        ],
+        "ornVA": [
+          6,
+          6,
+          0
+        ],
+        "ornDA": [
+          12,
+          12,
+          0
+        ]
+      }
+    },
+    {
+      "frame": 340,
+      "sample": {
+        "va": [
+          0,
+          0,
+          0
+        ],
+        "da": [
+          0,
+          0,
+          0
+        ],
+        "tarsal": [
+          0,
+          0,
+          0
+        ],
+        "tactile": [
+          0,
+          0,
+          0
+        ],
+        "seven": [
+          0,
+          0,
+          0
+        ],
+        "ornVA": [
+          1,
+          1,
+          0
+        ],
+        "ornDA": [
+          12,
+          12,
+          0
+        ]
+      }
+    }
+  ],
+  "measurements": {
+    "frame": 340,
+    "changes": 11437,
+    "localSpikes": 6299,
+    "visited": 624123,
+    "referenceVisited": 3612163,
+    "referenceUS": 1740339,
+    "localUS": 77888
+  },
+  "digest": "fe0a5824e288085f952624ac714cb24c86bda8b8deeb0877a8e94efd4e550c85",
+  "allPassed": false
+}
