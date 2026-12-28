@@ -1,3 +1,17 @@
+# 15AC–AF · 同一局部感觉输入和口器反例
+
+[本机局部试验页](http://127.0.0.1:8867/local.html?scene=life)为 AE 8c32ee2，监听 0.0.0.0:8867。页面 SHA-256 为 `a041d471e92ad3f66e91b56c1f123996b2f149bf76b02ec7063572b70aa71064`。[生活](results/audit/phase15ae_life.png)、[同伴](results/audit/phase15ae_orchard.png)、[口器](results/audit/phase15ae_mouth.png)。保留旧版公开入口。该试验页有三项摄入相关失败。AF a66738e 未发布。见 [ping](ping.md) 与 [essay](essay.md) 的 AC–AF 分析。
+
+在独立、干净的指定提交目录装好已有依赖及数据。以下 D 为对应版本目录，第一条用于 AE，第二条用于 AF，第三条用于 Z 843ce1e。最后两条从包含实验脚本的当前仓库执行，使用各自冻结目录中的控制器。
+
+```bash
+(cd "$D" && node --import ./tools/retina/preload.mjs --expose-gc --test --test-isolation=none audit/peer_cord.test.mjs audit/solitary_restore.test.mjs audit/feedback_shunt.test.mjs audit/song_feedback.test.mjs)
+node --import "$D/tools/retina/preload.mjs" --expose-gc audit/taste_history.mjs --source "$D" --out /tmp/af-history.json
+node --import "$D/tools/retina/preload.mjs" --expose-gc audit/access_path.mjs --source "$D" --scene dropHalf --ticks 130 --relay-factorial --out /tmp/z-factor.json
+```
+
+[原始糖滴试验](results/audit/phase15z_factorDrop.json)包含单独改变电流和归一化的实验臂。它们用于诊断，不能计作新控制器通过。AE 的[浏览器](results/audit/phase15ae_browser.json)和 [Worker](results/audit/phase15ae_worker.json)的判据不同。
+
 # Phase 15AA–AC · 源码和复查路径
 
 [本轮五项结果](ping.md) · [实测与局限](essay.md) · [独处 6 分钟](results/audit/survival-phase15/z-360s/run_0.1h.json) · [公开研究页](https://megagimen.github.io/Cyber-Fruitfly/autonomous.html?scene=life&v=bc4b139)

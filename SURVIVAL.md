@@ -1,3 +1,9 @@
+# 15AC–AF · 当下的生活证据
+
+- [AC 6 分钟](results/audit/survival-phase15/ac-360s/)会自主喝水并进食，但摄入过多，尚未证实饱足停食与再次补给。
+- [旧 30 小时](results/audit/survival-phase15/normal-30/)已飞行并复飞，纯水摄入仍为 0。旧版 [12 小时 F1](results/audit/survival-phase15/f1-43200/record.json)仍没有吃喝。二者只是分段证据。
+- [AE 14 秒相遇](results/audit/phase15ae_long.json)有感觉活动，交配未通过。AF 撤刺激消退失败。最终同一只果蝇的长测与同一谱系仍未验收。
+
 # Phase 15Z–AC · 营养恢复、停食和复飞
 
 - [x] 843ce1e 在同一个连续试验中有纯水和食物吞入、体内补给、完整的来源记录及累计 360 秒的独处求偶监测。没有利用求偶口器的活动。[180 秒](results/audit/survival-phase15/z-180s/run_0.05h.json)与[360 秒](results/audit/survival-phase15/z-360s/run_0.1h.json)。

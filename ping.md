@@ -1,3 +1,11 @@
+# 15AC–AF · 多只果蝇共用局部感觉回路，口器反应仍有缺口
+
+1. **神经自主性部分通过。** AE 8c32ee2 的单蝇和同伴都从同一套 1,585 个局部感觉细胞接收输入。各只果蝇独立更新。[自由接触](results/audit/phase15ae_long.json)有真实脉冲，持续追逐和交配尚未通过。[糖滴对照](results/audit/phase15z_factorDrop.json)发现，加入沉默的上游也会削弱已有输入。保留新电流而单独撤掉这部分静态负荷后，1.3 秒内摄入 4.88 nL。AF 的新回返在撤掉糖、水 350 ms 后仍兴奋，未通过。
+2. **连续生活未通过。** AC 606c082 在[同体六分钟](results/audit/survival-phase15/ac-360s/)内自主饮水和取食，持续过量。旧 524c0f7 [30 小时](results/audit/survival-phase15/normal-30/)已吃、已复飞，纯水仍为 0。旧恢复方式有[阴影刺激后才出现的错误](results/audit/survival-phase15/branches/shadow-7200010.json)。不并表。
+3. **谱系未通过。** 旧分段 [F1 到 12 小时](results/audit/survival-phase15/f1-43200/record.json)，尚无摄入。AE 未受精的雌雄 14 秒内没有交配，较长试验正在独立运行。
+4. **观察室部分通过。** [本机局部试验页](http://127.0.0.1:8867/local.html?scene=life)可启动。实际 [Worker](results/audit/phase15ae_worker.json) 启动 60 个场景，无整脑文件请求。池水摄入不足，半微升糖滴的伸喙和摄入均未通过。[浏览器](results/audit/phase15ae_browser.json)验证逐帧、读数及启动。公开主入口保留原版。
+5. **复现部分通过。** 有[两进程触碰恢复](results/audit/phase15ae_resume.json)及[机制检验计划](audit/ORAL_TRANSFER.md)。AF a66738e 仅为实验分支的阶段提交。完整同版长测和冻结后独立留出均欠缺。
+
 # Phase 15Z–AC · 同一个体喝水、进食和过量取食的原因
 
 1. **神经自主性部分通过。** [Z 同一生活场景](results/audit/survival-phase15/z-360s/run_0.1h.json)第 1.77 秒吞纯水，第 121.04 秒吞食物，36,000 步无独处求偶放电，液面转移均有口器接触。[第 180 秒切断足糖味觉](results/audit/phase15z_loaded.json)后 260 ms 停止从食物盘取液。只切唇瓣味觉仍能吃。AB 接入真实负反馈，但[意外削弱了饮水](results/audit/phase15ab_access.json)。606c082 继续检验静默细胞是否应改变原有输入强度。

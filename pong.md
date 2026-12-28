@@ -1,3 +1,10 @@
+# 15AF 接手点 · 2026-12-28 上海时间约 23 时 21 分
+
+继续执行下文“1.0 的五项验收终点”。先读 ping.md 顶部和 audit/ORAL_TRANSFER.md。用户要求保留真实接触数与局部回路，生理、激素及身体可建模，禁用公式替果蝇做决策。全脑重建不属于任务。所有场景已能独立于全图运行。保留用户已有的观察室、senses、swap 和无关结果。用明确路径提交并推送自己的改动。
+
+- AE 8c32ee2 是可看的局部版。http://127.0.0.1:8867/local.html?scene=life 对应 /home/research/NNN/phase15/ui/life/local.html。AF a66738e 的回返在撤刺激后持续兴奋，不能发布。下一步统一处理新增 PRW075、味觉反馈及 DNge173/174 回返在原有接收者上的静态负荷和实际电流，保留所有真实边，按标本的接收者传入数定标。保留原来完全静默、仅改电流、仅改负荷及撤刺激实验，复测滴液、水池、连续饮食、同伴和成品。若弱糖迟迟不衰减，分开检验活动依赖的传递衰减。独立查明追逐、接合和后代进食的缺失环节。
+- P=/home/research/NNN/phase15。先只读查看 tmux ls、free -m、df -h .、P/logs/{normal,child,noFood,noWater}.log、P/test15{ae,z,t,v,p}/status 和 normal.log。保存 Z 的 factorWater 和 18000 步逐帧结果、AE 的 eqOrchard/eqRivals/eqContact、long180、独处各里程碑，核对 P/work/{save_audit,packMilestones,keep}.py。不要在正在跑的冻结目录改文件。524c0f7 正常组到 30 小时，分段 F1 到 12 小时，存档随各自的进度保存。后台会继续运行。另查 P/work/{access,history,runPair} 和 test15af/check.sh。分批运行，保留内存，禁止把不同提交的结果合并为一次生活。
+
 # Phase 15AC 接手点 · 2026-12-28 上海时间约 22 时 06 分
 
 原验收方已亲自实施。用户刚确认不走全脑重建路线。保留已有实测感觉、神经、身体和激素模型，按局部回路和真实接触计数推进。先看 ping.md 顶部、下文“1.0 的五项验收终点”、git status、tmux ls 以及内存。目录 /home/research/NNN/Cyber-Fruitfly，P=/home/research/NNN/phase15。严禁调整用户单独在改的观察室和 senses 新文件，明确列出自己的路径分批提交并推送 origin/main。
