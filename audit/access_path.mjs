@@ -28,6 +28,8 @@ const recipientModel = process.argv.includes('--recipient-factorial')
 if (recipientModel) assert.ok(g.recipientLoads && !stateModel)
 const restraintModel = process.argv.includes('--restraint-factorial')
 if (restraintModel) assert.ok(g.dsog && !recipientModel && !stateModel)
+const pressureModel = process.argv.includes('--pressure-factorial')
+if (pressureModel) assert.ok(g.dsog && !recipientModel && !restraintModel && !stateModel)
 const registered = g.recipientLoads
 const added = stateModel ? JSON.parse(readFileSync(resolve(repo, 'thirst_circuit/state_relays.json'))) : null
 // Change anatomical estimates only in this isolated reader. Check the
@@ -135,6 +137,7 @@ const fields = [
   'asp',
   'flight',
   ...(g.dsog ? ['maleCompression','swallow'] : []),
+  ...(pressureModel ? ['pharynx','relayInput','compressionD','compressionV'] : []),
   ...layers,
 ]
 report.columns = ['ms', ...fields]
@@ -221,6 +224,13 @@ const compare = (name, cut = {}, originalLoad = false, fixedFeedbackLoad = false
       if (g.dsog) {
         p.maleCompression = a.oral.compression
         p.swallow = a.brain.feeding.swallow
+        if (pressureModel) {
+          p.pharynx = max(...a.oral.pharynx)
+          p.relayInput = ix.GNG014.reduce((s,i) => s+c.restraintSensory[i],0)
+          const [d1,d2,v1,d3,v2] = a.oral.empty
+          p.compressionD = (d1+d2+d3)/3
+          p.compressionV = (v1+v2)/2
+        }
       }
       if (draw > 0 && (!mouth?.valve || mouth.index < 0)) r.dry++
       for (const k of layers) p[k] = read(c, k)
@@ -263,7 +273,22 @@ const compare = (name, cut = {}, originalLoad = false, fixedFeedbackLoad = false
   global.gc?.()
 }
 compare('intact')
-if (restraintModel) {
+if (pressureModel) {
+  report.factorial =
+    'Cut only the measured increments on the two-hop pathway. The same male pharyngeal cells still contact motor neurons directly. Compare their pre- and postsynaptic rates, muscle drive and intake.'
+  for (const [name, cut] of Object.entries({
+    dsog: {DSOG1: true}, pressure: {noRestraintPharynx:true}, bristles:{noRestraintBristle:true},
+    prior: {noRestraintSense:true}, compression: {restraintCompression:true},
+    GNG014: {GNG014:true}, pairedCut: {DSOG1:true,noRestraintPharynx:true},
+    directAndCollateral: {aPhM:true},
+  })) compare(name,cut)
+  compare('reconnect')
+  const v = report.trials
+  report.checks.pressure = v.intact.peak.pharynx > 0 && v.intact.peak.relayInput > 0
+  report.checks.separate = v.pressure.peak.pharynx > 0 && v.prior.peak.relayInput === 0 &&
+    v.directAndCollateral.peak.pharynx === 0 && v.GNG014.peak.GNG014 === 0
+  report.checks.unchanged = g.edgeW.every((x,i)=>x===oldWeights[i]) && g.inSum.every((v,i)=>v===initial[i])
+} else if (restraintModel) {
   report.factorial =
     'Matched intake and motor outputs after cell cuts, removing just tonic input or disconnecting the predicted two-hop branches. MN11 raw male compression and motor output are distinct.'
   for (const [name, cut] of Object.entries({

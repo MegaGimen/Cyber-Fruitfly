@@ -1,4 +1,4 @@
-import { addRestraint, registerRestraint, restraintBase, restraintEnd, dsogTone, extensionInput, compressionInput, publishRestraint } from './restraint.mjs'
+import { addRestraint, registerRestraint, restraintBase, restraintEnd, dsogTone, extensionInput, compressionInput, publishRestraint, sampleOralOrgan } from './restraint.mjs'
 import { registerRecipients, recipientDrive } from './recipient_loads.mjs'
 import { addReciprocalRelays, registerReturns, newReturnSignals, sampleReturnInputs, returnBase, returnEnd } from './oral_returns.mjs'
 import { bindRetina, unbindRetina } from './social_vision.mjs'
@@ -551,6 +551,7 @@ export class UnifiedLocalCircuit {
     this.gustation = tasteState()
     this.oralReturns = newReturnSignals(this.g.n)
     this.restraintInput = new Float64Array(this.g.n)
+    this.restraintSensory = new Float64Array(this.g.n)
     this.blueContact = new Float64Array(2)
     this.bluebell = 0
 
@@ -1008,6 +1009,7 @@ export class UnifiedLocalCircuit {
     const alphaGng458Off = 1 - exp(-dtSub / 0.120)
 
     sampleReturnInputs(this, a, cut, cutBodySet)
+    sampleOralOrgan(this, s.oral, cut, cutBodySet)
     const tone = cut.silentDSOG ? 0 : dsogTone
     const isCutNode = (i, nd, isMainState) => {
       const t = nd.type
@@ -1235,7 +1237,7 @@ export class UnifiedLocalCircuit {
           continue
         }
         const denom = currentLoad(g,i,stateArr,useFastCSR)
-        let cur = this.moistureInput[i]
+        let cur = this.moistureInput[i] + this.restraintSensory[i]
         if (denom) {
           const skipVisDirect = Boolean(cut.noDirect && nd.type === 'DNa02')
           const skipVisRelay = Boolean(cut.noRelay && nd.type === 'DNa02')

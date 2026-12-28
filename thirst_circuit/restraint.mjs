@@ -97,3 +97,30 @@ export function publishRestraint(c, a, cut) {
   const x = a?.thirstCandidate?.court?.display
   if (x) for (const [slot, i] of restraintDisplay) x.legRelay[slot] = cut.legRelay ? 0 : c.v[i]
 }
+
+// Both endpoints are already registered. Sample the same male receptor
+// activity that directly reaches oral.empty. No second receptor dynamics.
+const organRows = []
+const touched = new Set()
+for (const [group, links] of Object.entries(db.organ)) {
+  for (const [slot, id, post, n, sign] of links) {
+    const src = oral.groups[group][slot], [body, type] = oral.cells[src]
+    if (id !== body || full.get(post) == null || n <= 0 || sign !== 1)
+      throw Error('Unknown male mechanosensory projection')
+    touched.add(post)
+    organRows.push({ group, slot, id, post, w: sign * n, type })
+  }
+}
+export function sampleOralOrgan(c, organ, cut, ids) {
+  const q = c.restraintSensory
+  for (const i of touched) q[i] = 0
+  if (cut.noRestraintSense || !organ) return
+  for (let k = 0; k < organRows.length; k++) {
+    const row = organRows[k]
+    if (row.group === 'pharynx' ? (cut.noRestraintPharynx || cut.aPhM)
+      : (cut.noRestraintBristle || cut.labellarTouch)) continue
+    if (cut[row.type] || ids?.has(row.id)) continue
+    const activity = organ[row.group]?.[row.slot]
+    if (activity) q[row.post] += activity * row.w
+  }
+}

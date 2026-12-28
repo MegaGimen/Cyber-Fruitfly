@@ -127,7 +127,19 @@ def build(path):
                 hinge.append([loc[i], loc[j], w])
             if i in relays and j in empty:
                 pump.append([loc[i], empty.index(j), w])
-    return {"source": "MaleCNS v1", "threshold": limit, "base": base, "nodes": nodes,
+    # Male contact and pharyngeal mechanoreceptors already owned by
+    # OralFeedback. No new sensory proxy, no transfer of female IDs.
+    oral = read("motor/oral")
+    organ = {}
+    for key in ["bristle", "pharynx"]:
+        table = []
+        for slot, i in enumerate(oral["groups"][key]):
+            assert i not in loc and oral["cells"][str(i)][0] == body[i]
+            for j, n_contacts in links(i):
+                if j in (dsog | relays):
+                    table.append([slot, body[i], loc[j], n_contacts, float(sign[i])])
+        organ[key] = table
+    return {"source": "MaleCNS v1", "organ": organ, "threshold": limit, "base": base, "nodes": nodes,
             "dsog": [loc[i] for i in sorted(dsog)],
             "byTarget": {k: [loc[i] for i in sorted(v)] for k, v in paths.items()},
             "shared": shared, "edges": edges, "toExtension": hinge, "toCompression": pump,
