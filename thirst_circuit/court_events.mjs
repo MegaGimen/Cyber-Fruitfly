@@ -1,3 +1,4 @@
+import {pairedOutputs} from './plp_pair.mjs'
 // Deliver actual spikes to the two DNa12 (aSP22) membranes. A cell is
 // owned by exactly one of the central and frontally biased visual banks.
 // The anatomy is the same as in court_projection and frontal_vision.
@@ -65,7 +66,11 @@ export function deliver(z, court, cut) {
     z.count[j]=z.front[j]=z.middle[j]=0
   }
   if(!cut.courtTo_engage) {
-    if(!cut.cutTimedMiddle) send(z,court.convergence?.spikes,relays,'middle')
+    if(!cut.cutTimedMiddle) {
+      send(z,court.convergence?.spikes,relays,'middle')
+      const paired=court.convergence?.plp
+      if(paired?.enabled&&!cut.noPairedOutput)send(z,paired.spikes,pairedOutputs,'middle')
+    }
     if(!cut.frontalOutputs && !cut.cutTimedFront) send(z,court.front?.spikes,visual,'front')
   }
   for(let j=0;j<2;j++) {

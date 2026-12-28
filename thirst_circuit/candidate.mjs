@@ -1,3 +1,4 @@
+import {lplcDots} from './lplc4.mjs'
 import { attachCavity, pumpLiquid } from './cibarium.mjs'
 import { bindSulfakinin, stepSulfakinin, validateSulfakinin, peptideDots } from './sulfakinin.mjs'
 import { addRestraint, registerRestraint, restraintBase, restraintEnd, dsogTone, extensionInput, compressionInput, publishRestraint, sampleOralOrgan } from './restraint.mjs'
@@ -2095,6 +2096,7 @@ export class CandidateObservation extends BaseObservation {
         maintenanceDots(a,addCell)
         courtDots(a,addCell)
         landingDots(a,addCell)
+        if (!this.w.cut.legacyLPLC4)lplcDots(a,addCell)
         flightDots(a,addCell)
         f.flightCells=flightReadout(a)
         f.oralCells=oralReadout(a)

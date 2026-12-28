@@ -27,7 +27,11 @@ parser.add_argument("--table", type=Path, required=True)
 parser.add_argument("--prepare", type=Path)
 parser.add_argument("--finish", type=Path)
 parser.add_argument("--check", action="store_true")
+parser.add_argument("--lplc4", action="store_true", help="Use the same eye and layers for the 97 registered LPLC4 neurons")
 args = parser.parse_args()
+if args.lplc4:
+    names = {"LPLC4"}
+stem = "lplc4" if args.lplc4 else "frontal"
 assert sys.byteorder == "little"
 sha = hashlib.sha256(args.table.read_bytes()).hexdigest()
 assert sha == "18866e63f142a780bbab7af3166cc647f660ba04b310d07662401a2becaaa875"
@@ -195,9 +199,12 @@ def reduce(folder):
             "TmY21",
             round(sum(m["fractionTmY21"] for m in rows) / len(rows), 4),
         )
+    if args.lplc4:
+        assert len(report) == 97
+        assert all(m["type"] == "LPLC4" for m in report)
     for path, d in [
-        (root / "thirst_circuit/frontal_fields.json", {"sha256": sha, "eyes": eyes}),
-        (root / "audit/frontal_registry.json", report),
+        (root / f"thirst_circuit/{stem}_fields.json", {"sha256": sha, "eyes": eyes}),
+        (root / f"audit/{stem}_registry.json", report),
     ]:
         txt = json.dumps(d, separators=(",", ":"), allow_nan=False) + "\n"
         if args.check:

@@ -1,3 +1,6 @@
+import { plpState, beginPair, plpInput, integratePair, publishPair } from './plp_pair.mjs'
+import plpTable from './plp_pair.json' with {type:'json'}
+const launchCell=plpTable.sites[0][0]
 import { addFrontal } from './frontal_vision.mjs'
 import { makeBank, integrateRelease, filterReleases } from './release_bank.mjs'
 import motorData from './engagement.json' with { type: 'json' }
@@ -40,6 +43,7 @@ export function attachConvergence(t) {
   const z = t.court
   z.convergence ??= {
     spikes: makeBank(groups.middle.length),
+    plp: plpState(),
     membrane: vec('middle'),
     u: vec('middle'),
     mapped: blank(remap),
@@ -84,6 +88,7 @@ export function converge(a, cut, ids) {
   const d = a.thirstCandidate.court.convergence
   const u = d.u.fill(0),
     v = d.membrane
+  beginPair(d,cut)
   addFrontal(a.thirstCandidate.court.front, 'middle', u)
   for (const k of pre) {
     if (!P[k + '>middle'] || cut['courtFrom_' + k]) continue
@@ -97,8 +102,11 @@ export function converge(a, cut, ids) {
     if (x?.length !== groups[k].length) throw Error('Misregistered input ' + k)
     // The sign of new glutamatergic contacts is not established. Retain
     // the prediction, and provide a separate terminal-sign intervention.
-    P[k + '>middle'](x, u, k === 'vab' && cut.vabPositiveIN ? -1 : 1)
+    const sign=k === 'vab' && cut.vabPositiveIN ? -1 : 1
+    P[k + '>middle'](x, u, sign)
+    plpInput(d.plp,k,x,sign)
   }
+  integratePair(a,d,cut,ids)
   for (let i = 0; i < v.length; i++) {
     const cell = catalog.middle[i]
     const off = cut.courtRelays || ids?.has(cell[0]) || cut[cell[1]]
@@ -115,6 +123,7 @@ export function converge(a, cut, ids) {
     const dest = d.output[k].fill(0)
     if (cut['courtTo_' + k]) continue
     P['middle>' + k](v, dest)
+    if(k==='engage')publishPair(d.plp,dest,cut)
     addFrontal(a.thirstCandidate.court.front, k, dest)
   }
   d.steps++
@@ -126,6 +135,7 @@ export function convergenceCurrent(key, i, current) {
   return current[i] / denom[key][i]
 }
 export function projectionDots(z, emit) {
+  if(z.convergence.plp.enabled && z.convergence.plp.rate>.02)emit(launchCell,z.convergence.plp.rate,false,false)
   const v = z.convergence.membrane
   for (let j = 0; j < v.length; j++) if (v[j] > 0.02) emit(groups.middle[j], v[j], false, false)
 }

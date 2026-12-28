@@ -1,3 +1,4 @@
+import {plpLaunch} from './plp_pair.mjs'
 import { settleSulfakinin } from './sulfakinin.mjs'
 import { chargeOwner, returnTouch } from './oral_returns.mjs'
 import { addFrontal } from './frontal_vision.mjs'
@@ -168,6 +169,7 @@ export function launchStep(a, s, cut) {
   if(!z)femaleAfferents(a,u,cut)
   shareDirection(a,q,u,cut,blocked)
   for (const k of z?.display ? freeMale : z ? free : freeFemale) {
+    if(k===plpLaunch && z?.convergence?.plp?.enabled)continue
     v[k] = disabled(k, cut, blocked) ? 0 : v[k] + 0.33 * (pos(u[k]) - v[k])
   }
   // Postsynaptic potentials in the 37 OA neurons. The shared fluctuations

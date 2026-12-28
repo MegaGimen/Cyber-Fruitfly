@@ -27,6 +27,12 @@ const meta={scene:sceneName,ticks:n,gitHead:git('rev-parse','HEAD'),gitDirty:!cl
   events:[],error:{voltage:0,current:0,packet:0,decomposition:0},frames:0}
 assert.ok(!meta.gitDirty)
 const edges=[]
+const side=z.convergence.plp
+if(side){
+ const pair=graph('plp_pair')
+ for(const [dest,weight] of pair.output[0].entries())
+  edges.push({dest,slot:0,weight,contacts:weight,body:pair.sites[0][1],type:'PLP092',group:'paired'})
+}
 const x=central.edges['middle>engage']
 for(let j=0;j<x.length;j+=3){
   const [dest,slot,contacts]=x.slice(j,j+3)
@@ -84,7 +90,7 @@ for(let tick=0;tick<n;tick++){
    history[j]=history[j].filter(q=>q.when>=origin-6000)
  }
  for(let j=0;j<edges.length;j++){
-   const p=edges[j],src=p.group==='frontal'?z.front.spikes:z.convergence.spikes
+   const p=edges[j],src=p.group==='frontal'?z.front.spikes:p.group==='paired'?side.spikes:z.convergence.spikes
    for(let h=0;h<src.count[p.slot];h++){
      const t=src.time[p.slot*5+h]+18
      next[p.dest][t]+=p.weight

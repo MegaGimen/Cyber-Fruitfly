@@ -57,7 +57,7 @@ function build(mask) {
   return matrix
 }
 const lamina = () => ({ v: vec(N), y: vec(N) })
-export function frontalState() {
+export function newLaminaState() {
   return {
     fast: lamina(),
     slow: lamina(),
@@ -65,6 +65,11 @@ export function frontalState() {
     older: vec(N),
     delay: vec(N),
     axons: mcols.map(vec),
+  }
+}
+export function frontalState() {
+  return {
+    ...newLaminaState(),
     transfer: vec(graph.inputs.length),
     local: vec(n),
     current: vec(n),
@@ -93,7 +98,7 @@ function updateLamina(channel, stim, tv, ty, w, g, dark, bright) {
 const facet = fields.eyes.map((eye) =>
   eye.sources.map(([id, type, i]) => ({ id, type, i, fast: type === 'L1' })),
 )
-export function readColumns(q, pixels, background, ready, cut = {}, ids = null) {
+export function readLamina(q, pixels, background, ready, cut = {}, ids = null) {
   if (pixels.length !== N || background.length !== N) throw Error('Column count mismatch')
   // Register the same causal contrast reference used by the original
   // optic motion cells, sampled before the reference itself is advanced.
@@ -105,17 +110,22 @@ export function readColumns(q, pixels, background, ready, cut = {}, ids = null) 
   }
   updateLamina(q.fast, q.delay, 0.0127, 0.165, 8, 0.0277, 0.6379487052, 1.3620512948)
   updateLamina(q.slow, q.delay, 0.0131, 0.561, 12.7, 0.169, 0.7504794731, 1.2495205269)
-  const pathMask = (cut.Dm3 ? 1 : 0) | (cut.TmY21 ? 2 : 0)
-  const matrix = masks.get(pathMask) ?? build(pathMask)
-  let slot = 0
   for (let h = 0; h < 2; h++) {
-    const cols = facet[h],
-      src = q.axons[h],
-      weights = matrix[h]
+    const cols=facet[h], src=q.axons[h]
     for (let i = 0; i < cols.length; i++) {
       const r = cols[i]
       src[i] = off || cut[r.type] || ids?.has(r.id) ? 0 : (r.fast ? q.fast : q.slow).v[r.i]
     }
+  }
+}
+export function readColumns(q, pixels, background, ready, cut = {}, ids = null) {
+  readLamina(q,pixels,background,ready,cut,ids)
+  const pathMask = (cut.Dm3 ? 1 : 0) | (cut.TmY21 ? 2 : 0)
+  const matrix = masks.get(pathMask) ?? build(pathMask)
+  let slot = 0
+  for (let h = 0; h < 2; h++) {
+    const src = q.axons[h],
+      weights = matrix[h]
     let pos = 0
     for (const t of fields.eyes[h].targets) {
       const aff = graph.inputs[slot]
