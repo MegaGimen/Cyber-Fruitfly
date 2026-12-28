@@ -1,3 +1,4 @@
+import { restraintCompete } from './restraint.mjs'
 // Head and notum grooming in the same MaleCNS preparation. The tactile
 // populations and leg pools live on a.clean. Do not instantiate another copy.
 import { readSweep } from './segmental.mjs'
@@ -63,6 +64,7 @@ function fresh() {
 function advance(name, x, current, alpha, ids, cut, off = false, bias = 0, signed = false) {
   const idx = groups[name]
   for (let j = 0; j < x.length; j++) {
+    if (name === 'compete' && restraintCompete.has(j)) continue
     if (name === 'central' && shared.has(j)) continue
     if (name === 'vpre' && sharedFlightCell(j)) continue
     const nd = cells[idx[j]]
@@ -128,7 +130,7 @@ function head(clean, s, c, m, cut, ids) {
   // The shared leg motor pool integrates these synaptic currents once.
 
 }
-function notum(clean, s, m, cut, ids) {
+function notum(clean, s, c, m, cut, ids) {
   const g = clean.care,
     n = clean.back,
     b = n.buf
@@ -147,6 +149,10 @@ function notum(clean, s, m, cut, ids) {
   E['adn>compete'](m.adn, m.sum.compete.fill(0), 1 / 73)
   E['sweep>compete'](m.sweep, m.sum.compete, 1 / 73)
   E['brk>compete'](m.brk, m.sum.compete, 1 / 73)
+  for (const [slot, i] of restraintCompete) {
+    c.restraintInput[i] = cut.crossGroom ? 0 : m.sum.compete[slot]
+    m.compete[slot] = cut.crossGroom || cut.DSOG1 || cut.DNg98 || ids?.has(c.g.nodes[i].bodyId) ? 0 : c.v[i]
+  }
   advance('compete', m.compete, m.sum.compete, 0.37, ids, cut, cut.crossGroom)
   B['notum>mgt'](n.notum, b.mgt.fill(0), 1 / 90)
   B['inh>mgt'](n.inh, b.mgt, 1 / 25)
@@ -207,6 +213,7 @@ export function attachMaintenance(a, c) {
   g.buf.inter = m.sum.vint
   clean.sense = (s, cut, dt) => {
     const ids = cut.bodyIds instanceof Set ? cut.bodyIds : cut.bodyIds ? new Set(cut.bodyIds) : null
+    for (const [, i] of restraintCompete) c.restraintInput[i] = 0
     if (!clean.active) {
       // The segmental cells and their synapses persist on a clean cuticle.
       support(clean, m, cut, ids, c)
@@ -233,7 +240,7 @@ export function attachMaintenance(a, c) {
     s.bristleSensitivity = clean.sensitivity
     s.dust = clean.head * clean.sensitivity[0]
     head(clean, s, c, m, cut, ids)
-    notum(clean, s, m, cut, ids)
+    notum(clean, s, c, m, cut, ids)
     support(clean, m, cut, ids, c)
     // Aggregate for observation only. The anterior and posterior effectors below
     // never read this scalar, the food signal, or the current goal.

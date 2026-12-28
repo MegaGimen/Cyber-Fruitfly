@@ -26,6 +26,8 @@ const oldWeights = g.edgeW.slice()
 const stateModel = process.argv.includes('--relay-factorial')
 const recipientModel = process.argv.includes('--recipient-factorial')
 if (recipientModel) assert.ok(g.recipientLoads && !stateModel)
+const restraintModel = process.argv.includes('--restraint-factorial')
+if (restraintModel) assert.ok(g.dsog && !recipientModel && !stateModel)
 const registered = g.recipientLoads
 const added = stateModel ? JSON.parse(readFileSync(resolve(repo, 'thirst_circuit/state_relays.json'))) : null
 // Change anatomical estimates only in this isolated reader. Check the
@@ -99,6 +101,7 @@ const layers = [
   'DNg60',
   'GNG458',
 ]
+if (g.dsog) layers.push('DNg70','DNg98','GNG117','GNG014','GNG234','GNG292','DNge059','DNg74_a','GNG281','GNG134')
 const ix = Object.fromEntries(layers.map((k) => [k, Array.from(g.byType.get(k) ?? [])]))
 const serial = () => {
   writeFileSync(out + '.new', JSON.stringify(report, null, 2) + '\n')
@@ -131,6 +134,7 @@ const fields = [
   'foodNL',
   'asp',
   'flight',
+  ...(g.dsog ? ['maleCompression','swallow'] : []),
   ...layers,
 ]
 report.columns = ['ms', ...fields]
@@ -214,6 +218,10 @@ const compare = (name, cut = {}, originalLoad = false, fixedFeedbackLoad = false
         asp: max(...c.aspDrive),
         flight: a.thorax.air.total,
       }
+      if (g.dsog) {
+        p.maleCompression = a.oral.compression
+        p.swallow = a.brain.feeding.swallow
+      }
       if (draw > 0 && (!mouth?.valve || mouth.index < 0)) r.dry++
       for (const k of layers) p[k] = read(c, k)
       for (const k of fields) {
@@ -255,7 +263,21 @@ const compare = (name, cut = {}, originalLoad = false, fixedFeedbackLoad = false
   global.gc?.()
 }
 compare('intact')
-if (recipientModel) {
+if (restraintModel) {
+  report.factorial =
+    'Matched intake and motor outputs after cell cuts, removing just tonic input or disconnecting the predicted two-hop branches. MN11 raw male compression and motor output are distinct.'
+  for (const [name, cut] of Object.entries({
+    dsog: {DSOG1: true}, pair70: {DNg70: true}, pair98: {DNg98: true},
+    basal: {silentDSOG: true}, relays: {restraintRelays: true},
+    extension: {restraintExtension: true}, empty: {restraintCompression: true},
+    both: {restraintExtension: true, restraintCompression: true},
+  })) compare(name, cut)
+  compare('reconnect')
+  report.checks.unchanged =
+    g.edgeW.every((x, i) => x === oldWeights[i]) && g.inSum.every((v,i) => v === initial[i])
+  report.checks.tonicPresent = report.trials.intact.peak.DNg70 > 0 && report.trials.intact.peak.DNg98 > 0
+  report.checks.dsogSilent = report.trials.dsog.peak.DNg70 === 0 && report.trials.dsog.peak.DNg98 === 0
+} else if (recipientModel) {
   report.factorial =
     'One control removes the central state/feedback/reciprocal input currents, inhibiting sensory feedback too. The other controls are scale models, not biological lesions. Reconnect repeats the intact model.'
   compare('noAddedInput', { tasteFeedbackCells: true, noOralReturn: true }, false, false, null, 'silent')

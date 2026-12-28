@@ -3,7 +3,7 @@ import test from 'node:test'
 import { CandidateRoom, UnifiedLocalCircuit, UNIFIED_G as g } from '../thirst_circuit/candidate.mjs'
 import table from '../thirst_circuit/oral_returns.json' with { type: 'json' }
 import { prepare } from '../integrated/room_catalog.mjs'
-import { chargeOwner, sampleReturnInputs, returnedDrive, returnBase } from '../thirst_circuit/oral_returns.mjs'
+import { chargeOwner, sampleReturnInputs, returnedDrive, returnBase, returnEnd } from '../thirst_circuit/oral_returns.mjs'
 
 test('Every reciprocal contact is either in the incoming matrix or in the returning conductance, once', () => {
   assert.equal(table.nodes.length + table.registeredElsewhere.length, 24)
@@ -20,7 +20,8 @@ test('Every reciprocal contact is either in the incoming matrix or in the return
     const row = (b >= returnBase ? direct : distal)[0]
     assert.equal(row[1], w * g.nodes[a].sign)
   }
-  for (let i = returnBase; i < g.n; i++) {
+  assert.equal(returnEnd - returnBase, table.nodes.length)
+  for (let i = returnBase; i < returnEnd; i++) {
     assert.equal(g.dendriticLoad[i], den.get(i))
     assert.ok(g.inSum[i] <= den.get(i))
     const outgoing = table.edges.reduce((s, [a, b, w]) => s + (a === i && table.targets.includes(b) ? w : 0), 0)

@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { UNIFIED_G as g, UnifiedLocalCircuit } from '../thirst_circuit/candidate.mjs'
+import { UNIFIED_G as g } from '../thirst_circuit/candidate.mjs'
 import {
   advanceTerminals, newCholinergicState, recurrentPartners, terminalView, restoreView,
   transfer, fastChannel, slowChannel, evokedChannel,
@@ -52,7 +52,11 @@ test('A coincident refill and conductance pole stays finite and agrees with inde
 })
 test('Every reciprocal branch is restricted to its receiver. No change at feedforward axons or in the paired reference', () => {
   const peers = recurrentPartners(g)
-  const a = new UnifiedLocalCircuit(), b = new UnifiedLocalCircuit()
+  // The rejected AH model remains independently testable after removal
+  // from the live chamber.
+  const prep = () => ({ v: new Float64Array(g.n), vMean: new Float64Array(g.n),
+    oralACh: newCholinergicState(g.n), meanACh: newCholinergicState(g.n) })
+  const a = prep(), b = prep()
   assert.equal(anatomy.sites.length, 60)
   assert.equal(anatomy.pairs.length, 121)
   assert.equal(anatomy.pairs.reduce((sum, [, , n, m]) => sum + n + m, 0), 7898)

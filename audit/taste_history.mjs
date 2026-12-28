@@ -62,6 +62,7 @@ const r = {
   checks: {},
   analysis: {},
 }
+if (g.dsog) r.fields.push('DNg70','DNg98','GNG117','GNG014','GNG234','GNG292','DNg74_a','GNG281','GNG134','DNge059')
 const cells = r.fields.map((k) => Array.from(g.byType.get(k) ?? []))
 const inputs = cells.slice(0, 5).flat()
 const map = (n) => g.nodes[n]
@@ -206,7 +207,17 @@ if (g.returnRows) {
     finalRestore: {},
   })
 }
-const terminalModel = existsSync(resolve(repo, 'thirst_circuit/oral_ach.json'))
+if (g.dsog) {
+  Object.assign(plan, {
+    noDSOG: { cut: { DSOG1: true } },
+    noDSOGWet: { surface: 'water', ms: 1100, cut: { DSOG1: true } },
+    noRestingInput: { cut: { silentDSOG: true } },
+    noRelays: { cut: { restraintRelays: true } },
+    noExtensionBranch: { cut: { restraintExtension: true } },
+    dsogRestore: {},
+  })
+}
+const terminalModel = Boolean(new UnifiedLocalCircuit().oralACh)
 if (terminalModel) {
   r.kinetics = 'Compare matched central ACh kinetics with availability held at one, with the slower nerve-stimulation recovery model, or without either kinetic component. All cells and sensory adaptation retained.'
   Object.assign(plan, {
@@ -221,6 +232,14 @@ if (terminalModel) {
 }
 for (const [key, cond] of Object.entries(plan)) trial(key, cond)
 const v = r.trials
+if (g.dsog) {
+  r.checks.dsogBaseline = v.dry.steady.DNg70 > 0 && v.dry.steady.DNg98 > 0
+  r.checks.dsogOff = [v.noDSOG,v.noDSOGWet].every(t => !t.peak.DNg70 && !t.peak.DNg98)
+  r.checks.dsogRecovery = v.dsogRestore.digest === v.history.digest
+  r.analysis.dsogChanges = Object.fromEntries(['history','water'].map((k,i) => [k,
+    Object.fromEntries(r.fields.map(key => [key, v[i ? 'noDSOGWet' : 'noDSOG'].steady[key] - v[k].steady[key]]))
+  ]))
+}
 if (terminalModel) {
   r.checks.releaseRestore = v.kineticsRestore.digest === v.history.digest
   r.checks.releaseMatched = [v.noDepletion, v.previous, v.evoked].every(

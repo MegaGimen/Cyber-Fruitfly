@@ -22,10 +22,17 @@ function close(a, b) {
 
 test('All new postsynaptic scales use the matching body, exclude peripheral terminals and avoid duplicate shunts', () => {
   assert.equal(counts.receiver.length, 155)
-  assert.equal(rows.length, 150)
+  // Both DNg70 cells have acquired their measured complete input as
+  // part of the tonic DSOG1 recording set. All original bodies remain.
+  const converted = counts.receiver.filter(([i]) => g.dsog[i])
+  assert.deepEqual(converted.map(([, id]) => id), [10967, 11131])
+  assert.ok(converted.every(([i, , count]) => g.dendriticLoad[i] === count))
+  assert.equal(rows.length + converted.length, 150)
   assert.equal(g.recipientLoads.filter(Boolean).length, rows.length)
-  assert.equal(g.recipientLoads.filter((r) => r?.inhibitoryBase).length, 108)
-  assert.equal(g.recipientLoads.filter((r) => r?.rows.length).length, 97)
+  const inhibitoryFull = converted.filter(([i]) => feedback.edges.some(([j, k]) => i === k && j >= feedback.base))
+  assert.equal(g.recipientLoads.filter((r) => r?.inhibitoryBase).length + inhibitoryFull.length, 108)
+  const stateFull = converted.filter(([i]) => state.edges.some(([, k]) => i === k))
+  assert.equal(g.recipientLoads.filter((r) => r?.rows.length).length + stateFull.length, 97)
   assert.equal(added.size, 483)
   for (const [i, id, n] of counts.receiver) {
     assert.equal(g.nodes[i].bodyId, id)

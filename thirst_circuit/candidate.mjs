@@ -1,4 +1,4 @@
-import { recurrentPartners, newCholinergicState, advanceTerminals, terminalView, restoreView } from './oral_ach.mjs'
+import { addRestraint, registerRestraint, restraintBase, restraintEnd, dsogTone, extensionInput, compressionInput, publishRestraint } from './restraint.mjs'
 import { registerRecipients, recipientDrive } from './recipient_loads.mjs'
 import { addReciprocalRelays, registerReturns, newReturnSignals, sampleReturnInputs, returnBase, returnEnd } from './oral_returns.mjs'
 import { bindRetina, unbindRetina } from './social_vision.mjs'
@@ -316,15 +316,15 @@ function oralAfferents(core) {
 }
 
 export const UNIFIED_G = buildUnifiedGraph(
-  addReciprocalRelays(addTasteFeedback(addStateRelays(addHumidityInputs(addLegTaste(oralAfferents(circuit.unified)))))),
+  addRestraint(addReciprocalRelays(addTasteFeedback(addStateRelays(addHumidityInputs(addLegTaste(oralAfferents(circuit.unified))))))),
 )
 UNIFIED_G.dendriticLoad = dendriticLoads(UNIFIED_G)
 includeStateLoads(UNIFIED_G)
 installFeedbackLoads(UNIFIED_G)
 registerReturns(UNIFIED_G)
+registerRestraint(UNIFIED_G)
 registerShunts(UNIFIED_G)
 registerRecipients(UNIFIED_G)
-const ORAL_RECIPROCAL = recurrentPartners(UNIFIED_G)
 
 // --- Exact 1-to-1 (bodyId, idx) maps for compass.json (62 shared cells) & sleep.json (71 shared cells) ---
 function mapGroupToUnified(db, groupName) {
@@ -527,7 +527,7 @@ function meanIdx(arr, idxs) {
   return s / idxs.length
 }
 
-// --- Unified single-specimen MaleCNS local circuit ---
+// --- Unified Single-Specimen MaleCNS Local Circuit ---
 export class UnifiedLocalCircuit {
   constructor() {
     this.g = UNIFIED_G
@@ -535,8 +535,6 @@ export class UnifiedLocalCircuit {
     this.next = new Float64Array(this.g.n)
     this.vMean = new Float64Array(this.g.n)
     this.nextMean = new Float64Array(this.g.n)
-    this.oralACh = newCholinergicState(this.g.n)
-    this.meanACh = newCholinergicState(this.g.n)
     this.moistureInput = new Float64Array(this.g.n)
     this.visDrive = new Float64Array(VIS_PROJ_N)
     this.frame = new Float64Array(21)
@@ -552,6 +550,7 @@ export class UnifiedLocalCircuit {
     this.adaptHumSlow = [NaN, NaN]  // slow AL/VP5 glomerular habituation (tau = 25 s)
     this.gustation = tasteState()
     this.oralReturns = newReturnSignals(this.g.n)
+    this.restraintInput = new Float64Array(this.g.n)
     this.blueContact = new Float64Array(2)
     this.bluebell = 0
 
@@ -1009,6 +1008,7 @@ export class UnifiedLocalCircuit {
     const alphaGng458Off = 1 - exp(-dtSub / 0.120)
 
     sampleReturnInputs(this, a, cut, cutBodySet)
+    const tone = cut.silentDSOG ? 0 : dsogTone
     const isCutNode = (i, nd, isMainState) => {
       const t = nd.type
       // A physical lesion must not leave its membrane in the bilateral
@@ -1029,6 +1029,8 @@ export class UnifiedLocalCircuit {
       if (i >= humidityInputBase && i < stateRelayBase && cut.humidityInputs) return true
       if (i >= stateRelayBase && i < stateRelayEnd && cut.stateRelays) return true
       if (i >= tasteFeedbackBase && i < tasteFeedbackEnd && cut.tasteFeedbackCells) return true
+      if (cut.DSOG1 && g.dsog[i]) return true
+      if (i >= restraintBase && i < restraintEnd && cut.restraintRelays && !g.dsog[i]) return true
       if (i >= returnBase && i < returnEnd && (cut.reciprocalTaste || (cut.touchIN && g.tactileRelay[i]))) return true
       if ((NODE_MOD_MASK[i] & 2) && cut[t]) return true
       if ((NODE_MOD_MASK[i] & 1) && (cut[t] || (cut.tasteBranch && nd.mods.includes('tasteBranch')))) return true
@@ -1068,7 +1070,6 @@ export class UnifiedLocalCircuit {
       tasteCurrents(this, nextArr, cut, isBlocked, isMainState)
       legCurrents(this, nextArr, cut, isBlocked, isMainState)
       terminalRelease(this, stateArr, nextArr, cut, isBlocked)
-      const terminals = advanceTerminals(isMainState ? this.oralACh : this.meanACh, stateArr, dtSub, cut)
       for (const i of this.vp4Idx) {
         const sd = sideIdx(g.nodes[i])
         if (sd >= 0) nextArr[i] = isBlocked(i) || cut.HRN_VP4 ? 0 : vp4In[sd]
@@ -1233,9 +1234,7 @@ export class UnifiedLocalCircuit {
           nextArr[i] = 0
           continue
         }
-        const partners = ORAL_RECIPROCAL[i]
-        const transmitted = terminalView(terminals, partners, stateArr)
-        const denom = currentLoad(g,i,transmitted,useFastCSR)
+        const denom = currentLoad(g,i,stateArr,useFastCSR)
         let cur = this.moistureInput[i]
         if (denom) {
           const skipVisDirect = Boolean(cut.noDirect && nd.type === 'DNa02')
@@ -1245,7 +1244,7 @@ export class UnifiedLocalCircuit {
               const sNode = srcIdx[p]
               if (skipVisDirect && (NODE_MOD_MASK[sNode] & 4)) continue
               if (skipVisRelay && (NODE_MOD_MASK[sNode] & 8)) continue
-              cur += transmitted[sNode] * edgeW[p]
+              cur += stateArr[sNode] * edgeW[p]
             }
           } else {
             const inc = incoming[i]
@@ -1253,13 +1252,13 @@ export class UnifiedLocalCircuit {
               const sNode = inc[k][0]
               if (skipVisDirect && (NODE_MOD_MASK[sNode] & 4)) continue
               if (skipVisRelay && (NODE_MOD_MASK[sNode] & 8)) continue
-              cur += transmitted[sNode] * inc[k][1]
+              cur += stateArr[sNode] * inc[k][1]
             }
           }
         }
         const current = cur+(nav?.[i]??0)+(this.displayCurrent?.[i]??0)
-        const central = recipientDrive(this,transmitted,i,current,denom,useFastCSR,cut)
-        restoreView(terminals, partners, stateArr)
+        let central = recipientDrive(this,stateArr,i,current,denom,useFastCSR,cut)
+        if (g.extensionRows[i]) central = extensionInput(g,i,stateArr,central,cut)
         const synDrive = central + (this.launchDrive?.[i]??0) + (this.aspDrive?.[i]??0) + this.oralReturns.touch[i]
 
         // Converging real MaleCNS thermal drive (TRN -> PN -> bridge -> DNa02)
@@ -1302,8 +1301,11 @@ export class UnifiedLocalCircuit {
           }
           nextArr[i] = max(0, tanh(baseDrive + compassExtra))
         } else {
-          // Quiescent oral relays & motor neurons (non-latching threshold + gain)
-          nextArr[i] = max(0, tanh((synDrive - ORAL_THR) * ORAL_GAIN + thermExtra))
+          if (g.dsog[i]) {
+            nextArr[i] = max(0, tanh(tone + synDrive * ORAL_GAIN + this.restraintInput[i]))
+          } else {
+            nextArr[i] = max(0, tanh((synDrive - ORAL_THR) * ORAL_GAIN + thermExtra + this.restraintInput[i]))
+          }
         }
       }
 
@@ -1332,6 +1334,7 @@ export class UnifiedLocalCircuit {
       propagate(vMean, nextMean, [vp4Mean, vp4Mean], [vp5Mean, vp5Mean], thermMean, lalMean, false)
     }
 
+    publishRestraint(this,a,cut)
     // 5. Read out shared descending & motor neuron activities from the ONE state vector `v`
     this.isnActivity = meanIdx(v, this.isnIdx)
     this.bitActivity = meanIdx(v, this.bitIdx)
@@ -1623,6 +1626,8 @@ export function installFlyHooks(w, a) {
     m.lab[0] = mn9 * tanh(unified.labL * 1.8) * gate
     m.lab[1] = mn9 * tanh(unified.labR * 1.8) * gate
     m.open = clip(1.4 * max(0, m.hinge * 0.5 * (m.lab[0] + m.lab[1])))
+    const blockedMN = cut.bodyIds ? (cut.bodyIds instanceof Set ? cut.bodyIds : new Set(cut.bodyIds)) : null
+    compressionInput(unified,s.oral,cut,blockedMN)
     b.feeding.update(s, m.pump, cut)
     if (opts.scrambleLegacy) {
       b.rawMN9 = 0.987654

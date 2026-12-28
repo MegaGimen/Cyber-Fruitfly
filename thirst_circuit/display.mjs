@@ -1,3 +1,4 @@
+import { restraintDisplay } from './restraint.mjs'
 // Candidate threat display. CL062 activity is not a physical attack count.
 // Sides and causal paths are fixed by the male specimen, not by the other's
 // position, identity, group size, behaviour, or distance to a resource.
@@ -105,6 +106,13 @@ export function updateDisplay(a, cut, injected = electrodes.get(a)) {
       current = x.input[k],
       norm = divisor[k]
     for (let j = 0; j < v.length; j++) {
+      if (k === 'legRelay' && restraintDisplay.has(j)) {
+        const c = a.thirstCandidate.circuit, i = restraintDisplay.get(j)
+        const off = blocked(k, j, cut, ids) || cut.restraintRelays
+        c.restraintInput[i] = off ? 0 : current[j] / norm + (injected?.[k]?.[j] ?? 0)
+        v[j] = off ? 0 : c.v[i]
+        continue
+      }
       const tonic = k === 'CRE021' ? 0.22 : 0
       const activation = current[j] / norm + (x.shared[k]?.[j] ?? 0) + (injected?.[k]?.[j] ?? 0) + tonic
       v[j] = blocked(k, j, cut, ids) ? 0 : v[j] + alpha[k] * (max(0, tanh(activation)) - v[j])
