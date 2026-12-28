@@ -30,6 +30,7 @@ const ids = [
   '右触角 cVA',
   '足部 7-T',
   '足部 7,11-HD',
+  ...(window.assets.integrated ? ['DSK 调制'] : []),
 ]
 const neurons = [
   '饥饿',
@@ -52,6 +53,7 @@ function meters(id, names) {
   const rows = names.map((name, i) => {
     const row = document.createElement('div')
     row.innerHTML = '<div class="row"><span>' + name + '</span><b>—</b></div><div class="meter"><i></i></div>'
+    if (name === 'DSK 调制') row.title = '相对饥饿基线的慢性肽信号估计，0 到 1。前足的调制幅度为外推值。'
     if (id === 'phys' && (i === 8 || i === 9))
       row.title = '按触角到同伴腹端的距离估计单个受器每秒增加的放电数'
     if (name.startsWith('il3LN6'))
@@ -406,7 +408,7 @@ function show() {
   $('coat').hidden = !a
   for (const [j, el] of levels.entries()) el.textContent = a ? a.surface[j].toFixed(1) : '—'
   for (const [j, row] of Array.from($('phys').children).entries())
-    if (j >= 8) row.hidden = !a || f.flies.length <= 1
+    if (j >= 8 && j < 12) row.hidden = !a || f.flies.length <= 1
   body(a?.body)
   brain(a?.neural, showVoltage ? (a?.voltage ?? signals.map(() => -52)) : null)
   text('ate', a ? fmt(a.food) : '—')

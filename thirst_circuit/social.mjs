@@ -1,3 +1,4 @@
+import { peptideCells } from './sulfakinin.mjs'
 import { useCourtEvents } from './court_events.mjs'
 import { restraintIds } from './restraint.mjs'
 import { returnIDs } from './oral_returns.mjs'
@@ -52,7 +53,7 @@ function olfactory(z, key, out, scale) {
 const anatomical = ['pc', 'relay', 'vab', 'mal', 'ppn', 'dc1', 'lc1', 'aspK', 'vis', 'an', 'engage', 'pip', 'pmp']
 const replace = anatomical
   .flatMap((k) => groups[k])
-  .concat(intermediates, restraintIds, returnIDs, tasteFeedbackCells, frontalCells, displayLocal, terminalCells, wingLocal, ...['tn', 'dpr', 'vpr', 'hg'].map((k) => wings.groups[k]))
+  .concat(intermediates, peptideCells, restraintIds, returnIDs, tasteFeedbackCells, frontalCells, displayLocal, terminalCells, wingLocal, ...['tn', 'dpr', 'vpr', 'hg'].map((k) => wings.groups[k]))
 const make = (keys) => Object.fromEntries(keys.map((k) => [k, vec(k)]))
 const norm = makeNorm()
 function makeNorm() {

@@ -1,3 +1,4 @@
+import { lipTransmission, prolegTransmission } from './sulfakinin.mjs'
 import spikeRates from '../sap/rates.json' with { type: 'json' }
 import { terminal } from '../sap/terminal.mjs'
 // The same sensory surface sampled by the camera and both inlet checks.
@@ -42,12 +43,18 @@ export function tasteState() {
 // are terminal Ca responses; the interpolation in internal state is a
 // model, not a conversion from fluorescence to absolute spike counts.
 const sat = terminal('4B-F-starved', 1000)
-function response(mm, mod, inrDeficient) {
+function response(mm, mod, inrDeficient, exposure, cut) {
   const fed = terminal('4A-F-fed', mm, inrDeficient)
   const starved = terminal(inrDeficient ? 'S6B-F-starved' : '4B-F-starved', mm, inrDeficient)
   const f = inrDeficient ? fed : (fed + terminal('S6C-F-fed', mm)) * 0.5
   const h = inrDeficient ? starved : (starved + terminal('S6B-F-starved', mm)) * 0.5
-  return (f + mod * (h - f)) / sat
+  // Existing whole-organ fed and starved endpoint measurements include
+  // endogenous modulation. Factor the hypothesised peptide contribution
+  // OUT of the fed observation first; do not suppress the endpoint twice.
+  if (exposure == null) return (f + mod * (h - f)) / sat
+  const baseline = f / lipTransmission(0,1,{})
+  const tx = lipTransmission(0,exposure,cut)
+  return tx * (baseline + mod * (h - baseline)) / sat
 }
 // Relative spike-frequency adaptation in the paired 100 and 500 mM
 // L4 time courses, one-second bins. Use bin centres, no extrapolated
@@ -74,7 +81,7 @@ function exposure(bank, j, activity, mm, dt, rest, off) {
   bank[j] = Math.min(trains[0].length, bank[j] + dt)
   return response
 }
-export function transduce(q, s, cut, gate, dt, dopamine, insulin) {
+export function transduce(q, s, cut, gate, dt, dopamine, insulin, dsk) {
   const rest = exp(-dt * recovery)
   for (let i = 0; i < 6; i++) {
     // Ling et al. f5v, 100 mM sucrose, 200–700 ms: 91.8 Hz (T1),
@@ -83,16 +90,17 @@ export function transduce(q, s, cut, gate, dt, dopamine, insulin) {
     const raw = cut.taste || cut.tarsus ? 0 : clip(s.distalMM ? s.distalMM[i] / 100 : (s.tarsal?.[i] ?? 0))
     const firing = i < 2 ? 0.918 : 0.495
     const fraction = exposure(q.adapt, i, raw, s.distalMM?.[i] ?? 100 * raw, dt, rest, cut.legAdaptation)
-    q.tarsal[i] = firing * raw * fraction
+    const availability=prolegTransmission(i,dsk,cut)
+    q.tarsal[i] = firing * raw * fraction * availability
     // Local taste afferents on tarsomeres 4 and 5 share the same
     // physical sample as the pad ledger. They adapt separately.
     const mm = s.fourthMM?.[i] ?? 0
     const proximal = cut.taste || cut.tarsus ? 0 : clip(mm / 100)
-    q.segments[i] = proximal * exposure(q.fourthAdapt, i, proximal, mm, dt, rest, cut.legAdaptation)
-    q.segments[i + 6] = raw * fraction
+    q.segments[i] = availability * proximal * exposure(q.fourthAdapt, i, proximal, mm, dt, rest, cut.legAdaptation)
+    q.segments[i + 6] = raw * fraction * availability
   }
   const mod = dopamine * (1 - insulin)
-  const peak = gate * response(1000, mod, cut.InR)
+  const peak = gate * response(1000, mod, cut.InR, dsk, cut)
   for (let i = 0; i < 2; i++) {
     const probe = cut.tarsus || cut.waterFootProxy ? 0 : clip(s.waterPads?.[i] ?? s.waterFoot ?? 0)
     const lip = cut.labellar ? 0 : clip(s.waterLips?.[i] ?? 0)
@@ -103,7 +111,7 @@ export function transduce(q, s, cut, gate, dt, dopamine, insulin) {
     q.sweet[i] =
       level *
       fraction *
-      (concentration === 1000 ? peak : concentration > 0 ? gate * response(concentration, mod, cut.InR) : 0)
+      (concentration === 1000 ? peak : concentration > 0 ? gate * response(concentration, mod, cut.InR, dsk, cut) : 0)
   }
   return peak
 }

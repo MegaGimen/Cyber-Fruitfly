@@ -1,3 +1,4 @@
+import { bindSulfakinin, stepSulfakinin, validateSulfakinin, peptideDots } from './sulfakinin.mjs'
 import { addRestraint, registerRestraint, restraintBase, restraintEnd, dsogTone, extensionInput, compressionInput, publishRestraint, sampleOralOrgan } from './restraint.mjs'
 import { registerRecipients, recipientDrive } from './recipient_loads.mjs'
 import { addReciprocalRelays, registerReturns, newReturnSignals, sampleReturnInputs, returnBase, returnEnd } from './oral_returns.mjs'
@@ -325,6 +326,7 @@ registerReturns(UNIFIED_G)
 registerRestraint(UNIFIED_G)
 registerShunts(UNIFIED_G)
 registerRecipients(UNIFIED_G)
+validateSulfakinin(UNIFIED_G)
 
 // --- Exact 1-to-1 (bodyId, idx) maps for compass.json (62 shared cells) & sleep.json (71 shared cells) ---
 function mapGroupToUnified(db, groupName) {
@@ -908,7 +910,7 @@ export class UnifiedLocalCircuit {
     // 3. Oral gustatory inputs (zero duplicate water injection anywhere downstream!)
     const tyramine = clip(h?.tyramine ?? 0)
     const dopamine = cut.DopEcR ? 0 : clip(s.dopamineGain ?? akh * (1 - tyramine))
-    const labellarGain = transduce(this.gustation, s, cut, gatePhys, dt, dopamine, insulin)
+    const labellarGain = transduce(this.gustation, s, cut, gatePhys, dt, dopamine, insulin, cut.legacyDsk ? undefined : h?.dsk)
     for (let j=0; j<bluebellContacts.length; j++) {
       const [slot] = bluebellContacts[j]
       this.blueContact[j] = cut.touchIN ? 0 : (a?.brain?.legs?.touchCurrent?.[slot] ?? 0)
@@ -1532,6 +1534,7 @@ export function installFlyHooks(w, a) {
   const opts = tc.opts ?? {}
   attachMaintenance(a,unified)
   attachCourt(a)
+  bindSulfakinin(a)
   bindLaunch(a)
   bindStance(a)
   bindEngagement(a)
@@ -1616,6 +1619,7 @@ export function installFlyHooks(w, a) {
   b.oral = (s, _stretch, cut = {}) => {
     updateCourt(a,cut)
     updateDisplay(a,cut)
+    stepSulfakinin(a,cut)
     integrateDirection(a,cut)
     const mn9 = unified.stepForTick(w, a, s, cut, opts, 'oral')
     b.mn = mn9
@@ -2077,6 +2081,11 @@ export class CandidateObservation extends BaseObservation {
           if(isAff) afferent += act
           if(isEff) efferent += act
           activeList.push((idx & 262143) | (Math.min(63, Math.max(1, Math.round(act*20))) << 18) | (isAff ? 1 << 24 : 0) | (isEff ? 1 << 25 : 0))
+        }
+        if (tc.sulfakinin) {
+          f.body[12] = a.h.dsk
+          f.dskCells = Array.from(tc.sulfakinin.v)
+          peptideDots(a,addCell)
         }
         maintenanceDots(a,addCell)
         courtDots(a,addCell)

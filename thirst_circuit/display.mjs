@@ -1,3 +1,4 @@
+import { peptideDisplay } from './sulfakinin.mjs'
 import { restraintDisplay } from './restraint.mjs'
 // Candidate threat display. CL062 activity is not a physical attack count.
 // Sides and causal paths are fixed by the male specimen, not by the other's
@@ -106,6 +107,12 @@ export function updateDisplay(a, cut, injected = electrodes.get(a)) {
       current = x.input[k],
       norm = divisor[k]
     for (let j = 0; j < v.length; j++) {
+      if (k === 'convergence' && j === peptideDisplay && !cut.legacyDsk) {
+        // One DNp62 is also MP1B. The anatomical inputs are summed once
+        // in stepSulfakinin. Display targets see its previous sample.
+        v[j] = blocked(k,j,cut,ids) || cut.DskCells ? 0 : a.thirstCandidate.sulfakinin.v[1]
+        continue
+      }
       if (k === 'legRelay' && restraintDisplay.has(j)) {
         const c = a.thirstCandidate.circuit, i = restraintDisplay.get(j)
         const off = blocked(k, j, cut, ids) || cut.restraintRelays
@@ -161,5 +168,5 @@ export function displayDots(a, emit) {
   const x = a.thirstCandidate.court?.display
   if (!x?.active) return
   for (const k of active)
-    for (let j = 0; j < x[k].length; j++) if (x[k][j] > 0.02) emit(groups[k][j], x[k][j], false, k === 'outer')
+    for (let j = 0; j < x[k].length; j++) if (x[k][j] > 0.02 && !(k==='convergence' && j===peptideDisplay && !a.thirstCandidate.sulfakinin?.bypass)) emit(groups[k][j], x[k][j], false, k === 'outer')
 }

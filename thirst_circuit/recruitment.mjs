@@ -1,3 +1,4 @@
+import { settleSulfakinin } from './sulfakinin.mjs'
 import { chargeOwner, returnTouch } from './oral_returns.mjs'
 import { addFrontal } from './frontal_vision.mjs'
 import powerMap from './wing_power.json' with {type:'json'}
@@ -285,6 +286,7 @@ export function settleTouch(a) {
     d[j] += shared - l.touchIN[j]
     l.touchIN[j] = shared
   }
+  settleSulfakinin(a,d)
   const corrected = q.correction.fill(0)
   project['touchIN>walkDN'](d, corrected)
   const control = l.control.fill(0)

@@ -30,6 +30,8 @@ const restraintModel = process.argv.includes('--restraint-factorial')
 if (restraintModel) assert.ok(g.dsog && !recipientModel && !stateModel)
 const pressureModel = process.argv.includes('--pressure-factorial')
 if (pressureModel) assert.ok(g.dsog && !recipientModel && !restraintModel && !stateModel)
+const peptideModel=process.argv.includes('--peptide-factorial')
+if(peptideModel)assert.ok(!pressureModel && !recipientModel && !restraintModel && !stateModel)
 const registered = g.recipientLoads
 const added = stateModel ? JSON.parse(readFileSync(resolve(repo, 'thirst_circuit/state_relays.json'))) : null
 // Change anatomical estimates only in this isolated reader. Check the
@@ -138,6 +140,7 @@ const fields = [
   'flight',
   ...(g.dsog ? ['maleCompression','swallow'] : []),
   ...(pressureModel ? ['pharynx','relayInput','compressionD','compressionV'] : []),
+  ...(peptideModel?['dsk','driveRight','driveLeft','t1Sweet','t2Sweet','t3Sweet']:[]),
   ...layers,
 ]
 report.columns = ['ms', ...fields]
@@ -221,6 +224,16 @@ const compare = (name, cut = {}, originalLoad = false, fixedFeedbackLoad = false
         asp: max(...c.aspDrive),
         flight: a.thorax.air.total,
       }
+      if (peptideModel) {
+        const cells=a.thirstCandidate.sulfakinin
+        p.dsk=a.h.dsk
+        p.driveRight=cells.v[0]
+        p.driveLeft=cells.v[1]
+        const q=c.gustation.tarsal
+        p.t1Sweet=max(q[0],q[1])
+        p.t2Sweet=max(q[2],q[3])
+        p.t3Sweet=max(q[4],q[5])
+      }
       if (g.dsog) {
         p.maleCompression = a.oral.compression
         p.swallow = a.brain.feeding.swallow
@@ -273,7 +286,17 @@ const compare = (name, cut = {}, originalLoad = false, fixedFeedbackLoad = false
   global.gc?.()
 }
 compare('intact')
-if (pressureModel) {
+if(peptideModel){
+  report.factorial='Body and receptor tests with native exposure, independent receptor, metabolic and MP1 perturbations. Removing cells at this tick does not remove previously released peptide.'
+  for (const [name, cut] of Object.entries({
+    noFront:{noDskProleg:true}, noLips:{noDskLip:true}, noReceptor:{dskReceptors:true},
+    noMetabolic:{dskMetabolic:true}, noMP1:{DNp62:true}, noSecretion:{noDskRelease:true},
+    long:{longDskExposure:true}, previous:{legacyDsk:true},
+  })) compare(name,cut)
+  compare('reconnect')
+  report.checks.silentMP1=report.trials.noMP1.peak.driveLeft===0 && report.trials.noMP1.peak.driveRight===0
+  report.checks.inRange=Object.values(report.trials).every(x=>x.minimum.dsk>=0&&x.peak.dsk<=1)
+}else if (pressureModel) {
   report.factorial =
     'Cut only the measured increments on the two-hop pathway. The same male pharyngeal cells still contact motor neurons directly. Compare their pre- and postsynaptic rates, muscle drive and intake.'
   for (const [name, cut] of Object.entries({
