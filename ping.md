@@ -1,3 +1,11 @@
+# 15AJ–AK · 同一只先喝水、再吃小盘，雄性短时相遇出现一次实际下行脉冲
+
+1. **神经自主性部分通过。** [咽部侧支](results/audit/phase15aj_shortSugar.json)由同标本传入接到 GNG014 和 MN11，能改变肌肉输入，短时间总摄入差异很小。AE [左前足干预](results/audit/phase15ae_lateDSK.json)可终止当时进食。该次干预借用 DSK 实验幅度，不能算生理状态自发调制。[AK](results/audit/phase15ak_long.json)让 346 条有脉冲的投射按实际发放时刻传到同一对 aSP22，在 14 秒相遇中出现一次脉冲和微小弯腹。原[平滑对照](results/audit/phase15ak_filtered.json)、[独处](results/audit/phase15ak_isolation.json)和[双雄](results/audit/phase15ak_rivals.json)均为零。
+2. **完整生活未通过。** AJ 010ce98 [180 秒记录](results/audit/survival-phase15/aj-180s/)为纯水 198.14 nL、食物 330 nL。投影和感觉事件均由同一个体驱动。小盘耗尽，不能证明饱足。旧 524c0f7 [第 32 小时](results/audit/survival-phase15/normal-32/)正常组此前已有两次进食和复飞，纯水仍为 0。
+3. **谱系未通过。** [AE 未受精亲代 180 秒](results/audit/phase15ae_long180.json)未接合，AK 未完成抓握，旧版分段 [F1 13 小时](results/audit/survival-phase15/f1-46800/record.json)尚未摄入。
+4. **观察室部分通过。** AJ [打包成品](results/audit/phase15aj_worker.json)启动 60 个场景，半微升糖滴已吃到。水池 27.48 nL 未达 30。浏览器端仍保留 [AE 本机预览](http://127.0.0.1:8867/local.html?scene=life)。不会用不同版本的截图充当新成品验证。
+5. **复现部分通过。** ee4ca08 通过 [33 项](results/audit/phase15ak_unit.txt)及[触碰恢复](results/audit/phase15ak_resume.json)。原始失败和 1e31c66 的取数、762ec33 的同轨迹重放、d661861 的存量实验可复现。同版长程、谱系和最终留出尚缺。
+
 # 15AG–AI · 小糖滴恢复，持续摄食和吞咽反馈仍有问题
 
 1. **神经自主性部分通过。** aace543 [糖滴对照](results/audit/phase15ag_factor.json)从同一初态 270 ms 触唇，1.3 秒摄入 4.86 nL，改回原标度为 0。撤去刺激可复原，但仅剩 15% 足糖时伸喙仍很强。4ba37e9 移用触角叶传递参数导致不能正常饮水，保留为失败对照，已退出运行版。90e01a2 将四颗 DSOG1 经 11 颗实连中继接到 MN9 和 MN11。[短糖滴试验](results/audit/phase15ai_drop.json)中切掉四颗后的摄入差异约 −0.00064 nL，尚不能解释失活后过食。

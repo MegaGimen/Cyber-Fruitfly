@@ -1,3 +1,21 @@
+# 15AJ–AK · 传入和时序对照
+
+新证据与未通过项见 [ping](ping.md) 与 [essay](essay.md)。本地已验证可操作的旧 AE 页为 [8867/local.html](http://127.0.0.1:8867/local.html?scene=life)。AJ 的 Worker 只有水池失败。AK 的实际闭环仍未接合。提交 010ce98 对应 AJ，ee4ca08 对应 AK。从当前仓库执行，D 指向已装依赖的对应干净版本，以下临时结果不能已存在。P 为本机保留了冻结目录和输入表的目录。
+
+```bash
+P=/home/research/NNN/phase15
+D="$P/frozen-010ce98"
+python tools/measure_dsk.py "$P/papers/dsk/pgen.1009724.s017.xlsx" --check
+node --import "$D/tools/retina/preload.mjs" --expose-gc audit/dsk_transfer.mjs "$D" /tmp/aj-dsk.json
+node --import "$D/tools/retina/preload.mjs" --expose-gc audit/access_path.mjs --source "$D" --scene dropHalf --ticks 130 --pressure-factorial --out /tmp/aj-sugar.json
+node --import "$D/tools/retina/preload.mjs" --expose-gc audit/court_timing.mjs "$D" orchard 1400 /tmp/aj-timing.json
+D="$P/frozen-ee4ca08"
+node --import "$D/tools/retina/preload.mjs" --expose-gc audit/court_integration.mjs --source "$D" --mode extended --ticks 1400 --out /tmp/ak-pair.json
+node --import "$D/tools/retina/preload.mjs" --expose-gc audit/court_integration.mjs --source "$D" --mode extended --ticks 1400 --cuts filteredASP --out /tmp/ak-filtered.json
+```
+
+AE 8c32ee2 的复现实验用 `audit/late_meal.mjs --source "$D" --start results/audit/survival-phase15/ae-180s --ticks 180 --dsk --out /tmp/ae-Dsk.json`。AJ 的同体补库存对照用 `audit/meal_supply.mjs "$D" results/audit/survival-phase15/aj-72s large 0 215 /tmp/aj-stock.json`，原条件用 original 0 180。首次余额实验的[失败记录](results/audit/phase15aj_supply_initial.txt)来自只增加盘内余量却没有登记增加的物资，已修正物资账。
+
 # 15AG–AI · 从小糖滴到限制摄食的真实通路
 
 AG aace543 恢复小糖滴接触与吞咽。AH 4ba37e9 的动力学造成新失败，AI 90e01a2 恢复使用 AG 的尺度并接入 DSOG1。当前[本机局部演示](http://127.0.0.1:8867/local.html?scene=life)保留 AE。成果及未通过项见 [ping](ping.md) 与 [预登记](audit/ORAL_TRANSFER.md)。

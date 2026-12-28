@@ -1,3 +1,12 @@
+# 15AK 接手点 · 2026-12-29 上海时间约 00 时 41 分
+
+按 ping.md 顶部和后文“1.0 的五项验收终点”继续。原验收方已接手实施。原始局部神经连接加真实身体，禁止直接公式定动作，禁止全脑重建、按场景注入行为或按验收结果调阈值。工作目录 /home/research/NNN/Cyber-Fruitfly，P=/home/research/NNN/phase15。用户原有改动不动。分批按自己实际路径提交及推送 origin/main。
+
+- 主控制器 ee4ca08，AK 实际雌雄 14 秒仅一次 aSP22 放电。独处、双雄和改回 35 ms 平滑均为 0，不能据此认定交配。检查 P/test15ak/noUpstream.json。中继输入保留了 0.1 ms 时间戳，但两颗 aSP22 的双向 41/39 个接触及上行 AN 仍是平滑率。继续查强真实共驱动、雌性听觉以及怎样保持双方方向与接触。不能绕过膜电位或令对方静止。
+- AJ 独处会先饮纯水、再吃干小盘，到第 4 分钟已继续吃到另一盘。原盘存量 330 nL，停止不等于饱足。查 P/test15aj/normal.log 及 360 秒终点。72 秒同一存档有两条配对分支，supply-original-72-180 及 supply2-large-72-215。第一版增加存量忘记登记世界的初始总量，守恒检查已拒绝，失败日志保留，未减弱检查。两分支比较 beforeExhaustionHash，查看大盘余量、吞咽、离开和溢出。初始一个用旧脚本，条件臂修复了增量库存，必要时同版补跑。
+- 接下来按 audit/DSK_RESPONSE.md 检验慢性调节。原表 P/papers/dsk/pgen.1009724.s017.xlsx，取数 tools/measure_dsk.py。图 8 每只前足八颗、唇部每侧五颗，不能把临时干预当作自然机制。P/papers/dsk/names.out 确认 10504、10724 的 DNp62 是两颗 MP1B，另有四颗 DSKMP3。10504 之前在腿部 touchIN[125]，10724 在 display.convergence[5]。必须共享，传入见 P/work/dskMap.log。P/papers/front/instances.txt 是同标本标签。用原测量终点校验，报告前足外推假设，不直接按饱食、糖量或时间改动作。
+- 先看 tmux ls、free -m、df -h . 与 P/logs/{normal,noFood,noWater,child}.log。旧版 524c0f7 已到 32 小时，分段 F1 至 13 小时。保留后面的里程点。不要改仍在跑的冻结源码。P/work/keep.py、packMilestones.py、save_audit.py、nextRelease.sh 可用。只在内存充足时启动浏览器，P/ui/ajtest.sh 用 18741。本机 8867/local.html 目前 AE。AJ 成品 P/ui/aj/index.html 和 Worker 已有，仅剩水池门槛失败，浏览器另测。不得覆盖稳定页。
+
 # 15AI 接手点 · 2026-12-28 上海时间约 23 时 54 分
 
 用户要求原验收方继续实施，随时可要求把本文件更新到断点。按下文“1.0 的五项验收终点”推进，先读 ping.md 顶部、essay.md 最后几节。沿用真实局部连接和有依据的身体模型，不做全脑重建，不训练动作，不按场景或饥饱值决定行动。验收中不得取消失败情形。继续按自己的路径分批提交并推送，保留用户未提交改动，包括 observation_check、senses 等。

@@ -1,3 +1,7 @@
+# 15AJ–AK 生活复查
+
+[AJ 同体三分钟](results/audit/survival-phase15/aj-180s/)先饮水后摄入，食物在 173 秒耗尽。后续转向第二盘，是否会在尚有余量时停止仍待验证。AE/Dsk 为[存档条件干预](results/audit/phase15ae_lateDSK.json)。AK 有[一次自然下行脉冲](results/audit/phase15ak_long.json)，没有抓握或精子转移。旧 524c0f7 的 [32 小时](results/audit/survival-phase15/normal-32/) 和 [F1 13 小时](results/audit/survival-phase15/f1-46800/)分别归档，不得串联视为新整合成功。
+
 # 15AG–AI · 两次进食在同一条历史轨迹出现
 
 - 524c0f7 的首餐约 154.6 nL，在 30 小时 21 分附近再吃约 143.8 nL。第 31 小时纯水仍为 0。复飞、补充食物及体水回升分别记账。分段 F1 仍未证实独立摄入。
