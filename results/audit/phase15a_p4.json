@@ -1,0 +1,541 @@
+{
+  "gitHead": "33b525f",
+  "gitDirty": false,
+  "candidateSha256": "a0b441575f15772a2793b706f0a54728dcac29be08df7bb69081b346778e1af8",
+  "circuitSha256": "a1d19ebb35b4339470c23405be7c836031f9a3d1e5dd9367aeff43d957376c4e",
+  "timestamp": "2026-12-28T04:11:12.842Z",
+  "startupCount": 54,
+  "startup": [
+    {
+      "key": "dropHalf",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 1.0678605352407167e-13
+    },
+    {
+      "key": "dropSip",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 1.3507196663237186e-13
+    },
+    {
+      "key": "dropTaste",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 8.012335369830814e-14
+    },
+    {
+      "key": "dropFruit",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 6.674715847306695e-14
+    },
+    {
+      "key": "dropWater",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 5.6191677829872666e-14
+    },
+    {
+      "key": "dropFar",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 1.1613388202491581e-13
+    },
+    {
+      "key": "dropSmall",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 8.733909862695954e-14
+    },
+    {
+      "key": "dropDry",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 7.644744754765898e-14
+    },
+    {
+      "key": "orchard",
+      "adults": 2,
+      "alive": 2,
+      "maxError": 2.0248852507925852e-13
+    },
+    {
+      "key": "hungry",
+      "adults": 2,
+      "alive": 2,
+      "maxError": 2.537666257684812e-13
+    },
+    {
+      "key": "thirst",
+      "adults": 2,
+      "alive": 2,
+      "maxError": 4.878345448953991e-13
+    },
+    {
+      "key": "youngM",
+      "adults": 2,
+      "alive": 2,
+      "maxError": 1.6574637712665763e-13
+    },
+    {
+      "key": "youngF",
+      "adults": 2,
+      "alive": 2,
+      "maxError": 2.0249307872838296e-13
+    },
+    {
+      "key": "rivals",
+      "adults": 2,
+      "alive": 2,
+      "maxError": 4.61167020369968e-13
+    },
+    {
+      "key": "familiar",
+      "adults": 2,
+      "alive": 2,
+      "maxError": 4.61167020369968e-13
+    },
+    {
+      "key": "trio",
+      "adults": 3,
+      "alive": 3,
+      "maxError": 2.05675306972318e-13
+    },
+    {
+      "key": "court",
+      "adults": 2,
+      "alive": 2,
+      "maxError": 1.1024587818174447e-13
+    },
+    {
+      "key": "fruit",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 7.803821608018402e-14
+    },
+    {
+      "key": "pool",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 1.5103361812075777e-13
+    },
+    {
+      "key": "screen",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 1.1358898847554921e-13
+    },
+    {
+      "key": "open",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 1.20982000459402e-13
+    },
+    {
+      "key": "openFed",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 1.1440598902262566e-13
+    },
+    {
+      "key": "deposited",
+      "adults": 0,
+      "alive": 0,
+      "maxError": 0
+    },
+    {
+      "key": "lay",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 1.7609530370346627e-13
+    },
+    {
+      "key": "brood",
+      "adults": 0,
+      "alive": 0,
+      "maxError": 0
+    },
+    {
+      "key": "nursery",
+      "adults": 0,
+      "alive": 0,
+      "maxError": 0
+    },
+    {
+      "key": "founders",
+      "adults": 0,
+      "alive": 0,
+      "maxError": 0
+    },
+    {
+      "key": "contactA",
+      "adults": 3,
+      "alive": 3,
+      "maxError": 5.850689399101994e-13
+    },
+    {
+      "key": "contactB",
+      "adults": 3,
+      "alive": 3,
+      "maxError": 1.1780723965792994e-13
+    },
+    {
+      "key": "contactC",
+      "adults": 3,
+      "alive": 3,
+      "maxError": 1.3030424178897548e-13
+    },
+    {
+      "key": "contactD",
+      "adults": 3,
+      "alive": 3,
+      "maxError": 2.0521084831415237e-13
+    },
+    {
+      "key": "scentMM",
+      "adults": 2,
+      "alive": 2,
+      "maxError": 1.1121576478766854e-13
+    },
+    {
+      "key": "scentBare",
+      "adults": 2,
+      "alive": 2,
+      "maxError": 1.1121576478766854e-13
+    },
+    {
+      "key": "scentMF",
+      "adults": 2,
+      "alive": 2,
+      "maxError": 1.1163552721127346e-13
+    },
+    {
+      "key": "scentAdded",
+      "adults": 2,
+      "alive": 2,
+      "maxError": 1.1163552721127346e-13
+    },
+    {
+      "key": "orchardSolo",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 2.2212819691252994e-13
+    },
+    {
+      "key": "hungrySolo",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 7.508787157588931e-14
+    },
+    {
+      "key": "thirstSolo",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 5.988647620337739e-14
+    },
+    {
+      "key": "ball",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 8.994291856440073e-14
+    },
+    {
+      "key": "ballStill",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 9.59113702087705e-14
+    },
+    {
+      "key": "ballShield",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 2.2528349628500588e-13
+    },
+    {
+      "key": "ballCross",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 2.4888175288034775e-13
+    },
+    {
+      "key": "loom",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 9.892751223240792e-14
+    },
+    {
+      "key": "loomLeft",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 9.892751223240792e-14
+    },
+    {
+      "key": "loomRight",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 1.275427788556549e-13
+    },
+    {
+      "key": "loomStill",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 1.0291789122318651e-13
+    },
+    {
+      "key": "loomBack",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 1.997792122704345e-13
+    },
+    {
+      "key": "orchardEgg",
+      "adults": 0,
+      "alive": 0,
+      "maxError": 0
+    },
+    {
+      "key": "unfold",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 1.2098232572005374e-13
+    },
+    {
+      "key": "screenPair",
+      "adults": 2,
+      "alive": 2,
+      "maxError": 2.0641954400109352e-13
+    },
+    {
+      "key": "screenMirror",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 8.3443722851545e-14
+    },
+    {
+      "key": "dustHead",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 1.1440598902262566e-13
+    },
+    {
+      "key": "dustBack",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 1.1440598902262566e-13
+    },
+    {
+      "key": "dustMixed",
+      "adults": 1,
+      "alive": 1,
+      "maxError": 1.1440598902262566e-13
+    }
+  ],
+  "learning": {
+    "paired0": {
+      "arm": "paired",
+      "first": 0,
+      "foodNL": 14.1754,
+      "rewardDelivered": 0.31164,
+      "writes": 167,
+      "changed": 343,
+      "probe0": 0.11694,
+      "probe1": 0.0131,
+      "delta0minus1": 0.10384,
+      "meanTurnTowardFirst": 1.61991,
+      "meanSteerTowardFirst": 0.42974,
+      "pairTurn": [
+        {
+          "left": 0,
+          "turnTowardFirst": 1.97926,
+          "steerTowardFirst": 0.46969
+        },
+        {
+          "left": 1,
+          "turnTowardFirst": 1.26056,
+          "steerTowardFirst": 0.3898
+        }
+      ],
+      "maxError": 9.103828801926284e-12
+    },
+    "paired1": {
+      "arm": "paired",
+      "first": 1,
+      "foodNL": 14.1754,
+      "rewardDelivered": 0.31164,
+      "writes": 167,
+      "changed": 345,
+      "probe0": -0.00163,
+      "probe1": 0.13798,
+      "delta0minus1": -0.13961,
+      "meanTurnTowardFirst": -1.33674,
+      "meanSteerTowardFirst": -0.25166,
+      "pairTurn": [
+        {
+          "left": 1,
+          "turnTowardFirst": -0.86688,
+          "steerTowardFirst": -0.17442
+        },
+        {
+          "left": 0,
+          "turnTowardFirst": -1.80659,
+          "steerTowardFirst": -0.32891
+        }
+      ],
+      "maxError": 1.7704948618302296e-11
+    },
+    "unpairedMatched": {
+      "arm": "unpaired_matched",
+      "first": 0,
+      "foodNL": 14.4342,
+      "rewardDelivered": 0.31364,
+      "writes": 257,
+      "changed": 287,
+      "probe0": -0.00706,
+      "probe1": 0.00907,
+      "delta0minus1": -0.01613,
+      "meanTurnTowardFirst": -0.50566,
+      "meanSteerTowardFirst": -0.09786,
+      "pairTurn": [
+        {
+          "left": 0,
+          "turnTowardFirst": 0.94031,
+          "steerTowardFirst": 0.16361
+        },
+        {
+          "left": 1,
+          "turnTowardFirst": -1.95163,
+          "steerTowardFirst": -0.35934
+        }
+      ],
+      "maxError": 8.039791055125534e-12
+    },
+    "unpairedNoReward": {
+      "arm": "unpaired_no_reward",
+      "first": 0,
+      "foodNL": 0,
+      "rewardDelivered": 0,
+      "writes": 0,
+      "changed": 0,
+      "probe0": -0.00722,
+      "probe1": 0.0086,
+      "delta0minus1": -0.01582,
+      "meanTurnTowardFirst": 0.92863,
+      "meanSteerTowardFirst": 0.19865,
+      "pairTurn": [
+        {
+          "left": 0,
+          "turnTowardFirst": 1.15267,
+          "steerTowardFirst": 0.21075
+        },
+        {
+          "left": 1,
+          "turnTowardFirst": 0.70458,
+          "steerTowardFirst": 0.18656
+        }
+      ],
+      "maxError": 7.844350169428083e-13
+    },
+    "frozenArm": {
+      "arm": "frozen",
+      "first": 0,
+      "foodNL": 14.1754,
+      "rewardDelivered": 0.31164,
+      "writes": 0,
+      "changed": 0,
+      "probe0": -0.00722,
+      "probe1": 0.0086,
+      "delta0minus1": -0.01582,
+      "meanTurnTowardFirst": 0.88383,
+      "meanSteerTowardFirst": 0.23045,
+      "pairTurn": [
+        {
+          "left": 0,
+          "turnTowardFirst": 0.13854,
+          "steerTowardFirst": 0.02174
+        },
+        {
+          "left": 1,
+          "turnTowardFirst": 1.62913,
+          "steerTowardFirst": 0.43916
+        }
+      ],
+      "maxError": 9.103828801926284e-12
+    }
+  },
+  "sleep": {
+    "intact": {
+      "scope": "component_check",
+      "cutER5": false,
+      "pressure": 0.7242,
+      "ringER5": 0.6544,
+      "recruitmentEPG": 0.8515,
+      "pressureSignal": 0.8137
+    },
+    "cutER5": {
+      "scope": "component_check",
+      "cutER5": true,
+      "pressure": 0.7593,
+      "ringER5": 0,
+      "recruitmentEPG": 0,
+      "pressureSignal": 0.0569
+    }
+  },
+  "eggLaying": {
+    "fertilizedAtStart": true,
+    "deposited": 1,
+    "broodCount": 1,
+    "firstEggMs": 9540,
+    "maxError": 9.43849165491173e-13
+  },
+  "eclosion": {
+    "emergedCount": 1,
+    "sex": "F",
+    "hasThirstCandidate": true,
+    "hasUnifiedCircuit": true,
+    "afterRunMs": 921567215,
+    "maxError": 4.574769382759136e-13
+  },
+  "social": {
+    "court": {
+      "scope": "short_conservation_check",
+      "scene": "court",
+      "durationS": 15,
+      "flies": 2,
+      "alive": 2,
+      "maxP1": 0.92,
+      "maxSong": 0.4721,
+      "maxMate": 0.017,
+      "maxContacts": 0,
+      "maxError": 4.102537753958302e-12
+    },
+    "rivals": {
+      "scope": "short_conservation_check",
+      "scene": "rivals",
+      "durationS": 15,
+      "flies": 2,
+      "alive": 2,
+      "maxP1": 0.7465,
+      "maxSong": 0.3942,
+      "maxMate": 0.449,
+      "maxContacts": 0,
+      "maxError": 1.7290127662938914e-12
+    }
+  },
+  "remainingScalarGates": [
+    "endocrine/brain.mjs: P1 (1.38*chem + 0.23*tyramine + 0.25*crz + 0.48*peak + 0.35*dopamine - 1.4*tyrR - 1.3*satiety)",
+    "endocrine/brain.mjs: rest, grooming, songMotor, mate, ovi scalar fire() gates",
+    "habitat/controller.mjs: advance/brake/landing scalar priority composition",
+    "unified/rivals.mjs: aggression downstream motor circuit unverified (no scripted attack template used)",
+    "habitat/gait.mjs: precomputed 273-state leg gait lookup (42-joint realtime muscles remain standalone)"
+  ],
+  "checks": {
+    "all51PresetsStartAndConserve": true,
+    "learningPairingSpecificAndMatchedReward": true,
+    "sleepER5ComponentCausal": true,
+    "eggLayingVerified": true,
+    "eclosionInheritsUnifiedCircuit": true,
+    "socialConservedShortRun": true
+  },
+  "allPassed": true
+}
