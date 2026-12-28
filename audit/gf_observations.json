@@ -1,0 +1,183 @@
+{
+  "doi": "10.1038/s41586-025-09037-4",
+  "download": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12350164.1/41586_2025_9037_MOESM4_ESM.zip",
+  "sha256": "252406a8b7b3f8f3c7811651739c895102d9816f56976cc0949b76c1c31424ca",
+  "workbook": "2024-09-18368B-f1.xlsx",
+  "electrophysiology": {
+    "sheet": "Fig. 1f",
+    "speedDegSec": 500,
+    "maximumDiameterDeg": 30,
+    "windowMS": 150,
+    "baselineMS": 2000,
+    "trialsPerFly": 5,
+    "data": [
+      {
+        "elevation": -25,
+        "n": 5,
+        "peakMV": {
+          "mean": 2.6772430494,
+          "sd": 0.8961855008083315,
+          "median": 2.450933838
+        },
+        "integralMVMS": {
+          "mean": 67.98216478399999,
+          "sd": 29.450454490017222,
+          "median": 56.59190063
+        }
+      },
+      {
+        "elevation": 0,
+        "n": 5,
+        "peakMV": {
+          "mean": 4.0058233752,
+          "sd": 1.4691562621686116,
+          "median": 3.43633728
+        },
+        "integralMVMS": {
+          "mean": 113.696991826,
+          "sd": 48.983187365631856,
+          "median": 105.1012985
+        }
+      },
+      {
+        "elevation": 25,
+        "n": 5,
+        "peakMV": {
+          "mean": 4.8916711612,
+          "sd": 0.9263461670634906,
+          "median": 4.989129639
+        },
+        "integralMVMS": {
+          "mean": 140.09807028,
+          "sd": 27.699184354666304,
+          "median": 144.7184128
+        }
+      }
+    ]
+  },
+  "behaviour": {
+    "sheet": "Fig. 1e",
+    "radiusOverVelocityMS": 40,
+    "durationMS": "Methods: at most 7 short, longer than 50 excluded. Durations are wing rise to last contact of T2, not stimulus to flight.",
+    "data": [
+      {
+        "azimuth": 0,
+        "elevation": -30,
+        "n": 93,
+        "trials": 382,
+        "over50ms": 14,
+        "shortAtMost7MS": 14,
+        "exact7MS": 1,
+        "shortFractionOfTakeoffs": 0.15053763440860216,
+        "takeoffFractionOfTrials": 0.24345549738219896
+      },
+      {
+        "azimuth": 0,
+        "elevation": 0,
+        "n": 262,
+        "trials": 928,
+        "over50ms": 16,
+        "shortAtMost7MS": 42,
+        "exact7MS": 1,
+        "shortFractionOfTakeoffs": 0.16030534351145037,
+        "takeoffFractionOfTrials": 0.2823275862068966
+      },
+      {
+        "azimuth": 0,
+        "elevation": 23,
+        "n": 146,
+        "trials": 377,
+        "over50ms": 14,
+        "shortAtMost7MS": 30,
+        "exact7MS": 0,
+        "shortFractionOfTakeoffs": 0.2054794520547945,
+        "takeoffFractionOfTrials": 0.38726790450928383
+      },
+      {
+        "azimuth": 0,
+        "elevation": 45,
+        "n": 4654,
+        "trials": 13069,
+        "over50ms": 331,
+        "shortAtMost7MS": 1029,
+        "exact7MS": 34,
+        "shortFractionOfTakeoffs": 0.22110012892135797,
+        "takeoffFractionOfTrials": 0.35610987833805186
+      },
+      {
+        "azimuth": 0,
+        "elevation": 77,
+        "n": 112,
+        "trials": 280,
+        "over50ms": 6,
+        "shortAtMost7MS": 46,
+        "exact7MS": 0,
+        "shortFractionOfTakeoffs": 0.4107142857142857,
+        "takeoffFractionOfTrials": 0.4
+      },
+      {
+        "azimuth": 90,
+        "elevation": -30,
+        "n": 102,
+        "trials": 277,
+        "over50ms": 5,
+        "shortAtMost7MS": 24,
+        "exact7MS": 1,
+        "shortFractionOfTakeoffs": 0.23529411764705882,
+        "takeoffFractionOfTrials": 0.36823104693140796
+      },
+      {
+        "azimuth": 90,
+        "elevation": 0,
+        "n": 304,
+        "trials": 796,
+        "over50ms": 16,
+        "shortAtMost7MS": 57,
+        "exact7MS": 3,
+        "shortFractionOfTakeoffs": 0.1875,
+        "takeoffFractionOfTrials": 0.38190954773869346
+      },
+      {
+        "azimuth": 90,
+        "elevation": 23,
+        "n": 161,
+        "trials": 263,
+        "over50ms": 10,
+        "shortAtMost7MS": 45,
+        "exact7MS": 2,
+        "shortFractionOfTakeoffs": 0.2795031055900621,
+        "takeoffFractionOfTrials": 0.6121673003802282
+      },
+      {
+        "azimuth": 90,
+        "elevation": 45,
+        "n": 4441,
+        "trials": 8649,
+        "over50ms": 198,
+        "shortAtMost7MS": 1265,
+        "exact7MS": 70,
+        "shortFractionOfTakeoffs": 0.28484575546048185,
+        "takeoffFractionOfTrials": 0.513469765290785
+      },
+      {
+        "azimuth": 90,
+        "elevation": 77,
+        "n": 111,
+        "trials": 246,
+        "over50ms": 2,
+        "shortAtMost7MS": 52,
+        "exact7MS": 4,
+        "shortFractionOfTakeoffs": 0.46846846846846846,
+        "takeoffFractionOfTrials": 0.45121951219512196
+      }
+    ],
+    "unmatchedSummaryRows": [
+      {
+        "azimuth": 0,
+        "elevation": 90,
+        "rawDurations": 723,
+        "within50MS": 689
+      }
+    ]
+  }
+}
