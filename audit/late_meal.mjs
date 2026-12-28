@@ -20,7 +20,11 @@ const h = JSON.parse(readFileSync(resolve(start, 'state.json')))
 const bin = readFileSync(resolve(start, h.name))
 const { scene } = await source('survival3/layout.mjs')
 const { restoreCandidate } = await source('thirst_circuit/checkpoint.mjs')
-const { CandidateRoom } = await source('thirst_circuit/candidate.mjs')
+const { CandidateRoom, UNIFIED_G } = await source('thirst_circuit/candidate.mjs')
+const peptide = process.argv.includes('--dsk')
+const ratios = peptide ? JSON.parse(readFileSync(new URL('./dsk_measurement.json',import.meta.url))) : null
+const original = peptide ? UNIFIED_G.edgeW.slice() : null
+const counts = peptide ? UNIFIED_G.inSum.slice() : null
 const current = git('rev-parse', 'HEAD')
 const clean = () => !git('status', '--porcelain', '--untracked-files=no')
 assert.equal(git('rev-parse', h.gitHead), current)
@@ -49,7 +53,7 @@ const { max, abs } = Math
 const qmean = (x) => x.reduce((s, v) => s + v, 0) / x.length
 const peak = (x) => x.reduce((s, v) => max(s, v), 0)
 const compact = (v) => +v.toFixed(9)
-function trial(cut) {
+function trial(cut, gain = null) {
   const { w } = restoreCandidate(bin, () => ({ w: new CandidateRoom(structuredClone(cfg)), meta: {} }), h.tag)
   assert.ok(w.ms === h.ms && w.flies.length === 1)
   const a = w.flies[0],
@@ -58,6 +62,16 @@ function trial(cut) {
     t = c.gustation,
     p = a.reproductive.engagement
   const get = (k) => Array.from(c.g.byType.get(k) ?? [])
+  const sites = new Set()
+  if (gain) {
+    assert.equal(c.g,UNIFIED_G)
+    const [which, factor] = gain
+    for (const i of [...get('LB3b'),...get('LB3c')]) sites.add(i)
+    for (const i of [...get('LgAG2'),...get('LgLG4')])
+      if (which==='all' || (which==='front' && c.g.nodes[i].leg<2)) sites.add(i)
+    for (let k=0;k<original.length;k++)
+      if(sites.has(c.g.srcIdx[k])) c.g.edgeW[k]=original[k]*factor
+  }
   const summary = (k) => qmean(get(k).map((i) => c.v[i]))
   function afferents(type) {
     const table = {}
@@ -65,7 +79,8 @@ function trial(cut) {
       const denom = c.g.dendriticLoad[to] || c.g.inSum[to]
       for (const [i, n] of c.g.incoming[to]) {
         const k = c.g.nodes[i].type
-        table[k] = (table[k] ?? 0) + (c.v[i] * n) / denom
+        const fraction = gain && sites.has(i) ? gain[1] : 1
+        table[k] = (table[k] ?? 0) + (c.v[i] * n * fraction) / denom
       }
     }
     return Object.entries(table)
@@ -126,6 +141,9 @@ function trial(cut) {
   })
   const s = {
     cut,
+    transmission: peptide ? { gain, altered:sites.size, legDrive:[...t.tarsal],
+      fourth:[...t.segments.slice(0,6)], distal:[...t.segments.slice(6)],
+      distalMM:[...a.stimulus.distalMM], fourthMM:[...a.stimulus.fourthMM] } : undefined,
     start: read(),
     incoming: projection(),
     lastDrawMs: null,
@@ -181,8 +199,19 @@ function trial(cut) {
   s.lastInput = projection()
   return s
 }
+const interventions = peptide ? {
+  opticalLip: ['lip', ratios.panel7G.lightOverStarved],
+  opticalFront: ['front', ratios.panel7G.lightOverStarved],
+  opticalAll: ['all', ratios.panel7G.lightOverStarved],
+  refedFront: ['front', ratios.panel7G.refedOverStarved],
+  refedAll: ['all', ratios.panel7G.refedOverStarved],
+} : {}
+if(peptide) r.transfer = {
+  sha:ratios.sha256, clamp:'Acute changes of projection amplitudes at an ongoing meal, without changing the physical input or any somatic rate at re-entry. Only the isolated labellar effect at 100 mM was measured in the cited experiment. The timing and other locations are hypothetical.',
+}
 for (const [name, cut] of Object.entries({
   intact: {},
+  ...Object.fromEntries(Object.keys(interventions).map(k=>[k,{}])),
   noTarsi: { tarsus: true },
   noLips: { labellar: true },
   noTaste: { taste: true },
@@ -193,7 +222,9 @@ for (const [name, cut] of Object.entries({
   noBit: { BiT: true },
   reconnect: {},
 })) {
-  const arm = trial(cut)
+  let arm
+  try { arm = trial(cut,interventions[name]) }
+  finally { if(peptide) UNIFIED_G.edgeW.set(original) }
   r.arms[name] = arm
   console.log(
     name,
@@ -215,6 +246,11 @@ r.checks = {
   liquidLeft: rows.every((s) => s.stock.every((v, i) => 150 * v > s.stockLostNL[i])),
   actuator: q.intact.lateDrawNL > 0 && q.noMN9.lateDrawNL < 1e-7,
   noChemicalLatch: q.noTaste.lateDrawNL < 1e-7,
+}
+if(peptide) {
+  r.checks.sameState=rows.every(s=>JSON.stringify(s.start)===JSON.stringify(q.intact.start))
+  r.checks.sameLoads=UNIFIED_G.inSum.every((x,i)=>x===counts[i])
+  r.checks.restored=UNIFIED_G.edgeW.every((x,i)=>x===original[i])
 }
 r.outcome = {
   needsTarsalTaste: q.noTarsi.lateDrawNL < 1e-7,
