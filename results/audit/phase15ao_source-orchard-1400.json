@@ -1,0 +1,232 @@
+{
+  "scene": "orchard",
+  "ticks": 1400,
+  "gitHead": "01074c4b1de95887b31e7f3c4beabbc7178cbc80",
+  "gitDirty": false,
+  "complete": true,
+  "harness": "e7e6996ba4758bc849a82926f0bd9462a96d4e4be596b6e6fe5cabaa7c2589f4",
+  "scope": "Observer only. Units are mV relative to rest, times in ms. An input contribution quantifies the voltage in the intact recorded trajectory. It is not the behavioural effect of a lesion.",
+  "events": [
+    {
+      "atMS": 936.4,
+      "cell": 1,
+      "voltage": 7.005134710186541,
+      "net": 7.005134710186407,
+      "previousMS": null,
+      "position": [
+        -0.5491848262153834,
+        -0.14213945210866877,
+        0,
+        0.4338732429835682
+      ],
+      "touch": 0.1674072054366635,
+      "others": [
+        [
+          2.14,
+          0.3371963953612385,
+          0,
+          0.5818410154427988
+        ]
+      ],
+      "P1": 0.017989165783141435,
+      "pip": 0.0038435245176403265,
+      "clasp": 0.00024048926528951177,
+      "legSugar": 0,
+      "sweetLips": 0,
+      "shares": {
+        "LoVP18": 6.569730135693575,
+        "graded": 0.7556239704196328,
+        "PLP019": -0.2261977208123849,
+        "AOTU041": -0.14392422921039524,
+        "AVLP476": 0.04958889292181944,
+        "LoVC18": 0.0004580929577259439,
+        "vPR9_b": -0.00013802058864496826,
+        "INXXX110": -0.0000034322380965984936,
+        "IN12B009": -0.000001670916684949224,
+        "AN00A006": -0.000001308040139014884
+      },
+      "strongest": [
+        {
+          "id": 17610,
+          "type": "LoVP18",
+          "contacts": 48,
+          "source": "middle",
+          "count": 4,
+          "contribution": 4.025373834159607,
+          "lastArrivalMS": 933.5
+        },
+        {
+          "id": 18464,
+          "type": "LoVP18",
+          "contacts": 26,
+          "source": "frontal",
+          "count": 6,
+          "contribution": 2.0821751337926004,
+          "lastArrivalMS": 924.2
+        },
+        {
+          "id": 11769,
+          "type": "LoVP18",
+          "contacts": 8,
+          "source": "frontal",
+          "count": 4,
+          "contribution": 0.4621789942570208,
+          "lastArrivalMS": 927.5
+        },
+        {
+          "id": 521059,
+          "type": "PLP019",
+          "contacts": 5,
+          "source": "middle",
+          "count": 19,
+          "contribution": -0.2261977208123849,
+          "lastArrivalMS": 917.6
+        },
+        {
+          "id": 10031,
+          "type": "AOTU041",
+          "contacts": 5,
+          "source": "middle",
+          "count": 19,
+          "contribution": -0.10117730629321967,
+          "lastArrivalMS": 899.6
+        },
+        {
+          "id": 10898,
+          "type": "AVLP476",
+          "contacts": 1,
+          "source": "middle",
+          "count": 25,
+          "contribution": 0.04958889292181944,
+          "lastArrivalMS": 917.2
+        },
+        {
+          "id": 10502,
+          "type": "AOTU041",
+          "contacts": 1,
+          "source": "middle",
+          "count": 23,
+          "contribution": -0.04274692291717558,
+          "lastArrivalMS": 934.8
+        },
+        {
+          "id": 10914,
+          "type": "LoVC18",
+          "contacts": 1,
+          "source": "middle",
+          "count": 2,
+          "contribution": 0.0004580929577259439,
+          "lastArrivalMS": 830.2
+        },
+        {
+          "id": 905247,
+          "type": "vPR9_b",
+          "contacts": 4,
+          "source": "middle",
+          "count": 7,
+          "contribution": -0.00013802058864496826,
+          "lastArrivalMS": 773.3
+        },
+        {
+          "id": 802748,
+          "type": "INXXX110",
+          "contacts": 19,
+          "source": "middle",
+          "count": 10,
+          "contribution": -0.0000018625771558653172,
+          "lastArrivalMS": 650
+        },
+        {
+          "id": 802745,
+          "type": "INXXX110",
+          "contacts": 22,
+          "source": "middle",
+          "count": 9,
+          "contribution": -0.0000015696609407331762,
+          "lastArrivalMS": 644.4
+        },
+        {
+          "id": 22047,
+          "type": "AN00A006",
+          "contacts": 1,
+          "source": "middle",
+          "count": 23,
+          "contribution": -0.000001308040139014884,
+          "lastArrivalMS": 702.1
+        },
+        {
+          "id": 13223,
+          "type": "LoVP18",
+          "contacts": 11,
+          "source": "frontal",
+          "count": 7,
+          "contribution": 0.0000013073411082299248,
+          "lastArrivalMS": 658.1
+        },
+        {
+          "id": 902704,
+          "type": "IN12B009",
+          "contacts": 11,
+          "source": "middle",
+          "count": 9,
+          "contribution": -0.000001130165346437656,
+          "lastArrivalMS": 651.3
+        },
+        {
+          "id": 556834,
+          "type": "LoVP18",
+          "contacts": 10,
+          "source": "frontal",
+          "count": 6,
+          "contribution": 7.299935904619453e-7,
+          "lastArrivalMS": 648.6
+        },
+        {
+          "id": 801387,
+          "type": "IN12B009",
+          "contacts": 7,
+          "source": "middle",
+          "count": 7,
+          "contribution": -5.407513385115678e-7,
+          "lastArrivalMS": 647.9
+        },
+        {
+          "id": 516484,
+          "type": "LoVP18",
+          "contacts": 12,
+          "source": "frontal",
+          "count": 3,
+          "contribution": 1.3614964851960845e-7,
+          "lastArrivalMS": 612.2
+        }
+      ]
+    }
+  ],
+  "error": {
+    "voltage": 6.394884621840902e-14,
+    "current": 3.907985046680551e-14,
+    "packet": 0,
+    "decomposition": 1.3322676295501878e-13
+  },
+  "frames": 1400,
+  "outcomes": {
+    "spikes": [
+      0,
+      1
+    ],
+    "foodNL": 0,
+    "waterNL": 0,
+    "position": [
+      -40.764547973655525,
+      9.748411695367539,
+      0
+    ]
+  },
+  "checks": {
+    "pairedInputs": true,
+    "membrane": true,
+    "ledger": true,
+    "unchanged": true
+  },
+  "integrity": true
+}

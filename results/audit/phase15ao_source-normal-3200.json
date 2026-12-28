@@ -1,0 +1,37 @@
+{
+  "scene": "normal",
+  "ticks": 3200,
+  "gitHead": "01074c4b1de95887b31e7f3c4beabbc7178cbc80",
+  "gitDirty": false,
+  "complete": true,
+  "harness": "e7e6996ba4758bc849a82926f0bd9462a96d4e4be596b6e6fe5cabaa7c2589f4",
+  "scope": "Observer only. Units are mV relative to rest, times in ms. An input contribution quantifies the voltage in the intact recorded trajectory. It is not the behavioural effect of a lesion.",
+  "events": [],
+  "error": {
+    "voltage": 4.884981308350689e-14,
+    "current": 4.973799150320701e-14,
+    "packet": 0,
+    "decomposition": 0
+  },
+  "frames": 3200,
+  "outcomes": {
+    "spikes": [
+      0,
+      0
+    ],
+    "foodNL": 0,
+    "waterNL": 164.1817455707645,
+    "position": [
+      16.489138517707236,
+      -18.71124883406147,
+      0
+    ]
+  },
+  "checks": {
+    "pairedInputs": true,
+    "membrane": true,
+    "ledger": true,
+    "unchanged": true
+  },
+  "integrity": true
+}

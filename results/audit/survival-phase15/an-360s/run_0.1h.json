@@ -1,0 +1,134 @@
+{
+  "gitHead": "64a8a1d",
+  "gitDirty": false,
+  "candidateSha256": "92bc79791f8218838130d3d15049c7f42bd5e58973f33efff919db67cfea1881",
+  "checkpointSha256": "3936525aed324cc0d0cf107b853aaa7e7961015ac56eb9da5f34774b08638ed9",
+  "circuitSha256": "9c47ae4e99401ae032ee9a7273cda09a45cd5931700110db416707a5988de230",
+  "worldSha256": "c75835f6a598c5b9be0433152c0cbb0faa6e76071ddca551a1ebe8c71d911c66",
+  "runtimeSha256": "fe0a0e26c7ef7b5d3b85659b377f72de684ce5358840bdc14ac0729ac6c56eec",
+  "timestamp": "2026-12-28T18:28:50.461Z",
+  "command": "node audit/survival_pilot.mjs --mode normal --hours 0.1 --milestones 0.01,0.02,0.05,0.1,0.15,0.167,0.25,0.5,0.75,1,3,6,12,15,24,36,48 --checkpoint-dir /home/research/NNN/phase15/test15an/normal --checkpoint-interval-hours 0.05 --out /home/research/NNN/phase15/test15an/normal/run.json",
+  "note": "Continuous Habitat + UnifiedLocalCircuit autonomous survival pilot with SHA-256 checkpoint/resume; does NOT overwrite frozen results/survival3/.",
+  "allAlive": true,
+  "nanFree": true,
+  "rows": [
+    {
+      "label": "matched",
+      "mode": "normal",
+      "tag": "d783599dfa6be466",
+      "compatTag": "d783599dfa6be466",
+      "checkpointDir": "/home/research/NNN/phase15/test15an/normal/matched_normal_d783599dfa6be466",
+      "initEnergy": null,
+      "initWater": null,
+      "targetHours": 0.1,
+      "elapsedHours": 0.1,
+      "wallSeconds": 1298.38,
+      "secPerSimHour": 12983.8,
+      "est48hHoursWall": 173.12,
+      "alive": true,
+      "cause": null,
+      "nanFree": true,
+      "startWater": 0.7563,
+      "endWater": 1,
+      "startEnergy": 0.7142,
+      "endEnergy": 1,
+      "foodNL": 910.3,
+      "waterNL": 164.182,
+      "sips": 968,
+      "flights": 0,
+      "restFrac": 0,
+      "dayMs": 360000,
+      "nightMs": 0,
+      "dayNightTransitions": [],
+      "firedScheduledEvents": [],
+      "checkpointsSaved": 4,
+      "restores": [],
+      "maxError": 2.489741746103391e-11,
+      "solitary": {
+        "fromMs": 0,
+        "ticks": 36000,
+        "firstSpikeMs": null,
+        "firstLipDriveMs": null,
+        "firstOverlapMs": null,
+        "firstFoodMs": 34990,
+        "firstWaterMs": 1660,
+        "total": [
+          0,
+          0
+        ],
+        "spikeTicks": 0,
+        "labellarTicks": 0,
+        "episodes": 0,
+        "prevActive": false,
+        "peakLabellar": 0,
+        "peakCurl": 0,
+        "peakAN": 0.0005078312231606459,
+        "peakAscending": 0.8792184876046043,
+        "peerTouchTicks": 0,
+        "firstRecruitment": null,
+        "firstOverlap": null,
+        "sourceNL": [
+          911.1060015525293,
+          164.18174557074627
+        ],
+        "sourceWithDriveNL": [
+          0,
+          0
+        ],
+        "swallowedWithDriveNL": [
+          0,
+          0
+        ],
+        "peakOverflow": 508.07730841900013,
+        "contactMismatch": 0
+      },
+      "foodMeals": [
+        {
+          "start": 34.99,
+          "nL": 330.00000000000307,
+          "last": 89.67
+        },
+        {
+          "start": 198.87,
+          "nL": 580.2996306578601,
+          "last": 359.83
+        }
+      ],
+      "waterMeals": [
+        {
+          "start": 1.66,
+          "nL": 164.1817455707645,
+          "last": 19.7
+        }
+      ],
+      "samples": [
+        {
+          "min": 5,
+          "hours": 0.083,
+          "light": 1,
+          "alive": true,
+          "water": 1,
+          "energy": 1,
+          "foodNL": 757.031,
+          "waterNL": 164.182,
+          "sips": 781,
+          "flights": 0,
+          "eventsFired": 0,
+          "nearWaterTicks": 2725,
+          "nearFoodTicks": 16281,
+          "footWaterTicks": 2116,
+          "footSweetTicks": 16232,
+          "lipTouchTicks": 17372,
+          "waterIntakeDeltaNL": 164.182,
+          "foodIntakeDeltaNL": 757.031,
+          "waterDelta": 0.2437,
+          "energyDelta": 0.2858,
+          "airTicks": 0,
+          "flightDelta": 0,
+          "wakeMean": 1,
+          "er5Mean": 0.1299
+        }
+      ]
+    }
+  ]
+}
