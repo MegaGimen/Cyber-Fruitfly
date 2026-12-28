@@ -1,3 +1,29 @@
+# Phase 15AA–AC · 源码和复查路径
+
+[本轮五项结果](ping.md) · [实测与局限](essay.md) · [独处 6 分钟](results/audit/survival-phase15/z-360s/run_0.1h.json) · [公开研究页](https://megagimen.github.io/Cyber-Fruitfly/autonomous.html?scene=life&v=bc4b139)
+
+Z、AA、AB 和 AC 是串行继承的实验代码。同一版本中的场景共用一个 CandidateRoom。Z 正在验证独立打包页，尚未替换公开版。以下从当前仓库执行，Z、AA 和 AB 分别指向 843ce1e、6e6493f 和 bba546a 的干净源码目录。试验结果不可写回原存档。屏幕、时长、接合不符合判据会返回非零退出，查看报告中的 checks 与 phenotype。
+
+```bash
+export CYBER_CNS_MMAP=1 MALLOC_ARENA_MAX=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+out=$(mktemp -d)
+node audit/late_meal.mjs --source "$Z" --start results/audit/survival-phase15/z-180s --out "$out/late.json"
+node audit/taste_history.mjs --source "$Z" --out "$out/sustainZ.json"
+node audit/taste_history.mjs --source "$AB" --out "$out/sustainAB.json"
+node audit/access_path.mjs --source "$AB" --ticks 340 --out "$out/accessAB.json"
+node audit/court_integration.mjs --source "$AA" --mode extended --ticks 1400 --out "$out/encounter.json"
+(cd "$AA" && node audit/frontal_input.mjs --out "$out/screen.json")
+(cd "$AB" && node audit/taste_feedback.mjs --out "$out/feedback.json")
+```
+
+复眼几何提取需要 [Hoeller 等表 S1](https://ars.els-cdn.com/content/image/1-s2.0-S0092867426009414-mmc2.xlsx) 及仓库数据准备脚本取得的 MaleCNS v1.0。脚本只做离线注册。运行时读取已生成的视野和局部接触表。
+
+```bash
+python tools/frontal_fields.py --table "$TABLE_S1" --check
+python tools/build_frontal_network.py --check
+python tools/build_taste_feedback.py --check
+```
+
 # Phase 15Y–Z · 观察入口与独立复查
 
 [现有研究页](https://megagimen.github.io/Cyber-Fruitfly/autonomous.html?scene=life&v=bc4b139) · [本轮结果](ping.md) · [文献与未通过项](essay.md) · [原始断路](results/audit/phase15v_late_noOral.json)

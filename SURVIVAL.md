@@ -1,3 +1,10 @@
+# Phase 15Z–AC · 营养恢复、停食和复飞
+
+- [x] 843ce1e 在同一个连续试验中有纯水和食物吞入、体内补给、完整的来源记录及累计 360 秒的独处求偶监测。没有利用求偶口器的活动。[180 秒](results/audit/survival-phase15/z-180s/run_0.05h.json)与[360 秒](results/audit/survival-phase15/z-360s/run_0.1h.json)。
+- [ ] 6 分钟内还在同一处吸入，体液累计溢出 465.11 nL。AB 的[早期饮水](results/audit/phase15ab_access.json)反而受到静态输入尺度影响。后继版本要从零重测喝水、进食、停止和再进食，不能用 Z 补前半段。
+- [x] 旧 524c0f7 分别在 [27.5 小时](results/audit/survival-phase15/normal-27.5)和 [27.75 小时](results/audit/survival-phase15/normal-27.75)保存了首飞及再飞证据。FlightRecord 的起点分别为 9,887,384 和 9,931,936 个 10 ms 步，即 27:27:53.84 和 27:35:19.36。此处时间表示模拟经过时长。
+- [ ] 最终同代成虫生活、独立后代及 48 小时控制组均未达到验收条件。旧版 524c0f7 的恢复缺陷仍适用。
+
 # Phase 15Y–Z · 同一口器的两条支路
 
 - [x] V 的[连续重放](results/audit/phase15v_late.json)通过输入分解、来源守恒和复原核对，仅去掉求偶支路仍能摄食。Y 的[360 秒](results/audit/survival-phase15/y-360s/run_0.1h.json)持续观察不再出现独处放电。

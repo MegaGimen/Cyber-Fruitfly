@@ -1,3 +1,11 @@
+# Phase 15AC 接手点 · 2026-12-28 上海时间约 22 时 06 分
+
+原验收方已亲自实施。用户刚确认不走全脑重建路线。保留已有实测感觉、神经、身体和激素模型，按局部回路和真实接触计数推进。先看 ping.md 顶部、下文“1.0 的五项验收终点”、git status、tmux ls 以及内存。目录 /home/research/NNN/Cyber-Fruitfly，P=/home/research/NNN/phase15。严禁调整用户单独在改的观察室和 senses 新文件，明确列出自己的路径分批提交并推送 origin/main。
+
+- 真实同体进水进食已在 843ce1e 成立，但持续进食过量。AB 断路提示可能放大了 GNG521、DNge173、DNge174 与 GNG108 的回返，加入新投射还会在新细胞完全沉默时无意削弱原水路。先看 results/audit/phase15{z_loaded,z_history,ab_history,ab_access}.json。AC 606c082 测试按开放通道贡献附加电导，P/work/access 和 P/work/history 接受标签参数。保留失败并验证各自行为。若持续弱糖仍能维持高兴奋，查 P/work/habAnatomy.log 中 GNG115、GNG582 等双向真实抑制投射，结合论文，先核实身份及电流。不能按能量、食物标签、时间等设定停止。
+- AA 的正前方成像支持真实信号到达，14 秒相遇中 LoVP18 有信号，aSP22 仍无放电。P/work/runPair 记录雌雄和求偶电流。继续核对真正接合、飞行与复飞及完整生活，不用命中固定时间点。
+- 后台先按只读检查 P/logs/{normal,noFood,noWater,child}.log、P/test15{p,t,v,y,z,ab}/status、normal.log 和 raw-exact-life-18000.log。Z 的 18,000 步成品核对和 Worker 已顺序排在同一批实验。仍未发布。不要拼接不同版的生活。旧 524c0f7 存档已到 27.75 小时，子代到 11 小时。P/work/keep.py 与 packMilestones.py 保留后续第 36、48 小时及子代每小时的 300 秒滚动存档。P/work/save_audit.py 核对每份结果是否完整且来自匹配版本。按内存余量排队，切勿同时启动几个重型试验。
+
 # Phase 15Z 接手点 · 2026-12-28 上海时间约 21 时 06 分
 
 用户明确要求局部神经回路自主生活。先读本节及后面“1.0 的五项验收终点”、ping.md 顶部。扫描完整解剖表只为找连接、统计真实传入负荷及折算视野。不把全脑重建或逐个拟合突触作为任务。多蝇场景保留有完整边表的上游感觉脉冲实现，局部接管的神经元不能再开第二份状态。非神经的身体模型可以保留，严禁人工公式选动作。用户的观察室、senses 和旧未跟踪结果都保持原样。按明确路径分批提交自己的代码、正反结果与交付，推送 origin/main。

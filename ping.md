@@ -1,3 +1,11 @@
+# Phase 15Z–AC · 同一个体喝水、进食和过量取食的原因
+
+1. **神经自主性部分通过。** [Z 同一生活场景](results/audit/survival-phase15/z-360s/run_0.1h.json)第 1.77 秒吞纯水，第 121.04 秒吞食物，36,000 步无独处求偶放电，液面转移均有口器接触。[第 180 秒切断足糖味觉](results/audit/phase15z_loaded.json)后 260 ms 停止从食物盘取液。只切唇瓣味觉仍能吃。AB 接入真实负反馈，但[意外削弱了饮水](results/audit/phase15ab_access.json)。606c082 继续检验静默细胞是否应改变原有输入强度。
+2. **持续生活未通过。** Z 在六分钟内喝水 200.26 nL，摄食 808.73 nL，体水和能量满后仍继续吃。仅凭资源从正数变少不足以通过。历史 524c0f7 已超过 27.75 小时，[存档](results/audit/survival-phase15/normal-27.75)记录两次确认飞行，仍未补纯水。
+3. **繁殖未通过。** [AA](results/audit/phase15aa_long.json) 14 秒相遇中看到 LoVP18 有放电，aSP22 为零。旧谱系[子代第 11 小时](results/audit/survival-phase15/f1-39600/record.json)仍无饮食。
+4. **观察室部分通过。** P 公开研究页在前 [30 分钟](results/audit/survival-phase15/current-30m/run_0.5h.json)只吃了 24.79 nL。Z 已单独构建，正在核对成品。公开版未切换。
+5. **复现部分通过。** [复眼正前方注册](results/audit/phase15aa_screen.json)、[味觉反馈](results/audit/phase15ab_feedback.json)及[逐感受器读数](results/audit/phase15ab_history.json)均保留。缺失的视觉放电、部分干预无效、过量摄入和同版长测都还需要处理。
+
 # Phase 15Y–Z · 口器的因果对照和饮水调节实验
 
 1. **神经自主性部分通过。** [V 只断求偶到口器](results/audit/phase15v_late_noOral.json)仍吃完 330 nL，首次抽取推迟 6.47 秒。[切断整个升行组](results/audit/phase15v_late_noAN.json)改变路线，180 秒内没有吸入食物。Y 独处 360 秒无误放电，但[相遇](results/audit/phase15y_long.json)也没有触发 aSP22。843ce1e 加入 19 颗饮水调节中继，已验证电流方向。自由行为仍待检验。
