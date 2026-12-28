@@ -1,0 +1,12 @@
+Opt-in visual projections 5357463c66b34287abfcf8eae6799609e2e9251631cd53ea7521e79ceb2c36a2 AVX-512F
+file:///home/research/NNN/phase15/frozen-010ce98/habitat/world.mjs:306
+      if (amount < 0 || f.amount < 0) throw Error('invalid supply')
+                                            ^
+
+Error: invalid supply
+    at CandidateRoom.check (file:///home/research/NNN/phase15/frozen-010ce98/habitat/world.mjs:306:45)
+    at CandidateRoom.step (file:///home/research/NNN/phase15/frozen-010ce98/unified/world.mjs:513:10)
+    at CandidateRoom.step (file:///home/research/NNN/phase15/frozen-010ce98/meniscus/room.mjs:31:11)
+    at file:///home/research/NNN/Cyber-Fruitfly/audit/meal_supply.mjs:61:5
+
+Node.js v24.22.1
