@@ -1,3 +1,4 @@
+import {strideTouch,strideRefHz} from './stride.mjs'
 import { bluebellContacts } from './gustation.mjs'
 import { independentOfDisplay, displaySlots } from './display.mjs'
 // Sensorimotor integration upstream of the identified initiation DNs.
@@ -257,6 +258,11 @@ function settleTouch(a) {
     const shared = a.thirstCandidate.circuit.v[i]
     d[j] = shared - l.touchIN[j]
     l.touchIN[j] = shared
+  }
+  if (a.thirstCandidate.strideNet) for (const [j,k] of strideTouch) {
+    const shared=clip(l.state[k]/strideRefHz)
+    d[j]=shared-l.touchIN[j]
+    l.touchIN[j]=shared
   }
   const corrected = q.correction.fill(0)
   project['touchIN>walkDN'](d, corrected)

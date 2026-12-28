@@ -1,3 +1,4 @@
+import {bindStride, unbindStride} from './stride.mjs'
 import {updateDisplay,displayReadout}from './display.mjs'
 // Unified single-specimen MaleCNS v1.0 local circuit replacing Priority 1
 // (feeding/water initiation), Priority 2 (hygrotaxis / unrewarded-patch leaving /
@@ -1115,6 +1116,11 @@ export class UnifiedLocalCircuit {
             nextArr[i] = 0
             continue
           }
+          if (a?.thirstCandidate?.strideNet) {
+            // Mirror only. The 1 ms VNC step is the sole DNg100 integrator.
+            nextArr[i] = stateArr[i]
+            continue
+          }
           let dCur = 0
           const lInc = locoIncoming[i]
           for (let k = 0; k < lInc.length; k++) dCur += stateArr[lInc[k][0]] * lInc[k][1]
@@ -1465,6 +1471,7 @@ export function installFlyHooks(w, a) {
   bindStance(a)
   bindEngagement(a)
   bindSegmental(a)
+  bindStride(a)
   const endo = a.endocrine
 
   if (endo) {
@@ -1883,6 +1890,7 @@ export function detachCandidateHooks(w) {
     const b = a.brain
     detachMaintenance(a)
     unbindEngagement(a)
+    unbindStride(a)
     delete a.brain.legs.motor
     unbindStance(a)
     detachCourt(a)
