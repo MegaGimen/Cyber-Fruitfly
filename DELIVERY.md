@@ -1,5 +1,13 @@
 # Phase 15O–P · 视觉引发飞行
 
+[快速逼近](https://megagimen.github.io/Cyber-Fruitfly/autonomous.html?scene=loomFast&v=bc4b139) · [食物和纯水](https://megagimen.github.io/Cyber-Fruitfly/autonomous.html?scene=life&v=bc4b139) · [无纯水对照](https://megagimen.github.io/Cyber-Fruitfly/autonomous.html?scene=lifeNoWater&v=bc4b139) · [同场两只](https://megagimen.github.io/Cyber-Fruitfly/autonomous.html?scene=lifeShared&v=bc4b139)
+
+当前研究页由 aea6688 打包，页面提交 bc4b139。本机 0.0.0.0:8867 与 GitHub Pages 的 HTML 经下载比对，SHA-256 均为 `5c94d85ebef2c677aa45b27aa345f0529175593d974bfb44bf7878e0ad485502`。稳定版首页与本机 8866 仍保留早期版本。
+
+**食物和纯水。** 用鼠标点「启动」后即可观察。[打包记录](results/audit/phase15p_packed-life-12000.json)与[独立记录](results/audit/phase15p_raw-life-12000.json)核对 12,000 个连续步和 14 次回放。首餐 15.75 s，17.59 s 体水和能量同时恢复到高于初值且已有水分吸收。120 s 时吞食 24.787 nL，实际吸收水 12.466 nL，体水 0.7563 → 0.7751，能量 0.7142 → 0.7310。该时段纯水和飞行为零。
+
+**未通过的用例。** [Worker 记录](results/audit/phase15p_worker.json)中 60 个开场的 79 个个体读数检查通过，水滴场景饮水 30.663 nL。0.5 µL 糖滴没有吞食，MN9 峰值 0.2997，两个原有门槛仍失败。正常组、去掉食物、去掉独立水源和未授精亲代的完整同版证据尚未齐备。
+
 **同一只果蝇有一次由外部暗影引起的持续飞行。** 结果来自冻结版 c72df5e，脚本 d3fea01。原场景暗盘速度从 3,200 改为 6,400 mm/s，其余初态相同。没有向神经元注入兴奋，没有写入何时起飞。前 5 s 中，自第 460 ms 确认，按原始观察器回计满足空气动力支撑的飞行 4.72 s，最高 20.07 mm。[全部 21 组原始对照](results/audit/phase15o_loom.json)包含较慢刺激和未起飞个案。这是探索性试验，尚未完成独立留出。
 
 | 按同一初态改变的条件 | 1 秒内确认飞行 | 结果解释 |
@@ -14,7 +22,7 @@
 
 [同版另五个初态](results/audit/phase15o_free.json)都未确认飞行。生活组前 30 秒摄入 24.787 nL 食物，未摄入纯水。不能由威胁诱发的单次飞行推断日常活动频率。
 
-aea6688 新增快速逼近初态，保留前 59 个开场。浏览器加载[60 个选项与真实回放](results/audit/phase15p_browser.json)。独立模拟与打包 Worker 比对[快速 500 帧](results/audit/phase15p_packed-loomFast-500.json)、[静止 120 帧](results/audit/phase15p_packed-loomStill-120.json)、[原速 120 帧](results/audit/phase15p_packed-loom-120.json)，所测的身体、激素、口器、神经、胸部振动和气动力均逐帧相符。快速组有 22 次前后帧检查。该版尚待生活场景长对照和发布。下方 ffb1f09 为前一版预览记录。
+aea6688 新增快速逼近初态，保留前 59 个开场。浏览器加载[60 个选项与真实回放](results/audit/phase15p_browser.json)。独立模拟与打包 Worker 比对[快速 500 帧](results/audit/phase15p_packed-loomFast-500.json)、[静止 120 帧](results/audit/phase15p_packed-loomStill-120.json)、[原速 120 帧](results/audit/phase15p_packed-loom-120.json)，所测的身体、激素、口器、神经、胸部振动和气动力均逐帧相符。快速组有 22 次前后帧检查。三个视觉条件都只核对本次刺激，另有上方生活组的连续记录。下方 ffb1f09 为前一版预览记录。
 
 复现从当前仓库执行，先用 `git worktree add --detach /tmp/cyber-15o c72df5e` 准备不含局部修改的目录。在原仓库执行第一条，后两条在该目录执行。系留试验保留落地失败的非零返回码。
 
@@ -29,7 +37,7 @@ node --expose-gc audit/wing_physiology.mjs --mode tether --out /tmp/tether.json
 
 # Phase 15J–N · 自主摄食、转向与当前缺口
 
-[打开自主生活预览](https://megagimen.github.io/Cyber-Fruitfly/autonomous.html?scene=life&v=ffb1f09)。本机服务在 0.0.0.0 的 8867 端口。选择「自主生活 · 食物和纯水」，点「启动」。可以通过「怎么看」切换成相同基线的无水、无食、甜液无热量及两只同场对照。原 Pages 首页和 8866 端口仍在旧版。最新实验代码的证据独立列在下方。
+本节保留历史页面 c233b94 和代码 ffb1f09 的证据。当前预览已更新，旧页请用 `git show c233b94:docs/autonomous.html` 复现。该版另有[半小时存档](results/audit/survival-phase15/previous-30m/run_0.5h.json)。
 
 **最明确的新结果是自主进食和吸收。** 预览的[初态](integrated/living.json)直接来自生存试验。没有写入事件时刻的动作。公开预览 ffb1f09 与独立运行 b03fa36 的前 120 s 有 12,000 个时间步，姿态、能量、激素、双侧走路和取食信号、盘内余量和实际摄入等序列摘要相同。14 次前后跳转核对通过。[原始仿真](results/audit/phase15j_raw_120s.json) · [修复前预览](results/audit/phase15j_packed_120s.json) · [修复后预览](results/audit/phase15j_fixed_120s.json)
 

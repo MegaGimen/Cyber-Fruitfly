@@ -1,3 +1,12 @@
+# Phase 15Q 正在做雌蝇听觉和生殖 · 2026-12-28 上海时间 16 时
+
+接手者请先看本节、下一节及“1.0 的五项验收终点”，再看 ping.md。用户已让验收方直接做。不要更改已运行进程的冻结代码。P=/home/research/NNN/phase15，内存和交换空间偏紧。做好工作区隔离，保留初始不相关修改。
+
+- 当前预览已实际发布。[快速逼近](https://megagimen.github.io/Cyber-Fruitfly/autonomous.html?scene=loomFast&v=bc4b139) · [食物和纯水](https://megagimen.github.io/Cyber-Fruitfly/autonomous.html?scene=life&v=bc4b139) · [无纯水对照](https://megagimen.github.io/Cyber-Fruitfly/autonomous.html?scene=lifeNoWater&v=bc4b139) · [同场两只](https://megagimen.github.io/Cyber-Fruitfly/autonomous.html?scene=lifeShared&v=bc4b139)。网页 bc4b139，用 aea6688 打包，0.0.0.0:8867 和线上散列相同。60 组启动及 12,000 步连续生活通过，79 个个体读数正确。0.5 µL 糖滴失败。主页与 8866 保持原状。下方尚未发布的旧说法已经过时。
+- 关注 P/test15p/normal.log 及同一版本未受精亲代 lineage-180.log。父代存档在 test15p/parent。P/test15p/life.sh normal 3 会从该版自己的状态继续。P/test15fix/normal-1.log 和 test15e/normal.log 是旧版，不与新版相加。524c0f7 已有 P/milestones/normal-17 和同一后代 age-21600，仍在续算。长测下一步 24、48 小时及死因，F1 按 300 秒滚动，控制组日志见下节。时段不能拼接。
+- 当前正在实现和对照 JO-A / JO-B 声波输入与 VPO。原始表在 ../banc/888，图提取程序 tools/build_auditory.py，分析中间文件 P/work/sound。Q 在开发，尚未部署。别覆盖上一版的好结果。有证据再将神经响应接到肌肉。第三腋片反应见 phase15ax_recording.json，不支持单独解释触地终止，不能把微弱信号加工成强制停翅。GF 电压对照加入了倾角敏感性，没用行为调参。Phase15n 六个独处口渴起点全都吃到果汁但没有接触纯水盘，继续解决湿度/气味权衡和糖滴。
+- 每阶段提交代码、完整结果和文档，更新 ping 和交付记录，推送至 origin/main。观察室复验可参考 P/test15p/run.sh 及 P/ui/fast-browser.js，命令和目录按新提交独立命名。单纯复现上述结果不等于全部任务通过。
+
 # Phase 15P 接续点 · 2026-12-28 上海时间约 16 时
 
 用户授权原验收方直接接手。按后面的“1.0 的五项验收终点”持续做，先读本节及 ping.md 顶部。P=/home/research/NNN/phase15。保留已有后台作业，勿把不同代码的时间或表现相加。尽量少占内存。

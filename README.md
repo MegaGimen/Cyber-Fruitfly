@@ -1,8 +1,8 @@
 # Cyber-Fruitfly · 数字果蝇观察室
 
-**[自主生活预览 · 食物和纯水](https://megagimen.github.io/Cyber-Fruitfly/autonomous.html?scene=life&v=ffb1f09)** · [无纯水对照](https://megagimen.github.io/Cyber-Fruitfly/autonomous.html?scene=lifeNoWater&v=ffb1f09) · [同场两只](https://megagimen.github.io/Cyber-Fruitfly/autonomous.html?scene=lifeShared&v=ffb1f09)
+**自主生活预览**　[快速逼近](https://megagimen.github.io/Cyber-Fruitfly/autonomous.html?scene=loomFast&v=bc4b139) · [食物和纯水](https://megagimen.github.io/Cyber-Fruitfly/autonomous.html?scene=life&v=bc4b139) · [无纯水对照](https://megagimen.github.io/Cyber-Fruitfly/autonomous.html?scene=lifeNoWater&v=bc4b139) · [同场两只](https://megagimen.github.io/Cyber-Fruitfly/autonomous.html?scene=lifeShared&v=bc4b139)
 
-点「启动」。在默认生活初态的本次记录中，2.66 秒首次飞行，44.70 秒首次吞食，49.26 秒体水和能量同时超过初始值。用「口器」放大，左右方向键逐帧回放。右侧「停步与取食」包括吸器、腿部和已吸收水分。时间为仿真时间，实际等待取决于设备。该页已与独立模拟逐帧比对前两分钟。完整的自主生活和繁殖仍在验证，详见 [进度和失败记录](DELIVERY.md)。
+选场景后点「启动」。想看起飞时，选「快速逼近」，在前半秒暂停，按左右键逐帧回放。右边切到「六足与飞行」，看神经活动、翼拍和气动力。想看取食时，选「食物和纯水」，点「口器」放大。当前版本这只果蝇在 15.75 秒开始吞食，17.59 秒体水和能量同时超过初始值。前两分钟没有喝纯水或飞行。时间为仿真时间。实测与限制见 [交付记录](DELIVERY.md)。
 
 [场景怎么看与怎样验收](results/integrated/GUIDE.md)　场景下方点「怎么看」可暂停，查看判据、同初态记录和对照组。
 

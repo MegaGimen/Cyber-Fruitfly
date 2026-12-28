@@ -1,9 +1,9 @@
 # Phase 15O · 视觉引发的飞行已复现，触地停止未通过
 
 1. **神经自主性部分通过。** c72df5e [自由运动](results/audit/phase15o_loom.json)中仅加快箱外暗盘，正前、左右均能引发持续飞行。LC4、长通路、AN19B001、动力肌任一断路后该次飞行消失。静止、远离和原速保留阴性。切掉巨纤维或跳肌没有影响。[触地停止](results/audit/phase15o_tether.json)和[巨纤维电位](results/audit/phase15voltage_voltage.json)未通过。
-2. **生存未通过。** ffb1f09 预览从第 900 秒续跑。历史 524c0f7 [连续正常组 15 h](results/audit/survival-phase15/normal-15/run_15h.json)还活着，体水 0.5756、能量 0.5135，食物、纯水和确认飞行都是零。恢复缺陷仍限制旧版证据。
-3. **谱系未通过。** 原 F1 仍在同版续算。接触恢复不是交配成功。
-4. **观察室部分通过。** 公开实验页暂为 ffb1f09。aea6688 新版增加「快速逼近」与动力肌、翼力等读数，60 个初态已在成品 Worker 启动。快速、静止、原速共 740 个采样步和 32 次回放核对相符，[浏览器](results/audit/phase15p_browser.json)第 154 帧回到 153 再前进，读数一致。生活场景独立模拟和打包页的两分钟核对仍在进行。
+2. **生存未通过。** aea6688 新观察室从零开始跑连续生活。ffb1f09 旧预览从第 900 秒续到第 1,800 秒已校验。历史 524c0f7 [连续正常组 15 h](results/audit/survival-phase15/normal-15/run_15h.json)还活着，体水 0.5756、能量 0.5135，食物、纯水和确认飞行都是零。恢复缺陷仍限制旧版证据。
+3. **谱系未通过。** 旧谱系 [F1 已到 6 小时](results/audit/survival-phase15/f1-21600/record.json)，体水 0.8086、能量 0.5542，仍无摄入。接触恢复不是交配成功。
+4. **观察室部分通过。** 新版已于 bc4b139 公开。[快速逼近](https://megagimen.github.io/Cyber-Fruitfly/autonomous.html?scene=loomFast&v=bc4b139) · [食物和纯水](https://megagimen.github.io/Cyber-Fruitfly/autonomous.html?scene=life&v=bc4b139) · [无纯水对照](https://megagimen.github.io/Cyber-Fruitfly/autonomous.html?scene=lifeNoWater&v=bc4b139) · [同场两只](https://megagimen.github.io/Cyber-Fruitfly/autonomous.html?scene=lifeShared&v=bc4b139)。aea6688 新版增加「快速逼近」与动力肌、翼力等读数，60 个初态已在成品 Worker 启动。快速、静止、原速共 740 个采样步和 32 次回放核对相符，[浏览器](results/audit/phase15p_browser.json)第 154 帧回到 153 再前进，读数一致。[生活场景两分钟核对](results/audit/phase15p_packed-life-12000.json)通过，首餐 15.75 秒，初次恢复 17.59 秒。两条小糖滴门槛仍失败。
 5. **复现部分通过。** 已公开[提取器](tools/build_wing_power.py)、[神经干预](results/audit/phase15o_pulse.json)、[恢复对照](results/audit/phase15o_contact_restore.json)与[试验脚本](audit/loom_power.mjs)。最终同版长测与冻结后独立留出仍待完成。
 
 ---
