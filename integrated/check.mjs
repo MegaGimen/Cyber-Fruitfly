@@ -113,7 +113,9 @@ export function trial(key, ticks, cut = {}) {
 if (import.meta.url === new URL('file://' + process.argv[1]).href) {
   const results = []
   const expected = check ? JSON.parse(readFileSync(file)) : []
-  for (const [key] of presets) {
+  // Archived IntegratedRoom comparisons cover the original 51 release IDs.
+  // The three additional CandidateRoom dust trials have their own worker checks.
+  for (const [key] of presets.filter(([key]) => !['dustHead','dustBack','dustMixed'].includes(key))) {
     const t = trial(key, times[key] ?? 12)
     if (check) assert.deepEqual(t, expected[results.length])
     results.push(t)

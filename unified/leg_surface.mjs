@@ -98,6 +98,7 @@ function angles(p, t, a, air) {
       if (seg === 'T1' && (j === 'coxa' || j === 'tibia')) v += 0.25 * p.hinge
       if (seg === 'T1' && j === 'coxa') v += p.groom * (0.8 + 0.22 * sin(t * 25) * sign)
       if (seg === 'T1' && j === 'tibia') v -= p.groom
+      if (p.wipe) v = p.wipe.pads[l] * v + p.wipe.target[7 * l + gait.joints.indexOf(j)]
       a[j + suffix] = v
     }
   }

@@ -45,6 +45,21 @@ export function skinPose(a) {
     displays: r.song ? [max(r.song.left, a.rival.left), max(r.song.right, a.rival.right)] : [0, 0],
     flexion: t ? r.sensor.angle : r.engagement.curl,
   }
+  // Use the same seven joint targets as the cleaning contact quadrature.
+  // A posterior sweep must not lift the forelegs. Keep legacy poses intact.
+  if (a.thirstCandidate?.circuit?.maintenance) {
+    pose.groom = 0
+    if (a.clean.active) {
+      pose.debris = a.clean.head
+      pose.notumDust = [...a.clean.back.load]
+    }
+    if (a.clean?.reach >= 0.001) {
+      const target = new Float32Array(42), pads = new Float32Array(6).fill(1)
+      a.clean.care.reach(target, pads)
+      a.clean.back.reach(target, pads)
+      pose.wipe = {target, pads}
+    }
+  }
   a.jaw?.orient(pose, a)
   m.stance?.constrain(pose, a)
   return pose

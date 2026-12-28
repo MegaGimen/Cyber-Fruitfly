@@ -141,6 +141,7 @@ export function anatomy(data,buffer,lod){
         if(seg==='T1'&&(j==='coxa'||j==='tibia'))v+=.25*a.hinge
         if(seg==='T1'&&j==='coxa')v+=a.groom*(.8+.22*sin(t*25)*sign)
         if(seg==='T1'&&j==='tibia')v-=a.groom
+        if(a.wipe)v=a.wipe.pads[leg]*v+a.wipe.target[7*leg+gait.joints.indexOf(j)]
         joint.angle=v
        }
       }

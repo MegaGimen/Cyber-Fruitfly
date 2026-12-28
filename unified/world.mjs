@@ -235,10 +235,14 @@ function decide(w, a) {
     a.nextSong = clip(Math.sqrt(rms) * max(r.song.left, r.song.right) * 4.5) * clip(1 - a.body.stroke * 1.6)
   }
   const motor = s.capacity * s.wake
+  // Increased effective joint stiffness damps loaded feet only. It cannot
+  // inhibit wing power, leg thrust for takeoff, or the latent walk command.
+  const stance = a.thirstCandidate?.circuit?.maintenance
+  const transmission = stance ? 1 / (1 + 4 * stance.support * clip(a.mech.foot)) : 1
   Object.assign(a.drive, {
-    gait: b.advance * motor,
-    left: b.turnL * motor,
-    right: b.turnR * motor,
+    gait: b.advance * motor * transmission,
+    left: b.turnL * motor * transmission,
+    right: b.turnR * motor * transmission,
     leg: mean(b.wings.jump) * motor,
     twitch: b.wings.terminal?.twitch(b.wings.jump) ?? b.wings.jump,
     raise: b.wings.raise,

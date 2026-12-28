@@ -1,5 +1,5 @@
-// Priority 4 same-version system audit on CandidateRoom (Unified 551-node MaleCNS circuit):
-// 1. All 51 presets startup (12 steps) + conservation check.
+// Priority 4 same-version system audit on CandidateRoom (Unified MaleCNS circuit):
+// 1. All 54 presets startup (12 steps) + conservation check.
 // 2. REAL physical split-stream conditioning (w.carrier + physical sucrose floor):
 //    5 arms: paired_0, paired_1 (swapped), unpaired_matched (EQUAL sugar reward delivered
 //    during odor-free air intervals!), unpaired_no_reward (no sugar control), frozen plasticity.
@@ -36,7 +36,7 @@ const circuitSha256 = createHash('sha256')
   .update(readFileSync(new URL('../thirst_circuit/circuit.json', import.meta.url)))
   .digest('hex')
 
-// --- 1. All 51 presets startup & conservation ---
+// --- 1. All 54 presets startup & conservation ---
 const startup = []
 for (const [key] of presets) {
   const w = new CandidateRoom(prepare(key))
@@ -256,7 +256,7 @@ const remainingScalarGates = [
 ]
 
 const checks = {
-  all51PresetsStartAndConserve: startup.length === presets.length && startup.every((r) => r.maxError < 1e-5),
+  all51PresetsStartAndConserve: startup.length === 54 && startup.length === presets.length && startup.every((r) => r.maxError < 1e-5),
   learningPairingSpecificAndMatchedReward:
     paired0.foodNL > 0 &&
     paired1.foodNL > 0 &&

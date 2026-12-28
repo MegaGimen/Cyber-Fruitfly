@@ -257,6 +257,14 @@ Object.assign(entries.get('thirstSolo'), {
   criterion:
     '分开检查是否足触水、唇触水、真正吞水和体水回升。停在果汁旁不算饮水。看左栏取食量判断有没有从果汁补水。',
 })
+add(
+  'dustHead dustBack dustMixed',
+  '灰尘落到不同部位，果蝇会用哪几条腿清洁？',
+  '第 0.5 秒落尘。放大果蝇，在右栏「清洁与姿态」对照灰尘余量、前后腿动作和 BRK 活动。可暂停后按左右键逐帧看。',
+  '腿动不一定能擦掉灰尘。看对应部位的余量是否下降，并观察支撑腿停稳和恢复行走的时间。',
+  'dustHead dustBack dustMixed openFed',
+  '三组共用饱足开阔地初态。负荷和动作幅度均为归一化模型值，灰尘只会在擦拭接触时减少。',
+)
 export const guides = entries
 
 const prior = {
@@ -366,6 +374,9 @@ export function installGuide(presets, pause) {
       const fluid = frame.food[0]?.pure
       const n = fluid ? a.water : a.food
       s = (fluid ? '实吞水 ' : '实吞食物 ') + n.toFixed(3) + ' nL'
+    } else if (key.startsWith('dust') && a.maintenance) {
+      const m = a.maintenance
+      s = '余量 · 头部 ' + m[0].toFixed(2) + ' · 左背 ' + m[1].toFixed(2) + ' · 右背 ' + m[2].toFixed(2)
     } else if (key === 'lay') s = '已产卵 ' + a.laid + ' 枚'
     else if (key.startsWith('open') || key === 'unfold') s = '离地 ' + a.air + ' 次'
     else s = '查看本次事件与个体读数'

@@ -1,11 +1,12 @@
 // Unified single-specimen MaleCNS v1.0 local circuit replacing Priority 1
 // (feeding/water initiation), Priority 2 (hygrotaxis / unrewarded-patch leaving /
 // bilateral tarsal sugar turn), and Priority 3 (visual obstacle steering) with
-// ONE deduplicated 551-node graph where shared descending/relay neurons
+// ONE deduplicated core graph where shared descending/relay neurons
 // (DNa02 #523769/#10360, DNa03 #519624/#10975, DNa01 #10442/#10760) each have
 // exactly ONE dynamic membrane state updated ONCE per 10 ms tick.
 // Does NOT modify integrated/room.mjs, habitat/world.mjs, endocrine/brain.mjs,
 // motor/water.mjs, motor/periphery.mjs, or habitat/sense.mjs.
+import { attachMaintenance, detachMaintenance, supportInput, sharedInput, maintenanceDots } from './maintenance.mjs'
 import circuit from './circuit.json' with { type: 'json' }
 import visMap from '../steering/inputs.json' with { type: 'json' }
 import compassDb from '../motor/compass.json' with { type: 'json' }
@@ -1124,7 +1125,7 @@ export class UnifiedLocalCircuit {
           for (let k = 0; k < lInc.length; k++) dCur += stateArr[lInc[k][0]] * lInc[k][1]
           // Real MaleCNS inhibition: GNG458 -> DNg100 (-2070), LAL073 -> DNg100 (-61)
           // Matches motor/periphery.mjs:182 physiological conductance scale (520).
-          const synInh = dCur / 520
+          const synInh = (dCur + supportInput(this,i)) / 520
           const wakeFactor = this.sleepManaged ? max(0, 1 - this.sleepRest) : 1
           nextArr[i] = max(0, tanh((this.locoDrive.arousal + synInh) * wakeFactor))
           continue
@@ -1142,7 +1143,7 @@ export class UnifiedLocalCircuit {
           const tInc = thermIncoming[i]
           let tCur = 0
           for (let k = 0; k < tInc.length; k++) tCur += stateArr[tInc[k][0]] * tInc[k][1]
-          nextArr[i] = max(0, tanh(tCur / (kind === KIND_THERM_PN ? 780 : 70)))
+          nextArr[i] = max(0, tanh(tCur / (kind === KIND_THERM_PN ? 780 : 70) + sharedInput(this,i)))
           continue
         }
         if (kind === KIND_BIT || kind === KIND_PRW075 || kind === KIND_IPC) {
@@ -1461,6 +1462,7 @@ export function installFlyHooks(w, a) {
   const tc = a.thirstCandidate
   const unified = tc.circuit
   const opts = tc.opts ?? {}
+  attachMaintenance(a,unified)
   const endo = a.endocrine
 
   if (endo) {
@@ -1762,6 +1764,7 @@ export function installFlyHooks(w, a) {
     const mergedCut = { ...w.cut, ...cut }
     env.janu = 0
     unified.syncSleepRing(a.sleep, mergedCut)
+    brain.grooming = a.clean?.drive ?? 0
     unified.locoDrive.arousal = clip((0.52 + 0.16 * brain.akhr + 0.08 * brain.spontaneous) * (env.vigor ?? 1))
     unified.locoDrive.arrest = 0
     unified.locoDrive.pfl2Drive = clip(
@@ -1814,9 +1817,9 @@ export function installFlyHooks(w, a) {
             : unified.dng100
     }
     // Replace artificial rest/brake gates with unified sleep-ring & GNG458 circuit outputs.
-    // Non-oral embodied postural restraints (contact, grooming, pressure, ovi) stay strictly at the motor brake layer.
+    // BRK reaches DNg100 via measured contacts and acts on stance separately.
     brain.rest = unified.sleepRest
-    brain.brake = clip(max(unified.gng458, unified.sleepRest, brain.contact, brain.grooming, brain.pressure, brain.ovi))
+    brain.brake = clip(max(unified.gng458, unified.sleepRest, brain.contact, brain.pressure, brain.ovi))
     // Inhibitory LAL073 modulation relative to resting tonic baseline (vRest = tanh(0.22)).
     const dOuter = 0.5 * (min(0, env.outer[0] - V_REST_TONIC) + min(0, env.outer[1] - V_REST_TONIC))
     const dInner = 0.5 * (min(0, env.inner[0] - V_REST_TONIC) + min(0, env.inner[1] - V_REST_TONIC))
@@ -1869,7 +1872,7 @@ export function installFlyHooks(w, a) {
   b.wings.recruit = (fb, fs, fcut = {}) => {
     const mergedCut = { ...w.cut, ...fcut }
     const wakeFactor = max(0, 1 - unified.sleepRest)
-    const bodyRestraint = clip(max(fb.contact, fb.grooming, fb.ovi, fb.pressure))
+    const bodyRestraint = clip(max(fb.contact, fb.ovi, fb.pressure))
     fb.advance = mergedCut.walk || mergedCut.DNg100 ? 0 : clip(unified.dng100 * wakeFactor * (1 - bodyRestraint) + fb.alarm)
     fb.landing = clip(fb.contact + unified.gng458 + (env?.landing ?? 0) + 0.6 * b.wings.reach)
     const savedGoal = fb.goal
@@ -1897,6 +1900,7 @@ export function detachCandidateHooks(w) {
   if (w.staticField && Object.hasOwn(w.staticField, 'rand')) delete w.staticField.rand
   for (const a of w.flies) {
     const b = a.brain
+    detachMaintenance(a)
     if (a.endocrine && Object.hasOwn(a.endocrine, 'secrete')) delete a.endocrine.secrete
     if (a.palate && Object.hasOwn(a.palate, 'sample')) delete a.palate.sample
     if (a.sleep && Object.hasOwn(a.sleep, 'updateRings')) delete a.sleep.updateRings
@@ -2025,6 +2029,20 @@ export class CandidateObservation extends BaseObservation {
           if (isAff) afferent += act
           if (isEff) efferent += act
           activeList.push((nd.idx & 262143) | (Math.min(63, Math.max(1, Math.round(act * 20))) << 18) | (isAff ? 1 << 24 : 0) | (isEff ? 1 << 25 : 0))
+        }
+        maintenanceDots(a,(idx,act,isAff,isEff)=>{
+          total += act
+          if(isAff) afferent += act
+          if(isEff) efferent += act
+          activeList.push((idx & 262143) | (Math.min(63, Math.max(1, Math.round(act*20))) << 18) | (isAff ? 1 << 24 : 0) | (isEff ? 1 << 25 : 0))
+        })
+        if (c.maintenance && a.clean) {
+          const m = c.maintenance, clean = a.clean
+          f.maintenance = [
+            clean.head, ...clean.back.load, mean(m.adn), mean(m.sweep), mean(clean.back.mgt),
+            ...m.segments, c.dng100, clean.care.level, ...clean.back.level,
+            clean.contact[0], clean.contact[1] + clean.contact[2],
+          ]
         }
         const dots = Uint32Array.from(activeList)
         f.local = {

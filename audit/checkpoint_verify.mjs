@@ -135,6 +135,7 @@ function runEquivalenceCase({ name, makeCfg, n1, n2, beforeSave, betweenStep }) 
 
 export function runCheckpointVerify({ quiet = false } = {}) {
   const cases = [
+    {name:'groom_mid_sweep',makeCfg:()=>prepare('dustMixed'),n1:90,n2:135},
     {
       name: 'survival3_foraging',
       makeCfg: () => {

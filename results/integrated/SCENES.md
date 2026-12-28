@@ -1,4 +1,4 @@
-# 51 个开场的观察问题与检查方法
+# 54 个开场的观察问题与检查方法
 
 [如何读数](GUIDE.md) · [同版结果](README.md) · [统一验收范围](../../ACCEPTANCE.md)
 
@@ -513,3 +513,33 @@
 6.5 秒内未碰墙，2.78 秒首次吞咽。关闭新增 LC16 支路后 0.83 秒碰墙。
 
 打开 [墙后果实 · 镜像](https://megagimen.github.io/Cyber-Fruitfly/?scene=screenMirror)　对照 [墙后的果实](https://megagimen.github.io/Cyber-Fruitfly/?scene=screen) · [墙后果实 · 雌雄同场](https://megagimen.github.io/Cyber-Fruitfly/?scene=screenPair) · [气味与取食](https://megagimen.github.io/Cyber-Fruitfly/?scene=fruit)
+
+## 落尘 · 头部
+
+**灰尘落到不同部位，果蝇会用哪几条腿清洁？** 第 0.5 秒落尘。放大果蝇，在右栏「清洁与姿态」对照灰尘余量、前后腿动作和 BRK 活动。可暂停后按左右键逐帧看。
+
+腿动不一定能擦掉灰尘。看对应部位的余量是否下降，并观察支撑腿停稳和恢复行走的时间。
+
+三组共用饱足开阔地初态。负荷和动作幅度均为归一化模型值，灰尘只会在擦拭接触时减少。
+
+打开 [落尘 · 头部](https://megagimen.github.io/Cyber-Fruitfly/?scene=dustHead)　对照 [落尘 · 背部](https://megagimen.github.io/Cyber-Fruitfly/?scene=dustBack) · [落尘 · 头部与右背](https://megagimen.github.io/Cyber-Fruitfly/?scene=dustMixed) · [开阔地 · 饱足](https://megagimen.github.io/Cyber-Fruitfly/?scene=openFed)
+
+## 落尘 · 背部
+
+**灰尘落到不同部位，果蝇会用哪几条腿清洁？** 第 0.5 秒落尘。放大果蝇，在右栏「清洁与姿态」对照灰尘余量、前后腿动作和 BRK 活动。可暂停后按左右键逐帧看。
+
+腿动不一定能擦掉灰尘。看对应部位的余量是否下降，并观察支撑腿停稳和恢复行走的时间。
+
+三组共用饱足开阔地初态。负荷和动作幅度均为归一化模型值，灰尘只会在擦拭接触时减少。
+
+打开 [落尘 · 背部](https://megagimen.github.io/Cyber-Fruitfly/?scene=dustBack)　对照 [落尘 · 头部](https://megagimen.github.io/Cyber-Fruitfly/?scene=dustHead) · [落尘 · 头部与右背](https://megagimen.github.io/Cyber-Fruitfly/?scene=dustMixed) · [开阔地 · 饱足](https://megagimen.github.io/Cyber-Fruitfly/?scene=openFed)
+
+## 落尘 · 头部与右背
+
+**灰尘落到不同部位，果蝇会用哪几条腿清洁？** 第 0.5 秒落尘。放大果蝇，在右栏「清洁与姿态」对照灰尘余量、前后腿动作和 BRK 活动。可暂停后按左右键逐帧看。
+
+腿动不一定能擦掉灰尘。看对应部位的余量是否下降，并观察支撑腿停稳和恢复行走的时间。
+
+三组共用饱足开阔地初态。负荷和动作幅度均为归一化模型值，灰尘只会在擦拭接触时减少。
+
+打开 [落尘 · 头部与右背](https://megagimen.github.io/Cyber-Fruitfly/?scene=dustMixed)　对照 [落尘 · 头部](https://megagimen.github.io/Cyber-Fruitfly/?scene=dustHead) · [落尘 · 背部](https://megagimen.github.io/Cyber-Fruitfly/?scene=dustBack) · [开阔地 · 饱足](https://megagimen.github.io/Cyber-Fruitfly/?scene=openFed)

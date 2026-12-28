@@ -1,5 +1,5 @@
 // Verify the exact packed inline Worker shipped inside docs/index.html,
-// including all 51 presets boot (2 steps), live continuous neural readouts
+// including all 54 presets boot (2 steps), live continuous neural readouts
 // (no NaN, mode='rate', unified=true, local.active > 0), and RESTORED original
 // dropSip > 0.3 nL regression threshold.
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs'
@@ -75,7 +75,7 @@ async function ensureGraph() {
   graphLoaded = true
 }
 
-// 1. Verify all 51 presets boot (2 steps) inside the packed Worker
+// 1. Verify all 54 presets boot (2 steps) inside the packed Worker
 let bootCount = 0
 for (const [key, , cfg] of presets) {
   if ((cfg?.flies?.length ?? 1) > 1) await ensureGraph()
@@ -99,6 +99,9 @@ const checks = [
   ['thirstSolo', 600],
   ['screen', 500],
   ['lay', 1000],
+  ['dustHead', 120],
+  ['dustBack', 120],
+  ['dustMixed', 120],
 ]
 const rows = []
 const failures = []
@@ -107,10 +110,20 @@ for (const [key, steps] of checks) {
   let v = send({ reset: key })
   let maxLocalActive = 0
   let maxMN9Rate = 0
+  let sweepFrames = 0
   for (let i = 0; i < steps; i++) {
     v = send({ step: 1 })
     const f = v.frame.flies[0]
     if ((f.local?.active ?? 0) > maxLocalActive) maxLocalActive = f.local.active
+    if (key.startsWith('dust')) {
+      assert.ok(f.maintenance?.length === 15 && f.maintenance.every(Number.isFinite))
+      if (v.frame.ms < 500) assert.ok(f.maintenance.slice(0,3).every(x=>x===0))
+      if (f.pose.wipe) {
+        assert.ok(f.pose.wipe.target.length === 42 && f.pose.wipe.target.every(Number.isFinite))
+        assert.ok(f.pose.notumDust && Number.isFinite(f.pose.debris))
+        sweepFrames++
+      }
+    }
     const mn9 = f.feedback?.taste?.count?.MN9
     if (typeof mn9 === 'number' && Number.isFinite(mn9) && mn9 > maxMN9Rate) maxMN9Rate = mn9
   }
@@ -132,6 +145,12 @@ for (const [key, steps] of checks) {
     maxMN9Rate: +maxMN9Rate.toFixed(4),
     x: +a.pose.x.toFixed(2),
     y: +a.pose.y.toFixed(2),
+  }
+  if (key.startsWith('dust')) {
+    row.sweepFrames = sweepFrames
+    row.removed = a.maintenance.slice(-2)
+    if (!sweepFrames || (key !== 'dustBack' && !row.removed[0]) || (key !== 'dustHead' && !row.removed[1]))
+      failures.push(key+' missing sweep or physical removal')
   }
   rows.push(row)
   console.log('[worker]', JSON.stringify(row))

@@ -176,8 +176,8 @@ const localNames = [
   '左转驱动',
   '右转驱动',
   '前进驱动',
-  '甜味连续输入',
-  '甜味脉冲驱动',
+  '甜味中继',
+  '水味中继',
   '综合伸吻驱动',
   '口器伸出',
   '泵活动',
@@ -186,7 +186,25 @@ const writeCircuit = window.assets.integrated
   ? localNames.map((label) => line(circuit, label, '模型活动量，非放电频率'))
   : []
 if (window.assets.integrated) $('moisture').before(circuit)
+const maintenance = document.createElement('div')
+maintenance.id = 'maintenance'
+maintenance.className = 'read'
+maintenance.hidden = true
+const maintenanceLines = [
+  '头部灰尘', '左背灰尘', '右背灰尘',
+  '触角下行 aDN', '前腿清洁 DNg12', '胸部清洁 MGT',
+  '前段制动 BRK', '中段制动 BRK', '后段制动 BRK',
+  '步行 DNg100', '前腿抬起', '左后腿抬起', '右后腿抬起',
+  '头部累计清除', '背部累计清除',
+].map((name) => line(maintenance, name, '连续活动或归一化负荷'))
+if (window.assets.integrated) $('moisture').before(maintenance)
 export function updateFeedback(which, a) {
+  maintenance.hidden = !(which === 'maintenance' && a?.maintenance)
+  if (!maintenance.hidden) {
+    circuit.hidden = $('moisture').hidden = $('margin').hidden = shared.hidden = true
+    maintenanceLines.forEach((write, i) => write(ratio(a.maintenance[i])))
+    return true
+  }
   const showCircuit = which === 'circuit' && !!a?.circuit
   circuit.hidden = !showCircuit
   if (showCircuit) {

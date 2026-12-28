@@ -352,6 +352,7 @@ function show() {
       'common',
       'atlas',
       'circuit',
+      'maintenance',
     ].includes(item.value)
     item.disabled = item.hidden = !local && !canSee
   }
@@ -361,7 +362,7 @@ function show() {
   const probe = f.rails.length > 0 || f.disks.length > 0
   const which =
     assets.integrated && channel.value === 'auto' && !suggestedPanel && !probe
-      ? 'circuit'
+      ? ($('scene').value.startsWith('dust') ? 'maintenance' : 'circuit')
       : channel.value === 'auto'
         ? (suggestedPanel ?? (probe ? 'optic' : 'auto'))
         : channel.value
@@ -478,9 +479,10 @@ async function init() {
     $('notes').classList.add('hasDrops')
     if (assets.integrated) {
       $('channel').add(new Option('感觉与运动', 'circuit'), 1)
+      $('channel').add(new Option('清洁与姿态', 'maintenance'), 2)
       $('channel').add(new Option('局部神经空间图（连续活动）', 'atlas'), 2)
       document.querySelector('.dropsHelp p').textContent =
-        '51 个初态共享同一套身体和统一 MaleCNS 单标本局部回路（551 个去重节点，重叠的 DNa02/DNa03/DNa01 共享单一连续状态，每 10 ms 更新一次）。读数显示 0–1 连续活动量（非离散脉冲计数）。足部与唇瓣水味仅注入 LB3a，糖味与湿度、视觉输入通过真实有向突触汇聚于 DNa02，已移除 lipSweet > 0.5 截断与 Math.max 混合旁路。'
+        presets.length + ' 个场景共用同一个体模型，每步 10 毫秒。局部神经图显示连续活动，数值不等于放电次数。点「怎么看」查看本场景的刺激和观察指标。灰尘、食物和水只有在发生实际接触后才可能转移。'
       document.querySelector('.links a').href =
         'https://github.com/MegaGimen/Cyber-Fruitfly/blob/main/results/integrated/README.md'
       if (!link.searchParams.has('scene')) link.searchParams.set('scene', 'screen')

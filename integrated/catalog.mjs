@@ -38,7 +38,7 @@ function link(key) {
   return '[' + names.get(key) + '](https://megagimen.github.io/Cyber-Fruitfly/?scene=' + key + ')'
 }
 const lines = [
-  '# 51 个开场的观察问题与检查方法',
+  '# 54 个开场的观察问题与检查方法',
   '',
   '[如何读数](GUIDE.md) · [同版结果](README.md) · [统一验收范围](../../ACCEPTANCE.md)',
   '',

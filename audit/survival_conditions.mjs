@@ -173,7 +173,9 @@ export function runSurvivalConditionsAudit({ quiet = false } = {}) {
   const checks = {
     survivalModesMatchIntended: modeRows.length === 4 && issues.filter((x) => !x.startsWith('event[') && !x.startsWith('preset')).length === 0,
     all8ScheduledEventsFireOnce: eventChecks.length === 8 && eventChecks.every((e) => e.ok),
-    all51Presets80DishesOk: presetErrors.length === 0 && totalDishes === 80,
+    all51Presets80DishesOk: presetErrors.length === 0 && totalDishes === 80 && pureWaterDishes === 28,
+    additionalDebrisPresets: presets.length === 54 && ['dustHead','dustBack','dustMixed'].every(key =>
+      prepare(key).events.some(ev => ev.type === 'dust' && ev.at === 0.5)),
   }
   const allPassed = Object.values(checks).every(Boolean) && issues.length === 0
   if (!quiet) {

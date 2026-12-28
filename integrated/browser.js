@@ -50,7 +50,7 @@ async (page) => {
       initial.overflow < 2,
     initial,
   )
-  verify((await page.locator('#scene option').count()) === 51, 'missing scenes')
+  verify((await page.locator('#scene option').count()) === 54, 'missing scenes')
   await play(55)
   const first = await read()
   await page.screenshot({ path: 'signals.png' })
