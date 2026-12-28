@@ -98,12 +98,14 @@ const fields = [
   ...layers,
 ]
 report.columns = ['ms', ...fields]
-const compare = (name, cut = {}, originalLoad = false) => {
+const compare = (name, cut = {}, originalLoad = false, fixedFeedbackLoad = false) => {
   assert.ok(g.inSum.every((n, i) => n === initial[i]))
   const w = new CandidateRoom(structuredClone(config), { cut }),
     a = w.flies[0],
     c = a.thirstCandidate.circuit
   assert.equal(g, c.g)
+  const previousShunts = g.gustatoryShunts
+  if ((originalLoad || fixedFeedbackLoad) && previousShunts) g.gustatoryShunts = Array(g.n).fill(null)
   if (originalLoad) {
     assert.ok(cut.tasteFeedbackCells)
     for (const [i, j, n] of data.edges) {
@@ -118,6 +120,7 @@ const compare = (name, cut = {}, originalLoad = false) => {
     name,
     cut,
     originalLoad,
+    fixedFeedbackLoad,
     first: {},
     last: {},
     peak: {},
@@ -186,6 +189,7 @@ const compare = (name, cut = {}, originalLoad = false) => {
     r.digest = sig.digest('hex')
   } finally {
     g.inSum.set(initial)
+    if (previousShunts) g.gustatoryShunts = previousShunts
   }
   report.trials[name] = r
   console.log(
@@ -203,6 +207,7 @@ if (data && !process.argv.includes('--single')) {
   compare('noReturn', { noTasteReturn: true })
   compare('noFeedback', { tasteFeedbackCells: true })
   compare('previousLoad', { tasteFeedbackCells: true }, true)
+  if (g.gustatoryShunts) compare('fixedFeedbackLoad', {}, false, true)
   compare('noGNG250', { GNG250: true })
   compare('reconnect')
 }

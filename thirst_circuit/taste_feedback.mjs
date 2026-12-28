@@ -10,7 +10,8 @@ export function addTasteFeedback(core) {
   if (core.nodes.length !== data.base) throw Error('Gustatory terminal offset changed')
   const nodes = core.nodes.concat(data.nodes)
   for (const key of ['idx', 'bodyId'])
-    if (new Set(nodes.map((n) => n[key])).size !== nodes.length) throw Error('Repeated gustatory feedback cell')
+    if (new Set(nodes.map((n) => n[key])).size !== nodes.length)
+      throw Error('Repeated gustatory feedback cell')
   return { ...core, nodes, edges: core.edges.concat(data.edges) }
 }
 export function installFeedbackLoads(g) {
@@ -51,4 +52,46 @@ export function terminalRelease(c, old, dst, cut, blocked) {
     }
     dst[j] /= 1 + conductance / load.get(j)
   }
+}
+
+// Conductance approximation for synapses from the identified GABA cells.
+// The rest of an already calibrated pool stays a fixed leak. If the full
+// anatomical load is explicitly known it already includes these contacts.
+// Otherwise count only open inhibitory channels in the additional shunt.
+// The signed current is integrated by the common solver, exactly once.
+export function registerShunts(g) {
+  const sites = Array(g.n).fill(null)
+  const terminals = new Set(data.terminals)
+  for (let i = 0; i < g.n; i++) {
+    if (g.dendriticLoad[i] || terminals.has(i) || !g.nodes[i].mods.includes('oral')) continue
+    const indexes = []
+    let baseline = g.inSum[i]
+    for (let k = 0; k < g.incoming[i].length; k++) {
+      const [j, w] = g.incoming[i][k]
+      if (j < tasteFeedbackBase || j >= tasteFeedbackEnd) continue
+      if (w >= 0) throw Error('Non-inhibitory shunt')
+      indexes.push(k)
+      baseline += w
+    }
+    if (!indexes.length) continue
+    if (baseline <= 0) throw Error('No reference input conductance')
+    sites[i] = { baseline, indexes }
+  }
+  g.gustatoryShunts = sites
+}
+export function currentLoad(g, i, state, fast) {
+  const site = g.gustatoryShunts?.[i]
+  if (!site) return g.dendriticLoad[i] || g.inSum[i]
+  let u = site.baseline
+  if (fast) {
+    for (let j = 0; j < site.indexes.length; j++) {
+      const p = g.rowPtr[i] + site.indexes[j]
+      u -= g.edgeW[p] * state[g.srcIdx[p]]
+    }
+  } else {
+    // Lesion preparations may omit entries or use a different ordering.
+    for (const [src, w] of g.incoming[i])
+      if (src >= tasteFeedbackBase && src < tasteFeedbackEnd) u -= w * state[src]
+  }
+  return u
 }

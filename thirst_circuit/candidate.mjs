@@ -22,7 +22,7 @@ import { bindLaunch,launchStep,syncTouch,steerIds,flightReadout,flightDots } fro
 import { attachCourt, detachCourt, updateCourt, reportCourt, courtReadout, courtDots } from './social.mjs'
 import { attachMaintenance, detachMaintenance, supportInput, sharedInput, maintenanceDots } from './maintenance.mjs'
 import circuit from './circuit.json' with { type: 'json' }
-import { addTasteFeedback, installFeedbackLoads, terminalRelease, tasteFeedbackBase, tasteFeedbackEnd } from './taste_feedback.mjs'
+import { addTasteFeedback, installFeedbackLoads, registerShunts, currentLoad, terminalRelease, tasteFeedbackBase, tasteFeedbackEnd } from './taste_feedback.mjs'
 import { addStateRelays, includeStateLoads, stateRelayBase, stateRelayEnd } from './state_relays.mjs'
 import afferents from './afferents.json' with { type: 'json' }
 import { addLegTaste, legCurrents, legTasteBase } from './leg_taste.mjs'
@@ -318,6 +318,7 @@ export const UNIFIED_G = buildUnifiedGraph(
 UNIFIED_G.dendriticLoad = dendriticLoads(UNIFIED_G)
 includeStateLoads(UNIFIED_G)
 installFeedbackLoads(UNIFIED_G)
+registerShunts(UNIFIED_G)
 
 // --- Exact 1-to-1 (bodyId, idx) maps for compass.json (62 shared cells) & sleep.json (71 shared cells) ---
 function mapGroupToUnified(db, groupName) {
@@ -1220,7 +1221,7 @@ export class UnifiedLocalCircuit {
           nextArr[i] = 0
           continue
         }
-        const denom = g.dendriticLoad[i] || inSum[i]
+        const denom = currentLoad(g,i,stateArr,useFastCSR)
         let cur = this.moistureInput[i]
         if (denom) {
           const skipVisDirect = Boolean(cut.noDirect && nd.type === 'DNa02')
