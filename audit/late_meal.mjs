@@ -24,7 +24,8 @@ const { CandidateRoom, UNIFIED_G } = await source('thirst_circuit/candidate.mjs'
 const peptide = process.argv.includes('--dsk')
 const identity = process.argv.includes('--identity')
 const legs = process.argv.includes('--legs')
-assert.ok(!legs || (!identity && !peptide), 'Keep the individual limb and cell-class reports separate')
+const washout = process.argv.includes('--washout')
+assert.ok([peptide, identity, legs, washout].filter(Boolean).length <= 1, 'Keep the separate experiments independent')
 assert.ok(!(peptide && identity), 'Use either a dose substitution or an identity lesion')
 const ratios = peptide ? JSON.parse(readFileSync(new URL('./dsk_measurement.json',import.meta.url))) : null
 const original = peptide ? UNIFIED_G.edgeW.slice() : null
@@ -175,10 +176,29 @@ function trial(cut, gain = null) {
   assert.ok(s.start.open > 0 && a.alive, 'Checkpoint must be within an active meal')
   Object.assign(w.cut, cut)
   const sig = sha()
+  // A receptor lesion removes current. It does not discard an already
+  // charged membrane. Predict EVERY unpowered substep from its initial
+  // voltage, comparing without a tolerance or a rounding step.
+  const controls = washout ? c.g.nodes.flatMap((n, i) => {
+    const type = n.type
+    const group = ['LgAG2', 'LgLG4', 'LB3b', 'LB3c'].includes(type)
+    const cutHere = cut[type] || (type === 'LgAG2' && cut.atGRN) ||
+      (type === 'LgLG4' && cut.stGRN) || cut.bodyIds?.includes(n.bodyId)
+    return group && cutHere ? [{i, type, bodyId:n.bodyId, from:c.v[i], expected:c.v[i]}] : []
+  }) : []
+  const decay = 1 - Math.exp(-(0.01/4)/0.007)
+  if(washout) s.membrane={control:controls, comparisons:0,mismatches:0,maxError:0}
   const beforeSources = [...a.stats.intakeBySource]
   let b = s.start
   for (let step = 0; step < ticks; step++) {
     w.step()
+    for (const z of controls) {
+      for (let j=0;j<4;j++) z.expected+=decay*(0-z.expected)
+      z.actual=c.v[z.i]
+      s.membrane.comparisons++
+      if (z.expected!==z.actual) s.membrane.mismatches++
+      s.membrane.maxError=max(s.membrane.maxError,abs(z.expected-z.actual))
+    }
     const t = read(),
       row = Object.values(t)
     if (!row.every(Number.isFinite))
@@ -254,7 +274,16 @@ const identities = legs ? {
   noDskReceptors: { dskReceptors: true },
 } : {}
 if (identity) r.identity = 'Same frozen meal. No substitution of a Gr5a, glucose or DSK response amplitude. The aggregate terminal cuts are upper bounds, not genetic equivalences.'
-for (const [name, cut] of Object.entries({
+const washoutArms = {
+  intact: {},
+  noFront: byLeg([0,1]),
+  noAscendingIds: byLeg([0,1,2,3,4,5]),
+  noAscending: {atGRN:true},
+  noSegmental: {stGRN:true},
+  noLabellarSweet: {LB3b:true, LB3c:true},
+  reconnect: {},
+}
+for (const [name, cut] of Object.entries(washout ? washoutArms : {
   intact: {},
   ...Object.fromEntries(Object.keys(interventions).map(k=>[k,{}])),
   ...identities,
@@ -285,6 +314,25 @@ for (const [name, cut] of Object.entries({
 }
 const q = r.arms,
   rows = Object.values(q)
+if(washout) {
+  const decayArms=rows.filter(arm=>arm.membrane.control.length)
+  r.scope='Only an electrical test. Zero input predicts the exact passive decay of pre-existing receptor membrane potential for each step. The original all-stock and exact zero-state fields are unchanged in the separate meal reports.'
+  r.checks = {
+    sameStart:rows.every(s=>JSON.stringify(s.start)===JSON.stringify(q.intact.start)),
+    reconnect:q.intact.digest===q.reconnect.digest,
+    byCategory:q.noAscending.digest===q.noAscendingIds.digest,
+    eachTested:decayArms.length===5 && decayArms.every(s=>s.membrane.control.some(z=>z.from>0)),
+    perSample:decayArms.every(s=>s.membrane.comparisons===ticks*s.membrane.control.length && !s.membrane.mismatches),
+    noDrive:decayArms.every(s=>s.membrane.maxError===0),
+    integrity:rows.every(s=>s.miss===0 && s.massError < 1e-6 && s.sourceError < 1e-6 && s.maxError < 1e-5),
+  }
+  r.complete=true
+  r.allPassed=Object.values(r.checks).every(Boolean)
+  assert.ok(clean() && git('rev-parse','HEAD')===r.gitHead)
+  save()
+  console.log(r.checks)
+  process.exit(r.allPassed?0:1)
+}
 r.checks = {
   identicalStart: rows.every((s) => JSON.stringify(s.start) === JSON.stringify(q.intact.start)),
   reconnect: q.intact.digest === q.reconnect.digest,
