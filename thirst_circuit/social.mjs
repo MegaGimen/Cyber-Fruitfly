@@ -1,3 +1,4 @@
+import { tasteFeedbackCells } from './taste_feedback.mjs'
 import { frontalCells, addFrontal, frontalDots } from './frontal_vision.mjs'
 import {attachConvergence,intermediates,converge,convergenceCurrent,projectionDots}from './court_projection.mjs'
 import { displayLocal, attachDisplay, displayDots } from './display.mjs'
@@ -47,7 +48,7 @@ function olfactory(z, key, out, scale) {
 const anatomical = ['pc', 'relay', 'vab', 'mal', 'ppn', 'dc1', 'lc1', 'aspK', 'vis', 'an', 'engage', 'pip', 'pmp']
 const replace = anatomical
   .flatMap((k) => groups[k])
-  .concat(intermediates, frontalCells, displayLocal, terminalCells, wingLocal, ...['tn', 'dpr', 'vpr', 'hg'].map((k) => wings.groups[k]))
+  .concat(intermediates, tasteFeedbackCells, frontalCells, displayLocal, terminalCells, wingLocal, ...['tn', 'dpr', 'vpr', 'hg'].map((k) => wings.groups[k]))
 const make = (keys) => Object.fromEntries(keys.map((k) => [k, vec(k)]))
 const norm = makeNorm()
 function makeNorm() {

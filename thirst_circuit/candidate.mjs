@@ -22,6 +22,7 @@ import { bindLaunch,launchStep,syncTouch,steerIds,flightReadout,flightDots } fro
 import { attachCourt, detachCourt, updateCourt, reportCourt, courtReadout, courtDots } from './social.mjs'
 import { attachMaintenance, detachMaintenance, supportInput, sharedInput, maintenanceDots } from './maintenance.mjs'
 import circuit from './circuit.json' with { type: 'json' }
+import { addTasteFeedback, installFeedbackLoads, terminalRelease, tasteFeedbackBase, tasteFeedbackEnd } from './taste_feedback.mjs'
 import { addStateRelays, includeStateLoads, stateRelayBase, stateRelayEnd } from './state_relays.mjs'
 import afferents from './afferents.json' with { type: 'json' }
 import { addLegTaste, legCurrents, legTasteBase } from './leg_taste.mjs'
@@ -311,9 +312,12 @@ function oralAfferents(core) {
   return { ...core, nodes, edges: core.edges.concat(afferents.edges) }
 }
 
-export const UNIFIED_G = buildUnifiedGraph(addStateRelays(addHumidityInputs(addLegTaste(oralAfferents(circuit.unified)))))
+export const UNIFIED_G = buildUnifiedGraph(
+  addTasteFeedback(addStateRelays(addHumidityInputs(addLegTaste(oralAfferents(circuit.unified))))),
+)
 UNIFIED_G.dendriticLoad = dendriticLoads(UNIFIED_G)
 includeStateLoads(UNIFIED_G)
+installFeedbackLoads(UNIFIED_G)
 
 // --- Exact 1-to-1 (bodyId, idx) maps for compass.json (62 shared cells) & sleep.json (71 shared cells) ---
 function mapGroupToUnified(db, groupName) {
@@ -1013,6 +1017,7 @@ export class UnifiedLocalCircuit {
       if (i >= legTasteBase && i < humidityInputBase && cut.segmentRelays) return true
       if (i >= humidityInputBase && i < stateRelayBase && cut.humidityInputs) return true
       if (i >= stateRelayBase && i < stateRelayEnd && cut.stateRelays) return true
+      if (i >= tasteFeedbackBase && i < tasteFeedbackEnd && cut.tasteFeedbackCells) return true
       if ((NODE_MOD_MASK[i] & 2) && cut[t]) return true
       if ((NODE_MOD_MASK[i] & 1) && (cut[t] || (cut.tasteBranch && nd.mods.includes('tasteBranch')))) return true
       if (cut.MN9 && t === 'MN9') return true
@@ -1050,6 +1055,7 @@ export class UnifiedLocalCircuit {
       }
       tasteCurrents(this, nextArr, cut, isBlocked, isMainState)
       legCurrents(this, nextArr, cut, isBlocked, isMainState)
+      terminalRelease(this, stateArr, nextArr, cut, isBlocked)
       for (const i of this.vp4Idx) {
         const sd = sideIdx(g.nodes[i])
         if (sd >= 0) nextArr[i] = isBlocked(i) || cut.HRN_VP4 ? 0 : vp4In[sd]
