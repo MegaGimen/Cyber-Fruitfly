@@ -1,5 +1,11 @@
 # Cyber-Fruitfly · 数字果蝇观察室
 
+**局部神经回路实验版 65bb70b**　[食物和纯水](https://megagimen.github.io/Cyber-Fruitfly/local.html?scene=life&v=65bb70b) · [半微升糖滴](https://megagimen.github.io/Cyber-Fruitfly/local.html?scene=dropHalf&v=65bb70b) · [同伴相遇](https://megagimen.github.io/Cyber-Fruitfly/local.html?scene=orchard&v=65bb70b) · [快速逼近](https://megagimen.github.io/Cyber-Fruitfly/local.html?scene=loomFast&v=65bb70b)
+
+选场景后点「启动」。左边显示体水、能量和激素，右边可切换神经读数。暂停后按左右方向键逐帧看，点「口器」观察唇瓣。所有场景使用同一控制器，页面自带局部感觉网络，不下载整脑数据。DSK 是相对饥饿基线的调制估计。
+
+此版在自由生活场景中能先饮水、再从两个食物盘取食。长时间留在甜液旁会过量摄入。短时相遇中出现过很弱的弯腹，独处中也有该回路的零星放电。完整自主生存和繁殖仍未通过。详见[受控测量](audit/CIBARIUM.md)、[打包检查](results/audit/phase15am_worker.json)、[浏览器检查](results/audit/phase15am_browser.json)与[进度记录](ping.md)。
+
 **自主生活预览**　[快速逼近](https://megagimen.github.io/Cyber-Fruitfly/autonomous.html?scene=loomFast&v=bc4b139) · [食物和纯水](https://megagimen.github.io/Cyber-Fruitfly/autonomous.html?scene=life&v=bc4b139) · [无纯水对照](https://megagimen.github.io/Cyber-Fruitfly/autonomous.html?scene=lifeNoWater&v=bc4b139) · [同场两只](https://megagimen.github.io/Cyber-Fruitfly/autonomous.html?scene=lifeShared&v=bc4b139)
 
 选场景后点「启动」。想看起飞时，选「快速逼近」，在前半秒暂停，按左右键逐帧回放。右边切到「六足与飞行」，看神经活动、翼拍和气动力。想看取食时，选「食物和纯水」，点「口器」放大。当前版本这只果蝇在 15.75 秒开始吞食，17.59 秒体水和能量同时超过初始值。前两分钟没有喝纯水或飞行。时间为仿真时间。实测与限制见 [交付记录](DELIVERY.md)。
