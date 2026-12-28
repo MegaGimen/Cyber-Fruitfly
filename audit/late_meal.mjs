@@ -23,6 +23,8 @@ const { restoreCandidate } = await source('thirst_circuit/checkpoint.mjs')
 const { CandidateRoom, UNIFIED_G } = await source('thirst_circuit/candidate.mjs')
 const peptide = process.argv.includes('--dsk')
 const identity = process.argv.includes('--identity')
+const legs = process.argv.includes('--legs')
+assert.ok(!legs || (!identity && !peptide), 'Keep the individual limb and cell-class reports separate')
 assert.ok(!(peptide && identity), 'Use either a dose substitution or an identity lesion')
 const ratios = peptide ? JSON.parse(readFileSync(new URL('./dsk_measurement.json',import.meta.url))) : null
 const original = peptide ? UNIFIED_G.edgeW.slice() : null
@@ -151,6 +153,11 @@ function trial(cut, gain = null) {
     transmission: peptide ? { gain, altered:sites.size, legDrive:[...t.tarsal],
       fourth:[...t.segments.slice(0,6)], distal:[...t.segments.slice(6)],
       distalMM:[...a.stimulus.distalMM], fourthMM:[...a.stimulus.fourthMM] } : undefined,
+    pads: legs ? {
+      distalMM: [...a.stimulus.distalMM], fourthMM: [...a.stimulus.fourthMM],
+      tasteAge: [...t.adapt], input: [...t.tarsal],
+      ascending: get('LgAG2').map(i => [c.g.nodes[i].bodyId, c.g.nodes[i].leg, c.v[i]]),
+    } : undefined,
     start: read(),
     incoming: projection(),
     lastDrawMs: null,
@@ -203,6 +210,7 @@ function trial(cut, gain = null) {
   s.massError = abs(s.totalDrawNL - s.totalSwallowedNL - (b.oralNL - s.start.oralNL))
   s.stockLostNL = s.stock.map((v, j) => (v - w.food[j].amount) * 150)
   s.sourceError = abs(s.stockLostNL.reduce((a, b) => a + b) - s.totalDrawNL)
+  if (legs) s.terminal = get('LgAG2').map(i => [c.g.nodes[i].bodyId, c.g.nodes[i].leg, c.v[i]])
   s.lastInput = projection()
   return s
 }
@@ -219,7 +227,21 @@ if(peptide) r.transfer = {
 // Distinguish anatomically ascending from segmental foot afferents. The
 // Gr5a driver does not span both. Peptide release and acute receptor loss
 // must be kept separate since the pool persists after release is blocked.
-const identities = identity ? {
+const byLeg = (legs) => ({
+  bodyIds: UNIFIED_G.nodes.filter(n => n.type === 'LgAG2' && legs.includes(n.leg)).map(n => n.bodyId),
+})
+const identities = legs ? {
+  noFront: byLeg([0,1]),
+  noMid: byLeg([2,3]),
+  noHind: byLeg([4,5]),
+  noLeft: byLeg([0,2,4]),
+  noRight: byLeg([1,3,5]),
+  noAscendingIds: byLeg([0,1,2,3,4,5]),
+  noAscending: { atGRN: true },
+  noDNReturn: { noDNReturn: true },
+  noANReturn: { noANReturn: true },
+  noTasteReturn: { noTasteReturn: true },
+} : identity ? {
   noAscending: { atGRN: true },
   noSegmental: { stGRN: true },
   noLabellarSweet: { LB3b: true, LB3c: true },
@@ -282,13 +304,21 @@ r.outcome = {
   stretchEffectNL: q.noPiezo.totalDrawNL - q.intact.totalDrawNL,
   durationEffectMs: (q.noPiezo.drawTicks - q.intact.drawTicks) * 10,
 }
-if (identity) {
+if (legs) {
+  r.checks.samePads = rows.every(s => JSON.stringify(s.pads) === JSON.stringify(q.intact.pads))
+  r.checks.byLeg = rows.every(s => s.terminal.every(([id,,rate]) => !s.cut.bodyIds?.includes(id) || rate === 0))
+  r.checks.byCategory = q.noAscendingIds.digest === q.noAscending.digest
+  r.checks.earlyActive = q.intact.pads.ascending.some(([,,rate]) => rate > 0)
+}
+if (identity || legs) {
   // Keep the legacy all-stock criterion even if another dish ran dry
   // before this checkpoint. Report the consumed source separately.
   const reservoir = q.intact.stockLostNL.map((v,i) => v > 1e-9 ? i : -1).filter(i => i >= 0)
   r.outcome.withdrawalReservoirs = reservoir
   r.checks.mealHasSupply = reservoir.length > 0 && rows.every(s => reservoir.every(i =>
     150 * s.stock[i] > s.stockLostNL[i]))
+}
+if (identity) {
   r.checks.ascSilent = q.noAscending.end.LgAG2 === 0
   r.checks.segSilent = q.noSegmental.end.LgLG4 === 0
   r.checks.labSilent = q.noLabellarSweet.end.LB3b === 0 && q.noLabellarSweet.end.LB3c === 0
