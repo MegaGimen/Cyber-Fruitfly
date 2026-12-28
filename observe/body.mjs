@@ -150,7 +150,7 @@ export function anatomy(data,buffer,lod){
       joints['haltere_'+sd].angle=-air*.48*sin(a.beat*PI*2)
       const song=a.displays?.[sign>0?0:1]??(sign*a.turn>0?a.song:0)
       for(const [i,k] of ['yaw','roll','pitch'].entries()){
-        const rest=fold[i]-song*[1.2,.4,-1][i]
+        const rest=a.hingeWing?.[(sign>0?0:3)+i]??(fold[i]-song*[1.2,.4,-1][i])
         joints['wing_'+k+'_'+sd].angle=mix(rest,i===0?.267+(seq[i]-.267)*amplitude:seq[i],min(1,amplitude*1.7))
       }
     }

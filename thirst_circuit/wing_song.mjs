@@ -135,10 +135,13 @@ export function stepWing(b, w, z, m, cut, blocked, hgCurrent) {
   // The four hg pools pull toward full extension. Integrate a first-order
   // overdamped joint exactly over 10 ms. Rest stiffness and muscle moment
   // arms are relative estimates, shared between the two hemisegments.
+  // FlyBody wing damping / stiffness is 0.0005 / 0.01 = 50 ms.
+  // The torque ratios of active muscles remain estimates.
+  const passiveTau = 0.0005 / 0.01
   const extension = (i, angle) => {
     const opening = w.hg[i] + s.hg2[i] + w.hg[2 + i] + w.hg[4 + i] + (z.display?.angle[i] ?? 0)
     const stiffness = 1 + s.b3[i] + opening
-    return angle + (opening / stiffness - angle) * -Math.expm1((-0.01 * stiffness) / 0.045)
+    return angle + (opening / stiffness - angle) * -Math.expm1((-0.01 * stiffness) / passiveTau)
   }
   w.left = extension(0, w.left)
   w.right = extension(1, w.right)

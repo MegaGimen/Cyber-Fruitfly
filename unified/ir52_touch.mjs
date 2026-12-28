@@ -58,7 +58,7 @@ export function wingFrame(p, rig, prev) {
     const song = p.displays?.[side] ?? ((side ? -1 : 1) * p.turn > 0 ? p.song : 0)
     for (let i = 0; i < 3; i++) {
       const j = m.joints[i]
-      const base = j.rest - song * [1.2, 0.4, -1][i]
+      const base = p.hingeWing?.[side*3+i] ?? (j.rest - song * [1.2, 0.4, -1][i])
       const peak = i ? stroke[i] : 0.267 + (stroke[i] - 0.267) * amplitude
       const v = max(j.limit[0], min(j.limit[1], base + (peak - base) * min(1, amplitude * 1.7)))
       r.angles[j.key] = v

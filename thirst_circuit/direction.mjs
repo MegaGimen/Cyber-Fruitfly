@@ -1,3 +1,4 @@
+import {excludedFemale, femaleDescending} from './female_link.mjs'
 // Chemical, visual, learned and internal signals converge before the
 // shared descending membrane transfer. The caller never supplies an
 // object identity, target coordinate, desired direction or chosen task.
@@ -141,7 +142,7 @@ export function shareDirection(a, q, u, cut, ids) {
     const r = x.touchNeutral
     const [id, type] = launch.ids[k]
     const scalar = u[k] + correction[k] - q.contact[k]
-    r[j] = cut[type] || ids?.has(id) ? 0 : r[j] + 0.33 * (max(0, tanh(scalar)) - r[j])
+    r[j] = (!a.thirstCandidate.court && excludedFemale(k)) || cut[type] || ids?.has(id) ? 0 : r[j] + 0.33 * (max(0, tanh(scalar)) - r[j])
   }
   for (const [name, j, k] of db.launch) {
     x.shared[name][j] = u[k]
@@ -280,6 +281,7 @@ export function integrateDirection(a, cut) {
   // the shared cell, never an additive motor command.
   if (t.opts?.visualPosControl) d.real.synapses[c.dna02L] += 1e-4
   run(a, d.reference, true, cut, ids)
+  femaleDescending(a,d,cut)
   b.wings.lh.set(d.real.rate.lh)
   for (let j = 0; j < 4; j++) b.v[j] = d.real.rate.visual[j]
   for (const [key, j, k] of db.launch) t.launch.rate[k] = d.real.rate[key][j]

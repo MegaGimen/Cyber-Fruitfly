@@ -1,3 +1,4 @@
+import {wingPosture} from './wing_posture.mjs'
 // Pose shared by the renderer and the contact sampler, in millimetres.
 import { clip } from '../motor/connect.mjs'
 const { max, PI } = Math
@@ -72,6 +73,7 @@ export function skinPose(a) {
       pose.wipe = { target, pads }
     }
   }
+  if(a.thirstCandidate?.direction)wingPosture(pose)
   a.jaw?.orient(pose, a)
   const shaft=a.thirstCandidate?.circuit?.gustation
   if(shaft){

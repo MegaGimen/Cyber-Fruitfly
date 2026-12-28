@@ -1,3 +1,4 @@
+import {excludedFemale,femaleAfferents} from './female_link.mjs'
 import {uniqueDirectionCell, ownedDirectionEdge, shareDirection, shareContact} from './direction.mjs'
 import {strideTouch,strideRefHz} from './stride.mjs'
 import { bluebellContacts } from './gustation.mjs'
@@ -34,7 +35,7 @@ for (const [i, key, j] of owners) {
 const free = Array.from({ length: N }, (_, i) => i).filter((i) => !quiet[i] && !owner[i] && uniqueDirectionCell(i))
 const sharedMale = owners.filter(([, name]) => name.includes('.'))
 const freeMale = free.filter(independentOfDisplay)
-const freeFemale = free.concat(sharedMale.map(([i]) => i))
+const freeFemale = free.concat(sharedMale.map(([i]) => i)).filter(i=>!excludedFemale(i))
 const cloud = owners
   .filter(([, name]) => name.startsWith('court.'))
   .map(([i, name, j]) => [i, name.split('.')[1], j])
@@ -157,6 +158,7 @@ export function launchStep(a, s, cut) {
       z.display.shared[key][j] = u[i]
       v[i] = z.display[key][j]
     }
+  if(!z)femaleAfferents(a,u,cut)
   shareDirection(a,q,u,cut,blocked)
   for (const k of z?.display ? freeMale : z ? free : freeFemale) {
     v[k] = disabled(k, cut, blocked) ? 0 : v[k] + 0.33 * (pos(u[k]) - v[k])

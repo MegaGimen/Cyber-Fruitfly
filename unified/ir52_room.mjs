@@ -1,3 +1,4 @@
+import {wingPosture} from './wing_posture.mjs'
 // The experimental chamber differs only at sensory inputs. Transforms are
 // prepared once using the shared body pose, before *any* actor moves.
 import { LensRoom } from '../radial/active.mjs'
@@ -52,6 +53,7 @@ export class IrRoom extends LensRoom {
             wingR: p.right,
             displays: r.song ? [Math.max(r.song.left, q.left), Math.max(r.song.right, q.right)] : [0, 0],
           }
+          if(a.thirstCandidate?.direction)wingPosture(pose)
           a.exposedSkin = wingFrame(pose, a.cuticle, a.exposedSkin)
         }
     super.expose()
