@@ -73,6 +73,11 @@ export function skinPose(a) {
     }
   }
   a.jaw?.orient(pose, a)
+  const shaft=a.thirstCandidate?.circuit?.gustation
+  if(shaft){
+    pose.abduct=.0873*shaft.deflection
+    if(pose.oralAngles)pose.oralAngles.haustellum_abduct=pose.abduct
+  }
   m.stance?.constrain(pose, a)
   return pose
 }

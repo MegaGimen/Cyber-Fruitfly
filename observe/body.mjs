@@ -165,6 +165,7 @@ export function anatomy(data,buffer,lod){
     joints.rostrum.angle=mouth.rostrum
     joints.labrum_left.angle=mouth.labrum_left
     joints.labrum_right.angle=mouth.labrum_right
+    joints.haustellum_abduct.angle=mouth.haustellum_abduct??0
     joints.haustellum.angle=mouth.haustellum
     joints.head_abduct.angle=mouth.head_abduct
     for(const {obj,q,degrees,lobe} of bones){

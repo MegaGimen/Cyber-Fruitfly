@@ -1,3 +1,4 @@
+import { bluebellContacts } from './gustation.mjs'
 import { independentOfDisplay, displaySlots } from './display.mjs'
 // Sensorimotor integration upstream of the identified initiation DNs.
 // The historical motor solver consumes flight.drive without knowing an
@@ -247,6 +248,13 @@ function settleTouch(a) {
   const d = q.temp.fill(0)
   for (const [j, k] of data.touch) {
     const shared = q.rate[k]
+    d[j] = shared - l.touchIN[j]
+    l.touchIN[j] = shared
+  }
+  // The same DNg60 receives touch and taste. Use its authoritative
+  // membrane in both the locomotor and steering projections.
+  for (const [j, i] of bluebellContacts) {
+    const shared = a.thirstCandidate.circuit.v[i]
     d[j] = shared - l.touchIN[j]
     l.touchIN[j] = shared
   }

@@ -5,6 +5,7 @@ export function decode(p) {
       head: -0.47 * p.pump,
       head_abduct: 0.018 * p.turn,
       rostrum: -1.19 * p.pump,
+      haustellum_abduct: p.abduct ?? 0,
       haustellum: -1.48 * p.hinge - 0.11 * p.bolus + 0.085 * p.gulp,
       labrum_left: 0.82 * p.labL,
       labrum_right: 0.82 * p.labR,

@@ -262,7 +262,9 @@ function decide(w, a) {
   })
   a.proboscis += -Math.expm1(-dt / 0.035) * (b.mouth.hinge - a.proboscis)
   a.probe += -Math.expm1(-dt / 0.12) * (b.mouth.pump * (1 - max(...s.lipTouch)) - a.probe)
-  a.lateral +=
+  const shaft = a.thirstCandidate?.circuit?.gustation
+  if (shaft) a.lateral = shaft.deflection
+  else a.lateral +=
     -Math.expm1(-dt / 0.12) *
     (Math.tanh(2 * (s.waterPads[0] + s.tarsal[0] - s.waterPads[1] - s.tarsal[1])) - a.lateral)
   a.thorax.activate(a, a.drive, dt, cut)

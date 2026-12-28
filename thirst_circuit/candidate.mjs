@@ -8,6 +8,7 @@ import {updateDisplay,displayReadout}from './display.mjs'
 // Does NOT modify integrated/room.mjs, habitat/world.mjs, endocrine/brain.mjs,
 // motor/water.mjs, motor/periphery.mjs, or habitat/sense.mjs.
 import { bindEngagement, unbindEngagement } from './engagement.mjs'
+import { tasteState, transduce, tasteCurrents, shaftForce, bluebellContacts } from './gustation.mjs'
 import { bindSegmental } from './segmental.mjs'
 import { bindStance, unbindStance, supportFeedback } from './stance.mjs'
 import { bindLaunch,launchStep,syncTouch,steerIds,flightReadout,flightDots } from './recruitment.mjs'
@@ -107,6 +108,7 @@ function buildUnifiedGraph(spec) {
   const dng13Mask = new Uint8Array(n)
   const pfl2Mask = new Uint8Array(n)
   const gng458Mask = new Uint8Array(n)
+  const bluebellMask = new Uint8Array(n)
   const dng100Mask = new Uint8Array(n)
   const gng588Mask = new Uint8Array(n)
   const sleepMask = new Uint8Array(n)
@@ -151,6 +153,7 @@ function buildUnifiedGraph(spec) {
   if (ll) {
     for (const ni of ll.pfl2) pfl2Mask[ni] = 1
     for (const ni of ll.gng458) gng458Mask[ni] = 1
+    for (const ni of ll.dng60) bluebellMask[ni] = 1
     for (const ni of ll.dng100) dng100Mask[ni] = 1
   }
   if (sl) {
@@ -187,8 +190,8 @@ function buildUnifiedGraph(spec) {
     // - LAL073 -> DNg100 (4, -61)
     if (
       (pfl2Mask[src] && lalMask[dst]) ||
-      (coreMask[src] && gng458Mask[dst]) ||
-      (gng458Mask[src] && dng100Mask[dst]) ||
+      (coreMask[src] && (gng458Mask[dst] || bluebellMask[dst])) ||
+      ((gng458Mask[src] || bluebellMask[src]) && dng100Mask[dst]) ||
       (lalMask[src] && dng100Mask[dst])
     ) {
       locoIncoming[dst].push([src, w * sign])
@@ -234,6 +237,7 @@ function buildUnifiedGraph(spec) {
     dng13Mask,
     pfl2Mask,
     gng458Mask,
+    bluebellMask,
     dng100Mask,
     sleepMask,
     inSum,
@@ -268,6 +272,7 @@ function buildUnifiedGraph(spec) {
           pfl2: Int32Array.from(ll.pfl2),
           lal: Int32Array.from(ll.lal),
           gng458: Int32Array.from(ll.gng458),
+          dng60: Int32Array.from(ll.dng60),
           dng100: Int32Array.from(ll.dng100),
         }
       : { pfl2: new Int32Array(), lal: new Int32Array(), gng458: new Int32Array(), dng100: new Int32Array() },
@@ -401,7 +406,7 @@ const NODE_MOD_MASK = new Uint8Array(UNIFIED_G.n) // 1=oral, 2=hygro, 4=vis_proj
     } else if (UNIFIED_G.pfl2Mask[i]) {
       NODE_KIND[i] = KIND_LOCO_PFL2
       NODE_TAU_SEC[i] = 0.015
-    } else if (UNIFIED_G.gng458Mask[i]) {
+    } else if (UNIFIED_G.gng458Mask[i] || UNIFIED_G.bluebellMask[i]) {
       NODE_KIND[i] = KIND_LOCO_GNG458
       NODE_TAU_SEC[i] = 0.018
     } else if (UNIFIED_G.dng100Mask[i]) {
@@ -471,7 +476,7 @@ const AFFERENT_TYPES = new Set([
   'LC33',
   'LLPC1',
 ])
-const EFFERENT_TYPES = new Set(['MN9', 'MN4a', 'MN4b', 'MN6', 'MN7', 'DNa02', 'DNa01', 'DNg13', 'DNa03', 'DNg100', 'GNG458'])
+const EFFERENT_TYPES = new Set(['MN2Da', 'MN2Db', 'MN2V', 'DNg60', 'MN9', 'MN4a', 'MN4b', 'MN6', 'MN7', 'DNa02', 'DNa01', 'DNg13', 'DNa03', 'DNg100', 'GNG458'])
 
 const DEFAULT_DT_SUB = 0.01 / 4
 const DEFAULT_ALPHAS = new Float64Array(UNIFIED_G.n)
@@ -504,8 +509,9 @@ export class UnifiedLocalCircuit {
     // Purely a function of local antennal humidity history — zero dish/sugar logic.
     this.adaptHum = [NaN, NaN]      // fast peripheral receptor adaptation (tau = 4 s)
     this.adaptHumSlow = [NaN, NaN]  // slow AL/VP5 glomerular habituation (tau = 25 s)
-    this.sugarAdaptL = 0
-    this.sugarAdaptR = 0
+    this.gustation = tasteState()
+    this.blueContact = new Float64Array(2)
+    this.bluebell = 0
 
     // Unified thermal receptor & LAL073 premotor inputs (propagated strictly inside `this.v`
     // through real MaleCNS edges onto the ONE DNa02 / DNa03 / DNg13 state — zero separate buffers).
@@ -858,21 +864,11 @@ export class UnifiedLocalCircuit {
     const gatePhys = (1 - stretch) * (1 - 0.85 * alarm)
 
     // 3. Oral gustatory inputs (zero duplicate water injection anywhere downstream!)
-    const lipSweet = cut.taste || cut.labellar ? 0 : clip(s.sweet ?? 0)
-    const tarsal = s.tarsal ?? [0, 0, 0, 0, 0, 0]
-    const footSweetL = cut.taste || cut.tarsus ? 0 : clip(max(tarsal[0], tarsal[2], tarsal[4]))
-    const footSweetR = cut.taste || cut.tarsus ? 0 : clip(max(tarsal[1], tarsal[3], tarsal[5]))
-    const wLips = s.waterLips ?? [0, 0]
-    const lipWater = cut.ppk28 || cut.taste || cut.labellar ? 0 : clip(max(wLips[0], wLips[1]))
-    const footWater = cut.ppk28 || cut.taste || cut.tarsus ? 0 : clip(s.waterFoot ?? 0)
-
-    const alphaSugarAdapt = 1 - exp(-dt / 3.0)
-    this.sugarAdaptL += alphaSugarAdapt * (footSweetL - this.sugarAdaptL)
-    this.sugarAdaptR += alphaSugarAdapt * (footSweetR - this.sugarAdaptR)
-    const sugarPhasicL = footSweetL * (0.45 + 0.55 * exp(-2.0 * this.sugarAdaptL))
-    const sugarPhasicR = footSweetR * (0.45 + 0.55 * exp(-2.0 * this.sugarAdaptR))
-    const sugarPhasicM = 0.5 * (sugarPhasicL + sugarPhasicR)
-    const waterGRN = max(lipWater, 0.9 * footWater) * gatePhys
+    transduce(this.gustation, s, cut, gatePhys, dt)
+    for (let j=0; j<bluebellContacts.length; j++) {
+      const [slot] = bluebellContacts[j]
+      this.blueContact[j] = cut.touchIN ? 0 : (a?.brain?.legs?.touchCurrent?.[slot] ?? 0)
+    }
     // Presynaptic DopEcR facilitation of sweet GRNs (Marella 2012 Neuron; Inagaki 2012 Cell)
     // paired with smooth InR modulation (Arntsen 2026 iScience). Strictly positive & smooth
     // across all metabolic states — ZERO bitGate shortcut, ZERO hard-zeroing cliff.
@@ -988,6 +984,8 @@ export class UnifiedLocalCircuit {
       if (cut.DNa03 && t === 'DNa03') return true
       if (cut.DNa01 && t === 'DNa01') return true
       if (cut.disconnect && (t === 'DNa02' || t === 'DNa01')) return true
+      if (cut.MN2 && t.startsWith('MN2')) return true
+      if ((NODE_MOD_MASK[i] & 1) && (cut[t] || (cut.tasteBranch && nd.mods.includes('tasteBranch')))) return true
       if (cut.MN9 && t === 'MN9') return true
       if (cut.ISN && t === 'ISN') return true
       if (cut.BiT && t === 'PRW004') return true
@@ -1002,7 +1000,7 @@ export class UnifiedLocalCircuit {
       return false
     }
 
-    const propagate = (stateArr, nextArr, lgL, lgR, vp4In, vp5In, thermIn, lalIn, isMainState) => {
+    const propagate = (stateArr, nextArr, vp4In, vp5In, thermIn, lalIn, isMainState) => {
       // Removed artificial bitGate = max(0, 1 - 1.15 * bitVal) hard-zero shortcut.
       // BiT (PRW004) acts via its real PRW004 -> PRW075 / IPC -> insulin neuroendocrine circuit.
       const sugarTerminalGain = clip(sweetMod * gatePhys)
@@ -1020,11 +1018,7 @@ export class UnifiedLocalCircuit {
           nextArr[i] = isBlocked(i) ? 0 : isnTarget
         }
       }
-      for (const i of this.lgag2LIdx) nextArr[i] = isBlocked(i) ? 0 : lgL * sugarTerminalGain
-      for (const i of this.lgag2RIdx) nextArr[i] = isBlocked(i) ? 0 : lgR * sugarTerminalGain
-      for (const i of this.lb3aIdx) nextArr[i] = isBlocked(i) ? 0 : waterGRN
-      for (const i of this.lb3bIdx) nextArr[i] = isBlocked(i) ? 0 : lipSweet * sugarTerminalGain
-      for (const i of this.lb3cIdx) nextArr[i] = isBlocked(i) ? 0 : lipSweet * sugarTerminalGain
+      tasteCurrents(this, nextArr, sugarTerminalGain, cut, isBlocked, isMainState)
       for (const i of this.vp4Idx) {
         const sd = sideIdx(g.nodes[i])
         if (sd >= 0) nextArr[i] = isBlocked(i) ? 0 : vp4In[sd]
@@ -1106,7 +1100,8 @@ export class UnifiedLocalCircuit {
           continue
         }
         if (kind === KIND_LOCO_GNG458) {
-          if (cut.GNG458 || cut.halt || isBlocked(i)) {
+          const bb = g.bluebellMask[i]
+          if ((bb ? (cut.DNg60 || cut.bluebell) : (cut.GNG458 || cut.foxglove)) || cut.halt || isBlocked(i)) {
             nextArr[i] = 0
             continue
           }
@@ -1118,7 +1113,8 @@ export class UnifiedLocalCircuit {
             // Inhibitory feedback synapses (GNG094, GNG508, VES087) use uniform 0.35 shunting conductance ratio.
             gCur += stateArr[lInc[k][0]] * (wt < 0 ? 0.35 * wt : wt)
           }
-          nextArr[i] = max(0, tanh((gCur+(this.displayCurrent?.[i]??0))/36))
+          const tactile = bb ? this.blueContact[nd.side === 'L' ? 0 : 1] : 0
+          nextArr[i] = max(0, tanh((gCur+(this.displayCurrent?.[i]??0))/36+tactile))
           continue
         }
         if (kind === KIND_LOCO_DNG100) {
@@ -1271,9 +1267,9 @@ export class UnifiedLocalCircuit {
     ]
     const lalMean = [0.5 * (this.lalDrive[0] + this.lalDrive[1]), 0.5 * (this.lalDrive[0] + this.lalDrive[1])]
     for (let stepIdx = 0; stepIdx < subSteps; stepIdx++) {
-      this.sugarTerminalGain = propagate(v, next, sugarPhasicL, sugarPhasicR, this.ir40, this.ir68, this.thermRate, this.lalDrive, true)
+      this.sugarTerminalGain = propagate(v, next, this.ir40, this.ir68, this.thermRate, this.lalDrive, true)
       // Common-mode baseline cancels anatomical L/R asymmetry across sugar, humidity, thermal, and LAL pathways.
-      propagate(vMean, nextMean, sugarPhasicM, sugarPhasicM, [vp4Mean, vp4Mean], [vp5Mean, vp5Mean], thermMean, lalMean, false)
+      propagate(vMean, nextMean, [vp4Mean, vp4Mean], [vp5Mean, vp5Mean], thermMean, lalMean, false)
     }
 
     // 5. Read out shared descending & motor neuron activities from the ONE state vector `v`
@@ -1318,6 +1314,8 @@ export class UnifiedLocalCircuit {
     this.lightDrive = this.dna02Turn * 0.5 + this.dna01Turn
 
     // Oral motor neuron effector readouts
+    shaftForce(this.gustation,v,dt,cut)
+    this.bluebell = meanIdx(v,g.locoLocal.dng60)
     this.mn9 = cut.MN9 ? 0 : meanIdx(v, this.mn9Idx)
     this.mn4 = clip(0.5 * (meanIdx(v, this.mn4aIdx) + meanIdx(v, this.mn4bIdx)))
     this.labL = meanIdx(v, this.labLIdx)

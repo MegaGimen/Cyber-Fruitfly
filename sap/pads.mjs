@@ -50,16 +50,26 @@ export class TarsalSurface {
   sense(w, a, s, apply) {
     // Sample the same instant as the lip and antennal surfaces.
     const old = [...s.tarsal.slice(0, 2), ...s.waterPads]
-    const hit = [-1, -1, -1, -1],
-      depth = [null, null, null, null]
+    const count = a.thirstCandidate?.circuit?.gustation ? 6 : 2
+    const hit = new Array(2 * count).fill(-1),
+      depth = new Array(2 * count).fill(null)
     if (w.food.some((f) => f.amount > 0 && hypot(a.x - f.x, a.y - f.y) <= f.r + 5)) {
       this.body = place(skinPose(a), w.t - 0.01, this.body ?? undefined)
       for (const q of this.body.pads) {
-        if (q.leg > 1) continue
+        if (q.leg >= count) continue
         const k = 2 * q.leg + (q.segment - 4)
-        if (q.kind !== 3 || k < 0 || k >= 4) throw Error('足部碰撞体无效')
+        if (q.kind !== 3 || k < 0 || k >= hit.length) throw Error('足部碰撞体无效')
         depth[k] = q.center.z - abs(q.axis.z) - q.size[0]
         hit[k] = w.food.findIndex((f) => onLiquid(q, f))
+      }
+    }
+    // Per-leg samples for the annotated ProLN, MesoLN and MetaLN.
+    // The legacy first four fields still denote only the foreleg pair.
+    if (apply && count === 6) {
+      for (let j = 2; j < count; j++) {
+        const x = w.food[hit[2 * j]],
+          y = w.food[hit[2 * j + 1]]
+        s.tarsal[j] = max(x?.sweetness ?? 0, y?.sweetness ?? 0)
       }
     }
     const current = [0, 0, 0, 0]

@@ -13,6 +13,9 @@ Outputs thirst_circuit/circuit.json containing one unified MaleCNS subgraph
    ISN (4, shared with oral), PRW004/BiT (1, shared with oral), PRW075 (4),
    IPC (16).
 
+Additional oral divergence. Afferents to paired MN2 pools, Foxglove and Bluebell,
+retaining the soma indices and signed contacts of the same specimen.
+
 Never mixes female FlyWire IDs or weights. Reproducible with --check.
 """
 import csv
@@ -64,7 +67,10 @@ def main():
             types.append(t)
             by_type[t].append(i)
 
-    tbl = pf.read_table(ANN, columns=["bodyId", "rootSide", "somaSide", "flywireType"])
+    tbl = pf.read_table(ANN, columns=["bodyId", "rootSide", "somaSide", "flywireType", "entryNerve"],
+                        memory_map=True, use_threads=False)
+    nerves = {int(b): n for b, n in zip(tbl["bodyId"].to_pylist(), tbl["entryNerve"].to_pylist())
+              if b is not None and n in {"ProLN", "MesoLN", "MetaLN"}}
     side_by_bid = {}
     fw_by_bid = {}
     for b, rs, ss, fw in zip(
@@ -164,6 +170,42 @@ def main():
         | loco_nodes
         | sleep_nodes
     )
+    # Identify the high-contact second-order branches *independently* of
+    # response amplitudes. Keep both excitatory and inhibitory neurons and
+    # complete each anatomical type, even if one homolog has few contacts.
+    # No descendant or behavioural score is used in this selection.
+    grns = {i for t in ("LgAG2", "LB3a", "LB3b", "LB3c") for i in by_type[t]}
+    mn2 = {i for t in ("MN2Da", "MN2Db", "MN2V") for i in by_type[t]}
+    bb = set(by_type["DNg60"])
+    fg = set(peri_halt_list)
+    targets = mn2 | fg | bb
+
+    def outgoing(i):
+        s, e = int(ptr[i]), int(ptr[i + 1])
+        return zip(post[s:e].tolist(), counts[s:e].tolist())
+
+    contacted = defaultdict(int)
+    for i in grns:
+        for j, w in outgoing(i):
+            contacted[j] += w
+    relays = set()
+    for j, n_in in contacted.items():
+        if n_in < 20 or not types[j].startswith(("GNG", "AN")) or j in selected:
+            continue
+        to_muscle = to_halt = 0
+        for dst, w in outgoing(j):
+            if dst in mn2:
+                to_muscle += w
+            if dst in fg or dst in bb:
+                to_halt += w
+        if max(to_muscle, to_halt) >= 20:
+            relays.update(by_type[types[j]])
+    relays.difference_update(selected)
+    additions = relays | mn2 | bb
+    assert len(mn2) == 6 and len(bb) == 2 and not additions.intersection(selected)
+    # Append, keeping the index ABI used by the visual, court and launch owners.
+    selected.extend(sorted(additions))
+    print("gustatory second-order", len(relays), "branches", sorted({types[i] for i in relays}))
     loc = {idx: k for k, idx in enumerate(selected)}
 
     # Sensory/input node indices whose dynamics are directly driven by receptors/retina/LAL
@@ -178,8 +220,14 @@ def main():
     for k, idx in enumerate(selected):
         bid = int(body_ids[idx])
         mods = []
-        if idx in oral_nodes:
+        if idx in oral_nodes or idx in mn2 or idx in relays:
             mods.append("oral")
+        if idx in relays:
+            mods.append("tasteBranch")
+        if idx in mn2:
+            mods.append("abductor")
+        if idx in bb:
+            mods.append("loco")
         if idx in hygro_nodes:
             mods.append("hygro")
         if idx in vis_proj_set:
@@ -212,10 +260,23 @@ def main():
             "fw": fw_by_bid.get(bid, ""),
             "mods": mods,
         })
+        if types[idx] == "LgAG2":
+            assert sd in {"L", "R"}
+            nodes[-1]["leg"] = 2 * ("ProLN", "MesoLN", "MetaLN").index(nerves[bid]) + int(sd == "R")
         s, e = int(ptr[idx]), int(ptr[idx + 1])
         for j, wt in zip(post[s:e], counts[s:e]):
             jj = int(j)
             if jj != idx and jj in loc and jj not in sensory_dst_skip and int(wt) >= 1:
+                # The appended module models a diverging feedforward branch.
+                # Do not silently add recurrent shortcuts back to MN9, or
+                # add the BB -> steering synapses twice (existing touchIN).
+                if idx in additions or jj in additions:
+                    if not ((idx in grns and jj in relays)
+                            or (idx in relays and jj in targets)
+                            or (idx in oral_nodes and jj in mn2)
+                            or (idx not in additions and jj in bb)
+                            or (idx in bb and jj in peri_speed_list)):
+                        continue
                 edges.append([k, loc[jj], int(wt)])
 
     # Hard deduplication & shared-cell assertions
@@ -297,6 +358,7 @@ def main():
         "lal": [loc[i] for i in peri_lal_list],
         "gng458": [loc[i] for i in peri_halt_list],
         "dng100": [loc[i] for i in peri_speed_list],
+        "dng60": [loc[i] for i in sorted(bb)],
     }
     sleep_local = {
         "er5": [loc[i] for i in sleep_er5_list],
