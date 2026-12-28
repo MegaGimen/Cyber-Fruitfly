@@ -46,7 +46,7 @@ export function attachConvergence(t) {
     steps: 0,
   }
 }
-function read(a, k) {
+export function readCourtPool(a, k) {
   const t = a.thirstCandidate,
     z = t.court,
     r = a.reproductive,
@@ -85,7 +85,7 @@ export function converge(a, cut, ids) {
     v = d.membrane
   for (const k of pre) {
     if (!P[k + '>middle'] || cut['courtFrom_' + k]) continue
-    let x = read(a, k)
+    let x = readCourtPool(a, k)
     if (db.maps[k]) {
       const t = d.mapped[k],
         at = db.maps[k]

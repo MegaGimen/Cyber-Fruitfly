@@ -1,3 +1,4 @@
+import { updateFeedback } from './song_feedback.mjs'
 import { makeBank, integrateRelease, filterReleases } from './release_bank.mjs'
 // Terminal currents of the two aSP22 descending neurons. The three traces
 // are PSPs with the integration times estimated by McKellar et al. (2019),
@@ -175,10 +176,8 @@ function update(a, b, w, s, cut, dt) {
     z = e.terminal,
     tc = a.thirstCandidate
   const bodyIds = cut.bodyIds ? (cut.bodyIds instanceof Set ? cut.bodyIds : new Set(cut.bodyIds)) : null
-  const buf = e.buf.fill(0)
-  for (const k of ['pmp', 'pip', 'tn', 'dpr', 'vpr']) cord[k + '>an'](w[k], buf)
-  for (let i = 0; i < e.an.length; i++)
-    e.an[i] = cut.songAN || silence('an', i, cut, bodyIds) ? 0 : mix(e.an[i], max(0, tanh(buf[i] / 29)), 0.32, dt)
+  const buf = e.buf
+  updateFeedback(a, cut, bodyIds, dt)
   const extra = projectInputs(a, z, cut, bodyIds)
   buf.fill(0)
   buf.set(e.p1Current)
@@ -223,6 +222,7 @@ export function bindEngagement(a) {
   const e = a.reproductive.engagement,
     c = a.thirstCandidate.circuit
   e.terminal ??= blank()
+  e.terminal.ascending ??= new Float64Array(e.an.length)
   c.aspDrive ??= new Float64Array(c.g.n)
   e.update = update.bind(e, a)
 }

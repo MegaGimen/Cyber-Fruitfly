@@ -11,6 +11,8 @@
 //
 // Never modifies results/survival3/ or habitat/world.mjs.
 import '../unified/native_node.mjs'
+import { makeTrace } from './survival_trace.mjs'
+import { specimenVersion } from './survival_version.mjs'
 import { execSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs'
@@ -81,6 +83,14 @@ const checkpointSha256 = fileSha('../thirst_circuit/checkpoint.mjs')
 const circuitSha256 = fileSha('../thirst_circuit/circuit.json')
 const worldSha256 = fileSha('../unified/world.mjs')
 
+// Preserve the direct legacy hashes and also distinguish changes to dependencies.
+const runtime = specimenVersion()
+const { runtimeSha256 } = runtime
+if (runtime.dirty.length) {
+  gitDirty = true
+  if (ckptDir || resumePath) throw Error('Use an isolated, clean code checkout for checkpointed trials: ' + runtime.dirty.join(', '))
+}
+
 // Known frozen b11a2ca legacy v1 checkpoint compatibility record (Phase 10 2.00 h archive).
 const LEGACY_B11A2CA = {
   tag: 'b42bb0bcd7fd4311',
@@ -111,6 +121,7 @@ function makeCompatTag(mode, cfg) {
         checkpointSha256,
         circuitSha256,
         worldSha256,
+        runtimeSha256,
         mode,
         seed: cfg.seed,
         initEnergy,
@@ -173,6 +184,8 @@ function buildRow({ label, mode, tag, compatTag, runCkptDir, targetHours, w, met
     checkpointsSaved: meta.checkpointsSaved,
     restores: meta.restores,
     maxError: w.maxError,
+    solitary: meta.solitary ?? null,
+    foodMeals: a.stats.foodMeals, waterMeals: a.stats.waterMeals,
     samples: meta.samples,
   }
 }
@@ -186,6 +199,7 @@ function writeReport(targetPath, rows) {
     checkpointSha256,
     circuitSha256,
     worldSha256,
+    runtimeSha256,
     timestamp: new Date().toISOString(),
     command: `node audit/survival_pilot.mjs ${args.join(' ')}`.trim(),
     note: 'Continuous Habitat + UnifiedLocalCircuit autonomous survival pilot with SHA-256 checkpoint/resume; does NOT overwrite frozen results/survival3/.',
@@ -238,6 +252,8 @@ function runTrial({ label, mode, hours: targetHours }) {
     if (head.mode && head.mode !== mode) {
       throw Error(`incompatible checkpoint mode: checkpoint=${head.mode}, requested=${mode}`)
     }
+    if (head.compat?.runtimeSha256 !== runtimeSha256)
+      throw Error('incompatible simulation dependencies. Use the original commit for archived checkpoints')
     const bytes = readFileSync(ckptFile)
     if (head.tag === LEGACY_B11A2CA.tag && head.gitHead === LEGACY_B11A2CA.gitHead) {
       // Explicit legacy v1 checkpoint verification: REQUIRE head.compat AND matching core hashes before restore.
@@ -285,7 +301,7 @@ function runTrial({ label, mode, hours: targetHours }) {
     mkdirSync(runCkptDir, { recursive: true })
     if (existsSync(headPath)) {
       const head = JSON.parse(readFileSync(headPath, 'utf8'))
-      if (head.tag !== compatTag) {
+      if (head.tag !== compatTag || head.compat?.runtimeSha256 !== runtimeSha256) {
         throw Error(`existing checkpoint in ${runCkptDir} has incompatible tag ${head.tag} !== ${compatTag}`)
       }
       const bytes = readFileSync(join(runCkptDir, head.name))
@@ -339,7 +355,7 @@ function runTrial({ label, mode, hours: targetHours }) {
           initEnergy,
           initWater,
           checkpointsSaved: meta.checkpointsSaved,
-          compat: { candidateSha256, checkpointSha256, circuitSha256, worldSha256, node: process.versions.node },
+          compat: { candidateSha256, checkpointSha256, circuitSha256, worldSha256, runtimeSha256, node: process.versions.node },
           savedAt: new Date().toISOString(),
         },
         null,
@@ -374,8 +390,11 @@ function runTrial({ label, mode, hours: targetHours }) {
   })
   if (!meta.win) meta.win = resetWin()
 
+  const activity = makeTrace(w, meta)
   while (w.ms < targetMs && a.alive) {
+    activity?.before()
     w.step()
+    activity?.after()
     meta.totalTicks++
     const win = meta.win
     win.ticks++
