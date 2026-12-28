@@ -1,0 +1,331 @@
+{
+  "base": "b03fa36",
+  "exploratory": true,
+  "declined": true,
+  "rows": [
+    [
+      "b03fa36",
+      "dropHalf:1.4",
+      {
+        "near": 380,
+        "arrest": 20,
+        "foot": 210,
+        "water": 210,
+        "sweet": 210,
+        "mn9": 250,
+        "hinge": 260
+      },
+      {
+        "mn9": 0.075435994440251,
+        "draw": 0,
+        "arrest": 0.27985920687050203,
+        "drive": 0.9865820266027072,
+        "waterNL": 0,
+        "foodNL": 0
+      }
+    ],
+    [
+      "b03fa36",
+      "dropSip:1.4",
+      {
+        "near": 1400,
+        "arrest": 20,
+        "foot": 210,
+        "water": 210,
+        "mn9": 240,
+        "hinge": 250,
+        "lip": 290,
+        "draw": 290,
+        "waterNL": 450
+      },
+      {
+        "mn9": 0.9474441272273065,
+        "draw": 3.8900150362195074,
+        "arrest": 0.6425260670062547,
+        "drive": 0.5180856721499929,
+        "waterNL": 3.387007915916196,
+        "foodNL": 0
+      }
+    ],
+    [
+      "b03fa36",
+      "dropFruit:1.4",
+      {
+        "near": 1400,
+        "arrest": 20,
+        "foot": 190,
+        "water": 190,
+        "sweet": 190,
+        "mn9": 230,
+        "hinge": 240,
+        "lip": 260,
+        "draw": 280,
+        "foodNL": 380
+      },
+      {
+        "mn9": 0.9656826025622872,
+        "draw": 5.614029624798622,
+        "arrest": 0.8903182902560725,
+        "drive": 0.7497452503138946,
+        "waterNL": 0,
+        "foodNL": 5.242046439149554
+      }
+    ],
+    [
+      "b03fa36",
+      "dropWater:1.4",
+      {
+        "near": 1400,
+        "arrest": 20,
+        "foot": 140,
+        "water": 140,
+        "mn9": 230,
+        "hinge": 230,
+        "lip": 270,
+        "draw": 270,
+        "waterNL": 410
+      },
+      {
+        "mn9": 0.9474495378772052,
+        "draw": 3.9479853215826033,
+        "arrest": 0.6426452721249177,
+        "drive": 0.513933890424199,
+        "waterNL": 3.396005575133841,
+        "foodNL": 0
+      }
+    ],
+    [
+      "b03fa36",
+      "dropHalf:1.4:strideCrossings",
+      {
+        "near": 1400,
+        "arrest": 20,
+        "mn9": 320,
+        "foot": 370,
+        "water": 370,
+        "sweet": 370,
+        "hinge": 420
+      },
+      {
+        "mn9": 0.3383630524411744,
+        "draw": 0,
+        "arrest": 0.4475106241235069,
+        "drive": 0.3343058654055503,
+        "waterNL": 0,
+        "foodNL": 0
+      }
+    ],
+    [
+      "b03fa36",
+      "dropSip:1.4:strideCrossings",
+      {
+        "near": 1400,
+        "arrest": 20,
+        "foot": 210,
+        "water": 210,
+        "mn9": 240,
+        "hinge": 250,
+        "lip": 290,
+        "draw": 290,
+        "waterNL": 450
+      },
+      {
+        "mn9": 0.9474472338984778,
+        "draw": 3.8902659892309455,
+        "arrest": 0.6425323539642327,
+        "drive": 0.5129673761404137,
+        "waterNL": 3.3922058994493525,
+        "foodNL": 0
+      }
+    ],
+    [
+      "20 ms sweet decay",
+      "dropHalf:1.6",
+      {
+        "near": 410,
+        "arrest": 20,
+        "foot": 210,
+        "water": 210,
+        "sweet": 210,
+        "mn9": 250,
+        "hinge": 260
+      },
+      {
+        "mn9": 0.12469479033053753,
+        "draw": 0,
+        "arrest": 0.3112457221547668,
+        "drive": 0.9669266768610918,
+        "waterNL": 0,
+        "foodNL": 0
+      }
+    ],
+    [
+      "20 ms sweet decay",
+      "dropSip:1.6",
+      {
+        "near": 1600,
+        "arrest": 20,
+        "foot": 210,
+        "water": 210,
+        "mn9": 240,
+        "hinge": 250,
+        "lip": 290,
+        "draw": 290,
+        "waterNL": 450
+      },
+      {
+        "mn9": 0.9474441272273065,
+        "draw": 4.460024515555228,
+        "arrest": 0.6425333209159736,
+        "drive": 0.5180856721499929,
+        "waterNL": 3.9618173067712092,
+        "foodNL": 0
+      }
+    ],
+    [
+      "20 ms sweet decay",
+      "dropFruit:1.6",
+      {
+        "near": 1600,
+        "arrest": 20,
+        "foot": 190,
+        "water": 190,
+        "sweet": 190,
+        "mn9": 230,
+        "hinge": 240,
+        "lip": 260,
+        "draw": 280,
+        "foodNL": 380
+      },
+      {
+        "mn9": 0.966179548897679,
+        "draw": 6.773871844671264,
+        "arrest": 0.891127999183451,
+        "drive": 0.7497452503138946,
+        "waterNL": 0,
+        "foodNL": 6.237896976026654
+      }
+    ],
+    [
+      "20 ms sweet decay",
+      "dropHalf:1.6:sweetOffset",
+      {
+        "near": 380,
+        "arrest": 20,
+        "foot": 210,
+        "water": 210,
+        "sweet": 210,
+        "mn9": 250,
+        "hinge": 260
+      },
+      {
+        "mn9": 0.075435994440251,
+        "draw": 0,
+        "arrest": 0.27985920687050203,
+        "drive": 0.9865820266027072,
+        "waterNL": 0,
+        "foodNL": 0
+      }
+    ],
+    [
+      "20 ms and oral conductance",
+      "dropHalf:1.75",
+      {
+        "near": 1750,
+        "arrest": 20,
+        "mn9": 40,
+        "hinge": 40
+      },
+      {
+        "mn9": 0.9194273373055746,
+        "draw": 0,
+        "arrest": 0.6883253982848286,
+        "drive": 0.18618676679881596,
+        "waterNL": 0,
+        "foodNL": 0
+      }
+    ],
+    [
+      "20 ms and oral conductance",
+      "dropSip:1.75",
+      {
+        "near": 1750,
+        "arrest": 20,
+        "foot": 210,
+        "water": 210,
+        "mn9": 240,
+        "hinge": 240,
+        "lip": 290,
+        "draw": 290,
+        "waterNL": 460
+      },
+      {
+        "mn9": 0.9026760034102723,
+        "draw": 4.868974940305804,
+        "arrest": 0.6378265336126041,
+        "drive": 0.5180510218648302,
+        "waterNL": 3.866293087006606,
+        "foodNL": 0
+      }
+    ],
+    [
+      "20 ms and oral conductance",
+      "dropFruit:1.75",
+      {
+        "near": 1750,
+        "arrest": 20,
+        "mn9": 40,
+        "hinge": 40
+      },
+      {
+        "mn9": 0.9195383784021114,
+        "draw": 0,
+        "arrest": 0.688208422247221,
+        "drive": 0.18679118466392647,
+        "waterNL": 0,
+        "foodNL": 0
+      }
+    ],
+    [
+      "20 ms and oral conductance",
+      "dropWater:1.75",
+      {
+        "near": 1750,
+        "arrest": 20,
+        "foot": 140,
+        "water": 140,
+        "mn9": 180,
+        "hinge": 190,
+        "lip": 260,
+        "draw": 260,
+        "waterNL": 420
+      },
+      {
+        "mn9": 0.9026606041673165,
+        "draw": 4.898436364262437,
+        "arrest": 0.6378917726044304,
+        "drive": 0.5139409220211593,
+        "waterNL": 4.278303940197705,
+        "foodNL": 0
+      }
+    ],
+    [
+      "20 ms and oral conductance",
+      "dropHalf:1.75:sweetOffset",
+      {
+        "near": 1750,
+        "arrest": 20,
+        "mn9": 40,
+        "hinge": 40
+      },
+      {
+        "mn9": 0.9194273373055746,
+        "draw": 0,
+        "arrest": 0.6883253982848286,
+        "drive": 0.18618676679881596,
+        "waterNL": 0,
+        "foodNL": 0
+      }
+    ]
+  ]
+}

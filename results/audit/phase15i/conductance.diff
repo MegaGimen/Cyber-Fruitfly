@@ -1,0 +1,70 @@
+diff --git a/thirst_circuit/candidate.mjs b/thirst_circuit/candidate.mjs
+index 3cd2b5b..3a20324 100644
+--- a/thirst_circuit/candidate.mjs
++++ b/thirst_circuit/candidate.mjs
+@@ -961,6 +961,10 @@ export class UnifiedLocalCircuit {
+     // matches motor/periphery.mjs asymmetric tarsal kinetics): fast onset, ~35 ms decay.
+     const alphaLB3aOn = 1 - exp(-dtSub / 0.005)
+     const alphaLB3aOff = 1 - exp(-dtSub / 0.035)
++    // Offset relaxation of peripheral sweet afferents. The 20 ms time
++    // constant is the sensory membrane estimate from the Shiu prior.
++    // Neither locomotor state nor time since seeing food enters this.
++    const alphaSweetOff = -expm1(-dtSub / 0.020)
+     // Asymmetric GNG458 halting kinetics (Sapkal 2024 Nature halting persistence;
+     // matches motor/periphery.mjs brake tau ~70 ms): fast arrest onset, ~120 ms release.
+     const alphaGng458On = 1 - exp(-dtSub / 0.005)
+@@ -1179,6 +1183,7 @@ export class UnifiedLocalCircuit {
+         }
+         const denom = inSum[i]
+         let cur = 0
++        let hyperpolarizing = 0
+         if (denom) {
+           const skipVisDirect = Boolean(cut.noDirect && nd.type === 'DNa02')
+           const skipVisRelay = Boolean(cut.noRelay && nd.type === 'DNa02')
+@@ -1187,7 +1192,9 @@ export class UnifiedLocalCircuit {
+               const sNode = srcIdx[p]
+               if (skipVisDirect && (NODE_MOD_MASK[sNode] & 4)) continue
+               if (skipVisRelay && (NODE_MOD_MASK[sNode] & 8)) continue
+-              cur += stateArr[sNode] * edgeW[p]
++              const u = stateArr[sNode] * edgeW[p]
++              cur += u
++              if (u < 0) hyperpolarizing -= u
+             }
+           } else {
+             const inc = incoming[i]
+@@ -1195,10 +1202,20 @@ export class UnifiedLocalCircuit {
+               const sNode = inc[k][0]
+               if (skipVisDirect && (NODE_MOD_MASK[sNode] & 4)) continue
+               if (skipVisRelay && (NODE_MOD_MASK[sNode] & 8)) continue
+-              cur += stateArr[sNode] * inc[k][1]
++              const u = stateArr[sNode] * inc[k][1]
++              cur += u
++              if (u < 0) hyperpolarizing -= u
+             }
+           }
+         }
++        if (kind === KIND_OTHER_ORAL && !cut.pointOral && denom) {
++          // A conductance is not a current. Use the same signed contacts
++          // and voltage proxy for all ordinary SEZ relays and motor cells.
++          // Rest -52 mV, threshold -45 mV, reversal 0 and -70 mV.
++          const depolarizing = cur + hyperpolarizing
++          const voltage = -52 + 7 * stateArr[i]
++          cur = (-voltage * depolarizing - (70 + voltage) * hyperpolarizing) / 52
++        }
+         const synDrive = (denom ? (cur+(this.displayCurrent?.[i]??0)) / denom : 0) + (this.launchDrive?.[i]??0) + (this.aspDrive?.[i]??0)
+ 
+         // Converging real MaleCNS thermal drive (TRN -> PN -> bridge -> DNa02)
+@@ -1248,8 +1265,11 @@ export class UnifiedLocalCircuit {
+ 
+       for (let i = 0; i < g.n; i++) {
+         let aStep = alphas[i]
+-        if (NODE_KIND[i] === KIND_SENS_ORAL && g.nodes[i].type === 'LB3a') {
+-          aStep = nextArr[i] > stateArr[i] ? alphaLB3aOn : alphaLB3aOff
++        if (NODE_KIND[i] === KIND_SENS_ORAL) {
++          const tasteType = g.nodes[i].type
++          if (tasteType === 'LB3a') aStep = nextArr[i] > stateArr[i] ? alphaLB3aOn : alphaLB3aOff
++          else if ((tasteType === 'LgAG2' || tasteType === 'LB3b' || tasteType === 'LB3c') &&
++            !cut.sweetOffset && nextArr[i] < stateArr[i]) aStep = alphaSweetOff
+         } else if (NODE_KIND[i] === KIND_LOCO_GNG458) {
+           aStep = nextArr[i] > stateArr[i] ? alphaGng458On : alphaGng458Off
+         }
