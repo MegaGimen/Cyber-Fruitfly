@@ -1,0 +1,216 @@
+// From taste through extension, fluid contact and swallowing. Compare the
+// same initial body with independent edge and node cuts. A separately
+// labelled historical load experiment is NOT counted as a lesion.
+import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { execFileSync } from 'node:child_process'
+import { readFileSync, writeFileSync, renameSync, existsSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { pathToFileURL } from 'node:url'
+const opt = (k, d) => (process.argv.includes(k) ? process.argv[process.argv.indexOf(k) + 1] : d)
+const repo = resolve(opt('--source', '.')),
+  out = opt('--out'),
+  ticks = Number(opt('--ticks', '400')),
+  scene = opt('--scene', 'life')
+assert.ok(out && !existsSync(out) && Number.isSafeInteger(ticks) && ticks > 0)
+const git = (...a) => execFileSync('git', ['-C', repo, ...a], { encoding: 'utf8' }).trim()
+const clean = () => !git('status', '--porcelain', '--untracked-files=no')
+const load = (k) => import(pathToFileURL(resolve(repo, k)))
+const { prepare } = await load('integrated/room_catalog.mjs')
+const { CandidateRoom, UNIFIED_G: g } = await load('thirst_circuit/candidate.mjs')
+const config = prepare(scene)
+const feedbackFile = resolve(repo, 'thirst_circuit/taste_feedback.json')
+const data = existsSync(feedbackFile) ? JSON.parse(readFileSync(feedbackFile)) : null
+const initial = g.inSum.slice()
+const digest = () => createHash('sha256')
+const report = {
+  gitHead: git('rev-parse', 'HEAD'),
+  gitDirty: !clean(),
+  complete: false,
+  harness: digest()
+    .update(readFileSync(new URL(import.meta.url)))
+    .digest('hex'),
+  ticks,
+  scene,
+  config,
+  scope:
+    'Free locomotion and physical inlet. All biological cuts retain identical denominators. The pre-addition input load, where tested, is an alternative model when the new cells are silent, not a biological lesion.',
+  trials: {},
+  checks: {},
+}
+assert.ok(!report.gitDirty)
+const { max, min, hypot } = Math,
+  round = (x) => +x.toFixed(9)
+const layers = [
+  'DNg103',
+  'AN27X021',
+  'GNG250',
+  'GNG228',
+  'GNG353',
+  'GNG108',
+  'GNG143',
+  'GNG089',
+  'GNG521',
+  'DNge173',
+  'DNge174',
+  'GNG115',
+  'GNG582',
+  'MN9',
+  'MN4a',
+  'MN4b',
+  'MN6',
+  'MN7',
+  'DNg60',
+  'GNG458',
+]
+const ix = Object.fromEntries(layers.map((k) => [k, Array.from(g.byType.get(k) ?? [])]))
+const serial = () => {
+  writeFileSync(out + '.new', JSON.stringify(report, null, 2) + '\n')
+  renameSync(out + '.new', out)
+}
+const read = (c, k) => ix[k].reduce((s, i) => s + c.v[i], 0) / max(1, ix[k].length)
+const fields = [
+  'x',
+  'y',
+  'z',
+  'yaw',
+  'speed',
+  'foot',
+  'lip',
+  'padSignal',
+  'lipSignal',
+  'waterTaste',
+  'sucrose',
+  'detected',
+  'tongue',
+  'gate',
+  'labL',
+  'labR',
+  'aperture',
+  'pump',
+  'opening',
+  'wet',
+  'draw',
+  'waterNL',
+  'foodNL',
+  'asp',
+  'flight',
+  ...layers,
+]
+report.columns = ['ms', ...fields]
+const compare = (name, cut = {}, originalLoad = false) => {
+  assert.ok(g.inSum.every((n, i) => n === initial[i]))
+  const w = new CandidateRoom(structuredClone(config), { cut }),
+    a = w.flies[0],
+    c = a.thirstCandidate.circuit
+  assert.equal(g, c.g)
+  if (originalLoad) {
+    assert.ok(cut.tasteFeedbackCells)
+    for (const [i, j, n] of data.edges) {
+      if (i < data.base || j >= data.base || g.bluebellMask[j] || g.gng458Mask[j]) continue
+      if (!g.incoming[j].some(([k]) => k === i)) continue
+      g.inSum[j] -= n
+      assert.ok(g.inSum[j] >= 0)
+    }
+  }
+  const sig = digest()
+  const r = {
+    name,
+    cut,
+    originalLoad,
+    first: {},
+    last: {},
+    peak: {},
+    duration: {},
+    minimum: {},
+    trace: [],
+    stock: w.food.map((f) => f.amount),
+    dry: 0,
+  }
+  try {
+    for (let j = 0; j < ticks; j++) {
+      const before = a.stats.intakeBySource.reduce((s, x) => s + x, 0)
+      w.step()
+      const mouth = a.jaw.last,
+        pads = a.pads.last
+      const draw = a.stats.intakeBySource.reduce((s, x) => s + x, 0) - before
+      const p = {
+        x: a.x,
+        y: a.y,
+        z: a.z,
+        yaw: a.yaw,
+        speed: a.speed,
+        foot: +!!pads?.hit.some((i) => i >= 0),
+        lip: +!!mouth?.hit.some((i) => i >= 0),
+        padSignal: max(...a.stimulus.waterPads),
+        lipSignal: max(...a.stimulus.waterLips),
+        waterTaste: max(...c.gustation.water),
+        sucrose: max(...c.gustation.tarsal, ...c.gustation.sweet),
+        detected: Math.max(...c.lb3aIdx.map((i) => c.v[i])),
+        tongue: a.proboscis,
+        gate: a.oral.gate,
+        labL: c.labL,
+        labR: c.labR,
+        aperture: a.brain.mouth.open,
+        pump: a.brain.mouth.pump,
+        opening: a.brain.feeding.entry,
+        wet: +!!mouth?.valve,
+        draw,
+        waterNL: a.stats.waterNL,
+        foodNL: a.stats.foodNL,
+        asp: max(...c.aspDrive),
+        flight: a.thorax.air.total,
+      }
+      if (draw > 0 && (!mouth?.valve || mouth.index < 0)) r.dry++
+      for (const k of layers) p[k] = read(c, k)
+      for (const k of fields) {
+        const x = p[k]
+        assert.ok(Number.isFinite(x), k)
+        r.peak[k] = max(x, r.peak[k] ?? -Infinity)
+        r.minimum[k] = min(x, r.minimum[k] ?? Infinity)
+        if (x > 1e-7) {
+          r.first[k] ??= w.ms
+          r.last[k] = w.ms
+          r.duration[k] = (r.duration[k] ?? 0) + 10
+        }
+      }
+      const row = [w.ms, ...fields.map((k) => p[k])]
+      sig.update(JSON.stringify(row))
+      if (j % 5 === 4 || w.ms === r.first.draw || w.ms === r.first.lip || w.ms === r.first.waterNL)
+        r.trace.push(row.map(round))
+    }
+    r.distance = hypot(a.x - config.flies[0].x, a.y - config.flies[0].y)
+    r.bySource = [...a.stats.intakeBySource]
+    r.stockLost = w.food.map((f, j) => (r.stock[j] - f.amount) * 150)
+    r.error = max(...r.bySource.map((q, j) => Math.abs(q - r.stockLost[j])))
+    r.digest = sig.digest('hex')
+  } finally {
+    g.inSum.set(initial)
+  }
+  report.trials[name] = r
+  console.log(
+    name,
+    ...['foot', 'lip', 'wet', 'draw', 'waterNL'].map((k) => r.first[k] ?? '-'),
+    ...['waterNL', 'foodNL', 'tongue', 'MN9', 'aperture', 'GNG250', 'DNg103'].map(
+      (k) => +r.peak[k].toFixed(5),
+    ),
+  )
+  serial()
+  global.gc?.()
+}
+compare('intact')
+if (data && !process.argv.includes('--single')) {
+  compare('noReturn', { noTasteReturn: true })
+  compare('noFeedback', { tasteFeedbackCells: true })
+  compare('previousLoad', { tasteFeedbackCells: true }, true)
+  compare('noGNG250', { GNG250: true })
+  compare('reconnect')
+}
+report.checks.stock = Object.values(report.trials).every((r) => r.error < 1e-6 && r.dry === 0)
+if (report.trials.reconnect)
+  report.checks.restore = report.trials.reconnect.digest === report.trials.intact.digest
+report.integrity = Object.values(report.checks).every(Boolean)
+report.complete = true
+assert.ok(clean() && git('rev-parse', 'HEAD') === report.gitHead)
+serial()
+if (!report.integrity) process.exitCode = 1
