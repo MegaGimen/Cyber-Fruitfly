@@ -1,3 +1,4 @@
+import { bindRetina, unbindRetina } from './social_vision.mjs'
 import {bindHearing,unbindHearing} from './hearing.mjs'
 import {bindWingPower,unbindWingPower} from './wing_power.mjs'
 import {bindCycle,unbindCycle,senseContext} from './cycle.mjs'
@@ -1479,6 +1480,7 @@ export function installFlyHooks(w, a) {
   bindDirection(a)
   bindCycle(a)
   bindHearing(a)
+  bindRetina(a)
   const endo = a.endocrine
 
   if (endo) {
@@ -1868,6 +1870,7 @@ export function detachCandidateHooks(w) {
     detachMaintenance(a)
     unbindEngagement(a)
     unbindWingPower(a)
+    unbindRetina(a)
     unbindHearing(a)
     unbindCycle(a)
     unbindDirection(a)

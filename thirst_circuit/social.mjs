@@ -5,7 +5,6 @@ import { displayLocal, attachDisplay, displayDots } from './display.mjs'
 // No sex of a target, distances, chosen action, task or elapsed-bout timer.
 import { bindWing, wingLocal, stepWing, showWing } from './wing_song.mjs'
 import { terminalCells } from './engagement.mjs'
-import { visualUpdate } from './social_vision.mjs'
 import social from './social.json' with { type: 'json' }
 import wings from '../motor/periphery.json' with { type: 'json' }
 import { projectors } from '../motor/subgraph.mjs'
@@ -301,7 +300,6 @@ export function attachCourt(a) {
   tc.court ??= blank()
   attachConvergence(tc)
   a.brain.pursuit.corticalInput = tc.court.pc
-  a.brain.pursuit.update = visualUpdate
   attachDisplay(a)
   bindWing(a)
   a.reproductive.song.update = sing.bind(a.reproductive.song, a)
@@ -328,7 +326,6 @@ export function attachCourt(a) {
 export function detachCourt(a) {
   if (a.sex !== 'M') return
   delete a.brain.wings.write
-  delete a.brain.pursuit.update
   delete a.reproductive.song.update
   delete a.rival.sensoryStep
 }
