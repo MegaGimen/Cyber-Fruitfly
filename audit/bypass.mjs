@@ -35,6 +35,7 @@ function runSceneMode(scene, steps, mode) {
     moistureContrast: 0,
     waterInput: 0,
     positiveControl: 0,
+    oldTurn: 0,
   }
 
   if (mode === 'positiveControl') {
@@ -47,16 +48,28 @@ function runSceneMode(scene, steps, mode) {
         hitCounts.positiveControl++
       }
     } else {
-      const origSense = env.sense.bind(env)
-      env.sense = (s, cut) => {
-        const res = origSense(s, cut)
-        env.turn = Math.max(-1, Math.min(1, env.turn + 0.02))
+      // Inject immediately upstream of the actual neural readout. The
+      // injected scalar is deliberately absent from the downstream digest.
+      const recruit=b.wings.recruit
+      b.wings.recruit=(...args)=>{
+        c.dna02Turn=Math.max(-1,Math.min(1,c.dna02Turn+(c.dna02Turn>0?-.02:.02)))
         hitCounts.positiveControl++
-        return res
+        return recruit(...args)
       }
     }
   }
 
+  // The exact previous perturbation remains a separate challenge. This
+  // field no longer feeds the muscle, so accept it only as an inert copy.
+  if (mode==='legacyTurn'){
+    const origSense=env.sense.bind(env)
+    env.sense=(s,cut)=>{
+      const res=origSense(s,cut)
+      env.turn = Math.max(-1, Math.min(1, env.turn + 0.02))
+      hitCounts.oldTurn++
+      return res
+    }
+  }
   for (let t = 0; t < steps; t++) {
     if (mode === 'poisoned') {
       b.rawMN9 = poisonValue(t, 1)
@@ -85,7 +98,7 @@ function runSceneMode(scene, steps, mode) {
 
     // Full-state downstream observables: sensory inputs, unified circuit neural
     // outputs, motor commands, kinematics, and intake.
-    // Excludes ONLY the variables directly written by positiveControl (b.mouth.pump/hinge, env.turn).
+    // Excludes ONLY the variables directly written by positiveControl (b.mouth.pump/hinge, c.dna02Turn, env.turn).
     const st = a.stimulus
     const u = a.drive
     hash.update(
@@ -148,6 +161,11 @@ export function runBypass({ quiet = false } = {}) {
     const poisoned = runSceneMode(scene, steps, 'poisoned')
     const positiveControl = runSceneMode(scene, steps, 'positiveControl')
     results[scene] = { clean, poisoned, positiveControl }
+    if (scene==='thirstSolo') {
+      const legacy=runSceneMode(scene,steps,'legacyTurn')
+      results[scene].legacyTurn=legacy
+      checks.legacySteeringIsolated=legacy.hitCounts.oldTurn===steps&&legacy.hash===clean.hash
+    }
 
     const hitsOk =
       poisoned.hitCounts.rawMN9 === steps &&

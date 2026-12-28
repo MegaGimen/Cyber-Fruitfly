@@ -1,3 +1,4 @@
+import {bindDirection, unbindDirection, integrateDirection, descending} from './direction.mjs'
 import {bindStride, unbindStride} from './stride.mjs'
 import {updateDisplay,displayReadout}from './display.mjs'
 // Unified single-specimen MaleCNS v1.0 local circuit replacing Priority 1
@@ -998,6 +999,7 @@ export class UnifiedLocalCircuit {
       // Removed artificial bitGate = max(0, 1 - 1.15 * bitVal) hard-zero shortcut.
       // BiT (PRW004) acts via its real PRW004 -> PRW075 / IPC -> insulin neuroendocrine circuit.
       const sugarTerminalGain = labellarGain
+      const nav = isMainState?this.directionDrive:this.directionReference
       nextArr.fill(0)
 
       // Sensory & upstream-relay cuts apply symmetrically to both `v` and common-mode reference `vMean`
@@ -1144,7 +1146,7 @@ export class UnifiedLocalCircuit {
           const tInc = thermIncoming[i]
           let tCur = 0
           for (let k = 0; k < tInc.length; k++) tCur += stateArr[tInc[k][0]] * tInc[k][1]
-          nextArr[i] = max(0, tanh(tCur / (kind === KIND_THERM_PN ? 780 : 70) + sharedInput(this,i)+(this.launchDrive?.[i]??0)))
+          nextArr[i] = max(0, tanh((tCur + (nav?.[i]??0)) / (kind === KIND_THERM_PN ? 780 : 70) + sharedInput(this,i)+(this.launchDrive?.[i]??0)))
           continue
         }
         if (kind === KIND_BIT || kind === KIND_PRW075 || kind === KIND_IPC) {
@@ -1199,7 +1201,7 @@ export class UnifiedLocalCircuit {
             }
           }
         }
-        const synDrive = (denom ? (cur+(this.displayCurrent?.[i]??0)) / denom : 0) + (this.launchDrive?.[i]??0) + (this.aspDrive?.[i]??0)
+        const synDrive = (denom ? (cur+(nav?.[i]??0)+(this.displayCurrent?.[i]??0)) / denom : 0) + (this.launchDrive?.[i]??0) + (this.aspDrive?.[i]??0)
 
         // Converging real MaleCNS thermal drive (TRN -> PN -> bridge -> DNa02)
         let thermExtra = 0
@@ -1472,6 +1474,7 @@ export function installFlyHooks(w, a) {
   bindEngagement(a)
   bindSegmental(a)
   bindStride(a)
+  bindDirection(a)
   const endo = a.endocrine
 
   if (endo) {
@@ -1548,6 +1551,7 @@ export function installFlyHooks(w, a) {
   b.oral = (s, _stretch, cut = {}) => {
     updateCourt(a,cut)
     updateDisplay(a,cut)
+    integrateDirection(a,cut)
     const mn9 = unified.stepForTick(w, a, s, cut, opts, 'oral')
     b.mn = mn9
     const m = b.mouth
@@ -1706,6 +1710,12 @@ export function installFlyHooks(w, a) {
       projectCompass('delta>steer', delta, heading, 0.8)
       compassCentre(heading)
       projectCompass('goal>steer', goal, steer.fill(0))
+      // FC2 displacement memory enters the real PFL3 projection. Its
+      // historical scalar readout is never consumed by the live muscles.
+      const memory = a.brain.searchMap
+      if (memory?.charge && !mergedCut.pathRead && !mergedCut.FC2) {
+        projectCompass('goal>steer',memory.bridge,steer,memory.scale)
+      }
       projectCompass('relay>steer', relay, steer, 0.4)
       compassCentre(steer)
       let energy = 0
@@ -1843,7 +1853,7 @@ export function installFlyHooks(w, a) {
     env.explore = (2.1 * env.arousal + env.imprecision) * (1 - clip(brain.brake))
     tc.visualHold = [s.wallL, s.wallR, s.front, env.explore]
     s.wallL = s.wallR = s.front = 0
-    env.explore += unified.dna01Turn + (opts.visualPosControl ? 1e-4 : 0)
+    env.explore += unified.dna01Turn
     tc.wallZeroHits++
     if (opts.scrambleLegacy) {
       env.janu = 0.9999
@@ -1857,6 +1867,7 @@ export function installFlyHooks(w, a) {
 
   b.wings.recruit = (fb, fs, fcut = {}) => {
     const mergedCut = { ...w.cut, ...fcut }
+    descending(a,mergedCut)
     const wakeFactor = max(0, 1 - unified.sleepRest)
     const bodyRestraint = clip(max(fb.contact, fb.ovi, fb.pressure))
     // Escape currents reach the wing/jump and MDN systems separately.
@@ -1890,6 +1901,7 @@ export function detachCandidateHooks(w) {
     const b = a.brain
     detachMaintenance(a)
     unbindEngagement(a)
+    unbindDirection(a)
     unbindStride(a)
     delete a.brain.legs.motor
     unbindStance(a)

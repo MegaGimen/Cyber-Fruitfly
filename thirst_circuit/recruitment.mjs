@@ -1,3 +1,4 @@
+import {uniqueDirectionCell, ownedDirectionEdge, shareDirection, shareContact} from './direction.mjs'
 import {strideTouch,strideRefHz} from './stride.mjs'
 import { bluebellContacts } from './gustation.mjs'
 import { independentOfDisplay, displaySlots } from './display.mjs'
@@ -30,7 +31,7 @@ for (const [i, key, j] of owners) {
   owner[i] = key
   slots[key].push([i, j])
 }
-const free = Array.from({ length: N }, (_, i) => i).filter((i) => !quiet[i] && !owner[i])
+const free = Array.from({ length: N }, (_, i) => i).filter((i) => !quiet[i] && !owner[i] && uniqueDirectionCell(i))
 const sharedMale = owners.filter(([, name]) => name.includes('.'))
 const freeMale = free.filter(independentOfDisplay)
 const freeFemale = free.concat(sharedMale.map(([i]) => i))
@@ -48,7 +49,7 @@ const table = Object.entries(edges).map(([label, e]) => {
   for (let i = 0; i < n; i++) {
     pre[i] = e[i * 4]
     post[i] = e[4 * i + 1]
-    weight[i] = (e[4 * i + 2] * inputs[src][pre[i]]) / e[4 * i + 3]
+    weight[i] = ownedDirectionEdge(label,i) ? 0 : (e[4 * i + 2] * inputs[src][pre[i]]) / e[4 * i + 3]
   }
   return {
     src,
@@ -156,6 +157,7 @@ export function launchStep(a, s, cut) {
       z.display.shared[key][j] = u[i]
       v[i] = z.display[key][j]
     }
+  shareDirection(a,q,u,cut,blocked)
   for (const k of z?.display ? freeMale : z ? free : freeFemale) {
     v[k] = disabled(k, cut, blocked) ? 0 : v[k] + 0.33 * (pos(u[k]) - v[k])
   }
@@ -264,6 +266,7 @@ function settleTouch(a) {
     d[j]=shared-l.touchIN[j]
     l.touchIN[j]=shared
   }
+  shareContact(a,d)
   const corrected = q.correction.fill(0)
   project['touchIN>walkDN'](d, corrected)
   const control = l.control.fill(0)
