@@ -99,3 +99,31 @@ export function shaftForce(q, rates, dt, cut = {}) {
   }
   q.deflection = q.force[0] - q.force[1]
 }
+
+// Frame-local view. A rewind never re-reads the simulation's present state.
+export function oralReadout(a) {
+  const c = a.thirstCandidate.circuit
+  const v = c.v,
+    fluid = a.thermal.fluid
+  const mn2 = (side) => abductors.reduce((s, pair) => s + v[pair[side]], 0) / abductors.length
+  const diff = c.gustation.deflection
+  const motor = a.brain.legs.state
+  return [
+    motor[0],
+    motor[1],
+    c.gng458,
+    c.bluebell,
+    c.gustation.tarsal[0],
+    c.gustation.tarsal[1],
+    ...c.gustation.water,
+    v[base[0]],
+    v[base[1]],
+    mn2(0),
+    mn2(1),
+    (diff * 0.0873 * 180) / Math.PI,
+    a.brain.mouth.open,
+    fluid?.gut ?? 0,
+    fluid?.absorbed ?? 0,
+    fluid?.evaporated ?? 0,
+  ]
+}

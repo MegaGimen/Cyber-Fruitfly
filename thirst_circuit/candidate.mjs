@@ -9,7 +9,7 @@ import {updateDisplay,displayReadout}from './display.mjs'
 // Does NOT modify integrated/room.mjs, habitat/world.mjs, endocrine/brain.mjs,
 // motor/water.mjs, motor/periphery.mjs, or habitat/sense.mjs.
 import { bindEngagement, unbindEngagement } from './engagement.mjs'
-import { tasteState, transduce, tasteCurrents, shaftForce, bluebellContacts } from './gustation.mjs'
+import { oralReadout, tasteState, transduce, tasteCurrents, shaftForce, bluebellContacts } from './gustation.mjs'
 import { bindSegmental } from './segmental.mjs'
 import { bindStance, unbindStance, supportFeedback } from './stance.mjs'
 import { bindLaunch,launchStep,syncTouch,steerIds,flightReadout,flightDots } from './recruitment.mjs'
@@ -21,7 +21,7 @@ import compassDb from '../motor/compass.json' with { type: 'json' }
 import sleepDb from '../physiology/sleep.json' with { type: 'json' }
 import { IntegratedRoom } from '../integrated/room.mjs'
 import { Observation as BaseObservation } from '../meniscus/record.mjs'
-import { prepare as prepareScene } from '../integrated/scenes.mjs'
+import { prepare as prepareScene } from '../integrated/room_catalog.mjs'
 import { assimilate } from '../endocrine/reserves.mjs'
 import { internalState } from '../endocrine/hydration.mjs'
 import { projectCompass } from '../motor/compass.mjs'
@@ -2033,6 +2033,7 @@ export class CandidateObservation extends BaseObservation {
         courtDots(a,addCell)
         flightDots(a,addCell)
         f.flightCells=flightReadout(a)
+        f.oralCells=oralReadout(a)
         f.court = courtReadout(a)
         f.displayCells=displayReadout(a)
         if (c.maintenance && a.clean) {

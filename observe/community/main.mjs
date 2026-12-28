@@ -8,7 +8,7 @@ import { connectome } from '../world/cns.mjs'
 import { viewer } from './view.mjs'
 import { presets as normal } from '../../perception/scenes.mjs'
 import { presets as withDrops } from '../../meniscus/scenes.mjs'
-import { presets as combined } from '../../integrated/scenes.mjs'
+import { presets as combined } from '../../integrated/room_catalog.mjs'
 const presets = window.assets.integrated ? combined : window.assets.drops ? withDrops : normal
 import { vision } from './optic.mjs'
 import { stages, day } from '../../unified/time.mjs'
@@ -354,10 +354,11 @@ function show() {
       'circuit',
       'maintenance',
       'flightCells',
+      'oralCells',
       'court',
       'displayCells',
     ].includes(item.value)
-    const lacksSignal=['flightCells','court','displayCells'].includes(item.value)&&!a?.[item.value]
+    const lacksSignal=['flightCells','court','displayCells','oralCells'].includes(item.value)&&!a?.[item.value]
     item.disabled = item.hidden = lacksSignal || (!local && !canSee)
   }
   if (channel.selectedOptions[0]?.disabled) channel.value = 'auto'
@@ -366,7 +367,8 @@ function show() {
   const probe = f.rails.length > 0 || f.disks.length > 0
   const which =
     assets.integrated && channel.value === 'auto' && !suggestedPanel && !probe
-      ? ($('scene').value.startsWith('dust') ? 'maintenance'
+      ? ($('scene').value.startsWith('life') ? 'oralCells'
+        : $('scene').value.startsWith('dust') ? 'maintenance'
         : a?.court && f.flies.length>1 ? (f.flies.some(v=>v!==a && v.pose?.sex==='M')?'displayCells':'court')
         : 'circuit')
       : channel.value === 'auto'
@@ -485,6 +487,7 @@ async function init() {
     $('notes').classList.add('hasDrops')
     if (assets.integrated) {
       $('channel').add(new Option('感觉与运动', 'circuit'), 1)
+      $('channel').add(new Option('停步与取食', 'oralCells'), 2)
       $('channel').add(new Option('六足与飞行', 'flightCells'), 2)
       $('channel').add(new Option('求偶与接合', 'court'), 3)
       $('channel').add(new Option('同伴与展翅', 'displayCells'), 4)

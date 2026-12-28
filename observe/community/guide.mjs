@@ -265,6 +265,15 @@ add(
   'dustHead dustBack dustMixed openFed',
   '三组共用饱足开阔地初态。负荷和动作幅度均为归一化模型值，灰尘只会在擦拭接触时减少。',
 )
+const matched='life lifeNoFood lifeNoWater lifeSweet lifeShared'
+const how='同一初态，24 °C、相对湿度 42%。观察食盘或水盘的实际接触。点「口器」放大，暂停后用左右键逐帧查看。'
+const balance='比较左栏的能量、体水和累计吞入。右栏「停步与取食」区分待吸收水与实际吸收。靠近食盘不计摄入。'
+const setting='与长程试验共用开场布局。10 分钟有落尘，2 小时有投影刺激，9 小时移动水盘。无预设动作。'
+add('life','它会去哪里，何时第一次靠自己补给？',how,balance,matched,setting)
+add('lifeNoFood','只有水时，它能不能补水？',how,'观察纯水吞入和吸收。水不能补充消耗的能量。',matched,setting)
+add('lifeNoWater','没有纯水盘，吃东西能补水吗？',how,'纯水吞入应保持为零。看食物吞入以后待吸收水、已吸收水和体水是否变化。',matched,setting)
+add('lifeSweet','只有甜味，能量会恢复吗？',how,'甜液保留水分和甜味，去除热量和蛋白。比较吞入、吸收和能量的变化。',matched,setting)
+add('lifeShared','两只同用一片场地时，谁先找到补给？',how,'切换个体，分别核对各自的食物与纯水吞入量。同伴接触不产生食物。',matched,setting)
 export const guides = entries
 
 const prior = {
@@ -334,7 +343,9 @@ export function installGuide(presets, pause) {
     $('guideAim').textContent = q.question
     $('guideRead').textContent = q.observe
     $('guideRule').textContent = q.criterion
-    $('guidePrior').textContent = reference(key, window.assets.guide[key])
+    $('guidePrior').previousElementSibling.textContent=key.startsWith('life')?'场景条件':'已有记录'
+    const historical=outcomes[key]||window.assets.guide[key]||prior[key]
+    $('guidePrior').textContent = (historical?'往期版本记录 · ':'')+reference(key, window.assets.guide[key])
     $('guideLive').textContent = '正在读取初态'
     compare.replaceChildren(
       ...q.compare.map((k) => {
@@ -355,7 +366,9 @@ export function installGuide(presets, pause) {
     if (!a) s = '发育中 · 当前无成虫'
     else if (frame.rails.length || frame.disks.length)
       s = '跳肌 ' + (a.optic?.spikes ?? 0) + ' 次 · 离地 ' + a.air + ' 次'
-    else if (key.endsWith('Solo')) {
+    else if (key.startsWith('life')) {
+      s = '吞食 '+a.food.toFixed(2)+' nL · 纯水 '+a.water.toFixed(2)+' nL · 已吸收水 '+(a.oralCells?.[15]??0).toFixed(2)+' nL'
+    } else if (key.endsWith('Solo')) {
       const p = a.pose
       const cup = frame.food.find(
         (f) => f.stock > 0 && p.z < 1 && Math.hypot(f.x - p.x, f.y - p.y) <= f.r + 3,

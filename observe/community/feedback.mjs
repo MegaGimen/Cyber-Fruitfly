@@ -106,7 +106,7 @@ const wetAfferents = line(
     ? '17 个 LB3a 感受器在本步的总脉冲数'
     : '唇瓣两侧 17 个候选水味感受器的平均连续活动 (0–1)',
 )
-const caloric = line(probesTaste, '唇瓣调制', '营养状态对唇瓣甜味神经末梢的相对增益，取两侧最大值')
+const caloric = line(probesTaste, '唇瓣调制', '按营养状态和受体响应估计的高浓度唇瓣甜味末端相对传递能力')
 const depth = line(
   probesTaste,
   '头胸间隙',
@@ -201,6 +201,12 @@ if (window.assets.integrated) $('moisture').before(maintenance)
 // Only the selected 10-ms frame is read. No back-calculation from
 // camera position, captions or scene identity.
 const localPanels={
+ oralCells:[
+  '左 DNg100 · Hz','右 DNg100 · Hz','停步 Foxglove','停步 Bluebell',
+  '左前足甜味','右前足甜味','左侧水味输入','右侧水味输入',
+  '左 MN9','右 MN9','左 MN2','右 MN2','口器偏转 · °','口器开度',
+  '待吸收水 · nL','已吸收水 · nL','蒸发水 · nL',
+ ],
  flightCells:[
    '章鱼胺 OA 均值','OA 峰值','PAM 受体占用','起飞下行均值','展翅 AN19B001','起跳 AN18B001','跳肌神经','翼行程','足端承重',
    '左前足 mm/s','右前足 mm/s','左中足 mm/s','右中足 mm/s','左后足 mm/s','右后足 mm/s','累计飞行次数',
@@ -219,7 +225,7 @@ const detailPanels=Object.entries(localPanels).map(([key,labels])=>{
   host.hidden=true
   const render=labels.map((value,i)=>{
     const [label,index]=Array.isArray(value)?value:[value,i]
-    const tip=key==='displayCells'?'候选回路活动。数值不能单独判定攻击。':key==='court'?'积分为衰减加权脉冲数。接触与接合分开记录。':'足端为带方向的速度输入。其他数值为本帧的模型活动和身体状态。'
+    const tip=key==='oralCells' ? (i<2?'胸部节律网络的下行神经放电率估计。':i===6||i===7?'唇瓣水味与同侧前足水味代理的合并输入。前足细胞身份未确定。':i===12?'正值向左，负值向右。':i>=14?'食物中的水和纯水均可进入消化道。已吸收水和蒸发水为累计量。':'本帧归一化的活动或身体读数。') : key==='displayCells'?'候选回路活动。数值不能单独判定攻击。':key==='court'?'积分为衰减加权脉冲数。接触与接合分开记录。':'足端为带方向的速度输入。其他数值为本帧的模型活动和身体状态。'
     const write=line(host,label,tip)
     return row=>write(key==='flightCells'&&i===15 ? String(row[index]) : ratio(row[index]))
   })

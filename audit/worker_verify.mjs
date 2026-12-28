@@ -1,5 +1,5 @@
 // Verify the exact packed inline Worker shipped inside docs/index.html,
-// including all 54 presets boot (2 steps), live continuous neural readouts
+// including all presets boot (2 steps), live continuous neural readouts
 // (no NaN, mode='rate', unified=true, local.active > 0), and RESTORED original
 // dropSip > 0.3 nL regression threshold.
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs'
@@ -9,7 +9,7 @@ import { gunzipSync } from 'node:zlib'
 import { createHash } from 'node:crypto'
 import { dirname } from 'node:path'
 import assert from 'node:assert/strict'
-import { presets } from '../integrated/scenes.mjs'
+import { presets } from '../integrated/room_catalog.mjs'
 
 let gitHead = 'unknown'
 let gitDirty = null
@@ -76,7 +76,7 @@ async function ensureGraph() {
   graphLoaded = true
 }
 
-// 1. Verify all 54 presets boot (2 steps) inside the packed Worker
+// 1. Verify all previous presets and all matched living conditions boot (2 steps) inside the packed Worker
 let bootCount = 0
 let frameChecks = 0
 for (const [key, , cfg] of presets) {
@@ -91,6 +91,7 @@ for (const [key, , cfg] of presets) {
       assert.ok(f.court?.length===31 && f.court.every(Number.isFinite),'courtship readouts '+key)
       assert.ok(f.displayCells?.length===15 && f.displayCells.every(Number.isFinite),'display readouts '+key)
     }
+    assert.ok(f.oralCells?.length===17 && f.oralCells.every(Number.isFinite),'oral and fluid readouts '+key)
     frameChecks++
     assert.ok(f.local?.mode === 'rate' && f.local?.unified === true, `expected unified rate mode in ${key}`)
   }
