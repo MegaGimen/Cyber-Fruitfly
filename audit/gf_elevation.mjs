@@ -18,6 +18,26 @@ assert.ok(arg >= 2)
 const output = process.argv[arg + 1]
 const git = (...cmd) => execFileSync('git', cmd, { encoding: 'utf8' }).trim()
 const model = experiment.electrophysiology
+const at = process.argv.indexOf('--pitch')
+const pitch = at < 0 ? 0 : Number(process.argv[at + 1])
+assert.ok([-20, 0, 20].includes(pitch))
+function positions(azimuth, elevation) {
+  if (pitch === 0) return locations(azimuth, elevation, anatomy.rays)
+  // The experimental screen may be rotated, not the animal's brain.
+  // The 20 degree pitch comes from the 2023 azimuth experiment.
+  const rad = Math.PI / 180
+  const a = azimuth * rad,
+    e = elevation * rad,
+    t = pitch * rad
+  const x = Math.cos(e) * Math.cos(a),
+    y = Math.cos(e) * Math.sin(a),
+    z = Math.sin(e)
+  return locations(
+    Math.atan2(y, Math.cos(t) * x + Math.sin(t) * z) / rad,
+    Math.asin(Math.cos(t) * z - Math.sin(t) * x) / rad,
+    anatomy.rays,
+  )
+}
 const report = {
   gitHead: git('rev-parse', 'HEAD'),
   gitDirty: !!git(
@@ -30,6 +50,12 @@ const report = {
     'audit/gf_observations.json',
   ),
   doi: experiment.doi,
+  pitch,
+  pitchSource: '10.1038/s41586-022-05562-8',
+  pitchScope:
+    'Protocol sensitivity. Exact apparatus pitch of the newer study is unresolved. No tilt is applied in the live model.',
+  transientScope:
+    'Exploratory signed first-order adaptation at the electrode. Fit a single time constant and scale only from equatorial peak and integral. Keep untransformed and rectified controls. No effect on flight or firing thresholds.',
   scope:
     'Measured GF depolarization only. The paper gives 3 disks, 0 to 30 deg at 500 deg/s, but does not specify every azimuth. Treat the original 32.5, 45, 57.5 and 70 degree rig azimuths separately and include triplets. Standard 10 ms integration, ideal uniform white dome. No walking, pose or action labels. The observed means in mV and mV ms are five-fly aggregates.',
   columns: 'ms LC4 LPLC2 relay recurrent total',
@@ -42,7 +68,7 @@ function cellResponse(azimuths, elevation, eye, dark = true) {
     r = new ChemicalRelay()
   const x = new Float64Array(anatomy.left.length),
     image = new Float64Array(x.length)
-  const distances = azimuths.map((a) => locations(a, elevation, anatomy.rays))
+  const distances = azimuths.map((a) => positions(a, elevation))
   const angles = x.map((_, i) => min(...distances.map((d) => d[i])))
   const current = vector('loom'),
     lc = vector('gf'),
@@ -105,6 +131,41 @@ function predict(results, index) {
     monotone: prediction[2] > prediction[1] && prediction[1] > prediction[0],
   }
 }
+function transient(series, rectified) {
+  const response = (rows, tau) => {
+    let baseline = 0
+    const alpha = -Math.expm1(-10 / tau)
+    return metrics(
+      rows.map((r) => {
+        const v = r[5] - baseline
+        baseline += alpha * v
+        return rectified ? max(0, v) : v
+      }),
+    )
+  }
+  let best = Infinity,
+    scale,
+    tauMS
+  for (let n = 1; n <= 2500; n++) {
+    const { peak, area } = response(series[1], n / 10)
+    const err = abs(area / peak - dA[1] / actual[1])
+    if (err < best) {
+      best = err
+      scale = actual[1] / peak
+      tauMS = n / 10
+    }
+  }
+  const stats = series.map((rows) => response(rows, tauMS))
+  const peaks = stats.map((q) => scale * q.peak)
+  const integrals = stats.map((q) => scale * q.area)
+  const onAxisRatioGapMS = best
+  const withinOneSD = stats.map(
+    (q, i) =>
+      abs(peaks[i] - actual[i]) <= model.data[i].peakMV.sd &&
+      abs(integrals[i] - dA[i]) <= model.data[i].integralMVMS.sd,
+  )
+  return { scale, tauMS, peaks, integrals, onAxisRatioGapMS, withinOneSD }
+}
 for (const [key, layout] of Object.entries({
   triplet: [
     [32.5, 45, 57.5],
@@ -132,6 +193,8 @@ for (const [key, layout] of Object.entries({
     observed: actual,
     observedArea: dA,
     base: predict(series, 5),
+    signed: transient(series, false),
+    rectified: transient(series, true),
     direct: predict(series, [1, 2]),
     onlyLC4: predict(series, 1),
     onlyLPLC2: predict(series, 2),
