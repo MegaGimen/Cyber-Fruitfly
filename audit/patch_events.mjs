@@ -17,9 +17,16 @@ export function patchObserver(w, a, patchIndex) {
     firstSwallow: null,
     footTicks: 0,
     lipTicks: 0,
+    nearTicks: 0,
+    longestNearTicks: 0,
+    longestFootWithoutLipTicks: 0,
+    longestContactWithoutDrawTicks: 0,
+    maxFootOnlyBeganSec: null,
+    firstExitAfterTouch: null,
     drawsNL: 0,
     swallowedNL: 0,
   }))
+  const spans = dishes.map(() => ({ near: 0, feet: 0, noDraw: 0, touched: false }))
   const chamber = [new Set(), new Set()]
   const prevDraw = Array.from(a.stats.intakeBySource)
   const stats = () => [a.stats.foodNL, a.stats.waterNL]
@@ -57,7 +64,22 @@ export function patchObserver(w, a, patchIndex) {
     let onWater = false
     for (const d of dishes) {
       const j = d.index
-      if (footHit.includes(j)) {
+      const span = spans[j]
+      const f = w.food[j]
+      const nearby = Math.hypot(a.x - f.x, a.y - f.y) <= f.r + 3.5
+      if (nearby) d.nearTicks++
+      if (!nearby && span.near && span.touched) d.firstExitAfterTouch ??= now
+      span.near = nearby ? span.near + 1 : 0
+      d.longestNearTicks = Math.max(d.longestNearTicks, span.near)
+      const foot = footHit.includes(j),
+        lip = lipHit.includes(j)
+      if (foot || lip) span.touched = true
+      span.feet = foot && !lip ? span.feet + 1 : 0
+      if (span.feet > d.longestFootWithoutLipTicks) {
+        d.longestFootWithoutLipTicks = span.feet
+        d.maxFootOnlyBeganSec = (w.ms - 10 * (span.feet - 1)) / 1000
+      }
+      if (foot) {
         d.firstFoot ??= now
         d.footTicks++
         if (d.pure) {
@@ -66,13 +88,15 @@ export function patchObserver(w, a, patchIndex) {
         }
         if (j === patchIndex) touch ??= now
       }
-      if (lipHit.includes(j)) {
+      if (lip) {
         d.firstLip ??= now
         d.lipTicks++
         if (d.pure) waterLip ??= now
         if (j === patchIndex) touch ??= now
       }
       const drawn = a.stats.intakeBySource[j] - prevDraw[j]
+      span.noDraw = (foot || lip) && drawn === 0 ? span.noDraw + 1 : 0
+      d.longestContactWithoutDrawTicks = Math.max(d.longestContactWithoutDrawTicks, span.noDraw)
       if (drawn > 0) {
         d.firstDraw ??= now
         d.drawsNL += drawn
@@ -133,6 +157,10 @@ export function patchObserver(w, a, patchIndex) {
       foodNL: +a.stats.foodNL.toFixed(3),
       drank,
       prolongedDwell: dwell >= 2500,
+      prolongedFootOnlyDishes: dishes.filter((d) => d.longestFootWithoutLipTicks >= 2500).map((d) => d.index),
+      prolongedContactNoDrawDishes: dishes
+        .filter((d) => d.longestContactWithoutDrawTicks >= 2500)
+        .map((d) => d.index),
       orderedLeaveAndDrink,
       outcome,
       patchIndex,

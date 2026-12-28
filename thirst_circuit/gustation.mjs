@@ -1,3 +1,4 @@
+import spikeRates from '../sap/rates.json' with { type: 'json' }
 import { terminal } from '../sap/terminal.mjs'
 // The same sensory surface sampled by the camera and both inlet checks.
 // Leg GRNs are indexed by their nerve of entry. A leg contact cannot
@@ -27,6 +28,7 @@ if (nodes.some((n, i) => n.type === 'LgAG2' && (leg[i] < 0 || leg[i] >= 6 || leg
 export function tasteState() {
   return {
     adapt: new Float64Array(6),
+    lipAdapt: new Float64Array(2),
     tarsal: new Float64Array(6),
     water: new Float64Array(2),
     sweet: new Float64Array(2),
@@ -45,16 +47,41 @@ function response(mm, mod, inrDeficient) {
   const h = inrDeficient ? starved : (starved + terminal('S6B-F-starved', mm)) * 0.5
   return (f + mod * (h - f)) / sat
 }
+// Relative spike-frequency adaptation in the paired 100 and 500 mM
+// L4 time courses, one-second bins. Use bin centres, no extrapolated
+// decay past the final measurement and no behavioral deadline.
+// Extension from labellar Gr64f+ neurons to tarsal sweet neurons is
+// a hypothesis; test the two organs independently.
+const trains = spikeRates.phasic.map((row) => row.map((rate) => rate / row[0]))
+const recovery = Math.log(20) / 120
+export function adaptationAt(mm, age) {
+  const t = clip(age - 0.5, 0, trains[0].length - 1)
+  const i = Math.min(trains[0].length - 2, Math.floor(t))
+  const f = t - i
+  const a = trains[0][i] + f * (trains[0][i + 1] - trains[0][i])
+  const b = trains[1][i] + f * (trains[1][i + 1] - trains[1][i])
+  const p = clip(Math.log(Math.max(1, mm) / 100) / Math.log(5))
+  return a + p * (b - a)
+}
+function exposure(bank, j, activity, mm, dt, rest, off) {
+  if (activity === 0 || off) {
+    bank[j] *= rest
+    return 1
+  }
+  const response = adaptationAt(mm, bank[j] + 0.5 * dt)
+  bank[j] = Math.min(trains[0].length, bank[j] + dt)
+  return response
+}
 export function transduce(q, s, cut, gate, dt, dopamine, insulin) {
-  const alpha = -expm1(-dt / 3)
+  const rest = exp(-dt * recovery)
   for (let i = 0; i < 6; i++) {
     // Ling et al. f5v, 100 mM sucrose, 200–700 ms: 91.8 Hz (T1),
     // 49.5 Hz (T2). T3 borrows the T2 recording. Lower doses use the
     // same linear interpolation used by the spiking reconstruction.
     const raw = cut.taste || cut.tarsus ? 0 : clip(s.distalMM ? s.distalMM[i] / 100 : (s.tarsal?.[i] ?? 0))
-    q.adapt[i] += alpha * (raw - q.adapt[i])
     const firing = i < 2 ? 0.918 : 0.495
-    q.tarsal[i] = firing * raw * (0.45 + 0.55 * exp(-2 * q.adapt[i]))
+    const fraction = exposure(q.adapt, i, raw, s.distalMM?.[i] ?? 100 * raw, dt, rest, cut.legAdaptation)
+    q.tarsal[i] = firing * raw * fraction
   }
   const mod = dopamine * (1 - insulin)
   const peak = gate * response(1000, mod, cut.InR)
@@ -64,8 +91,10 @@ export function transduce(q, s, cut, gate, dt, dopamine, insulin) {
     q.water[i] = cut.taste || cut.ppk28 ? 0 : max(lip, 0.9 * probe) * gate
     const level = cut.taste || cut.labellar ? 0 : clip(s.sweetLips?.[i] ?? s.sweet ?? 0)
     const concentration = Math.min(1000, Math.max(0, s.sweetLipsMM?.[i] ?? 1000))
+    const fraction = exposure(q.lipAdapt, i, concentration * level, concentration, dt, rest, cut.lipAdaptation)
     q.sweet[i] =
       level *
+      fraction *
       (concentration === 1000 ? peak : concentration > 0 ? gate * response(concentration, mod, cut.InR) : 0)
   }
   return peak
