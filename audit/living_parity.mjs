@@ -27,10 +27,16 @@ const over = arg('--steps', '12000')
 const count = Number(over)
 assert.ok(Number.isInteger(count) && count > 0)
 const sha = (x) => createHash('sha256').update(x).digest('hex')
+// A droplet placed on the sagittal plane has y = -offset = -0. Plain
+// JSON.stringify loses its sign. Preserve it in both independent runs,
+// including in the digest of frames which are not written out separately.
+const signed = (_, value) => (Object.is(value, -0) ? JSON.rawJSON('-0') : value)
+assert.ok(Object.is(JSON.parse(JSON.stringify(-0, signed)), -0))
 const root = resolve(arg('--root', '.'))
 const git = (...cmd) => execFileSync('git', ['-C', root, ...cmd], { encoding: 'utf8' }).trim()
 const report = {
   mode,
+  harnessSha: sha(readFileSync(new URL(import.meta.url))),
   sceneId,
   gitHead: git('rev-parse', 'HEAD'),
   gitDirty: !!git(
@@ -62,7 +68,7 @@ const report = {
   firstRecovery: null,
 }
 const save = () => {
-  writeFileSync(output + '.part', JSON.stringify(report, null, 2) + '\n')
+  writeFileSync(output + '.part', JSON.stringify(report, signed, 2) + '\n')
   renameSync(output + '.part', output)
 }
 let advance, replay, read
@@ -136,6 +142,7 @@ if (direct) {
 } else {
   ref = JSON.parse(readFileSync(arg('--ref')))
   assert.ok(ref.complete && ref.steps === count && !ref.gitDirty && ref.gitHead === report.gitHead)
+  assert.equal(ref.harnessSha, report.harnessSha, 'Rebuild the raw reference with the identical harness')
   report.referenceCommit = ref.gitHead
   const html = readFileSync(arg('--html'), 'utf8')
   const bundle = JSON.parse(html.split('<script>window.assets=')[1].split('</script>')[0])
@@ -226,7 +233,7 @@ for (let i = 1; i <= count; i++) {
       q.waterNL,
     ].every(Number.isFinite),
   )
-  h.update(JSON.stringify(q) + '\n')
+  h.update(JSON.stringify(q, signed) + '\n')
   const meal = q.foodNL > 0 && report.firstMeal === null
   const drink = q.waterNL > 0 && report.firstDrink === null
   if (drink) report.firstDrink = q.ms
