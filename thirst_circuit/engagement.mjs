@@ -1,3 +1,4 @@
+import { makeBank, integrateRelease, filterReleases } from './release_bank.mjs'
 // Terminal currents of the two aSP22 descending neurons. The three traces
 // are PSPs with the integration times estimated by McKellar et al. (2019),
 // Figure 4 and STAR Methods. No action probabilities or latencies are read.
@@ -31,6 +32,7 @@ export function blank() {
   return {
     ...fields([...names, 'asp', 'arm', 'jaw', 'joint', 'oral', 'fore']),
     sums: fields(['arm', 'jaw', 'joint', 'oral', 'fore']),
+    spiking: makeBank(2),
     phase: newPair(),
     events: newPair(),
     firing: newPair(),
@@ -182,17 +184,33 @@ function update(a, b, w, s, cut, dt) {
   buf.set(e.p1Current)
   cord['an>engage'](e.an, buf)
   cord['engage>engage'](e.engage, buf)
-  const shunt = 1 + 2 * b.alarm + 6 * b.pressure + 3 * b.release
+  if (dt !== 0.01) throw Error('aSP22 input interval')
   for (let i = 0; i < 2; i++) {
-    const current = (buf[i] + extra[i]) / 620
-    z.asp[i] = current
-    e.engage[i] =
-      cut.aSP22 || silence('engage', i, cut, bodyIds)
-        ? 0
-        : mix(e.engage[i], max(0, tanh(current / shunt)), 0.089, dt)
+    const contacts = buf[i] + extra[i]
+    const off = cut.aSP22 || silence('engage', i, cut, bodyIds)
+    z.asp[i] = contacts
+    if (cut.gradedASP) {
+      e.engage[i] = off ? 0 : mix(e.engage[i], max(0, tanh(contacts / 620)), 0.089, dt)
+      continue
+    }
+    const bank = z.spiking
+    const n = integrateRelease(bank, i, contacts, maxHz, off)
+    e.engage[i] = off ? 0 : filterReleases(bank, i, e.engage[i], 0.089, maxHz)
+    z.total[i] += n
+    z.events[i] = n
+    z.firing[i] = e.engage[i] * maxHz
+    for (const k of channels) {
+      const tau = seconds[k]
+      let integral = z.weighted[k][i] * exp(-dt / tau)
+      for (let j = 0; j < n; j++) integral += exp(-(0.0001 * (100 - bank.time[5 * i + j])) / tau)
+      z.weighted[k][i] = integral
+      z.trace[k][i] = integral / (tau * maxHz)
+    }
+    z.common[i] = (z.trace.arm[i] + z.trace.jaw[i]) * 0.5
   }
   e.current = mean(e.engage)
-  terminalStep(z, e.engage, dt)
+  if (cut.gradedASP) terminalStep(z, e.engage, dt)
+  else z.ms += 10
   transmit(e, z, cut, bodyIds, dt)
   sumOral(tc.circuit, z)
   e.pressure = mix(e.pressure, cut.genitalPiezo ? 0 : clip(s.pressure * 1.8), 0.022, dt)

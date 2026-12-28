@@ -1,3 +1,4 @@
+import {attachConvergence,intermediates,converge,convergenceCurrent,projectionDots}from './court_projection.mjs'
 import { displayLocal, attachDisplay, displayDots } from './display.mjs'
 // MaleCNS v1.0 local courtship circuit. Inputs are LC10a receptive fields,
 // upstream spike trains, ascending feedback and the fly's own physiology.
@@ -46,7 +47,7 @@ function olfactory(z, key, out, scale) {
 const anatomical = ['pc', 'relay', 'vab', 'mal', 'ppn', 'dc1', 'lc1', 'aspK', 'vis', 'an', 'engage', 'pip', 'pmp']
 const replace = anatomical
   .flatMap((k) => groups[k])
-  .concat(displayLocal, terminalCells, wingLocal, ...['tn', 'dpr', 'vpr', 'hg'].map((k) => wings.groups[k]))
+  .concat(intermediates, displayLocal, terminalCells, wingLocal, ...['tn', 'dpr', 'vpr', 'hg'].map((k) => wings.groups[k]))
 const make = (keys) => Object.fromEntries(keys.map((k) => [k, vec(k)]))
 const norm = makeNorm()
 function makeNorm() {
@@ -119,11 +120,8 @@ export function updateCourt(a, cut) {
   const blocked = cut.bodyIds ? new Set(cut.bodyIds) : null
   const n = a.rival.core
   const co = a.scentRelay
-  // A quiescent, isolated sensory preparation has no synaptic drive.
-  if (!n && !z.active && !(b.retina > 0) && !z.extraActive) {
-    b.P1 = b.pip = b.songMotor = b.mate = 0
-    return
-  }
+  // The new input also receives ordinary mechanical and optic flow
+  // signals. A neighbouring body is not a prerequisite for integration.
   z.active = 1
   z.wing.beforeMotorWrite = true
   z.inhArea = cut.equalArea ? 1 : 5.4 / 2
@@ -166,7 +164,9 @@ export function updateCourt(a, cut) {
   }
   extra(z, 'aspK', I.aspK)
   for (const key of lobes) stepPool(key, z[key], I[key], 1, 0.035, cut, blocked, cut[lobeCut[key]])
+  const extension=converge(a,cut,blocked)
   const current = I.pc.fill(0)
+  for(let j=0;j<current.length;j++)current[j]+=convergenceCurrent('pc',j,extension.pc)
   extra(z, 'pc', current)
   P['va>pc'](z.va, current, 0.65 / 5)
   P['lc>pc'](z.lc, current, 1 / 85)
@@ -209,23 +209,24 @@ export function updateCourt(a, cut) {
   recurrent(z, 'relay', I.relay, [['an', an]])
   extra(z, 'relay', I.relay, 1)
   stepPool('relay', z.relay, I.relay, 1, 0.035, cut, blocked)
-  const shunt = 1 / (1 + 12 * b.pressure + 2 * b.alarm)
   for (const key of ['pip', 'pmp']) {
     const target = I[key].fill(0)
     for (const pre of ['pc', 'relay', 'mal', 'vis', ...lobes]) P[pre + '>' + key](z[pre], target, charge(z, pre))
     if (inputs) for (let j = 0; j < target.length; j++) target[j] += inputs[key][j]
     const other = key === 'pip' ? 'pmp' : 'pip'
     for (let j = 0; j < target.length; j++) target[j] /= key === 'pip' ? 466 : 980
+    for(let i=0;i<target.length;i++)target[i]+=convergenceCurrent(key,i,extension[key])
     recurrent(z, key, target, [
       [other, w[other]],
       ['an', an],
     ])
   }
-  stepPool('pip', w.pip, I.pip, 1, 0.064, cut, blocked, cut.song || cut.pIP10, shunt)
-  stepPool('pmp', w.pmp, I.pmp, 1, 0.064, cut, blocked, cut.song || cut.pMP2, shunt)
+  stepPool('pip', w.pip, I.pip, 1, 0.064, cut, blocked, cut.song || cut.pIP10)
+  stepPool('pmp', w.pmp, I.pmp, 1, 0.064, cut, blocked, cut.song || cut.pMP2)
   b.pip = mean(w.pip)
   z.songActivity = b.songMotor = w.pressure
-  const e = I.engage.fill(0)
+  const e = I.engage
+  e.set(extension.engage)
   P['pc>engage'](z.pc, e)
   P['relay>engage'](z.relay, e)
   P['mal>engage'](z.mal, e, z.inhArea)
@@ -298,6 +299,7 @@ export function attachCourt(a) {
   if (a.sex !== 'M') return
   const tc = a.thirstCandidate
   tc.court ??= blank()
+  attachConvergence(tc)
   a.brain.pursuit.corticalInput = tc.court.pc
   a.brain.pursuit.update = visualUpdate
   attachDisplay(a)
@@ -376,6 +378,7 @@ export function courtReadout(a) {
 export function courtDots(a, emit) {
   const z = a.thirstCandidate?.court
   if (!z?.active) return
+  projectionDots(z,emit)
   const r = a.reproductive
   displayDots(a, emit)
   showWing(a, emit)
