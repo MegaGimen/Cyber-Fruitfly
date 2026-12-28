@@ -108,6 +108,7 @@ function social(w, a, s) {
   s.pressure = a.socialPressure
   s.touch = max(s.touch, a.grasp)
   s.sound = s.vibration = 0
+  s.acoustic?.fill(0)
   a.radius.fill(0)
   s.cva = s.tricosene = 0
   const nose = a.rival.nose
@@ -132,6 +133,11 @@ function social(w, a, s) {
     nose.sample(a.cuticle, b.cuticle, b.coat, d)
     a.rival.skin.sample(s, a, b, d, blocked)
     s.sound += b.muscle.song * exp(-d / 7)
+    const signal = b.thirstCandidate?.source?.wave
+    if (s.acoustic && signal) {
+      const loss = exp(-d / 7)
+      for (let i = 0; i < signal.length; i++) s.acoustic[i] += signal[i] * loss
+    }
     s.vibration += b.muscle.song * exp(-d / 3)
     if (!blocked) s.touch = max(s.touch, clip((3 - d) / 1.28))
     if (blocked || !w.light || d >= 55 || dist < 0.001) continue
@@ -241,8 +247,19 @@ function decide(w, a) {
       grip: r.engagement.update(b, r.song, s, cut, dt),
     }
     let rms = 0
-    for (let i = 0; i < 10; i++) rms += r.song.vibration(0.001, a.thermal.wbf) ** 2 / 10
+    const source = a.thirstCandidate?.source
+    for (let i = 0; i < 10; i++) {
+      const movement = r.song.vibration(0.001, a.thermal.wbf)
+      if (source) source.pending[i] = movement
+      rms += movement ** 2 / 10
+    }
     a.nextSong = clip(Math.sqrt(rms) * max(r.song.left, r.song.right) * 4.5) * clip(1 - a.body.stroke * 1.6)
+    if (source) {
+      // Preserve the phase of the mechanical vibration. The near-field
+      // conversion from normalized RMS to mm/s is an estimate.
+      const scale = rms > 0 ? (10 * a.nextSong) / Math.sqrt(rms) : 0
+      for (let j = 0; j < source.pending.length; j++) source.pending[j] *= scale
+    }
   }
   const motor = s.capacity * s.wake
   // Increased effective joint stiffness damps loaded feet only. It cannot
@@ -407,6 +424,9 @@ export class Community extends Habitat {
     for (const a of live)
       if (a.alive) {
         a.muscle.song = a.nextSong ?? 0
+        // All ears have integrated the last segment before swapping it.
+        const source = a.thirstCandidate?.source
+        if (source) source.wave.set(source.pending)
         if (a.deployment) a.deployment.integrate(a, this, dt)
         else a.mech.integrate(a, a.drive, this.env, this.limits, this.boxes, dt)
         a.thorax.observe(this, a, dt)

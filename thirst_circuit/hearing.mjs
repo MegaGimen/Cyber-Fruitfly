@@ -1,0 +1,226 @@
+// Adult female BANC v888. Johnston's organ receives the previous 10 ms
+// waveform in chronological order. Within a millisecond every connection
+// reads the same presynaptic interval. No interval labels, song types,
+// partner attributes, angular positions or mating scores enter this graph.
+import net from './auditory.json' with { type: 'json' }
+import base from '../reproduction/banc.json' with { type: 'json' }
+import { mean } from '../motor/connect.mjs'
+const { cells, edges, groups } = net
+const { min, max, abs, tanh, expm1, sqrt, PI } = Math
+const ears = ['JO-A', 'JO-B']
+const existing = ['vpo', 'vpoEN', 'pC2l', 'reject', 'pC1']
+for (const key of existing) {
+  if (
+    groups[key].length !== base.groups[key].length ||
+    groups[key].some((id, i) => id !== base.cells[base.groups[key][i]][0])
+  )
+    throw Error('BANC ordering ' + key)
+}
+const output = ['relay', 'parallel', 'vpoEN', 'pC2l', 'vpo', 'reject']
+const vector = (k) => new Float64Array(groups[k].length)
+const buffers = (keys) => Object.fromEntries(keys.map((k) => [k, vector(k)]))
+const tags = Object.fromEntries(Object.entries(groups).map(([k, v]) => [k, v.map((i) => cells[i][1])]))
+const destinations = Object.fromEntries(output.map((k) => [k, []]))
+const conductance = buffers(output),
+  total = buffers(output)
+// Candidate efficacy of one standard fluctuation in independent inputs.
+// Estimated sum-of-squares and absolute-count scales are frozen in the
+// intact graph. Do not rescale after lesions.
+const hz = (k) => (k === 'pC1' ? 20 : ears.includes(k) ? 200 : 100)
+const functional = new Set(['vpoEN>vpo', 'pC2l>vpo', 'pC2l>reject', 'vpoEN>reject'])
+for (const [k, row] of Object.entries(edges)) {
+  const [src, dst] = k.split('>')
+  const n = row.length / 3
+  const reference = hz(src)
+  const pre = new Uint16Array(n),
+    post = new Uint16Array(n),
+    predicted = new Int32Array(n),
+    weight = new Int32Array(n)
+  for (let i = 0; i < n; i++) {
+    const j = (post[i] = row[i * 3]),
+      r = (pre[i] = row[i * 3 + 1]),
+      size = row[i * 3 + 2]
+    predicted[i] = size * cells[groups[src][r]][3]
+    weight[i] = functional.has(k) ? size : predicted[i]
+    conductance[dst][j] += size * size
+    total[dst][j] += size
+  }
+  destinations[dst].push({
+    src,
+    name: k,
+    add(x, u, h, nt, linear) {
+      const w = nt ? predicted : weight
+      const rate = linear ? 1 : reference
+      for (let i = 0; i < n; i++) {
+        const value = x[pre[i]] * w[i] * rate
+        if (value < 0) h[post[i]] -= value
+        else u[post[i]] += value
+      }
+    },
+  })
+}
+for (const k of output) {
+  const pooled = new Map()
+  for (const [i, t] of tags[k].entries()) {
+    const r = pooled.get(t) ?? [0, 0, 0]
+    r[0] += conductance[k][i]
+    r[1] += total[k][i]
+    r[2]++
+    pooled.set(t, r)
+  }
+  for (const [i, t] of tags[k].entries()) {
+    const [s2, s, n] = pooled.get(t)
+    conductance[k][i] = max(1, sqrt(s2 / n))
+    total[k][i] = max(1, s / n)
+  }
+}
+const alpha = (seconds) => -expm1(-0.001 / seconds)
+// The 10 ms afferent filter is the measured JON to AMMC-A1 time
+// scale. Delays for other cells remain estimates, as in the original BANC.
+const tau = { relay: 0.01, parallel: 0.01, vpoEN: 0.01, pC2l: 0.01, vpo: 0.19, reject: 0.07 }
+const leak = Object.fromEntries(output.map((k) => [k, alpha(tau[k])]))
+const adapt = alpha(0.025)
+// A high-pass and a low-pass estimate about the A/B subdivision.
+// Use broad bands, no detector matched to a target pulse interval.
+const freq = 100
+const bandwidth = -expm1(-2 * PI * freq * 0.001)
+const bandDC = -expm1(-2 * PI * 10 * 0.001)
+const quiet = new Float64Array(10)
+const sensory = ears.concat('relay', 'parallel')
+export function auditoryState() {
+  return {
+    rate: buffers(sensory),
+    input: buffers(output),
+    hyper: buffers(output),
+    voltage: buffers(output),
+    mask: buffers(Object.keys(groups)),
+    activity: new Float64Array(2),
+    variance: new Float64Array(2),
+    dc: 0,
+    low: 0,
+    power: 0,
+    steps: 0,
+  }
+}
+function receptor(x, v, cut) {
+  x.dc += bandDC * (v - x.dc)
+  const signal = v - x.dc
+  x.low += bandwidth * (signal - x.low)
+  for (let c = 0; c < 2; c++) {
+    const amplitude = c === 0 ? signal - x.low : x.low
+    const value = amplitude * amplitude
+    x.variance[c] += adapt * (value - x.variance[c])
+    // Divisive intensity adaptation. Particle speed and the half-saturation
+    // are indirect physical estimates, not an acoustic calibration.
+    const floor = 0.1
+    const current = abs(amplitude) / sqrt(floor * floor + (cut.joStatic ? 0 : x.variance[c]))
+    const y = tanh(current)
+    const key = ears[c],
+      rates = x.rate[key],
+      mask = x.mask[key]
+    for (let j = 0; j < rates.length; j++) rates[j] = mask[j] ? 0 : y
+  }
+}
+// A conductance-based, graded approximation. Use the existing
+// connectome LIF reference for the 7 mV depolarisation, 5 ms synaptic
+// current, single-contact scale, 20 ms leak and 2.2 ms refractory time.
+// The resting (-60), excitatory (0) and inhibitory (-70) potentials are
+// model values in mV. VPO-specific absolute currents are not measured.
+const conversion = (0.275 * 0.005) / 60
+const reversal = { excitatory: 60, inhibitory: -10 }
+function firing(v) {
+  // Stationary rate of a leaky membrane under constant input, normalised
+  // to a reference 100 Hz. Never compare an acoustic feature to a label.
+  return v <= 7 ? 0 : min(1, 0.01 / (0.0022 - 0.02 * Math.log1p(-7 / v)))
+}
+function advance(x, src, cut) {
+  const linear = cut.soundLinear || cut.soundL1
+  const eInh = cut.soundStrongInhibition ? -30 : reversal.inhibitory
+  for (const k of output) {
+    const u = x.input[k].fill(0),
+      h = x.hyper[k].fill(0)
+    for (const item of destinations[k]) {
+      if (cut[item.name] || (cut.auditoryFeedback && k === item.src)) continue
+      item.add(src[item.src], u, h, cut.ntOnly || cut.soundPredicted, linear)
+    }
+  }
+  for (const k of output) {
+    const z = src[k],
+      u = x.input[k],
+      h = x.hyper[k],
+      v = x.voltage[k],
+      mask = x.mask[k]
+    const dn = k === 'vpo' || k === 'reject'
+    for (let j = 0; j < z.length; j++) {
+      if (mask[j]) {
+        z[j] = v[j] = 0
+        continue
+      }
+      if (linear) {
+        const den = cut.soundL1 ? total[k][j] : conductance[k][j]
+        const target = max(0, tanh((u[j] - h[j]) / den))
+        z[j] += leak[k] * (target - z[j])
+        continue
+      }
+      const efficacy = cut.earSize ? 2000 / (2000 + total[k][j]) : 1
+      const y = u[j] * conversion * efficacy,
+        q = h[j] * conversion * efficacy
+      const g = 1 + y + q
+      const target = (reversal.excitatory * y + eInh * q) / g
+      v[j] += -expm1((-0.001 * g) / 0.01) * (target - v[j])
+      if (dn) z[j] += leak[k] * (firing(v[j]) - z[j])
+      else z[j] = max(0, tanh(v[j] / 7))
+    }
+  }
+}
+const alias = {
+  'JO-A': 'joA',
+  'JO-B': 'joB',
+  pC2l: 'pC2',
+  parallel: 'auditoryParallel',
+  relay: 'auditoryRelay',
+  vpoEN: 'vpoEN',
+  vpo: 'vpoDN',
+  reject: 'DNp13',
+}
+function lesions(x, cut) {
+  // IDs are strings and reside in a separate namespace from MaleCNS.
+  const ids = cut.bancIds ? (cut.bancIds instanceof Set ? cut.bancIds : new Set(cut.bancIds)) : null
+  for (const k of [...ears, ...output]) {
+    const mask = x.mask[k]
+    const off = cut[alias[k]] || (cut.hearing && ears.includes(k)) || (k === 'vpo' && cut.reject)
+    for (let j = 0; j < mask.length; j++) mask[j] = +!!(off || ids?.has(groups[k][j]) || cut[tags[k][j]])
+  }
+}
+export function listen(b, x, wave, cut = {}, dt = 0.01) {
+  const steps = Math.round(dt * 1000)
+  const segment = wave ?? quiet
+  if (segment.length !== steps || steps < 1 || abs(steps - dt * 1000) > 1e-9)
+    throw Error('Expected one auditory sample per ms')
+  const src = { ...x.rate, vpo: b.vpo, vpoEN: b.vpoEN, pC2l: b.pC2l, reject: b.reject, pC1: b.pC1 }
+  lesions(x, cut)
+  let sum = 0
+  for (let t = 0; t < steps; t++) {
+    const v = cut.hearing ? 0 : segment[t]
+    sum += v * v
+    receptor(x, v, cut)
+    advance(x, src, cut)
+  }
+  for (let j = 0; j < ears.length; j++) x.activity[j] = mean(x.rate[ears[j]])
+  x.power = sqrt(sum / steps)
+  x.steps += steps
+  b.envelope = mean(x.activity)
+}
+export function bindHearing(a) {
+  const t = a.thirstCandidate
+  if (a.brain.banc) {
+    t.hearing ??= auditoryState()
+    a.stimulus.acoustic ??= new Float64Array(10)
+    a.brain.banc.receiveSound = (s, cut, dt) => listen(a.brain.banc, t.hearing, s.acoustic, cut, dt)
+  } else {
+    t.source ??= { wave: new Float64Array(10), pending: new Float64Array(10) }
+  }
+}
+export function unbindHearing(a) {
+  if (a.brain.banc) delete a.brain.banc.receiveSound
+}

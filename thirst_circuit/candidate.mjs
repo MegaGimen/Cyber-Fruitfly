@@ -1,3 +1,4 @@
+import {bindHearing,unbindHearing} from './hearing.mjs'
 import {bindWingPower,unbindWingPower} from './wing_power.mjs'
 import {bindCycle,unbindCycle,senseContext} from './cycle.mjs'
 import {bindDirection, unbindDirection, integrateDirection} from './direction.mjs'
@@ -1477,6 +1478,7 @@ export function installFlyHooks(w, a) {
   bindStride(a)
   bindDirection(a)
   bindCycle(a)
+  bindHearing(a)
   const endo = a.endocrine
 
   if (endo) {
@@ -1866,6 +1868,7 @@ export function detachCandidateHooks(w) {
     detachMaintenance(a)
     unbindEngagement(a)
     unbindWingPower(a)
+    unbindHearing(a)
     unbindCycle(a)
     unbindDirection(a)
     unbindStride(a)

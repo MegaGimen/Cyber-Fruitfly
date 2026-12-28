@@ -69,18 +69,22 @@ export class ReproductiveCircuit {
     activate(pC1, 0.065, cut.pC1)
     // Acoustic and mechanosensory signals are measured before any motor
     // update. Extrusion can coexist with an acoustic response in virgins.
-    const sound = cut.hearing ? 0 : clip(s.sound ?? 0)
-    this.envelope = mix(this.envelope ?? 0, sound, 0.108, dt)
-    pC2l.fill(cut.pC2 ? 0 : this.envelope)
-    vpoEN.fill(cut.vpoEN ? 0 : this.envelope)
-    P['pC1>vpo'](pC1, u.fill(0), 0.82 / 155)
-    P['vpoEN>vpo'](vpoEN, u, 2.1 / 35)
-    P['pC2l>vpo'](pC2l, u, 0.48 / 44)
-    const open = (x) => logistic(13 * (x - 0.92 - 0.39 * (s.hunger ?? 0) - 0.91 * (s.pressure ?? 0)))
-    activate(vpo, 0.19, cut.vpoDN || cut.reject, open)
-    P['pC2l>reject'](pC2l, u.fill(0), 1 / 460)
-    P['vpoEN>reject'](vpoEN, u, 1 / 136)
-    activate(reject, 0.07, cut.DNp13)
+    if (this.receiveSound) {
+      this.receiveSound(s, cut, dt)
+    } else {
+      const sound = cut.hearing ? 0 : clip(s.sound ?? 0)
+      this.envelope = mix(this.envelope ?? 0, sound, 0.108, dt)
+      pC2l.fill(cut.pC2 ? 0 : this.envelope)
+      vpoEN.fill(cut.vpoEN ? 0 : this.envelope)
+      P['pC1>vpo'](pC1, u.fill(0), 0.82 / 155)
+      P['vpoEN>vpo'](vpoEN, u, 2.1 / 35)
+      P['pC2l>vpo'](pC2l, u, 0.48 / 44)
+      const open = (x) => logistic(13 * (x - 0.92 - 0.39 * (s.hunger ?? 0) - 0.91 * (s.pressure ?? 0)))
+      activate(vpo, 0.19, cut.vpoDN || cut.reject, open)
+      P['pC2l>reject'](pC2l, u.fill(0), 1 / 460)
+      P['vpoEN>reject'](vpoEN, u, 1 / 136)
+      activate(reject, 0.07, cut.DNp13)
+    }
     this.extrusion = mix(
       this.extrusion,
       mean(reject) * clip(0.08 + 0.85 * this.receptor + 0.9 * h.load),
