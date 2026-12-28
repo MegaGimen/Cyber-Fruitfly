@@ -1,3 +1,4 @@
+import { independentOfDisplay, displaySlots } from './display.mjs'
 // Sensorimotor integration upstream of the identified initiation DNs.
 // The historical motor solver consumes flight.drive without knowing an
 // object identity, destination, elapsed patch time or experiment condition.
@@ -29,6 +30,7 @@ for (const [i, key, j] of owners) {
 }
 const free = Array.from({ length: N }, (_, i) => i).filter((i) => !quiet[i] && !owner[i])
 const sharedMale = owners.filter(([, name]) => name.includes('.'))
+const freeMale = free.filter(independentOfDisplay)
 const freeFemale = free.concat(sharedMale.map(([i]) => i))
 const cloud = owners
   .filter(([, name]) => name.startsWith('court.'))
@@ -147,7 +149,12 @@ export function launchStep(a, s, cut) {
   if (!cut.orientationIN) for (const p of ff) if (!(p.sex && z)) p.add(src[p.src], u)
   for (const [, k] of data.touch) u[k] += q.contact[k]
   for (const [, k] of data.groom) u[k] += q.scrub[k]
-  for (const k of z ? free : freeFemale) {
+  if (z?.display)
+    for (const [key, j, i] of displaySlots) {
+      z.display.shared[key][j] = u[i]
+      v[i] = z.display[key][j]
+    }
+  for (const k of z?.display ? freeMale : z ? free : freeFemale) {
     v[k] = disabled(k, cut, blocked) ? 0 : v[k] + 0.33 * (pos(u[k]) - v[k])
   }
   // Postsynaptic potentials in the 37 OA neurons. The shared fluctuations
@@ -257,3 +264,34 @@ function settleTouch(a) {
 }
 export const cleanCopies = data.groom
 export const launchState = data
+
+// Observation uses individual values, never an inferred action label.
+const integratedIndices = new Set(data.owners.filter(([, key]) => key === 'core').map(([slot]) => slot))
+export function flightDots(a, emit) {
+  const q = a.thirstCandidate.launch
+  for (const k of ['oct', 'drive'])
+    for (const i of maps[k])
+      if (!integratedIndices.has(i) && q.rate[i] > 0.02) emit(local[i], q.rate[i], false, k === 'drive')
+  const units = a.brain.legs.mn
+  for (let j = 0; j < units.length; j++) {
+    const v = units[j] / 60
+    if (v > 0.02) emit(native.groups.legMN[j], v, false, true)
+  }
+}
+export function flightReadout(a) {
+  const b = a.brain,
+    f = b.environment.flight
+  return [
+    mean(f.oct),
+    Math.max(...f.oct),
+    f.maintenance ? mean(f.maintenance.pam) : 0,
+    mean(f.drive),
+    mean(f.upper),
+    mean(f.lower),
+    mean(b.wings.jump),
+    a.body.stroke,
+    a.mech.foot,
+    ...b.legs.impulse,
+    a.thorax.air?.total ?? a.stats.flights,
+  ]
+}

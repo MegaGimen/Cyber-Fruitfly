@@ -1,3 +1,4 @@
+import { displayLocal, attachDisplay, displayDots } from './display.mjs'
 // MaleCNS v1.0 local courtship circuit. Inputs are LC10a receptive fields,
 // upstream spike trains, ascending feedback and the fly's own physiology.
 // No sex of a target, distances, chosen action, task or elapsed-bout timer.
@@ -45,7 +46,7 @@ function olfactory(z, key, out, scale) {
 const anatomical = ['pc', 'relay', 'vab', 'mal', 'ppn', 'dc1', 'lc1', 'aspK', 'vis', 'an', 'engage', 'pip', 'pmp']
 const replace = anatomical
   .flatMap((k) => groups[k])
-  .concat(terminalCells, wingLocal, ...['tn', 'dpr', 'vpr', 'hg'].map((k) => wings.groups[k]))
+  .concat(displayLocal, terminalCells, wingLocal, ...['tn', 'dpr', 'vpr', 'hg'].map((k) => wings.groups[k]))
 const make = (keys) => Object.fromEntries(keys.map((k) => [k, vec(k)]))
 const norm = makeNorm()
 function makeNorm() {
@@ -191,6 +192,8 @@ export function updateCourt(a, cut) {
   )
   const inhibition = a.maturation?.inhibition ?? 0
   const g = (1 + b.dopamine) / (1 + b.tyrR + a.h.satiety)
+  const inputs = z.display?.output
+  if (inputs) for (let i = 0; i < current.length; i++) current[i] += inputs.pc[i] / 130
   z.modulation = g * exp(-0.01 * (inhibition / 0.005 + r.filter.inhibition / 0.042))
   stepPool('pc', z.pc, current, 1, 0.055, cut, blocked, cut.P1, z.modulation)
   if (cut.pc16) for (const j of views.pc16) z.pc[j] = 0
@@ -210,6 +213,7 @@ export function updateCourt(a, cut) {
   for (const key of ['pip', 'pmp']) {
     const target = I[key].fill(0)
     for (const pre of ['pc', 'relay', 'mal', 'vis', ...lobes]) P[pre + '>' + key](z[pre], target, charge(z, pre))
+    if (inputs) for (let j = 0; j < target.length; j++) target[j] += inputs[key][j]
     const other = key === 'pip' ? 'pmp' : 'pip'
     for (let j = 0; j < target.length; j++) target[j] /= key === 'pip' ? 466 : 980
     recurrent(z, key, target, [
@@ -226,6 +230,7 @@ export function updateCourt(a, cut) {
   P['relay>engage'](z.relay, e)
   P['mal>engage'](z.mal, e, z.inhArea)
   olfactory(z, 'engage', e, 1)
+  if (inputs) for (let j = 0; j < e.length; j++) e[j] += inputs.engage[j]
   z.engagement = b.mate = r.engagement.current
 }
 
@@ -295,6 +300,7 @@ export function attachCourt(a) {
   tc.court ??= blank()
   a.brain.pursuit.corticalInput = tc.court.pc
   a.brain.pursuit.update = visualUpdate
+  attachDisplay(a)
   bindWing(a)
   a.reproductive.song.update = sing.bind(a.reproductive.song, a)
   a.reproductive.engagement.p1Current = tc.court.work.engage
@@ -354,12 +360,24 @@ export function courtReadout(a) {
     e.current,
     e.unit,
     e.curl,
+    w.left,
+    w.right,
+    a.nextSong ?? 0,
+    mean(e.terminal.firing),
+    mean(e.terminal.weighted.jaw),
+    mean(e.terminal.weighted.abd),
+    mean(e.terminal.weighted.arm),
+    a.proboscis,
+    ...e.terminal.foreForce,
+    ...e.terminal.lipHits,
+    a.socialPressure ?? 0,
   ]
 }
 export function courtDots(a, emit) {
   const z = a.thirstCandidate?.court
   if (!z?.active) return
   const r = a.reproductive
+  displayDots(a, emit)
   showWing(a, emit)
   for (const key of anatomical) {
     const layer = z[key] ?? r.song[key] ?? r.engagement[key]

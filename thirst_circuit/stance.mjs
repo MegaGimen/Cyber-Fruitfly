@@ -1,3 +1,4 @@
+import { advanceGround } from './ground.mjs'
 // Live six-leg preparation. The contact, air, force and collision solver
 // is kept parallel to habitat/mechanics.mjs plus wake/field.mjs. The frozen
 // historical controller and its 273 cycle averages remain reproducible.
@@ -40,8 +41,7 @@ function freeBody(a, drive, env, limits, boxes, dt) {
     limb = traction(a, this.limb)
   const contact = this.foot
   const strength = drive.capacity
-  const vx = (limb[0] + limb[1]) * 0.5 * strength
-  const moment = ((limb[1] - limb[0]) / 1.84) * strength
+
   this.swing = a.brain.legs.phase[0]
   p.legWork = clip(((abs(limb[0]) + abs(limb[1])) * 3 * contact) / 75)
   const muscle = this.tdt
@@ -85,15 +85,9 @@ function freeBody(a, drive, env, limits, boxes, dt) {
   const fwd = (Math.tan(0.057 - p.pitch) * this.wingForce * 1000) / mass
   const yawMoment = 116 * t.moment
   const amplitude = p.stroke
-  const ca = cos(a.yaw),
-    sa = sin(a.yaw)
   const drag = 16 * density * clip(amplitude)
-  const tread = 33 * contact
-  const resistance = 1 + dt * (drag + tread)
-  p.vx = (p.vx + dt * (ca * (fwd + tread * vx) + drag * env.windX)) / resistance
-  p.vy = (p.vy + dt * (sa * (fwd + tread * vx) + drag * env.windY)) / resistance
-
-  p.rot = (p.rot + dt * (tread * moment + yawMoment)) / (1 + dt * (tread + 19 * density * amplitude))
+  const transfer = strength / (1 + 4 * a.thirstCandidate.circuit.maintenance.support * clip(contact))
+  advanceGround(p, a.yaw, a.brain.legs, transfer, contact, fwd, yawMoment, drag, 19 * density * amplitude, env, dt)
   a.yaw = atan2(sin(a.yaw + dt * p.rot), cos(a.yaw + dt * p.rot))
   a.turn = p.rot
   const n = max(

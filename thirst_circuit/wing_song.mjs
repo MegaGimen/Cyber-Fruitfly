@@ -1,3 +1,4 @@
+import { writeDisplayMotor } from './display.mjs'
 // Mesothoracic recruitment. Cell identity is the MaleCNS CSR index, not
 // just a type label. DNa04, b3 and a shared grooming cell are not re-run.
 import atlas from './social.json' with { type: 'json' }
@@ -77,6 +78,7 @@ export function bindWing(a) {
         f.buf.steerMN[i] = base + input
         s[name][j] = f.steerMN[i]
       }
+      writeDisplayMotor(z.display, f)
       s.pending = false
     }
     original.call(f, u)
@@ -95,6 +97,8 @@ export function stepWing(b, w, z, m, cut, blocked, hgCurrent) {
   s.hgIN[inhibitoryIndex] = max(0, m.vpre[preIndex])
   for (const key of inNames) {
     const sum = out[key].fill(0)
+    const drive = z.display?.output[key]
+    if (drive) for (let j = 0; j < drive.length; j++) sum[j] = drive[j] / scale[key]
     for (const [pre, project] of edges[key]) {
       if (cut.songGABA && gaba.has(pre)) continue
       if (cut.noWingPosture && (pre === 'vis' || pre === 'bank')) continue
@@ -132,7 +136,7 @@ export function stepWing(b, w, z, m, cut, blocked, hgCurrent) {
   // overdamped joint exactly over 10 ms. Rest stiffness and muscle moment
   // arms are relative estimates, shared between the two hemisegments.
   const extension = (i, angle) => {
-    const opening = w.hg[i] + s.hg2[i] + w.hg[2 + i] + w.hg[4 + i]
+    const opening = w.hg[i] + s.hg2[i] + w.hg[2 + i] + w.hg[4 + i] + (z.display?.angle[i] ?? 0)
     const stiffness = 1 + s.b3[i] + opening
     return angle + (opening / stiffness - angle) * -Math.expm1((-0.01 * stiffness) / 0.045)
   }

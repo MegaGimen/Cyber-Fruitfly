@@ -1,3 +1,4 @@
+import {updateDisplay,displayReadout}from './display.mjs'
 // Unified single-specimen MaleCNS v1.0 local circuit replacing Priority 1
 // (feeding/water initiation), Priority 2 (hygrotaxis / unrewarded-patch leaving /
 // bilateral tarsal sugar turn), and Priority 3 (visual obstacle steering) with
@@ -9,7 +10,7 @@
 import { bindEngagement, unbindEngagement } from './engagement.mjs'
 import { bindSegmental } from './segmental.mjs'
 import { bindStance, unbindStance, supportFeedback } from './stance.mjs'
-import { bindLaunch,launchStep,syncTouch,steerIds } from './recruitment.mjs'
+import { bindLaunch,launchStep,syncTouch,steerIds,flightReadout,flightDots } from './recruitment.mjs'
 import { attachCourt, detachCourt, updateCourt, reportCourt, courtReadout, courtDots } from './social.mjs'
 import { attachMaintenance, detachMaintenance, supportInput, sharedInput, maintenanceDots } from './maintenance.mjs'
 import circuit from './circuit.json' with { type: 'json' }
@@ -1117,7 +1118,7 @@ export class UnifiedLocalCircuit {
             // Inhibitory feedback synapses (GNG094, GNG508, VES087) use uniform 0.35 shunting conductance ratio.
             gCur += stateArr[lInc[k][0]] * (wt < 0 ? 0.35 * wt : wt)
           }
-          nextArr[i] = max(0, tanh(gCur / 36))
+          nextArr[i] = max(0, tanh((gCur+(this.displayCurrent?.[i]??0))/36))
           continue
         }
         if (kind === KIND_LOCO_DNG100) {
@@ -1130,7 +1131,7 @@ export class UnifiedLocalCircuit {
           for (let k = 0; k < lInc.length; k++) dCur += stateArr[lInc[k][0]] * lInc[k][1]
           // Real MaleCNS inhibition: GNG458 -> DNg100 (-2070), LAL073 -> DNg100 (-61)
           // Matches motor/periphery.mjs:182 physiological conductance scale (520).
-          const synInh = (dCur + supportInput(this,i)) / 520
+          const synInh = (dCur + supportInput(this,i) + (this.displayCurrent?.[i]??0)) / 520
           const wakeFactor = this.sleepManaged ? max(0, 1 - this.sleepRest) : 1
           nextArr[i] = max(0, tanh((this.locoDrive.arousal + synInh) * wakeFactor))
           continue
@@ -1203,7 +1204,7 @@ export class UnifiedLocalCircuit {
             }
           }
         }
-        const synDrive = (denom ? cur / denom : 0) + (this.launchDrive?.[i]??0) + (this.aspDrive?.[i]??0)
+        const synDrive = (denom ? (cur+(this.displayCurrent?.[i]??0)) / denom : 0) + (this.launchDrive?.[i]??0) + (this.aspDrive?.[i]??0)
 
         // Converging real MaleCNS thermal drive (TRN -> PN -> bridge -> DNa02)
         let thermExtra = 0
@@ -1548,6 +1549,7 @@ export function installFlyHooks(w, a) {
 
   b.oral = (s, _stretch, cut = {}) => {
     updateCourt(a,cut)
+    updateDisplay(a,cut)
     const mn9 = unified.stepForTick(w, a, s, cut, opts, 'oral')
     b.mn = mn9
     const m = b.mouth
@@ -1859,7 +1861,9 @@ export function installFlyHooks(w, a) {
     const mergedCut = { ...w.cut, ...fcut }
     const wakeFactor = max(0, 1 - unified.sleepRest)
     const bodyRestraint = clip(max(fb.contact, fb.ovi, fb.pressure))
-    fb.advance = mergedCut.walk || mergedCut.DNg100 ? 0 : clip(unified.dng100 * wakeFactor * (1 - bodyRestraint) + fb.alarm)
+    // Escape currents reach the wing/jump and MDN systems separately.
+    // A global alarm value cannot substitute for forward DN activity.
+    fb.advance = mergedCut.walk || mergedCut.DNg100 ? 0 : clip(unified.dng100 * wakeFactor * (1 - bodyRestraint))
     fb.landing = clip(fb.contact + unified.gng458 + (env?.landing ?? 0) + 0.6 * b.wings.reach)
     const savedGoal = fb.goal
     const savedFood = fb.food
@@ -2028,7 +2032,10 @@ export class CandidateObservation extends BaseObservation {
         }
         maintenanceDots(a,addCell)
         courtDots(a,addCell)
+        flightDots(a,addCell)
+        f.flightCells=flightReadout(a)
         f.court = courtReadout(a)
+        f.displayCells=displayReadout(a)
         if (c.maintenance && a.clean) {
           const m = c.maintenance, clean = a.clean
           f.maintenance = [
