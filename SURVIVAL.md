@@ -1,3 +1,9 @@
+# Phase 15T · 伸嘴与摄入
+
+- [x] [匹配的左右前足试验](results/audit/phase15t_pulse.json)可兴奋 MN9。0.5 µL 糖滴能实际吞咽。
+- [ ] 单侧唇瓣水响应、部分条件 350 ms 内衰减和 0.2 µL 糖滴仍有缺口。
+- [ ] [原未受精亲代 180 秒](results/audit/phase15p_lineage-180.json)未接合。最新版须从头复查连续生活和亲代。
+
 # Phase 15Q–S · 社交听觉、运动视觉和相遇
 
 - [x] 同伴声源有[可切断的接收效果](results/audit/phase15qs_pair.json)，[复眼画面](results/audit/phase15s_target.json)可引起方向相反的转身。

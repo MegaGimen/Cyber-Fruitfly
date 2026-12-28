@@ -1,3 +1,11 @@
+# Phase 15T–U 接续点 · 2026-12-28 上海时间约 18 时 16 分
+
+用户让原验收方亲自接手。先看 ping.md 顶部、本文“1.0 的五项验收终点”、git status 和本机作业。继续做研发和独立实测，分批提交自己的代码、结果、文档，推送 origin/main。保留用户未提交的观察室、senses 等改动。绝不改写正在跑的版本。P=/home/research/NNN/phase15。检查内存，避免并行启动多个高内存进程。
+
+- 2cddcbf 新增 111 节点，已在糖滴和饮水中实测。P/test15t/status、normal.log、P/test15s/status 是只读的运行记录。P/work/save_audit.py 读取 t:motion、t:gustation、t:lesions、t:field、s:field、s:motion 等完整结果。布局在仓库，执行 P/work/runFoot 时按实际提交指向工作树。未完成不当通过。裸模拟还需重建页面、验成品 Worker、浏览器、帧和真实运动，之前发布的仍是 P。
+- 未受精亲代 180 秒已结束，无转移。P/normal 历史基线超过 20 小时。后代在 P/child 按 300 秒滚动。下一存档为 28,800 秒及正常组 24 小时。旧版、P 和 T 各自独立续算。参见下方的本机路径与保全方法。
+- U 候选从实际跗节 LgLG4 到节段回路。先读 P/work/segOverview.log、palate/rates.mjs、sap/pads.mjs、tools/build_stride.py、thirst_circuit/maintenance.mjs。AN01B004 的六个编号已有膜，不能重复。独立检验腿部局部味觉、上行伸嘴与 BRK 对照。不得预置停车、转向、进食或交配策略。继续解决触地停翅和求偶时空配合。
+
 # Phase 15T 接手点 · 2026-12-28 上海时间 17 时 40 分
 
 原验收方已接手，继续做至下文“1.0 的五项验收终点”。先看 ping.md 顶部和 git status。保留工作区中不相关的观察室源码、senses 与未跟踪结果。不得打断既有试验，禁止拼接不同版本的时间。P=/home/research/NNN/phase15。内存、交换区和硬盘紧张，单进程小批量验证优先，CYBER_CNS_MMAP=1。

@@ -1,3 +1,18 @@
+# Phase 15T · 前足感糖及吞咽
+
+2cddcbf 仅扩充神经回路，口器与液面几何未改变。[物理组与断路](audit/foreleg_balance.mjs)核对液面接触、抽取、吞咽和口器内残留。[独立脉冲记录](results/audit/phase15t_pulse.json)分开报告感受器侧别与撤刺激。新旧模拟均需要同一路径下对应提交的原生扩展。下列命令从含 896c8cc 核查脚本的目录执行，SRC 为干净的目标提交目录，分别取 2cddcbf 和 efd22be。输出到新目录，各试验可能在完整写出失败条件后非零退出。
+
+```bash
+export CYBER_CNS_MMAP=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+out=$(mktemp -d)
+for mode in pulse motion field
+do
+  node --import "$SRC/tools/retina/preload.mjs" --expose-gc audit/foreleg_balance.mjs --source "$SRC" --mode "$mode" --layout results/audit/phase15t_layout.json --out "$out/$mode.json"
+done
+```
+
+原始连接组和递质文件就绪时，在 2cddcbf 的源码目录运行 `python tools/build_oral_afferents.py --check`。加宽的失败结构可通过 `python tools/build_oral_afferents.py --broad "$out/broad.json"` 单独导出。不得在正常运行目录覆盖已冻结模型。[进度](ping.md)与[实验说明](essay.md)列出可解释范围。观察室入口暂见下方。
+
 # Phase 15Q–S · 同伴声音和无标签目标
 
 雌蝇能通过 JO 接收同伴翅振并产生有限的生殖板运动。雄性 aSP22 出现连续放电和弯腹，但在本次相遇中时机与位置不合。新视觉分支能区分左右移动的物体，转身分别为 +17.0° 和 −10.0°。追逐与交配尚未通过。论文、假设、拟合边界与逐例结果在 [essay.md](essay.md) 末三节。[当前网页](https://megagimen.github.io/Cyber-Fruitfly/autonomous.html?scene=loomFast&v=bc4b139)仍为 P。

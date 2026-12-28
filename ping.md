@@ -1,3 +1,11 @@
+# Phase 15T · 小糖滴恢复吞咽，触足与张口的顺序可复查
+
+1. **神经自主性部分通过。** [观测表](results/audit/phase15t_development.json)中，0.5 µL 糖滴从足触无摄入变成 210 ms 足触、270 ms 唇触、370 ms 吞咽。新增的 111 个细胞静默后仍能吃，主要证据指向已接入的突触负荷改变了输入比例。[左右单足刺激](results/audit/phase15t_pulse.json)都能传到 MN9。右侧唇瓣单给水与撤刺激后 350 ms 衰减仍有失败，0.2 µL 糖滴未摄入。
+2. **连续生活未通过。** 新版 2cddcbf 从零开始，开头数秒已喝到纯水。P 版 aea6688 已过 13 分钟，最初一餐后没有新的摄入。前版 524c0f7 正常组超过 20 小时仍无补给。三者不可相加。
+3. **繁殖未通过。** [P 版 180 秒](results/audit/phase15p_lineage-180.json)有鸣唱，精子未转移。保留[原始亲代存档](results/audit/survival-phase15/parents-aea6688-180/state.json)。S 版[第 5.35 秒](results/audit/phase15s_long.json)雄性才开始弯腹，当时两只已相距 5.88 mm。后代试验仍属旧谱系。
+4. **观察室部分通过。** [在线研究页](https://megagimen.github.io/Cyber-Fruitfly/autonomous.html?scene=life&v=bc4b139)仍是 P。T 的新数据来自模拟进程。
+5. **复现部分通过。** T 代码 2cddcbf，试验 896c8cc。保留[旧版同刺激](results/audit/phase15s_pulse.json)、[早期失败候选](results/audit/phase15t_development.json)与[12 对镜像初态](results/audit/phase15t_layout.json)。新布局、口器断路、长测正在独立复核。不是版本 1.0 的最终留出。
+
 # Phase 15Q–S · 雌蝇能收到对方的翅振，左右移动的暗盘能引起异向转身
 
 1. **神经自主性部分通过。** [同场两只](results/audit/phase15qs_pair.json)中，雌蝇触角收到雄蝇实际产生的声音，生殖板有微小活动。切断雌蝇的听觉输入后，声源仍在，开度归零。[同一只模拟果蝇](results/audit/phase15s_target.json)只有复眼可见暗盘，1 秒分别转 +17.0° 和 −10.0°。[旧版](results/audit/phase15r_oldTarget.json)没有相应方向差异。声音偏好、感受野峰值、真实持续追逐、落地停翅与小糖滴摄入尚未通过。
