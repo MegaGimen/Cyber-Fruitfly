@@ -11,7 +11,7 @@ const opt = (k, d) => (process.argv.includes(k) ? process.argv[process.argv.inde
 const file = opt('--out'),
   root = resolve(opt('--source', '.')),
   mode = opt('--mode', 'motor')
-assert.ok(file && !existsSync(file) && ['motor', 'source', 'orientation', 'solo'].includes(mode))
+assert.ok(file && !existsSync(file) && ['motor', 'source', 'orientation', 'solo', 'junction'].includes(mode))
 const git = (...args) => execFileSync('git', ['-C', root, ...args], { encoding: 'utf8' }).trim()
 const clean = () => git('status', '--porcelain', '--untracked-files=no') === ''
 const load = (k) => import(pathToFileURL(resolve(root, k)).href)
@@ -58,7 +58,7 @@ function save() {
   writeFileSync(file + '.work', JSON.stringify(r, null, 2) + '\n')
   renameSync(file + '.work', file)
 }
-function run(name, scene, project = false, cut = {}, ticks = 150) {
+function run(name, scene, project = false, cut = {}, ticks = 150, silence = []) {
   const w = new CandidateRoom(prepare(scene), { cut })
   assert.equal(w.flies.length, 1)
   const a = w.flies[0],
@@ -69,7 +69,9 @@ function run(name, scene, project = false, cut = {}, ticks = 150) {
     cd = t.court
   const ledger = new IntakeLedger(w)
   let edges = 0,
-    weight = 0
+    weight = 0,
+    removedPairs = 0,
+    removedContacts = 0
   if (project) {
     const incoming = g.incoming.map((row, i) =>
       !lab.includes(i)
@@ -82,6 +84,21 @@ function run(name, scene, project = false, cut = {}, ticks = 150) {
     )
     c.g = { ...g, incoming }
     assert.equal(c.g.inSum, g.inSum)
+  }
+  if (silence.length) {
+    const incoming = c.g.incoming.map((row, i) =>
+      v5.includes(i)
+        ? row.map(([j, n]) => {
+            if (!silence.includes(g.nodes[j].type)) return [j, n]
+            removedPairs++
+            removedContacts += abs(n)
+            return [j, 0]
+          })
+        : row,
+    )
+    c.g = { ...c.g, incoming }
+    assert.equal(c.g.inSum, g.inSum)
+    assert.ok(removedPairs > 0)
   }
   const body = digest(),
     brain = digest(),
@@ -155,6 +172,7 @@ function run(name, scene, project = false, cut = {}, ticks = 150) {
     ticks,
     edges,
     weight,
+    ...(silence.length ? { silence, removedPairs, removedContacts } : {}),
     first,
     maxima,
     frames,
@@ -199,6 +217,27 @@ if (mode === 'motor') {
     arms.local.edges === lab.reduce((n, i) => n + g.incoming[i].length, 0) && arms.local.total === 0
   evidence.noSoloTransfer = arms.local.maxima.courtToLab === 0 && arms.normal.maxima.courtToLab === 0
   evidence.noSoloSpikes = arms.normal.maxima.spikes === 0 && arms.local.maxima.spikes === 0
+} else if (mode === 'junction') {
+  // Do not infer the sensory source from the name of a projection neuron.
+  // Test both convergent modalities with the rest of the preparation live.
+  const water = ['LB3a'],
+    humidity = ['HRN_VP4', 'HRN_VP5']
+  for (const [name, cuts] of Object.entries({
+    available: [],
+    water,
+    humidity,
+    both: [...water, ...humidity],
+    restore: [],
+  }))
+    run(name, 'pool', true, {}, 110, cuts)
+  run('noAntennae', 'pool', true, { hygro: true }, 110)
+  run('noChemistry', 'pool', true, { taste: true }, 110)
+  checks.additive =
+    arms.water.removedPairs + arms.humidity.removedPairs === arms.both.removedPairs &&
+    arms.water.removedContacts + arms.humidity.removedContacts === arms.both.removedContacts
+  checks.originalProjection = Object.values(arms).every((q) => q.edges === arms.available.edges)
+  checks.restore = exact(arms.available, arms.restore)
+  evidence.noSpuriousDrive = Object.values(arms).every((q) => q.maxima.spikes === 0 && q.total === 0)
 } else if (mode === 'source') {
   const plan = {
     normal: {},
