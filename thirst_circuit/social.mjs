@@ -1,3 +1,4 @@
+import { frontalCells, addFrontal, frontalDots } from './frontal_vision.mjs'
 import {attachConvergence,intermediates,converge,convergenceCurrent,projectionDots}from './court_projection.mjs'
 import { displayLocal, attachDisplay, displayDots } from './display.mjs'
 // MaleCNS v1.0 local courtship circuit. Inputs are LC10a receptive fields,
@@ -46,7 +47,7 @@ function olfactory(z, key, out, scale) {
 const anatomical = ['pc', 'relay', 'vab', 'mal', 'ppn', 'dc1', 'lc1', 'aspK', 'vis', 'an', 'engage', 'pip', 'pmp']
 const replace = anatomical
   .flatMap((k) => groups[k])
-  .concat(intermediates, displayLocal, terminalCells, wingLocal, ...['tn', 'dpr', 'vpr', 'hg'].map((k) => wings.groups[k]))
+  .concat(intermediates, frontalCells, displayLocal, terminalCells, wingLocal, ...['tn', 'dpr', 'vpr', 'hg'].map((k) => wings.groups[k]))
 const make = (keys) => Object.fromEntries(keys.map((k) => [k, vec(k)]))
 const norm = makeNorm()
 function makeNorm() {
@@ -131,6 +132,7 @@ export function updateCourt(a, cut) {
   rates('tarsal', z.tarsal, n, contactHz, blocked, cut, cut.taste || cut.ppk23)
   P['lc>vis'](z.lc, I.vis.fill(0))
   extra(z, 'vis', I.vis, 85)
+  addFrontal(z.front, 'vis', I.vis)
   stepPool('vis', z.vis, I.vis, 85, 0.025, cut, blocked)
   ppnSensory(z.tarsal, I.ppn, cut.predictedPpnSign || cut.predictedTasteSign)
   stepPool('ppn', z.ppn, I.ppn, 800, 0.035, cut, blocked, cut.PPN1)
@@ -376,6 +378,7 @@ export function courtDots(a, emit) {
   const z = a.thirstCandidate?.court
   if (!z?.active) return
   projectionDots(z,emit)
+  frontalDots(z,emit)
   const r = a.reproductive
   displayDots(a, emit)
   showWing(a, emit)

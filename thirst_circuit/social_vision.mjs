@@ -1,3 +1,4 @@
+import { frontalState, advanceFrontal } from './frontal_vision.mjs'
 // Both sexes sample the same optical image used by the looming pathway.
 // The courtship modulation uses the shared male pC1 pool only when present.
 // All geometric projection and occlusion occurs in the eye, before this step.
@@ -13,6 +14,7 @@ const smpIds = ids('smp'),
 export function bindRetina(a) {
   const q = a.thirstCandidate
   q.objectMotion ??= freshVisual()
+  if (q.court) q.court.front ??= frontalState()
   const p = a.brain.pursuit
   p.update = visualUpdate.bind(p, a)
 }
@@ -38,6 +40,7 @@ function visualUpdate(a, b, _s, cut) {
   settle(tutu, u, 0.32, cut.TuTu ? 0 : 1)
   if (blocked) for (let i = 0; i < tutu.length; i++) if (blocked.has(ttuIds[i])) tutu[i] = 0
   P['tutu>lc'](tutu, gate.fill(0), 1 / 100)
+  advanceFrontal(a, cut, blocked)
   const motion = sampleMotion(a.thirstCandidate.objectMotion, a.optics.camera.pixels, cut)
   let peak = 0
   for (let i = 0; i < lc.length; i++) {

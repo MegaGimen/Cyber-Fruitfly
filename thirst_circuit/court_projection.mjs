@@ -1,3 +1,4 @@
+import { addFrontal } from './frontal_vision.mjs'
 import { makeBank, integrateRelease, filterReleases } from './release_bank.mjs'
 import motorData from './engagement.json' with { type: 'json' }
 // Female, rival, food, moving contrast and self-generated inputs are
@@ -83,6 +84,7 @@ export function converge(a, cut, ids) {
   const d = a.thirstCandidate.court.convergence
   const u = d.u.fill(0),
     v = d.membrane
+  addFrontal(a.thirstCandidate.court.front, 'middle', u)
   for (const k of pre) {
     if (!P[k + '>middle'] || cut['courtFrom_' + k]) continue
     let x = readCourtPool(a, k)
@@ -113,6 +115,7 @@ export function converge(a, cut, ids) {
     const dest = d.output[k].fill(0)
     if (cut['courtTo_' + k]) continue
     P['middle>' + k](v, dest)
+    addFrontal(a.thirstCandidate.court.front, k, dest)
   }
   d.steps++
   return d.output

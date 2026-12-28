@@ -1,3 +1,4 @@
+import { addFrontal } from './frontal_vision.mjs'
 import powerMap from './wing_power.json' with {type:'json'}
 import {launchContact,wingContacts} from './wing_power.mjs'
 import {excludedFemale,femaleAfferents} from './female_link.mjs'
@@ -153,6 +154,7 @@ export function launchStep(a, s, cut) {
     local: v,
   }
   if (!cut.orientationIN) for (const p of ff) if (!(p.sex && z)) p.add(src[p.src], u)
+  addFrontal(z?.front, 'launch', u)
   for (const [, k] of data.touch) u[k] += q.contact[k]
   for (const [, k] of data.groom) u[k] += q.scrub[k]
   if (z?.display)
