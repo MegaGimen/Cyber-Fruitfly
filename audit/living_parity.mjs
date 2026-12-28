@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs'
 // Run in two separate processes. The first loads an explicitly selected
 // checkout with the survival CLI's layout. The second executes only the
 // packed Worker supplied in the HTML, with its own catalog and replay ring.
@@ -75,7 +76,7 @@ let advance, replay, read
 let ref = null
 if (direct) {
   const load = (file) => import(pathToFileURL(resolve(root, file)).href)
-  await load('unified/native_node.mjs')
+  if (!existsSync(resolve(root, 'thirst_circuit/peer_cord.mjs'))) await load('unified/native_node.mjs')
   const { scene } = await load('survival3/layout.mjs')
   const { CandidateRoom } = await load('thirst_circuit/candidate.mjs')
   const { diskLab } = await load('radial/disk.mjs')

@@ -133,8 +133,10 @@ export function rivalry(a, s, dt, cut, light, peers) {
   for (let j = 0; j < 6; j++) inject(n, pads[j], cut.LgAG1 || cut.no7T || cut.taste ? 0 : 25 * s.coating[j])
   // Body contact remains a separate mechanical channel.
   inject(n, groups.tactile, cut.bristle ? 0 : 16 * (a.mech.otherContact ?? 0))
-  // Same photoreceptor transduction as observe/world/whole.mjs.
-  for (let j = 0; j < eye.length; j++) {
+  // The compact input preparation has only antennal, tarsal and
+  // mechanosensory neurons. The camera already feeds the visual cells.
+  // Only the original whole-network comparison also has photoreceptors.
+  if (!n.localInputs) for (let j = 0; j < eye.length; j++) {
     const [id, col, el] = eye[j]
     const dark = s.radius[col] > 0 && abs(el - s.elevation[col]) < s.radius[col] + 1
     const luminosity = r.retinalLight
@@ -161,9 +163,9 @@ export function rivalry(a, s, dt, cut, light, peers) {
   for (const [key] of signals)
     if (territory[key] || arbors[key]) {
       let count = 0
-      for (const i of readout[key]) if (i < n.graph.n) count += n.spikes[i]
+      for (const i of readout[key]) if (i < (n.addressLimit ?? n.graph.n)) count += n.spikes[i]
       r.counts[key] = count
-      if (n.graph.arbors) r.sum[key] = (r.sum[key] ?? 0) + count
+      if (n.localInputs || n.graph.arbors) r.sum[key] = (r.sum[key] ?? 0) + count
     }
   if (r.skin.drive)
     for (const key of tarsalGroups) {
@@ -173,6 +175,9 @@ export function rivalry(a, s, dt, cut, light, peers) {
       r.sum[key] = (r.sum[key] ?? 0) + count
     }
   r.counts.v2LN36 = va.indices.v2LN36.reduce((s, i) => s + n.spikes[i], 0)
+  // The local input graph has no motor cells. Its registered wing
+  // motor units are already integrated by display and wing_song.
+  if (n.localInputs) return
   // First-order muscle activation at the existing wing-unfold actuator.
   for (const side of ['left', 'right']) {
     const drive = clip(r.counts[side] / groups[side].length)

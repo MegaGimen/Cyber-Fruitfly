@@ -8,6 +8,11 @@ import { daytime } from '../physiology/sleep.mjs'
 import { mean } from '../motor/connect.mjs'
 const { max, min } = Math
 const size = 1201
+function potential(network, ids, count) {
+  if (!network.localInputs) return ids.reduce((sum, i) => sum + membrane(network, i), 0) / count
+  if (ids.some(i => !network.includes(i))) return null
+  return ids.reduce((sum, i) => sum + network.voltageAt(i), 0) / count
+}
 function snapshot(a) {
   const b = a.brain,
     s = a.stimulus,
@@ -19,6 +24,7 @@ function snapshot(a) {
     alive: a.alive,
     reason: a.vital.cause,
     nativeSpikes: { ...a.rival.sum },
+    peripheralOnly: Boolean(a.rival.core?.localInputs),
     tc: a.rival.counts.v2LN36 ?? 0,
     surface: [
       a.coat.sevenNg ?? 0,
@@ -31,7 +37,7 @@ function snapshot(a) {
       : null,
     sites: a.alive && s.sites ? s.sites.slice() : [],
     voltage: a.rival.core
-      ? signals.map(([key, , n]) => groups[key].reduce((v, i) => v + membrane(a.rival.core, i), 0) / n)
+      ? signals.map(([key, , n]) => potential(a.rival.core, groups[key], n))
       : null,
     pose: skinPose(a),
     body: [

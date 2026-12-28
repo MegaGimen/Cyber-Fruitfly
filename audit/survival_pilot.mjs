@@ -10,7 +10,7 @@
 //   CYBER_CNS_MMAP=1 node --expose-gc --max-old-space-size=256 audit/survival_pilot.mjs --mode normal --resume /tmp/cyber-longrun-b11a2ca/normal_work --checkpoint-dir /tmp/cyber-longrun-b11a2ca/normal_work --milestones 6,15,24,48 --out /tmp/cyber-longrun-b11a2ca/b11a2ca_normal.json
 //
 // Never modifies results/survival3/ or habitat/world.mjs.
-import '../unified/native_node.mjs'
+// CandidateRoom embeds the registered sensory circuit for all adult males.
 import { makeTrace } from './survival_trace.mjs'
 import { specimenVersion } from './survival_version.mjs'
 import { execSync } from 'node:child_process'

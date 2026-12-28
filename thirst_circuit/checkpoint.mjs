@@ -8,6 +8,7 @@ import { gzipSync, gunzipSync } from 'node:zlib'
 import { createHash } from 'node:crypto'
 import { Vector3, Quaternion } from '../unified/rig_math.mjs'
 import { WaterTaste } from '../motor/water.mjs'
+import { PeerCord, inputGraph } from './peer_cord.mjs'
 import { NerveCord } from '../observe/world/cns.mjs'
 import { preparedGraph, usesPreparedGraph } from '../unified/rivals.mjs'
 import { UnifiedLocalCircuit } from './candidate.mjs'
@@ -27,6 +28,7 @@ function graphStamp(g) {
   }
   h.update(JSON.stringify([g.n, g.edges, g.contacts]))
   for (const key of ['ptr', 'ids', 'sign', 'motor', 'sensory', 'fanIn', 'links']) add(key, g[key])
+  if (g.origins) add('origins', g.origins)
   for (const i of Object.keys(g.arbors ?? {})) add('arbor' + i, g.arbors[i])
   const tag = h.digest('hex')
   stamps.set(g, tag)
@@ -82,7 +84,9 @@ function packData(rootObj) {
     seen.set(o, id)
     // A solitary animal has no pulsed peer graph. Its recorder must not
     // request graph initialization even when saving the very first state.
-    if (usesPreparedGraph(o) && !o.terminalPolarity && !o.row) {
+    if (o === inputGraph) {
+      items.push({ kind: 'PeerInputs', hash: graphStamp(o) })
+    } else if (usesPreparedGraph(o) && !o.terminalPolarity && !o.row) {
       items.push({ kind: 'MaleCNS', hash: graphStamp(o) })
     } else if (ArrayBuffer.isView(o)) {
       items.push({ kind: 'ta', view: o })
@@ -159,6 +163,11 @@ function applyData(target, payload, ctors) {
     const id = v.ref
     if (seen.has(id)) return seen.get(id)
     const row = items[id]
+    if (row.kind === 'PeerInputs') {
+      if (graphStamp(inputGraph) !== row.hash) throw Error('Peripheral input graph changed')
+      seen.set(id, inputGraph)
+      return inputGraph
+    }
     if (row.kind === 'MaleCNS') {
       const g = preparedGraph()
       if (!g || g.terminalPolarity || g.row || graphStamp(g) !== row.hash)
@@ -276,6 +285,7 @@ export function restoreCandidate(bytes, factory, tag) {
   }
   const ctors = new Map([
     ['NerveCord', NerveCord.prototype],
+    ['PeerCord', PeerCord.prototype],
     ['Vector3', Vector3.prototype],
     ['Quaternion', Quaternion.prototype],
     ['WaterTaste', WaterTaste.prototype],

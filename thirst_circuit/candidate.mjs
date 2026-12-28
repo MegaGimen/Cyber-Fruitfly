@@ -1945,6 +1945,7 @@ function attachCandidate(w, a, opts) {
   a.thirstCandidate = {
     circuit: unified,
     opts: {
+      legacySensory: Boolean(opts.legacySensory),
       scrambleLegacy: Boolean(opts.scrambleLegacy),
       noWaterActivity: Boolean(opts.noWaterActivity),
       visualPosControl: Boolean(opts.visualPosControl),

@@ -1,3 +1,4 @@
+import { PeerCord } from './peer_cord.mjs'
 import { tasteFeedbackCells } from './taste_feedback.mjs'
 import { frontalCells, addFrontal, frontalDots } from './frontal_vision.mjs'
 import {attachConvergence,intermediates,converge,convergenceCurrent,projectionDots}from './court_projection.mjs'
@@ -300,6 +301,9 @@ function sing(a, b, cut) {
 export function attachCourt(a) {
   if (a.sex !== 'M') return
   const tc = a.thirstCandidate
+  // The same input preparation is present even when the room starts
+  // with one animal. The full event graph is an explicit comparison only.
+  if (!tc.opts?.legacySensory) a.rival.core ??= new PeerCord()
   tc.court ??= blank()
   attachConvergence(tc)
   a.brain.pursuit.corticalInput = tc.court.pc

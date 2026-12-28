@@ -39,6 +39,7 @@ runInThisContext(js)
 let last = null
 let epoch = 0
 let graphLoaded = false
+let networkHandshake = null
 globalThis.postMessage = (m) => {
   last = m
 }
@@ -63,7 +64,10 @@ async function ensureGraph() {
           self.onmessage({
             data: { cns: 'bytes', id: m.id, data: b.buffer.slice(b.byteOffset, b.byteOffset + b.length) },
           })
-        } else if (m.cns === 'ready') resolve()
+        } else if (m.cns === 'ready') {
+          networkHandshake = { ...m, shardCount: count }
+          resolve()
+        }
         else if (m.cns === 'failed') reject(Error(m.error))
       } catch (e) {
         reject(e)
@@ -72,7 +76,21 @@ async function ensureGraph() {
     self.onmessage({ data: { cns: 'begin' } })
   })
   globalThis.postMessage = old
-  assert.equal(count, 16)
+  // Archived deployments require all sixteen verified files. New
+  // integrated workers must boot without even requesting a graph file.
+  if (process.argv.includes('--require-local')) assert.equal(db.sensory, 'peripheral')
+  if (db.sensory === undefined) {
+    assert.equal(count, 16)
+  } else {
+    assert.equal(db.sensory, 'peripheral')
+    assert.equal(count, 0)
+    assert.equal(networkHandshake.source, 'peripheral')
+    assert.equal(networkHandshake.downloaded, 0)
+    assert.deepEqual(networkHandshake.stats, {
+      cells: 1575, compartments: 4, edges: 86602, contacts: 867315,
+      inputs: 1185, readouts: 448, extra: 235,
+    })
+  }
   graphLoaded = true
 }
 
@@ -187,6 +205,7 @@ const report = {
   timestamp: new Date().toISOString(),
   htmlSha,
   workerSha,
+  networkHandshake,
   htmlBytes: html.length,
   workerBytes: js.length,
   frameChecks,

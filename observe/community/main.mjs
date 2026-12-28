@@ -198,7 +198,11 @@ async function graphMessage(m) {
     if (!series) text('state', '载入神经连接 ' + Math.round(100 * m.value) + '%')
   } else if (m.cns === 'ready') {
     loaded = true
-    document.body.dataset.cns = m.resident ? 'memory' : 'cache'
+    document.body.dataset.cns = m.source ?? (m.resident ? 'memory' : 'cache')
+    if (m.source === 'peripheral') {
+      document.body.dataset.sensoryCells = String(m.stats.cells)
+      document.body.dataset.sensoryPairs = String(m.stats.edges)
+    }
     document.body.dataset.hits = String(m.hits)
     connection?.resolve()
     connection = null

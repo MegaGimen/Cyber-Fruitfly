@@ -1,7 +1,7 @@
 // Process A writes a state while a male and female are in close contact.
 // Process B must restore it in a truly fresh room, including the lazy
 // upstream spiking preparation and the current physiological variables.
-import '../unified/native_node.mjs'
+import { PeerCord, inputGraph } from '../thirst_circuit/peer_cord.mjs'
 import { preparedGraph } from '../unified/rivals.mjs'
 import { NerveCord } from '../observe/world/cns.mjs'
 import { setup } from '../unified/scenes.mjs'
@@ -14,21 +14,29 @@ import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
 import assert from 'node:assert/strict'
 const [mode, folder] = process.argv.slice(2)
+const legacySensory = process.argv.includes('--legacy-network')
+if (legacySensory) await import('../unified/native_node.mjs')
 assert.ok(['save', 'resume'].includes(mode) && folder)
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim()
 const head = git('rev-parse', 'HEAD')
 const state = join(folder, 'pair.v8.gz'),
   result = join(folder, 'contact_restore.json')
-const tag = 'mature-pair-' + head
-const factory = () => ({ w: new CandidateRoom(setup('orchard')) })
+const tag = (legacySensory ? 'mature-pair-' : 'peripheral-pair-') + head
+const factory = () => ({ w: new CandidateRoom(setup('orchard'), {legacySensory}) })
 const sha = (data) => createHash('sha256').update(data).digest('hex')
 const measure = ({ w }) => {
   const [a, f] = w.flies,
     m = a.reproductive.engagement,
     z = m.terminal
-  const n = a.rival.core
+  const core = a.rival.core
+  const n = legacySensory ? core : core.bank
   assert.ok(n instanceof NerveCord)
-  assert.equal(n.graph, preparedGraph())
+  if (legacySensory) assert.equal(n.graph, preparedGraph())
+  else {
+    assert.ok(core instanceof PeerCord)
+    assert.equal(n.graph, inputGraph)
+    assert.throws(() => preparedGraph(), /MaleCNS/)
+  }
   const h = createHash('sha256')
   let contact = 0
   for (let j = 0; j < 75; j++) {
@@ -65,6 +73,7 @@ const measure = ({ w }) => {
       ]),
     )
     h.update(Buffer.from(n.emitted.buffer, 0, n.nEmitted * 4))
+    if (!legacySensory) h.update(Buffer.from(core.raster().buffer))
   }
   for (const [k, v] of Object.entries(n)) {
     if (ArrayBuffer.isView(v)) h.update(k).update(Buffer.from(v.buffer, v.byteOffset, v.byteLength))
@@ -89,6 +98,7 @@ if (mode === 'save') {
   const resumed = measure(restoreCandidate(array, factory, tag))
   const report = {
     gitHead: head,
+    legacySensory,
     gitDirty: !!git('status', '--porcelain', '--', 'thirst_circuit', 'unified', 'audit', 'reproduction'),
     ...record,
     resumed,

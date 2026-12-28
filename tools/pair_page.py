@@ -65,6 +65,7 @@ if central:
     view["central"] = True
 if integrated:
     view["integrated"] = True
+    view["sensory"] = "peripheral"
     # Only the page reads these summaries. The worker is already sealed.
     results = repo / "results/integrated"
     odor = {q["key"]: q["turns"] for q in json.loads((results / "orbit.json").read_text())}

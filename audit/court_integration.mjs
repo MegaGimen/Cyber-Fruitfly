@@ -14,7 +14,8 @@ const out = arg('--out'),
 assert.ok(out && ['founder', 'context', 'extended'].includes(mode))
 const repo = resolve(arg('--source', fileURLToPath(new URL('../', import.meta.url))))
 const load = (name) => import(pathToFileURL(resolve(repo, name)))
-await load('unified/native_node.mjs')
+const legacySensory = args.includes('--legacy-network') || !existsSync(resolve(repo, 'thirst_circuit/peer_cord.mjs'))
+if (legacySensory) await load('unified/native_node.mjs')
 const { prepare } = await load('integrated/room_catalog.mjs')
 const { CandidateRoom } = await load('thirst_circuit/candidate.mjs')
 const net = JSON.parse(readFileSync(resolve(repo, 'thirst_circuit/court_inputs.json')))
@@ -27,6 +28,7 @@ const names =
   )
 const report = {
   gitHead: git('rev-parse', 'HEAD'),
+  legacySensory,
   harness: createHash('sha256').update(readFileSync(new URL(import.meta.url)))
     .update(readFileSync(new URL('./social_current.mjs', import.meta.url))).digest('hex'),
   gitDirty: !!git('status', '--porcelain', '--', 'audit', 'unified', 'thirst_circuit', 'reproduction'),
@@ -45,7 +47,7 @@ const p16 = ['pC1_16a', 'pC1_16b'].map((t) => net.groups.pc.flatMap((v, j) => (n
 const hash = () => createHash('sha256')
 function run(key, { scene = 'orchard', ticks = 250, cut = {} }) {
   const cfg = prepare(scene)
-  const w = new CandidateRoom(cfg, { cut }),
+  const w = new CandidateRoom(cfg, { cut, legacySensory }),
     m = w.flies.find((a) => a.sex === 'M'),
     f = w.flies.find((a) => a.sex === 'F')
   const { seal, comb } = w.links.find((link) => link.male === m && link.female === f) ?? {}
