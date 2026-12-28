@@ -1,3 +1,23 @@
+# 15AG–AI · 从小糖滴到限制摄食的真实通路
+
+AG aace543 恢复小糖滴接触与吞咽。AH 4ba37e9 的动力学造成新失败，AI 90e01a2 恢复使用 AG 的尺度并接入 DSOG1。当前[本机局部演示](http://127.0.0.1:8867/local.html?scene=life)保留 AE。成果及未通过项见 [ping](ping.md) 与 [预登记](audit/ORAL_TRANSFER.md)。
+
+在各自的干净提交目录运行，先按已存方式准备输入文件、依赖和本地视觉加速模块。设置 D 指向该目录，临时输出须不存在。AG、AH、AI 依次各运行相应实验。AI 建表在含标本数据的环境执行。
+
+```bash
+node --expose-gc --import "$D/tools/retina/preload.mjs" "$D/audit/access_path.mjs" --source "$D" --scene dropHalf --ticks 130 --recipient-factorial --out /tmp/ag-factor.json
+node --expose-gc --import "$D/tools/retina/preload.mjs" "$D/audit/taste_history.mjs" --source "$D" --out /tmp/ah-history.json
+node --expose-gc --import "$D/tools/retina/preload.mjs" "$D/audit/access_path.mjs" --source "$D" --scene dropHalf --ticks 130 --restraint-factorial --out /tmp/ai-drop.json
+python tools/frontal_instances.py > /tmp/instances.txt
+python tools/build_restraint.py --instances /tmp/instances.txt --check
+python tools/build_oral_load.py --check
+python tools/build_oral_ach.py --check
+```
+
+[AE 雌雄同场](results/audit/phase15ae_eqOrchard.json)的局部信号与历史输入参考的足触、Ir52、VA1v 脉冲数分别一致，机械触觉总数为 3,989 与 3,991。[直接接触](results/audit/phase15ae_eqContact.json)另有 VA1v 差异。[对手组](results/audit/phase15ae_eqRivals.json)逐通道相同，但没有预期 VA1v 阳性，实际 DA1 有 264 个脉冲。三项各自的未通过记录保留，参考运行不能作为实验组的驱动。
+
+Z 843ce1e [生活](results/audit/phase15z_packed-exact-life-18000.json)、[糖滴](results/audit/phase15z_packed-exact-dropHalf-450.json)、[水滴](results/audit/phase15z_packed-exact-dropSip-450.json)、[快速逼近](results/audit/phase15z_packed-loomFast-500.json)、[静止](results/audit/phase15z_packed-loomStill-120.json)与[慢速逼近](results/audit/phase15z_packed-loom-120.json)的打包页均和本版源码按步相同。快速逼近 560 ms 首飞。糖滴为 0，复现准确也不能计为摄食成功。
+
 # 15AC–AF · 同一局部感觉输入和口器反例
 
 [本机局部试验页](http://127.0.0.1:8867/local.html?scene=life)为 AE 8c32ee2，监听 0.0.0.0:8867。页面 SHA-256 为 `a041d471e92ad3f66e91b56c1f123996b2f149bf76b02ec7063572b70aa71064`。[生活](results/audit/phase15ae_life.png)、[同伴](results/audit/phase15ae_orchard.png)、[口器](results/audit/phase15ae_mouth.png)。保留旧版公开入口。该试验页有三项摄入相关失败。AF a66738e 未发布。见 [ping](ping.md) 与 [essay](essay.md) 的 AC–AF 分析。

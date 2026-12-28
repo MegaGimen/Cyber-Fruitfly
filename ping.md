@@ -1,3 +1,11 @@
+# 15AG–AI · 小糖滴恢复，持续摄食和吞咽反馈仍有问题
+
+1. **神经自主性部分通过。** aace543 [糖滴对照](results/audit/phase15ag_factor.json)从同一初态 270 ms 触唇，1.3 秒摄入 4.86 nL，改回原标度为 0。撤去刺激可复原，但仅剩 15% 足糖时伸喙仍很强。4ba37e9 移用触角叶传递参数导致不能正常饮水，保留为失败对照，已退出运行版。90e01a2 将四颗 DSOG1 经 11 颗实连中继接到 MN9 和 MN11。[短糖滴试验](results/audit/phase15ai_drop.json)中切掉四颗后的摄入差异约 −0.00064 nL，尚不能解释失活后过食。
+2. **个体生存未通过。** 524c0f7 在[30.25](results/audit/survival-phase15/normal-30.25/)至[30.5 小时](results/audit/survival-phase15/normal-30.5/)之间再次进食，至[第 31 小时](results/audit/survival-phase15/normal-31/)累计约 298.4 nL，纯水 0，复飞已出现。属于旧恢复版本。8c32ee2 [三分钟](results/audit/survival-phase15/ae-180s/)喝水后取食过量。aace543 从零[独处](results/audit/survival-phase15/ag-72s/)喝到纯水，不同版本不能拼接。
+3. **繁殖与后代未通过。** 8c32ee2 未受精亲代测试仍在运行，独立的旧 F1 也没有新摄入证据。
+4. **统一观察室部分通过。** [本机局部页](http://127.0.0.1:8867/local.html?scene=life)仍为 AE。Z 的[成品连续 18,000 步](results/audit/phase15z_packed-exact-life-18000.json)及五组其他短轨迹与同版源码相符，包含未摄入的糖滴。新版本更新前仍需成品复验。
+5. **复现部分通过。** [AG 触碰中途恢复](results/audit/phase15ag_resume.json)一致。详见 [交付命令](DELIVERY.md)、[方法和实测](essay.md)。新代码最终冻结后的独立留出尚未开始。
+
 # 15AC–AF · 多只果蝇共用局部感觉回路，口器反应仍有缺口
 
 1. **神经自主性部分通过。** AE 8c32ee2 的单蝇和同伴都从同一套 1,585 个局部感觉细胞接收输入。各只果蝇独立更新。[自由接触](results/audit/phase15ae_long.json)有真实脉冲，持续追逐和交配尚未通过。[糖滴对照](results/audit/phase15z_factorDrop.json)发现，加入沉默的上游也会削弱已有输入。保留新电流而单独撤掉这部分静态负荷后，1.3 秒内摄入 4.88 nL。AF 的新回返在撤掉糖、水 350 ms 后仍兴奋，未通过。
