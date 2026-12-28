@@ -1,3 +1,12 @@
+# Phase 15J–N 最新证据
+
+- [x] 同一初态独立模拟与[公开实验页](https://megagimen.github.io/Cyber-Fruitfly/autonomous.html?scene=life&v=ffb1f09) 12,000 个 10 ms 步的所测指标逐帧一致，[实际吞食与吸收](results/audit/phase15j_fixed_120s.json)成立。
+- [x] [双侧转向汇合](results/audit/phase15k_direction_pathway.json)、[跨进程相遇恢复](results/audit/phase15k_contact_restore.json)、[单雌性专属神经投射](results/audit/phase15m_female_link.json)均有实验记录。
+- [x] 旧版[正常组进入暗期](results/audit/survival-phase15/normal-12/run_12h.json)，独立[后代成虫 5 h](results/audit/survival-phase15/f1-18000/record.json)。两者都存活，均无摄入。旧版恢复问题仍限制证据效力。
+- [ ] 尚须完成同版 48 h 及对照、反复摄食与补水、休息和复飞、同一模型的未授精亲代到后代自主补给。小糖滴、非指定食盘停滞和多模态冲突都留在验证集中。
+- [ ] 单测验收不能代替对真实整合行为的观察。仍需区分触足与唇触、取液与吞咽、鸣唱与双翼威胁、突触变化与稳定行为偏好。
+
+---
 # Phase 15H 生存证据
 
 - [x] 留存 524c0f7 [正常组 9 h](results/audit/survival-phase15/normal-9/state.json)与 [F1 成虫第 4 小时](results/audit/survival-phase15/f1-14400/record.json)两份原始存档。无吞咽。两只个体相互独立，旧版存在已披露的恢复风险。

@@ -1,3 +1,43 @@
+# Phase 15J–N · 自主摄食、转向与当前缺口
+
+[打开自主生活预览](https://megagimen.github.io/Cyber-Fruitfly/autonomous.html?scene=life&v=ffb1f09)。本机服务在 0.0.0.0 的 8867 端口。选择「自主生活 · 食物和纯水」，点「启动」。可以通过「怎么看」切换成相同基线的无水、无食、甜液无热量及两只同场对照。原 Pages 首页和 8866 端口仍在旧版。最新实验代码的证据独立列在下方。
+
+**最明确的新结果是自主进食和吸收。** 预览的[初态](integrated/living.json)直接来自生存试验。没有写入事件时刻的动作。公开预览 ffb1f09 与独立运行 b03fa36 的前 120 s 有 12,000 个时间步，姿态、能量、激素、双侧走路和取食信号、盘内余量和实际摄入等序列摘要相同。14 次前后跳转核对通过。[原始仿真](results/audit/phase15j_raw_120s.json) · [修复前预览](results/audit/phase15j_packed_120s.json) · [修复后预览](results/audit/phase15j_fixed_120s.json)
+
+| 仿真时刻 | 实际观测 |
+|---|---|
+| 2.66 s | 首次离地。 |
+| 44.70 s | 首次吞食。此时累计吞食约 0.040 nL。 |
+| 49.26 s | 首次在进食后同时恢复到高于初始的体水及能量，并有实际水分吸收。 |
+| 120 s | 累计吞食 232.415 nL，纯水 0 nL。累计吸收水 74.606 nL，消化道待吸收水 108.485 nL。体水 0.7563 → 0.8705，能量 0.7142 → 0.8106。 |
+
+**如何理解预览。** [85bcd3b 的浏览器记录](results/audit/phase15j_browser.json)验证了三维界面、激素和神经同时显示、四个明细面板与逐帧回放。[打包 Worker](results/audit/phase15j_worker_verify.json)的 59 个场景和 78 个个体初始帧通过，0.6 µL 水滴吞入 30.795 nL，但 0.5 µL 糖滴吞入 0 nL、MN9 峰值仅 0.0754，两个原有断言均失败。[原有全系统检查](results/audit/phase15j_priority4_audit.json)通过 5/6，未通过学习。产卵试验预置受精状态，不能代替亲代相遇开始的完整谱系。后续 ffb1f09 只改变极小输入下的力分配，对照没有跨版本挪用。
+
+**修复的中断。** b03fa36 和 85bcd3b 共用的腿部算法，在正常时间线约第 600 s 的落尘中断。第 72 s 的存档副本提前施加相同落尘，旧版第 3 帧出现无效电流，修复版通过后续两秒。[原存档](results/audit/survival-phase15/h-72/state.json) · [单项干预](results/audit/survival-phase15/h-72/recovery.json)。预览代码 ffb1f09，页面 c233b94，已核验线上和本机的 HTML SHA-256 均为 9a2b1287e923ea1f076f9997250f0d8810ad03b897d6370cc8ca59c913773a27。不得将提前落尘的对照时间计入生存长测。
+
+## 尚未发布的机制实验
+
+- b172a47 的 [19 组方向试验](results/audit/phase15k_direction_pathway.json)通过 16 个检查。旧的气味放大和运动标量已退出左右方向控制。按编号切断、切掉侧向输入及重连改变或恢复肌肉输出。气味互换在短时间内能使左右转向反号。实际果园中仍会踩着食物而没有唇触，尤其是右侧盘。不能用只查左盘的指标证明已解决。
+- 3f1c600 的成年控制器直接走局部回路，[禁用旧更新方法](results/audit/phase15l_live_cycle.json)后前 120 帧的身体序列不变。原有 1.38 等常数生成 P1 的逻辑在当前工作模型中不再执行。P1 类别和编号切断在雌性活动上仍有差异，独处有微弱声压。求偶、接合、转移及产卵还未同版贯通。
+- ce155af 修正雌性沿用雄性特有细胞的问题。按版本化 BANC 编号取 10 个 pC1 的 113 条投射，映射到同类型、同侧、两边均唯一的候选功能位置。[单雌 8 项](results/audit/phase15m_female_link.json)通过。跨标本对应仍是假设。翼角使用一致的胸部与翼尖几何。运动能达到某个角度，不代表会自主选择威胁或单侧鸣唱。
+- 4cfddba 按时间窗使用已发表的受器记录及预印本中的相对衰减，分开六足和两唇的刺激史。加入逐盘连续足触无唇触、持续接触无取液检查，保留原左盘指标。不能把唇瓣的时间常数当作已实测的足端常数。
+
+见 [回路、数据和文献](essay.md#phase-15j--生活场景中的实际补给)。原 524c0f7 的[正常组 12 h](results/audit/survival-phase15/normal-12/run_12h.json)进入暗期，体水 0.6064、能量 0.5480。另一个体为 [F1 成虫 5 h](results/audit/survival-phase15/f1-18000/record.json)。两者均无摄食和补水，旧版的存档风险仍须保留。此前不同版本的存活不能合并。1.0 未通过。
+
+## 复核
+
+在包含 audit/living_parity.mjs 的检出目录运行。RAW 指向干净的 b03fa36 工作树，ROOM 指向干净的 ffb1f09 工作树。将输出写入独立文件。浏览器与模拟代码由不同进程分别加载。证据中的绝对时间由电脑模拟速率决定，不影响每步 10 ms 的积分。
+
+```bash
+export CYBER_CNS_MMAP=1 MALLOC_ARENA_MAX=1
+node --expose-gc --import ./tools/retina/preload.mjs audit/living_parity.mjs raw --root "$RAW" --steps 12000 --out /tmp/fly-raw.json
+node --expose-gc audit/living_parity.mjs packed --root "$ROOM" --ref /tmp/fly-raw.json --steps 12000 --html docs/autonomous.html --out /tmp/fly-packed.json
+node --expose-gc --import ./tools/retina/preload.mjs audit/dust_recovery.mjs results/audit/survival-phase15/h-72 "$RAW" "$ROOM" early /tmp/fly-dust.json
+node tools/living_layouts.mjs --check
+node --test audit/living_catalog.test.mjs audit/wing_excursion.test.mjs audit/segmental_share.test.mjs audit/patch_events.test.mjs audit/taste_dynamics.test.mjs
+```
+
+---
 # Phase 15H · 走路、品尝与互动仍在整合
 
 同一对 DNg100 现在分别驱动胸部节律网络。b03fa36 的 [14 项行走检查](results/audit/phase15h_stride_pathway.json)全部通过。1.5 s 无飞行地面试验中，完整个体走 13.744 mm。篡改旧的前进标量，肌肉和身体逐帧不变。切左、切右分别走 8.275 和 6.801 mm。按两个 bodyId 或按类型双切，位移均为 0。切腿部运动神经也不再发生位移。这是行走强度输入的改进。剩余的方向、降落、动机竞争和繁殖动作还要核查。
