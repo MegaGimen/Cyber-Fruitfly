@@ -1,0 +1,1307 @@
+{
+  "scope": "Development diagnostics on fixed scenes. These observations informed model selection. They are not independent tests or checkpoint files. Inputs in spec are scene:durationSec:neural cuts:perturbation. Times in ms, intake in nL. Missing event means none over the indicated window.",
+  "groups": {
+    "isn-separate": {
+      "method": "On efd22be. ISN fast output into oral, nonendocrine cells only. isn removes that current, isnGNG094 and isnGNG508 restrict removal to a recipient class. isnneg reverses its sign as a sensitivity control. Uppercase ISN silences the sensory cells, including their hormone projection.",
+      "runs": [
+        {
+          "spec": "dropHalf:1.5::isn",
+          "first": {
+            "arrest": 20,
+            "foot": 210,
+            "water": 210,
+            "sweet": 210,
+            "mn9": 240,
+            "hinge": 250
+          },
+          "closestMS": 480,
+          "totals": {
+            "waterNL": 0,
+            "foodNL": 0,
+            "draw": 0
+          },
+          "peak": {
+            "mn9": 0.1297386806363385,
+            "mn4": 0.11150379848826611,
+            "labR": 0.05629738979309679,
+            "labL": 0.04293121299860391,
+            "hinge": 0.025695332944155606,
+            "arrest": 0.22929927173385806
+          },
+          "minDistance": 0.2974961864374574
+        },
+        {
+          "spec": "dropHalf:1.5::isnGNG094",
+          "first": {
+            "arrest": 10,
+            "foot": 670,
+            "water": 670,
+            "sweet": 670,
+            "mn9": 700,
+            "hinge": 710,
+            "lip": 820,
+            "draw": 820,
+            "foodNL": 910
+          },
+          "closestMS": 1500,
+          "totals": {
+            "waterNL": 0,
+            "foodNL": 3.2252888005478324,
+            "draw": 3.391768409789031
+          },
+          "peak": {
+            "mn9": 0.9657241817369641,
+            "mn4": 0.9686570744515196,
+            "labR": 0.42892587017887623,
+            "labL": 0.3260435857762904,
+            "hinge": 0.9083995158768169,
+            "arrest": 0.888761865162462
+          },
+          "minDistance": 0.9027676658436531
+        },
+        {
+          "spec": "dropHalf:1.5::isnGNG508",
+          "first": {
+            "arrest": 10,
+            "mn9": 40,
+            "hinge": 50,
+            "foot": 750,
+            "water": 750,
+            "sweet": 750
+          },
+          "closestMS": 1500,
+          "totals": {
+            "waterNL": 0,
+            "foodNL": 0,
+            "draw": 0
+          },
+          "peak": {
+            "mn9": 0.9010556476803279,
+            "mn4": 0.8570916551603717,
+            "labR": 0.4728443738506478,
+            "labL": 0.3027833938018671,
+            "hinge": 0.8222888018119017,
+            "arrest": 0.781179926716054
+          },
+          "minDistance": 1.258206756484346
+        },
+        {
+          "spec": "dropHalf:1.5:ISN",
+          "first": {
+            "arrest": 20,
+            "foot": 210,
+            "water": 210,
+            "sweet": 210,
+            "mn9": 240,
+            "hinge": 240
+          },
+          "closestMS": 510,
+          "totals": {
+            "waterNL": 0,
+            "foodNL": 0,
+            "draw": 0
+          },
+          "peak": {
+            "mn9": 0.25295221158256853,
+            "mn4": 0.2374964563012701,
+            "labR": 0.11933131024144517,
+            "labL": 0.09061955813183403,
+            "hinge": 0.10199654565649166,
+            "arrest": 0.2796113391350967
+          },
+          "minDistance": 0.30631141175935384
+        },
+        {
+          "spec": "dropHalf:1.5",
+          "first": {
+            "arrest": 20,
+            "foot": 260,
+            "water": 260,
+            "sweet": 260,
+            "mn9": 360,
+            "hinge": 370
+          },
+          "closestMS": 1500,
+          "totals": {
+            "waterNL": 0,
+            "foodNL": 0,
+            "draw": 0
+          },
+          "peak": {
+            "mn9": 0.24661892599639262,
+            "mn4": 0.14017904062442071,
+            "labR": 0.16412450454923083,
+            "labL": 0,
+            "hinge": 0.06093963250038281,
+            "arrest": 0.5286569404723902
+          },
+          "minDistance": 1.2792707423153444
+        },
+        {
+          "spec": "dropSip:1.5::isn",
+          "first": {
+            "arrest": 20,
+            "foot": 210,
+            "water": 210,
+            "mn9": 240,
+            "hinge": 250,
+            "lip": 300,
+            "draw": 340,
+            "waterNL": 480
+          },
+          "closestMS": 1500,
+          "totals": {
+            "waterNL": 3.8866509526011734,
+            "foodNL": 0,
+            "draw": 4.73043187479254
+          },
+          "peak": {
+            "mn9": 0.9856645085528134,
+            "mn4": 0.9204942619061072,
+            "labR": 0.753056593449628,
+            "labL": 0.6294425707924082,
+            "hinge": 0.9107114939497114,
+            "arrest": 0.6425784500951438
+          },
+          "minDistance": 0.4796707414473941
+        },
+        {
+          "spec": "dropHalf:1.5::isnneg",
+          "first": {
+            "arrest": 20,
+            "foot": 210,
+            "water": 210,
+            "sweet": 210,
+            "mn9": 240,
+            "hinge": 250,
+            "lip": 280,
+            "draw": 280,
+            "foodNL": 380
+          },
+          "closestMS": 1500,
+          "totals": {
+            "waterNL": 0,
+            "foodNL": 5.917305961828062,
+            "draw": 6.308153870074507
+          },
+          "peak": {
+            "mn9": 0.9659026806398328,
+            "mn4": 0.9696007349025798,
+            "labR": 0.43963246981783133,
+            "labL": 0.32608176189820465,
+            "hinge": 0.9087551364485689,
+            "arrest": 0.8198436970058067
+          },
+          "minDistance": 0.845269586156862
+        },
+        {
+          "spec": "dropTaste:1.5::isn",
+          "first": {
+            "arrest": 20,
+            "foot": 240,
+            "water": 240,
+            "mn9": 310,
+            "hinge": 320
+          },
+          "closestMS": 400,
+          "totals": {
+            "waterNL": 0,
+            "foodNL": 0,
+            "draw": 0
+          },
+          "peak": {
+            "mn9": 0.3180427100372123,
+            "mn4": 0.3074443561009621,
+            "labR": 0.15886395378063456,
+            "labL": 0.13528295014569927,
+            "hinge": 0.15999583274887946,
+            "arrest": 0.02266111090051951
+          },
+          "minDistance": 0.23923794144292312
+        },
+        {
+          "spec": "dropSmall:1.5::isn",
+          "first": {
+            "arrest": 20,
+            "foot": 360,
+            "water": 360,
+            "sweet": 360
+          },
+          "closestMS": 360,
+          "totals": {
+            "waterNL": 0,
+            "foodNL": 0,
+            "draw": 0
+          },
+          "peak": {
+            "mn9": 0,
+            "mn4": 0,
+            "labR": 0,
+            "labL": 0,
+            "hinge": 0,
+            "arrest": 0.06124406200236071
+          },
+          "minDistance": 0.3190882874213369
+        }
+      ]
+    },
+    "density1": {
+      "method": "On efd22be. Scale that fast current by the retained input fraction of each target (density), its square root (root), or normalize the whole target by total anatomical load (total). Original includes an unused control label.",
+      "runs": [
+        {
+          "spec": "dropHalf:1.5::density",
+          "first": {
+            "foot": 210,
+            "water": 210,
+            "sweet": 210,
+            "arrest": 210,
+            "mn9": 240,
+            "hinge": 250
+          },
+          "closestMS": 450,
+          "totals": {
+            "waterNL": 0,
+            "foodNL": 0,
+            "draw": 0
+          },
+          "peak": {
+            "mn9": 0.0689757300070408,
+            "mn4": 0.04259128768737057,
+            "labR": 0.04041439264905106,
+            "labL": 0.010482762150623277,
+            "hinge": 0.005277641702612692,
+            "arrest": 0.2185437837318865
+          },
+          "minDistance": 0.29788670854396554
+        },
+        {
+          "spec": "dropHalf:1.5::root",
+          "first": {
+            "arrest": 30,
+            "foot": 210,
+            "water": 210,
+            "sweet": 210,
+            "mn9": 250
+          },
+          "closestMS": 380,
+          "totals": {
+            "waterNL": 0,
+            "foodNL": 0,
+            "draw": 0
+          },
+          "peak": {
+            "mn9": 0.005958629000739077,
+            "mn4": 0,
+            "labR": 0.007509212602957767,
+            "labL": 0,
+            "hinge": 0,
+            "arrest": 0.1360543815591469
+          },
+          "minDistance": 0.2739150870414034
+        },
+        {
+          "spec": "dropHalf:1.5::total",
+          "first": {
+            "foot": 210,
+            "water": 210,
+            "sweet": 210,
+            "arrest": 210
+          },
+          "closestMS": 360,
+          "totals": {
+            "waterNL": 0,
+            "foodNL": 0,
+            "draw": 0
+          },
+          "peak": {
+            "mn9": 0,
+            "mn4": 0,
+            "labR": 0,
+            "labL": 0,
+            "hinge": 0,
+            "arrest": 0.036855662800369574
+          },
+          "minDistance": 0.3189345926807795
+        },
+        {
+          "spec": "dropFruit:1.5::density",
+          "first": {
+            "foot": 190,
+            "water": 190,
+            "sweet": 190,
+            "arrest": 190,
+            "mn9": 220,
+            "hinge": 230,
+            "lip": 250,
+            "draw": 250,
+            "foodNL": 350
+          },
+          "closestMS": 1500,
+          "totals": {
+            "waterNL": 0,
+            "foodNL": 6.221457162163634,
+            "draw": 6.306221497323028
+          },
+          "peak": {
+            "mn9": 0.9653309257767333,
+            "mn4": 0.9677177639830021,
+            "labR": 0.4444329904144579,
+            "labL": 0.3258705597013009,
+            "hinge": 0.9078412735289781,
+            "arrest": 0.8401295374208361
+          },
+          "minDistance": 1.0781819749445913
+        },
+        {
+          "spec": "dropSip:1.5::density",
+          "first": {
+            "arrest": 20,
+            "foot": 210,
+            "water": 210,
+            "mn9": 240,
+            "hinge": 250,
+            "lip": 300,
+            "draw": 340,
+            "waterNL": 480
+          },
+          "closestMS": 1500,
+          "totals": {
+            "waterNL": 3.8866509526011734,
+            "foodNL": 0,
+            "draw": 4.73043187479254
+          },
+          "peak": {
+            "mn9": 0.9856645085528134,
+            "mn4": 0.9204942619061072,
+            "labR": 0.753056593449628,
+            "labL": 0.6294425707924082,
+            "hinge": 0.9107114939497114,
+            "arrest": 0.6425784500951438
+          },
+          "minDistance": 0.4796707414473941
+        },
+        {
+          "spec": "dropSmall:1.5::density",
+          "first": {
+            "foot": 360,
+            "water": 360,
+            "sweet": 360,
+            "arrest": 360
+          },
+          "closestMS": 360,
+          "totals": {
+            "waterNL": 0,
+            "foodNL": 0,
+            "draw": 0
+          },
+          "peak": {
+            "mn9": 0,
+            "mn4": 0,
+            "labR": 0,
+            "labL": 0,
+            "hinge": 0,
+            "arrest": 0.06590087949831452
+          },
+          "minDistance": 0.31775965901750436
+        },
+        {
+          "spec": "dropTaste:1.5::density",
+          "first": {
+            "arrest": 20,
+            "foot": 240,
+            "water": 240,
+            "mn9": 310,
+            "hinge": 320
+          },
+          "closestMS": 400,
+          "totals": {
+            "waterNL": 0,
+            "foodNL": 0,
+            "draw": 0
+          },
+          "peak": {
+            "mn9": 0.3180427100372123,
+            "mn4": 0.3074443561009621,
+            "labR": 0.15886395378063456,
+            "labL": 0.13528295014569927,
+            "hinge": 0.15999583274887946,
+            "arrest": 0.02266111090051951
+          },
+          "minDistance": 0.23923794144292312
+        },
+        {
+          "spec": "dropHalf:1.5:cutXX:original",
+          "first": {
+            "arrest": 20,
+            "foot": 260,
+            "water": 260,
+            "sweet": 260,
+            "mn9": 360,
+            "hinge": 370
+          },
+          "closestMS": 1500,
+          "totals": {
+            "waterNL": 0,
+            "foodNL": 0,
+            "draw": 0
+          },
+          "peak": {
+            "mn9": 0.24661892599639262,
+            "mn4": 0.14017904062442071,
+            "labR": 0.16412450454923083,
+            "labL": 0,
+            "hinge": 0.06093963250038281,
+            "arrest": 0.5286569404723902
+          },
+          "minDistance": 1.2792707423153444
+        }
+      ]
+    },
+    "isnAdd1": {
+      "method": "Exploratory precursor to 2cddcbf. 285 extra cells, 18,853 directed pairs and 167,026 contacts onto or between six recipient types and their input relays. Every direct ISN projection admitted regardless of size. See --broad.",
+      "runs": [
+        {
+          "spec": "dropHalf:1.25",
+          "first": {
+            "foot": 210,
+            "water": 210,
+            "sweet": 210,
+            "arrest": 210
+          },
+          "closestMS": 350,
+          "totals": {
+            "waterNL": 0,
+            "foodNL": 0,
+            "draw": 0
+          },
+          "peak": {
+            "mn9": 0,
+            "mn4": 0,
+            "labR": 0,
+            "labL": 0,
+            "hinge": 0,
+            "arrest": 0.03792064100460199
+          },
+          "minDistance": 0.311456901876176
+        },
+        {
+          "spec": "dropFruit:1.25",
+          "first": {
+            "foot": 190,
+            "water": 190,
+            "sweet": 190,
+            "arrest": 190,
+            "lip": 260,
+            "mn9": 270,
+            "hinge": 270,
+            "draw": 290,
+            "foodNL": 380
+          },
+          "closestMS": 1250,
+          "totals": {
+            "waterNL": 0,
+            "foodNL": 4.233834875306768,
+            "draw": 4.970772923495126
+          },
+          "peak": {
+            "mn9": 0.9657100838558634,
+            "mn4": 0.9692371066828886,
+            "labR": 0.43799464271876737,
+            "labL": 0.3260247933384482,
+            "hinge": 0.9085020893060832,
+            "arrest": 0.8046116604760676
+          },
+          "minDistance": 0.8224186681339756
+        },
+        {
+          "spec": "dropSip:1.25",
+          "first": {
+            "arrest": 20,
+            "foot": 210,
+            "water": 210,
+            "mn9": 240,
+            "hinge": 250,
+            "lip": 300,
+            "draw": 350,
+            "waterNL": 490
+          },
+          "closestMS": 1250,
+          "totals": {
+            "waterNL": 2.9321542658635136,
+            "foodNL": 0,
+            "draw": 3.456092322387061
+          },
+          "peak": {
+            "mn9": 0.9845519933958975,
+            "mn4": 0.9004296081348568,
+            "labR": 0.735820725582967,
+            "labL": 0.5933081480678061,
+            "hinge": 0.9096757265184655,
+            "arrest": 0.648537380742253
+          },
+          "minDistance": 0.4782099700338591
+        },
+        {
+          "spec": "dropHalf:1.25:GNG096",
+          "first": {
+            "foot": 210,
+            "water": 210,
+            "sweet": 210,
+            "arrest": 210
+          },
+          "closestMS": 350,
+          "totals": {
+            "waterNL": 0,
+            "foodNL": 0,
+            "draw": 0
+          },
+          "peak": {
+            "mn9": 0,
+            "mn4": 0,
+            "labR": 0,
+            "labL": 0,
+            "hinge": 0,
+            "arrest": 0.03792064100460199
+          },
+          "minDistance": 0.31146139624111446
+        },
+        {
+          "spec": "dropHalf:1.25:oralAfferents",
+          "first": {
+            "foot": 210,
+            "water": 210,
+            "sweet": 210,
+            "arrest": 210
+          },
+          "closestMS": 350,
+          "totals": {
+            "waterNL": 0,
+            "foodNL": 0,
+            "draw": 0
+          },
+          "peak": {
+            "mn9": 0,
+            "mn4": 0,
+            "labR": 0,
+            "labL": 0,
+            "hinge": 0,
+            "arrest": 0.037595518189651754
+          },
+          "minDistance": 0.3144715650049388
+        },
+        {
+          "spec": "dropHalf:1.25::isn",
+          "first": {
+            "arrest": 20,
+            "foot": 210,
+            "water": 210,
+            "sweet": 210
+          },
+          "closestMS": 360,
+          "totals": {
+            "waterNL": 0,
+            "foodNL": 0,
+            "draw": 0
+          },
+          "peak": {
+            "mn9": 0,
+            "mn4": 0,
+            "labR": 0,
+            "labL": 0,
+            "hinge": 0,
+            "arrest": 0.039396435303832834
+          },
+          "minDistance": 0.31576133092026076
+        },
+        {
+          "spec": "dropSmall:1.25",
+          "first": {
+            "foot": 360,
+            "water": 360,
+            "sweet": 360,
+            "arrest": 360
+          },
+          "closestMS": 360,
+          "totals": {
+            "waterNL": 0,
+            "foodNL": 0,
+            "draw": 0
+          },
+          "peak": {
+            "mn9": 0,
+            "mn4": 0,
+            "labR": 0,
+            "labL": 0,
+            "hinge": 0,
+            "arrest": 0.02254326510829108
+          },
+          "minDistance": 0.3174454369276592
+        },
+        {
+          "spec": "dropTaste:1.25",
+          "first": {
+            "arrest": 20,
+            "foot": 240,
+            "water": 240,
+            "mn9": 320,
+            "hinge": 320
+          },
+          "closestMS": 400,
+          "totals": {
+            "waterNL": 0,
+            "foodNL": 0,
+            "draw": 0
+          },
+          "peak": {
+            "mn9": 0.13931448120076823,
+            "mn4": 0.14046585199829387,
+            "labR": 0.04163890118432106,
+            "labL": 0.08421618150647708,
+            "hinge": 0.03449218492014724,
+            "arrest": 0.020291883786687465
+          },
+          "minDistance": 0.24032220074032296
+        }
+      ]
+    },
+    "liveTC": {
+      "method": "Same broad input closure as isnAdd1. Mean LIF stationary rate for the new intermediates and six recipient classes using the auditory conductance convention (Test) or linear current (current), and with the fast ISN prediction silenced (noAch).",
+      "runs": [
+        {
+          "spec": "dropHalf:1.2:Test,current",
+          "first": {
+            "foot": 210,
+            "water": 210,
+            "sweet": 210,
+            "arrest": 210
+          },
+          "closestMS": 360,
+          "totals": {
+            "waterNL": 0,
+            "foodNL": 0,
+            "draw": 0
+          },
+          "peak": {
+            "mn9": 0,
+            "mn4": 0,
+            "labR": 0,
+            "labL": 0,
+            "hinge": 0,
+            "arrest": 0.044495056634625746
+          },
+          "minDistance": 0.29839960414067396
+        },
+        {
+          "spec": "dropHalf:1.2:Test,current,noAch",
+          "first": {
+            "arrest": 20,
+            "foot": 210,
+            "water": 210,
+            "sweet": 210
+          },
+          "closestMS": 360,
+          "totals": {
+            "waterNL": 0,
+            "foodNL": 0,
+            "draw": 0
+          },
+          "peak": {
+            "mn9": 0,
+            "mn4": 0,
+            "labR": 0,
+            "labL": 0,
+            "hinge": 0,
+            "arrest": 0.04204602526299915
+          },
+          "minDistance": 0.3075045555527223
+        },
+        {
+          "spec": "dropHalf:1.2:Test",
+          "first": {
+            "foot": 210,
+            "water": 210,
+            "sweet": 210,
+            "arrest": 210
+          },
+          "closestMS": 360,
+          "totals": {
+            "waterNL": 0,
+            "foodNL": 0,
+            "draw": 0
+          },
+          "peak": {
+            "mn9": 0,
+            "mn4": 0,
+            "labR": 0,
+            "labL": 0,
+            "hinge": 0,
+            "arrest": 0.04230578820941814
+          },
+          "minDistance": 0.30809937438724005
+        },
+        {
+          "spec": "dropFruit:1.2:Test,current",
+          "first": {
+            "foot": 190,
+            "water": 190,
+            "sweet": 190,
+            "arrest": 190,
+            "mn9": 240,
+            "hinge": 250,
+            "lip": 260,
+            "draw": 280,
+            "foodNL": 380
+          },
+          "closestMS": 1200,
+          "totals": {
+            "waterNL": 0,
+            "foodNL": 4.213794556975986,
+            "draw": 4.44963612152689
+          },
+          "peak": {
+            "mn9": 0.9660772290077443,
+            "mn4": 0.969598606127964,
+            "labR": 0.42240783211655697,
+            "labL": 0.3263486950409931,
+            "hinge": 0.9088933223219632,
+            "arrest": 0.9287502940269455
+          },
+          "minDistance": 0.8962722957970725
+        },
+        {
+          "spec": "dropSip:1.2:Test,current",
+          "first": {
+            "arrest": 20,
+            "foot": 210,
+            "water": 210,
+            "mn9": 240,
+            "hinge": 250,
+            "lip": 300,
+            "draw": 340,
+            "waterNL": 490
+          },
+          "closestMS": 1200,
+          "totals": {
+            "waterNL": 2.501996227848299,
+            "foodNL": 0,
+            "draw": 3.4234889867765794
+          },
+          "peak": {
+            "mn9": 0.9728640887122422,
+            "mn4": 0.8444263248704398,
+            "labR": 0.6990918102595721,
+            "labL": 0.555477516303722,
+            "hinge": 0.8714378374026471,
+            "arrest": 0.5106874448591437
+          },
+          "minDistance": 0.47968523480717074
+        },
+        {
+          "spec": "dropTaste:1.2:Test,current",
+          "first": {
+            "arrest": 20,
+            "foot": 240,
+            "water": 240,
+            "mn9": 310,
+            "hinge": 320
+          },
+          "closestMS": 400,
+          "totals": {
+            "waterNL": 0,
+            "foodNL": 0,
+            "draw": 0
+          },
+          "peak": {
+            "mn9": 0.316678238015921,
+            "mn4": 0.30615723211033175,
+            "labR": 0.15789817790535818,
+            "labL": 0.13489945989025315,
+            "hinge": 0.1587607668252447,
+            "arrest": 0.022612504068041387
+          },
+          "minDistance": 0.23933220234566782
+        }
+      ]
+    },
+    "liveSub": {
+      "method": "Broad intermediates. Return projections limited to direct recipient types with >=20 ISN contacts on either side (strong), each recipient with >=20 (direct), or those with more than half its local contacts from ISN (major). Exploratory input normalization counted some inactive non-core contacts. original here is NOT a matched baseline. No result from this diagnostic is used for acceptance.",
+      "runs": [
+        {
+          "spec": "dropHalf:1.5::strong",
+          "first": {
+            "arrest": 20,
+            "foot": 210,
+            "water": 210,
+            "sweet": 210,
+            "mn9": 240,
+            "hinge": 240,
+            "lip": 270,
+            "draw": 270,
+            "foodNL": 360
+          },
+          "closestMS": 1500,
+          "totals": {
+            "waterNL": 0,
+            "foodNL": 6.169153303861708,
+            "draw": 6.301457583111181
+          },
+          "peak": {
+            "mn9": 0.9657932972692173,
+            "mn4": 0.9692678666104049,
+            "labR": 0.4404510272390761,
+            "labL": 0.32605686239412673,
+            "hinge": 0.9085865811353785,
+            "arrest": 0.82189489922574
+          },
+          "minDistance": 0.8381874343516905
+        },
+        {
+          "spec": "dropHalf:1.5::major",
+          "first": {
+            "arrest": 10,
+            "mn9": 50,
+            "hinge": 60,
+            "foot": 690,
+            "water": 690,
+            "sweet": 690
+          },
+          "closestMS": 1500,
+          "totals": {
+            "waterNL": 0,
+            "foodNL": 0,
+            "draw": 0
+          },
+          "peak": {
+            "mn9": 0.9601732333368076,
+            "mn4": 0.9507177929695954,
+            "labR": 0.49394519698730316,
+            "labL": 0.3239141820011571,
+            "hinge": 0.8994959232863948,
+            "arrest": 0.8224646256773864
+          },
+          "minDistance": 1.0154704108520356
+        },
+        {
+          "spec": "dropHalf:1.5::direct",
+          "first": {
+            "arrest": 20,
+            "foot": 210,
+            "water": 210,
+            "sweet": 210,
+            "mn9": 240,
+            "hinge": 240,
+            "lip": 270,
+            "draw": 270,
+            "foodNL": 370
+          },
+          "closestMS": 1500,
+          "totals": {
+            "waterNL": 0,
+            "foodNL": 6.173144467509842,
+            "draw": 6.309510076067748
+          },
+          "peak": {
+            "mn9": 0.9656157561479499,
+            "mn4": 0.9690387086918155,
+            "labR": 0.4461817132421333,
+            "labL": 0.3259335355984759,
+            "hinge": 0.9083737682212988,
+            "arrest": 0.8189105289542493
+          },
+          "minDistance": 0.8413354449006484
+        },
+        {
+          "spec": "dropHalf:1.5::original",
+          "first": {
+            "arrest": 20,
+            "foot": 350,
+            "water": 350,
+            "sweet": 350,
+            "mn9": 390,
+            "hinge": 390
+          },
+          "closestMS": 1500,
+          "totals": {
+            "waterNL": 0,
+            "foodNL": 0,
+            "draw": 0
+          },
+          "peak": {
+            "mn9": 0.39396502504451303,
+            "mn4": 0.2639521705348373,
+            "labR": 0.23169955855235377,
+            "labL": 0.047839686242365474,
+            "hinge": 0.17425939066564047,
+            "arrest": 0.591164119890127
+          },
+          "minDistance": 1.0735608929312699
+        },
+        {
+          "spec": "dropFruit:1.5::major",
+          "first": {
+            "arrest": 10,
+            "mn9": 50,
+            "hinge": 60,
+            "foot": 680,
+            "water": 680,
+            "sweet": 680
+          },
+          "closestMS": 1500,
+          "totals": {
+            "waterNL": 0,
+            "foodNL": 0,
+            "draw": 0
+          },
+          "peak": {
+            "mn9": 0.960172192972973,
+            "mn4": 0.9507163913813066,
+            "labR": 0.4959875064433794,
+            "labL": 0.3239138769646033,
+            "hinge": 0.8994946521802556,
+            "arrest": 0.8224758357005644
+          },
+          "minDistance": 1.5172151865654366
+        },
+        {
+          "spec": "dropSip:1.5::major",
+          "first": {
+            "arrest": 20,
+            "foot": 210,
+            "water": 210,
+            "mn9": 240,
+            "hinge": 250,
+            "lip": 300,
+            "draw": 350,
+            "waterNL": 500
+          },
+          "closestMS": 1500,
+          "totals": {
+            "waterNL": 3.5256210822092955,
+            "foodNL": 0,
+            "draw": 4.662458901915567
+          },
+          "peak": {
+            "mn9": 0.9769255309072421,
+            "mn4": 0.8502160317458556,
+            "labR": 0.7375188137095535,
+            "labL": 0.6248545730830458,
+            "hinge": 0.874471807835089,
+            "arrest": 0.5458480085815547
+          },
+          "minDistance": 0.47831925316835044
+        },
+        {
+          "spec": "dropFruit:1.5::strong",
+          "first": {
+            "arrest": 20,
+            "foot": 190,
+            "water": 190,
+            "sweet": 190,
+            "mn9": 220,
+            "hinge": 220,
+            "lip": 240,
+            "draw": 240,
+            "foodNL": 340
+          },
+          "closestMS": 1500,
+          "totals": {
+            "waterNL": 0,
+            "foodNL": 6.219048758159211,
+            "draw": 6.32155771189491
+          },
+          "peak": {
+            "mn9": 0.9658357836715306,
+            "mn4": 0.9693105066871306,
+            "labR": 0.4409095337846886,
+            "labL": 0.326087782852413,
+            "hinge": 0.9086352094307086,
+            "arrest": 0.9030632245104582
+          },
+          "minDistance": 1.051804068369574
+        },
+        {
+          "spec": "dropSip:1.5::strong",
+          "first": {
+            "arrest": 20,
+            "foot": 210,
+            "water": 210,
+            "mn9": 240,
+            "hinge": 250,
+            "lip": 300,
+            "draw": 350,
+            "waterNL": 490
+          },
+          "closestMS": 1500,
+          "totals": {
+            "waterNL": 3.621612614773555,
+            "foodNL": 0,
+            "draw": 4.70086859304264
+          },
+          "peak": {
+            "mn9": 0.9855759776477411,
+            "mn4": 0.9008116093850738,
+            "labR": 0.7556436089356825,
+            "labL": 0.6330441886845125,
+            "hinge": 0.9097471418425906,
+            "arrest": 0.6489674533277283
+          },
+          "minDistance": 0.47831925374334866
+        }
+      ]
+    },
+    "liveT111": {
+      "method": "Narrow receipt and relay selection. Pre-commit discovery trials on the 111-cell addition, matching nodes and edges later frozen at 2cddcbf. Retained for comparison only.",
+      "runs": [
+        {
+          "spec": "dropHalf:1.5",
+          "first": {
+            "arrest": 20,
+            "foot": 210,
+            "water": 210,
+            "sweet": 210,
+            "mn9": 240,
+            "hinge": 240,
+            "lip": 270,
+            "draw": 270,
+            "foodNL": 370
+          },
+          "closestMS": 1500,
+          "totals": {
+            "waterNL": 0,
+            "foodNL": 6.164783349664582,
+            "draw": 6.309167744504651
+          },
+          "peak": {
+            "mn9": 0.9656438485281076,
+            "mn4": 0.9689469561277897,
+            "labR": 0.4417277308508231,
+            "labL": 0.3260058106734582,
+            "hinge": 0.9083819212486837,
+            "arrest": 0.815253068237269
+          },
+          "minDistance": 0.8325843629370971
+        },
+        {
+          "spec": "dropFruit:1.5",
+          "first": {
+            "arrest": 20,
+            "foot": 190,
+            "water": 190,
+            "sweet": 190,
+            "mn9": 220,
+            "hinge": 220,
+            "lip": 250,
+            "draw": 250,
+            "foodNL": 340
+          },
+          "closestMS": 1500,
+          "totals": {
+            "waterNL": 0,
+            "foodNL": 6.223699847629984,
+            "draw": 6.312256192922261
+          },
+          "peak": {
+            "mn9": 0.9657958011710792,
+            "mn4": 0.9690551530401863,
+            "labR": 0.44203854871216386,
+            "labL": 0.32607712497316355,
+            "hinge": 0.908546549026481,
+            "arrest": 0.9039860830912693
+          },
+          "minDistance": 1.0704568014025564
+        },
+        {
+          "spec": "dropSip:1.5",
+          "first": {
+            "arrest": 20,
+            "foot": 210,
+            "water": 210,
+            "mn9": 250,
+            "hinge": 250,
+            "lip": 300,
+            "draw": 360,
+            "waterNL": 510
+          },
+          "closestMS": 1500,
+          "totals": {
+            "waterNL": 3.5180036258166307,
+            "foodNL": 0,
+            "draw": 4.40426777907672
+          },
+          "peak": {
+            "mn9": 0.9755972034065465,
+            "mn4": 0.8426584637603904,
+            "labR": 0.7306052206962136,
+            "labL": 0.6113363759223396,
+            "hinge": 0.8709568463711963,
+            "arrest": 0.5343988619969751
+          },
+          "minDistance": 0.4680962201078639
+        },
+        {
+          "spec": "dropHalf:1.5:oralAfferents",
+          "first": {
+            "arrest": 20,
+            "foot": 210,
+            "water": 210,
+            "sweet": 210,
+            "mn9": 240,
+            "hinge": 240,
+            "lip": 270,
+            "draw": 270,
+            "foodNL": 360
+          },
+          "closestMS": 1500,
+          "totals": {
+            "waterNL": 0,
+            "foodNL": 6.1778701596749475,
+            "draw": 6.303134393633147
+          },
+          "peak": {
+            "mn9": 0.9657734184623086,
+            "mn4": 0.9684139647527692,
+            "labR": 0.43516171973663215,
+            "labL": 0.3260842315799956,
+            "hinge": 0.9083969964379162,
+            "arrest": 0.8604995182745645
+          },
+          "minDistance": 1.039598440720567
+        },
+        {
+          "spec": "dropHalf:1.5:ISN",
+          "first": {
+            "arrest": 20,
+            "foot": 210,
+            "water": 210,
+            "sweet": 210,
+            "mn9": 240,
+            "hinge": 240,
+            "lip": 270,
+            "draw": 270,
+            "foodNL": 370
+          },
+          "closestMS": 1500,
+          "totals": {
+            "waterNL": 0,
+            "foodNL": 6.125786305450184,
+            "draw": 6.313677178587662
+          },
+          "peak": {
+            "mn9": 0.9657297576341602,
+            "mn4": 0.9691881691498908,
+            "labR": 0.4392056625117575,
+            "labL": 0.3260322977998935,
+            "hinge": 0.9085054094582933,
+            "arrest": 0.811720518810432
+          },
+          "minDistance": 0.8524677261896935
+        },
+        {
+          "spec": "dropHalf:1.5:GNG096",
+          "first": {
+            "arrest": 20,
+            "foot": 210,
+            "water": 210,
+            "sweet": 210,
+            "mn9": 240,
+            "hinge": 240,
+            "lip": 270,
+            "draw": 270,
+            "foodNL": 370
+          },
+          "closestMS": 1500,
+          "totals": {
+            "waterNL": 0,
+            "foodNL": 6.164783349664582,
+            "draw": 6.309167744504651
+          },
+          "peak": {
+            "mn9": 0.9656438485281076,
+            "mn4": 0.9689469561277897,
+            "labR": 0.4417277308508231,
+            "labL": 0.3260058106734582,
+            "hinge": 0.9083819212486837,
+            "arrest": 0.815253068237269
+          },
+          "minDistance": 0.8325843629370971
+        },
+        {
+          "spec": "dropHalf:1.5:GNG353",
+          "first": {
+            "arrest": 30,
+            "foot": 210,
+            "water": 210,
+            "sweet": 210
+          },
+          "closestMS": 350,
+          "totals": {
+            "waterNL": 0,
+            "foodNL": 0,
+            "draw": 0
+          },
+          "peak": {
+            "mn9": 0,
+            "mn4": 0,
+            "labR": 0,
+            "labL": 0,
+            "hinge": 0,
+            "arrest": 0.03413064713885789
+          },
+          "minDistance": 0.3311091189349282
+        },
+        {
+          "spec": "dropSmall:1.5",
+          "first": {
+            "arrest": 20,
+            "foot": 280,
+            "water": 280,
+            "sweet": 280,
+            "mn9": 310,
+            "hinge": 320
+          },
+          "closestMS": 360,
+          "totals": {
+            "waterNL": 0,
+            "foodNL": 0,
+            "draw": 0
+          },
+          "peak": {
+            "mn9": 0.1684854481220766,
+            "mn4": 0.15427506363999888,
+            "labR": 0.07305692415397988,
+            "labL": 0.06327294735438352,
+            "hinge": 0.04562089199580743,
+            "arrest": 0.13257769428237107
+          },
+          "minDistance": 0.31154804846271633
+        },
+        {
+          "spec": "dropTaste:1.5",
+          "first": {
+            "arrest": 20,
+            "foot": 240,
+            "water": 240,
+            "mn9": 410,
+            "hinge": 420
+          },
+          "closestMS": 400,
+          "totals": {
+            "waterNL": 0,
+            "foodNL": 0,
+            "draw": 0
+          },
+          "peak": {
+            "mn9": 0.012986264613802697,
+            "mn4": 0.014421446346412216,
+            "labR": 0,
+            "labL": 0.02051191924743983,
+            "hinge": 0.0003370295941015067,
+            "arrest": 0.01840268842584837
+          },
+          "minDistance": 0.24487779006920538
+        }
+      ]
+    }
+  },
+  "broadEdgesHash": "c7e810afcd60348d97408732b4ffc76e143e648356a9588f0105ab4fee9dcb04"
+}
