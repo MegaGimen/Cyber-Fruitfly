@@ -188,6 +188,7 @@ function decide(w, a) {
   // Habitat rays classify nearby bodies as walls. Here the retina already
   // receives body silhouettes, looming and contact on separate channels.
   a.mouthSource = sense(w.staticField, a, w.env, dt)
+  if (a.digest.cavity) s.bolus = a.digest.volume / (a.digest.cavity.chamberNL / mealNL)
   if (a.jaw) a.mouthSource = a.jaw.sample(w, a, s)
   s.panorama = verticalImage(0, a.panorama, (2 * PI * a.z) / (14 * w.cfg.stripes))
   social(w, a, s)
@@ -288,6 +289,9 @@ function decide(w, a) {
   a.thorax.activate(a, a.drive, dt, cut)
 }
 export class Community extends Habitat {
+  transferLiquid(a, supply) {
+    return ingest(a, supply)
+  }
   constructor({
     flies = [],
     food = [],
@@ -447,7 +451,7 @@ export class Community extends Habitat {
           const q = this.checkInlet ? a.jaw.inlet(this, a, a.mouthSource) : a.mouthSource
           if (q && a.stimulus.lipTouch[0] + a.stimulus.lipTouch[1] === 0) throw Error('dry transfer')
           const available = q?.amount
-          ingest(a, q)
+          this.transferLiquid(a, q)
           if (q && available > q.amount) {
             const j = this.food.indexOf(q)
             if (j === -1 || (a.thorax && ms !== 10)) throw Error('invalid contact interval @ ' + this.t)

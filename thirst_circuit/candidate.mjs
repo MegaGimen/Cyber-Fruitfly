@@ -1,3 +1,4 @@
+import { attachCavity, pumpLiquid } from './cibarium.mjs'
 import { bindSulfakinin, stepSulfakinin, validateSulfakinin, peptideDots } from './sulfakinin.mjs'
 import { addRestraint, registerRestraint, restraintBase, restraintEnd, dsogTone, extensionInput, compressionInput, publishRestraint, sampleOralOrgan } from './restraint.mjs'
 import { registerRecipients, recipientDrive } from './recipient_loads.mjs'
@@ -1535,6 +1536,7 @@ export function installFlyHooks(w, a) {
   attachMaintenance(a,unified)
   attachCourt(a)
   bindSulfakinin(a)
+  attachCavity(w,a)
   bindLaunch(a)
   bindStance(a)
   bindEngagement(a)
@@ -2005,6 +2007,9 @@ function attachCandidate(w, a, opts) {
 }
 
 export class CandidateRoom extends IntegratedRoom {
+  transferLiquid(a, supply) {
+    return pumpLiquid(this,a,supply)
+  }
   constructor(cfg, options = {}) {
     super(cfg)
     // Preserve explicit cfg.food sweetness/molarity (both raw prepare() specs and

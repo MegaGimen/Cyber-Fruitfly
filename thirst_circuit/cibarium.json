@@ -1,0 +1,79 @@
+{
+  "reference": "460506733bd8c618bcafe02d8b63b1465d1bd7d3d6f195fb3bea2e5b554c481d",
+  "record": "8f44aa10d651832873db342c0535b31be33032fbd826532f5044e5435e7fbfbe",
+  "temperature": 24,
+  "extension": 0.889991607875,
+  "aperture": 0.541121485378,
+  "prior": {
+    "scale": 1,
+    "hz": 5.23012552301,
+    "stroke": 0.367053197997,
+    "trough": 0.324327583484,
+    "fillMS": 123.2,
+    "closureMS": 68,
+    "drainingMS": 68,
+    "cycles": 15
+  },
+  "fitted": {
+    "scale": 3.42594528198,
+    "hz": 6.47132841992,
+    "stroke": 0.844179680668,
+    "trough": 0,
+    "fillMS": 96.6666666667,
+    "closureMS": 57.8611111111,
+    "drainingMS": 41.8888888889,
+    "cycles": 18,
+    "effectiveNL": 1.76660196155,
+    "predictedRate": 9.65088284589
+  },
+  "bounds": [
+    {
+      "scale": 3.14866733551,
+      "hz": 6.2893081761,
+      "stroke": 0.828248812207,
+      "trough": 0,
+      "fillMS": 100.277777778,
+      "closureMS": 58.7222222222,
+      "drainingMS": 45.4166666667,
+      "cycles": 18,
+      "effectiveNL": 1.71683351302,
+      "predictedRate": 8.94317810012
+    },
+    {
+      "scale": 3.14866733551,
+      "hz": 6.2893081761,
+      "stroke": 0.828248812207,
+      "trough": 0,
+      "fillMS": 100.277777778,
+      "closureMS": 58.7222222222,
+      "drainingMS": 45.4166666667,
+      "cycles": 18,
+      "effectiveNL": 1.88432946551,
+      "predictedRate": 9.81568328062
+    },
+    {
+      "scale": 3.68888187408,
+      "hz": 6.66549728118,
+      "stroke": 0.855400626103,
+      "trough": 0,
+      "fillMS": 93.0263157895,
+      "closureMS": 57,
+      "drainingMS": 39.5,
+      "cycles": 19,
+      "effectiveNL": 1.66233841141,
+      "predictedRate": 9.47810596052
+    },
+    {
+      "scale": 3.68888187408,
+      "hz": 6.66549728118,
+      "stroke": 0.855400626103,
+      "trough": 0,
+      "fillMS": 93.0263157895,
+      "closureMS": 57,
+      "drainingMS": 39.5,
+      "cycles": 19,
+      "effectiveNL": 1.82451776862,
+      "predictedRate": 10.402799225
+    }
+  ]
+}

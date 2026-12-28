@@ -1,0 +1,113 @@
+{
+  "article": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11616994/",
+  "figures": [
+    [
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC11616994.1/elife-88614-fig1.jpg",
+      "8bb10262be3d8c9e25ad1a7fa5e3bb5eac4a50d7095a8a5b0dd05e8cf0bb6124"
+    ],
+    [
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC11616994.1/elife-88614-fig1-figsupp1.jpg",
+      "eb08a746ac06de904ed12e5e6f3c3879c8b25f434c12eda3fd0762e59a09e1ea"
+    ]
+  ],
+  "scope": "w1118 controls, 60 fps. Values read from bar heights, not individual data. The reading range is +/- 4 pixels, not a biological error bar.",
+  "main": {
+    "frequencyHz": {
+      "columns": [
+        101,
+        125
+      ],
+      "axis": [
+        [
+          381,
+          0
+        ],
+        [
+          208,
+          8
+        ]
+      ],
+      "top": 241,
+      "estimate": 6.473988439306358,
+      "readingRange": 0.18497109826589594
+    },
+    "intakeNLs": {
+      "columns": [
+        326,
+        351
+      ],
+      "axis": [
+        [
+          384,
+          0
+        ],
+        [
+          211,
+          20
+        ]
+      ],
+      "top": 298,
+      "estimate": 9.942196531791907,
+      "readingRange": 0.4624277456647399
+    },
+    "strokeNL": {
+      "columns": [
+        552,
+        579
+      ],
+      "axis": [
+        [
+          385,
+          0
+        ],
+        [
+          212,
+          3
+        ]
+      ],
+      "top": 299,
+      "estimate": 1.491329479768786,
+      "readingRange": 0.06936416184971098
+    }
+  },
+  "supplement": {
+    "fillMS": {
+      "columns": [
+        105,
+        127
+      ],
+      "axis": [
+        [
+          199,
+          60
+        ],
+        [
+          26,
+          140
+        ]
+      ],
+      "top": 131,
+      "estimate": 91.44508670520231,
+      "readingRange": 1.8497109826589595
+    },
+    "emptyMS": {
+      "columns": [
+        505,
+        527
+      ],
+      "axis": [
+        [
+          198,
+          0
+        ],
+        [
+          25,
+          300
+        ]
+      ],
+      "top": 166,
+      "estimate": 55.49132947976879,
+      "readingRange": 6.936416184971098
+    }
+  }
+}

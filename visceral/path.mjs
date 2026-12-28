@@ -96,7 +96,7 @@ export class Aqueous extends Pharynx {
     this.digest = digest
   }
   sample(cut) {
-    return this.signal(this.digest.pureNL / (mealNL * pumpVolume), cut)
+    return this.signal(this.digest.pureNL / (this.digest.cavity?.chamberNL ?? mealNL * pumpVolume), cut)
   }
 }
 export function innervate(a, glu = 0) {
