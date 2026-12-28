@@ -1,26 +1,34 @@
 // Founder encounter and sensory controls. A high firing rate, abdominal curl
 // or sound alone cannot establish simultaneous physical engagement.
-import '../unified/native_node.mjs'
-import { prepare } from '../integrated/room_catalog.mjs'
-import { CandidateRoom } from '../thirst_circuit/candidate.mjs'
-import net from '../thirst_circuit/court_inputs.json' with { type: 'json' }
-import { mean, clip } from '../motor/connect.mjs'
+import { resolve } from 'node:path'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+import { monitor } from './social_current.mjs'
 import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
-import { writeFileSync, renameSync } from 'node:fs'
+import { writeFileSync, renameSync, readFileSync, existsSync } from 'node:fs'
 import assert from 'node:assert/strict'
 const args = process.argv.slice(2)
 const arg = (k, v) => (args.includes(k) ? args[args.indexOf(k) + 1] : v)
 const out = arg('--out'),
   mode = arg('--mode', 'founder')
 assert.ok(out && ['founder', 'context', 'extended'].includes(mode))
-const git = (...cmd) => execFileSync('git', cmd, { encoding: 'utf8' }).trim()
+const repo = resolve(arg('--source', fileURLToPath(new URL('../', import.meta.url))))
+const load = (name) => import(pathToFileURL(resolve(repo, name)))
+await load('unified/native_node.mjs')
+const { prepare } = await load('integrated/room_catalog.mjs')
+const { CandidateRoom } = await load('thirst_circuit/candidate.mjs')
+const net = JSON.parse(readFileSync(resolve(repo, 'thirst_circuit/court_inputs.json')))
+const { mean, clip } = await load('motor/connect.mjs')
+const git = (...cmd) => execFileSync('git', ['-C', repo, ...cmd], { encoding: 'utf8' }).trim()
+if (args.includes('--source')) assert.ok(!existsSync(out), 'Use a fresh report path')
 const names =
   'ms separation axis offset alignment height gap foreContact priorContact pC1 pc16a pc16b PIP AN motorCurrent vm spikes rate arm jaw abdomen forceL forceR lick curl clasp supportMale supportFemale emitted received vpoEN vpoDN opening locked transfer food water'.split(
     ' ',
   )
 const report = {
   gitHead: git('rev-parse', 'HEAD'),
+  harness: createHash('sha256').update(readFileSync(new URL(import.meta.url)))
+    .update(readFileSync(new URL('./social_current.mjs', import.meta.url))).digest('hex'),
   gitDirty: !!git('status', '--porcelain', '--', 'audit', 'unified', 'thirst_circuit', 'reproduction'),
   mode,
   scope:
@@ -78,9 +86,12 @@ function run(key, { scene = 'orchard', ticks = 250, cut = {} }) {
   const event = (k, t, values) => {
     res.events[k] ??= { ms: t, row: values }
   }
+  const watch = c.front ? monitor(repo, w, m, f, res) : null
   let previous = 0
   for (let j = 0; j < ticks; j++) {
+    watch?.before()
     w.step()
+    watch?.after()
     const gap = f ? Math.hypot(m.x - f.x, m.y - f.y, m.z - f.z) : 0
     const pulses = z.events[0] + z.events[1]
     const row = [
@@ -186,6 +197,7 @@ function run(key, { scene = 'orchard', ticks = 250, cut = {} }) {
       ]),
     )
   }
+  watch?.finish()
   res.interneuronsWithSpikes = extra.spikes.total.reduce((s, m) => s + +(m > 0), 0)
   res.activeCells = extra.membrane.reduce((s, m) => s + +(m > 0), 0)
   res.digest = {
@@ -232,7 +244,8 @@ const arms =
           noSmell: { cut: { smell: true } },
           noPC: { cut: { P1: true } },
         }
-      : { long: { ticks: Number(arg('--ticks', '1500')) } }
+      : { long: { ticks: Number(arg('--ticks', '1500')), scene: arg('--scene', 'orchard'),
+          cut: Object.fromEntries(arg('--cuts', '').split(',').filter(Boolean).map(k => [k, true])) } }
 for (const [k, cfg] of Object.entries(arms)) {
   report.arms[k] = run(k, cfg)
   save()
@@ -262,6 +275,7 @@ report.phenotype = {
   engaged: rows.some((t) => t.lockedMS > 0),
   transferred: rows.some((t) => t.peak.transfer > 0),
 }
+assert.equal(git('rev-parse', 'HEAD'), report.gitHead)
 report.complete = true
 report.allPassed = [...Object.values(report.checks), ...Object.values(report.phenotype)].every(Boolean)
 save()
