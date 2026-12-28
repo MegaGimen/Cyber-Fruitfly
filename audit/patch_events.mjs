@@ -165,7 +165,16 @@ export function patchObserver(w, a, patchIndex) {
       outcome,
       patchIndex,
       pureIndices: pure,
-      dishes,
+      // Last interval may be truncated by the observation window. A bout
+      // shorter than 25 s at the boundary is not evidence of a departure.
+      censoredFootOnlyDishes: dishes.filter((d) => spans[d.index].feet > 0).map((d) => d.index),
+      censoredContactNoDrawDishes: dishes.filter((d) => spans[d.index].noDraw > 0).map((d) => d.index),
+      dishes: dishes.map((d, i) => ({
+        ...d,
+        finalFootOnlyTicks: spans[i].feet,
+        finalContactNoDrawTicks: spans[i].noDraw,
+        finalNearTicks: spans[i].near,
+      })),
       unattributedFoodNL: unknownNL[0],
       unattributedPureNL: unknownNL[1],
     }

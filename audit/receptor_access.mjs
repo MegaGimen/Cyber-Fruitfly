@@ -109,6 +109,8 @@ report.gates = {
   observed25: seconds >= 25,
   noFootOnly: check.prolongedFootOnlyDishes.length === 0,
   noContactOnly: check.prolongedContactNoDrawDishes.length === 0,
+  // Keep the 25 s criteria separate. Right-censored trials stay unresolved.
+  footOnlyClosed: check.censoredFootOnlyDishes.length === 0,
   oldLeft: !check.prolongedDwell,
   pureWater: check.waterNL > 0,
 }
