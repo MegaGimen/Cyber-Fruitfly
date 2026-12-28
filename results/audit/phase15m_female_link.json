@@ -1,0 +1,127 @@
+{
+  "gitHead": "ce155aff82a9f98916d656ff175c162a99523c02",
+  "gitDirty": false,
+  "excluded": 193,
+  "edges": 113,
+  "contacts": 402,
+  "sources": [
+    [
+      "720575941432567511",
+      "pC1a",
+      "left"
+    ],
+    [
+      "720575941437245216",
+      "pC1e",
+      "left"
+    ],
+    [
+      "720575941481788802",
+      "pC1d",
+      "right"
+    ],
+    [
+      "720575941488882384",
+      "pC1c",
+      "right"
+    ],
+    [
+      "720575941539298709",
+      "pC1c",
+      "left"
+    ],
+    [
+      "720575941555764307",
+      "pC1a",
+      "right"
+    ],
+    [
+      "720575941611385674",
+      "pC1e",
+      "right"
+    ],
+    [
+      "720575941612305325",
+      "pC1b",
+      "right"
+    ],
+    [
+      "720575941660473680",
+      "pC1b",
+      "left"
+    ],
+    [
+      "720575941704306650",
+      "pC1d",
+      "left"
+    ]
+  ],
+  "arms": {
+    "intact": {
+      "missing": 0,
+      "off": 0,
+      "pk": 0.9551493849153557,
+      "ipsi": 2.447075814427505,
+      "maxError": 4.0496122080679875e-13,
+      "body": "da8fd49f335334b73692c0f2a6e8e7418c1a758e3d9747e59a0783158d9e18fa",
+      "neural": "16e03954bc71da7b2c996b33079a52293ba693b74dec2df7d732453eabcab419"
+    },
+    "byClass": {
+      "missing": 0,
+      "off": 0,
+      "pk": 0.9551493849153557,
+      "ipsi": 2.447075814427505,
+      "maxError": 4.0496122080679875e-13,
+      "body": "da8fd49f335334b73692c0f2a6e8e7418c1a758e3d9747e59a0783158d9e18fa",
+      "neural": "16e03954bc71da7b2c996b33079a52293ba693b74dec2df7d732453eabcab419"
+    },
+    "byId": {
+      "missing": 0,
+      "off": 0,
+      "pk": 0.9551493849153557,
+      "ipsi": 2.447075814427505,
+      "maxError": 4.0496122080679875e-13,
+      "body": "da8fd49f335334b73692c0f2a6e8e7418c1a758e3d9747e59a0783158d9e18fa",
+      "neural": "16e03954bc71da7b2c996b33079a52293ba693b74dec2df7d732453eabcab419"
+    },
+    "noOutput": {
+      "missing": 0,
+      "off": 0,
+      "pk": 0.9551493849153557,
+      "ipsi": 0,
+      "maxError": 2.176470809134301e-13,
+      "body": "52f639e17db4bb95e35d6026b9debf542efd8c1184abd81a84e7b4126b123ee4",
+      "neural": "3fdd5816c35c68e949fb5c019743873843ace697ae500c4ff1b8285f833a9930"
+    },
+    "femalePC": {
+      "missing": 0,
+      "off": 0,
+      "pk": 0,
+      "ipsi": 0,
+      "maxError": 2.176470809134301e-13,
+      "body": "67d897895a8d08272dd355faa45ecab9ff7c0de9ec7b773e4c52a2c48e902e2b",
+      "neural": "1ef16879eb03ef423aa166c02ea33bdbd86139806c01c63a15ed68f603ecd032"
+    },
+    "restore": {
+      "missing": 0,
+      "off": 0,
+      "pk": 0.9551493849153557,
+      "ipsi": 2.447075814427505,
+      "maxError": 4.0496122080679875e-13,
+      "body": "da8fd49f335334b73692c0f2a6e8e7418c1a758e3d9747e59a0783158d9e18fa",
+      "neural": "16e03954bc71da7b2c996b33079a52293ba693b74dec2df7d732453eabcab419"
+    }
+  },
+  "scope": "Single females carrying the BANC reproductive circuit. Compare free response to omission of male addresses vs withdrawal of BANC inputs.",
+  "checks": {
+    "unique": true,
+    "projection": true,
+    "silentWithoutSource": true,
+    "allMasked": true,
+    "intactFemale": true,
+    "independent": true,
+    "downstream": true,
+    "exact": true
+  },
+  "allPassed": true
+}
