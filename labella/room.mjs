@@ -52,7 +52,10 @@ class MouthSurface {
     s.lipTouch.fill(0)
     s.waterLips.fill(0)
     s.sweet = 0
-    if (a.thirstCandidate?.circuit?.gustation) (s.sweetLips ??= new Float64Array(2)).fill(0)
+    if (a.thirstCandidate?.circuit?.gustation) {
+      ;(s.sweetLips ??= new Float64Array(2)).fill(0)
+      ;(s.sweetLipsMM ??= new Float64Array(2)).fill(0)
+    }
     this.last = null
     // Cheap broad phase. The reach bound follows from the sum of the
     // anatomical link lengths plus the radius of the distal mesh.
@@ -67,7 +70,10 @@ class MouthSurface {
       const f = w.food[hit[i]]
       s.lipTouch[i] = 1
       s.waterLips[i] = f.aqueous
-      if (s.sweetLips) s.sweetLips[i] = f.sweetness
+      if (s.sweetLips) {
+        s.sweetLips[i] = f.sweetness
+        s.sweetLipsMM[i] = f.sucroseMM
+      }
       s.sweet = max(s.sweet, f.sweetness)
       if (!f.dry) liquid = f
     }

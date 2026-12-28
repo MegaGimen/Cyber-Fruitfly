@@ -1,3 +1,4 @@
+import { terminal } from '../sap/terminal.mjs'
 // The same sensory surface sampled by the camera and both inlet checks.
 // Leg GRNs are indexed by their nerve of entry. A leg contact cannot
 // deposit liquid or create a labellar touch. The ppk28-equivalent
@@ -33,33 +34,55 @@ export function tasteState() {
     deflection: 0,
   }
 }
-export function transduce(q, s, cut, gate, dt) {
+// Arntsen et al., control peaks and matched InR-DN condition. Curves
+// are terminal Ca responses; the interpolation in internal state is a
+// model, not a conversion from fluorescence to absolute spike counts.
+const sat = terminal('4B-F-starved', 1000)
+function response(mm, mod, inrDeficient) {
+  const fed = terminal('4A-F-fed', mm, inrDeficient)
+  const starved = terminal(inrDeficient ? 'S6B-F-starved' : '4B-F-starved', mm, inrDeficient)
+  const f = inrDeficient ? fed : (fed + terminal('S6C-F-fed', mm)) * 0.5
+  const h = inrDeficient ? starved : (starved + terminal('S6B-F-starved', mm)) * 0.5
+  return (f + mod * (h - f)) / sat
+}
+export function transduce(q, s, cut, gate, dt, dopamine, insulin) {
   const alpha = -expm1(-dt / 3)
   for (let i = 0; i < 6; i++) {
-    const raw = cut.taste || cut.tarsus ? 0 : clip(s.tarsal?.[i] ?? 0)
+    // Ling et al. f5v, 100 mM sucrose, 200–700 ms: 91.8 Hz (T1),
+    // 49.5 Hz (T2). T3 borrows the T2 recording. Lower doses use the
+    // same linear interpolation used by the spiking reconstruction.
+    const raw = cut.taste || cut.tarsus ? 0 : clip(s.distalMM ? s.distalMM[i] / 100 : (s.tarsal?.[i] ?? 0))
     q.adapt[i] += alpha * (raw - q.adapt[i])
-    q.tarsal[i] = raw * (0.45 + 0.55 * exp(-2 * q.adapt[i]))
+    const firing = i < 2 ? 0.918 : 0.495
+    q.tarsal[i] = firing * raw * (0.45 + 0.55 * exp(-2 * q.adapt[i]))
   }
+  const mod = dopamine * (1 - insulin)
+  const peak = gate * response(1000, mod, cut.InR)
   for (let i = 0; i < 2; i++) {
     const probe = cut.tarsus || cut.waterFootProxy ? 0 : clip(s.waterPads?.[i] ?? s.waterFoot ?? 0)
     const lip = cut.labellar ? 0 : clip(s.waterLips?.[i] ?? 0)
     q.water[i] = cut.taste || cut.ppk28 ? 0 : max(lip, 0.9 * probe) * gate
-    q.sweet[i] = cut.taste || cut.labellar ? 0 : clip(s.sweetLips?.[i] ?? s.sweet ?? 0)
+    const level = cut.taste || cut.labellar ? 0 : clip(s.sweetLips?.[i] ?? s.sweet ?? 0)
+    const concentration = Math.min(1000, Math.max(0, s.sweetLipsMM?.[i] ?? 1000))
+    q.sweet[i] =
+      level *
+      (concentration === 1000 ? peak : concentration > 0 ? gate * response(concentration, mod, cut.InR) : 0)
   }
+  return peak
 }
-export function tasteCurrents(c, out, gain, cut, blocked, real) {
+export function tasteCurrents(c, out, cut, blocked, real) {
   const q = c.gustation
   for (const i of c.lgag2Idx) {
     const f = leg[i]
     const r = real ? q.tarsal[f] : 0.5 * (q.tarsal[f] + q.tarsal[f ^ 1])
-    out[i] = blocked(i) || cut.LgAG2 ? 0 : r * gain
+    out[i] = blocked(i) || cut.LgAG2 ? 0 : r
   }
   for (const i of c.lb3aIdx)
     out[i] = blocked(i) || cut.LB3a ? 0 : real ? q.water[side[i]] : 0.5 * (q.water[0] + q.water[1])
   for (const id of [c.lb3bIdx, c.lb3cIdx])
     for (const i of id) {
       const r = real ? q.sweet[side[i]] : 0.5 * (q.sweet[0] + q.sweet[1])
-      out[i] = blocked(i) || cut[nodes[i].type] ? 0 : r * gain
+      out[i] = blocked(i) || cut[nodes[i].type] ? 0 : r
     }
 }
 // Schwarz et al. unilateral MN2 induces ipsilateral haustellum movement.

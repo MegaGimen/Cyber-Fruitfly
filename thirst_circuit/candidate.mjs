@@ -860,23 +860,16 @@ export class UnifiedLocalCircuit {
     const insulin = cut.InR ? 0 : clip(h?.insulin ?? 0)
     const isnTarget = cut.ISN ? 0 : clip(0.1 + 0.9 * akh - 0.85 * thirsty)
     const stretch = s.native && !cut.Piezo ? 1 / (1 + exp(-(((s.crop ?? 0) * 150) / 374 - 0.36) * 18)) : 0
-    const alarm = clip(a?.brain?.alarm ?? 0)
-    const gatePhys = (1 - stretch) * (1 - 0.85 * alarm)
+    const gatePhys = 1 - stretch
 
     // 3. Oral gustatory inputs (zero duplicate water injection anywhere downstream!)
-    transduce(this.gustation, s, cut, gatePhys, dt)
+    const tyramine = clip(h?.tyramine ?? 0)
+    const dopamine = cut.DopEcR ? 0 : clip(s.dopamineGain ?? akh * (1 - tyramine))
+    const labellarGain = transduce(this.gustation, s, cut, gatePhys, dt, dopamine, insulin)
     for (let j=0; j<bluebellContacts.length; j++) {
       const [slot] = bluebellContacts[j]
       this.blueContact[j] = cut.touchIN ? 0 : (a?.brain?.legs?.touchCurrent?.[slot] ?? 0)
     }
-    // Presynaptic DopEcR facilitation of sweet GRNs (Marella 2012 Neuron; Inagaki 2012 Cell)
-    // paired with smooth InR modulation (Arntsen 2026 iScience). Strictly positive & smooth
-    // across all metabolic states — ZERO bitGate shortcut, ZERO hard-zeroing cliff.
-    const tyramine = clip(h?.tyramine ?? 0)
-    const dopGain = cut.DopEcR ? 0 : clip(s.dopamineGain ?? akh * (1 - tyramine))
-    const inrGain = cut.InR ? 1.0 : 1 / (1 + 2.0 * insulin)
-    const sweetMod = (0.15 + 0.85 * dopGain) * inrGain
-
     // 4. Two-timescale hygrosensory adaptation (Olsen & Wilson 2008; Das et al. 2011;
     //    Enjin 2016 Curr Biol; Knecht 2017 eLife) + AL lateral contrast normalization (Gaudry 2013).
     //    Purely a function of local antennal humidity history — zero dish/sugar/timer logic.
@@ -1003,7 +996,7 @@ export class UnifiedLocalCircuit {
     const propagate = (stateArr, nextArr, vp4In, vp5In, thermIn, lalIn, isMainState) => {
       // Removed artificial bitGate = max(0, 1 - 1.15 * bitVal) hard-zero shortcut.
       // BiT (PRW004) acts via its real PRW004 -> PRW075 / IPC -> insulin neuroendocrine circuit.
-      const sugarTerminalGain = clip(sweetMod * gatePhys)
+      const sugarTerminalGain = labellarGain
       nextArr.fill(0)
 
       // Sensory & upstream-relay cuts apply symmetrically to both `v` and common-mode reference `vMean`
@@ -1018,7 +1011,7 @@ export class UnifiedLocalCircuit {
           nextArr[i] = isBlocked(i) ? 0 : isnTarget
         }
       }
-      tasteCurrents(this, nextArr, sugarTerminalGain, cut, isBlocked, isMainState)
+      tasteCurrents(this, nextArr, cut, isBlocked, isMainState)
       for (const i of this.vp4Idx) {
         const sd = sideIdx(g.nodes[i])
         if (sd >= 0) nextArr[i] = isBlocked(i) ? 0 : vp4In[sd]
