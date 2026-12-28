@@ -1,3 +1,4 @@
+import { chargeOwner, returnTouch } from './oral_returns.mjs'
 import { addFrontal } from './frontal_vision.mjs'
 import powerMap from './wing_power.json' with {type:'json'}
 import {launchContact,wingContacts} from './wing_power.mjs'
@@ -155,6 +156,7 @@ export function launchStep(a, s, cut) {
   }
   if (!cut.orientationIN) for (const p of ff) if (!(p.sex && z)) p.add(src[p.src], u)
   addFrontal(z?.front, 'launch', u)
+  chargeOwner(core, u, 'launch', cut, blocked)
   for (const [, k] of data.touch) u[k] += q.contact[k]
   for (const [, k] of data.groom) u[k] += q.scrub[k]
   if (z?.display)
@@ -277,6 +279,11 @@ export function settleTouch(a) {
     const shared=a.brain.wings.saccade[j]
     d[i]+=shared-l.touchIN[i]
     l.touchIN[i]=shared
+  }
+  for (const [j, i] of returnTouch) {
+    const shared = a.thirstCandidate.circuit.v[i]
+    d[j] += shared - l.touchIN[j]
+    l.touchIN[j] = shared
   }
   const corrected = q.correction.fill(0)
   project['touchIN>walkDN'](d, corrected)

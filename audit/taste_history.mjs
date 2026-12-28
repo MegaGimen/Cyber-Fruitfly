@@ -39,6 +39,9 @@ const r = {
     'GNG250',
     'GNG115',
     'GNG582',
+    'GNG171',
+    'GNG552',
+    'GNG498',
     'GNG353',
     'GNG521',
     'DNge173',
@@ -190,8 +193,25 @@ const plan = {
   oldLeg: { cut: { legAdaptation: true } },
   reconnect: {},
 }
+if (g.returnRows) {
+  Object.assign(plan, {
+    noRecurrent: { cut: { noOralReturn: true } },
+    noGABA: { cut: { returnTransmitter: 2 } },
+    noACh: { cut: { returnTransmitter: 1 } },
+    noGlu: { cut: { returnTransmitter: 3 } },
+    noExternal: { cut: { externalTasteFeedback: true } },
+    noStrongFeedback: { cut: { GNG115: true, GNG582: true } },
+    noInitialWaterFeedback: { surface: 'water', ms: 1100, cut: { noOralReturn: true } },
+    waterReturnRestore: { surface: 'water', ms: 1100 },
+    finalRestore: {},
+  })
+}
 for (const [key, cond] of Object.entries(plan)) trial(key, cond)
 const v = r.trials
+if (g.returnRows) {
+  r.checks.waterRestore = v.water.digest === v.waterReturnRestore.digest
+  r.checks.finalRestore = v.history.digest === v.finalRestore.digest
+}
 r.checks.blank = v.dry.peak.MN9 === 0
 r.checks.restore = v.history.digest === v.reconnect.digest
 r.checks.aligned = abs(v.history.steady.rawFoot - v.aged.steady.rawFoot) < 1e-12

@@ -1,3 +1,4 @@
+import { addReciprocalRelays, registerReturns, newReturnSignals, sampleReturnInputs, returnedDrive, returnBase, returnEnd } from './oral_returns.mjs'
 import { bindRetina, unbindRetina } from './social_vision.mjs'
 import {bindHearing,unbindHearing} from './hearing.mjs'
 import {bindWingPower,unbindWingPower} from './wing_power.mjs'
@@ -313,11 +314,12 @@ function oralAfferents(core) {
 }
 
 export const UNIFIED_G = buildUnifiedGraph(
-  addTasteFeedback(addStateRelays(addHumidityInputs(addLegTaste(oralAfferents(circuit.unified))))),
+  addReciprocalRelays(addTasteFeedback(addStateRelays(addHumidityInputs(addLegTaste(oralAfferents(circuit.unified)))))),
 )
 UNIFIED_G.dendriticLoad = dendriticLoads(UNIFIED_G)
 includeStateLoads(UNIFIED_G)
 installFeedbackLoads(UNIFIED_G)
+registerReturns(UNIFIED_G)
 registerShunts(UNIFIED_G)
 
 // --- Exact 1-to-1 (bodyId, idx) maps for compass.json (62 shared cells) & sleep.json (71 shared cells) ---
@@ -543,6 +545,7 @@ export class UnifiedLocalCircuit {
     this.adaptHum = [NaN, NaN]      // fast peripheral receptor adaptation (tau = 4 s)
     this.adaptHumSlow = [NaN, NaN]  // slow AL/VP5 glomerular habituation (tau = 25 s)
     this.gustation = tasteState()
+    this.oralReturns = newReturnSignals(this.g.n)
     this.blueContact = new Float64Array(2)
     this.bluebell = 0
 
@@ -999,6 +1002,7 @@ export class UnifiedLocalCircuit {
     const alphaGng458On = 1 - exp(-dtSub / 0.005)
     const alphaGng458Off = 1 - exp(-dtSub / 0.120)
 
+    sampleReturnInputs(this, a, cut, cutBodySet)
     const isCutNode = (i, nd, isMainState) => {
       const t = nd.type
       // A physical lesion must not leave its membrane in the bilateral
@@ -1019,6 +1023,7 @@ export class UnifiedLocalCircuit {
       if (i >= humidityInputBase && i < stateRelayBase && cut.humidityInputs) return true
       if (i >= stateRelayBase && i < stateRelayEnd && cut.stateRelays) return true
       if (i >= tasteFeedbackBase && i < tasteFeedbackEnd && cut.tasteFeedbackCells) return true
+      if (i >= returnBase && i < returnEnd && (cut.reciprocalTaste || (cut.touchIN && g.tactileRelay[i]))) return true
       if ((NODE_MOD_MASK[i] & 2) && cut[t]) return true
       if ((NODE_MOD_MASK[i] & 1) && (cut[t] || (cut.tasteBranch && nd.mods.includes('tasteBranch')))) return true
       if (cut.MN9 && t === 'MN9') return true
@@ -1243,7 +1248,9 @@ export class UnifiedLocalCircuit {
             }
           }
         }
-        const synDrive = (denom ? (cur+(nav?.[i]??0)+(this.displayCurrent?.[i]??0)) / denom : 0) + (this.launchDrive?.[i]??0) + (this.aspDrive?.[i]??0)
+        const current = cur+(nav?.[i]??0)+(this.displayCurrent?.[i]??0)
+        const central = g.returnRows[i] ? returnedDrive(this,stateArr,i,current,denom,cut) : (denom ? current/denom : 0)
+        const synDrive = central + (this.launchDrive?.[i]??0) + (this.aspDrive?.[i]??0) + this.oralReturns.touch[i]
 
         // Converging real MaleCNS thermal drive (TRN -> PN -> bridge -> DNa02)
         let thermExtra = 0

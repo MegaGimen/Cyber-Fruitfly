@@ -1,3 +1,4 @@
+import { chargeOwner } from './oral_returns.mjs'
 import { updateFeedback } from './song_feedback.mjs'
 import { makeBank, integrateRelease, filterReleases } from './release_bank.mjs'
 // Terminal currents of the two aSP22 descending neurons. The three traces
@@ -100,11 +101,12 @@ function abdomen(e, z, cut, bodyIds, dt) {
   e.unit = mean(motor)
   e.curl = mix(e.curl, clip(e.unit / abdominalMax), 0.062, dt)
 }
-export function transmit(e, z, cut, bodyIds, dt = 0.01) {
+export function transmit(e, z, cut, bodyIds, dt = 0.01, oral = null) {
   // Signed connections on both limbs, including inhibition. A relay
   // reaching both effector sets has one state and one averaged trace.
   for (const k of ['arm', 'jaw', 'joint']) {
     const current = z.sums[k].fill(0)
+    if (k === 'jaw' && oral) chargeOwner(oral, current, 'jaw', cut, bodyIds)
     const sample = k === 'joint' ? z.common : z.trace[k]
     P['asp>' + k](sample, current, k === 'arm' || k === 'fore' ? db.reference.foreGain : 1)
     for (let j = 0; j < current.length; j++) {
@@ -210,7 +212,7 @@ function update(a, b, w, s, cut, dt) {
   e.current = mean(e.engage)
   if (cut.gradedASP) terminalStep(z, e.engage, dt)
   else z.ms += 10
-  transmit(e, z, cut, bodyIds, dt)
+  transmit(e, z, cut, bodyIds, dt, tc.circuit)
   sumOral(tc.circuit, z)
   e.pressure = mix(e.pressure, cut.genitalPiezo ? 0 : clip(s.pressure * 1.8), 0.022, dt)
   e.tap = mean(z.foreForce)

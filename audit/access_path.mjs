@@ -209,6 +209,10 @@ if (data && !process.argv.includes('--single')) {
   compare('previousLoad', { tasteFeedbackCells: true }, true)
   if (g.gustatoryShunts) compare('fixedFeedbackLoad', {}, false, true)
   compare('noGNG250', { GNG250: true })
+  if (g.returnRows) {
+    compare('noRecurrentReturn', { noOralReturn: true })
+    compare('noRecurrentCells', { reciprocalTaste: true })
+  }
   compare('reconnect')
 }
 report.checks.stock = Object.values(report.trials).every((r) => r.error < 1e-6 && r.dry === 0)
