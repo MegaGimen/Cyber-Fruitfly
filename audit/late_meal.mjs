@@ -22,6 +22,8 @@ const { scene } = await source('survival3/layout.mjs')
 const { restoreCandidate } = await source('thirst_circuit/checkpoint.mjs')
 const { CandidateRoom, UNIFIED_G } = await source('thirst_circuit/candidate.mjs')
 const peptide = process.argv.includes('--dsk')
+const identity = process.argv.includes('--identity')
+assert.ok(!(peptide && identity), 'Use either a dose substitution or an identity lesion')
 const ratios = peptide ? JSON.parse(readFileSync(new URL('./dsk_measurement.json',import.meta.url))) : null
 const original = peptide ? UNIFIED_G.edgeW.slice() : null
 const counts = peptide ? UNIFIED_G.inSum.slice() : null
@@ -138,6 +140,11 @@ function trial(cut, gain = null) {
     aspDrive: peak(c.aspDrive),
     aspLeft: p.terminal.total[0],
     aspRight: p.terminal.total[1],
+    ...(identity ? {
+      glucose: a.endocrine.glucose, dsk: a.h.dsk,
+      MP1B: qmean(a.thirstCandidate.sulfakinin.v.subarray(0, 2)),
+      MP3: qmean(a.thirstCandidate.sulfakinin.v.subarray(2)),
+    } : {}),
   })
   const s = {
     cut,
@@ -209,9 +216,26 @@ const interventions = peptide ? {
 if(peptide) r.transfer = {
   sha:ratios.sha256, clamp:'Acute changes of projection amplitudes at an ongoing meal, without changing the physical input or any somatic rate at re-entry. Only the isolated labellar effect at 100 mM was measured in the cited experiment. The timing and other locations are hypothetical.',
 }
+// Distinguish anatomically ascending from segmental foot afferents. The
+// Gr5a driver does not span both. Peptide release and acute receptor loss
+// must be kept separate since the pool persists after release is blocked.
+const identities = identity ? {
+  noAscending: { atGRN: true },
+  noSegmental: { stGRN: true },
+  noLabellarSweet: { LB3b: true, LB3c: true },
+  noSegmentalOrLabellarSweet: { stGRN: true, LB3b: true, LB3c: true },
+  noAscendingOrLabellarSweet: { atGRN: true, LB3b: true, LB3c: true },
+  noLegSweet: { atGRN: true, stGRN: true },
+  noMP1B: { DNp62: true },
+  noRelease: { noDskRelease: true },
+  noFrontReceptor: { noDskProleg: true },
+  noDskReceptors: { dskReceptors: true },
+} : {}
+if (identity) r.identity = 'Same frozen meal. No substitution of a Gr5a, glucose or DSK response amplitude. The aggregate terminal cuts are upper bounds, not genetic equivalences.'
 for (const [name, cut] of Object.entries({
   intact: {},
   ...Object.fromEntries(Object.keys(interventions).map(k=>[k,{}])),
+  ...identities,
   noTarsi: { tarsus: true },
   noLips: { labellar: true },
   noTaste: { taste: true },
@@ -257,6 +281,18 @@ r.outcome = {
   needsLipTaste: q.noLips.lateDrawNL < 1e-7,
   stretchEffectNL: q.noPiezo.totalDrawNL - q.intact.totalDrawNL,
   durationEffectMs: (q.noPiezo.drawTicks - q.intact.drawTicks) * 10,
+}
+if (identity) {
+  // Keep the legacy all-stock criterion even if another dish ran dry
+  // before this checkpoint. Report the consumed source separately.
+  const reservoir = q.intact.stockLostNL.map((v,i) => v > 1e-9 ? i : -1).filter(i => i >= 0)
+  r.outcome.withdrawalReservoirs = reservoir
+  r.checks.mealHasSupply = reservoir.length > 0 && rows.every(s => reservoir.every(i =>
+    150 * s.stock[i] > s.stockLostNL[i]))
+  r.checks.ascSilent = q.noAscending.end.LgAG2 === 0
+  r.checks.segSilent = q.noSegmental.end.LgLG4 === 0
+  r.checks.labSilent = q.noLabellarSweet.end.LB3b === 0 && q.noLabellarSweet.end.LB3c === 0
+  r.checks.mpSilent = q.noMP1B.end.MP1B === 0
 }
 r.allPassed = Object.values(r.checks).every(Boolean)
 r.complete = true
