@@ -8,7 +8,7 @@ import { setup } from '../unified/scenes.mjs'
 import { CandidateRoom } from '../thirst_circuit/candidate.mjs'
 import { saveCandidate, restoreCandidate } from '../thirst_circuit/checkpoint.mjs'
 import { courtReadout } from '../thirst_circuit/social.mjs'
-import { writeFileSync, readFileSync } from 'node:fs'
+import { writeFileSync, readFileSync, mkdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
@@ -72,6 +72,7 @@ const measure = ({ w }) => {
   return { end: w.ms, contact, neuralSteps: n.clock, distinct: n.distinct, trace: h.digest('hex') }
 }
 if (mode === 'save') {
+  mkdirSync(folder, { recursive: true })
   const s = factory()
   for (let i = 0; i < 65; i++) s.w.step()
   const array = saveCandidate(s, tag)
