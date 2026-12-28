@@ -1,3 +1,23 @@
+# 15AP–AQ · 真实接触的用餐中断和返回
+
+66564da 从初始位置自由移动，在糖液还有余量时停止并返回。[同体重放](results/audit/phase15ap_taste-long-36-72.json)与[仅恢复旧足部测量窗](results/audit/phase15ap_taste-shortFoot-36-72.json)显示第 72 秒累计食物分别为 99.59 和 192.22 nL。实际单一的足部传入能影响伸喙、接触与摄入。旧版跨支路误差及饮水反例见 [ACCEPTANCE.md](ACCEPTANCE.md)。该实验不表明现有果蝇已经完成自主生存。公开入口仍按下一节。
+
+从交付仓库运行，D 为具备依赖且跟踪文件干净的对应版本。存档和记录脚本均保留在交付仓库。每次使用新的输出文件。
+
+```bash
+P=/home/research/NNN/phase15
+export CYBER_CNS_MMAP=1 MALLOC_ARENA_MAX=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+D="$P/frozen-66564da"
+for arm in long shortFoot shortLip short restore
+do
+  node --import "$D/tools/retina/preload.mjs" --expose-gc audit/taste_replay.mjs "$D" results/audit/survival-phase15/ap-36s "$arm" 72 "/tmp/ap-$arm.json"
+done
+D="$P/frozen-65bb70b"
+node --import "$D/tools/retina/preload.mjs" --expose-gc audit/late_meal.mjs --source "$D" --start results/audit/survival-phase15/am-360s --ticks 180 --washout --out /tmp/am-leakage.json
+```
+
+AM 的 washout 由于按组和按细胞编号的后续轨迹不同而返回非零，原始结果照录。分足与细胞类别分别用 `--legs --ticks 100` 和 `--identity --ticks 180` 替换该最后一条命令中的 `--washout` 及步数，另给输出路径。AQ 的听觉重建和假设见[说明](audit/AUDITORY_RETURN.md)。
+
 # 15AL–AO · 观察室可复查喝水和取食，饱足与持续求偶仍在实验中
 
 当前对外核验版本为 65bb70b。打开[生活场景](https://megagimen.github.io/Cyber-Fruitfly/local.html?scene=life&v=65bb70b)点启动即可。该场景会先喝水，再接触糖液。切到[水池](https://megagimen.github.io/Cyber-Fruitfly/local.html?scene=pool&v=65bb70b)或[小滴](https://megagimen.github.io/Cyber-Fruitfly/local.html?scene=dropSip&v=65bb70b)可以检查局部摄入。已在浏览器核对实际画面和回放。[打包数据](results/audit/phase15am_worker.json)中水池十秒约 95.22 nL，半微升糖滴 103.51 nL，小滴 93.73 nL。此前 [AL](results/audit/phase15al_worker.json) 水池为 27.48 nL，未过原标准。两次早期内存保护中断也保留了日志。没有用能喝证明会适时停止。

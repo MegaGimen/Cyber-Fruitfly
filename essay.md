@@ -2464,3 +2464,13 @@ AI 的[静息对照](results/audit/phase15ai_history.json)按现有 160 Hz 尺�
 [复原原视觉和单侧中继](results/audit/phase15an_original.json)与 AM 的 14 秒状态摘要一致，仍有一次放电。若[只保留原膨胀近似](results/audit/phase15an_priorVision.json)并接上双侧，则为左右 10、14 次，仍未抓握。AN [复眼](results/audit/phase15an_optic.json)在正面暗盘逼近期间没有放电，必须把消失后的响应分开。[Pang 等原始记录](https://pmc.ncbi.nlm.nih.gov/articles/PMC11071408/)以灰底表示明暗两端的单位对比度。换算亮度差量纲后，[四组闪光拟合](audit/lamina_units.json)都有改善，动态参照保留自然序列的形状相关。AO [刺激](results/audit/phase15ao_optic.json)在正面逼近期间有七次放电，消失后另有 21 次。侧方逼近的在场响应仍为零。用 `python tools/build_plp_pair.py --check`、`python tools/compare_lamina_units.py "$P/papers/pang" --check` 复核。没有将屏幕消失响应算成避障成功。
 
 [AO 相遇](results/audit/phase15ao_source-orchard-1400.json)的 936.4 ms 时，雌蝇处于雄蝇朝向偏约 15 度，中心距约 2.73 mm，已有接触。LoVP18 对这一时刻膜电位贡献约 6.57 mV。位置和角度均为事后计算。[切断 LoVP18](results/audit/phase15ao_noLo.json)的前三秒仍有 2060 ms 接触，aSP22 零放电。[独处 32 秒](results/audit/phase15ao_source-normal-3200.json)无同类放电。以上仅约束这一刺激下的短时因果关系。没有证明长期对象选择或转精。
+
+## Phase 15AP · 单个持续刺激中的恢复和适应
+
+[第六分钟同档切断](results/audit/phase15am_lateIdentity.json)中，最后 0.9 秒未改的移出量为 2.459 nL。去掉唇部甜味、节段性甜味或两者同时去掉，几乎不变。去掉所有上行甜味末梢，170 ms 后不再移出。[按具体神经元](results/audit/phase15am_legSide.json)检验，起点左前、左中足接触 1 M 糖液。单去前足上行在 180 ms 后停吸，单去中足仍能吸。每次断开对运动和下一次触碰也有影响，不能从这个结果推断所有场景都依赖相同的脚。
+
+[独立零电流验证](results/audit/phase15am_leakage.json)中 18540 个细胞时点的膜电位全都等于零驱动预测。AM 仅类别和编号损毁不同的两个分支，末次吸液相同，在 730 ms 后出现很小的轨迹差异。原来只要有 bodyIds 就比正常多读取了蘑菇体状态，哪怕干预细胞从不参与该读出。b41bf20 保留感受器本身的采样步频，只在相关掩码变化时刷新。未把差异按精度截掉。
+
+[Kim 等图 3F–I](https://pmc.ncbi.nlm.nih.gov/articles/PMC11100615/#F3)是对补图 S1B 的独立补充，仍属预印本。使用 [同一原图的四个时间点](thirst_circuit/sustained_taste.json)，记录读图方式和向高浓度足部刺激外推的[限制](audit/SUSTAINED_TASTE.md)。从第 36 秒的同档重放时，第 51.0 到 51.8 秒，足部和唇部仍触液，GNG108 约从 0.508 降至 0.290，MN9 从 0.831 到 0.629。最后一次取液在 51.83 秒，最后一次唇接触在 51.84 秒，最后吞咽在 51.92 秒。[仅使用旧的足部响应](results/audit/phase15ap_taste-shortFoot-36-72.json)，第 72 秒仍在吞咽。这样的改变足以影响模拟结果，不能证明真实跗节与唇瓣有同一时间曲线。
+
+[只恢复旧唇瓣记录](results/audit/phase15ap_taste-shortLip-36-72.json)时也会停下，第 49.34 秒完成最后一次吞咽，约 89.74 nL。单改足部和单改唇部的结果方向不同。足部刺激史、唇部动作与后续身体接触均能相互改变。

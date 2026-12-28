@@ -1,3 +1,11 @@
+# 15AQ 接手点 · 上海时间 2026-12-29 约 02 时 58 分
+
+按 ping.md 最新一轮和下文“1.0 的五项验收终点”直接继续。用户已让原验收方接手实现，只用论文支持的局部回路和身体模型。禁止全脑重建、训练替代控制器、按场景写动作或修改验收门槛。用户另在编辑的 observation_check、senses、optic-preview 和 swap 及旧未跟踪结果必须保留。分批以明确路径提交并推送 origin/main。
+
+- P=/home/research/NNN/phase15，仓库 /home/research/NNN/Cyber-Fruitfly。先查 git status、tmux ls、free -m、df -h .，看 P/logs/{normal,noFood,noWater,child}.log、P/test15{ap,aq}/status 及 AP normal.log。注意滚动的 36h、48h 和分段 F1 的 54000 秒等，P/work/keep.py、packMilestones.py、save_audit.py 可备份。禁止改正在跑的 frozen 源，按余量排队，避免同时启动大内存进程。旧 524c0f7 是历史参照，不拼进新版证据。
+- AP 66564da 是独处饮食的新版。P/work/tasteReplay ap 36 72 long shortFoot shortLip short restore 已有队列，不要重开相同输出。逐一归档，按 digest 匹配。继续 P/test15ap/normal 到 15 分钟。分开评估糖液停止、重复接近、纯水、溢出、飞行。原因可能涉及高渗/低渗信号、ISN、BiT、ITP 或嗉囊排空，需直接查证，不能按体水满直接关嘴。前足曲线有外推。P/papers/his/paper.pdf 为原始预印本，P/papers/hugin 为 Qin 的全部源表，Gr5a 范围不包括所有上行 LgAG2。
+- b41bf20 隔离不相关损毁对方向记忆的采样影响。5a269f9 为雌性听觉投射，74a2f8d 为实际接入。P/test15aq/audio.sh 的 receiver、unit、resume 正运行。查看声波单独哈希和原含 pC1 的旧哈希，原判据仍保留。继续 audit/paired_sound.mjs、audit/auditory_tuning.mjs、P/work/runPair 及真实交配的上下游分析。P/work/anatomy 有 BANC 888 查询，EFFabg95f 无法作为生殖板开启肌，不能强接。预览在 P/ui/life/local.html，AM 公开及 8867/local.html 均核对。AP 打包页需通过完整 Worker、成品与真实浏览器才可更新，另保留首页。P/work/nextRelease.sh ap aq 已做，AQ 下一版从 aq 往下。
+
 # 15AO 接手点 · 2026-12-29 上海时间约 02 时 30 分
 
 阅读 ping.md 顶部及后文“1.0 的五项验收终点”继续。原验收方已接手写代码、运行和交付。只走实测的局部回路，体液、激素、肌肉及物理模型可用。不能改动作阈值换结果、写策略、训练控制器或追求全脑重建。保留用户另行编辑的 observation_check、senses、optic-preview、swap 及其余杂项。仅提交自己路径，分批冻结、保留失败、更新交付、推送 origin/main。

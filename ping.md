@@ -1,3 +1,11 @@
+# 15AP–AQ · 在糖液还有余量时停止，过一段时间再取食
+
+1. **神经自主性部分通过。** [实测时间窗](thirst_circuit/sustained_taste.json)延长后，AP 在未耗尽糖液时收回口器。[同一第 36 秒存档](results/audit/survival-phase15/ap-36s/)只把足部感受器换回七秒曲线，到第 72 秒仍在饮用。前足上行甜味输入是这一餐的重要来源。该时间窗来自唇部，向前足的外推仍待直接数据。AQ 加入雌性 BANC 的 424 对投射，正在检验声音与状态汇聚。
+2. **生活未通过。** AP 66564da [前三分钟](results/audit/survival-phase15/ap-180s/run_0.05h.json)出现饮纯水、摄入糖液、间隔后再次喝水及进食。第二次喝水时体水已满，仍有约 50.1 nL 纯水摄入。短时间的两次进食不能替代饥饿后再进食或 48 小时长测。
+3. **谱系未通过。** AO [雌雄接近](results/audit/phase15ao_baseline.json)有放电，断前方视觉或 LoVP18 后消失，断 ppk23 后仍在。另一个[靠近场景](results/audit/phase15ao_contact.json)虽有八个脉冲，未出现符合几何条件的接合。
+4. **观察室部分通过。** 当前核验公开预览仍是 [AM](https://megagimen.github.io/Cyber-Fruitfly/local.html?scene=life&v=65bb70b)。AP 新包与更晚的 AQ 分别记录，未称为正式同版交付。
+5. **复现部分通过。** [51 项单测](results/audit/phase15ap_unit.txt)和[接触恢复](results/audit/phase15ap_resume.json)通过。AM 旧存档的[按编号与按类别对照](results/audit/phase15am_leakage.json)有极小的轨迹差异，保留失败，b41bf20 修正了非相关断路引起的额外记忆读取。最终同版生存、谱系与新样本仍欠缺。
+
 # 15AL–AO · 能饮水进食，但仍有过量摄入，交配尚未成立
 
 1. **神经自主性部分通过。** AL 共享 DSKMP1B 及四颗 MP3，AM 改进咽泵，AN 共享 PLP092，AO 校核视网膜输入量纲。AO [14 秒相遇](results/audit/phase15ao_source-orchard-1400.json)中，雄蝇 aSP22 在 936.4 ms 放电一次，LoVP18 在该时刻贡献约 6.57 mV。[独处 32 秒](results/audit/phase15ao_source-normal-3200.json)为零。短期有针对性，缺少持续控制的证据。
