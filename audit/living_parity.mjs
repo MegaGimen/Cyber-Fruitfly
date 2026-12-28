@@ -18,6 +18,8 @@ assert.ok(
   (direct || mode === 'packed') && output,
   'raw --root DIR --out FILE, then packed --html FILE --ref FILE --out FILE',
 )
+const sceneId = arg('--scene', 'life')
+assert.ok(['life', 'loomFast', 'loom', 'loomStill'].includes(sceneId))
 const over = arg('--steps', '12000')
 const count = Number(over)
 assert.ok(Number.isInteger(count) && count > 0)
@@ -26,6 +28,7 @@ const root = resolve(arg('--root', '.'))
 const git = (...cmd) => execFileSync('git', ['-C', root, ...cmd], { encoding: 'utf8' }).trim()
 const report = {
   mode,
+  sceneId,
   gitHead: git('rev-parse', 'HEAD'),
   gitDirty: !!git(
     'status',
@@ -41,7 +44,8 @@ const report = {
   done: 0,
   complete: false,
   scope:
-    'Matched normal release 1/1. Continuous 10 ms records include pose, hormone variables, actual transfers, absorption, left and right MN9 and walking rates. No episode is skipped.',
+    (sceneId === 'life' ? 'Matched normal release 1/1.' : 'Free-body disk comparison.') +
+    ' Continuous 10 ms records include pose, hormone variables, actual transfers, absorption, left and right MN9 and walking rates. No episode is skipped.',
   series: [],
   seekChecks: 0,
   firstMeal: null,
@@ -59,7 +63,12 @@ if (direct) {
   await load('unified/native_node.mjs')
   const { scene } = await load('survival3/layout.mjs')
   const { CandidateRoom } = await load('thirst_circuit/candidate.mjs')
-  const w = new CandidateRoom(scene(1, 1, 'normal'))
+  const { diskLab } = await load('radial/disk.mjs')
+  const cfg =
+    sceneId === 'life'
+      ? scene(1, 1, 'normal')
+      : diskLab({ rv: sceneId === 'loomFast' ? 20 : 40, still: sceneId === 'loomStill' })
+  const w = new CandidateRoom(cfg)
   const a = w.flies[0],
     b = a.brain,
     c = a.thirstCandidate.circuit
@@ -81,6 +90,15 @@ if (direct) {
     akh: a.h.akh,
     tyramine: a.h.tyramine,
     flights: a.thorax.air.total,
+    muscle: [
+      Math.max(...b.wings.gf),
+      Math.max(...b.wings.long),
+      a.thorax.pulses ?? 0,
+      a.body.frequency ?? 0,
+      a.thorax.force,
+    ],
+    support: a.mech.foot,
+    suspended: Math.min(1, Math.max(0, 1 - a.mech.foot)),
     foodNL: a.stats.foodNL,
     waterNL: a.stats.waterNL,
     dishNL: w.food.map((f) => f.amount * 150),
@@ -127,7 +145,8 @@ if (direct) {
     self.onmessage({ data: { ...m, epoch: 1 } })
     assert.ok(view && !view.error, view?.error)
   }
-  send({ reset: 'life' })
+  assert.equal(ref.sceneId, sceneId)
+  send({ reset: sceneId })
   advance = () => send({ step: 1 })
   read = () => {
     const f = view.frame,
@@ -146,6 +165,9 @@ if (direct) {
       akh: a.body[3],
       tyramine: a.body[4],
       flights: a.air,
+      muscle: [16, 17, 21, 22, 23].map((i) => a.flightCells[i]),
+      support: a.flightCells[8],
+      suspended: p.suspended,
       foodNL: a.food,
       waterNL: a.water,
       dishNL: f.food.map((q) => q.stock),
@@ -177,6 +199,9 @@ for (let i = 1; i <= count; i++) {
   assert.ok(
     [
       ...q.cells,
+      ...q.muscle,
+      q.support,
+      q.suspended,
       ...q.leg,
       q.x,
       q.y,
@@ -197,7 +222,11 @@ for (let i = 1; i <= count; i++) {
   if (q.flights > 0) report.firstFlight ??= q.ms
   if (q.foodNL > 0 && q.energy > report.initial.energy && q.water > report.initial.water && q.cells[15] > 0)
     report.firstRecovery ??= q.ms
-  if (replay && (meal || i === 1 || i % 1000 === 0)) replay(previous, q)
+  if (
+    replay &&
+    (meal || q.ms === report.firstFlight || i === 1 || i % 1000 === 0 || (sceneId !== 'life' && i % 25 === 0))
+  )
+    replay(previous, q)
   if (i % 100 === 0 || meal || i === count) {
     const digest = seen()
     const row = { ...q, digest }

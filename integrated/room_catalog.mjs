@@ -10,7 +10,10 @@ const labels = [
   ['lifeShared', '自主生活 · 两只同场'],
 ]
 export const living = labels.map(([id, title], i) => [id, title, inputs[i]])
-export const presets = [...living, ...previous]
+// The flight comparison changes only the external disk's velocity.
+const fast = structuredClone(previous.find(([id]) => id === 'loom')[2])
+fast.disks[0].v *= 2
+export const presets = [...living, ['loomFast', '快速逼近 · 正前上方', fast], ...previous]
 const byId = new Map(presets.map(([id, , cfg]) => [id, cfg]))
 if (byId.size !== presets.length || inputs.length !== labels.length) throw Error('生活场景重复或不完整')
 export function prepare(id) {

@@ -70,7 +70,14 @@ add(
   jump,
   balls,
 )
-const discs = 'loom loomLeft loomRight loomStill loomBack'
+const discs = 'loomFast loom loomLeft loomRight loomStill loomBack'
+add(
+  'loomFast',
+  '同一个暗盘靠近得更快，果蝇会离地吗？',
+  '暗盘半径和初始距离与正前方对照相同，靠近速度加倍。暂停后用左右键看最初半秒。右栏「六足与飞行」可看下行活动、翼拍和气动力。',
+  '看视觉响应之后有没有展翅、离地和持续气动力。对比原速、静止与远离。同一只果蝇没有预设起飞时间。',
+  discs,
+)
 add(
   'loom',
   '上方暗盘看起来越来越大，会引起逃逸吗？',

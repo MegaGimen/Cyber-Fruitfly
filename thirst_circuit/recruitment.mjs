@@ -1,3 +1,4 @@
+import powerMap from './wing_power.json' with {type:'json'}
 import {launchContact,wingContacts} from './wing_power.mjs'
 import {excludedFemale,femaleAfferents} from './female_link.mjs'
 import {uniqueDirectionCell, ownedDirectionEdge, shareDirection, shareContact} from './direction.mjs'
@@ -297,6 +298,13 @@ export function flightDots(a, emit) {
   for (const k of ['oct', 'drive'])
     for (const i of maps[k])
       if (!integratedIndices.has(i) && q.rate[i] > 0.02) emit(local[i], q.rate[i], false, k === 'drive')
+  const wings=a.brain.wings
+  const r=a.thirstCandidate.wingPower.relay
+  for(let j=0;j<r.length;j++)if(r[j]>.02)emit(powerMap.groups.relay[j],r[j],false,false)
+  for(const k of ['long','gf','moon','drive','boost','ifm']){
+    const v=k==='ifm'?wings.power.rate:wings[k]
+    for(let j=0;j<v.length;j++)if(v[j]>.02)emit(native.groups[k][j],v[j],false,k==='ifm')
+  }
   const units = a.brain.legs.mn
   for (let j = 0; j < units.length; j++) {
     const v = units[j] / 60
@@ -318,5 +326,14 @@ export function flightReadout(a) {
     a.mech.foot,
     ...b.legs.impulse,
     a.thorax.air?.total ?? a.stats.flights,
+    Math.max(...b.wings.gf),
+    Math.max(...b.wings.long),
+    mean(b.wings.moon),
+    mean(b.wings.drive),
+    mean(a.thirstCandidate.wingPower.relay),
+    a.thorax.pulses ?? 0,
+    a.body.frequency ?? 0,
+    a.thorax.force,
+
   ]
 }

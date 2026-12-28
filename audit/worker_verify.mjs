@@ -86,7 +86,7 @@ for (const [key, , cfg] of presets) {
   const v = send({ step: 2 })
   for (const f of v.frame.flies) {
     assert.ok(Number.isFinite(f.pose.x) && Number.isFinite(f.pose.y) && Number.isFinite(f.pose.z), `non-finite pose in ${key}`)
-    assert.ok(f.flightCells?.length===16 && f.flightCells.every(Number.isFinite), 'leg and flight readouts '+key)
+    assert.ok(f.flightCells?.length===24 && f.flightCells.every(Number.isFinite), 'leg and flight readouts '+key)
     if(f.pose.sex==='M'){
       assert.ok(f.court?.length===31 && f.court.every(Number.isFinite),'courtship readouts '+key)
       assert.ok(f.displayCells?.length===15 && f.displayCells.every(Number.isFinite),'display readouts '+key)

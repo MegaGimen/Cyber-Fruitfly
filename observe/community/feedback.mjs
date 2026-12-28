@@ -210,6 +210,7 @@ const localPanels={
  flightCells:[
    '章鱼胺 OA 均值','OA 峰值','PAM 受体占用','起飞下行均值','展翅 AN19B001','起跳 AN18B001','跳肌神经','翼行程','足端承重',
    '左前足 mm/s','右前足 mm/s','左中足 mm/s','右中足 mm/s','左后足 mm/s','右后足 mm/s','累计飞行次数',
+   '巨纤维 GF 峰值','长通路下行峰值','触地上行 AN06B002','飞行下行均值','飞行中继均值','放电毫秒数 / 10','胸部振动 · Hz','气动力 · µN',
  ],
  court:[
    ['嗅觉 VA1v',0],['接触上行 vAB3',1],['抑制 mAL',2],['pC1 14a',5],['pC1 16a',6],['pIP10 左',8],['pIP10 右',9],
@@ -225,9 +226,9 @@ const detailPanels=Object.entries(localPanels).map(([key,labels])=>{
   host.hidden=true
   const render=labels.map((value,i)=>{
     const [label,index]=Array.isArray(value)?value:[value,i]
-    const tip=key==='oralCells' ? (i<2?'胸部节律网络的下行神经放电率估计。':i===6||i===7?'唇瓣水味与同侧前足水味代理的合并输入。前足细胞身份未确定。':i===12?'正值向左，负值向右。':i>=14?'食物中的水和纯水均可进入消化道。已吸收水和蒸发水为累计量。':'本帧归一化的活动或身体读数。') : key==='displayCells'?'候选回路活动。数值不能单独判定攻击。':key==='court'?'积分为衰减加权脉冲数。接触与接合分开记录。':'足端为带方向的速度输入。其他数值为本帧的模型活动和身体状态。'
+    const tip=key==='flightCells'&&i===21?'当前 10 毫秒内至少一个动力肌运动神经元放电的毫秒数。':key==='flightCells'&&i===23?'本帧平均翼部气动力。飞行还要求持续离地、上升和足够的支撑。':key==='oralCells' ? (i<2?'胸部节律网络的下行神经放电率估计。':i===6||i===7?'唇瓣水味与同侧前足水味代理的合并输入。前足细胞身份未确定。':i===12?'正值向左，负值向右。':i>=14?'食物中的水和纯水均可进入消化道。已吸收水和蒸发水为累计量。':'本帧归一化的活动或身体读数。') : key==='displayCells'?'候选回路活动。数值不能单独判定攻击。':key==='court'?'积分为衰减加权脉冲数。接触与接合分开记录。':'足端为带方向的速度输入。其他数值为本帧的模型活动和身体状态。'
     const write=line(host,label,tip)
-    return row=>write(key==='flightCells'&&i===15 ? String(row[index]) : ratio(row[index]))
+    return row=>write(key==='flightCells'&&(i===15||i===21) ? String(row[index]) : ratio(row[index]))
   })
   if(window.assets.integrated)$('moisture').before(host)
   return {host,key,render}

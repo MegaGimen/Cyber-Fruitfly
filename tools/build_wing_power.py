@@ -212,15 +212,15 @@ assert not set(groups["relay"]) & owned
 assert set(groups["start"]) == {old["local"][k] for k in old["maps"]["drive"]}
 lookup = {n["idx"]: i for i, n in enumerate(core["nodes"])}
 maps = {k: [lookup[i] for i in groups[k]] for k in ("FG", "BB")}
-data = dict(
-    specimen="MaleCNS v1.0",
-    groups=groups,
-    cells=groups_meta,
-    edges=edges,
-    maps=maps,
-    threshold=20,
-    reserved=sorted(ids[i] for i in reserved),
-)
+data = {
+    "specimen": "MaleCNS v1.0",
+    "groups": groups,
+    "cells": groups_meta,
+    "edges": edges,
+    "maps": maps,
+    "threshold": 20,
+    "reserved": sorted(ids[i] for i in reserved),
+}
 outpath = root / "thirst_circuit/wing_power.json"
 text = json.dumps(data, separators=(",", ":"), allow_nan=False) + "\n"
 if args.check:
