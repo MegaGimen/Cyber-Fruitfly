@@ -105,7 +105,9 @@ function head(clean, s, c, m, cut, ids) {
   E['dn>vpre'](g.dn, a.vpre.fill(0), 1 / 19)
   E['adn>vpre'](m.adn, a.vpre, 1 / 19)
   E['sweep>vpre'](m.sweep, a.vpre, 1 / 19)
+  if (m.songIN) a.vpre[m.songIN.index] += m.songIN.current
   advance('vpre', m.vpre, a.vpre, 0.49, ids, cut, false, 0, true)
+  if (m.songIN?.blocked) m.vpre[m.songIN.index]=0
   if (cut.hemi13) for (const [i, k] of groups.vpre.entries()) if (cells[k][1]?.startsWith('IN13')) m.vpre[i] = 0
   E['vpre>vint'](m.vpre, a.vint.fill(0), 1 / 24)
   E['vint>vint'](m.vint, a.vint, 1 / 220)
@@ -199,7 +201,17 @@ export function attachMaintenance(a, c) {
   g.buf.premotor = m.sum.vpre
   g.buf.inter = m.sum.vint
   clean.sense = (s, cut, dt) => {
-    if (!clean.active) return
+    if (!clean.active) {
+      // A shared IN06B047 can still receive VNC input on clean cuticle.
+      if (m.songIN) {
+        const {index:j,current,blocked}=m.songIN
+        const cell=cells[groups.vpre[j]]
+        const ids=cut.bodyIds
+        const silent=blocked || cut[cell[1]] || (ids instanceof Set?ids.has(cell[0]):ids?.includes(cell[0]))
+        m.vpre[j]=silent?0:m.vpre[j]+.49*(tanh(current)-m.vpre[j])
+      }
+      return
+    }
     // Same head occlusion, adapting mechanoreceptors and proprioception as Cleaning.
     clean.gain = 1 - 0.7 * clean.head
     for (const k of ['left', 'right', 'dm5L', 'dm5R']) s[k] *= clean.gain

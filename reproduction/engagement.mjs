@@ -34,12 +34,17 @@ export class Engagement {
   }
   update(b, w, s, cut, dt) {
     const { an, pc, engage, relay, motor, buf } = this
+    const ids = cut.bodyIds ? new Set(cut.bodyIds) : null
+    const blocked = (pool,i) => ids?.has(graph.cells[graph.groups[pool][i]][0])
     buf.fill(0)
     for (const k of ['pmp', 'pip', 'tn', 'dpr', 'vpr']) project[k + '>an'](w[k], buf)
-    for (let j = 0; j < an.length; j++) an[j] = mix(an[j], cut.songAN ? 0 : tanh(buf[j] / 29), 0.32, dt)
-    pc.fill(cut.pc16 ? 0 : b.P1)
+    for (let j = 0; j < an.length; j++) an[j] = blocked('an',j) ? 0 : mix(an[j], cut.songAN ? 0 : tanh(buf[j] / 29), 0.32, dt)
     buf.fill(0)
-    project['pc>engage'](pc, buf)
+    if (this.p1Current) buf.set(this.p1Current)
+    else {
+      pc.fill(cut.pc16 ? 0 : b.P1)
+      project['pc>engage'](pc, buf)
+    }
     project['an>engage'](an, buf)
     project['engage>engage'](engage, buf)
     // Effective local sensory facilitation. No coordinates, object identity,
@@ -48,18 +53,18 @@ export class Engagement {
     for (let i = 0; i < 2; i++) {
       const raw = buf[i] / 620 + 0.62 * tactile - 0.77 * b.alarm - 0.98 * b.release - 1.35 * b.pressure
       const current = cut.aSP22 ? 0 : clip(tanh(2 * (raw - 0.35)))
-      engage[i] = mix(engage[i], current, 0.089, dt)
+      engage[i] = blocked('engage',i) ? 0 : mix(engage[i], current, 0.089, dt)
     }
     this.current = mean(engage)
     buf.fill(0)
     project['engage>relay'](engage, buf)
     for (let k = 0; k < relay.length; k++)
-      relay[k] = mix(relay[k], cut.terminalIN ? 0 : tanh(buf[k] / 10), 0.026, dt)
+      relay[k] = blocked('relay',k) ? 0 : mix(relay[k], cut.terminalIN ? 0 : tanh(buf[k] / 10), 0.026, dt)
     buf.fill(0)
     project['relay>motor'](relay, buf)
     project['engage>motor'](engage, buf)
     for (let k = 0; k < motor.length; k++)
-      motor[k] = mix(motor[k], cut.abdominalMN ? 0 : max(0, tanh(buf[k] / 20)), 0.024, dt)
+      motor[k] = blocked('motor',k) ? 0 : mix(motor[k], cut.abdominalMN ? 0 : max(0, tanh(buf[k] / 20)), 0.024, dt)
     this.unit = mean(motor)
     this.tap = mix(this.tap, clip((this.current - 0.12) * 3), 0.07, dt)
     this.lick = mix(this.lick, clip((this.current - 0.27) * 2.6) * tactile, 0.088, dt)
@@ -112,7 +117,9 @@ export class CourtshipFilter {
     const { ppm, lc16, pmpd, lcRelay, pcAll, terminals, recurrence } = this
     const active = clip(feedback.curl + feedback.lick * 0.45 + feedback.pressure)
     this.progress = mix(this.progress, clip(0.24 * brain.P1 * brain.pip + 0.89 * active), 1.8, dt)
-    pcAll.fill(brain.P1)
+    if (this.pcSource) {
+      for (let k=0;k<pcAll.length;k++) pcAll[k]=this.pcSource[this.pcIndices[k]]
+    } else pcAll.fill(brain.P1)
     project['pcAll>ppm'](pcAll, recurrence.fill(0))
     project['an>ppm'](feedback.an, recurrence)
     for (let k = 0; k < ppm.length; k++) {

@@ -6,6 +6,7 @@
 // exactly ONE dynamic membrane state updated ONCE per 10 ms tick.
 // Does NOT modify integrated/room.mjs, habitat/world.mjs, endocrine/brain.mjs,
 // motor/water.mjs, motor/periphery.mjs, or habitat/sense.mjs.
+import { attachCourt, detachCourt, updateCourt, reportCourt, courtReadout, courtDots } from './social.mjs'
 import { attachMaintenance, detachMaintenance, supportInput, sharedInput, maintenanceDots } from './maintenance.mjs'
 import circuit from './circuit.json' with { type: 'json' }
 import visMap from '../steering/inputs.json' with { type: 'json' }
@@ -1463,6 +1464,7 @@ export function installFlyHooks(w, a) {
   const unified = tc.circuit
   const opts = tc.opts ?? {}
   attachMaintenance(a,unified)
+  attachCourt(a)
   const endo = a.endocrine
 
   if (endo) {
@@ -1535,6 +1537,7 @@ export function installFlyHooks(w, a) {
   }
 
   b.oral = (s, _stretch, cut = {}) => {
+    updateCourt(a,cut)
     const mn9 = unified.stepForTick(w, a, s, cut, opts, 'oral')
     b.mn = mn9
     const m = b.mouth
@@ -1765,6 +1768,7 @@ export function installFlyHooks(w, a) {
     env.janu = 0
     unified.syncSleepRing(a.sleep, mergedCut)
     brain.grooming = a.clean?.drive ?? 0
+    reportCourt(a,brain)
     unified.locoDrive.arousal = clip((0.52 + 0.16 * brain.akhr + 0.08 * brain.spontaneous) * (env.vigor ?? 1))
     unified.locoDrive.arrest = 0
     unified.locoDrive.pfl2Drive = clip(
@@ -1901,6 +1905,7 @@ export function detachCandidateHooks(w) {
   for (const a of w.flies) {
     const b = a.brain
     detachMaintenance(a)
+    detachCourt(a)
     if (a.endocrine && Object.hasOwn(a.endocrine, 'secrete')) delete a.endocrine.secrete
     if (a.palate && Object.hasOwn(a.palate, 'sample')) delete a.palate.sample
     if (a.sleep && Object.hasOwn(a.sleep, 'updateRings')) delete a.sleep.updateRings
@@ -2030,12 +2035,15 @@ export class CandidateObservation extends BaseObservation {
           if (isEff) efferent += act
           activeList.push((nd.idx & 262143) | (Math.min(63, Math.max(1, Math.round(act * 20))) << 18) | (isAff ? 1 << 24 : 0) | (isEff ? 1 << 25 : 0))
         }
-        maintenanceDots(a,(idx,act,isAff,isEff)=>{
+        const addCell = (idx,act,isAff,isEff)=>{
           total += act
           if(isAff) afferent += act
           if(isEff) efferent += act
           activeList.push((idx & 262143) | (Math.min(63, Math.max(1, Math.round(act*20))) << 18) | (isAff ? 1 << 24 : 0) | (isEff ? 1 << 25 : 0))
-        })
+        }
+        maintenanceDots(a,addCell)
+        courtDots(a,addCell)
+        f.court = courtReadout(a)
         if (c.maintenance && a.clean) {
           const m = c.maintenance, clean = a.clean
           f.maintenance = [
