@@ -159,7 +159,10 @@ export class SexCombs {
         y = f.y + by - a.y - ay
       const gap = hypot(x, y, a.z - f.z)
       const contact = clip((0.84 - gap) / 0.3) * clip((ca * cf + sa * sf - 0.2) / 0.5)
-      const drive = cut.sexCombs ? 0 : load * contact * clip(1 - 1.6 * shear)
+      const force = muscle.terminal
+        ? clip(muscle.terminal.foreForce[i] + muscle.pressure) * (1 - a.command.release)
+        : load
+      const drive = cut.sexCombs ? 0 : force * contact * clip(1 - 1.6 * shear)
       const g = (this.contact[i] = mix(this.contact[i], drive, 0.022, dt))
       if (!contact || !g) continue
       const vx = f.body.vx - f.body.rot * by - a.body.vx + a.body.rot * ay

@@ -1,5 +1,6 @@
 // Head and notum grooming in the same MaleCNS preparation. The tactile
 // populations and leg pools live on a.clean. Do not instantiate another copy.
+import { readSweep } from './segmental.mjs'
 import { cleanCopies } from './recruitment.mjs'
 import front from '../motor/grooming.json' with { type: 'json' }
 import back from '../motor/thoracic-groom.json' with { type: 'json' }
@@ -121,11 +122,8 @@ function head(clean, s, c, m, cut, ids) {
   E['sweep>frontMN'](m.sweep, b.motor, 1 / 30)
   E['vpre>frontMN'](m.vpre, b.motor, 1 / 30)
   E['vint>frontMN'](m.vint, b.motor, 1 / 30)
-  advance('frontMN', g.motor, b.motor, 0.55, ids, cut, cut.legMN || cut.groom, 0, true)
-  g.pool.fill(0)
-  for (let j = 0; j < g.motor.length; j++) g.pool[anteriorSide[j]] += max(0, g.motor[j])
-  for (let j = 0; j < 2; j++) g.load[j] = tanh(g.pool[j] / 7.8)
-  g.strength = mean(g.load)
+  // The shared leg motor pool integrates these synaptic currents once.
+
 }
 function notum(clean, s, m, cut, ids) {
   const g = clean.care,
@@ -165,10 +163,6 @@ function notum(clean, s, m, cut, ids) {
   B['one>motor'](n.one, b.motor.fill(0), 1 / 36)
   B['two>motor'](n.two, b.motor, 1 / 90)
   B['three>motor'](n.three, b.motor, 1 / 160)
-  advance('hindMN', n.motor, b.motor, 0.45, ids, cut, cut.legMN || cut.groom)
-  n.efferent.fill(0)
-  for (let j = 0; j < n.motor.length; j++) n.efferent[posteriorSide[j]] += n.motor[j]
-  for (let j = 0; j < 2; j++) n.efferent[j] = tanh(n.efferent[j] / 4)
   n.stimulus = max(...n.mgt)
 }
 
@@ -239,6 +233,7 @@ export function attachMaintenance(a, c) {
     clean.drive = max(g.strength, ...n.efferent)
   }
   clean.motor = (brain) => {
+    readSweep(clean)
     // Copy out the shared cells after this step's thermal integration.
     for (const [j, ni] of shared) g.central[j] = c.v[ni]
     brain.grooming = clean.drive

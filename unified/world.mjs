@@ -1,3 +1,4 @@
+import { samplePeerMouth } from '../thirst_circuit/engagement.mjs'
 import { transfer7 } from './cuticle.mjs'
 import { prepareLegs } from './leg_surface.mjs'
 import { initializeRival, rivalry } from './rivals.mjs'
@@ -184,6 +185,7 @@ function decide(w, a) {
   if (a.jaw) a.mouthSource = a.jaw.sample(w, a, s)
   s.panorama = verticalImage(0, a.panorama, (2 * PI * a.z) / (14 * w.cfg.stripes))
   social(w, a, s)
+  samplePeerMouth(w,a,s)
   rivalry(a, s, dt, cut, w.light, w.flies.length > 1)
   a.clean.sense(s, cut, dt)
   s.groomReflex = a.clean.drive

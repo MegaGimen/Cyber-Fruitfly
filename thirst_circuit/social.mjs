@@ -2,6 +2,7 @@
 // upstream spike trains, ascending feedback and the fly's own physiology.
 // No sex of a target, distances, chosen action, task or elapsed-bout timer.
 import { bindWing, wingLocal, stepWing, showWing } from './wing_song.mjs'
+import { terminalCells } from './engagement.mjs'
 import { visualUpdate } from './social_vision.mjs'
 import social from './social.json' with { type: 'json' }
 import wings from '../motor/periphery.json' with { type: 'json' }
@@ -44,7 +45,7 @@ function olfactory(z, key, out, scale) {
 const anatomical = ['pc', 'relay', 'vab', 'mal', 'ppn', 'dc1', 'lc1', 'aspK', 'vis', 'an', 'engage', 'pip', 'pmp']
 const replace = anatomical
   .flatMap((k) => groups[k])
-  .concat(wingLocal, ...['tn', 'dpr', 'vpr', 'hg'].map((k) => wings.groups[k]))
+  .concat(terminalCells, wingLocal, ...['tn', 'dpr', 'vpr', 'hg'].map((k) => wings.groups[k]))
 const make = (keys) => Object.fromEntries(keys.map((k) => [k, vec(k)]))
 const norm = makeNorm()
 function makeNorm() {
@@ -219,7 +220,7 @@ export function updateCourt(a, cut) {
   stepPool('pip', w.pip, I.pip, 1, 0.064, cut, blocked, cut.song || cut.pIP10, shunt)
   stepPool('pmp', w.pmp, I.pmp, 1, 0.064, cut, blocked, cut.song || cut.pMP2, shunt)
   b.pip = mean(w.pip)
-  z.songActivity = b.songMotor = mean(w.hg)
+  z.songActivity = b.songMotor = w.pressure
   const e = I.engage.fill(0)
   P['pc>engage'](z.pc, e)
   P['relay>engage'](z.relay, e)

@@ -97,6 +97,9 @@ export function stepWing(b, w, z, m, cut, blocked, hgCurrent) {
     const sum = out[key].fill(0)
     for (const [pre, project] of edges[key]) {
       if (cut.songGABA && gaba.has(pre)) continue
+      if (cut.noWingPosture && (pre === 'vis' || pre === 'bank')) continue
+      if (cut.noBankWing && pre === 'bank') continue
+      if (cut.noVisualWing && pre === 'vis') continue
       const multiplier = gaba.has(pre) ? z.inhArea : 1
       project(ref(pre), sum, multiplier / scale[key])
     }
@@ -139,7 +142,7 @@ export function stepWing(b, w, z, m, cut, blocked, hgCurrent) {
   const pulse = (mean(w.dpr) + mean(w.vpr) + mean(s.i1) + mean(s.ps1)) * 0.25
   const sine = (mean(w.tn) + mean(s.dms)) * 0.5
   w.modulation += 0.35 * (pulse / (1e-9 + pulse + sine) - w.modulation)
-  b.songMotor = mean(w.hg)
+  b.songMotor = w.pressure
 }
 export function showWing(a, emit) {
   const z = a.thirstCandidate.court,

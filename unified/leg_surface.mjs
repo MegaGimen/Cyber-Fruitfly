@@ -174,6 +174,19 @@ export function overlap(pad, s) {
   }
   return false
 }
+// The two coordinates are already in the same world frame. A sampled
+// lip vertex must be inside an actual cuticle primitive. No contact radius
+// from the distance to the centre of a fly is used as a substitute.
+export function mouthContact(vertices,rig) {
+  for (const part of rig.surfaces) {
+    for (const vertex of vertices) {
+      if (vertex.distanceToSquared(part.center)>part.reach*part.reach) continue
+      scratch.copy(vertex).sub(part.center).applyQuaternion(part.inverse)
+      if (inside(scratch,part,0)) return true
+    }
+  }
+  return false
+}
 export function legContact(left, right, out, coating = 1, sites = null) {
   for (const pad of left.pads) {
     if (out[pad.leg] >= coating) continue

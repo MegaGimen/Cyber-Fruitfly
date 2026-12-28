@@ -6,6 +6,8 @@
 // exactly ONE dynamic membrane state updated ONCE per 10 ms tick.
 // Does NOT modify integrated/room.mjs, habitat/world.mjs, endocrine/brain.mjs,
 // motor/water.mjs, motor/periphery.mjs, or habitat/sense.mjs.
+import { bindEngagement, unbindEngagement } from './engagement.mjs'
+import { bindSegmental } from './segmental.mjs'
 import { bindStance, unbindStance, supportFeedback } from './stance.mjs'
 import { bindLaunch,launchStep,syncTouch,steerIds } from './recruitment.mjs'
 import { attachCourt, detachCourt, updateCourt, reportCourt, courtReadout, courtDots } from './social.mjs'
@@ -1201,7 +1203,7 @@ export class UnifiedLocalCircuit {
             }
           }
         }
-        const synDrive = (denom ? cur / denom : 0) + (this.launchDrive?.[i]??0)
+        const synDrive = (denom ? cur / denom : 0) + (this.launchDrive?.[i]??0) + (this.aspDrive?.[i]??0)
 
         // Converging real MaleCNS thermal drive (TRN -> PN -> bridge -> DNa02)
         let thermExtra = 0
@@ -1469,6 +1471,8 @@ export function installFlyHooks(w, a) {
   attachCourt(a)
   bindLaunch(a)
   bindStance(a)
+  bindEngagement(a)
+  bindSegmental(a)
   const endo = a.endocrine
 
   if (endo) {
@@ -1883,6 +1887,8 @@ export function detachCandidateHooks(w) {
   for (const a of w.flies) {
     const b = a.brain
     detachMaintenance(a)
+    unbindEngagement(a)
+    delete a.brain.legs.motor
     unbindStance(a)
     detachCourt(a)
     if (a.endocrine && Object.hasOwn(a.endocrine, 'secrete')) delete a.endocrine.secrete

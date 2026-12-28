@@ -16,7 +16,9 @@ export function skinPose(a) {
       leg[i] = live.phase[i]
       leg[i + 6] = live.recruit[i]
       leg[i + 12] = live.stride[i]
-      leg[i + 18] = Math.max(a.thorax.flex, live.extension[i])
+      const lift=r.engagement?.terminal?.foreForce[i]??0
+      const reach=Math.max(a.thorax.flex,live.extension[i])
+      leg[i+18]=reach+(1-reach)*lift
       leg[i + 26] = clip(1.075 * live.rev[i])
       continue
     }
