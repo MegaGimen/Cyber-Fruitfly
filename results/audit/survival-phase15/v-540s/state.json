@@ -1,0 +1,21 @@
+{
+  "format": "cand-ckpt-v2",
+  "name": "540000.v8.gz",
+  "ms": 540000,
+  "hours": 0.15,
+  "tag": "6ab254bfd4a4b461",
+  "gitHead": "4bcd008",
+  "mode": "normal",
+  "seed": 1567981807,
+  "initEnergy": null,
+  "initWater": null,
+  "checkpointsSaved": 5,
+  "compat": {
+    "candidateSha256": "22367fe57f49630db5dea1ef3a721d03cff728099a152504189a4a9fc4668f26",
+    "checkpointSha256": "9122d13df192a083bdbc81fb393d87fc231baa5c8a4532cecb480f04b68d8c96",
+    "circuitSha256": "9c47ae4e99401ae032ee9a7273cda09a45cd5931700110db416707a5988de230",
+    "worldSha256": "02822b632e540ef4a76f64f126bc2acd3d0ab3822d38400f1d9263cc70db1357",
+    "node": "24.22.1"
+  },
+  "savedAt": "2026-12-28T12:34:18.410Z"
+}
