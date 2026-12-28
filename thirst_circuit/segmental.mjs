@@ -31,6 +31,15 @@ const t1Counts = [0, 0]
 for (const i of forePositions) t1Counts[leg.legMN[i]]++
 const normalization = 60
 const relax = -expm1(-0.005 / 0.07)
+// The firing rate remains positive for a few milliseconds after drive
+// wanes. A normal-size rate divided by the last subnormal conductance
+// can overflow. Keep the original ordering when the quotient is finite.
+// In the extreme range multiply by a bounded fractional contribution.
+export function allocatedRate(rate, drive, total) {
+  if (drive <= 0 || total === 0) return 0
+  if (total <= rate / (Number.MAX_VALUE / 2)) return rate * (drive / total)
+  return (rate / total) * drive
+}
 function motor(a, cut) {
   const { pre, pIn, mn, mIn, r, alt, sense, rate } = this
   const z = a.reproductive.engagement?.terminal
@@ -69,9 +78,8 @@ function motor(a, cut) {
     // the positive synaptic drive among joint axes is a force approximation.
     if ((z && q >= 0) || (clean.active && t)) {
       const denom = max(0, gait) + max(0, reach) + max(0, grooming)
-      const share = denom > 0 ? mn[i] / denom : 0
-      if (clean.active && t) pool.motor[j] = (share * max(0, grooming)) / normalization
-      if (z && q >= 0) z.forceSum[k] += share * max(0, reach)
+      if (clean.active && t) pool.motor[j] = allocatedRate(mn[i], grooming, denom) / normalization
+      if (z && q >= 0) z.forceSum[k] += allocatedRate(mn[i], reach, denom)
     }
   }
   if (z)
