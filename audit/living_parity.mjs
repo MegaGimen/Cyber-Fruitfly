@@ -1,0 +1,227 @@
+// Run in two separate processes. The first loads an explicitly selected
+// checkout with the survival CLI's layout. The second executes only the
+// packed Worker supplied in the HTML, with its own catalog and replay ring.
+import { execFileSync } from 'node:child_process'
+import { readFileSync, writeFileSync, renameSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { pathToFileURL } from 'node:url'
+import { runInThisContext } from 'node:vm'
+import { gunzipSync } from 'node:zlib'
+import { createHash } from 'node:crypto'
+import assert from 'node:assert/strict'
+const args = process.argv.slice(2)
+const [mode] = args
+const arg = (key, other = null) => (args.includes(key) ? args[args.indexOf(key) + 1] : other)
+const direct = mode === 'raw',
+  output = arg('--out')
+assert.ok(
+  (direct || mode === 'packed') && output,
+  'raw --root DIR --out FILE, then packed --html FILE --ref FILE --out FILE',
+)
+const over = arg('--steps', '12000')
+const count = Number(over)
+assert.ok(Number.isInteger(count) && count > 0)
+const sha = (x) => createHash('sha256').update(x).digest('hex')
+const root = resolve(arg('--root', '.'))
+const git = (...cmd) => execFileSync('git', ['-C', root, ...cmd], { encoding: 'utf8' }).trim()
+const report = {
+  mode,
+  gitHead: git('rev-parse', 'HEAD'),
+  gitDirty: !!git(
+    'status',
+    '--porcelain',
+    '--',
+    'thirst_circuit',
+    'integrated',
+    'observe/community',
+    'unified',
+    'audit',
+  ),
+  steps: count,
+  done: 0,
+  complete: false,
+  scope:
+    'Matched normal release 1/1. Continuous 10 ms records include pose, hormone variables, actual transfers, absorption, left and right MN9 and walking rates. No episode is skipped.',
+  series: [],
+  seekChecks: 0,
+  firstMeal: null,
+  firstFlight: null,
+  firstRecovery: null,
+}
+const save = () => {
+  writeFileSync(output + '.part', JSON.stringify(report, null, 2) + '\n')
+  renameSync(output + '.part', output)
+}
+let advance, replay, read
+let ref = null
+if (direct) {
+  const load = (file) => import(pathToFileURL(resolve(root, file)).href)
+  await load('unified/native_node.mjs')
+  const { scene } = await load('survival3/layout.mjs')
+  const { CandidateRoom } = await load('thirst_circuit/candidate.mjs')
+  const w = new CandidateRoom(scene(1, 1, 'normal'))
+  const a = w.flies[0],
+    b = a.brain,
+    c = a.thirstCandidate.circuit
+  const sorted = (name) =>
+    [...c.g.byType.get(name)].sort((i, j) => c.g.nodes[i].side.localeCompare(c.g.nodes[j].side))
+  const base = sorted('MN9')
+  const shaft = ['MN2Da', 'MN2Db', 'MN2V'].map(sorted)
+  const mn2 = (j) => shaft.reduce((v, k) => v + c.v[k[j]], 0) / 3
+  read = () => ({
+    ms: w.ms,
+    x: a.x,
+    y: a.y,
+    z: a.z,
+    yaw: a.yaw,
+    leg: Array.from(b.legs.phase, Math.fround),
+    energy: a.e,
+    water: a.thermal.water,
+    insulin: a.h.insulin,
+    akh: a.h.akh,
+    tyramine: a.h.tyramine,
+    flights: a.thorax.air.total,
+    foodNL: a.stats.foodNL,
+    waterNL: a.stats.waterNL,
+    dishNL: w.food.map((f) => f.amount * 150),
+    mouth: a.proboscis,
+    cells: [
+      b.legs.state[0],
+      b.legs.state[1],
+      c.gng458,
+      c.bluebell,
+      c.gustation.tarsal[0],
+      c.gustation.tarsal[1],
+      ...c.gustation.water,
+      c.v[base[0]],
+      c.v[base[1]],
+      mn2(0),
+      mn2(1),
+      (c.gustation.deflection * 0.0873 * 180) / Math.PI,
+      b.mouth.open,
+      a.thermal.fluid.gut,
+      a.thermal.fluid.absorbed,
+      a.thermal.fluid.evaporated,
+    ],
+  })
+  advance = () => w.step()
+} else {
+  ref = JSON.parse(readFileSync(arg('--ref')))
+  assert.ok(ref.complete && ref.steps === count && !ref.gitDirty)
+  report.referenceCommit = ref.gitHead
+  const html = readFileSync(arg('--html'), 'utf8')
+  const bundle = JSON.parse(html.split('<script>window.assets=')[1].split('</script>')[0])
+  const program = gunzipSync(Buffer.from(bundle.worker, 'base64')).toString()
+  report.htmlSha = sha(html)
+  report.workerSha = sha(program)
+  assert.ok(bundle.integrated && !bundle.central)
+  globalThis.self = globalThis
+  globalThis.setInterval = () => {}
+  let view = null
+  globalThis.postMessage = (message) => {
+    view = message
+  }
+  runInThisContext(program)
+  const send = (m) => {
+    view = null
+    self.onmessage({ data: { ...m, epoch: 1 } })
+    assert.ok(view && !view.error, view?.error)
+  }
+  send({ reset: 'life' })
+  advance = () => send({ step: 1 })
+  read = () => {
+    const f = view.frame,
+      a = f.flies[0],
+      p = a.pose
+    return {
+      ms: f.ms,
+      x: p.x,
+      y: p.y,
+      z: p.z,
+      yaw: p.yaw,
+      leg: Array.from(p.leg.slice(0, 6)),
+      energy: a.body[0],
+      water: a.body[1],
+      insulin: a.body[2],
+      akh: a.body[3],
+      tyramine: a.body[4],
+      flights: a.air,
+      foodNL: a.food,
+      waterNL: a.water,
+      dishNL: f.food.map((q) => q.stock),
+      mouth: p.hinge,
+      cells: a.oralCells,
+    }
+  }
+  replay = (previous, now) => {
+    const n = view.cursor
+    send({ step: -1 })
+    assert.equal(view.cursor, n - 1)
+    assert.deepEqual(read(), previous)
+    send({ step: 1 })
+    assert.equal(view.cursor, n)
+    assert.deepEqual(read(), now)
+    report.seekChecks++
+  }
+}
+const h = createHash('sha256')
+const seen = () => h.copy().digest('hex')
+let previous = read()
+report.initial = previous
+if (ref) assert.deepEqual(previous, ref.initial)
+for (let i = 1; i <= count; i++) {
+  advance()
+  const q = read()
+  assert.equal(q.ms, 10 * i)
+  assert.equal(q.cells.length, 17)
+  assert.ok(
+    [
+      ...q.cells,
+      ...q.leg,
+      q.x,
+      q.y,
+      q.z,
+      q.yaw,
+      q.energy,
+      q.water,
+      q.insulin,
+      q.akh,
+      q.tyramine,
+      q.foodNL,
+      q.waterNL,
+    ].every(Number.isFinite),
+  )
+  h.update(JSON.stringify(q) + '\n')
+  const meal = q.foodNL > 0 && report.firstMeal === null
+  if (meal) report.firstMeal = q.ms
+  if (q.flights > 0) report.firstFlight ??= q.ms
+  if (q.foodNL > 0 && q.energy > report.initial.energy && q.water > report.initial.water && q.cells[15] > 0)
+    report.firstRecovery ??= q.ms
+  if (replay && (meal || i === 1 || i % 1000 === 0)) replay(previous, q)
+  if (i % 100 === 0 || meal || i === count) {
+    const digest = seen()
+    const row = { ...q, digest }
+    const compare = ref?.series[report.series.length]
+    report.series.push(row)
+    report.done = i
+    if (i % 1000 === 0 || meal || i === count) {
+      save()
+      console.log(mode, i, q.foodNL, q.waterNL, q.energy, q.water, q.cells[15], q.flights)
+    }
+    if (ref) {
+      if (compare?.digest !== digest) save()
+      assert.deepEqual(row, compare, 'Different trace or state at 10 ms step ' + i)
+    }
+  }
+  previous = q
+}
+report.digest = seen()
+report.complete = true
+report.same = ref
+  ? report.digest === ref.digest &&
+    report.firstMeal === ref.firstMeal &&
+    report.firstRecovery === ref.firstRecovery
+  : null
+report.recovered = report.firstRecovery !== null
+save()
+if (ref) assert.equal(report.same, true)
