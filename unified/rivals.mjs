@@ -182,6 +182,11 @@ export function rivalry(a, s, dt, cut, light, peers) {
 
 // The optional combined preparation shares exactly this anatomical view.
 // Mutable neural state, including terminal strength, is allocated per fly.
+// This identity query is safe in the solo preparation, where no peer
+// connectome is loaded.
+export function usesPreparedGraph(value) {
+  return graph != null && value === graph
+}
 export function preparedGraph() {
   if (!graph) throw Error('须先载入 MaleCNS 连接组')
   return graph

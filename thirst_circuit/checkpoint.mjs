@@ -9,7 +9,7 @@ import { createHash } from 'node:crypto'
 import { Vector3, Quaternion } from '../unified/rig_math.mjs'
 import { WaterTaste } from '../motor/water.mjs'
 import { NerveCord } from '../observe/world/cns.mjs'
-import { preparedGraph } from '../unified/rivals.mjs'
+import { preparedGraph, usesPreparedGraph } from '../unified/rivals.mjs'
 import { UnifiedLocalCircuit } from './candidate.mjs'
 
 const digest = (x) => createHash('sha256').update(x).digest('hex')
@@ -80,7 +80,9 @@ function packData(rootObj) {
     if (seen.has(o)) return { ref: seen.get(o) }
     const id = items.length
     seen.set(o, id)
-    if (o === preparedGraph() && !o.terminalPolarity && !o.row) {
+    // A solitary animal has no pulsed peer graph. Its recorder must not
+    // request graph initialization even when saving the very first state.
+    if (usesPreparedGraph(o) && !o.terminalPolarity && !o.row) {
       items.push({ kind: 'MaleCNS', hash: graphStamp(o) })
     } else if (ArrayBuffer.isView(o)) {
       items.push({ kind: 'ta', view: o })
