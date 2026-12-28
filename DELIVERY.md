@@ -1,3 +1,25 @@
+# Phase 15U–V · 复核同一只在不同需求之间的转换
+
+[连续 120 秒](results/audit/phase15t_raw-life-12000.json) · [24 个试验逐例比较](results/audit/phase15t_compare.md) · [口器异常](results/audit/phase15t_lesions.json) · [求偶和饮水共用输入](results/audit/phase15t_motor.json) · [旧版 15 分钟](results/audit/survival-phase15/current-15m/run_0.25h.json) · [公开观察室](https://megagimen.github.io/Cyber-Fruitfly/autonomous.html?scene=life&v=bc4b139)
+
+T 有同一只先饮水再进食的记录。T 独处时有非预期求偶兴奋，故没有把这次饮食记录认证为完整机制。U 测足部局部味觉，V 修复共用输入。使用给定版本的干净源码目录和与该版一致的原生扩展，结果写入新目录。对照的非零退出需要与报告一起检查。
+
+```bash
+export CYBER_CNS_MMAP=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+out=$(mktemp -d)
+python tools/foreleg_summary.py --check
+for mode in pulse dry transfer
+do
+  node --import ./tools/retina/preload.mjs audit/segmental_taste.mjs --mode "$mode" --out "$out/u-$mode.json"
+done
+for mode in orientation motor source solo
+do
+  node --import "$SRC/tools/retina/preload.mjs" audit/mouth_sources.mjs --source "$SRC" --mode "$mode" --out "$out/$mode.json"
+done
+```
+
+逐例汇总用 297be2b 或更新的报告代码。节段试验用 9402be3。口器核查脚本从 34c52c6 起可用，SRC 指向 2cddcbf 或 4bcd008。每次换版本使用不同输出目录。
+
 # Phase 15T · 前足感糖及吞咽
 
 2cddcbf 仅扩充神经回路，口器与液面几何未改变。[物理组与断路](audit/foreleg_balance.mjs)核对液面接触、抽取、吞咽和口器内残留。[独立脉冲记录](results/audit/phase15t_pulse.json)分开报告感受器侧别与撤刺激。新旧模拟均需要同一路径下对应提交的原生扩展。下列命令从含 896c8cc 核查脚本的目录执行，SRC 为干净的目标提交目录，分别取 2cddcbf 和 efd22be。输出到新目录，各试验可能在完整写出失败条件后非零退出。

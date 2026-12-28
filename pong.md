@@ -1,3 +1,12 @@
+# Phase 15V 接手点 · 2026-12-28 上海时间约 19 时
+
+原验收方在执行。按下文“1.0 的五项验收终点”推进。先看 ping.md 顶部和 git status。本机 P=/home/research/NNN/phase15。保留已有观察室、senses 和未跟踪结果。不要改后台进程所用的冻结目录。当前代码 V 为 4bcd008。口器异常是发布阻塞，已有研究页仍是 P。不要把不同提交的生活轨迹拼接。
+
+- T 出现同一只先喝水再吃食物，随后发现独处时错误触发求偶。原切断 40 条口器传入后依旧饮水。定位到湿感受、SMP389_b、SMP550、pC1_16、aSP22、MN6/7。U 接入跗节局部支路和干纸，神经测量部分通过，尚不能称已复现必要性。V 补回两颗 SMP389_b 的上游输入和实际接触负荷，修了若干按类和按编号静默不一致的问题。P/work/Vtry.log 仅为探索，不能代替冻结后复测。
+- 先检查 P/test15t/status、P/test15v/status、tmux ls 及可用内存。P/work/runSources v orientation motor source solo 用 V 复核。P/test15v/run.sh 可单独执行 lesions、nutrition、pair、motor。P/test15v/life.sh normal 1 从该版真实起点运行。P/test15v/build.sh 为未发布打包核验。按内存余量分批，不要同时冷启动多个大进程。用 P/work/save_audit.py 归档完成的 JSON，P/work/packMilestones.py 校验存档。T 出现过误判，故即使打包通过也不要自动发布。
+- 下一项飞行正在和脚触觉对齐。看 P/work/vAircut1.json 和 aircut.mjs，固定 2 s 后干预只做因果定位。单独取消持续的翼机械感受或上位 AN19B001 可使振翅停止，单独拉满 Moonlander 不行。不可将足触、时间或 Moonlander 直接写成停翼开关。研究可核验的中间细胞或力学耦合。原论文 PMC13596260 全文在 P/papers。
+- 历史 524c0f7 过 22 小时，后代已封存到 8 小时。下一节点 24 h 和 F1 的 32,400 s。长期对照和独立 P、T 生活实验均继续运行。每阶段分别提交代码、正反完整证据以及最新交付说明，推送 origin/main。
+
 # Phase 15T–U 接续点 · 2026-12-28 上海时间约 18 时 16 分
 
 用户让原验收方亲自接手。先看 ping.md 顶部、本文“1.0 的五项验收终点”、git status 和本机作业。继续做研发和独立实测，分批提交自己的代码、结果、文档，推送 origin/main。保留用户未提交的观察室、senses 等改动。绝不改写正在跑的版本。P=/home/research/NNN/phase15。检查内存，避免并行启动多个高内存进程。

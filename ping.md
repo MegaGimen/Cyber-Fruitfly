@@ -1,3 +1,11 @@
+# Phase 15U–V · 同一只个体先喝水后进食，发现口器共用输入问题
+
+1. **神经自主性部分通过。** [24 次配对初态](results/audit/phase15t_compare.md)中，0.5 µL 糖滴有三次从无变有，0.5 µL 水滴有一次反向变化。9402be3 [第四、第五跗节](results/audit/phase15u_pulse.json)有分开的细胞响应。[八套对应](results/audit/phase15u_transfer.json)未能证明阻断局部味觉足以恢复行走和转身。
+2. **连续生活未通过。** [2cddcbf 连续 120 秒](results/audit/phase15t_raw-life-12000.json)在第 2 秒采样时已有纯水摄入，68.98 秒首次吞入食物，72.23 秒体水和能量均超过初值。累计纯水 173.08 nL，食物 216.96 nL，确认飞行 0 次。相同条件下的 [aea6688 前 900 秒](results/audit/survival-phase15/current-15m/run_0.25h.json)只进食了 24.79 nL。两条时间线各自独立。旧 524c0f7 正常组过 22 小时仍无摄入。
+3. **繁殖未通过。** [旧谱系后代第 8 小时](results/audit/survival-phase15/f1-28800/record.json)仍然存活但未摄入。T 在独处也出现 aSP22 放电，不能把这组信号当作与雌性相遇的证明。V 在追查并修复这一路。
+4. **观察室部分通过。** [公开研究页](https://megagimen.github.io/Cyber-Fruitfly/autonomous.html?scene=life&v=bc4b139)仍为 P。T 成品构建通过了快速、静止及原速暗盘检查。由于口器断路反例，暂未发布 T。
+5. **复现部分通过。** [原先 40 对传入断路](results/audit/phase15t_lesions.json)在 10 秒内仍饮水 32.74 nL。[逐路复核](results/audit/phase15t_motor.json)证实求偶输入仍到达 MN6、MN7，直接阻断这两类神经后不再摄入。V 版 4bcd008 补入 SMP389 传入并统一干预，待同版验收。
+
 # Phase 15T · 小糖滴恢复吞咽，触足与张口的顺序可复查
 
 1. **神经自主性部分通过。** [观测表](results/audit/phase15t_development.json)中，0.5 µL 糖滴从足触无摄入变成 210 ms 足触、270 ms 唇触、370 ms 吞咽。新增的 111 个细胞静默后仍能吃，主要证据指向已接入的突触负荷改变了输入比例。[左右单足刺激](results/audit/phase15t_pulse.json)都能传到 MN9。右侧唇瓣单给水与撤刺激后 350 ms 衰减仍有失败，0.2 µL 糖滴未摄入。

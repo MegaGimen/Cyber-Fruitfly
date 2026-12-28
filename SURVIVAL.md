@@ -1,3 +1,10 @@
+# Phase 15U–V · 同一只的饮水和进食
+
+- [x] [T 两分钟记录](results/audit/phase15t_raw-life-12000.json)中先有纯水，再有食物，体水和能量均回升。仅是该次短测。
+- [ ] [T 独处时错误的求偶输入](results/audit/phase15t_motor.json)仍让口器旧投射断路后的个体喝到水，V 正复核。这限制了对前一项神经机制的解释。
+- [ ] [局部味觉受器静默](results/audit/phase15u_dry.json)后在糖上仍然基本静止。[多套感器位置](results/audit/phase15u_transfer.json)没有稳健的转向变化。
+- [ ] 旧后代已到 [8 小时](results/audit/survival-phase15/f1-28800/record.json)，仍未摄入。同版完整生活、起降、繁殖和代际补给尚未通过。
+
 # Phase 15T · 伸嘴与摄入
 
 - [x] [匹配的左右前足试验](results/audit/phase15t_pulse.json)可兴奋 MN9。0.5 µL 糖滴能实际吞咽。
