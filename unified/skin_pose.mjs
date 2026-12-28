@@ -30,8 +30,13 @@ export function skinPose(a) {
     leg[i + 26] = clip(3 * (u.reverse ?? 0))
   }
   if (m.stance) leg.set(b.legs.lean, 24)
+  // Wing excursion can precede tarsal release. A loaded preparation
+  // carries its weight on the stance solver even when its wings beat.
+  const suspended = a.thirstCandidate?.wingPower ? clip(1 - m.foot) : undefined
+  const wing = max(p.left, p.right)
   const pose = {
-    ...(m.stance ? { t2: m.stance.angles(b.legs.lean, step, max(p.left, p.right)) } : {}),
+    ...(suspended === undefined ? {} : { suspended }),
+    ...(m.stance ? { t2: m.stance.angles(b.legs.lean, step, wing * (suspended ?? 1)) } : {}),
     unfold: [a.rival.left, a.rival.right],
     x: a.x,
     y: a.y,

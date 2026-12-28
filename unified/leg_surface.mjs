@@ -107,7 +107,7 @@ function angles(p, t, a, air) {
   a.head_abduct = 0.018 * p.turn
 }
 export function place(p, t, rig = build()) {
-  const air = min(1, max(p.wingL, p.wingR))
+  const air = min(1, max(p.wingL, p.wingR)) * (p.suspended ?? 1)
   angles(p, t, rig.angles, air)
   for (const [i, row] of spec.entries()) {
     const seg = rig.transforms[i]

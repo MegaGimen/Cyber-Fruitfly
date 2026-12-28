@@ -13,7 +13,7 @@ export function decode(p) {
   )
 }
 export function rootPose(p) {
-  const air = Math.min(1, Math.max(p.wingL, p.wingR))
+  const air = Math.min(1, Math.max(p.wingL, p.wingR)) * (p.suspended ?? 1)
   return {
     roll: p.alive === false ? Math.PI : -p.turn * 0.023 * air,
     pitch: -(0.48 + p.pitch) * air + (p.nod ?? 0),

@@ -1,3 +1,4 @@
+import {launchContact,wingContacts} from './wing_power.mjs'
 import {excludedFemale,femaleAfferents} from './female_link.mjs'
 import {uniqueDirectionCell, ownedDirectionEdge, shareDirection, shareContact} from './direction.mjs'
 import {strideTouch,strideRefHz} from './stride.mjs'
@@ -214,12 +215,13 @@ export function launchStep(a, s, cut) {
   }
   const current = f.buf.drive
   for (let j = 0; j < maps.drive.length; j++) current[j] = u[maps.drive[j]]
+  launchContact(a,cut,current)
   if (f.maintenance) {
     f.maintenance.block = cut.PAM ? 'PAM' : cut.OAMB ? 'OAMB' : cut.MBON ? 'MBON' : null
     f.maintenance.add(current, b.wings.unloaded)
   }
   const off = cut.voluntary || cut.flight || cut.initiation
-  const threshold = 0.18 + 0.4 * b.wings.arrest
+  const threshold = 0.18
   for (let j = 0; j < maps.drive.length; j++) {
     const k = maps.drive[j]
     v[k] = off || disabled(k, cut, blocked) ? 0 : v[k] + 0.4 * (pos(current[j] - threshold) - v[k])
@@ -235,7 +237,6 @@ export function launchStep(a, s, cut) {
   env.habituation = f.habituation
   env.tendency = f.driveMean
   env.appetitive = f.oa
-  settleTouch(a)
   q.afferents++
 }
 // Weighted state correction for the historical leg solver. touchDrive
@@ -247,7 +248,7 @@ export function syncTouch(a, cut) {
   if (!q) return
   for (const [j, k] of data.touch) q.contact[k] = cut.touchIN ? 0 : l.touchCurrent[j]
 }
-function settleTouch(a) {
+export function settleTouch(a) {
   const q = a.thirstCandidate.launch,
     l = a.brain.legs
   const d = q.temp.fill(0)
@@ -269,6 +270,11 @@ function settleTouch(a) {
     l.touchIN[j]=shared
   }
   shareContact(a,d)
+  for(const [i,j] of wingContacts){
+    const shared=a.brain.wings.saccade[j]
+    d[i]+=shared-l.touchIN[i]
+    l.touchIN[i]=shared
+  }
   const corrected = q.correction.fill(0)
   project['touchIN>walkDN'](d, corrected)
   const control = l.control.fill(0)

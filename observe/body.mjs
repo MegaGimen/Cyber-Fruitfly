@@ -97,7 +97,7 @@ export function anatomy(data,buffer,lod){
     // models, for example when moving through history across eclosion.
     bodies.wing_left.scale.setScalar(a.wingRatio??1)
     bodies.wing_right.scale.setScalar(a.wingRatio??1)
-    const air=min(1,max(a.wingL,a.wingR))
+    const beating=min(1,max(a.wingL,a.wingR)),air=beating*(a.suspended??1)
     for(const h of hairs)h.visible=!cheap&&pixels>155&&h.userData.longSetae
     for(const h of sexComb)h.visible=!cheap&&sex==='M'&&pixels>155
     for(const m of meshes)m.castShadow=pixels>24&&!m.material.transparent
@@ -147,7 +147,7 @@ export function anatomy(data,buffer,lod){
       }
       const seq=stroke[Math.floor(a.beat*stroke.length)%stroke.length]
       const amplitude=sign>0?a.wingL:a.wingR
-      joints['haltere_'+sd].angle=-air*.48*sin(a.beat*PI*2)
+      joints['haltere_'+sd].angle=-beating*.48*sin(a.beat*PI*2)
       const song=a.displays?.[sign>0?0:1]??(sign*a.turn>0?a.song:0)
       for(const [i,k] of ['yaw','roll','pitch'].entries()){
         const rest=a.hingeWing?.[(sign>0?0:3)+i]??(fold[i]-song*[1.2,.4,-1][i])

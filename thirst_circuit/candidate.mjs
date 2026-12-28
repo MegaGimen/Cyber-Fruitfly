@@ -1,5 +1,6 @@
+import {bindWingPower,unbindWingPower} from './wing_power.mjs'
 import {bindCycle,unbindCycle,senseContext} from './cycle.mjs'
-import {bindDirection, unbindDirection, integrateDirection, descending} from './direction.mjs'
+import {bindDirection, unbindDirection, integrateDirection} from './direction.mjs'
 import {bindStride, unbindStride} from './stride.mjs'
 import {updateDisplay,displayReadout}from './display.mjs'
 // Unified single-specimen MaleCNS v1.0 local circuit replacing Priority 1
@@ -1834,7 +1835,9 @@ export function installFlyHooks(w, a) {
     // Replace artificial rest/brake gates with unified sleep-ring & GNG458 circuit outputs.
     // BRK reaches DNg100 via measured contacts and acts on stance separately.
     brain.rest = unified.sleepRest
-    brain.brake = clip(max(unified.gng458, unified.sleepRest, brain.contact, brain.pressure, brain.ovi))
+    // Compatibility readout for the earlier mouth-height estimator.
+    // Neither wing recruitment nor gait receives a common veto.
+    brain.brake = unified.gng458
     env.explore=0
     env.steerGain=1
     env.vigor=1
@@ -1849,26 +1852,7 @@ export function installFlyHooks(w, a) {
     env.flight.afferents = (_fb,fs,fcut={})=>launchStep(a,fs,{...w.cut,...fcut})
   }
 
-  b.wings.recruit = (fb, fs, fcut = {}) => {
-    const mergedCut = { ...w.cut, ...fcut }
-    descending(a,mergedCut)
-    const wakeFactor = max(0, 1 - unified.sleepRest)
-    const bodyRestraint = clip(max(fb.contact, fb.ovi, fb.pressure))
-    // Escape currents reach the wing/jump and MDN systems separately.
-    // A global alarm value cannot substitute for forward DN activity.
-    fb.advance = mergedCut.walk || mergedCut.DNg100 ? 0 : clip(unified.dng100 * wakeFactor * (1 - bodyRestraint))
-    fb.landing = clip(fb.contact + unified.gng458 + (env?.landing ?? 0) + 0.6 * b.wings.reach)
-    const savedGoal = fb.goal
-    const savedFood = fb.food
-    fb.goal = 0
-    fb.food = 0
-    try {
-      return Object.getPrototypeOf(b.wings).recruit.call(b.wings, fb, fs, fcut)
-    } finally {
-      fb.goal = savedGoal
-      fb.food = savedFood
-    }
-  }
+  bindWingPower(a)
 
   b.wings.afferents = (s, legs, cut) => {
     return protoAfferents.call(b.wings, s, legs, cut)
@@ -1881,6 +1865,7 @@ export function detachCandidateHooks(w) {
     const b = a.brain
     detachMaintenance(a)
     unbindEngagement(a)
+    unbindWingPower(a)
     unbindCycle(a)
     unbindDirection(a)
     unbindStride(a)

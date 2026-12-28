@@ -1,6 +1,7 @@
 // Adult sensorimotor tick for CandidateRoom. The earlier Brain.update
 // remains available to archived experiments only. Input origin, bilateral
 // signs and the old pulse clocks are retained. No action label is read.
+import { settleTouch } from './recruitment.mjs'
 import net from '../ecology/circuits.json' with { type: 'json' }
 import extra from '../endocrine/extra.json' with { type: 'json' }
 import { clip, mean } from '../motor/connect.mjs'
@@ -125,6 +126,7 @@ function adult(a, s, h, cut = {}) {
   b.searchMap?.guide(s, b, cut, dt)
   b.tonicNoise?.step(s, dt, cut)
   b.wings.recruit(b, s, cut)
+  settleTouch(a)
   b.jump = mean(b.wings.jump)
   b.wings.thoracic(cut)
   b.flight = mean(b.wings.drive)

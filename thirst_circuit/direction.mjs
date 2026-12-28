@@ -81,6 +81,10 @@ const norm = Object.fromEntries(
 )
 const coreIndex = new Map(nodes.map((v, j) => [v.idx, j]))
 const contactIndex = tactile.groups.touchIN
+const wingContacts = tactile.groups.saccade.flatMap((k,j)=>{
+ const i=contactIndex.indexOf(k)
+ return i<0?[]:[[i,j]]
+})
 const contactShared = contactIndex.flatMap((i, j) => (coreIndex.has(i) ? [[j, coreIndex.get(i)]] : []))
 const walkSlots = tactile.groups.walkDN.map((i) => coreIndex.get(i))
 const tactileSkip = contactIndex.flatMap((i, j) =>
@@ -267,6 +271,9 @@ export function integrateDirection(a, cut) {
   for (const [k, j, i] of db.touch) if (k !== 'visual') d.shared[k][j] = cut.touchIN ? 0 : l.touchCurrent[i]
   const touch = d.touch.fill(0)
   d.contact.set(l.touchIN)
+  // DNa15 is shared with the wing steering preparation. Read the last
+  // common membrane before this interval's wing/leg convergence.
+  for (const [i,j] of wingContacts) d.contact[i]=b.wings.saccade[j]
   for (const [j, k] of launch.touch) d.contact[j] = t.launch.rate[k]
   for (const j of tactileSkip) d.contact[j] = 0
   d.neutral.fill(0)
