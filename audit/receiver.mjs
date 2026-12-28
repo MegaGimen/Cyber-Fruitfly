@@ -57,7 +57,9 @@ function play({ hz = 232, ipi = 35, peak = 1, rms = null, sp = 0, cut = {}, lega
   const records = []
   const neural = digest(),
     valve = digest(),
-    upstream = digest()
+    upstream = digest(),
+    antenna = digest(),
+    pC1Only = digest()
   let firstOpen = null
   for (let i = 0; i < 240; i++) {
     const t = i * 10 - 800
@@ -90,6 +92,8 @@ function play({ hz = 232, ipi = 35, peak = 1, rms = null, sp = 0, cut = {}, lega
     if (b.aperture > 0.46) firstOpen ??= row[0]
     records.push(row)
     upstream.update(JSON.stringify([x.activity, b.pC1]))
+    antenna.update(JSON.stringify([x.activity, x.rate['JO-A'], x.rate['JO-B']]))
+    pC1Only.update(JSON.stringify(b.pC1))
     neural.update(JSON.stringify([b.pC2l, b.vpoEN, b.vpo, b.reject]))
     valve.update(JSON.stringify([b.aperture, b.extrusion]))
   }
@@ -120,6 +124,8 @@ function play({ hz = 232, ipi = 35, peak = 1, rms = null, sp = 0, cut = {}, lega
     rejection: observation(10),
     aperture: observation(11),
     upstream: upstream.digest('hex'),
+    antenna: antenna.digest('hex'),
+    pC1Only: pC1Only.digest('hex'),
     neural: neural.digest('hex'),
     body: valve.digest('hex'),
     samples: records
@@ -134,6 +140,14 @@ const trials = {
   noEar: { cut: { hearing: true } },
   noJOids: { cut: { bancIds: [...ears.groups['JO-A'], ...ears.groups['JO-B']] } },
   noP1: { cut: { pC1: true } },
+  noP1Ids: { cut: { bancIds: ears.groups.pC1 } },
+  noReturn: { cut: { noAuditoryReturns: true } },
+  noPcReturn: { cut: { noPcReturn: true } },
+  noDnReturn: { cut: { noDnReturn: true } },
+  noReturnNoRelay: { cut: { noAuditoryReturns: true, auditoryRelay:true } },
+  noReturnNoVpo: { cut: { noAuditoryReturns: true, vpoEN:true } },
+  noVpoToP1: { cut: { 'vpo>pC1': true } },
+  noP2ToP1: { cut: { 'pC2l>pC1': true } },
   noVpoEN: { cut: { vpoEN: true } },
   noVpoIds: { cut: { bancIds: ears.groups.vpoEN } },
   noP2: { cut: { pC2: true } },
@@ -179,6 +193,11 @@ report.checks = {
   projection:
     m.noVpoEN.aperture.peak === 0 && m.noVpoIds.body === m.noVpoEN.body && m.noVpoEN.neural === m.noVpoIds.neural,
   terminal: m.noVpoDN.aperture.peak === 0,
+  // Preserve the prior joint antenna + pC1 test, including a mismatch
+  // if pC1 is now also a target of the newly measured feedback.
+  antennaIntact: [m.noRelay,m.noVpoEN,m.noReturn,m.noP1,m.noVpoDN].every(a=>a.antenna===ref.antenna),
+  categoryAndID: m.noP1.pC1Only===m.noP1Ids.pC1Only && m.noP1.neural===m.noP1Ids.neural && m.noP1.body===m.noP1Ids.body,
+  withoutReturns: m.noReturnNoRelay.upstream===m.noReturn.upstream && m.noReturnNoVpo.upstream===m.noReturn.upstream,
   upstreamIntact: m.noRelay.upstream === ref.upstream && m.noVpoEN.upstream === ref.upstream,
   sensitivityToStatus:
     m.mated.aperture.mean < ref.aperture.mean &&

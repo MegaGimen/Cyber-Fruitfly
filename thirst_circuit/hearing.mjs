@@ -4,6 +4,7 @@
 // partner attributes, angular positions or mating scores enter this graph.
 import { acousticPerMs, receiverState, transduceSound } from './arista.mjs'
 import net from './auditory.json' with { type: 'json' }
+import back from './auditory_return.json' with { type: 'json' }
 import base from '../reproduction/banc.json' with { type: 'json' }
 import { mean } from '../motor/connect.mjs'
 const { cells, edges, groups } = net
@@ -21,7 +22,8 @@ const output = ['relay', 'parallel', 'vpoEN', 'pC2l', 'vpo', 'reject']
 const vector = (k) => new Float64Array(groups[k].length)
 const buffers = (keys) => Object.fromEntries(keys.map((k) => [k, vector(k)]))
 const tags = Object.fromEntries(Object.entries(groups).map(([k, v]) => [k, v.map((i) => cells[i][1])]))
-const destinations = Object.fromEntries(output.map((k) => [k, []]))
+const receiving = output.concat('pC1')
+const destinations = Object.fromEntries(receiving.map((k) => [k, []]))
 const conductance = buffers(output),
   total = buffers(output)
 // Candidate efficacy of one standard fluctuation in independent inputs.
@@ -29,7 +31,13 @@ const conductance = buffers(output),
 // intact graph. Do not rescale after lesions.
 const hz = (k) => (k === 'pC1' ? 20 : ears.includes(k) ? 200 : 100)
 const functional = new Set(['vpoEN>vpo', 'pC2l>vpo', 'pC2l>reject', 'vpoEN>reject'])
-for (const [k, row] of Object.entries(edges)) {
+// Existing feedforward and recurrent auditory currents share exactly
+// the same ports as the omitted return projections. No additional copy
+// of a pC1, vpoDN or rejection neuron is created here.
+for (const [k, row] of [...Object.entries(edges), ...Object.entries(back.edges)]) {
+  const extra = Object.hasOwn(back.edges, k)
+  if (extra && (Object.hasOwn(edges, k) || Object.hasOwn(base.edges, k)))
+    throw Error('Duplicated auditory projection ' + k)
   const [src, dst] = k.split('>')
   const n = row.length / 3
   const reference = hz(src)
@@ -43,11 +51,20 @@ for (const [k, row] of Object.entries(edges)) {
       size = row[i * 3 + 2]
     predicted[i] = size * cells[groups[src][r]][3]
     weight[i] = functional.has(k) ? size : predicted[i]
-    conductance[dst][j] += size * size
-    total[dst][j] += size
+    if (extra) {
+      if (size <= 0 || j >= groups[dst].length || r >= groups[src].length ||
+          size > back.fullInputs[dst][j] || groups[src][r] === groups[dst][j])
+        throw Error('Invalid return edge ' + k)
+    } else {
+      // Keep the legacy count-linear comparator denominators intact.
+      conductance[dst][j] += size * size
+      total[dst][j] += size
+    }
   }
   destinations[dst].push({
     src,
+    extra,
+    descending: src === 'vpo' || src === 'reject',
     name: k,
     add(x, u, h, nt, linear) {
       const w = nt ? predicted : weight
@@ -86,8 +103,9 @@ const sensory = ears.concat('relay', 'parallel')
 export function auditoryState() {
   return {
     rate: buffers(sensory),
-    input: buffers(output),
-    hyper: buffers(output),
+    input: buffers(receiving),
+    hyper: buffers(receiving),
+    pC1Delta: vector('pC1'),
     voltage: buffers(output),
     mask: buffers(Object.keys(groups)),
     activity: new Float64Array(2),
@@ -122,12 +140,19 @@ function firing(v) {
 function advance(x, src, cut) {
   const linear = cut.soundLinear || cut.soundL1
   const eInh = cut.soundStrongInhibition ? -30 : reversal.inhibitory
-  for (const k of output) {
-    const u = x.input[k].fill(0),
-      h = x.hyper[k].fill(0)
+  for (const k of receiving) {
+    const pc = k === 'pC1'
+    // Only the slower pC1 cells integrate over the entire acoustic frame.
+    const u = x.input[k], h = x.hyper[k]
+    if (!pc) {
+      u.fill(0)
+      h.fill(0)
+    }
     for (const item of destinations[k]) {
       if (cut[item.name] || (cut.auditoryFeedback && k === item.src)) continue
-      item.add(src[item.src], u, h, cut.ntOnly || cut.soundPredicted, linear)
+      if (item.extra && (cut.noAuditoryReturns || (pc && cut.noPcReturn) ||
+          (cut.noDnReturn && item.descending))) continue
+      item.add(src[item.src], u, h, cut.ntOnly || cut.soundPredicted, !pc && linear)
     }
   }
   for (const k of output) {
@@ -160,6 +185,7 @@ function advance(x, src, cut) {
   }
 }
 const alias = {
+  pC1: 'pC1',
   'JO-A': 'joA',
   'JO-B': 'joB',
   pC2l: 'pC2',
@@ -172,10 +198,36 @@ const alias = {
 function lesions(x, cut) {
   // IDs are strings and reside in a separate namespace from MaleCNS.
   const ids = cut.bancIds ? (cut.bancIds instanceof Set ? cut.bancIds : new Set(cut.bancIds)) : null
-  for (const k of [...ears, ...output]) {
+  for (const k of [...ears, ...receiving]) {
     const mask = x.mask[k]
     const off = cut[alias[k]] || (cut.hearing && ears.includes(k)) || (k === 'vpo' && cut.reject)
     for (let j = 0; j < mask.length; j++) mask[j] = +!!(off || ids?.has(groups[k][j]) || cut[tags[k][j]])
+  }
+}
+// At receiveSound, ReproductiveCircuit has advanced pC1 from the previous
+// value x0 to x0 + alpha * (f(u) - x0). Its original summed input u is
+// still on the bus. Add only alpha * (f(u + du) - f(u)), so that each
+// cell receives one, not two, membrane updates. du includes the extra
+// shunt on the same resting-potential scale as the other hearing cells.
+// Sound feeds these cells at the end of the sampled interval. Downstream
+// cells see the completed pC1 state in the next hearing interval.
+function feedback(b, x, cut, dt) {
+  const alpha = -expm1(-dt / 0.065)
+  const inh = cut.soundStrongInhibition ? -30 : reversal.inhibitory
+  const strength = conversion / (dt * 1000)
+  x.pC1Delta.fill(0)
+  for (let i = 0; i < b.pC1.length; i++) {
+    if (x.mask.pC1[i]) {
+      b.pC1[i] = 0
+      continue
+    }
+    const e = strength * x.input.pC1[i], h = strength * x.hyper.pC1[i]
+    if (!e && !h) continue
+    const baseInput = b.u[i]
+    const target = (7 * baseInput + reversal.excitatory * e + inh * h) / (7 * (1 + e + h))
+    const delta = alpha * (max(0, tanh(target)) - max(0, tanh(baseInput)))
+    x.pC1Delta[i] = delta
+    b.pC1[i] = max(0, b.pC1[i] + delta)
   }
 }
 export function listen(b, x, wave, cut = {}, dt = 0.01) {
@@ -185,6 +237,12 @@ export function listen(b, x, wave, cut = {}, dt = 0.01) {
     throw Error('Acoustic field is missing substeps')
   const src = { ...x.rate, vpo: b.vpo, vpoEN: b.vpoEN, pC2l: b.pC2l, reject: b.reject, pC1: b.pC1 }
   lesions(x, cut)
+  x.input.pC1.fill(0)
+  x.hyper.pC1.fill(0)
+  for (const k of receiving) {
+    const mask = x.mask[k]
+    for (let i = 0; i < mask.length; i++) if (mask[i]) src[k][i] = 0
+  }
   let sum = 0
   for (let t = 0; t < steps; t++) {
     sum += receptor(x, segment, t * acousticPerMs, cut)
@@ -200,7 +258,10 @@ export function bindHearing(a) {
   if (a.brain.banc) {
     t.hearing ??= auditoryState()
     a.stimulus.acoustic ??= new Float64Array(samples)
-    a.brain.banc.receiveSound = (s, cut, dt) => listen(a.brain.banc, t.hearing, s.acoustic, cut, dt)
+    a.brain.banc.receiveSound = (s, cut, dt) => {
+      listen(a.brain.banc, t.hearing, s.acoustic, cut, dt)
+      feedback(a.brain.banc, t.hearing, cut, dt)
+    }
   } else {
     t.source ??= { wave: new Float64Array(samples), pending: new Float64Array(samples) }
   }
