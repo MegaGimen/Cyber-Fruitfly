@@ -1,0 +1,112 @@
+{
+  "scene": "normal",
+  "ticks": 3600,
+  "gitHead": "65bb70bbeef7b486270283ef26af1a3d8fd34866",
+  "gitDirty": false,
+  "complete": true,
+  "harness": "215a7eafe50856065c0aac8b2a82e6c0c5975edd22902fdf2c8e84ec6f213d06",
+  "scope": "Observer only. Units are mV relative to rest, times in ms. An input contribution quantifies the voltage in the intact recorded trajectory. It is not the behavioural effect of a lesion.",
+  "events": [
+    {
+      "atMS": 28498.2,
+      "cell": 1,
+      "voltage": 7.012006372828064,
+      "net": 7.012006372827932,
+      "previousMS": null,
+      "position": [
+        4.518502743821814,
+        -31.04450744568636,
+        0,
+        -1.020072168684456
+      ],
+      "touch": 0,
+      "others": [],
+      "P1": 0.004468349796181266,
+      "pip": 0.021038193368175855,
+      "clasp": 0.00024136253084499528,
+      "legSugar": 0,
+      "sweetLips": 0,
+      "shares": {
+        "PLP092": 5.673528456283403,
+        "graded": 1.411936283269948,
+        "PLP019": -0.06609498675003087,
+        "AOTU041": -0.014008139752061185,
+        "AVLP476": 0.006644759776672081
+      },
+      "strongest": [
+        {
+          "id": 11637,
+          "type": "PLP092",
+          "contacts": 76,
+          "source": "middle",
+          "count": 10,
+          "contribution": 5.673528456283403,
+          "lastArrivalMS": 28493.3
+        },
+        {
+          "id": 521059,
+          "type": "PLP019",
+          "contacts": 5,
+          "source": "middle",
+          "count": 2,
+          "contribution": -0.06609498675003087,
+          "lastArrivalMS": 28456.4
+        },
+        {
+          "id": 10031,
+          "type": "AOTU041",
+          "contacts": 5,
+          "source": "middle",
+          "count": 1,
+          "contribution": -0.011388241555499654,
+          "lastArrivalMS": 28424.3
+        },
+        {
+          "id": 10898,
+          "type": "AVLP476",
+          "contacts": 1,
+          "source": "middle",
+          "count": 9,
+          "contribution": 0.006644759776672081,
+          "lastArrivalMS": 28441.4
+        },
+        {
+          "id": 10502,
+          "type": "AOTU041",
+          "contacts": 1,
+          "source": "middle",
+          "count": 1,
+          "contribution": -0.002619898196561532,
+          "lastArrivalMS": 28427.1
+        }
+      ]
+    }
+  ],
+  "error": {
+    "voltage": 4.796163466380676e-14,
+    "current": 3.019806626980426e-14,
+    "packet": 0,
+    "decomposition": 1.3233858453531866e-13
+  },
+  "frames": 3600,
+  "outcomes": {
+    "spikes": [
+      0,
+      1
+    ],
+    "foodNL": 5.726563509929861,
+    "waterNL": 164.18174557474097,
+    "position": [
+      25.81382802771187,
+      6.764467731551372,
+      0
+    ]
+  },
+  "checks": {
+    "pairedInputs": true,
+    "membrane": true,
+    "ledger": true,
+    "unchanged": true
+  },
+  "integrity": true
+}

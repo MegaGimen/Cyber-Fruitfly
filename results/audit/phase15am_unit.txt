@@ -1,0 +1,51 @@
+Opt-in visual projections 5357463c66b34287abfcf8eae6799609e2e9251631cd53ea7521e79ceb2c36a2 AVX-512F
+✔ Calibrated swept volume differs from chamber volume. Only frequency and stroke were fitted (21.036986ms)
+✔ Viscosity interpolates the temperature and sucrose table without relying on food labels (21.124368ms)
+✔ At the prior physical scale both ledgers give identical transfers on a deterministic mixed sequence (8124.201157ms)
+✔ A real inlet is necessary and removal of the compression signal prevents swallowing (88754.814703ms)
+✔ A silent packet stream preserves every graded voltage, current, spike and reset (17.919618ms)
+✔ Single signed spike gives the closed-form potential with no smoothing or duplicated delay (8.909028ms)
+✔ Mixed impulses match a separate 0.1-ms reference including refractory and carry-over intervals (59.984958ms)
+✔ All registered sign-weighted spikes arrive once, even across a 10-ms frame boundary (8.549938ms)
+✔ The two live DNa12 cells use the actual packets once and have no hidden graded copy (21351.907502ms)
+✔ Axon cut leaves the corresponding presynaptic cells active, graded control disables all impulses (32946.683545ms)
+✔ Measured inhibitory contacts contribute once at full activity, continuously between zero and full (15.664296ms)
+✔ Real loads, terminal release and non-GABA inputs do not change when the feedback neurons become silent (2.286314ms)
+✔ Central terminal dynamics converge at rest and scale with the exact integrated rate under sustained activation (87.659108ms)
+✔ A coincident refill and conductance pole stays finite and agrees with independent quadrature (0.772892ms)
+✔ Every reciprocal branch is restricted to its receiver. No change at feedforward axons or in the paired reference (99.151318ms)
+✔ All 44 projections respect the original sensory owner and individual body-ID lesions (62.232911ms)
+✔ The collateral cut preserves the independent pressure-to-MN11 path and the natural anterior input (28.432331ms)
+✔ Unforced droplet contact supplies pressure to GNG014 after liquid enters the mouth (24524.968159ms)
+✔ A compact state for every afferent or readout, no duplicate actuator (44.182268ms)
+✔ Afferent addresses and output raster identify original cells and respect a sensory cut (122.033205ms)
+✔ Single male and two-fly observation use the same preparation without initialising the old graph (4124.465209ms)
+✔ Observation.next records every registered afferent and wing sensor on actual display frames (3327.159963ms)
+✔ All new postsynaptic scales use the matching body, exclude peripheral terminals and avoid duplicate shunts (152.319437ms)
+✔ Silent registered axons exactly preserve the original input scale up to roundoff (1.388069ms)
+✔ Signed mixed currents and open conductances agree with independent edge sums including shuffled lesions (419.815377ms)
+✔ DSOG1 uses the four matched cells and 11 independently thresholded two-hop partners (97.546074ms)
+✔ Each new premotor input is signed and cut independently of pharyngeal filling (11.019197ms)
+✔ Grooming and threat views do not independently integrate a shared DSOG1 or DNg74 membrane (12441.973387ms)
+✔ Every reciprocal contact is either in the incoming matrix or in the returning conductance, once (185.85683ms)
+✔ An inactive feedback partner gives zero current and shunt. All active paths enter with their own sign (3.319542ms)
+✔ GNG552 and VES043 receive both sets of signals on their existing membranes (98.008206ms)
+✔ The four touch views keep the exact canonical membrane value in a free encounter (15841.553515ms)
+✔ a solitary fly restores without loading the peer graph or losing flight and visual bindings (15935.277891ms)
+✔ Incoming loads, axons, previous 89 cell pairs and both polarities (50.180456ms)
+✔ All AN to AN contacts use the old state, lesions do not rescale remaining inputs (98.106288ms)
+✔ Solitary observer is passive and measures mouth withdrawal before delayed swallowing (14518.022132ms)
+✔ Compatibility tag scope includes secondary neural modules and the trace, excludes published results (23.091092ms)
+✔ Only the two verified MP1B neurons, four MP3 neurons and registered receptor groups are used (22.609039ms)
+✔ Sustained nutritional reference and reversible cell cuts alter peptide release with the prespecified time scales (18.893245ms)
+✔ Both whole-labellum calibration endpoints survive. T2, T3, water and taste adaptation are unaffected by the receptor channel (1.548014ms)
+✔ The same live cells own both projections and respond to input current, never a duplicate membrane (5682.246249ms)
+✔ Actual frames expose the slow hormone separately from fast neural activity (1413.963759ms)
+ℹ tests 42
+ℹ suites 0
+ℹ pass 42
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 265295.691172
