@@ -1,3 +1,11 @@
+# 15BQ–BT · 同一只已经能结束第一餐、离开、回来再吃
+
+1. **神经局部通过。** 4e7d863 加入已有口器和咽部感受器到 92 颗局部细胞的 3930 个接触。aeb2e3e 按 62 个位置计算 40 条刚毛输入。7163f8d 在同一接收者合并原始电流。[两次停食与断路](audit/MOUTH_TOUCH.md)显示，先收嘴后走开，约束躯干仍停止。两餐各自在结束前约 0.6 秒保存状态，在之后 2.5 秒里，实际取液 2.404 与 1.930 nL。只断新增的到 GNG054 的触觉与喉部投射后为 19.299 与 19.113 nL。仍不能据此认定是嗉囊饱足或获得活体功能证明。
+2. **个体生存未通过。** [正常组头三分钟](results/audit/survival-phase15/bt-180s/run.json)两餐吞入糖液共 82.23 nL，嗉囊最高 46.07 nL，未发生限流或体水超量。[独立从零复算](results/audit/phase15bt_returns.json)证实离开后重新接触并摄入。纯水盘足触 8.14 秒却没有唇触，无飞行。同一只由 180 秒恢复，继续计算。
+3. **繁殖未通过。** 本轮没有从未受精亲代到 F1 自主生活的全段结果。
+4. **观察室未发布更新。** 7163f8d 水池短饮仍未通过。[4189ead 的水感时间拟合](audit/PPK_TERMINAL_TIME.md)虽在水池饮用 16.66 nL，200 ms 的 MN9 未达原标准，已作为可复算对照。现有[公开页](https://megagimen.github.io/Cyber-Fruitfly/local.html?scene=landLight&v=dc2ac7b)及[本机版](http://127.0.0.1:8867/local.html?scene=landLight&v=dc2ac7b)保持 15BE。
+5. **可重复性部分通过。** [首次进餐分支](results/audit/phase15bt_meal30.json)、[身体对照](results/audit/phase15bt_state30.json)、[第二餐分支](results/audit/phase15bt_meal106.json)完整复接相同。[136/137 项](results/audit/phase15bt_unit.txt)通过，第 420 ms 当帧口内无液体的失败保留。跨进程续跑和其他含液时刻另测，不用它们覆盖失败。脚本 3643cf1，最初 180 秒与独立回放 4826a63。
+
 # 15BP · 伸入口器与真正张口可以分开检验
 
 1. **神经局部通过。** 9053a34 将四颗 MN7 同时收到的味觉中继与口器刚毛输入并入各自的膜。MN6 伸唇，MN7 参与外展，MN8 仍影响泵入口。MN9 和 MN4 分别控制近端与中间关节。[断路记录](audit/WATER_DEPARTURE.md)中，切 MN9 无触水，切 MN7 触水但喝不到，切 MN6 仍喝 7.18 nL。来自 123 个细胞的[独立离体比较](results/audit/phase15bp_isolated.json)没有通过，不接管活体。

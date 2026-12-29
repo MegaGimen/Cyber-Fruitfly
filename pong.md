@@ -1,3 +1,9 @@
+# 从 15BT 接续 · 先保留两次自主停食，再推进真正补水、复飞和繁殖
+
+先读 [ping](ping.md) 的最新记录与下面原定五项终点。只用局部回路。当前代码 7163f8d，新增实测见[接触与停食](audit/MOUTH_TOUCH.md)。这两个停食事件在容量上限之前，发生于同一只，必须留作同版复测。检查缺水条件下真实吞咽、身体水分与恢复，不能因场景成功率而改变放电或设行为脚本。旧的 4189ead 光学假设用 ppkOptical 才启用。普通水池仍未超过 30 nL。不要为某个刺激写定时动作。仍须继续真实触地停翅、折翼及复飞、动作竞争、求偶抱合、精子转移、后代同版和多日对照。
+
+本机 P=/home/research/NNN/phase15，先执行 tmux ls、free -m、df -h .，读 $P/test15bt/status 与 $P/test15bt/normal.log 尾部。$P/frozen-7163f8d 是干净工作树。恢复自 180 秒的 15 分钟试验由 bash "$P/test15bt/life.sh" normal 0.25 启动，已有任务不重复启动。按时间用 python "$P/work/snapshot.py" bt 留存检查点，保留相同模型的不同里程碑。脚本 $P/work/returnFood、mealDrop、shaft、contactSuite、lesionRun 使用同一冻结版，结果用 save_audit.py 同步。不同阶段严禁拼接。继续更新交付和再次复验。旧入口保留。
+
 # 从 15BP 接续 · 同一口器的触摸、张开和吞入
 
 最新进度看 [ping](ping.md) 顶部。P=/home/research/NNN/phase15，9053a34 在 $P/frozen-9053a34，$P/test15bp 已完成。不要重跑离体脉冲面板来替代整只动物。先看[预先规定的水感时间分析](audit/PPK_TERMINAL_TIME.md)，实测纯水、糖滴和生活。注意旧时段的糖味嗉囊抑制仍未找全。局部骨架临时缓存 $P/papers/per，CYBER_CALIBRE 指到该目录可离线复核。CYBER_DEW=$P/papers/water 复用原始电生理和成像表。BP 的中央核心、左右各自独立的唇角和共同密封均以单独切断、复接、重放和真实入口为准。[原五项验收](#10-的五项验收终点)保持。

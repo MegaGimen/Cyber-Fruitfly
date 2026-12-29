@@ -1,3 +1,7 @@
+# 15BT · 自由生活中有两次真实进餐
+
+[进入身体](results/audit/survival-phase15/bt-180s/run.json)与[重建接触](results/audit/phase15bt_returns.json)一致。7163f8d 在前 180 秒两次吞入 46.19、36.04 nL，零容量限流、零水分超量。只有食物补水，未饮纯水、未飞行。两餐的[停食时间与姿态控制](audit/MOUTH_TOUCH.md)支持感觉反馈参与，未建立拉伸饱足。仍需跨个体、昼夜与资源对照。
+
 # 15BP · 局部口器推进，正常摄入仍超量
 
 [正常组](results/audit/survival-phase15/bp-180s/run.json)摄入 797.88 nL 糖液，体水超量 4.343 nL。移盘能停止，高储量时仍继续抽取。当前不符合连续生存的补给、停止及复飞要求。历史生命记录仍按原版本记账。

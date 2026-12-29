@@ -1,3 +1,7 @@
+## 15BQ–BT · 感觉传播、接触与离开食物
+
+依据 [Shiu 等](https://elifesciences.org/articles/79887/figures#fig3s1)的末梢记录做了[保留剂量的时间比较](audit/PPK_TERMINAL_TIME.md)。仅作为敏感性试验。[Zhou 等的触觉测量](https://pmc.ncbi.nlm.nih.gov/articles/PMC6531006/)、[Hiroi 等的感毛图谱](https://doi.org/10.2108/zsj.19.1009)及 [MaleCNS 味觉连接研究](https://doi.org/10.1016/j.cell.2026.08.016)支持检查口器的不同感觉与运动路径。不同标本的感毛未能逐一配对，入液深度不等同于实际受力。原有测量和放大系数在[局部输入试验](audit/MOUTH_TOUCH.md)列出。原始数据支持接触关系，两个停食事件、GNG054 和 GNG252 的作用来自这里的模拟。
+
 ## 15BP · 同一个唇运动神经元的两类输入
 
 [Zhou 等](https://pmc.ncbi.nlm.nih.gov/articles/PMC6531006/)把刚毛接触和外展联系起来。[McKellar 等图 7–9](https://elifesciences.org/articles/54978)提供直接刺激和沉默，既有[唇角重建](results/unified/bristle/README.md)单独估计行程。四个 MN7 各自使用同一膜，MN8 参与共同密封是模型假设。关节受力及非线性剂量仍近似。[证据、左右不对称、断路和负结果](audit/WATER_DEPARTURE.md)同时记录按 [Liu 等](https://doi.org/10.1016/j.cub.2021.11.056)估算表面积效力的局限。局部网络的失控放电不能作为驱动动物的依据。

@@ -1,3 +1,7 @@
+# 15BQ–BT · 区分摄食中止和饱足
+
+[记录与命令](audit/MOUTH_TOUCH.md)分开核对末次抽取、唇部脱离、末次吞咽、前进启动、实际位移和盘面再访。用原始场景自由生活的现场，以完全相同初始活动、坐标、物质和口器姿势分支比较。只断某批输入需指明突触范围，复接逐帧一致。两餐中止验证仅限 7163f8d。未推出饱足。保留[旧短刺激失败](results/audit/phase15bq_lesion.json)、[逐根感觉的 420 ms 失败](results/audit/phase15bs_unit.txt)和[同一接收者校正后的失败](results/audit/phase15bt_unit.txt)。不得改为只检查 360 ms。
+
 # 15BP · 嘴碰到液面、唇张开、抽取和吞咽
 
 按[断路表](audit/WATER_DEPARTURE.md)分别判定。四颗 MN7 逐帧与执行器相同，断开全部传入包括触觉和新增投射。伸唇和外展互不冒充。测渲染与感受位置时区分液压积分发生前后。分别保存 [5 秒](results/audit/phase15bp_depFree.json)、[10 秒](results/audit/phase15bp_worker.json)和[正常生活](results/audit/survival-phase15/bp-180s/run.json)。水池仍失败。未放宽任何摄入判据。
