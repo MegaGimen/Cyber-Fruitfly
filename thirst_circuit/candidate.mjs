@@ -4,6 +4,7 @@ import { windCore } from './wind_collaterals.mjs'
 import {cropState,senseCrop,ipcInflation,oldStretch} from './crop_pressure.mjs'
 import {airReadout} from './air_readout.mjs'
 import {lplcDots} from './lplc4.mjs'
+import { attachPharyngeal, unbindPharyngeal } from './pharyngeal.mjs'
 import { checkTract, nourish, partitionHeat } from './foregut.mjs'
 import { attachCavity, pumpLiquid } from './cibarium.mjs'
 import { bindSulfakinin, stepSulfakinin, validateSulfakinin, peptideDots } from './sulfakinin.mjs'
@@ -1552,6 +1553,7 @@ export function installFlyHooks(w, a) {
   attachCourt(a)
   bindSulfakinin(a)
   attachCavity(w,a)
+  attachPharyngeal(w,a)
   bindLaunch(a)
   bindStance(a)
   bindEngagement(a)
@@ -1956,6 +1958,7 @@ export function detachCandidateHooks(w) {
   for (const a of w.flies) {
     const b = a.brain
     detachMaintenance(a)
+    unbindPharyngeal(a)
     unbindEngagement(a)
     unbindWingPower(a)
     unbindRetina(a)
