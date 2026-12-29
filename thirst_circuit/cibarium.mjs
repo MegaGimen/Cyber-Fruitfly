@@ -2,6 +2,7 @@
 // swept volume follows from valve/pressure dynamics and may be smaller.
 // The neural and muscle solver is shared with the frozen legacy preparation.
 // The two fitted quantities come only from an independent capillary assay.
+import {newTract, split, sample, deposit} from './foregut.mjs'
 import {hydraulicLimit} from './crop_pressure.mjs'
 import fit from './cibarium.json' with { type: 'json' }
 import { ingest, oralSenses } from '../endocrine/feeding.mjs'
@@ -52,6 +53,7 @@ export function attachCavity(w,a) {
   const q=a.digest
   q.cavity??={chamberNL,conductance,inletViscosity:waterRef,outletViscosity:waterRef,
     temperature:fit.temperature,peakNL:0,totalTransferredNL:0}
+  if(!w.cut.unpartitioned)q.cavity.tract??=newTract()
   q.cavity.storageNL??=hydraulicLimit(w.cut)
   q.cavity.limitedSteps??=0
   q.cavity.unavailableNL??=0
@@ -64,7 +66,7 @@ export function attachCavity(w,a) {
 // Keep the same bookkeeping as the earlier end-to-end solver. This is the
 // only site debiting the source when the new pump is installed. Liquid can
 // remain in the mouth when a droplet or contact disappears.
-function empty(a,q,u,scale) {
+function empty(a,q,u,scale,cut) {
   const amount=min(q.volume,delta*2.1*scale*positive((u.swallow||0)-.025)*(.17+.83*(u.duct||0)))
   if(amount>0){
     const f=amount/q.volume, nutrient=q.nutrient*f, protein=q.protein*f, taste=q.taste*f
@@ -87,7 +89,12 @@ function empty(a,q,u,scale) {
     q.protein-=protein
     q.taste*=1-f
     q.foregut+=taste
-    q.crop+=amount
+    const tract=q.cavity.tract
+    if(tract){
+      const ratio=split(u.duct||0,cut)
+      deposit(tract,ratio,amount*mealNL,water,protein,energy,f)
+      q.crop+=amount*ratio
+    } else q.crop+=amount
     q.stored+=energy
   }
   return amount
@@ -104,6 +111,7 @@ function fill(q,f,u,capacity,scale){
     // swallowed fluid and is never debited to a dish or a body account.
     q.cavity.unavailableNL+=(demand-amount)*mealNL
   }
+  if(q.cavity.tract && amount>0) sample(q.cavity.tract,f,amount*mealNL)
   f.amount-=amount
   q.volume+=amount
   q.waterNL+=amount*mealNL*(f.waterFraction??1)
@@ -137,7 +145,7 @@ export function pumpLiquid(w,a,f){
     if(compression && q.volume>0) {
       // A mouthful remains a mixture after the fly leaves its source.
       fluid.outletViscosity=constant?waterRef:liquidViscosity(temp,massFraction(q.waterNL/(q.volume*mealNL)))
-      const amount=empty(a,q,u,factor*(waterRef/fluid.outletViscosity))
+      const amount=empty(a,q,u,factor*(waterRef/fluid.outletViscosity),w.cut)
       if(!q.compressing&&pressure>.4&&amount>0){q.sips++;q.compressing=true}
       volume+=amount
     }

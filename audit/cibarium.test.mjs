@@ -27,9 +27,11 @@ test('Viscosity interpolates the temperature and sucrose table without relying o
     assert.ok(liquidViscosity(j,m)<liquidViscosity(j,m+.1))
   }
 })
-test('At the prior physical scale both ledgers give identical transfers on a deterministic mixed sequence',()=>{
+// Keep the entire historical equality control. Repeat all 700 mixed
+// steps with the new branch split and reconcile the sole changed stock.
+for (const partitioned of [false,true]) test('At prior scale transfers match through 700 mixed steps, partitioned='+partitioned,()=>{
   const legacy=new CandidateRoom(prepare('life'),{cut:{oldCibarium:true}})
-  const active=new CandidateRoom(prepare('life'),{cut:{fixedViscosity:true}})
+  const active=new CandidateRoom(prepare('life'),{cut:{fixedViscosity:true,unpartitioned:!partitioned}})
   const x=legacy.flies[0], y=active.flies[0]
   assert.equal(x.digest.cavity,undefined)
   const shape=y.digest.cavity
@@ -57,7 +59,15 @@ test('At the prior physical scale both ledgers give identical transfers on a det
     ingest(x,left[j0])
     pumpLiquid(active,y,right[j0])
     assert.equal(x.digest.sips,y.digest.sips)
-    for (const k of Object.keys(x.digest))assert.equal(x.digest[k],y.digest[k],k+' @'+j)
+    for (const k of Object.keys(x.digest)){
+      if (partitioned && k==='crop'){
+        const t=shape.tract
+        close(x.digest[k]*mealNL, y.digest[k]*mealNL+t.directNL)
+        close(y.digest[k]*mealNL,t.cropNL)
+        close(t.enteredNL,t.cropNL)
+        assert.equal(t.emptiedNL,0) // No thermal step in this bench preparation
+      }else assert.equal(x.digest[k],y.digest[k],k+' @'+j)
+    }
     assert.equal(x.foodIntake,y.foodIntake)
     assert.equal(x.gut,y.gut)
     assert.equal(x.intake,y.intake)
@@ -66,6 +76,8 @@ test('At the prior physical scale both ledgers give identical transfers on a det
     assert.deepEqual(left,right)
   }
   assert.ok(y.digest.sips>10&&y.foodIntake>first)
+  if(partitioned)assert.ok(shape.tract.directNL>0&&shape.tract.enteredNL>0)
+  else assert.equal(shape.tract,undefined)
   close(shape.totalTransferredNL,(y.foodIntake-first)*mealNL)
 })
 test('A real inlet is necessary and removal of the compression signal prevents swallowing',()=>{

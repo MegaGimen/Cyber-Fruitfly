@@ -4,6 +4,7 @@ import { windCore } from './wind_collaterals.mjs'
 import {cropState,senseCrop,ipcInflation,oldStretch} from './crop_pressure.mjs'
 import {airReadout} from './air_readout.mjs'
 import {lplcDots} from './lplc4.mjs'
+import { checkTract, nourish, partitionHeat } from './foregut.mjs'
 import { attachCavity, pumpLiquid } from './cibarium.mjs'
 import { bindSulfakinin, stepSulfakinin, validateSulfakinin, peptideDots } from './sulfakinin.mjs'
 import { addRestraint, registerRestraint, restraintBase, restraintEnd, dsogTone, extensionInput, compressionInput, publishRestraint, sampleOralOrgan } from './restraint.mjs'
@@ -1568,14 +1569,19 @@ export function installFlyHooks(w, a) {
       const h = fly.h
       const q = fly.digest
       const release = fly.thermal ? 139 / fly.thermal.tempo : 0.51
-      const absorbed = q.stored * (1 - exp(-dt / release))
-      q.stored -= absorbed
       const fluid = fly.thermal?.fluid
-      if (fluid) {
-        assimilate(fly, absorbed, 1 - exp(-dt / release), dt)
-        fly.protein = fly.reserves.proteinGut
+      let absorbed
+      if (q.cavity?.tract && fluid) {
+        absorbed = nourish(fly, dt, -expm1(-dt / release))
+      } else {
+        absorbed = q.stored * (1 - exp(-dt / release))
+        q.stored -= absorbed
+        if (fluid) {
+          assimilate(fly, absorbed, 1 - exp(-dt / release), dt)
+          fly.protein = fly.reserves.proteinGut
+        }
+        q.crop *= exp(-dt / release)
       }
-      q.crop *= exp(-dt / release)
       q.foregut *= exp(-dt / 0.14)
       fly.gut *= exp(-dt / 1.3)
       if (!fluid) fly.protein *= exp(-dt / 3)
@@ -2021,6 +2027,10 @@ function attachCandidate(w, a, opts) {
 }
 
 export class CandidateRoom extends IntegratedRoom {
+  check() {
+    super.check()
+    for (const a of this.flies) this.maxError = max(this.maxError, checkTract(a))
+  }
   transferLiquid(a, supply) {
     return pumpLiquid(this,a,supply)
   }
@@ -2046,6 +2056,7 @@ export class CandidateRoom extends IntegratedRoom {
         f.sucroseMM = Math.round(mol * 1000)
       }
     }
+    this.exchangeHeat = partitionHeat(this.exchangeHeat)
     this.candidateOptions = options
     this._dynamicSpawns = []
     this._inConstructor = true
