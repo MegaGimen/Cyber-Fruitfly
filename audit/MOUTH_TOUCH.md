@@ -15,3 +15,22 @@
 [Hiroi 等](https://doi.org/10.2108/zsj.19.1009)的一侧有 9 个长型、10 个中间型、12 个短型唇部感毛位点。[预先取得的长度和示意位置](../bristle/HAIRS.md)与[偏转记录](../results/unified/bristle/README.md)决定可用的几何量与饱和范围。使用与既有 bristle/pores 相同的固定部位排列，主条件为直接投影的法线方向，中间型借短型长度，排列编号 0。另查 30°、60°、头轴投影法、中间型借长型或去除和其他 3 个预定排列。外部免疫标记与内部神经编号未逐毛对应，不能用哪个位置摄入最多来挑选。
 
 用已有左右口器的完整三维姿态求感毛末端入液深度。深度以微米计，作为偏转替代，仅在有数据的范围插值，超出 12 微米仍按实测末值，另行计数。不加入新的运动开关。感毛的位移不能替代唇端与盘的真实接触，更不能从水面扣液。另行保留对方身体触毛，保持尚不清楚的实际偏转幅度。水、糖的化学感受保持不变，以分离力学因素。每颗受器的同一信号经过已有上行中继和局部直达肌肉的各路。需要逐步复接、同一物理采样、过深和稀疏激活分布、单路切断、无接触和跨检查点验证。
+
+## 实际效果
+
+- [4e7d863](../results/audit/phase15br_brlive.json) 5 秒水池 7.362 nL。[去掉新刚毛投射](../results/audit/phase15br_brlab.json)为 9.188 nL，[去掉新咽部投射](../results/audit/phase15br_brph.json)为 8.832 nL。[全部恢复到 BP](../results/audit/phase15br_brold.json)时三种时序摘要与 BP 原生记录一致。[原判据断路](../results/audit/phase15br_lesion.json)通过。[正常生活 180 秒](../results/audit/survival-phase15/br-180s/run.json)摄入糖液 792.52 nL，约 0.98 nL 多余水分，发生 79906 次触及液压限制的子步，无纯水、无飞行。
+- [aeb2e3e](../results/audit/phase15bs_hairlive.json)用逐根受力，5 秒摄入 7.205 nL。峰值同时触及 22 根，1412 个非零感毛样本中 1191 个浸没深度大于实验最大偏移量。深度替代偏转存在明显局限。[关闭新触觉投射](../results/audit/phase15bs_hairother.json)有 11.482 nL，[恢复按侧共用触觉](../results/audit/phase15bs_hairold.json)有 7.362 nL。三组独立排列 8.693、7.133、7.194 nL，保留原排列。[同版仅断 BM_Taste](../results/audit/phase15bs_hairnone.json)余 0.391 nL。刚毛对这一只的有效饮用有较大影响。摄入量没有达到发布标准。
+- [135 项试验中 134 项通过](../results/audit/phase15bs_unit.txt)，430 ms 之前的旧固定相位测试失败。实际在 370 ms 舱内还有 0.218 nL，380–410 ms 为零，420 ms 的采样读取刚才的空舱，该步结束又有 0.011 nL。未调整该测试。另在 360 ms 含液时恢复，逐步核对动态感毛、放电、摄入与采样几何。[跨进程续跑](../results/audit/phase15bs_resume.json)独立核验。
+
+```sh
+python tools/build_mouth_touch.py --check
+node --test --test-isolation=none audit/mouth_touch.test.mjs audit/shaft_touch.test.mjs audit/oral_motifs.test.mjs
+node audit/contact_series.mjs "$D" /tmp/hair.json pool 5
+node audit/contact_series.mjs "$D" /tmp/hair-side.json pool 5 bundleBristles
+```
+
+## 同一接收端的电流比较
+
+既有回路每次扩展时，为保留原始静息条件，有时会将新加投射按总输入估算，原投射仍按局部输入估算。同一个接收者上不同时期收录的单突触影响不能直接比较。以 GNG089 为例，512730 与 556512 合计约 9451 个输入，旧核心负荷为 734 与 850。其中来自 GNG054 的 947 个抑制性接触按局部尺度计算，来自刚毛的 636 个接触按更大的尺度计算。实际出现数百个等效兴奋性输入却几乎静默。不能据此直接删除抑制。
+
+保持相同的 92 个接收者、神经符号和按身体编号的断路。逐个神经元把原有主图、机械感受、状态投射、口器中继和回返电流合并。先按既有的静息与激活电导模型统一接收端单位，不给某一类感觉额外倍数。另比较三个固定条件。按全部局部接触估计负荷、按全部解剖输入估计负荷、沿用分批接入时的原始单位。不改变时间、活动阈值、权重符号、几何与感觉释放。新版本须报告空白、断路、回接、水池、小水滴、糖液、脱离液体及持续吞入。只按饮用增加不能确立模型。
