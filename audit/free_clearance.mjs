@@ -69,10 +69,11 @@ const d = {
   folding: null,
 }
 assert.ok(!d.gitDirty && a.z === 0 && types.ifm.length === 24)
-if (rise) {
-  assert.ok('stage' in m, 'Stage force model unavailable')
-  m.stage.height = rise
+if (rise || process.argv.includes('--fixed-stage')) {
+  const { attachPlatform } = await load('thirst_circuit/platform')
+  attachPlatform(w, rise)
 }
+const prefix = hash()
 const motion = hash(),
   sensory = hash(),
   nerve = hash()
@@ -151,6 +152,12 @@ for (let j = 0; j < ticks; j++) {
   tick('roof', prevRoof !== t.ceilingHits)
   tick('pad', after && m.foot > 0)
   tick('support', after && grounded)
+  tick('reaction', after && row.stageImpulse > 0)
+  if (m.stage) {
+    assert.ok(row.stageImpulse >= 0 && row.stage <= rise && row.stage >= 0)
+    assert.ok(a.z + 1e-9 >= row.stage, 'Platform penetration')
+    if (w.ms >= 5000) assert.ok(abs(m.stage.travel - 2 * rise) < 1e-8)
+  }
   tick('opposed', after && row.obstruction > 0)
   tick('quiet', after && p.stroke < 0.01)
   tick('braced', after && grounded && m.foot > 0 && p.stroke < 0.01)
@@ -160,6 +167,8 @@ for (let j = 0; j < ticks; j++) {
         start: w.ms,
         elapsed: 0,
         peak: 0,
+        impulse: 0,
+        loadBearingMS: 0,
         firstQuiet: null,
         maxLoad: 0,
         still710: null,
@@ -171,6 +180,8 @@ for (let j = 0; j < ticks; j++) {
     }
     support += 10
     contact.elapsed = support
+    contact.impulse += row.stageImpulse
+    if (row.stageImpulse > 0) contact.loadBearingMS += 10
     contact.peak = max(contact.peak, p.stroke)
     contact.maxLoad = max(contact.maxLoad, m.foot)
     contact.accumulatedForce += m.foot * 0.01
@@ -219,6 +230,8 @@ for (let j = 0; j < ticks; j++) {
   motion.update(
     JSON.stringify([a.x, a.y, a.z, a.vz, a.yaw, m.foot, p.stroke, p.left, p.right, t.force, row.up]),
   )
+  if (w.ms <= 2000)
+    prefix.update(JSON.stringify([a.x, a.y, a.z, a.yaw, p.stroke, a.vz, m.foot, ...f.moon, ...f.ifm]))
   nerve.update(f.drive)
   nerve.update(f.moon)
   nerve.update(f.ifm)
@@ -231,6 +244,7 @@ d.airborneMS = active
 d.finalSupportMS = under
 d.postSupportAir = d.afterSupport.filter((r) => r.airAgain && r.firstForce).length
 d.quietThenAir = d.afterSupport.filter((r) => r.airAgain && r.firstQuiet && r.firstForce).length
+d.prefix = prefix.digest('hex')
 d.motion = motion.digest('hex')
 d.neural = nerve.digest('hex')
 d.sensory = sensory.digest('hex')

@@ -1,3 +1,4 @@
+import {beginSurface, relativeFlight} from './platform.mjs'
 import { registerKick } from './air_readout.mjs'
 import { tdtContraction } from './tdt.mjs'
 import { advanceGround } from './ground.mjs'
@@ -94,10 +95,13 @@ function freeBody(a, drive, env, limits, boxes, dt) {
   advanceGround(p, a.yaw, a.brain.legs, transfer, contact, fwd, yawMoment, drag, 19 * density * amplitude, env, dt)
   a.yaw = atan2(sin(a.yaw + dt * p.rot), cos(a.yaw + dt * p.rot))
   a.turn = p.rot
+  const stage = this.stage
+  const moving = !!stage?.velocity
+  const surfaceSpeed = stage?.velocity ?? 0
   const n = max(
     1,
     ceil((dt * max(hypot(p.vx, p.vy), abs(a.vz))) / 0.45),
-    ceil(dt / (this.clearance > 0 || a.vz > 0 ? 0.001 : 0.01)),
+    ceil(dt / (this.clearance > 0 || a.vz > 0 || moving ? 0.001 : 0.01)),
   )
   const ds = dt / n
   // Distal pad reach is a consequence of the landing motor pool.
@@ -118,7 +122,7 @@ function freeBody(a, drive, env, limits, boxes, dt) {
     a.y += ds * p.vy
     a.vz = (a.vz + ds * ((this.wingForce * 1000) / mass - gravity)) / (1 + ds * airDrag)
     a.z += ds * a.vz
-    let floor = 0
+    let floor = stage ? (j+1===n ? stage.level : stage.base+(j+1)*(stage.level-stage.base)/n) : 0
     if (abs(a.x) > limits.x - radius) {
       const normal = -Math.sign(a.x)
       a.x = -normal * (limits.x - radius)
@@ -160,18 +164,20 @@ function freeBody(a, drive, env, limits, boxes, dt) {
     compression = max(0, floor + span - a.z)
     padLoad = 0
     if (compression > 0 && span > 1e-5 && ds <= 0.0011) {
-      this.firstImpact ??= max(0, -a.vz)
+      this.firstImpact ??= max(0, surfaceSpeed - a.vz)
       // 0.08 N/m summed stiffness, damping ratio about 0.8.
-      const reaction = max(0, 81000 * compression - 450 * a.vz)
+      const reaction = max(0, 81000 * compression - 450 * (a.vz - surfaceSpeed))
       padLoad = clip(reaction / gravity)
       a.vz += ds * reaction
+      if(stage)stage.impulse+=ds*reaction
     }
     if (a.z <= floor) {
-      this.firstImpact ??= max(0, -a.vz)
+      this.firstImpact ??= max(0, surfaceSpeed - a.vz)
       padLoad = 1
-      if (z > floor) this.lastImpact = max(this.lastImpact, -a.vz)
+      if (z > floor || moving) this.lastImpact = max(this.lastImpact, surfaceSpeed - a.vz)
+      if (stage)stage.impulse+=max(0,surfaceSpeed-a.vz)
       a.z = floor
-      a.vz = max(0, a.vz)
+      a.vz = max(surfaceSpeed, a.vz)
     } else if (a.z >= limits.z) {
       if (t) t.ceilingHits++
       a.z = limits.z
@@ -192,11 +198,12 @@ function freeBody(a, drive, env, limits, boxes, dt) {
 // The over-floor pressure field is the same one as the historical
 // controller, including decomposition of the aerodynamic load.
 export function integrateLive(a, drive, env, limits, boxes, dt) {
+  if(this.stage)beginSurface(this.stage,dt)
   if (!this.floorField) return freeBody.call(this, a, drive, env, limits, boxes, dt)
   const t = a.thorax,
     p = a.body,
     q = this.floorField
-  q.step(a, env, dt, this.tdt.cut)
+  q.step(relativeFlight(a,this.stage), env, dt, this.tdt.cut)
   if (!q.bodyForce && q.wingForce === t.force) return freeBody.call(this, a, drive, env, limits, boxes, dt)
   const angle = 0.057 - p.pitch
   const axial = sin(angle) * t.force
