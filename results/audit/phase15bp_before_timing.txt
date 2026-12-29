@@ -1,0 +1,35 @@
+Opt-in visual projections 5357463c66b34287abfcf8eae6799609e2e9251631cd53ea7521e79ceb2c36a2 AVX-512F
+Opt-in JS-ordered event kernel 522bc2742a1a733bac2bee91cfb7152ee52c0115842d0ef63d92979bce011618
+✔ All four MN7 and the two distinct MN8 retain non-mirrored BM_Taste projections (2.506729ms)
+✔ MN6 rotates the lobe, MN7 opens it, MN4 drives the next joint with MN9 held at rest (0.612977ms)
+✖ Real motor activity is shared with the mouth and the recorded pose uses exactly the contact geometry (601.816519ms)
+✔ Silencing all four MN7 by body or type leaves contact while abolishing ingestion, without an independent spread output (1298.540444ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2777.764756
+
+✖ failing tests:
+
+test at audit/labellar.test.mjs:54:1
+✖ Real motor activity is shared with the mouth and the recorded pose uses exactly the contact geometry (601.816519ms)
+  AssertionError [ERR_ASSERTION]: 0.19638063306106818 vs 0.19777468692064273
+      at close (file:///home/research/NNN/Cyber-Fruitfly/audit/labellar.test.mjs:14:32)
+      at TestContext.<anonymous> (file:///home/research/NNN/Cyber-Fruitfly/audit/labellar.test.mjs:68:27)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
