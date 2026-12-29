@@ -1,3 +1,7 @@
+# 15AY · 已验证的中腿传力和未完成的自主起飞
+
+冻结 de4a144 的[试验记录](audit/TAKEOFF_POOL.md)包含原失败版本、静止输入与神经肌肉断路。程序能在无指令时发生短跳，尚未证明能从短跳连续飞起再反复复飞。没有修改公开 [AT 生活入口](https://megagimen.github.io/Cyber-Fruitfly/local.html?scene=life&v=3069664)和默认首页。跨版本存档、求偶和交付缺口见 [ping.md](ping.md)。
+
 # AT 公开入口和后续局部实验
 
 打开[公开观察室](https://megagimen.github.io/Cyber-Fruitfly/local.html?scene=life&v=3069664)或[本机](http://127.0.0.1:8867/local.html?scene=life&v=3069664)。点启动后可观察第 1.75 秒左右首次吞水、44.98 秒左右首次摄取糖液。暂停后可以按左右箭头逐帧，点“口器”放大。右侧可选“水感与体液”，将前足代理、唇瓣响应、相对渗透压、末梢增益和释放、LB3a 活动及实际收支分开。

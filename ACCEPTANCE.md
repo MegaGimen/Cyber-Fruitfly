@@ -1,3 +1,7 @@
+# 15AY · 蹬地与离地的区分
+
+[原始机制判据和已保留的阴性](audit/TAKEOFF_POOL.md)。[72 项局部测试](results/audit/phase15ay_unit.txt)、[恢复测试](results/audit/phase15ay_resume.json)、两版回接和 [21 个逼近干预](results/audit/phase15ay_disk.json)通过。[主动启动](results/audit/phase15ay_launch.json)的 motorsDown 失败。只有实际传力、翼肌放电、连续飞行检测和再起飞分项列出后才能描述运动表现。4 秒及 22 秒分别验收，不能挑选窗口。旧版 survival3 文件检查成功不代表新版本生活过关。五项终点均未宣布完成。
+
 # AT 及后续检验增量
 
 保留原有 17 项口器和液体数据，在同一时间步增加 14 项水感、释放和收支。AT 不允许用刺激与释放值互相代替。原始与打包程序逐步比较全部读数，另将旧字段摘要与 AS 的原始程序比较。原版 AS、早期 AU 与 AV 的失败都可追查。重复同一干预要同时保留阴性、复接以及此前显露问题的条件。

@@ -1,3 +1,11 @@
+# 15AY 接手点 · 上海时间 2026-12-29 约 10 时 11 分
+
+阅读本段和下方五项终点后直接继续，保留未提交的用户改动。用局部解剖连接、细胞电活动和具身物理，不做全脑仿真、不训练动作、不写场景策略、不降低判据。需要交接时在 pong.md 顶部提供新断点，交付写 ping.md 和四份报告。只提交自己指定的路径并推送 origin/main。
+
+1. 工作目录 /home/research/NNN/Cyber-Fruitfly，P=/home/research/NNN/phase15。先查 git、tmux、free -m、df -h .。看 P/test15ay/status、normal.log、P/logs/noWater.log。AY 为 de4a144。36、72、180、360 秒和 AT 1 小时已保存。后续用 P/work/packMilestones.py 按 540、601.2、900 秒保存 AY，以及旧 524c0f7 noWater 3 小时。例子见下文。不得改变正在计算的目录。有需要只用 P/work/retire-source.sh 退休已推送且不活动的干净自建实验树。
+2. 优先看 audit/TAKEOFF_POOL.md、phase15ay_{disk,launch,convergence,hunger,ifmControl,ifmEscape}.json。原 4 秒主动启动仍失败。按 P/papers/PMC13384506.txt 第 157、166–174 行和 P/work/notInF.py 查真实缺口。当前 PSI 只接 GF 的 16 个化学接触与电通道。漏了已模拟的部分下行、感觉、多突触输入，8 枚非 AN19B001 抬翼中继也只有 GF 与 long。要先核实同细胞、边、符号和受体负荷再接。保留无反应、过度放电、短跳和正常飞行的区别。审计用 P/work/{legForce,ifm,ttm,launchCheck}，不要把审计 label 起名 normal 与生活日志共用。AY 初始 normal.log 有约一段被 4 秒审计覆盖，独立正式里程碑和压缩检查点完整。
+3. P/work/nextRelease.sh ay az 可建下一冻结实验。还有嗉囊动力学、真实接触后生殖的重点，参考下文 AT/AW。AY 没改饮食控制。用 node audit/animal_inventory.mjs results/audit/survival-phase15/ay-360s 直接查原始存档。工具 tools/iteration 的额外加速只在此前 AT 验过。公开 local.html 仍 AT。默认首页不改。
+
 # 15AW 接手点 · 上海时间 2026-12-29 约 09 时 18 分
 
 按 ping.md 顶部和后文“1.0 的五项验收终点”继续，用户已明确原验收方接手实施。真实局部回路、同标本突触计数、可溯源生理与力学。禁止全脑重建、训练替代控制器、向动作输出直接加策略或为通过而改阈值。保留用户另行改动的 tools/observation_check.mjs、senses、optic-preview、swap 与旧未跟踪结果。仅以明确路径提交自己的工作，推进后更新交付和本文件，推送 origin/main。
