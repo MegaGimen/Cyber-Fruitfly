@@ -1,0 +1,40 @@
+Opt-in visual projections 5357463c66b34287abfcf8eae6799609e2e9251631cd53ea7521e79ceb2c36a2 AVX-512F
+✔ Calibrated swept volume differs from chamber volume. Only frequency and stroke were fitted (2.134919ms)
+✔ Viscosity interpolates the temperature and sucrose table without relying on food labels (0.610617ms)
+✖ At the prior physical scale both ledgers give identical transfers on a deterministic mixed sequence (103.485302ms)
+✔ A real inlet is necessary and removal of the compression signal prevents swallowing (7378.414634ms)
+✔ Legacy and calibrated pharyngeal sensors keep distinct live reservoirs across restoration (108.421188ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9529.938257
+
+✖ failing tests:
+
+test at audit/cibarium.test.mjs:30:1
+✖ At the prior physical scale both ledgers give identical transfers on a deterministic mixed sequence (103.485302ms)
+  AssertionError [ERR_ASSERTION]: crop @10
+  + actual - expected
+
+  + 0.00018818480809163843
+  - 0.00008255966945406225
+         ^
+
+      at TestContext.<anonymous> (file:///home/research/NNN/Cyber-Fruitfly/audit/cibarium.test.mjs:60:50)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0.00018818480809163843,
+    expected: 0.00008255966945406225,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
