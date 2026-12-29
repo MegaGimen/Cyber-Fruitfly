@@ -1,0 +1,13 @@
+{
+  "source":"https://pmc-oa-opendata.s3.amazonaws.com/PMC7444277.1/nihms-1527602-f0004.jpg",
+  "doi":"10.1038/s41593-019-0413-4",
+  "sha256":"171564771d24c65095970e75ef1e733d4a50e5b9acec4c3b89cacc08c8d49ed0",
+  "scope":"Ache et al. Fig 4b,d,f. Approximate panel means read from a rendered figure, not raw recordings. Female flies. The digitizing interval is not biological error. Responses are used as relative sensitivities only.",
+  "stimulus":"Ipsilateral moving bar, 1000 deg/s",
+  "xPixel":646,
+  "readErrorPixel":2,
+  "bathMM":1.6,
+  "DNp07":{"panel":"4b","nFlight":6,"nBath":5,"zeroY":179,"y120Hz":44,"flightY":78,"restY":161.5,"bathY":127},
+  "DNp10":{"panel":"4d","nFlight":6,"nBath":7,"zeroY":402,"y120Hz":270,"flightY":317.5,"restY":395.5,"restXPixel":644,"bathY":383,"bathEffectP":0.24},
+  "depolarization":{"panel":"4f","zeroY":576,"y10mV":510,"flightY":557,"cell":"DNp10","n":8}
+}

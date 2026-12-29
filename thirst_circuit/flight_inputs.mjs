@@ -1,6 +1,7 @@
 // The reference motor/flight.mjs is sealed by survival3. The source test
 // checks its entire upstream transduction with four antennal inputs
 // and two explicit landing convergence sites. Later sections share the existing thoracic membranes.
+import { landingVision } from './landing_state.mjs'
 import {receiveLanding, landingInterneurons} from './landing_ensemble.mjs'
 import { windPool } from './wind_collaterals.mjs'
 import {sampleCollaterals, collateralCurrent, blockedIntermediate} from './psi_inputs.mjs'
@@ -118,14 +119,16 @@ export function flightInputs(a, s, legs, cut) {
   if (cut.DNp02 || cut.DNp11) {
     for (let i = 0; i < this.long.length; i++) if (cut[types.long[i]]) this.long[i] = 0
   }
-  P['loom>land'](this.expanding, buf.land.fill(0), (stroke * underneath) / 850)
-  if (s.lower && !cut.blind && !cut.padImage) {
-    // A second local loom is seen in the substrate. Graded in-flight
-    // gain is inferred from tarsal unloading and the wing afferents.
-    const q = s.lower * this.unloaded ** 2
-    const lower = (this.lowerLoom ??= vector('loom'))
-    lower.fill(tanh(2.7 * q))
-    P['loom>land'](lower, buf.land, stroke / 850)
+  if (!landingVision(a,this,s,cut)) {
+    P['loom>land'](this.expanding, buf.land.fill(0), (stroke * underneath) / 850)
+    if (s.lower && !cut.blind && !cut.padImage) {
+      // A second local loom is seen in the substrate. Graded in-flight
+      // gain is inferred from tarsal unloading and the wing afferents.
+      const q = s.lower * this.unloaded ** 2
+      const lower = (this.lowerLoom ??= vector('loom'))
+      lower.fill(tanh(2.7 * q))
+      P['loom>land'](lower, buf.land, stroke / 850)
+    }
   }
   P['moon>land'](this.moon, buf.land, 1 / 215)
   P['swerve>suppress'](this.swerve, buf.suppress.fill(0), 1 / 85)

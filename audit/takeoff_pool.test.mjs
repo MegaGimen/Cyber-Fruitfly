@@ -24,6 +24,8 @@ test('preserve every sealed transduction line and require registered wind and la
     ],
     ['// AN08B098 increases', "windPool(air,'gf',buf.gf)"],
     ['settle(this.long,', "windPool(air,'long',buf.long)"],
+    ["P['loom>land'](this.expanding,", 'if (!landingVision(a,this,s,cut)) {'],
+    ["P['moon>land'](", '}'],
     ['settle(this.land,', "windPool(air,'land',buf.land)\nreceiveLanding(a,this,cut)"],
     ['this.reach = mean(this.land)', 'landingInterneurons(a,this,cut)'],
   ]

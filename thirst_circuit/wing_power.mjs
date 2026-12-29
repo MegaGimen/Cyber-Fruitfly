@@ -1,3 +1,4 @@
+import { landingSignals } from './landing_state.mjs'
 import {landingState,relayInput} from './landing_ensemble.mjs'
 import { bindAirflow, unbindAirflow, publishAntenna, windCurrent, windPool } from './wind_collaterals.mjs'
 import { collateralState } from './psi_inputs.mjs'
@@ -245,6 +246,7 @@ export function bindWingPower(a) {
   t.wingPower.takeoff ??= takeoffState()
   t.wingPower.collaterals ??= collateralState()
   t.wingPower.descent ??= landingState()
+  t.wingPower.landingState ??= landingSignals()
   bindAirflow(a)
   f.recruit = recruit.bind(f, a)
   if (!previous.has(f)) previous.set(f, f.thoracic)

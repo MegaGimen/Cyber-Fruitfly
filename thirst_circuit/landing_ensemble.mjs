@@ -95,7 +95,13 @@ export function receiveLanding(a, f, cut) {
   for (const j of ps) integrate(q, j)
   if (!cut.noPS058Output) projection.visualRelay(q.rate, q.intermediate)
   for (const j of dn) q.input[j] += q.intermediate[j]
-  for (const [slot, j] of shared.land) f.buf.land[slot] = chemical(q, j, f.buf.land[slot])
+  const state = t.wingPower.landingState
+  for (const [slot, j] of shared.land) {
+    // These are the remaining optic and PS058 inputs only. The separate
+    // tactile, wind and swerve projections must retain their own scale.
+    if (state && !state.bypass) q.input[j] *= state.gain[slot]
+    f.buf.land[slot] = chemical(q, j, f.buf.land[slot])
+  }
 }
 export function landingInterneurons(a, f, cut) {
   const t = a.thirstCandidate,
