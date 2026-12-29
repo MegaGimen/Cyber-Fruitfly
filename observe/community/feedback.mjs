@@ -200,7 +200,21 @@ const maintenanceLines = [
 if (window.assets.integrated) $('moisture').before(maintenance)
 // Only the selected 10-ms frame is read. No back-calculation from
 // camera position, captions or scene identity.
+const waterTip=i=>i<2?'前足水感细胞身份尚未确认。数值是同侧输入的估算值。':
+  i<4?'唇部水感末梢的刺激响应，以 100 Hz 为单位。':
+  i===4?'由当前体水估算的相对变化，单位为 mOsm。':
+  i===5?'高渗和普通人工血淋巴试验给出的相对钙响应，经插值得到的假设释放增益。':
+  i<8?'进入水感神经的释放信号，包含受器适应、嗉囊反馈和渗透状态调节。':
+  i<10?'该侧 LB3a 水感神经元的平均膜活动。':
+  i===10?'嗉囊中尚未排空的液体量。':
+  i===13?'模拟体水超过储存容量的累计水量。模型没有对排泄过程单独求解。':
+  '实际吞入的水，按纯水和食物中的水分分别累计。'
 const localPanels={
+ waterCells:[
+  '左前足水感代理','右前足水感代理','左唇水感','右唇水感',
+  '渗透压差 · mOsm','末梢增益','左末梢释放','右末梢释放',
+  '左 LB3a','右 LB3a','嗉囊 · nL','纯水 · nL','食物含水 · nL','超出容量 · nL',
+ ],
  oralCells:[
   '左 DNg100 · Hz','右 DNg100 · Hz','停步 Foxglove','停步 Bluebell',
   '左前足甜味','右前足甜味','左侧水味输入','右侧水味输入',
@@ -226,7 +240,7 @@ const detailPanels=Object.entries(localPanels).map(([key,labels])=>{
   host.hidden=true
   const render=labels.map((value,i)=>{
     const [label,index]=Array.isArray(value)?value:[value,i]
-    const tip=key==='flightCells'&&i===21?'当前 10 毫秒内至少一个动力肌运动神经元放电的毫秒数。':key==='flightCells'&&i===23?'本帧平均翼部气动力。飞行还要求持续离地、上升和足够的支撑。':key==='oralCells' ? (i<2?'胸部节律网络的下行神经放电率估计。':i===6||i===7?'唇瓣水味与同侧前足水味代理的合并输入。前足细胞身份未确定。':i===12?'正值向左，负值向右。':i>=14?'食物中的水和纯水均可进入消化道。已吸收水和蒸发水为累计量。':'本帧归一化的活动或身体读数。') : key==='displayCells'?'候选回路活动。数值不能单独判定攻击。':key==='court'?'积分为衰减加权脉冲数。接触与接合分开记录。':'足端为带方向的速度输入。其他数值为本帧的模型活动和身体状态。'
+    const tip=key==='waterCells'?waterTip(i):key==='flightCells'&&i===21?'当前 10 毫秒内至少一个动力肌运动神经元放电的毫秒数。':key==='flightCells'&&i===23?'本帧平均翼部气动力。飞行还要求持续离地、上升和足够的支撑。':key==='oralCells' ? (i<2?'胸部节律网络的下行神经放电率估计。':i===6||i===7?'唇瓣水味与同侧前足水味代理的合并输入。前足细胞身份未确定。':i===12?'正值向左，负值向右。':i>=14?'食物中的水和纯水均可进入消化道。已吸收水和蒸发水为累计量。':'本帧归一化的活动或身体读数。') : key==='displayCells'?'候选回路活动。数值不能单独判定攻击。':key==='court'?'积分为衰减加权脉冲数。接触与接合分开记录。':'足端为带方向的速度输入。其他数值为本帧的模型活动和身体状态。'
     const write=line(host,label,tip)
     return row=>write(key==='flightCells'&&(i===15||i===21) ? String(row[index]) : ratio(row[index]))
   })

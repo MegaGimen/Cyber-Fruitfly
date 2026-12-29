@@ -117,6 +117,10 @@ for (const [key, , cfg] of presets) {
       assert.ok(f.court?.length===31 && f.court.every(Number.isFinite),'courtship readouts '+key)
       assert.ok(f.displayCells?.length===15 && f.displayCells.every(Number.isFinite),'display readouts '+key)
     }
+    if (process.argv.includes('--require-water-state') || f.waterCells !== undefined) {
+      assert.ok(f.waterCells?.length===14 && f.waterCells.every(Number.isFinite),'osmotic readouts '+key)
+      assert.ok(f.waterCells[5]>=1,'positive terminal gain '+key)
+    }
     assert.ok(f.oralCells?.length===17 && f.oralCells.every(Number.isFinite),'oral and fluid readouts '+key)
     frameChecks++
     assert.ok(f.local?.mode === 'rate' && f.local?.unified === true, `expected unified rate mode in ${key}`)

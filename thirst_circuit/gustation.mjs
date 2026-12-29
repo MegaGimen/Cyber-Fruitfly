@@ -185,7 +185,7 @@ export function oralReadout(a) {
     c.bluebell,
     c.gustation.tarsal[0],
     c.gustation.tarsal[1],
-    ...c.gustation.waterRelease,
+    ...c.gustation.water,
     v[base[0]],
     v[base[1]],
     mn2(0),

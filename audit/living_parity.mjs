@@ -34,6 +34,7 @@ const sha = (x) => createHash('sha256').update(x).digest('hex')
 const signed = (_, value) => (Object.is(value, -0) ? JSON.rawJSON('-0') : value)
 assert.ok(Object.is(JSON.parse(JSON.stringify(-0, signed)), -0))
 const root = resolve(arg('--root', '.'))
+const withWater = args.includes('--require-water-state') || existsSync(resolve(root,'thirst_circuit/water_readout.mjs'))
 const git = (...cmd) => execFileSync('git', ['-C', root, ...cmd], { encoding: 'utf8' }).trim()
 const report = {
   mode,
@@ -91,6 +92,8 @@ if (direct) {
     c = a.thirstCandidate.circuit
   const sorted = (name) =>
     [...c.g.byType.get(name)].sort((i, j) => c.g.nodes[i].side.localeCompare(c.g.nodes[j].side))
+  const receptors=['L','R'].map(side=>c.g.byType.get('LB3a').filter(i=>c.g.nodes[i].side===side))
+  const population=ids=>ids.reduce((sum,k)=>sum+c.v[k],0)/ids.length
   const base = sorted('MN9')
   const shaft = ['MN2Da', 'MN2Db', 'MN2V'].map(sorted)
   const mn2 = (j) => shaft.reduce((v, k) => v + c.v[k[j]], 0) / 3
@@ -138,6 +141,11 @@ if (direct) {
       a.thermal.fluid.absorbed,
       a.thermal.fluid.evaporated,
     ],
+    ...(withWater ? {waterCells:[
+      ...c.gustation.waterTerminals,c.gustation.internalShift,c.gustation.ppkGain,
+      ...c.gustation.waterRelease,...receptors.map(population),
+      a.digest.crop*150,a.thermal.fluid.pure,a.thermal.fluid.swallowed-a.thermal.fluid.pure,a.thermal.fluid.overflow
+    ]}:{}),
   })
   advance = () => w.step()
 } else {
@@ -191,6 +199,7 @@ if (direct) {
       dishNL: f.food.map((q) => q.stock),
       mouth: p.hinge,
       cells: a.oralCells,
+      ...(withWater?{waterCells:a.waterCells}:{}),
     }
   }
   replay = (previous, now) => {
@@ -205,6 +214,7 @@ if (direct) {
   }
 }
 const h = createHash('sha256')
+const previousPanel = createHash('sha256')
 const seen = () => h.copy().digest('hex')
 let previous = read()
 report.initial = previous
@@ -214,6 +224,10 @@ for (let i = 1; i <= count; i++) {
   const q = read()
   assert.equal(q.ms, 10 * i)
   assert.equal(q.cells.length, 17)
+  if(withWater){
+    assert.equal(q.waterCells.length,14)
+    assert.ok(q.waterCells.every(Number.isFinite))
+  }
   assert.ok(
     [
       ...q.cells,
@@ -235,6 +249,10 @@ for (let i = 1; i <= count; i++) {
     ].every(Number.isFinite),
   )
   h.update(JSON.stringify(q, signed) + '\n')
+  if(withWater){
+    const {waterCells, ...prior}=q
+    previousPanel.update(JSON.stringify(prior, signed)+'\n')
+  }
   const meal = q.foodNL > 0 && report.firstMeal === null
   const drink = q.waterNL > 0 && report.firstDrink === null
   if (drink) report.firstDrink = q.ms
@@ -272,6 +290,10 @@ for (let i = 1; i <= count; i++) {
   previous = q
 }
 report.digest = seen()
+if(withWater){
+  report.priorFieldsDigest=previousPanel.digest('hex')
+  if(ref)assert.equal(report.priorFieldsDigest,ref.priorFieldsDigest)
+}
 report.complete = true
 report.same = ref
   ? report.digest === ref.digest &&

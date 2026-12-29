@@ -41,6 +41,7 @@ import { Observation as BaseObservation } from '../meniscus/record.mjs'
 import { prepare as prepareScene } from '../integrated/room_catalog.mjs'
 import { assimilate } from '../endocrine/reserves.mjs'
 import { internalState } from '../endocrine/hydration.mjs'
+import { waterReadout } from './water_readout.mjs'
 import { senseOsmolality } from './water_transduction.mjs'
 import { projectCompass } from '../motor/compass.mjs'
 import { mean, clip, positive } from '../motor/connect.mjs'
@@ -2102,6 +2103,7 @@ export class CandidateObservation extends BaseObservation {
         flightDots(a,addCell)
         f.flightCells=flightReadout(a)
         f.oralCells=oralReadout(a)
+        f.waterCells=waterReadout(a)
         f.court = courtReadout(a)
         f.displayCells=displayReadout(a)
         if (c.maintenance && a.clean) {
