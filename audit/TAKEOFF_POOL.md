@@ -34,3 +34,36 @@ ab6e019 在同一 GFC2 膜上整合信号，取消了肌肉里第二套上行及
 按 Furuya 等 [图 8](https://engineering.purdue.edu/oxidemems/conferences/mems2016/PDFs/Papers/044_0256.pdf#page=3) 单次双腿测力板记录，[自动读数](../tools/jump_force.py)在阴影窗宽 7.612 ms 下积分得到 266.99 µN·ms，窗口各端改变两个像素和三种颜色阈值的 27 组为 256.61–272.59。它包括原本的支撑力，实际重力由身体物理统一扣除。等分给两侧，结合等长肌测量估得有效传递约 0.249。只在当步有负荷时用于质心方向的冲量，竖直分量随姿势而变。等分、同一时间窗、力方向、每次阈上电位上升沿折算一个脉冲都是模型假设。该测量不能说明何时应该起飞。
 
 下一版独立检验每细胞实际总突触负荷、GFC2 回返以及 IN13A022 的增量。完整负荷只参与电流归一化，不更新未建模细胞。特设 axLocalLoad 回接 15AX，twoJumpPools 回接 15AW，分开切断 IN13A022 和 GFC2 间回返，并保留静止、近迫、生活及低能量环境的结果。不能拿消除非特异弹跳当作恢复自主飞行。
+
+## 15AY · 同一膜、不同时间窗
+
+实验模型 de4a144。执行 [提取程序](../tools/build_takeoff.py) 复核 MaleCNS v1 原始索引与有向突触数。只有 8 枚 IN13A022 是新增的动态细胞，10 枚 GFC2 和两枚 TTMn 使用已在飞行模块中的膜。中腿旋转肌输出回到正在行走的同 12 枚运动神经元。新增 863 对解剖连接，包括 1089 个 GFC2 内部接触、IN13A022 到 GFC2 的 1543 个和到 TTMn 的 987 个。8 个细胞均为 GABA 预测。未知或单胺不分配新增的快速电流。接触数、递质类别和实际电导是三个不同测量层级。
+
+对每个 GFC2，原下行电流按既有换算保留。额外正负电流的分子按各个来源的活动乘有符号接触数累加，分母增加相应开放量，参照负荷是该细胞全部输入的接触总数。10 枚合计 29238 个接触，只参与归一化的突触没有活动。IN13A022 的分母同样来自该细胞的输入总量。把 IN13A022 的抑制电流加入 TTMn 化学输入后再接电突触和原来的 0.34 归一化阈值。该阈值、传递比例、收敛时间常数和缺失的感觉类型均未实测。翼应变及步态感觉仍是分组代理。输出不读取房间、目的地或飞行判据。
+
+| 原始试验 | 结果与反例 |
+|---|---|
+| [快速逼近、静止和 11 个对照](../results/audit/phase15ay_convergence.json) | 4 秒静止零收缩。仅保留负荷校正并同时断 IN13A022 和回返亦为零。快速逼近第 380 ms 离地，560 ms 计入飞行，至 2 秒最高 5.784 mm。切断翼肌不飞，切 TTMn 仍飞。 |
+| [同一低能量初态 22 秒](../results/audit/phase15ay_hunger.json) | 两侧各一次，只有左侧传力，竖直速度增量 80.61 mm/s，最高 0.239 mm。去除 IN13A022 后 0.237 mm，去回返后 0.238 mm，断 TTMn 为零。均未持续飞行。 |
+| [正常能量无食物 60 秒](../results/audit/phase15ay_open.json) | 无跳肌事件，也无飞行。 |
+| [短启动实验](../results/audit/phase15ay_launch.json) 与 [圆盘实验](../results/audit/phase15ay_disk.json) | 原 4 秒 motorsDown 仍失败。21 臂圆盘测定通过。互不抵销。 |
+| [回接 AX](../results/audit/phase15ay_reconnect.json) 与 [回接 AW](../results/audit/phase15ay_older.json) | 前者重现静止误跳，后者重现逼近起飞，摘要与对应版本相同。 |
+
+[动力肌实测](../results/audit/phase15ay_ifmControl.json)的浮点电流来自模型。低能量下 DLM 800890 峰值 108.77 pA，DVM 800056 峰值 111.67 pA。最长连续不低于 108.75 pA 的窗口分别为 10、60 ms。断开房间，按各自峰值给同一组膜模型施加恒定电流，两个条件首个动作电位分别为 310 和 123 ms。DVM 借用了 DLM 的膜。108.75 pA 是[Hürkey 等补表 4](https://doi.org/10.1038/s41586-023-06099-0)中的模型工作点，不能用作活体硬阈值。恒流试验也不能给出自然脉冲所需的最小时间。[快速逼近](../results/audit/phase15ay_ifmEscape.json)2 秒内两组分别发放 184、178 次，[静止](../results/audit/phase15ay_ifmStill.json)和[普通无食物](../results/audit/phase15ay_ifmQuiet.json)均为零。
+
+从主仓库使用独立干净目录 D 和空目录 out。导出校验需要本机原始研究数据目录，运行已导出的模型无需重建原始矩阵。
+
+```bash
+python tools/build_takeoff.py --check
+python tools/jump_force.py --fetch
+node --test audit/takeoff_pool.test.mjs
+node --expose-gc audit/ttm_convergence.mjs "$D" "$out/convergence.json" brief
+node --expose-gc audit/ttm_convergence.mjs "$D" "$out/hunger.json" hunger
+node audit/takeoff_force.mjs "$D" "$out/reconnect.json" loomStill 4 axLocalLoad
+node audit/takeoff_force.mjs "$D" "$out/older.json" loomFast 1 twoJumpPools
+node audit/ifm_input.mjs "$D" "$out/ifmControl.json" depleted 22
+node audit/ifm_input.mjs "$D" "$out/ifmEscape.json" loomFast 2
+node audit/ifm_input.mjs "$D" "$out/ifmStill.json" loomStill 4
+node audit/ifm_input.mjs "$D" "$out/ifmQuiet.json" open 30
+node audit/animal_inventory.mjs results/audit/survival-phase15/{p-10800s,at-900s,at-1800s,at-2700s,at-3600s,aw-900s,ay-36s,ay-72s,ay-180s}
+```
