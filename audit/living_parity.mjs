@@ -23,7 +23,8 @@ const sceneId = arg('--scene', 'life')
 const droplet = ['dropHalf', 'dropFruit', 'dropSmall', 'dropSip', 'dropTaste', 'dropWater', 'dropDry'].includes(
   sceneId,
 )
-assert.ok(droplet || ['life', 'loomFast', 'loom', 'loomStill'].includes(sceneId))
+const approach=['landLight','landShade','landStop'].includes(sceneId)
+assert.ok(droplet || approach || ['life', 'loomFast', 'loom', 'loomStill'].includes(sceneId))
 const over = arg('--steps', '12000')
 const count = Number(over)
 assert.ok(Number.isInteger(count) && count > 0)
@@ -34,6 +35,7 @@ const sha = (x) => createHash('sha256').update(x).digest('hex')
 const signed = (_, value) => (Object.is(value, -0) ? JSON.rawJSON('-0') : value)
 assert.ok(Object.is(JSON.parse(JSON.stringify(-0, signed)), -0))
 const root = resolve(arg('--root', '.'))
+const withAir=args.includes('--require-air-state')||existsSync(resolve(root,'thirst_circuit/air_readout.mjs'))
 const withWater = args.includes('--require-water-state') || existsSync(resolve(root,'thirst_circuit/water_readout.mjs'))
 const git = (...cmd) => execFileSync('git', ['-C', root, ...cmd], { encoding: 'utf8' }).trim()
 const report = {
@@ -86,6 +88,14 @@ if (direct) {
     : sceneId === 'life'
       ? scene(1, 1, 'normal')
       : diskLab({ rv: sceneId === 'loomFast' ? 20 : 40, still: sceneId === 'loomStill' })
+  if(approach){
+    const lab=diskLab({rv:20})
+    const obj=diskLab({rv:40,el:0,light:sceneId==='landShade'?0:2}).disks[0]
+    obj.x-=obj.v
+    if(sceneId==='landStop')obj.stop=obj.x+.9*obj.v
+    lab.disks.push(obj)
+    Object.assign(cfg,lab)
+  }
   const w = new CandidateRoom(cfg)
   const a = w.flies[0],
     b = a.brain,
@@ -97,6 +107,22 @@ if (direct) {
   const base = sorted('MN9')
   const shaft = ['MN2Da', 'MN2Db', 'MN2V'].map(sorted)
   const mn2 = (j) => shaft.reduce((v, k) => v + c.v[k[j]], 0) / 3
+  const pose=withAir?(await load('unified/skin_pose.mjs')).skinPose:null
+  const sites=withAir?JSON.parse(readFileSync(resolve(root,'thirst_circuit/landing_ensemble.json'))).cells:[]
+  let kicks=0,snapshot=null
+  const air=()=>{
+    const t=a.thirstCandidate, y=t.wingPower.descent.rate
+    const peaks=['PS058','DNp07','DNp10','DNp47','DNg79','DNb05','IN12A001','IN12B018'].map(name=>Math.max(...sites.flatMap((v,i)=>v.type===name?[y[i]]:[])))
+    const reach=[-Infinity,-Infinity]
+    if(snapshot)for(const p of a.optics.camera.rig.pads)if(p.leg===0||p.leg===1){
+      const x=(p.center.x-snapshot.x)*Math.cos(snapshot.yaw)+(p.center.y-snapshot.y)*Math.sin(snapshot.yaw)
+      reach[p.leg]=Math.max(reach[p.leg],x)
+    }
+    const L=a.brain.legs, m=a.mech
+    return [t.lplc4.spikes.count.reduce((x,y)=>x+y,0),...peaks,(L.extension[0]+L.extension[1])/2,
+      snapshot?(reach[0]+reach[1])/2:null, Math.max(...b.wings.gfc),...m.tdt.activation,
+      m.stance.impulse,kicks,a.thorax.air.total]
+  }
   read = () => ({
     ms: w.ms,
     x: a.x,
@@ -146,8 +172,13 @@ if (direct) {
       ...c.gustation.waterRelease,...receptors.map(population),
       a.digest.crop*150,a.thermal.fluid.pure,a.thermal.fluid.swallowed-a.thermal.fluid.pure,a.thermal.fluid.overflow
     ]}:{}),
+    ...(withAir?{airCells:air(),t2:pose(a).t2}:{}),
   })
-  advance = () => w.step()
+  advance=()=>{
+    snapshot={x:a.x,y:a.y,yaw:a.yaw}
+    w.step()
+    if(withAir&&a.mech.stance.impulse>0)kicks++
+  }
 } else {
   ref = JSON.parse(readFileSync(arg('--ref')))
   assert.ok(ref.complete && ref.steps === count && !ref.gitDirty && ref.gitHead === report.gitHead)
@@ -200,6 +231,7 @@ if (direct) {
       mouth: p.hinge,
       cells: a.oralCells,
       ...(withWater?{waterCells:a.waterCells}:{}),
+      ...(withAir?{airCells:a.airCells,t2:p.t2}:{}),
     }
   }
   replay = (previous, now) => {
@@ -215,6 +247,7 @@ if (direct) {
 }
 const h = createHash('sha256')
 const previousPanel = createHash('sha256')
+const sameController = createHash('sha256')
 const seen = () => h.copy().digest('hex')
 let previous = read()
 report.initial = previous
@@ -250,7 +283,15 @@ for (let i = 1; i <= count; i++) {
   )
   h.update(JSON.stringify(q, signed) + '\n')
   if(withWater){
-    const {waterCells, ...prior}=q
+    const {airCells,t2,...existing}=q
+    if(withAir){
+      assert.equal(airCells.length,17)
+      assert.ok(airCells.every(Number.isFinite))
+      assert.equal(airCells[16],q.flights)
+      assert.ok(t2.length===8&&t2.every(Number.isFinite))
+      sameController.update(JSON.stringify(existing,signed)+'\n')
+    }
+    const {waterCells, ...prior}=existing
     previousPanel.update(JSON.stringify(prior, signed)+'\n')
   }
   const meal = q.foodNL > 0 && report.firstMeal === null
@@ -294,6 +335,7 @@ if(withWater){
   report.priorFieldsDigest=previousPanel.digest('hex')
   if(ref)assert.equal(report.priorFieldsDigest,ref.priorFieldsDigest)
 }
+if(withAir)report.previousReadouts=sameController.digest('hex')
 report.complete = true
 report.same = ref
   ? report.digest === ref.digest &&

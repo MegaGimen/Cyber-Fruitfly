@@ -105,6 +105,10 @@ for (const [key, , cfg] of presets) {
   for (const f of v.frame.flies) {
     assert.ok(Number.isFinite(f.pose.x) && Number.isFinite(f.pose.y) && Number.isFinite(f.pose.z), `non-finite pose in ${key}`)
     assert.ok(f.flightCells?.length===24 && f.flightCells.every(Number.isFinite), 'leg and flight readouts '+key)
+    if(process.argv.includes('--require-air-state')||f.airCells!==undefined){
+      assert.ok(f.airCells?.length===17&&f.airCells.every(Number.isFinite),'flight state '+key)
+      assert.ok(f.airCells[14]>=0&&Number.isInteger(f.airCells[15])&&f.airCells[16]===f.air,'ground impulse '+key)
+    }
     if (process.argv.includes('--require-dsk')) {
       assert.ok(f.body?.length===13 && f.body[12]>=0 && f.body[12]<=1,'DSK readout '+key)
       assert.ok(f.dskCells?.length===6 && f.dskCells.every(Number.isFinite),'individual DSK cells '+key)

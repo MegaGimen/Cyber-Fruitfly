@@ -70,6 +70,14 @@ add(
   jump,
   balls,
 )
+add(
+  'landLight landShade landStop',
+  '第二个圆盘靠近时，果蝇会伸腿并着陆吗？',
+  '先看上方暗盘是否引起起飞。约第 1 秒水平圆盘开始明显变大。暂停后用左右键逐帧看「起跳与着陆」中的前足位置、伸展和 LPLC4 放电。圆盘始终在箱外。',
+  '对比亮盘、暗盘和提前停住的亮盘。前足向前伸不代表已经落地，须看足端重新承重和飞行结束。蹬地只统计从地面得到冲量的步数。',
+  'landLight landShade landStop loomFast',
+  '只改变第二个圆盘的亮度或停止距离。亮盘实验观察到前足前伸，尚未观察到稳定着陆。',
+)
 const discs = 'loomFast loom loomLeft loomRight loomStill loomBack'
 add(
   'loomFast',
@@ -372,7 +380,7 @@ export function installGuide(presets, pause) {
     let s
     if (!a) s = '发育中 · 当前无成虫'
     else if (frame.rails.length || frame.disks.length)
-      s = '跳肌 ' + (a.optic?.spikes ?? 0) + ' 次 · 离地 ' + a.air + ' 次'
+      s = '跳肌 ' + (a.optic?.spikes ?? 0) + ' 次' + (a.airCells?' · 蹬地 '+a.airCells[15]+' 次':'') + ' · 离地 ' + a.air + ' 次'
     else if (key.startsWith('life')) {
       s = '吞食 '+a.food.toFixed(2)+' nL · 纯水 '+a.water.toFixed(2)+' nL · 已吸收水 '+(a.oralCells?.[15]??0).toFixed(2)+' nL'
     } else if (key.endsWith('Solo')) {

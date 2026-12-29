@@ -209,7 +209,21 @@ const waterTip=i=>i<2?'前足水感细胞身份尚未确认。数值是同侧输
   i===10?'嗉囊中尚未排空的液体量。':
   i===13?'模拟体水超过储存容量的累计水量。模型没有对排泄过程单独求解。':
   '实际吞入的水，按纯水和食物中的水分分别累计。'
+const airTip=i=>i===0?'97 个 LPLC4 在当前 10 毫秒内的模型放电总数。':
+ i===9?'左右前足伸展方向的拮抗肌活动差，按同侧肌群的最大活动归一化。':
+ i===10?'两只前足最前端的平均纵向位置。以身体中心为原点，正方向朝前。未采样时显示横线。':
+ i===12||i===13?'该侧跳肌的实际模拟收缩，脚离地也可以收缩。':
+ i===14?'当前 10 毫秒内，中足蹬地产生的速度增量大小，沿足端到质心的方向。':
+ i===15?'累计有承重传力的帧数。两侧同时发力算一次。':
+ i===16?'已经满足高度、支撑和持续气动力判据的次数。':
+ '同组单细胞的当前峰值。神经活动为归一化模型值。'
+const airValue=(i,v)=> v==null?'—':i===0||i===15||i===16?String(v):v!==0&&Math.abs(v)<.001?v.toExponential(1):ratio(v)
 const localPanels={
+ airCells:[
+   'LPLC4 脉冲','视觉中继 PS058','DNp07','DNp10','DNp47','DNg79','DNb05',
+   '兴奋 IN12A001','抑制 IN12B018','前足伸展','前足位置 · mm','跳肌中继 GFC2',
+   '左跳肌收缩','右跳肌收缩','蹬地 Δv · mm/s','累计蹬地','累计离地',
+ ],
  waterCells:[
   '左前足水感代理','右前足水感代理','左唇水感','右唇水感',
   '渗透压差 · mOsm','末梢增益','左末梢释放','右末梢释放',
@@ -240,9 +254,9 @@ const detailPanels=Object.entries(localPanels).map(([key,labels])=>{
   host.hidden=true
   const render=labels.map((value,i)=>{
     const [label,index]=Array.isArray(value)?value:[value,i]
-    const tip=key==='waterCells'?waterTip(i):key==='flightCells'&&i===21?'当前 10 毫秒内至少一个动力肌运动神经元放电的毫秒数。':key==='flightCells'&&i===23?'本帧平均翼部气动力。飞行还要求持续离地、上升和足够的支撑。':key==='oralCells' ? (i<2?'胸部节律网络的下行神经放电率估计。':i===6||i===7?'唇瓣水味与同侧前足水味代理的合并输入。前足细胞身份未确定。':i===12?'正值向左，负值向右。':i>=14?'食物中的水和纯水均可进入消化道。已吸收水和蒸发水为累计量。':'本帧归一化的活动或身体读数。') : key==='displayCells'?'候选回路活动。数值不能单独判定攻击。':key==='court'?'积分为衰减加权脉冲数。接触与接合分开记录。':'足端为带方向的速度输入。其他数值为本帧的模型活动和身体状态。'
+    const tip=key==='airCells'?airTip(i):key==='waterCells'?waterTip(i):key==='flightCells'&&i===21?'当前 10 毫秒内至少一个动力肌运动神经元放电的毫秒数。':key==='flightCells'&&i===23?'本帧平均翼部气动力。飞行还要求持续离地、上升和足够的支撑。':key==='oralCells' ? (i<2?'胸部节律网络的下行神经放电率估计。':i===6||i===7?'唇瓣水味与同侧前足水味代理的合并输入。前足细胞身份未确定。':i===12?'正值向左，负值向右。':i>=14?'食物中的水和纯水均可进入消化道。已吸收水和蒸发水为累计量。':'本帧归一化的活动或身体读数。') : key==='displayCells'?'候选回路活动。数值不能单独判定攻击。':key==='court'?'积分为衰减加权脉冲数。接触与接合分开记录。':'足端为带方向的速度输入。其他数值为本帧的模型活动和身体状态。'
     const write=line(host,label,tip)
-    return row=>write(key==='flightCells'&&(i===15||i===21) ? String(row[index]) : ratio(row[index]))
+    return row=>write(key==='airCells'?airValue(i,row[index]):key==='flightCells'&&(i===15||i===21) ? String(row[index]) : ratio(row[index]))
   })
   if(window.assets.integrated)$('moisture').before(host)
   return {host,key,render}

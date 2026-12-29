@@ -1,4 +1,5 @@
 import { windCore } from './wind_collaterals.mjs'
+import {airReadout} from './air_readout.mjs'
 import {lplcDots} from './lplc4.mjs'
 import { attachCavity, pumpLiquid } from './cibarium.mjs'
 import { bindSulfakinin, stepSulfakinin, validateSulfakinin, peptideDots } from './sulfakinin.mjs'
@@ -2104,6 +2105,7 @@ export class CandidateObservation extends BaseObservation {
         if (!this.w.cut.legacyLPLC4)lplcDots(a,addCell)
         flightDots(a,addCell)
         f.flightCells=flightReadout(a)
+        f.airCells=airReadout(a)
         f.oralCells=oralReadout(a)
         f.waterCells=waterReadout(a)
         f.court = courtReadout(a)

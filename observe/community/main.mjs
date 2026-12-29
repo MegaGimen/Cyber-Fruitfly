@@ -360,12 +360,13 @@ function show() {
       'circuit',
       'maintenance',
       'flightCells',
+      'airCells',
       'oralCells',
       'waterCells',
       'court',
       'displayCells',
     ].includes(item.value)
-    const lacksSignal=['flightCells','court','displayCells','oralCells','waterCells'].includes(item.value)&&!a?.[item.value]
+    const lacksSignal=['airCells','flightCells','court','displayCells','oralCells','waterCells'].includes(item.value)&&!a?.[item.value]
     item.disabled = item.hidden = lacksSignal || (!local && !canSee)
   }
   if (channel.selectedOptions[0]?.disabled) channel.value = 'auto'
@@ -379,7 +380,7 @@ function show() {
         : a?.court && f.flies.length>1 ? (f.flies.some(v=>v!==a && v.pose?.sex==='M')?'displayCells':'court')
         : 'circuit')
       : channel.value === 'auto'
-        ? (suggestedPanel ?? (probe ? 'optic' : 'auto'))
+        ? (suggestedPanel ?? (f.disks.length>1 && a?.airCells ? 'airCells' : probe ? 'optic' : 'auto'))
         : channel.value
   const optics = !!a && which === 'optic'
   const mapShown = updateAtlas(which, a, series.spatial?.[selected])
@@ -436,7 +437,8 @@ function show() {
   text('repro', a ? String(val) : '—')
   let facts = []
   if (a) {
-    if (f.disks.length) facts.push('箱外暗盘 · 距中心 ' + f.disks[0].depth.toFixed(0) + ' mm')
+    if(f.disks.length>1) facts.push('第二盘 · 距中心 '+f.disks[1].depth.toFixed(0)+' mm')
+    else if (f.disks.length) facts.push('箱外暗盘 · 距中心 ' + f.disks[0].depth.toFixed(0) + ' mm')
     else if (f.rails.length) facts.push('箱外球 · X ' + f.rails[0].x.toFixed(1) + ' mm')
     else if (a.age < 3900)
       facts.push(
@@ -500,6 +502,7 @@ async function init() {
       $('channel').add(new Option('同伴与展翅', 'displayCells'), 4)
       $('channel').add(new Option('清洁与姿态', 'maintenance'), 5)
       $('channel').add(new Option('水感与体液', 'waterCells'), 3)
+      $('channel').add(new Option('起跳与着陆', 'airCells'), 4)
       $('channel').add(new Option('局部神经空间图（连续活动）', 'atlas'), 2)
       document.querySelector('.dropsHelp p').textContent =
         presets.length + ' 个场景共用同一个体模型，每步 10 毫秒。局部神经图显示连续活动，数值不等于放电次数。点「怎么看」查看本场景的刺激和观察指标。灰尘、食物和水只有在发生实际接触后才可能转移。'

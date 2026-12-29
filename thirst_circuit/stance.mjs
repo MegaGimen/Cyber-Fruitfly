@@ -1,3 +1,4 @@
+import { registerKick } from './air_readout.mjs'
 import { tdtContraction } from './tdt.mjs'
 import { advanceGround } from './ground.mjs'
 // Live six-leg preparation. The contact, air, force and collision solver
@@ -73,6 +74,7 @@ function freeBody(a, drive, env, limits, boxes, dt) {
     const load = this.stance && !this.stance.oldLoad ? Math.sqrt(muscle.pads[0] * muscle.pads[1]) : contact
     muscle.support = load + (muscle.support - load) * exp(-dt / 0.01)
   }
+  registerKick(a,impulse)
   this.tension = drive.leg
   if (this.stance && !this.stance.override) this.stance.apply(a, impulse)
   else {
