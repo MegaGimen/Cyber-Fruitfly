@@ -1,0 +1,6 @@
+{
+  "gitHead": "027595d",
+  "complete": false,
+  "scope": "The environment rejected the dimensional check before any step.",
+  "initialLog": "Opt-in visual projections 5357463c66b34287abfcf8eae6799609e2e9251631cd53ea7521e79ceb2c36a2 AVX-512F\nOpt-in JS-ordered event kernel 522bc2742a1a733bac2bee91cfb7152ee52c0115842d0ef63d92979bce011618\nnode:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   x: 52,\n+   y: 32,\n+   z: 38\n-   x: 7.5,\n-   y: 7.5,\n-   z: 3\n  }\n\n    at file:///home/research/NNN/Cyber-Fruitfly/audit/partner_exposure.mjs:34:17 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: { x: 52, y: 32, z: 38 },\n  expected: { x: 7.5, y: 7.5, z: 3 },\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.22.1\n"
+}
