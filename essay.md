@@ -1,3 +1,9 @@
+## 着陆下行与触角气流 · 15AZ–BE
+
+[WISL 感觉实验](https://doi.org/10.1038/nature07843)区分风与声音。采用已存在的 335 个 JO-C/E、99 个中继和触角运动神经元，按 MaleCNS 合并其中 11 个与翼肌、温度通路重叠的细胞。[系留风脉冲](https://pmc.ncbi.nlm.nih.gov/articles/PMC5555410/)的 500 ms 时窗下，[模型](audit/WIND_FLIGHT.md)能从触角影响中枢，不能可靠引起翼肌发放。
+
+[中足肌解剖](https://pubmed.ncbi.nlm.nih.gov/8486998/)和[测力板图 8](https://engineering.purdue.edu/oxidemems/conferences/mems2016/PDFs/Papers/044_0256.pdf#page=3)支持区分跳肌带动的股节运动和胫节动作。用净力对时间积分两次得到约 0.424 mm 位移，按观察室几何反推等效关节角。两侧为独立计算的模型收缩。[Ache 等](https://pmc.ncbi.nlm.nih.gov/articles/PMC7444277/)支持 DNp07、DNp10 的不同状态依赖。[Liessem 等预印本](https://doi.org/10.64898/2025.12.13.693955)给出七组候选和五组前级。对准标本后有 8445 个接触，含 aSP22 的求偶共用部分。[解剖去重和匹配结果](audit/LANDING_GROUPS.md)表明亮盘引起的前伸对新增投射有部分依赖，不能将其认定为完整着陆。PS058 对本次前伸的影响甚小。
+
 ## 跳肌、翼肌和感觉回返 · 15AW–AY
 
 [Cheong 等，图 19、20](https://pmc.ncbi.nlm.nih.gov/articles/PMC13384506/)描述了感受器、上行通路、GFC2 和 TTMn 的汇聚。[IN13A022 的递质注释](https://reiserlab.org/celltype-explorer-drosophila-male-cns/types/IN13A022.html)支持采用抑制性候选符号。用同一雄性标本的化学接触提取 8 枚细胞，新增翼钟形感器输入 620 个接触，输出到 GFC2、TTMn 的接触分别为 1543、987。去除翼部输入使快速逼近时 IN13A022 模型峰值从 0.10153 降至 0.01909。IN13A022 切除并未让短跳变成持续飞行。当前结果支持模型中的电流作用，无法证明该通路对活体起飞必需。

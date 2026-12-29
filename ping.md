@@ -1,3 +1,13 @@
+# 15BE · 新观察室可用，着陆复飞和长时摄入未解决
+
+[线上亮盘](https://megagimen.github.io/Cyber-Fruitfly/local.html?scene=landLight&v=dc2ac7b)与[本机](http://127.0.0.1:8867/local.html?scene=landLight&v=dc2ac7b)已经同版，运行代码 eaa1bb2，页面 dc2ac7b，默认首页和 8866 仍保留原版。63 个场景共用一套模型。第 1.44 秒看右边「起跳与着陆」前足位置和 LPLC4 脉冲，亮盘为 1.033 mm 和 4 个脉冲，[暗盘](https://megagimen.github.io/Cyber-Fruitfly/local.html?scene=landShade&v=dc2ac7b)及[亮盘远停](https://megagimen.github.io/Cyber-Fruitfly/local.html?scene=landStop&v=dc2ac7b)约 0.949 mm 和零。不能把小信号误读成额外放电。
+
+- 神经部分进展。PSI、11 个共用风感中继、两侧跳肌、合并的腿部运动池和七组着陆下行已接。读[起飞](audit/TAKEOFF_POOL.md)、[气流](audit/WIND_FLIGHT.md)、[伸腿与着陆](audit/LANDING_GROUPS.md)。其中 aSP22 和部分运动中继同时参与求偶。分步断路证明部分传递，尚未证明从感知到复飞整个循环。
+- 生活未通过。第 30 小时的旧版一分钟重放有 3 次飞行，移除原人工 tonic 指令后为 0。另按第 29.5 小时身体初态重建，旧版从 5 次降到 0 次。新模型同初态有 167.73 nL 纯水、零飞行。[逐次证据](audit/FLIGHT_HISTORY.md)。BD [15 分钟](results/audit/survival-phase15/bd-900s/run_0.25h.json)糖液 548.94、纯水 118.27、超量体水账项 348.04 nL，零飞行。BE 未改变受试回路，三分钟所有先前记录字段与 BD 摘要相同。没有把不同版本时长相加。
+- 当前谱系未通过。旧 524c0f7 谱系不转记。需要检查新共享的 aSP22 输出是否影响求偶、身体实际接合、精子转移和后代。
+- 观察室分项通过。打包 Worker 63/63 启动，7 组共 20000 步逐帧摘要一致。[九个浏览器场景](results/audit/phase15be_browser.json)和[三个相同时间点](results/audit/phase15be_activeBrowser.json)均已核对倒退与恢复。该项不能抵销生理和行为失败。
+- 可重复交付仍需最终同版整体长测与新样本。运行过程没有训练策略，没有把旧 tonic 恢复到产品中。
+
 # 15AY · 低能量下出现真实接触传力，仍未持续飞行
 
 - 神经与复现取得局部进展。de4a144 合并同一标本上行、GFC2、跳肌运动单元的活动，加入 8 枚 IN13A022。失败的 ab6e019 用同一套探针可重现。[机制、代码、论文和复现命令](audit/TAKEOFF_POOL.md)。

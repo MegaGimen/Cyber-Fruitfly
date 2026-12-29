@@ -1,3 +1,7 @@
+# 15BE · 公开观察室与尚未实现的行为
+
+[线上](https://megagimen.github.io/Cyber-Fruitfly/local.html?scene=landLight&v=dc2ac7b)和[本机](http://127.0.0.1:8867/local.html?scene=landLight&v=dc2ac7b)使用 eaa1bb2 的打包页，页面提交 dc2ac7b。本机 0.0.0.0:8867。首次线上检查仍为缓存旧页，构建完成后再次完整下载，SHA-256 与本地同为 `d36222f1ee0d9fa9e5a0ae955ade85cf32c6807d3ec32fb3db646610aa557220`。保留默认首页。点启动，暂停在 1.30–1.50 秒，用左右键比较[亮盘](results/audit/phase15be_t144_landLight.png)、[暗盘](results/audit/phase15be_t144_landShade.png)与[亮盘远停](results/audit/phase15be_t144_landStop.png)。证据见[着陆](audit/LANDING_GROUPS.md)、[起飞](audit/TAKEOFF_POOL.md)、[风感](audit/WIND_FLIGHT.md)和[旧版依赖](audit/FLIGHT_HISTORY.md)。[连续生活打包验证](results/audit/phase15be_packed-exact-life-18000.json)在 1.75 秒喝到水、35.15 秒吃到糖，未观察到连续飞行。该交付是局部回路观察版，1.0 未通过。
+
 # 15AY · 已验证的中腿传力和未完成的自主起飞
 
 冻结 de4a144 的[试验记录](audit/TAKEOFF_POOL.md)包含原失败版本、静止输入与神经肌肉断路。程序能在无指令时发生短跳，尚未证明能从短跳连续飞起再反复复飞。没有修改公开 [AT 生活入口](https://megagimen.github.io/Cyber-Fruitfly/local.html?scene=life&v=3069664)和默认首页。跨版本存档、求偶和交付缺口见 [ping.md](ping.md)。

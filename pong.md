@@ -1,3 +1,12 @@
+# 15BE 续接点 · 上海时间 2026-12-29 约 11 时 34 分
+
+先读 ping.md 顶部、本文件的「1.0 的五项验收终点」及 audit/FLIGHT_HISTORY.md、TAKEOFF_POOL.md、WIND_FLIGHT.md、LANDING_GROUPS.md。只做局部神经机制和有依据的具身模型，禁止全脑模拟、手写动作、为成功而调阈值或用旧版行为拼接验收。继续实做并保留失败。重要阶段更新 ping、pong、essay、SURVIVAL、ACCEPTANCE、DELIVERY。只提交自己的明确路径，推送 origin/main。用户的 tools/observation_check.mjs、senses、optic-preview、swap 和原有未跟踪结果不要动。
+
+1. 根目录 /home/research/NNN/Cyber-Fruitfly。P=/home/research/NNN/phase15。先看 git status、tmux ls、free -m、df -h .。无 GPU，2 核，约 3.5 GB 内存，交换空间紧，磁盘余量约 0.7 GB。P/test15bd/normal.log 仍在运行 1 小时实验。到 900 秒已存。接下来按真实状态存 1800、2700、3600 秒，例如 python "$P/work/packMilestones.py" "results/audit/survival-phase15/bd-1800s:test15bd/normal/matched_normal_*:280ef8e:1800:test15bd/normal/run_0.5h.json"。P/work/retire-source.sh 仅处理已推送、无进程使用的自建冻结树。旧版 normal、noFood、noWater 三组 3 小时已归档，旧 48 小时见原文件，停止重复跑旧版。
+2. 当前发布 eaa1bb2（页面提交 dc2ac7b）已在 8867 与 Pages 验证，不动默认 docs/index.html。P/work/nextRelease.sh be bf，新版需要从 P/test15be 的 package、fork、wide 脚本按源码散列更新；check.sh 要含 --require-local、--require-dsk、--require-water-state、--require-air-state。P/ui/checkDirect.sh 以本轮标签和未占用的回环端口运行；示例 be-browser.js 和 beActive-browser.js。P/work/checkBE.py、promoteBE.py 只用于既有冻结版本，新版要确认自身版本、逐帧、恢复、页面哈希、旧的发布哈希后再更新。之前 60 个场景未动，新增 landLight / landShade / landStop。
+3. 下一步处理过量摄入。thirst_circuit/candidate.mjs 与 cycle.mjs 都从 374 nL 和 0.36、18 计算人工抑制，前者直接乘唇部受器，cibarium.mjs 还将 374 当作物理容量。Wang 等（P/papers/PMC8386590.txt）374 是 Piezo 缺失雌蝇在指定条件下的一餐均量，非实测胃容积。机械充盈约 200 nL 起有反应，约 250 nL 有明显钙活动，P/papers/IPCpressure.jpg 是图 4。6 或 7 个 Dilp2+/Piezo+ 与约 14 个阴性同组，MaleCNS 16 个 IPC 的具体归属未知。P/work/bfInput.py 核对 16 颗递质均未定，不能伪造直接抑制或 IPC 到 DSOG1 的功能投射。急性终止可以不依赖 Dilp2/3/5。保留原模型为断路对照，把充盈还给感受器和实际神经，单独检查口器与唇部反馈、摄入、体内守恒。原 q.crop 和能量 139 s 指数过程与体水 5 min 95% 的换算并非精确实测。P/papers/PMC5363830.txt 给的是 P5 收缩频次，不是吸收量。PMC2714410 是染色等级，不能直接令排空时间常数为 15 分钟。IN1/CEM 入口已存在，在 endocrine/feeding.mjs 和旧 v783 口器中，不能再造一套。
+4. 仍需推进自主起飞、降落、复飞和求偶。旧 48 小时 590 次集中在约第 27–30 小时，已核实两段依赖人工指令。audit/flight_history.mjs 可用新的身体初态独立复验。不可把人工指令搬回新模型。光盘扩张试验见 audit/landing_matched.mjs。原始受试和回放命令在上方所列文档。
+
 # 15AY 接手点 · 上海时间 2026-12-29 约 10 时 11 分
 
 阅读本段和下方五项终点后直接继续，保留未提交的用户改动。用局部解剖连接、细胞电活动和具身物理，不做全脑仿真、不训练动作、不写场景策略、不降低判据。需要交接时在 pong.md 顶部提供新断点，交付写 ping.md 和四份报告。只提交自己指定的路径并推送 origin/main。

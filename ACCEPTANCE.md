@@ -1,3 +1,7 @@
+# 15BE · 可重复观察和飞行动作分项
+
+保持早期 60 个完整场景，每个新版另外包含 3 个圆盘初始条件。eaa1bb2 [全部 63 个场景](results/audit/phase15be_worker.json)在成品 Worker 中可启动，另核对生活 18000 步、两液滴各 450、快速逼近 500、三组双盘各 200。要求 10 ms 全步摘要相同，原有水感和激素字段不丢失，新增 17 项知觉与肌肉读数和 8 个中足关节参数均须一致。实际通过。[亮盘第 144 帧](results/audit/phase15be_t144_landLight.png)核对了第 143 帧退回再进入 144 帧。按折返前后相同起点检验[着陆](audit/LANDING_GROUPS.md)和[旧版指令](audit/FLIGHT_HISTORY.md)的必要性。伸腿、蹬地、首次持续飞行、实际重新接触和接触后复飞分别计数。自然着陆复飞未通过，不能以 63 个场景启动替代。
+
 # 15AY · 蹬地与离地的区分
 
 [原始机制判据和已保留的阴性](audit/TAKEOFF_POOL.md)。[72 项局部测试](results/audit/phase15ay_unit.txt)、[恢复测试](results/audit/phase15ay_resume.json)、两版回接和 [21 个逼近干预](results/audit/phase15ay_disk.json)通过。[主动启动](results/audit/phase15ay_launch.json)的 motorsDown 失败。只有实际传力、翼肌放电、连续飞行检测和再起飞分项列出后才能描述运动表现。4 秒及 22 秒分别验收，不能挑选窗口。旧版 survival3 文件检查成功不代表新版本生活过关。五项终点均未宣布完成。
