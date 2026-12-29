@@ -40,11 +40,22 @@ export function liquidViscosity(temperature, mass) {
   return exp(lo+f*(hi-lo))
 }
 const waterRef=liquidViscosity(fit.temperature,0)
+// The archived Aqueous preparation keeps its own fixed chamber. Only
+// animals with this physical pump sample the calibrated volume.
+function sampleChamber(cut) {
+  const d=this.digest
+  return this.signal(d.pureNL / d.cavity.chamberNL,cut)
+}
 export function attachCavity(w,a) {
   if(w.cut.oldCibarium || !a.thermal?.fluid)return
   const q=a.digest
   q.cavity??={chamberNL,conductance,inletViscosity:waterRef,outletViscosity:waterRef,
     temperature:fit.temperature,peakNL:0,totalTransferredNL:0}
+  const probe=a.brain?.feeding?.aqueous
+  if(probe){
+    if(probe.digest!==q)throw Error('Pharyngeal and oral reservoirs differ')
+    probe.sample=sampleChamber
+  }
 }
 // Keep the same bookkeeping as the earlier end-to-end solver. This is the
 // only site debiting the source when the new pump is installed. Liquid can

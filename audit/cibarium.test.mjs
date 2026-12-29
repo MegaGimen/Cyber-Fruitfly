@@ -84,3 +84,29 @@ test('A real inlet is necessary and removal of the compression signal prevents s
   assert.deepEqual(run({ppk28:true}),[0,0,0])
   assert.deepEqual(run({}),live)
 })
+test('Legacy and calibrated pharyngeal sensors keep distinct live reservoirs across restoration',async()=>{
+  const {saveCandidate,restoreCandidate}=await import('../thirst_circuit/checkpoint.mjs')
+  const {Aqueous}=await import('../visceral/path.mjs')
+  const make=()=>({w:new CandidateRoom(prepare('pool'))})
+  const fresh=make()
+  const control=new CandidateRoom(prepare('pool'),{cut:{oldCibarium:true}}).flies[0]
+  assert.equal(control.brain.feeding.aqueous.sample,Aqueous.prototype.sample)
+  const restored=restoreCandidate(saveCandidate(fresh,'calibrated-probe'),make,'calibrated-probe')
+  for(const {w} of [fresh,restored]){
+    const a=w.flies[0],q=a.digest,r=a.brain.feeding.aqueous
+    assert.ok(q.cavity)
+    assert.equal(r.digest,q)
+    assert.notEqual(r.sample,Aqueous.prototype.sample)
+    const original=r.signal
+    try{
+      r.signal=x=>x
+      for(const s of [0,.25,.75,1]){
+        q.pureNL=s*q.cavity.chamberNL
+        close(r.sample({}),s,1e-15)
+      }
+    }finally{
+      q.pureNL=0
+      r.signal=original
+    }
+  }
+})
