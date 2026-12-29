@@ -1,0 +1,2041 @@
+{
+  "source": {
+    "annotations.feather": "2177e246113e4cfbf1e7772ec37c6da1955ff22e8063d0b1f833101f99a9a3b2",
+    "banc_888_meta.feather": "60a7c2252841c9f05aef0803c84bc3be7802b211f6bd2a40cef123ee3ad6265f",
+    "banc_888_edgelist_simple_v3.feather": "8c296e946f3c69a8c7222f30ad75fa8a98eeb189124fec6df829c9125f4be64b",
+    "banc_888_neurotransmitter_prediction_v2.csv": "d941b62059f3bbd491619df72ce96651dba0a4b008d8f4ce62abd78e472ab29e",
+    "nodes.csv": "7b6e973a168692a48d54c571c90d187a5b85ae361af591b2c26c66be99cce72f",
+    "ptr.npy": "ee4cdd67ca2aaa4e7df58c9f08c41506af3e541161954873e80f71344691fea4",
+    "post.npy": "a7f46e8b8c44190cc70a738c8f3f20a5591287ece296e4f7595a1cf60d7b6600",
+    "counts.npy": "dfbe754cdacd981eff03d59e1d9078b4500a79e11b71e72b9132b4ce38c9e1fa"
+  },
+  "scope": "Input and output contacts are within each specimen only; no imputation. Table values describe the supplied edge lists; thresholds and tracing completeness can differ. Unassigned is relative to the six active pathway tables.",
+  "banc888": {
+    "cells": [
+      {
+        "banc_888_id": "720575941633589179",
+        "side": "left",
+        "neuromere": "T1",
+        "super_class": "ascending",
+        "cell_type": "AN06B002",
+        "malecns_cell_type": "AN06B002",
+        "malecns_match": "25153",
+        "malecns_nblast_match": "25153",
+        "predicted": "gaba",
+        "score": 0.9710500000000001
+      },
+      {
+        "banc_888_id": "720575941626534090",
+        "side": "right",
+        "neuromere": "T1",
+        "super_class": "ascending",
+        "cell_type": "AN06B002",
+        "malecns_cell_type": null,
+        "malecns_match": null,
+        "malecns_nblast_match": "22247",
+        "predicted": "gaba",
+        "score": 0.949597
+      },
+      {
+        "banc_888_id": "720575941455535923",
+        "side": "left",
+        "neuromere": "T2",
+        "super_class": "ascending",
+        "cell_type": "AN06B002",
+        "malecns_cell_type": "AN06B002",
+        "malecns_match": "19175",
+        "malecns_nblast_match": "19175",
+        "predicted": "gaba",
+        "score": 0.975951
+      },
+      {
+        "banc_888_id": "720575941454918195",
+        "side": "right",
+        "neuromere": "T2",
+        "super_class": "ascending",
+        "cell_type": "AN06B002",
+        "malecns_cell_type": "AN06B002",
+        "malecns_match": "19457",
+        "malecns_nblast_match": "19457",
+        "predicted": "gaba",
+        "score": 0.9764740000000001
+      },
+      {
+        "banc_888_id": "720575941440001343",
+        "side": "left",
+        "neuromere": "T3",
+        "super_class": "ascending",
+        "cell_type": "AN06B002",
+        "malecns_cell_type": "AN06B002",
+        "malecns_match": "20010",
+        "malecns_nblast_match": "20010",
+        "predicted": "gaba",
+        "score": 0.95194
+      },
+      {
+        "banc_888_id": "720575941653553169",
+        "side": "right",
+        "neuromere": "T3",
+        "super_class": "ascending",
+        "cell_type": "AN06B002",
+        "malecns_cell_type": "AN06B002",
+        "malecns_match": "24357",
+        "malecns_nblast_match": "24357",
+        "predicted": "gaba",
+        "score": 0.9661150000000001
+      }
+    ],
+    "pairs": 6209,
+    "minimumContact": 1,
+    "profiles": [
+      {
+        "id": "720575941633589179",
+        "in": 3340,
+        "out": 2734,
+        "sourceClass": {
+          "ventral_nerve_cord_intrinsic": 2649,
+          "sensory": 331,
+          "ascending": 305,
+          "descending": 29,
+          "?": 18,
+          "central_brain_intrinsic": 3,
+          "glia": 3,
+          "motor": 1,
+          "sensory_descending": 1
+        },
+        "sensoryRegions": {
+          "?": 331
+        },
+        "targetClass": {
+          "ventral_nerve_cord_intrinsic": 2043,
+          "ascending": 385,
+          "descending": 161,
+          "central_brain_intrinsic": 121,
+          "motor": 12,
+          "visual_centrifugal": 6,
+          "glia": 4,
+          "?": 2
+        },
+        "firstInputTypes": [
+          [
+            "IN21A018",
+            217
+          ],
+          [
+            "IN13B019",
+            132
+          ],
+          [
+            "IN13B010",
+            127
+          ],
+          [
+            "IN01B019",
+            126
+          ],
+          [
+            "IN16B030",
+            111
+          ],
+          [
+            "IN16B029",
+            84
+          ],
+          [
+            "IN21A003",
+            71
+          ],
+          [
+            "IN13A012",
+            70
+          ],
+          [
+            "IN23B043",
+            70
+          ],
+          [
+            "IN17A019",
+            68
+          ],
+          [
+            "IN01A012",
+            66
+          ],
+          [
+            "IN21A008",
+            66
+          ],
+          [
+            "IN02A003",
+            65
+          ],
+          [
+            "AN07B015",
+            64
+          ],
+          [
+            "IN09B008",
+            64
+          ]
+        ],
+        "firstTargetTypes": [
+          [
+            "IN12B002",
+            330
+          ],
+          [
+            "IN19A004",
+            166
+          ],
+          [
+            "IN12B018",
+            144
+          ],
+          [
+            "IN06B019",
+            71
+          ],
+          [
+            "IN12A050",
+            65
+          ],
+          [
+            "IN12A036",
+            59
+          ],
+          [
+            "IN26X001",
+            51
+          ],
+          [
+            "IN27X001",
+            49
+          ],
+          [
+            "IN04B102",
+            47
+          ],
+          [
+            "IN04B107",
+            46
+          ],
+          [
+            "DNp10",
+            45
+          ],
+          [
+            "IN12B063",
+            42
+          ],
+          [
+            "IN06A057",
+            38
+          ],
+          [
+            "ANXXX132",
+            37
+          ],
+          [
+            "IN12A001",
+            37
+          ]
+        ],
+        "landing": {
+          "DNp07": 0,
+          "DNp10": 45
+        },
+        "withinType": {
+          "720575941440001343": 3,
+          "720575941454918195": 2,
+          "720575941626534090": 2,
+          "720575941653553169": 2
+        }
+      },
+      {
+        "id": "720575941626534090",
+        "in": 2804,
+        "out": 2627,
+        "sourceClass": {
+          "ventral_nerve_cord_intrinsic": 2219,
+          "sensory": 313,
+          "ascending": 231,
+          "descending": 22,
+          "?": 13,
+          "central_brain_intrinsic": 4,
+          "glia": 1,
+          "motor": 1
+        },
+        "sensoryRegions": {
+          "?": 313
+        },
+        "targetClass": {
+          "ventral_nerve_cord_intrinsic": 1934,
+          "ascending": 401,
+          "descending": 159,
+          "central_brain_intrinsic": 117,
+          "glia": 4,
+          "motor": 4,
+          "visual_centrifugal": 4,
+          "?": 3,
+          "sensory": 1
+        },
+        "firstInputTypes": [
+          [
+            "IN13A003",
+            155
+          ],
+          [
+            "IN21A018",
+            142
+          ],
+          [
+            "IN13B019",
+            127
+          ],
+          [
+            "IN13B010",
+            124
+          ],
+          [
+            "IN16B030",
+            78
+          ],
+          [
+            "IN16B029",
+            73
+          ],
+          [
+            "IN17A019",
+            61
+          ],
+          [
+            "IN02A003",
+            59
+          ],
+          [
+            "CS",
+            57
+          ],
+          [
+            "IN01B019",
+            55
+          ],
+          [
+            "SNpp45",
+            53
+          ],
+          [
+            "IN12B037",
+            52
+          ],
+          [
+            "IN23B043",
+            48
+          ],
+          [
+            "AN07B015",
+            47
+          ],
+          [
+            "IN01B027",
+            46
+          ]
+        ],
+        "firstTargetTypes": [
+          [
+            "IN12B002",
+            334
+          ],
+          [
+            "IN19A004",
+            143
+          ],
+          [
+            "IN12B018",
+            90
+          ],
+          [
+            "IN12A050",
+            88
+          ],
+          [
+            "IN04B102",
+            64
+          ],
+          [
+            "IN06B019",
+            64
+          ],
+          [
+            "IN12B063",
+            61
+          ],
+          [
+            "IN26X001",
+            61
+          ],
+          [
+            "IN12A036",
+            58
+          ],
+          [
+            "IN06A057",
+            44
+          ],
+          [
+            "ANXXX132",
+            41
+          ],
+          [
+            "DNp10",
+            41
+          ],
+          [
+            "IN12A001",
+            40
+          ],
+          [
+            "IN04B107",
+            38
+          ],
+          [
+            "AN19B019",
+            35
+          ]
+        ],
+        "landing": {
+          "DNp07": 0,
+          "DNp10": 41
+        },
+        "withinType": {
+          "720575941454918195": 5,
+          "720575941440001343": 1,
+          "720575941455535923": 1,
+          "720575941633589179": 1,
+          "720575941653553169": 1
+        }
+      },
+      {
+        "id": "720575941455535923",
+        "in": 3220,
+        "out": 2696,
+        "sourceClass": {
+          "ventral_nerve_cord_intrinsic": 2540,
+          "sensory": 377,
+          "ascending": 148,
+          "?": 121,
+          "descending": 30,
+          "glia": 2,
+          "central_brain_intrinsic": 1,
+          "motor": 1
+        },
+        "sensoryRegions": {
+          "?": 377
+        },
+        "targetClass": {
+          "ventral_nerve_cord_intrinsic": 1983,
+          "ascending": 387,
+          "descending": 172,
+          "central_brain_intrinsic": 147,
+          "?": 4,
+          "visual_centrifugal": 2,
+          "motor": 1
+        },
+        "firstInputTypes": [
+          [
+            "IN21A018",
+            164
+          ],
+          [
+            "IN13B010",
+            133
+          ],
+          [
+            "?",
+            124
+          ],
+          [
+            "IN06B029",
+            88
+          ],
+          [
+            "SNta21",
+            85
+          ],
+          [
+            "IN13A012",
+            84
+          ],
+          [
+            "IN13B019",
+            84
+          ],
+          [
+            "IN16B030",
+            84
+          ],
+          [
+            "IN02A003",
+            77
+          ],
+          [
+            "SNpp45",
+            75
+          ],
+          [
+            "IN20A.22A007",
+            69
+          ],
+          [
+            "IN12B037",
+            67
+          ],
+          [
+            "IN01B027",
+            57
+          ],
+          [
+            "IN01A002",
+            56
+          ],
+          [
+            "SNta45",
+            47
+          ]
+        ],
+        "firstTargetTypes": [
+          [
+            "IN12B002",
+            337
+          ],
+          [
+            "IN19A004",
+            187
+          ],
+          [
+            "IN04B102",
+            93
+          ],
+          [
+            "IN12A050",
+            70
+          ],
+          [
+            "IN04B107",
+            69
+          ],
+          [
+            "IN12A036",
+            65
+          ],
+          [
+            "IN12B063",
+            62
+          ],
+          [
+            "IN12B018",
+            55
+          ],
+          [
+            "IN26X001",
+            54
+          ],
+          [
+            "DNp10",
+            46
+          ],
+          [
+            "IN04B093",
+            45
+          ],
+          [
+            "IN10B007",
+            44
+          ],
+          [
+            "IN06B019",
+            43
+          ],
+          [
+            "AN05B104",
+            41
+          ],
+          [
+            "AN07B045",
+            41
+          ]
+        ],
+        "landing": {
+          "DNp07": 0,
+          "DNp10": 46
+        },
+        "withinType": {
+          "720575941626534090": 4,
+          "720575941633589179": 4,
+          "720575941454918195": 3,
+          "720575941653553169": 3,
+          "720575941440001343": 2
+        }
+      },
+      {
+        "id": "720575941454918195",
+        "in": 3818,
+        "out": 2588,
+        "sourceClass": {
+          "ventral_nerve_cord_intrinsic": 3063,
+          "sensory": 555,
+          "ascending": 155,
+          "descending": 25,
+          "?": 20
+        },
+        "sensoryRegions": {
+          "?": 555
+        },
+        "targetClass": {
+          "ventral_nerve_cord_intrinsic": 1917,
+          "ascending": 351,
+          "descending": 188,
+          "central_brain_intrinsic": 124,
+          "glia": 3,
+          "visual_centrifugal": 2,
+          "?": 1,
+          "ascending_visceral_circulatory": 1,
+          "motor": 1
+        },
+        "firstInputTypes": [
+          [
+            "IN21A018",
+            205
+          ],
+          [
+            "IN13B010",
+            189
+          ],
+          [
+            "IN13A003",
+            171
+          ],
+          [
+            "IN16B030",
+            165
+          ],
+          [
+            "IN13B019",
+            130
+          ],
+          [
+            "SNta21",
+            123
+          ],
+          [
+            "SNpp45",
+            91
+          ],
+          [
+            "IN06B029",
+            78
+          ],
+          [
+            "IN20A.22A007",
+            73
+          ],
+          [
+            "IN01B027",
+            72
+          ],
+          [
+            "SNta38",
+            72
+          ],
+          [
+            "SNta28",
+            71
+          ],
+          [
+            "IN01B003",
+            70
+          ],
+          [
+            "IN01A002",
+            69
+          ],
+          [
+            "IN23B043",
+            62
+          ]
+        ],
+        "firstTargetTypes": [
+          [
+            "IN12B002",
+            365
+          ],
+          [
+            "IN19A004",
+            185
+          ],
+          [
+            "IN12A050",
+            82
+          ],
+          [
+            "IN04B102",
+            67
+          ],
+          [
+            "IN04B107",
+            64
+          ],
+          [
+            "IN12A036",
+            63
+          ],
+          [
+            "IN10B007",
+            58
+          ],
+          [
+            "IN26X001",
+            56
+          ],
+          [
+            "DNp10",
+            41
+          ],
+          [
+            "IN12B018",
+            39
+          ],
+          [
+            "IN00A062",
+            38
+          ],
+          [
+            "IN06B019",
+            33
+          ],
+          [
+            "AN05B104",
+            31
+          ],
+          [
+            "AN07B045",
+            30
+          ],
+          [
+            "DNge091",
+            28
+          ]
+        ],
+        "landing": {
+          "DNp07": 0,
+          "DNp10": 41
+        },
+        "withinType": {
+          "720575941626534090": 6,
+          "720575941440001343": 3,
+          "720575941455535923": 3,
+          "720575941633589179": 3,
+          "720575941653553169": 3
+        }
+      },
+      {
+        "id": "720575941440001343",
+        "in": 2387,
+        "out": 3105,
+        "sourceClass": {
+          "ventral_nerve_cord_intrinsic": 2092,
+          "sensory": 191,
+          "ascending": 76,
+          "descending": 23,
+          "?": 3,
+          "central_brain_intrinsic": 1,
+          "motor": 1
+        },
+        "sensoryRegions": {
+          "?": 191
+        },
+        "targetClass": {
+          "ventral_nerve_cord_intrinsic": 2266,
+          "ascending": 489,
+          "central_brain_intrinsic": 169,
+          "descending": 166,
+          "visual_centrifugal": 5,
+          "glia": 4,
+          "motor": 3,
+          "?": 2,
+          "sensory": 1
+        },
+        "firstInputTypes": [
+          [
+            "SNta21",
+            134
+          ],
+          [
+            "IN21A018",
+            117
+          ],
+          [
+            "IN13B010",
+            112
+          ],
+          [
+            "IN13A003",
+            107
+          ],
+          [
+            "IN16B030",
+            107
+          ],
+          [
+            "IN16B029",
+            103
+          ],
+          [
+            "IN13B019",
+            96
+          ],
+          [
+            "IN04B080",
+            73
+          ],
+          [
+            "IN01A025",
+            65
+          ],
+          [
+            "IN01A012",
+            62
+          ],
+          [
+            "IN17A019",
+            51
+          ],
+          [
+            "IN20A.22A007",
+            51
+          ],
+          [
+            "IN06B029",
+            45
+          ],
+          [
+            "IN01A026",
+            42
+          ],
+          [
+            "IN01B027",
+            37
+          ]
+        ],
+        "firstTargetTypes": [
+          [
+            "IN12B002",
+            394
+          ],
+          [
+            "IN19A004",
+            294
+          ],
+          [
+            "IN12A036",
+            136
+          ],
+          [
+            "IN04B102",
+            121
+          ],
+          [
+            "IN26X001",
+            94
+          ],
+          [
+            "IN10B007",
+            77
+          ],
+          [
+            "IN12B063",
+            60
+          ],
+          [
+            "DNp10",
+            54
+          ],
+          [
+            "AN05B104",
+            50
+          ],
+          [
+            "AN07B045",
+            49
+          ],
+          [
+            "IN12B068",
+            47
+          ],
+          [
+            "IN07B001",
+            44
+          ],
+          [
+            "AN19B028",
+            41
+          ],
+          [
+            "IN04B085",
+            41
+          ],
+          [
+            "IN04B093",
+            41
+          ]
+        ],
+        "landing": {
+          "DNp07": 0,
+          "DNp10": 54
+        },
+        "withinType": {
+          "720575941454918195": 6,
+          "720575941455535923": 6,
+          "720575941653553169": 5,
+          "720575941626534090": 2,
+          "720575941633589179": 2
+        }
+      },
+      {
+        "id": "720575941653553169",
+        "in": 2705,
+        "out": 3108,
+        "sourceClass": {
+          "ventral_nerve_cord_intrinsic": 2374,
+          "sensory": 239,
+          "ascending": 57,
+          "descending": 25,
+          "?": 7,
+          "central_brain_intrinsic": 1,
+          "glia": 1,
+          "motor": 1
+        },
+        "sensoryRegions": {
+          "?": 239
+        },
+        "targetClass": {
+          "ventral_nerve_cord_intrinsic": 2265,
+          "ascending": 501,
+          "descending": 170,
+          "central_brain_intrinsic": 151,
+          "motor": 10,
+          "glia": 5,
+          "visual_centrifugal": 4,
+          "ascending_visceral_circulatory": 1,
+          "sensory": 1
+        },
+        "firstInputTypes": [
+          [
+            "IN13B019",
+            119
+          ],
+          [
+            "IN16B029",
+            118
+          ],
+          [
+            "IN21A018",
+            113
+          ],
+          [
+            "IN16B030",
+            110
+          ],
+          [
+            "SNta21",
+            110
+          ],
+          [
+            "IN13B010",
+            99
+          ],
+          [
+            "IN13A003",
+            96
+          ],
+          [
+            "IN01A025",
+            94
+          ],
+          [
+            "IN01A012",
+            78
+          ],
+          [
+            "SNpp52",
+            74
+          ],
+          [
+            "IN20A.22A007",
+            71
+          ],
+          [
+            "IN14B005",
+            60
+          ],
+          [
+            "IN01B027",
+            55
+          ],
+          [
+            "IN13A012",
+            54
+          ],
+          [
+            "IN04B080",
+            52
+          ]
+        ],
+        "firstTargetTypes": [
+          [
+            "IN12B002",
+            411
+          ],
+          [
+            "IN19A004",
+            278
+          ],
+          [
+            "IN04B102",
+            99
+          ],
+          [
+            "IN10B007",
+            93
+          ],
+          [
+            "IN26X001",
+            88
+          ],
+          [
+            "IN12A036",
+            70
+          ],
+          [
+            "IN12B063",
+            60
+          ],
+          [
+            "IN12B068",
+            54
+          ],
+          [
+            "IN07B001",
+            53
+          ],
+          [
+            "DNp10",
+            47
+          ],
+          [
+            "AN07B046",
+            46
+          ],
+          [
+            "IN04B107",
+            45
+          ],
+          [
+            "AN07B045",
+            41
+          ],
+          [
+            "IN04B093",
+            40
+          ],
+          [
+            "AN19B019",
+            38
+          ]
+        ],
+        "landing": {
+          "DNp07": 0,
+          "DNp10": 47
+        },
+        "withinType": {
+          "720575941440001343": 3,
+          "720575941626534090": 3,
+          "720575941454918195": 2,
+          "720575941455535923": 1,
+          "720575941633589179": 1
+        }
+      }
+    ]
+  },
+  "male1": {
+    "cells": [
+      {
+        "bodyId": 25153,
+        "type": "AN06B002",
+        "instance": "AN06B002_L",
+        "somaSide": "L",
+        "somaNeuromere": "T1",
+        "mancBodyid": 10257.0,
+        "mancType": "AN06B002",
+        "status": "Traced",
+        "sign": -1.0
+      },
+      {
+        "bodyId": 19175,
+        "type": "AN06B002",
+        "instance": "AN06B002_L",
+        "somaSide": "L",
+        "somaNeuromere": "T2",
+        "mancBodyid": 10360.0,
+        "mancType": "AN06B002",
+        "status": "Traced",
+        "sign": -1.0
+      },
+      {
+        "bodyId": 19457,
+        "type": "AN06B002",
+        "instance": "AN06B002_R",
+        "somaSide": "R",
+        "somaNeuromere": "T2",
+        "mancBodyid": 10560.0,
+        "mancType": "AN06B002",
+        "status": "Traced",
+        "sign": -1.0
+      },
+      {
+        "bodyId": 20010,
+        "type": "AN06B002",
+        "instance": "AN06B002_L",
+        "somaSide": "L",
+        "somaNeuromere": "T3",
+        "mancBodyid": 10278.0,
+        "mancType": "AN06B002",
+        "status": "Traced",
+        "sign": -1.0
+      },
+      {
+        "bodyId": 24357,
+        "type": "AN06B002",
+        "instance": "AN06B002_R",
+        "somaSide": "R",
+        "somaNeuromere": "T3",
+        "mancBodyid": 10574.0,
+        "mancType": "AN06B002",
+        "status": "Traced",
+        "sign": -1.0
+      }
+    ],
+    "pairs": 6265,
+    "minimumContact": 1,
+    "profiles": [
+      {
+        "id": 25153,
+        "in": 3970,
+        "out": 6391,
+        "sourceClass": {
+          "vnc_intrinsic": 3594,
+          "ascending_neuron": 261,
+          "descending_neuron": 86,
+          "vnc_sensory": 21,
+          "cb_intrinsic": 5,
+          "sensory_descending": 3
+        },
+        "sensoryRegions": {
+          "?": 21
+        },
+        "targetClass": {
+          "vnc_intrinsic": 4203,
+          "ascending_neuron": 1100,
+          "descending_neuron": 573,
+          "cb_intrinsic": 500,
+          "visual_centrifugal": 14,
+          "vnc_motor": 1
+        },
+        "firstInputTypes": [
+          [
+            "IN13B019",
+            262
+          ],
+          [
+            "IN21A018",
+            262
+          ],
+          [
+            "IN13A003",
+            210
+          ],
+          [
+            "IN13B010",
+            150
+          ],
+          [
+            "IN01A012",
+            135
+          ],
+          [
+            "IN23B043",
+            126
+          ],
+          [
+            "IN16B029",
+            117
+          ],
+          [
+            "IN02A003",
+            95
+          ],
+          [
+            "IN16B030",
+            88
+          ],
+          [
+            "IN21A008",
+            77
+          ],
+          [
+            "IN08A002",
+            70
+          ],
+          [
+            "AN07B015",
+            67
+          ],
+          [
+            "IN12B043",
+            61
+          ],
+          [
+            "IN12B027",
+            57
+          ],
+          [
+            "IN17A019",
+            51
+          ]
+        ],
+        "firstTargetTypes": [
+          [
+            "IN12B002",
+            537
+          ],
+          [
+            "IN19A004",
+            320
+          ],
+          [
+            "IN12B018",
+            315
+          ],
+          [
+            "IN18B008",
+            164
+          ],
+          [
+            "IN12A001",
+            146
+          ],
+          [
+            "ANXXX132",
+            143
+          ],
+          [
+            "IN26X001",
+            134
+          ],
+          [
+            "IN06B008",
+            115
+          ],
+          [
+            "IN06B019",
+            115
+          ],
+          [
+            "IN06A042",
+            112
+          ],
+          [
+            "IN12A050_b",
+            112
+          ],
+          [
+            "IN27X001",
+            96
+          ],
+          [
+            "IN12A036",
+            93
+          ],
+          [
+            "AN19B028",
+            92
+          ],
+          [
+            "IN04B102",
+            92
+          ]
+        ],
+        "landing": {
+          "DNp07": 5,
+          "DNp10": 52
+        },
+        "withinType": {
+          "20010": 4,
+          "24357": 2
+        }
+      },
+      {
+        "id": 19175,
+        "in": 5451,
+        "out": 5731,
+        "sourceClass": {
+          "vnc_intrinsic": 4514,
+          "vnc_sensory": 633,
+          "ascending_neuron": 247,
+          "descending_neuron": 47,
+          "cb_intrinsic": 10
+        },
+        "sensoryRegions": {
+          "?": 633
+        },
+        "targetClass": {
+          "vnc_intrinsic": 3682,
+          "ascending_neuron": 1055,
+          "descending_neuron": 524,
+          "cb_intrinsic": 459,
+          "visual_centrifugal": 6,
+          "vnc_motor": 4,
+          "sensory_ascending": 1
+        },
+        "firstInputTypes": [
+          [
+            "IN21A018",
+            305
+          ],
+          [
+            "IN13B010",
+            258
+          ],
+          [
+            "IN13A003",
+            214
+          ],
+          [
+            "IN13B019",
+            175
+          ],
+          [
+            "?",
+            162
+          ],
+          [
+            "IN01A025",
+            140
+          ],
+          [
+            "IN16B030",
+            135
+          ],
+          [
+            "IN01A012",
+            134
+          ],
+          [
+            "IN01A002",
+            118
+          ],
+          [
+            "IN16B029",
+            117
+          ],
+          [
+            "IN01B003",
+            111
+          ],
+          [
+            "IN02A003",
+            105
+          ],
+          [
+            "IN23B043",
+            105
+          ],
+          [
+            "IN17A019",
+            90
+          ],
+          [
+            "IN01B017",
+            85
+          ]
+        ],
+        "firstTargetTypes": [
+          [
+            "IN12B002",
+            567
+          ],
+          [
+            "IN19A004",
+            296
+          ],
+          [
+            "IN12B018",
+            174
+          ],
+          [
+            "IN12A036",
+            141
+          ],
+          [
+            "IN04B102",
+            122
+          ],
+          [
+            "IN26X001",
+            114
+          ],
+          [
+            "ANXXX132",
+            113
+          ],
+          [
+            "IN06B019",
+            88
+          ],
+          [
+            "?",
+            87
+          ],
+          [
+            "IN06A042",
+            87
+          ],
+          [
+            "AN19B028",
+            86
+          ],
+          [
+            "IN12B063_c",
+            85
+          ],
+          [
+            "IN12A050_b",
+            83
+          ],
+          [
+            "IN12B068_a",
+            76
+          ],
+          [
+            "IN18B008",
+            74
+          ]
+        ],
+        "landing": {
+          "DNp07": 0,
+          "DNp10": 52
+        },
+        "withinType": {
+          "24357": 2,
+          "25153": 2
+        }
+      },
+      {
+        "id": 19457,
+        "in": 5107,
+        "out": 5899,
+        "sourceClass": {
+          "vnc_intrinsic": 4253,
+          "vnc_sensory": 583,
+          "ascending_neuron": 218,
+          "descending_neuron": 48,
+          "cb_intrinsic": 5
+        },
+        "sensoryRegions": {
+          "?": 583
+        },
+        "targetClass": {
+          "vnc_intrinsic": 3648,
+          "ascending_neuron": 1055,
+          "descending_neuron": 743,
+          "cb_intrinsic": 445,
+          "visual_centrifugal": 5,
+          "cb_motor": 2,
+          "efferent_ascending": 1
+        },
+        "firstInputTypes": [
+          [
+            "IN21A018",
+            288
+          ],
+          [
+            "IN13B010",
+            233
+          ],
+          [
+            "IN13A003",
+            179
+          ],
+          [
+            "IN13B019",
+            160
+          ],
+          [
+            "IN01B003",
+            146
+          ],
+          [
+            "IN01A002",
+            138
+          ],
+          [
+            "IN23B043",
+            137
+          ],
+          [
+            "IN16B030",
+            122
+          ],
+          [
+            "IN02A003",
+            104
+          ],
+          [
+            "SNta38",
+            103
+          ],
+          [
+            "IN16B029",
+            100
+          ],
+          [
+            "IN20A.22A007",
+            100
+          ],
+          [
+            "IN08A002",
+            97
+          ],
+          [
+            "IN01A012",
+            90
+          ],
+          [
+            "SNta27",
+            88
+          ]
+        ],
+        "firstTargetTypes": [
+          [
+            "IN12B002",
+            499
+          ],
+          [
+            "IN19A004",
+            322
+          ],
+          [
+            "IN12B018",
+            203
+          ],
+          [
+            "IN04B102",
+            117
+          ],
+          [
+            "DNp10",
+            115
+          ],
+          [
+            "IN10B007",
+            111
+          ],
+          [
+            "IN26X001",
+            108
+          ],
+          [
+            "IN12A036",
+            107
+          ],
+          [
+            "ANXXX132",
+            96
+          ],
+          [
+            "?",
+            91
+          ],
+          [
+            "IN06B019",
+            88
+          ],
+          [
+            "AN19B028",
+            85
+          ],
+          [
+            "AN05B104",
+            74
+          ],
+          [
+            "DNge091",
+            74
+          ],
+          [
+            "IN06A042",
+            73
+          ]
+        ],
+        "landing": {
+          "DNp07": 3,
+          "DNp10": 115
+        },
+        "withinType": {
+          "24357": 11,
+          "19175": 1,
+          "25153": 1
+        }
+      },
+      {
+        "id": 20010,
+        "in": 5946,
+        "out": 6178,
+        "sourceClass": {
+          "vnc_intrinsic": 5448,
+          "vnc_sensory": 251,
+          "ascending_neuron": 133,
+          "descending_neuron": 105,
+          "cb_intrinsic": 7,
+          "vnc_motor": 2
+        },
+        "sensoryRegions": {
+          "?": 251
+        },
+        "targetClass": {
+          "vnc_intrinsic": 3703,
+          "ascending_neuron": 1304,
+          "cb_intrinsic": 592,
+          "descending_neuron": 564,
+          "visual_centrifugal": 12,
+          "sensory_descending": 2,
+          "vnc_motor": 1
+        },
+        "firstInputTypes": [
+          [
+            "IN21A018",
+            287
+          ],
+          [
+            "IN13B019",
+            263
+          ],
+          [
+            "IN01A025",
+            241
+          ],
+          [
+            "IN16B029",
+            199
+          ],
+          [
+            "IN16B030",
+            173
+          ],
+          [
+            "IN01A023",
+            172
+          ],
+          [
+            "IN13A003",
+            172
+          ],
+          [
+            "IN01A012",
+            158
+          ],
+          [
+            "IN20A.22A007",
+            156
+          ],
+          [
+            "?",
+            131
+          ],
+          [
+            "IN08A002",
+            130
+          ],
+          [
+            "IN14B005",
+            114
+          ],
+          [
+            "IN01A026",
+            107
+          ],
+          [
+            "IN21A003",
+            104
+          ],
+          [
+            "IN01A082",
+            101
+          ]
+        ],
+        "firstTargetTypes": [
+          [
+            "IN12B002",
+            678
+          ],
+          [
+            "IN19A004",
+            431
+          ],
+          [
+            "IN04B102",
+            163
+          ],
+          [
+            "IN26X001",
+            155
+          ],
+          [
+            "IN10B007",
+            144
+          ],
+          [
+            "IN12A036",
+            143
+          ],
+          [
+            "IN12B018",
+            131
+          ],
+          [
+            "DNp10",
+            111
+          ],
+          [
+            "AN07B045",
+            89
+          ],
+          [
+            "?",
+            80
+          ],
+          [
+            "DNge049",
+            80
+          ],
+          [
+            "IN12B068_a",
+            79
+          ],
+          [
+            "AN19B028",
+            72
+          ],
+          [
+            "AN19B099",
+            72
+          ],
+          [
+            "IN12B063_c",
+            67
+          ]
+        ],
+        "landing": {
+          "DNp07": 0,
+          "DNp10": 111
+        },
+        "withinType": {
+          "19175": 4,
+          "25153": 3,
+          "24357": 2,
+          "19457": 1
+        }
+      },
+      {
+        "id": 24357,
+        "in": 5094,
+        "out": 5889,
+        "sourceClass": {
+          "vnc_intrinsic": 4736,
+          "vnc_sensory": 132,
+          "ascending_neuron": 128,
+          "descending_neuron": 79,
+          "cb_intrinsic": 12,
+          "vnc_motor": 5,
+          "cb_motor": 1,
+          "sensory_descending": 1
+        },
+        "sensoryRegions": {
+          "?": 132
+        },
+        "targetClass": {
+          "vnc_intrinsic": 3699,
+          "ascending_neuron": 1262,
+          "descending_neuron": 529,
+          "cb_intrinsic": 391,
+          "vnc_sensory": 4,
+          "cb_motor": 2,
+          "sensory_descending": 1,
+          "vnc_motor": 1
+        },
+        "firstInputTypes": [
+          [
+            "IN21A018",
+            238
+          ],
+          [
+            "IN13B019",
+            220
+          ],
+          [
+            "IN01A025",
+            206
+          ],
+          [
+            "IN13A003",
+            205
+          ],
+          [
+            "IN16B029",
+            202
+          ],
+          [
+            "IN16B030",
+            199
+          ],
+          [
+            "IN13B010",
+            193
+          ],
+          [
+            "IN01A012",
+            139
+          ],
+          [
+            "IN20A.22A007",
+            132
+          ],
+          [
+            "IN01A082",
+            118
+          ],
+          [
+            "IN08A002",
+            113
+          ],
+          [
+            "IN01A026",
+            109
+          ],
+          [
+            "IN01A023",
+            100
+          ],
+          [
+            "IN17A019",
+            96
+          ],
+          [
+            "IN04B080",
+            90
+          ]
+        ],
+        "firstTargetTypes": [
+          [
+            "IN12B002",
+            611
+          ],
+          [
+            "IN19A004",
+            458
+          ],
+          [
+            "IN26X001",
+            191
+          ],
+          [
+            "IN04B102",
+            177
+          ],
+          [
+            "IN12A036",
+            126
+          ],
+          [
+            "AN19B028",
+            119
+          ],
+          [
+            "IN10B007",
+            119
+          ],
+          [
+            "IN12B018",
+            119
+          ],
+          [
+            "AN07B045",
+            91
+          ],
+          [
+            "IN12B068_a",
+            79
+          ],
+          [
+            "DNge049",
+            76
+          ],
+          [
+            "DNp10",
+            76
+          ],
+          [
+            "IN18B008",
+            68
+          ],
+          [
+            "ANXXX082",
+            67
+          ],
+          [
+            "IN17A007",
+            66
+          ]
+        ],
+        "landing": {
+          "DNp07": 0,
+          "DNp10": 76
+        },
+        "withinType": {
+          "19175": 3,
+          "19457": 1,
+          "25153": 1
+        }
+      }
+    ],
+    "unconfirmedMorphologicalMatches": [
+      {
+        "bodyId": 22247,
+        "type": "AN07B013",
+        "instance": "AN07B013_R",
+        "somaSide": "R",
+        "somaNeuromere": "T1",
+        "mancBodyid": 11068.0,
+        "mancType": "AN07B013",
+        "status": "Traced"
+      }
+    ],
+    "registered": {
+      "moon>local": 5799,
+      "moon>relay": 3772,
+      "moon>vpre": 3151,
+      "contact>moon": 1603,
+      "contactIN>moon": 1380,
+      "moon>land": 414,
+      "moon>in13": 13,
+      "moon>raise": 8,
+      "moon>boost": 4,
+      "moon>asp": 1,
+      "moon>psi": 1
+    },
+    "axillaryProbe": {
+      "shared": 565,
+      "probeOnly": 94
+    },
+    "otherOutputTypes": [
+      [
+        "IN19A004",
+        1218
+      ],
+      [
+        "IN12B018",
+        942
+      ],
+      [
+        "IN04B102",
+        671
+      ],
+      [
+        "IN26X001",
+        562
+      ],
+      [
+        "IN10B007",
+        481
+      ],
+      [
+        "IN18B008",
+        410
+      ],
+      [
+        "?",
+        399
+      ],
+      [
+        "IN12B063_c",
+        340
+      ],
+      [
+        "DNp73",
+        248
+      ],
+      [
+        "DNge111",
+        243
+      ],
+      [
+        "AN19B099",
+        227
+      ],
+      [
+        "DNge089",
+        203
+      ],
+      [
+        "DNge091",
+        202
+      ],
+      [
+        "AN07B045",
+        198
+      ],
+      [
+        "IN04B107",
+        194
+      ],
+      [
+        "IN12B069",
+        191
+      ],
+      [
+        "AN19B019",
+        178
+      ],
+      [
+        "IN04B089",
+        174
+      ],
+      [
+        "IN12B068_a",
+        171
+      ],
+      [
+        "AN07B060",
+        163
+      ],
+      [
+        "AN02A002",
+        158
+      ],
+      [
+        "IN11A046",
+        151
+      ]
+    ]
+  }
+}

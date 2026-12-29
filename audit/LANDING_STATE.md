@@ -32,7 +32,7 @@ node audit/landing_drive.mjs "$treeE43c4c8" "$out/rapidFree.json" rapid 3000
 
 - [108 个测试](../results/audit/phase15bk_unit.txt)通过。[最初的隔离对照](../results/audit/phase15bk_initial_fixture.txt)把同一 PS058 的不同时间点当成条件对照，保留该失败。重新以同一初态比较 30 个连续样本后，单独改变振翅读数对该视投射没有影响。活体快速逼近后的中途恢复能保持一致。
 - [八个初态](../results/audit/phase15bk_airborne.json)的[重新运行](../results/audit/phase15bk_replayAir.json)逐帧的视输入、下降投射和运动摘要相同。[恢复旧增益](../results/audit/phase15bk_oldFlight.json)的八组与 e43c4c8 完全一致。快速逼近仍在 0.56 秒确认飞行，静止、远离及慢速等对照没有飞起来。第二个亮盘在空中引起的 DNp07 活动峰值从旧约 0.088 降到 0.0133，[施加药理上界](../results/audit/phase15bk_landingBath.json)约 0.0432。DNp10 的等效去极化只达约 0.63 mV，明显弱于论文约 3 mV 的参照。刺激类别也不同，未作成功宣称。[自由 30 秒](../results/audit/phase15bk_rapidFree.json)最高 21.897 mm，末帧 21.559 mm，没有落地。
-- [感觉干预](../results/audit/phase15bk_pad.json)首先用真实的扩张光学刺激启动飞行，第 2 秒对触足感受器加 1 秒输入。不施加承重，不修改刚体或翅肌，不把它登记为落地。与[早期的系留实验](../results/audit/phase15w_substrate.json)不同，此处没有写入起飞电流。[Kuo 等预印本](https://pmc.ncbi.nlm.nih.gov/articles/PMC13596260/)使用的 0.71 秒既包含停飞也要求折翼，不能从振幅单独证明成功。与 FANC、BANC 不同，本标本仅有五个已注释的 Moonlander。
+- [感觉干预](../results/audit/phase15bk_pad.json)首先用真实的扩张光学刺激启动飞行，第 2 秒对触足感受器加 1 秒输入。不施加承重，不修改刚体或翅肌，不把它登记为落地。与[早期的系留实验](../results/audit/phase15w_substrate.json)不同，此处没有写入起飞电流。[Kuo 等预印本](https://pmc.ncbi.nlm.nih.gov/articles/PMC13596260/)使用的 0.71 秒既包含停飞也要求折翼，不能从振幅单独证明成功。论文图 6B 使用 BANC 的六颗 Moonlander。MaleCNS 中只有五颗有明确注释。
 - 六足刺激后前 100 ms 的 Moonlander 平均活动为 0.612，撤去刺激对应的对照为 0。接触后第 100–710 ms，背纵肌神经输入的均值从 1.100 降至 1.079，实际仍在振翅。[断开 Moonlander](../results/audit/phase15bk_padPaths.json)后该值回到 1.099。切断动力肌运动神经后，参考振幅仍要 740 ms 才首次降过 0.01。断开翼部感觉后，无足触和有足触均在约 800 ms 降过该界线。仅切除翼部到 AN19B001 的投射时，分别为 1040 和 1010 ms。两项干预都能在无足触时破坏飞行，不能作为着陆修复方法。详见[同初态干预](../results/audit/phase15bk_wingHold.json)。
 
 ```bash

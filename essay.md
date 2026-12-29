@@ -2300,7 +2300,7 @@ VP5+Z_adPN 接收多种信号。最初只从它的名字推断是湿度造成了
 
 ## Phase 15W · 落脚后为何仍有动力
 
-[足部接触与着陆研究](https://pmc.ncbi.nlm.nih.gov/articles/PMC13596260/)支持触觉、足部负荷和 Moonlander 对终止飞行的作用，未确定所有下游中继。其六颗细胞来自 FANC。当前 MaleCNS 以已标注的五颗 AN06B002 为起点。[胸部运动网络](https://pmc.ncbi.nlm.nih.gov/articles/PMC13384506/)提供了 AN19B001、IN11B013 与 Tect 和 IN06B066 反馈的依据。根据[IN12B002](https://reiserlab.org/celltype-explorer-drosophila-male-cns/types/IN12B002.html)和[IN11B013](https://reiserlab.org/celltype-explorer-drosophila-male-cns/types/IN11B013.html)的接触，只能提出去抑制的候选机制，不能声称已在动物中验证。
+[足部接触与着陆研究](https://pmc.ncbi.nlm.nih.gov/articles/PMC13596260/)支持触觉、足部负荷和 Moonlander 对终止飞行的作用，未确定所有下游中继。图 6B 的六颗细胞来自 BANC。当前 MaleCNS 以已标注的五颗 AN06B002 为起点。[胸部运动网络](https://pmc.ncbi.nlm.nih.gov/articles/PMC13384506/)提供了 AN19B001、IN11B013 与 Tect 和 IN06B066 反馈的依据。根据[IN12B002](https://reiserlab.org/celltype-explorer-drosophila-male-cns/types/IN12B002.html)和[IN11B013](https://reiserlab.org/celltype-explorer-drosophila-male-cns/types/IN11B013.html)的接触，只能提出去抑制的候选机制，不能声称已在动物中验证。
 
 [神经图](tools/build_landing_integration.py)纳入 Moonlander 下游经一至两个中继到动力肌、上位飞行和胸部网络的高接触路径。新增 219 个神经元，使用 14 个共用的梳理前运动神经元，补入 34,160 对细胞间的 265,779 个接触。已有细胞的膜和接触不重复累计。此前使用的接触尺度和膜时间常数沿用，新增类型按同型的平均输入数估计。122 个候选由于在其他支路中已有归属或缺少明确的局部类型，没有包含在本次投射里。没有直接将足触换算成制动或折翼动作。
 
