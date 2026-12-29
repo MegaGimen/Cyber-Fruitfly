@@ -194,32 +194,53 @@ const run = (name, mask, cut = {}) => {
   return r
 }
 const masks =
-  mode === 'locations'
+  mode === 'wing'
     ? {
-        frontL: [1],
-        frontR: [2],
-        middleL: [4],
-        middleR: [8],
-        rearL: [16],
-        rearR: [32],
-        front: [3],
-        middle: [12],
-        rear: [48],
+        noWing: [63, { wingCS: true }],
+        noWingSham: [0, { wingCS: true }],
+        noFeedback: [63, { airFeedback: true }],
+        noFeedbackSham: [0, { airFeedback: true }],
+        noTdt: [63, { tdtWing: true }],
+        noTdtSham: [0, { tdtWing: true }],
+        noRaise: [63, { raiseToPower: true }],
+        noRaiseSham: [0, { raiseToPower: true }],
+        noUpper: [63, { AN19B001: true }],
+        noUpperSham: [0, { AN19B001: true }],
+        noUpperOther: [63, { AN19B001: true, DNg02: true, DNa08: true, DNp31: true }],
+        noUpperTect: [63, { upperToTect: true }],
+        noProprio: [63, { wingCS: true, haltere: true, proprioception: true }],
+        noWingMoon: [63, { wingCS: true, moon: true }],
+        noRelay: [63, { powerRelay: true }],
+        noRelaySham: [0, { powerRelay: true }],
+        noHinge: [63, { restrict: true, tect: true }],
+        noHingeSham: [0, { restrict: true, tect: true }],
       }
-    : mode === 'paths'
+    : mode === 'locations'
       ? {
-          noMoon: [63, { moon: true }],
-          noMoonAxons: [63, { moonAxons: true }],
-          noFeedback: [63, { landingConnections: true }],
-          noBristle: [63, { bristle: true }],
-          noLoad: [63, { legTouch: true }],
-          noLeg: [63, { legTouch: true, bristle: true }],
-          noAscending: [63, { noAscendingFeedback: true }],
-          noPowerFeedback: [63, { postureFeedback: true }],
-          noLaunch: [63, { initiation: true }],
-          noDrive: [63, { DNg02: true, DNa08: true, DNp31: true }],
+          frontL: [1],
+          frontR: [2],
+          middleL: [4],
+          middleR: [8],
+          rearL: [16],
+          rearR: [32],
+          front: [3],
+          middle: [12],
+          rear: [48],
         }
-      : { front: [3], mid: [12], rear: [48], noMoon: [63, { moon: true }], noPower: [63, { ifm: true }] }
+      : mode === 'paths'
+        ? {
+            noMoon: [63, { moon: true }],
+            noMoonAxons: [63, { moonAxons: true }],
+            noFeedback: [63, { landingConnections: true }],
+            noBristle: [63, { bristle: true }],
+            noLoad: [63, { legTouch: true }],
+            noLeg: [63, { legTouch: true, bristle: true }],
+            noAscending: [63, { noAscendingFeedback: true }],
+            noPowerFeedback: [63, { postureFeedback: true }],
+            noLaunch: [63, { initiation: true }],
+            noDrive: [63, { DNg02: true, DNa08: true, DNp31: true }],
+          }
+        : { front: [3], mid: [12], rear: [48], noMoon: [63, { moon: true }], noPower: [63, { ifm: true }] }
 const A = d.arms
 for (const [k, items] of Object.entries({ sham: [0], all: [63], ...masks, repeat: [63] })) {
   const r = (A[k] = run(k, ...items))
