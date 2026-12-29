@@ -1,3 +1,4 @@
+import { relayInput } from './relay_feedback.mjs'
 import { plpState, beginPair, plpInput, integratePair, publishPair } from './plp_pair.mjs'
 import plpTable from './plp_pair.json' with {type:'json'}
 const launchCell=plpTable.sites[0][0]
@@ -107,6 +108,7 @@ export function converge(a, cut, ids) {
     plpInput(d.plp,k,x,sign)
   }
   integratePair(a,d,cut,ids)
+  relayInput(v,u,cut,ids)
   for (let i = 0; i < v.length; i++) {
     const cell = catalog.middle[i]
     const off = cut.courtRelays || ids?.has(cell[0]) || cut[cell[1]]
