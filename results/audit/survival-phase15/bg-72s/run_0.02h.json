@@ -1,0 +1,96 @@
+{
+  "gitHead": "83e45c4",
+  "gitDirty": false,
+  "candidateSha256": "b0fda23bccf780f038e7704052d16d94b60581e2198f75ecfb9070e4b0467645",
+  "checkpointSha256": "3936525aed324cc0d0cf107b853aaa7e7961015ac56eb9da5f34774b08638ed9",
+  "circuitSha256": "9c47ae4e99401ae032ee9a7273cda09a45cd5931700110db416707a5988de230",
+  "worldSha256": "dafe923ccc7518f1d0d0aa7393eb33aacba52e6e52b3ef56085e16930626e676",
+  "runtimeSha256": "1e5213a1c0ff18cb7f7fe45f9ef867d6740a5365e2d46b3dbc7aa7f515292203",
+  "timestamp": "2026-12-29T04:03:25.252Z",
+  "command": "node audit/survival_pilot.mjs --mode normal --hours 0.25 --milestones 0.01,0.02,0.05,0.1,0.15,0.167,0.25,0.5,0.75,1,3,6,12,15,24,36,48 --checkpoint-dir /home/research/NNN/phase15/test15bg/normal --checkpoint-interval-hours 0.05 --out /home/research/NNN/phase15/test15bg/normal/run.json",
+  "note": "Continuous Habitat + UnifiedLocalCircuit autonomous survival pilot with SHA-256 checkpoint/resume; does NOT overwrite frozen results/survival3/.",
+  "allAlive": true,
+  "nanFree": true,
+  "rows": [
+    {
+      "label": "matched",
+      "mode": "normal",
+      "tag": "138a07c3e900cf08",
+      "compatTag": "138a07c3e900cf08",
+      "checkpointDir": "/home/research/NNN/phase15/test15bg/normal/matched_normal_138a07c3e900cf08",
+      "initEnergy": null,
+      "initWater": null,
+      "targetHours": 0.02,
+      "elapsedHours": 0.02,
+      "wallSeconds": 276.9,
+      "secPerSimHour": 13845,
+      "est48hHoursWall": 184.6,
+      "alive": true,
+      "cause": null,
+      "nanFree": true,
+      "startWater": 0.7563,
+      "endWater": 0.9718,
+      "startEnergy": 0.7142,
+      "endEnergy": 0.714,
+      "foodNL": 0,
+      "waterNL": 476.771,
+      "sips": 353,
+      "flights": 0,
+      "restFrac": 0,
+      "dayMs": 72000,
+      "nightMs": 0,
+      "dayNightTransitions": [],
+      "firedScheduledEvents": [],
+      "checkpointsSaved": 2,
+      "restores": [],
+      "maxError": 4.5645265345228836e-11,
+      "solitary": {
+        "fromMs": 0,
+        "ticks": 7200,
+        "firstSpikeMs": null,
+        "firstLipDriveMs": null,
+        "firstOverlapMs": null,
+        "firstFoodMs": null,
+        "firstWaterMs": 1750,
+        "total": [
+          0,
+          0
+        ],
+        "spikeTicks": 0,
+        "labellarTicks": 0,
+        "episodes": 0,
+        "prevActive": false,
+        "peakLabellar": 0,
+        "peakCurl": 0,
+        "peakAN": 0.00009322098544024017,
+        "peakAscending": 0.4473286096179216,
+        "peerTouchTicks": 0,
+        "firstRecruitment": null,
+        "firstOverlap": null,
+        "sourceNL": [
+          0,
+          476.7706821837321
+        ],
+        "sourceWithDriveNL": [
+          0,
+          0
+        ],
+        "swallowedWithDriveNL": [
+          0,
+          0
+        ],
+        "peakOverflow": 0,
+        "contactMismatch": 0
+      },
+      "foodMeals": [],
+      "waterMeals": [
+        {
+          "start": 1.75,
+          "nL": 476.77068218376183,
+          "last": 72
+        }
+      ],
+      "samples": []
+    }
+  ]
+}

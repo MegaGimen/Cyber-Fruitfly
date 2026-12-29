@@ -76,6 +76,9 @@ function run(cut) {
     left: q.waterRelease[0],
     right: q.waterRelease[1],
     lag: max(...q.waterExposure),
+    continuous: max(...(q.wetTotalMs ?? q.waterExposure)),
+    front: max(q.waterTerminals[0],q.waterTerminals[1]),
+    labellar: max(q.waterTerminals[2],q.waterTerminals[3]),
     LB3a: max(...c.lb3aIdx.map((i) => c.v[i])),
     MN9: c.mn9,
     open: a.brain.mouth.open,
@@ -128,6 +131,12 @@ for (const [name, cut] of Object.entries({
   noIPC: { IPC: true },
   noBit: { BiT: true },
   noTaste: { taste: true },
+  ...(process.argv[6]==='tails'?{
+    hold:{holdWaterTail:true},single:{waterTail:'relax'},pureDecay:{waterTail:'two'},power:{waterTail:'power'},
+    lipOnly:{waterFootProxy:true},footOnly:{labellar:true},
+    slowRecovery:{wetSlowRecovery:true},decayLipOnly:{waterTail:'two',waterFootProxy:true},
+    decaySlow:{waterTail:'two',wetSlowRecovery:true},powerSlow:{waterTail:'power',wetSlowRecovery:true}
+    }:{}),
   restore: {},
 })) {
   const v = (A[name] = run(cut))
