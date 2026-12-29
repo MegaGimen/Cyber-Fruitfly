@@ -1,3 +1,11 @@
+# 15BK–BO · 自主起飞提前，撤去食物后能收嘴，饱足和落地仍有缺口
+
+1. **局部神经部分通过。** 5fbf70a 拆开两种[着陆信号](audit/LANDING_STATE.md)。2c4b404 增加 40 个真实翅传入，在快速逼近中确认起飞从 560 ms 提前到 470 ms，静止和远离仍没有起飞。0a2ad81 的[足部刺激](audit/WING_AFFERENTS.md)传到了翅神经末端，未停止翼拍。c938580 修正[口器细胞身份](audit/ORAL_IDENTITIES.md)，原先名为 Clavicle 的断路其实是 GNG228，不能用旧结论解释修正后的细胞。水池切 GNG228 后摄入为零，切真正的 Clavicle 几乎没变。
+2. **生存未通过。** c938580 [正常生活 180 秒](results/audit/survival-phase15/bo-180s/run.json)，吞入糖液 740.53 nL，嗉囊接近 374 nL 模型上限时仍在进食，无纯水、无飞行。第 [72 秒](results/audit/phase15bo_meal72.json)和[180 秒](results/audit/phase15bo_meal180.json)撤盘后能停止伸嘴，只屏蔽足和唇的味觉仍继续吸。没有把旧版 48 小时计入本版。
+3. **繁殖未通过。** 5fbf70a 的[开放](results/audit/phase15bk_openCouple.json)、[浅室](results/audit/phase15bk_shallow.json)和[另一成虫初态](results/audit/phase15bk_shallowAdult.json)均有触足与少量单侧 aSP22 脉冲，未自主抱合，未重现同一谱系。
+4. **观察室部分通过。** 新增吞咽与吸收、翅感与停振两个栏目。c938580 [浏览器](results/audit/phase15bo_browser.json)九场景逐帧回放和两个直接链接通过。[打包页](results/audit/phase15bo_worker.json)启动 63/63。水池 10 秒仅 10.939 nL，未达到原判据，未替换[公开 15BE](https://megagimen.github.io/Cyber-Fruitfly/local.html?scene=landLight&v=dc2ac7b)和[本机版](http://127.0.0.1:8867/local.html?scene=landLight&v=dc2ac7b)。
+5. **复现部分通过。** [121 项测试](results/audit/phase15bo_unit.txt)及[存档恢复](results/audit/phase15bo_resume.json)通过。口器试验脚本 ff6eeeb，实测 5d57f3d，具体命令见[试验记录](audit/ORAL_IDENTITIES.md)。BK–BO 计算完毕。先查短饮和饱而不停如何同时出现，再测真实着陆、复飞和繁殖。五个终点不变。
+
 # 15BI–BJ · 食物开始按实际转运位置吸收，检查飞行后的着陆
 
 1. 2095a0d 把食物分到嗉囊和中肠，只有离开嗉囊的水、能量和蛋白才能吸收。e43c4c8 将咽部甜味和水味路径中 56 个共用中继合在同一计算体内，右 PhG1a 不再重复。分区和直接甜味接触都能改变摄入。[双路核对](audit/FOREGUT.md)。限制躯干运动、保留正常口器时，1 M 组 15 秒进入嗉囊 57.515 nL，断 IN1 后 18.377，进一步静默 CEM 为 63.594。另对 CEM 加实验电流使入流减少，撤去后恢复。尚未找到完整饱足机制。

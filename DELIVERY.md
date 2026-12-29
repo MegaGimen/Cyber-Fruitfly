@@ -1,3 +1,7 @@
+# 15BK–BO · 研究进展，未切换公开版本
+
+[五项判定、存档与后续缺口](ping.md)列明可复核结果。c938580 增加两个经解剖核验的口器分支，确认旧 GNG228 误名并[更正归因](audit/ORAL_IDENTITIES.md)。新面板的[九场景实测](results/audit/phase15bo_browser.json)和 [63 场景启动](results/audit/phase15bo_worker.json)有数据，水池未通过，未部署。当前[公开观察室](https://megagimen.github.io/Cyber-Fruitfly/local.html?scene=landLight&v=dc2ac7b)仍为 15BE。
+
 # 15BI–BJ · 研究版的胃肠分区和共用咽部回路
 
 [2095a0d 与 e43c4c8 的方法、数据及逐项复算](audit/FOREGUT.md)包含神经输入、物质量和断路。见 [180 秒](results/audit/survival-phase15/bj-180s/run.json)、[快速圆盘 30 秒](results/audit/phase15bj_rapidFree.json)、[浅室两只](results/audit/phase15bh_confined.json)。e43c4c8 有真实物理转运，仍缺止饮、复飞、多日生存和同版后代证明。公开页沿用 15BE。

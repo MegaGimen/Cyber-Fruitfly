@@ -1,3 +1,9 @@
+## 15BK–BO · 翅机械反馈和口器身份更正
+
+[Ache 等](https://pmc.ncbi.nlm.nih.gov/articles/PMC7444277/#F4)区分两条着陆下行神经的飞行调制，见[同版验证](audit/LANDING_STATE.md)。[ADMN 图谱](https://elifesciences.org/articles/107867)与[接触研究预印本](https://pmc.ncbi.nlm.nih.gov/articles/PMC13596260/)支持检查感觉反馈和停止振翅，[局部末端干预](audit/WING_AFFERENTS.md)未产生完整着陆。
+
+**历史名称修正。** 全文早期用 GNG228 代指 Clavicle 的实验测量了 17079、25992。按 [Tastekin 等图 6](https://doi.org/10.1016/j.cell.2026.08.016)及 MaleCNS 同型注释，真正的 Clavicle 在这里是 ANXXX462a 的 19480、514625。保留原始数据，将其因果结论归于 GNG228。[两条重建路径、同体复接与进食急性干预](audit/ORAL_IDENTITIES.md)显示二者在本模型并不等价。真实的接触数不能单独确定效力、受体或发放时序。
+
 ## 15BI–BJ · 前肠的神经控制与分区
 
 [真实食管示例和方法](audit/FOREGUT.md)依据 [Cui 等](https://www.nature.com/articles/s41586-026-11315-8)的正式统计、示例记录和细胞编号。PhG1a/b、PhG3/4 与 120 个局部中继按 v783 原始连接重算。两条输入共享 56 个中继，另有一颗右 PhG1a 原本同时作为水味中继，已合并。原有 21 个咽部甜味直达接触只计一次。用[实际转运器](thirst_circuit/foregut.mjs)保留液体在口中、嗉囊、肠道或已吸收的状态。按 [Solari 等](https://doi.org/10.1371/journal.pone.0174172)的 P5 收缩频率调节通过时间，未将次数直接当成通过体积。流阻、时间尺度和动力学假设逐一列在原实验说明。
