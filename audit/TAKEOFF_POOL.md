@@ -26,3 +26,11 @@ done
 node audit/takeoff_force.mjs "$D" "$out/depleted-force.json" depleted 20
 node audit/takeoff_force.mjs "$D" "$out/escape-force.json" loomFast 1
 ```
+
+## 15AX 的失败与随后检验的假说
+
+ab6e019 在同一 GFC2 膜上整合信号，取消了肌肉里第二套上行及跳跃投射。按新局部截取的每细胞平均 69.8 个接触缩放，结果是静止目标下前 4 秒竟有 [67 与 58 次收缩](../results/audit/phase15ax_background.json)，正常生活开场也有 [62 与 50 次](../results/audit/phase15ax_normal.json)。只断中腿 tarsal 输入降为 5 与 5，两类中腿感觉一起断也是 5 与 5，另加上行输入阻断才降至零。只断上行仍有 72 与 69 次。断 GFC2 或切断神经肌肉接头均消除收缩。旧版回接快速逼近的逐帧摘要与 2017770 完全相同。独立启动测试通过也不能抵消静止对照失败。本版本不得用于公开展示。
+
+按 Furuya 等 [图 8](https://engineering.purdue.edu/oxidemems/conferences/mems2016/PDFs/Papers/044_0256.pdf#page=3) 单次双腿测力板记录，[自动读数](../tools/jump_force.py)在阴影窗宽 7.612 ms 下积分得到 266.99 µN·ms，窗口各端改变两个像素和三种颜色阈值的 27 组为 256.61–272.59。它包括原本的支撑力，实际重力由身体物理统一扣除。等分给两侧，结合等长肌测量估得有效传递约 0.249。只在当步有负荷时用于质心方向的冲量，竖直分量随姿势而变。等分、同一时间窗、力方向、每次阈上电位上升沿折算一个脉冲都是模型假设。该测量不能说明何时应该起飞。
+
+下一版独立检验每细胞实际总突触负荷、GFC2 回返以及 IN13A022 的增量。完整负荷只参与电流归一化，不更新未建模细胞。特设 axLocalLoad 回接 15AX，twoJumpPools 回接 15AW，分开切断 IN13A022 和 GFC2 间回返，并保留静止、近迫、生活及低能量环境的结果。不能拿消除非特异弹跳当作恢复自主飞行。
