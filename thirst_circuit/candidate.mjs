@@ -1,3 +1,4 @@
+import { windCore } from './wind_collaterals.mjs'
 import {lplcDots} from './lplc4.mjs'
 import { attachCavity, pumpLiquid } from './cibarium.mjs'
 import { bindSulfakinin, stepSulfakinin, validateSulfakinin, peptideDots } from './sulfakinin.mjs'
@@ -1282,6 +1283,7 @@ export class UnifiedLocalCircuit {
           }
         }
 
+        if(thermPnMask[i]||thermBrMask[i]) thermExtra+=windCore(this,i)
         if (kind === KIND_HYGRO_WET_PN) {
           nextArr[i] = max(0, tanh(synDrive * 2.2 + thermExtra)) * wetMod
         } else if (kind === KIND_HYGRO_MOIST_PN) {

@@ -12,6 +12,7 @@ import { independentOfDisplay, displaySlots } from './display.mjs'
 // Sensorimotor integration upstream of the identified initiation DNs.
 // The historical motor solver consumes flight.drive without knowing an
 // object identity, destination, elapsed patch time or experiment condition.
+import { windCurrent } from './wind_collaterals.mjs'
 import data from './recruitment.json' with { type: 'json' }
 import social from './social.json' with { type: 'json' }
 import native from '../motor/projections.json' with { type: 'json' }
@@ -168,7 +169,9 @@ export function launchStep(a, s, cut) {
     }
   if(!z)femaleAfferents(a,u,cut)
   shareDirection(a,q,u,cut,blocked)
+  const air=tc.wingPower?.antenna
   for (const k of z?.display ? freeMale : z ? free : freeFemale) {
+    u[k]=windCurrent(air,'launch',k,u[k])
     if(k===plpLaunch && z?.convergence?.plp?.enabled)continue
     v[k] = disabled(k, cut, blocked) ? 0 : v[k] + 0.33 * (pos(u[k]) - v[k])
   }
@@ -186,6 +189,7 @@ export function launchStep(a, s, cut) {
     const k = maps.oct[j]
     q.noise[j] += alpha * (noise - q.noise[j])
     const bias = 0.04 + metabolic[j] * 0.28 * akh
+    u[k]=windCurrent(air,'launch',k,u[k])
     const soma = (u[k] + bias + arousal + 0.9 * q.noise[j]) * wake - 0.85 * q.slow[k]
     const stop = cut.OA || disabled(k, cut, blocked)
     u[k] = stop ? 0 : soma
@@ -228,6 +232,7 @@ export function launchStep(a, s, cut) {
     f.maintenance.block = cut.PAM ? 'PAM' : cut.OAMB ? 'OAMB' : cut.MBON ? 'MBON' : null
     f.maintenance.add(current, b.wings.unloaded)
   }
+  for(let j=0;j<maps.drive.length;j++)current[j]=windCurrent(air,'launch',maps.drive[j],current[j])
   const off = cut.voluntary || cut.flight || cut.initiation
   const threshold = 0.18
   for (let j = 0; j < maps.drive.length; j++) {

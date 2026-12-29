@@ -1,3 +1,4 @@
+import { bindAirflow, unbindAirflow, publishAntenna, windCurrent, windPool } from './wind_collaterals.mjs'
 import { collateralState } from './psi_inputs.mjs'
 import { takeoffState } from './takeoff.mjs'
 import { liftPool, musclePool } from './elevator.mjs'
@@ -156,7 +157,7 @@ function advance(q, f, key, mask, cut, ids, alpha) {
       mask ||
       off(key, i, cut, ids) ||
       (key === 'drive' && (cut.dn === i || (motorType[i] ? cut.DNg02 : cut.DNa08)))
-    const x = (base[i] + extra[i]) / scale[i]
+    const x = windCurrent(q.antenna,key,i,(base[i] + extra[i]) / scale[i])
     base[i] = x
     const value = max(0, tanh(x * (gain[key]?.[i] ?? 1)))
     v[i] = inactive ? 0 : v[i] + alpha * (value - v[i])
@@ -173,6 +174,7 @@ function recruit(a, b, s, cut = {}) {
   P['aotu>bridge'](b.v, buf.bridge)
   P['lh>bridge'](f.lh, buf.bridge)
   for (let j = 0; j < buf.bridge.length; j++) buf.bridge[j] /= norm.bridge[j]
+  windPool(state.antenna,'bridge',buf.bridge)
   settle(f.bridge, buf.bridge, 0.38, cut.bridge ? 0 : 1, gain.bridge)
   // The previous inferred arrest, readiness and commitment scalars are
   // not state variables in the new path. Legs still recruit the individual
@@ -191,9 +193,11 @@ function recruit(a, b, s, cut = {}) {
   const sources = sample(a)
   const current = receive('relay', state, sources, cut)
   for (let i = 0; i < state.relay.length; i++) {
-    const v = max(0, tanh(current[i] / norm.relay[i]))
+    const u=windCurrent(state.antenna,'relay',i,current[i]/norm.relay[i])+state.antenna.atRelay[i]
+    const v = max(0, tanh(u))
     state.relay[i] = cut.powerRelay || off('relay', i, cut, ids) ? 0 : state.relay[i] + 0.4 * (v - state.relay[i])
   }
+  publishAntenna(a)
   // One-step propagation; all recipient classes read the same presynaptic
   // interval. DNg02 and DNa08 remain distinct and separately removable.
   for (const key of ['drive', 'boost', 'bank', 'saccade', 'ifm']) receive(key, state, sources, cut)
@@ -239,12 +243,14 @@ export function bindWingPower(a) {
   }
   t.wingPower.takeoff ??= takeoffState()
   t.wingPower.collaterals ??= collateralState()
+  bindAirflow(a)
   f.recruit = recruit.bind(f, a)
   if (!previous.has(f)) previous.set(f, f.thoracic)
   f.thoracic = musclePool.bind(f, a, norm.ifm)
 }
 export function unbindWingPower(a) {
   const f = a.brain.wings
+  unbindAirflow(a)
   delete f.recruit
   if (previous.has(f)) f.thoracic = previous.get(f)
   previous.delete(f)

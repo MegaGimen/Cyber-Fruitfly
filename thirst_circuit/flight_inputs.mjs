@@ -1,6 +1,7 @@
 // The reference motor/flight.mjs is sealed by survival3. Keep its upstream
 // transduction byte-equivalent modulo indentation (checked in the unit test).
 // The local variant changes only recruitment at the final thoracic convergence.
+import { windPool } from './wind_collaterals.mjs'
 import {sampleCollaterals, collateralCurrent, blockedIntermediate} from './psi_inputs.mjs'
 import {ttmCurrent} from './ttm_inputs.mjs'
 import {localLoom} from '../motor/retina.mjs'
@@ -77,12 +78,15 @@ export function flightInputs(a, s, legs, cut) {
   P['flow>glide'](this.motionChange, buf.glide.fill(0), 1 / 105)
   P['flow>flowIN'](this.motionChange, buf.flowIN.fill(0), 1 / 194)
   settle(this.glide, buf.glide, 0.56, cut.parallel ? 0 : 1)
+  const air=a.thirstCandidate.wingPower.antenna
+  windPool(air,'flowIN',buf.flowIN)
   settle(this.flowIN, buf.flowIN, 0.35, cut.parallel ? 0 : 1, gain.flowIN)
   P['loom>gf'](this.expanding, buf.gf.fill(0), 1 / 5200)
   this.retinalRelay?.(this.expanding, buf.gf, cut)
   P['loom>gfDrive'](this.expanding, buf.gfDrive.fill(0), 1 / 130)
   settle(this.gfDrive, buf.gfDrive, 0.61, cut.escape ? 0 : 1)
   P['gfDrive>gf'](this.gfDrive, buf.gf, 1 / 5400)
+  windPool(air,'gf',buf.gf)
   // AN08B098 increases excitability of GF axons. The gain below is
   // an inference; v1 chemical counts do not measure axonal conductance.
   P['gfDrive>axo'](this.gfDrive, buf.axo.fill(0), 1 / 145)
@@ -108,6 +112,7 @@ export function flightInputs(a, s, legs, cut) {
     this.gf[i] = cut.escape || cut.gf ? 0 : relu((z - 0.27) * 3.8)
     this.swerve[i] = cut.escape || cut.DNp03 ? 0 : relu(buf.swerve[i] * 2.3) * stroke
   }
+  windPool(air,'long',buf.long)
   settle(this.long, buf.long, 0.43, cut.escape || cut.long ? 0 : 2.5 * escapeGain, gain.long)
   if (cut.DNp02 || cut.DNp11) {
     for (let i = 0; i < this.long.length; i++) if (cut[types.long[i]]) this.long[i] = 0
@@ -126,6 +131,7 @@ export function flightInputs(a, s, legs, cut) {
   settle(this.suppress, buf.suppress, 0.61)
   P['suppress>land'](this.suppress, buf.land, 1 / 18)
   P['swerve>land'](this.swerve, buf.land, 1 / 18)
+  windPool(air,'land',buf.land)
   settle(this.land, buf.land, 0.48, cut.landing ? 0 : 1, gain.land)
   this.reach = mean(this.land)
   P['flow>vertical'](flow, buf.vertical.fill(0), 1 / 238)
