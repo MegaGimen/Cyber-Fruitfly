@@ -1,0 +1,710 @@
+{
+  "source": "https://github.com/Nilayyapici/Cui_et_al/tree/2fa8bd599cb63961caa25802da48547148f6b102/Example_data",
+  "gitBlobs": {
+    "Example_data/Ing/Fig2d,right/Ing220107M2T2i-8m-ZT-Gr43aII_GCa6s,St,HCG,FO,LP20G10,1MSuc,HCG.txt": "764f206c0ae806e4c4ae7f1bf67dd1ff3c6ab898",
+    "Example_data/Ing/Fig2d,right/Ing220508M1T3i-8m-ZT-Gr43aII_GCa6s,St,FO,LP60G20,PG,1MSuc.txt": "3e65cefadc502a9fe6cb9fee8bc5fe9faf0d2c8c",
+    "Example_data/Ing/Fig2d,right/Ing220508M2T3i-8m-ZT-Gr43aII_GCa6s,St,FO,LP40G20,1MSuc,PG.txt": "c64567f559caaa893fdc79c29cd27466fec8b6e7",
+    "Example_data/Ing/Fig2d,right/Ing241216M1T3i-8m-ZT-Gr43aII_GCa6s(Ho),St,FO,LP30G20,PG,1MSuc.txt": "1291c0a8f1f20854149197297f8753b17cb7548a",
+    "Example_data/Ing/Fig2d,right/Ing241216M2T3i-8m-ZT-Gr43aII_GCa6s(Ho),St,FO,LP30G20,PG,1MSuc.txt": "06f5f21c7fce7a74b9effa218fec97adbf05f54f",
+    "Example_data/Ing/Fig2d,right/Ing241217M1T3i-8m-ZT-Gr43aII_GCa6s(Ho),St,LP30G20,PG,1MSuc.txt": "a26addbdc1fb553a37d0f631f1d9f3b3d838aa28",
+    "Example_data/Ing/Fig2d,right/Ing241218M1T3i-8m-ZT-Gr43aII_GCa6s(Ho),St,LP30G20,PG,1MSuc.txt": "87314610508356ab187d2d48cedee195aa813b51",
+    "Example_data/Ing/Fig2d,right/Ing241229M1T3i-4m-ZT-Gr43aII_GCa6s(Ho),St,LP30G20,PG,1MSuc.txt": "367a160fcc39aa22c76ea289cfdc5807eb16fe0c",
+    "Example_data/Ing/Fig2d,right/Ing241229M2T3i-4m-ZT-Gr43aII_GCa6s(Ho),St,LP30G20,PG,1MSuc.txt": "a8bd2f0621aaf98c16bbd92d2da5a6d427889a54",
+    "Example_data/Ing/Fig2d,right/RegFluoDatL-220107M2T2i-8m-ZT-Gr43aII_GCa6s,St,HCG,FO,LP20G10,1MSuc,HCG.xlsx": "aee455fc9c5ca8591f4f3ea2090964901408b56e",
+    "Example_data/Ing/Fig2d,right/RegFluoDatL-220508M1T3i-8m-ZT-Gr43aII_GCa6s,St,FO,LP60G20,PG,1MSuc.xlsx": "240b3ef5e06c3d58f838a6b7ef548e7324096bbf",
+    "Example_data/Ing/Fig2d,right/RegFluoDatL-220508M2T3i-8m-ZT-Gr43aII_GCa6s,St,FO,LP40G20,1MSuc,PG.xlsx": "39934cdc4ab27e5df4fa7ffab7d16553875269f9",
+    "Example_data/Ing/Fig2d,right/RegFluoDatL-241216M1T3i-8m-ZT-Gr43aII_GCa6s(Ho),St,FO,LP30G20,PG,1MSuc.xlsx": "a9f5b860983515f557435a0459d4f29925e0ebd8",
+    "Example_data/Ing/Fig2d,right/RegFluoDatL-241216M2T3i-8m-ZT-Gr43aII_GCa6s(Ho),St,FO,LP30G20,PG,1MSuc.xlsx": "0c87bdd14cd7ee88373475923914d9ce1ac57f37",
+    "Example_data/Ing/Fig2d,right/RegFluoDatL-241217M1T3i-8m-ZT-Gr43aII_GCa6s(Ho),St,LP30G20,PG,1MSuc.xlsx": "bb134b74d894bf4885578f0ea30b2e5d55954076",
+    "Example_data/Ing/Fig2d,right/RegFluoDatL-241218M1T3i-8m-ZT-Gr43aII_GCa6s(Ho),St,LP30G20,PG,1MSuc.xlsx": "437260bdcdf4f120614d933d5b715cb1ff68e728",
+    "Example_data/Ing/Fig2d,right/RegFluoDatL-241229M1T3i-4m-ZT-Gr43aII_GCa6s(Ho),St,LP30G20,PG,1MSuc.xlsx": "7c49e5bdebbeae41b28aaa301daba1c88c62a329",
+    "Example_data/Ing/Fig2d,right/RegFluoDatL-241229M2T3i-4m-ZT-Gr43aII_GCa6s(Ho),St,LP30G20,PG,1MSuc.xlsx": "abc5eb74cd1de98486bef961d7de77eda8708c1b",
+    "Example_data/Opto+Ing/Fig5b/Ing230515M1T8i-4m-ZT-84D10A70B03D(CDG2)_Chr,St,FO,LP60G50,PG,10mA30s,1MSuc,ZS20um.txt": "8408f017074309cd990ff5597d472fc358350ed2",
+    "Example_data/Opto+Ing/Fig5b/Ing230515M2T3i-4m-ZT-84D10A70B03D(CDG2)_Chr,St,FO,LP60G50,PG,10mA30s,1MSuc,PG.txt": "901ee35e89c659195bcfdd8e03f03ed88935a627",
+    "Example_data/Opto+Ing/Fig5b/Ing230620M1T3i-4m-ZT-84D10A70B03D(CDG2)_Chr,St,FO,LP60G50,PG,10mA1s,1MSuc.txt": "12f300071cb538eae415d7e07057b2676a313ef4",
+    "Example_data/Opto+Ing/Fig5b/Ing230620M2T3i-4m-ZT-84D10A70B03D(CDG2)_Chr,St,FO,LP60G50,PG,10mA1s,1MSuc.txt": "ca236a20b014999f88a3824724320cfa24cfd216",
+    "Example_data/Opto+Ing/Fig5b/Ing230621M1T3i-4m-ZT-84D10A70B03D(CDG2)_Chr,St,FO,LP60G50,PG,10mA1s,1MSuc.txt": "52a8864273213b348415496166ef3fc8d1e4bbca",
+    "Example_data/Opto+Ing/Fig5b/RegFluoDatL-230515M1T8i-4m-ZT-84D10A70B03D(CDG2)_Chr,St,FO,LP60G50,PG,10mA30s,1MSuc,ZS20um.xlsx": "b148f47fa6bc0d7ed72b117250da6125215c7741",
+    "Example_data/Opto+Ing/Fig5b/RegFluoDatL-230515M2T3i-4m-ZT-84D10A70B03D(CDG2)_Chr,St,FO,LP60G50,PG,10mA30s,1MSuc,PG.xlsx": "521d6ba50a3bf775aa65831dcb5c8196b56f7b61",
+    "Example_data/Opto+Ing/Fig5b/RegFluoDatL-230620M1T3i-4m-ZT-84D10A70B03D(CDG2)_Chr,St,FO,LP60G50,PG,10mA1s,1MSuc.xlsx": "e96e2bb28792fc56bf85f9467a9106e1ffcfda45",
+    "Example_data/Opto+Ing/Fig5b/RegFluoDatL-230620M2T3i-4m-ZT-84D10A70B03D(CDG2)_Chr,St,FO,LP60G50,PG,10mA1s,1MSuc.xlsx": "1b42fa8c3964a2ff2f83a07fac6b6209e4e7e7ad",
+    "Example_data/Opto+Ing/Fig5b/RegFluoDatL-230621M1T3i-4m-ZT-84D10A70B03D(CDG2)_Chr,St,FO,LP60G50,PG,10mA1s,1MSuc.xlsx": "2da93872878fe8fbd51f5ce789274c1c07cc1862",
+    "Example_data/Opto/Fig1a/RegFluoDatL-191206M1T4i-4m-ZT-IN1s_GCaMP6s,Gr43a_Chrimson,St,FO,LP40G20,10mA1s,RA.xlsx": "f0ce2ba1a3184026e7d68bf646abb6a2877fe63e",
+    "Example_data/Opto/Fig1a/RegFluoDatL-191219M1T4i-4m-ZT-IN1s_GCaMP6s,Gr43a_Chrimson,St,FO,LP40G20,10mA1s,LA.xlsx": "36b3d5d6b42949d81ce0f85b222dc07dad856f72",
+    "Example_data/Opto/Fig1a/RegFluoDatL-191219M2T4i-4m-ZT-IN1s_GCaMP6s,Gr43a_Chrimson,St,FO,LP40G20,10mA1s,LA.xlsx": "7a045efeef5824532a42824515c17197ee6ed852",
+    "Example_data/Opto/Fig1a/RegFluoDatL-200123M1T4i-4m-ZT-IN1s_GCaMP6s,Gr43a_Chrimson,St,FO,LP40G20,10mA1s,RA.xlsx": "3907e88445851e98336fb02f2aa3bae0328431b2",
+    "Example_data/Opto/Fig1a/RegFluoDatL-200124M2T4i-4m-ZT-IN1s_GCaMP6s,Gr43a_Chrimson,St,FO,LP40G20,10mA1s,RA.xlsx": "9a67a64bfb488619e75c47bfade63327004cb76e",
+    "Example_data/Opto/Fig1a/RegFluoDatL-200211M1T5i-4m-ZT-IN1s_GCaMP6s,Gr43a_Chrimson,St,FO,LP40G20,10mA1s,RA.xlsx": "b5770406f3341a6a6fb20829afce4c98956366dc"
+  },
+  "scope": "Independent reanalysis of the published examples. Unsubtracted fluorescence. Each animal counts once. Not an estimate of volume, spike rate or dose response.",
+  "gr43a": [
+    {
+      "animal": "220107M2T2i",
+      "frames": 2220,
+      "bouts": [
+        [
+          71,
+          79
+        ],
+        [
+          253,
+          259
+        ]
+      ],
+      "boutSec": 8,
+      "recorded": 4,
+      "responders": 2,
+      "twoSD": 3,
+      "roi": [
+        {
+          "roi": 1,
+          "peak": 0.1988869,
+          "halfRiseSec": 2,
+          "halfFallSec": 13,
+          "widthSec": 11,
+          "rightCensored": false
+        },
+        {
+          "roi": 3,
+          "peak": 0.8087266,
+          "halfRiseSec": 2,
+          "halfFallSec": 12,
+          "widthSec": 10,
+          "rightCensored": false
+        }
+      ]
+    },
+    {
+      "animal": "220508M1T3i",
+      "frames": 1896,
+      "bouts": [
+        [
+          67,
+          91
+        ]
+      ],
+      "boutSec": 24,
+      "recorded": 4,
+      "responders": 2,
+      "twoSD": 3,
+      "roi": [
+        {
+          "roi": 1,
+          "peak": 0.3166705,
+          "halfRiseSec": 8,
+          "halfFallSec": 27,
+          "widthSec": 19,
+          "rightCensored": false
+        },
+        {
+          "roi": 2,
+          "peak": 0.0892971,
+          "halfRiseSec": 8,
+          "halfFallSec": 20,
+          "widthSec": 12,
+          "rightCensored": false
+        }
+      ]
+    },
+    {
+      "animal": "220508M2T3i",
+      "frames": 1896,
+      "bouts": [
+        [
+          79,
+          127
+        ]
+      ],
+      "boutSec": 48,
+      "recorded": 6,
+      "responders": 2,
+      "twoSD": 5,
+      "roi": [
+        {
+          "roi": 1,
+          "peak": 0.3725836,
+          "halfRiseSec": 3,
+          "halfFallSec": 8,
+          "widthSec": 5,
+          "rightCensored": false
+        },
+        {
+          "roi": 2,
+          "peak": 0.3279011,
+          "halfRiseSec": 3,
+          "halfFallSec": 47,
+          "widthSec": 44,
+          "rightCensored": false
+        }
+      ]
+    },
+    {
+      "animal": "241216M1T3i",
+      "frames": 1896,
+      "bouts": [
+        [
+          74,
+          97
+        ]
+      ],
+      "boutSec": 23,
+      "recorded": 6,
+      "responders": 3,
+      "twoSD": 3,
+      "roi": [
+        {
+          "roi": 1,
+          "peak": 1.2789792,
+          "halfRiseSec": 1,
+          "halfFallSec": 10,
+          "widthSec": 9,
+          "rightCensored": false
+        },
+        {
+          "roi": 2,
+          "peak": 0.133618,
+          "halfRiseSec": 1,
+          "halfFallSec": 5,
+          "widthSec": 4,
+          "rightCensored": false
+        },
+        {
+          "roi": 3,
+          "peak": 0.6685838,
+          "halfRiseSec": 1,
+          "halfFallSec": 9,
+          "widthSec": 8,
+          "rightCensored": false
+        }
+      ]
+    },
+    {
+      "animal": "241216M2T3i",
+      "frames": 1896,
+      "bouts": [
+        [
+          65,
+          93
+        ]
+      ],
+      "boutSec": 28,
+      "recorded": 4,
+      "responders": 1,
+      "twoSD": 1,
+      "roi": [
+        {
+          "roi": 1,
+          "peak": 0.6114419,
+          "halfRiseSec": 6,
+          "halfFallSec": 10,
+          "widthSec": 4,
+          "rightCensored": false
+        }
+      ]
+    },
+    {
+      "animal": "241217M1T3i",
+      "frames": 1896,
+      "bouts": [
+        [
+          81,
+          110
+        ]
+      ],
+      "boutSec": 29,
+      "recorded": 3,
+      "responders": 1,
+      "twoSD": 3,
+      "roi": [
+        {
+          "roi": 1,
+          "peak": 0.0504456,
+          "halfRiseSec": 1,
+          "halfFallSec": 6,
+          "widthSec": 5,
+          "rightCensored": false
+        }
+      ]
+    },
+    {
+      "animal": "241218M1T3i",
+      "frames": 1896,
+      "bouts": [
+        [
+          70,
+          82
+        ]
+      ],
+      "boutSec": 12,
+      "recorded": 6,
+      "responders": 4,
+      "twoSD": 4,
+      "roi": [
+        {
+          "roi": 1,
+          "peak": 0.4481034,
+          "halfRiseSec": 4,
+          "halfFallSec": 12,
+          "widthSec": 8,
+          "rightCensored": false
+        },
+        {
+          "roi": 2,
+          "peak": 0.600978,
+          "halfRiseSec": 4,
+          "halfFallSec": 17,
+          "widthSec": 13,
+          "rightCensored": false
+        },
+        {
+          "roi": 3,
+          "peak": 0.349288,
+          "halfRiseSec": 3,
+          "halfFallSec": 8,
+          "widthSec": 5,
+          "rightCensored": false
+        },
+        {
+          "roi": 4,
+          "peak": 0.6505499,
+          "halfRiseSec": 3,
+          "halfFallSec": 12,
+          "widthSec": 9,
+          "rightCensored": false
+        }
+      ]
+    },
+    {
+      "animal": "241229M1T3i",
+      "frames": 948,
+      "bouts": [
+        [
+          58,
+          76
+        ]
+      ],
+      "boutSec": 18,
+      "recorded": 6,
+      "responders": 3,
+      "twoSD": 3,
+      "roi": [
+        {
+          "roi": 1,
+          "peak": 1.8593702,
+          "halfRiseSec": 4,
+          "halfFallSec": 16,
+          "widthSec": 12,
+          "rightCensored": false
+        },
+        {
+          "roi": 2,
+          "peak": 0.7844449,
+          "halfRiseSec": 2,
+          "halfFallSec": 11,
+          "widthSec": 9,
+          "rightCensored": false
+        },
+        {
+          "roi": 3,
+          "peak": 1.4093717,
+          "halfRiseSec": 2,
+          "halfFallSec": 15,
+          "widthSec": 13,
+          "rightCensored": false
+        }
+      ]
+    },
+    {
+      "animal": "241229M2T3i",
+      "frames": 948,
+      "bouts": [
+        [
+          64,
+          99
+        ]
+      ],
+      "boutSec": 35,
+      "recorded": 4,
+      "responders": 3,
+      "twoSD": 4,
+      "roi": [
+        {
+          "roi": 1,
+          "peak": 0.2390807,
+          "halfRiseSec": 0,
+          "halfFallSec": 1,
+          "widthSec": 1,
+          "rightCensored": false
+        },
+        {
+          "roi": 2,
+          "peak": 0.2134968,
+          "halfRiseSec": 0,
+          "halfFallSec": 1,
+          "widthSec": 1,
+          "rightCensored": false
+        },
+        {
+          "roi": 3,
+          "peak": 0.2072027,
+          "halfRiseSec": 3,
+          "halfFallSec": 6,
+          "widthSec": 3,
+          "rightCensored": false
+        }
+      ]
+    }
+  ],
+  "in1": [
+    {
+      "animal": "191206M1T4i",
+      "frames": 1110,
+      "bouts": [],
+      "repeats": [
+        {
+          "lightSec": 1.0810811,
+          "peak": 0.0249743,
+          "delaySec": 0.6486486
+        },
+        {
+          "lightSec": 1.0810811,
+          "peak": 0.0318003,
+          "delaySec": 0.0
+        },
+        {
+          "lightSec": 1.0810811,
+          "peak": 0.0255361,
+          "delaySec": 0.8648649
+        },
+        {
+          "lightSec": 1.0810811,
+          "peak": 0.0695914,
+          "delaySec": 0.2162162
+        },
+        {
+          "lightSec": 1.0810811,
+          "peak": 0.0188533,
+          "delaySec": 0.2162162
+        }
+      ],
+      "meanPeak": 0.0341511
+    },
+    {
+      "animal": "191219M1T4i",
+      "frames": 1110,
+      "bouts": [],
+      "repeats": [
+        {
+          "lightSec": 1.0810811,
+          "peak": 0.1575776,
+          "delaySec": 0.8648649
+        },
+        {
+          "lightSec": 1.0810811,
+          "peak": 0.1192813,
+          "delaySec": 0.8648649
+        },
+        {
+          "lightSec": 1.0810811,
+          "peak": 0.1255142,
+          "delaySec": 0.8648649
+        },
+        {
+          "lightSec": 1.0810811,
+          "peak": 0.1109001,
+          "delaySec": 0.6486486
+        },
+        {
+          "lightSec": 1.0810811,
+          "peak": 0.1218598,
+          "delaySec": 0.6486486
+        }
+      ],
+      "meanPeak": 0.1270266
+    },
+    {
+      "animal": "191219M2T4i",
+      "frames": 1110,
+      "bouts": [],
+      "repeats": [
+        {
+          "lightSec": 1.0810811,
+          "peak": 0.1742616,
+          "delaySec": 3.027027
+        },
+        {
+          "lightSec": 1.0810811,
+          "peak": 0.1449313,
+          "delaySec": 0.8648649
+        },
+        {
+          "lightSec": 1.0810811,
+          "peak": 0.1374685,
+          "delaySec": 0.8648649
+        },
+        {
+          "lightSec": 1.0810811,
+          "peak": 0.151383,
+          "delaySec": 0.8648649
+        },
+        {
+          "lightSec": 1.0810811,
+          "peak": 0.1430994,
+          "delaySec": 0.8648649
+        }
+      ],
+      "meanPeak": 0.1502288
+    },
+    {
+      "animal": "200123M1T4i",
+      "frames": 1110,
+      "bouts": [],
+      "repeats": [
+        {
+          "lightSec": 1.0810811,
+          "peak": 0.0447898,
+          "delaySec": 0.8648649
+        },
+        {
+          "lightSec": 1.0810811,
+          "peak": 0.0419224,
+          "delaySec": 0.8648649
+        },
+        {
+          "lightSec": 1.0810811,
+          "peak": 0.0446769,
+          "delaySec": 0.8648649
+        },
+        {
+          "lightSec": 1.0810811,
+          "peak": 0.043887,
+          "delaySec": 0.6486486
+        },
+        {
+          "lightSec": 1.0810811,
+          "peak": 0.0431935,
+          "delaySec": 0.6486486
+        }
+      ],
+      "meanPeak": 0.0436939
+    },
+    {
+      "animal": "200124M2T4i",
+      "frames": 1110,
+      "bouts": [],
+      "repeats": [
+        {
+          "lightSec": 1.0810811,
+          "peak": 0.0373273,
+          "delaySec": 0.8648649
+        },
+        {
+          "lightSec": 1.2972973,
+          "peak": 0.0269387,
+          "delaySec": 0.4324324
+        },
+        {
+          "lightSec": 1.0810811,
+          "peak": 0.0303236,
+          "delaySec": 0.6486486
+        },
+        {
+          "lightSec": 1.0810811,
+          "peak": 0.025893,
+          "delaySec": 0.0
+        },
+        {
+          "lightSec": 1.0810811,
+          "peak": 0.027495,
+          "delaySec": 0.4324324
+        }
+      ],
+      "meanPeak": 0.0295956
+    },
+    {
+      "animal": "200211M1T5i",
+      "frames": 1110,
+      "bouts": [],
+      "repeats": [
+        {
+          "lightSec": 1.0810811,
+          "peak": 0.0717033,
+          "delaySec": 0.4324324
+        },
+        {
+          "lightSec": 1.0810811,
+          "peak": 0.0335892,
+          "delaySec": 0.4324324
+        },
+        {
+          "lightSec": 1.0810811,
+          "peak": 0.024056,
+          "delaySec": 0.8648649
+        },
+        {
+          "lightSec": 1.0810811,
+          "peak": 0.0084896,
+          "delaySec": 0.8648649
+        },
+        {
+          "lightSec": 1.0810811,
+          "peak": 0.131229,
+          "delaySec": 3.4594595
+        }
+      ],
+      "meanPeak": 0.0538134
+    }
+  ],
+  "cem": [
+    {
+      "animal": "230515M1T8i",
+      "frames": 486,
+      "bouts": [
+        [
+          51,
+          62
+        ]
+      ],
+      "onsetSec": 29.6296296,
+      "releaseSec": 59.7530864,
+      "beforeSec": 8.7530864,
+      "afterSec": 2.2469136,
+      "windowSec": 2.2469136,
+      "oesophagus": {
+        "on": 25.7878173,
+        "released": 21.7884281,
+        "delta": -3.9993892
+      },
+      "duct": {
+        "on": 0.9227491,
+        "released": 11.3284203,
+        "delta": 10.4056712
+      }
+    },
+    {
+      "animal": "230515M2T3i",
+      "frames": 486,
+      "bouts": [
+        [
+          45,
+          62
+        ]
+      ],
+      "onsetSec": 29.6296296,
+      "releaseSec": 60.2469136,
+      "beforeSec": 15.2469136,
+      "afterSec": 1.7530864,
+      "windowSec": 1.7530864,
+      "oesophagus": {
+        "on": 12.1569787,
+        "released": 11.1402301,
+        "delta": -1.0167487
+      },
+      "duct": {
+        "on": 0.1269137,
+        "released": 1.2326749,
+        "delta": 1.1057612
+      }
+    },
+    {
+      "animal": "230620M1T3i",
+      "frames": 486,
+      "bouts": [
+        [
+          45,
+          85
+        ]
+      ],
+      "onsetSec": 29.6296296,
+      "releaseSec": 60.2469136,
+      "beforeSec": 15.2469136,
+      "afterSec": 24.7530864,
+      "windowSec": 6.0,
+      "oesophagus": {
+        "on": 3.0319024,
+        "released": 1.3828007,
+        "delta": -1.6491017
+      },
+      "duct": {
+        "on": -0.2782188,
+        "released": -0.1617867,
+        "delta": 0.1164322
+      }
+    },
+    {
+      "animal": "230620M2T3i",
+      "frames": 486,
+      "bouts": [
+        [
+          47,
+          63
+        ]
+      ],
+      "onsetSec": 29.6296296,
+      "releaseSec": 60.2469136,
+      "beforeSec": 13.2469136,
+      "afterSec": 2.7530864,
+      "windowSec": 2.7530864,
+      "oesophagus": {
+        "on": 4.4354308,
+        "released": 4.2614538,
+        "delta": -0.1739771
+      },
+      "duct": {
+        "on": 0.0879479,
+        "released": 1.6615074,
+        "delta": 1.5735595
+      }
+    },
+    {
+      "animal": "230621M1T3i",
+      "frames": 486,
+      "bouts": [
+        [
+          55,
+          67
+        ]
+      ],
+      "onsetSec": 29.6296296,
+      "releaseSec": 60.2469136,
+      "beforeSec": 5.2469136,
+      "afterSec": 6.7530864,
+      "windowSec": 5.2469136,
+      "oesophagus": {
+        "on": 4.279487,
+        "released": 1.2884733,
+        "delta": -2.9910137
+      },
+      "duct": {
+        "on": 0.472149,
+        "released": 1.4782129,
+        "delta": 1.0060639
+      }
+    }
+  ],
+  "summary": {
+    "firstBoutS": 24.0,
+    "totalROIs": 43,
+    "total3SD": 21,
+    "total2SD": 29,
+    "any3SD": 9,
+    "rightCensored": 0,
+    "halfWidthS": 8.5,
+    "optoIN1MedianPeak": 0.0487537,
+    "optoIN1positive": 6,
+    "optoTrials": 30,
+    "ductReleaseIncrease": 5,
+    "foodReleaseMedian": {
+      "oesophagus": {
+        "on": 4.4354308,
+        "released": 4.2614538,
+        "delta": -1.6491017
+      },
+      "duct": {
+        "on": 0.1269137,
+        "released": 1.4782129,
+        "delta": 1.1057612
+      }
+    }
+  }
+}
