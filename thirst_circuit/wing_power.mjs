@@ -1,3 +1,4 @@
+import {newHinge, beforeHinge, afterHinge} from './axillary_live.mjs'
 import { gateWing, makeWingInhibition } from './wing_inhibition.mjs'
 import { senseWings, wingTerminals, priorWingSet, addReceptorCounts, wingProjection } from './wing_afferents.mjs'
 import { landingSignals } from './landing_state.mjs'
@@ -199,7 +200,9 @@ function recruit(a, b, s, cut = {}) {
     gateWing(a,f,b.legs,cut,ids)
   }
   strain(a, cut, ids)
+  const hingeSources=beforeHinge(a,cut,ids)
   feedbackStep(t, f, b.environment.flight, a.clean, cut, ids)
+  afterHinge(state,hingeSources,cut,ids)
   const extraRaise = receive(
     'raise',
     state,
@@ -259,6 +262,7 @@ export function bindWingPower(a) {
     integrations: 0,
     efferentSteps: 0,
   }
+  t.wingPower.hinge ??= newHinge()
   t.wingPower.takeoff ??= takeoffState()
   t.wingPower.collaterals ??= collateralState()
   t.wingPower.descent ??= landingState()

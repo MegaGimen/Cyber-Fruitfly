@@ -1,3 +1,4 @@
+import { hingeContribution } from './axillary_live.mjs'
 import { priorWingSet, addReceptorCounts, wingProjection } from './wing_afferents.mjs'
 // Mechanosensory projections are sampled on the same interval as the
 // existing wing currents. This module has no access to height, collisions,
@@ -122,7 +123,8 @@ export function feedbackStep(t, f, flight, clean, cut, ids) {
         (cut.landingHidden && k === 'local') ||
         (cut.hemi13 && meta[1].startsWith('IN13'))
       const central = k === 'vpre' && clean?.active ? m.sum.vpre[j] : 0
-      const amplitude = max(0, tanh(central + out[k][j] / scale[k][j]))
+      const base=central + out[k][j] / scale[k][j]
+      const amplitude = max(0, tanh(k==='local'?hingeContribution(q.hinge,j,base):base))
       const step = k === 'local' ? 0.4 : 0.49
       x[j] = off ? 0 : x[j] + step * (amplitude - x[j])
     }

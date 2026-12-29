@@ -39,7 +39,7 @@ export function newAxillary() {
   const buffers = (keys) => Object.fromEntries(keys.map((k) => [k, vec(k)]))
   return { rate: buffers(inputs), input: buffers(inputs), organs: buffers(Object.keys(maps)), intervals: 0 }
 }
-function read(a, x, cut, ids) {
+export function readAxillarySources(a, x, cut, ids) {
   const b = a.brain,
     f = b.wings,
     t = a.thirstCandidate,
@@ -68,7 +68,7 @@ function read(a, x, cut, ids) {
 }
 export function axillary(a, x, cut = {}) {
   const ids = cut.bodyIds ? (cut.bodyIds instanceof Set ? cut.bodyIds : new Set(cut.bodyIds)) : null
-  const src = read(a, x, cut, ids)
+  const src = readAxillarySources(a, x, cut, ids)
   for (const key of inputs) {
     const v = x.rate[key],
       u = x.input[key].fill(0)
