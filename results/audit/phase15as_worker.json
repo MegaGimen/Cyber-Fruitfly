@@ -1,0 +1,146 @@
+{
+  "gitHead": "6d1426c",
+  "gitDirty": false,
+  "timestamp": "2026-12-29T00:30:16.592Z",
+  "htmlSha": "218fd5bc4bc077816247a10043d52db02697d4501d69e16d5f9e71523933be46",
+  "workerSha": "a523a35dfad1b6463f1d8dcb925f9fe92befc133b98330dafc2baeba38a343fe",
+  "networkHandshake": {
+    "cns": "ready",
+    "source": "peripheral",
+    "stats": {
+      "cells": 1585,
+      "compartments": 4,
+      "edges": 87860,
+      "contacts": 879908,
+      "inputs": 1185,
+      "readouts": 448,
+      "extra": 224
+    },
+    "hits": 0,
+    "downloaded": 0,
+    "resident": true,
+    "shardCount": 0
+  },
+  "htmlBytes": 19217569,
+  "workerBytes": 24544128,
+  "frameChecks": 79,
+  "bootCount": 60,
+  "rows": [
+    {
+      "key": "pool",
+      "ms": 10000,
+      "waterNL": 69.462,
+      "foodNL": 0,
+      "bodyWater": 0.60518,
+      "maxLocalActive": 756,
+      "maxMN9Rate": 0.8889,
+      "x": 1.86,
+      "y": -0.44
+    },
+    {
+      "key": "dropSip",
+      "ms": 10000,
+      "waterNL": 20.4399,
+      "foodNL": 0,
+      "bodyWater": 0.60246,
+      "maxLocalActive": 848,
+      "maxMN9Rate": 0.8867,
+      "x": 46.87,
+      "y": -24.43
+    },
+    {
+      "key": "dropHalf",
+      "ms": 10000,
+      "waterNL": 0,
+      "foodNL": 98.9221,
+      "bodyWater": 0.94665,
+      "maxLocalActive": 834,
+      "maxMN9Rate": 0.9653,
+      "x": -0.95,
+      "y": -0.19
+    },
+    {
+      "key": "thirstSolo",
+      "ms": 6000,
+      "waterNL": 0,
+      "foodNL": 0,
+      "bodyWater": 0.58997,
+      "maxLocalActive": 838,
+      "maxMN9Rate": 0.9521,
+      "x": 10.38,
+      "y": 13.34
+    },
+    {
+      "key": "screen",
+      "ms": 5000,
+      "waterNL": 0,
+      "foodNL": 0,
+      "bodyWater": 0.93997,
+      "maxLocalActive": 863,
+      "maxMN9Rate": 0,
+      "x": -19.71,
+      "y": 26.78
+    },
+    {
+      "key": "lay",
+      "ms": 10000,
+      "waterNL": 0,
+      "foodNL": 0,
+      "bodyWater": 0.93995,
+      "maxLocalActive": 711,
+      "maxMN9Rate": 0,
+      "x": 26.56,
+      "y": -17.44
+    },
+    {
+      "key": "dustHead",
+      "ms": 1200,
+      "waterNL": 0,
+      "foodNL": 0,
+      "bodyWater": 0.93999,
+      "maxLocalActive": 1888,
+      "maxMN9Rate": 0,
+      "x": -7.3,
+      "y": -0.51,
+      "sweepFrames": 71,
+      "removed": [
+        0.10463078794919839,
+        0
+      ]
+    },
+    {
+      "key": "dustBack",
+      "ms": 1200,
+      "waterNL": 0,
+      "foodNL": 0,
+      "bodyWater": 0.93999,
+      "maxLocalActive": 656,
+      "maxMN9Rate": 0,
+      "x": -7.3,
+      "y": -0.51,
+      "sweepFrames": 71,
+      "removed": [
+        0,
+        0.13903602606787024
+      ]
+    },
+    {
+      "key": "dustMixed",
+      "ms": 1200,
+      "waterNL": 0,
+      "foodNL": 0,
+      "bodyWater": 0.93999,
+      "maxLocalActive": 1906,
+      "maxMN9Rate": 0,
+      "x": -7.31,
+      "y": -0.51,
+      "sweepFrames": 71,
+      "removed": [
+        0.10463079541106429,
+        0.06951801328062321
+      ]
+    }
+  ],
+  "failures": [],
+  "ok": true
+}

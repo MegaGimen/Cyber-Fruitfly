@@ -1,0 +1,144 @@
+{
+  "gitHead": "6d1426c",
+  "gitDirty": false,
+  "candidateSha256": "82ca0b4062fb7e683b2e95bd97d5a22f160aa11bb9990ee3c6fd8bcfb39db19d",
+  "checkpointSha256": "3936525aed324cc0d0cf107b853aaa7e7961015ac56eb9da5f34774b08638ed9",
+  "circuitSha256": "9c47ae4e99401ae032ee9a7273cda09a45cd5931700110db416707a5988de230",
+  "worldSha256": "c75835f6a598c5b9be0433152c0cbb0faa6e76071ddca551a1ebe8c71d911c66",
+  "runtimeSha256": "fd3021bf2e48eb533c54889aff0db4f9f8d9b280fd1ce90f7901d80a6aeacd84",
+  "timestamp": "2026-12-29T00:30:13.899Z",
+  "command": "node audit/survival_pilot.mjs --mode normal --hours 0.25 --milestones 0.01,0.02,0.05,0.1,0.15,0.167,0.25,0.5,0.75,1,3,6,12,15,24,36,48 --checkpoint-dir /home/research/NNN/phase15/test15as/normal --checkpoint-interval-hours 0.05 --out /home/research/NNN/phase15/test15as/normal/run.json",
+  "note": "Continuous Habitat + UnifiedLocalCircuit autonomous survival pilot with SHA-256 checkpoint/resume; does NOT overwrite frozen results/survival3/.",
+  "allAlive": true,
+  "nanFree": true,
+  "rows": [
+    {
+      "label": "matched",
+      "mode": "normal",
+      "tag": "2ec2986d45863ce8",
+      "compatTag": "2ec2986d45863ce8",
+      "checkpointDir": "/home/research/NNN/phase15/test15as/normal/matched_normal_2ec2986d45863ce8",
+      "initEnergy": null,
+      "initWater": null,
+      "targetHours": 0.15,
+      "elapsedHours": 0.15,
+      "wallSeconds": 606.42,
+      "secPerSimHour": 4042.8,
+      "est48hHoursWall": 53.9,
+      "alive": true,
+      "cause": null,
+      "nanFree": true,
+      "startWater": 0.7563,
+      "endWater": 1,
+      "startEnergy": 0.7142,
+      "endEnergy": 1,
+      "foodNL": 336.663,
+      "waterNL": 149.435,
+      "sips": 386,
+      "flights": 0,
+      "restFrac": 0,
+      "dayMs": 540000,
+      "nightMs": 0,
+      "dayNightTransitions": [],
+      "firedScheduledEvents": [],
+      "checkpointsSaved": 5,
+      "restores": [],
+      "maxError": 7.08837433194276e-11,
+      "solitary": {
+        "fromMs": 0,
+        "ticks": 54000,
+        "firstSpikeMs": null,
+        "firstLipDriveMs": null,
+        "firstOverlapMs": null,
+        "firstFoodMs": 44980,
+        "firstWaterMs": 1750,
+        "total": [
+          0,
+          0
+        ],
+        "spikeTicks": 0,
+        "labellarTicks": 0,
+        "episodes": 0,
+        "prevActive": false,
+        "peakLabellar": 0,
+        "peakCurl": 0,
+        "peakAN": 0.000555520576197854,
+        "peakAscending": 0.9810611308704864,
+        "peerTouchTicks": 0,
+        "firstRecruitment": null,
+        "firstOverlap": null,
+        "sourceNL": [
+          336.89635815145795,
+          149.43513982067904
+        ],
+        "sourceWithDriveNL": [
+          0,
+          0
+        ],
+        "swallowedWithDriveNL": [
+          0,
+          0
+        ],
+        "peakOverflow": 193.24037396576898,
+        "contactMismatch": 0
+      },
+      "foodMeals": [
+        {
+          "start": 44.98,
+          "nL": 119.50600362381431,
+          "last": 106.36
+        },
+        {
+          "start": 245.38,
+          "nL": 63.961497390426814,
+          "last": 254.81
+        },
+        {
+          "start": 357.82,
+          "nL": 96.29911827043884,
+          "last": 372.82
+        },
+        {
+          "start": 532.04,
+          "nL": 56.89616177704073,
+          "last": 539.94
+        }
+      ],
+      "waterMeals": [
+        {
+          "start": 1.75,
+          "nL": 149.43513982064533,
+          "last": 25.59
+        }
+      ],
+      "samples": [
+        {
+          "min": 5,
+          "hours": 0.083,
+          "light": 1,
+          "alive": true,
+          "water": 1,
+          "energy": 0.8704,
+          "foodNL": 183.468,
+          "waterNL": 149.435,
+          "sips": 265,
+          "flights": 0,
+          "eventsFired": 0,
+          "nearWaterTicks": 3432,
+          "nearFoodTicks": 5361,
+          "footWaterTicks": 2660,
+          "footSweetTicks": 4908,
+          "lipTouchTicks": 4847,
+          "waterIntakeDeltaNL": 149.435,
+          "foodIntakeDeltaNL": 183.468,
+          "waterDelta": 0.2437,
+          "energyDelta": 0.1562,
+          "airTicks": 0,
+          "flightDelta": 0,
+          "wakeMean": 1,
+          "er5Mean": 0.1299
+        }
+      ]
+    }
+  ]
+}
