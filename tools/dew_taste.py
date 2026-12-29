@@ -66,6 +66,20 @@ class Excel:
         return matrix
 
 
+def water_group(sheet, title):
+    # The two regular-AHL groups have different sample counts, so column N
+    # is a control in one sheet but a treatment in the other. Match exactly
+    # the labels used by the authors, including the 2hrdesss spelling.
+    match = re.fullmatch(r"Fly[0-9]+_(fed|2hrdesss?|1hrregAHL|pseudodess)_water", title)
+    if not match:
+        raise ValueError("Unknown water recording: " + title)
+    conditions = {
+        "ppk28_P": {"1hrregAHL": "fed", "pseudodess": "osmotic"},
+        "ppk28_D": {"fed": "fed", "2hrdess": "dry", "2hrdesss": "dry"},
+    }
+    return conditions[sheet][match[1]]
+
+
 def imaging():
     result = {}
     for which, cases in [
@@ -88,9 +102,7 @@ def imaging():
                 if not re.search("fly", title, re.I):
                     continue
                 if obj.startswith("ppk28"):
-                    kind = (
-                        "fed" if k < "N" else "dry" if obj.endswith("_D") else "osmotic"
-                    )
+                    kind = water_group(obj, title)
                 else:
                     kind = title.split("_")[-1].lower()
                 traces = [float(r[k]) if k in r else None for r in vals]
