@@ -18,7 +18,7 @@ const get=file=>import(pathToFileURL(resolve(root,file)))
 const json=file=>JSON.parse(readFileSync(resolve(root,'thirst_circuit/'+file+'.json')))
 const {CandidateRoom}=await get('thirst_circuit/candidate.mjs')
 const {prepare}=await get('integrated/room_catalog.mjs')
-const {relayInput}=await get('thirst_circuit/relay_feedback.mjs')
+const {relayInput,recordRelayRelease,relayReserve}=await get('thirst_circuit/relay_feedback.mjs')
 const {integrateRelease,makeBank,filterReleases}=await get('thirst_circuit/release_bank.mjs')
 const net=json('court_inputs'),pair=json('plp_pair')
 const hz=json('engagement').reference.referenceHz,units=net.groups.middle,n=units.length
@@ -41,12 +41,13 @@ const summarize=(v,z)=>{
 }
 function retreat(start,cut){
  const z=structuredClone(start.spikes),v=start.membrane.slice(),u=new Float64Array(n)
+ const reservoir=start.reserve?structuredClone(start.reserve):relayReserve?.()
  const h=sha(),series=[],ev=new Uint32Array(n)
  let total=0,last=0,terminal=0
  for(let k=1;k<=300;k++){
    u.fill(0)
    for(const [i,,size,,,,sign]of special)u[pair.owner[1]]+=v[i]*(size*sign)
-   relayInput(v,u,cut)
+   relayInput(v,u,cut,null,reservoir)
    for(let i=0;i<n;i++){
      const count=integrateRelease(z,i,u[i],hz)
      v[i]=filterReleases(z,i,v[i],.035,hz)
@@ -56,12 +57,18 @@ function retreat(start,cut){
        if(k>200){ev[i]+=count;terminal+=count}
      }
    }
+   if(reservoir)recordRelayRelease(reservoir,z,cut)
    h.update(v).update(z.vm).update(z.current).update(z.count)
    if(k<=25||k%10===0)series.push({ms:k*10,...summarize(v,z)})
  }
  return {cut,digest:h.digest('hex'),series,total,last,terminal,
    lateCells:Array.from(ev).flatMap((v,i)=>v?[[...fields[i].slice(0,2),v]]:[])}
 }
+// Keep only the chosen transfer assumptions in the isolated preparation.
+// The noRelayReturn exposure control changes the lead-in only.
+const protocol=Object.fromEntries(Object.entries(mask).filter(([k])=>
+ ['noRelayDepletion','relayEvoked','relayFastOnly'].includes(k)))
+report.postWithdrawalProtocol=protocol
 const w=new CandidateRoom(prepare(scene),{cut:mask})
 const m=w.flies.find(a=>a.sex==='M')
 const v=m.thirstCandidate.court.convergence
@@ -76,7 +83,7 @@ for(let k=1;k<=ticks;k++){
 report.source=sha().update(v.spikes.vm).update(v.spikes.current).update(v.membrane).digest('hex')
 for(const [label,cut]of Object.entries({intact:{},off:{noRelayReturn:true},
   noExcitation:{noRelayExcitation:true},noInhibition:{noRelayInhibition:true},restore:{}})){
- const r=report.arms[label]=retreat(v,cut)
+ const r=report.arms[label]=retreat(v,{...protocol,...cut})
  console.log(label,r.total,r.last,r.terminal,r.lateCells.length)
 }
 report.blank=retreat({spikes:makeBank(n),membrane:new Float64Array(n)},{})

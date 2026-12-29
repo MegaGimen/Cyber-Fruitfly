@@ -1,4 +1,4 @@
-import { relayInput } from './relay_feedback.mjs'
+import { relayInput, relayReserve, recordRelayRelease } from './relay_feedback.mjs'
 import { plpState, beginPair, plpInput, integratePair, publishPair } from './plp_pair.mjs'
 import plpTable from './plp_pair.json' with {type:'json'}
 const launchCell=plpTable.sites[0][0]
@@ -44,6 +44,7 @@ export function attachConvergence(t) {
   const z = t.court
   z.convergence ??= {
     spikes: makeBank(groups.middle.length),
+    reserve: relayReserve(),
     plp: plpState(),
     membrane: vec('middle'),
     u: vec('middle'),
@@ -108,7 +109,7 @@ export function converge(a, cut, ids) {
     plpInput(d.plp,k,x,sign)
   }
   integratePair(a,d,cut,ids)
-  relayInput(v,u,cut,ids)
+  relayInput(v,u,cut,ids,d.reserve)
   for (let i = 0; i < v.length; i++) {
     const cell = catalog.middle[i]
     const off = cut.courtRelays || ids?.has(cell[0]) || cut[cell[1]]
@@ -121,6 +122,7 @@ export function converge(a, cut, ids) {
       v[i] = off ? 0 : filterReleases(d.spikes, i, v[i], 0.035, rate)
     }
   }
+  if(!cut.gradedIntermediates)recordRelayRelease(d.reserve,d.spikes,cut)
   for (const k of target) {
     const dest = d.output[k].fill(0)
     if (cut['courtTo_' + k]) continue

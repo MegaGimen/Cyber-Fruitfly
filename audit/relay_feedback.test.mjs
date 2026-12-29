@@ -60,3 +60,46 @@ test('Zero activity, group and cell lesions, and exact reconnection',()=>{
   relayInput(x,off)
   assert.deepEqual(y,off)
 })
+
+import {relayReserve,recordRelayRelease} from '../thirst_circuit/relay_feedback.mjs'
+import {makeBank,filterReleases} from '../thirst_circuit/release_bank.mjs'
+import {fastChannel,slowChannel} from '../thirst_circuit/oral_ach.mjs'
+import param from '../thirst_circuit/engagement.json' with {type:'json'}
+test('Use the event time, preserve the first release and consume only cholinergic terminal resources',()=>{
+  const ix=db.transmitters.findIndex((nt,i)=>nt===1&&from[i+1]>from[i])
+  const inh=db.transmitters.findIndex((nt,i)=>nt===2&&from[i+1]>from[i])
+  assert.equal(db.transmitters.filter(x=>x===1).length,531)
+  const bank=makeBank(n),z=relayReserve()
+  bank.count[ix]=bank.count[inh]=1
+  bank.time[ix*5]=bank.time[inh*5]=27
+  const rate=filterReleases(bank,ix,0,.035,param.reference.referenceHz)
+  recordRelayRelease(z,bank)
+  assert.equal(z.filtered[ix],rate)
+  assert.ok(Math.abs(z.fast[ix]-(1-fastChannel.r*Math.exp(-.0073/fastChannel.refill)))<1e-14)
+  assert.ok(Math.abs(z.slow[ix]-(1-slowChannel.r*Math.exp(-.0073/slowChannel.refill)))<1e-14)
+  assert.equal(z.fast[inh],1)
+  assert.equal(z.slow[inh],1)
+  recordRelayRelease(z,bank)
+  assert.ok(z.filtered[ix]<filterReleases(bank,ix,rate,.035,param.reference.referenceHz))
+  const old=z.fast[ix]
+  bank.count.fill(0)
+  for(let j=0;j<150;j++)recordRelayRelease(z,bank)
+  assert.ok(z.fast[ix]>old)
+  assert.ok(Math.abs((1-z.fast[ix])-(1-old)*Math.exp(-1.5/fastChannel.refill))<1e-14)
+})
+test('Both replay controls preserve noncholinergic signs and the intact spike vector',()=>{
+  const x=vec().fill(.5),z=relayReserve(), intact=vec(), prior=vec(), depressed=vec()
+  relayInput(x,prior)
+  relayInput(x,intact,{noRelayDepletion:true},null,z)
+  assert.deepEqual(intact,prior)
+  relayInput(x,depressed,{},null,z)
+  const pure=x.map((u,i)=>db.transmitters[i]===1?0:u)
+  const shadow=vec()
+  relayInput(pure,shadow)
+  assert.deepEqual(depressed,shadow)
+  assert.ok(x.every(v=>v===.5))
+  const fast=vec(),check=vec()
+  relayInput(x,fast,{relayFastOnly:true})
+  relayInput(x.map((u,i)=>[1,2,3].includes(db.transmitters[i])?u:0),check)
+  assert.deepEqual(fast,check)
+})
