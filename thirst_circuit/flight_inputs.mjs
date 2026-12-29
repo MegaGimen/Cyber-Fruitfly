@@ -1,6 +1,7 @@
 // The reference motor/flight.mjs is sealed by survival3. Keep its upstream
 // transduction byte-equivalent modulo indentation (checked in the unit test).
 // The local variant changes only recruitment at the final thoracic convergence.
+import {ttmCurrent} from './ttm_inputs.mjs'
 import {localLoom} from '../motor/retina.mjs'
 import {vector, project as P, clip, types, side, gain, mean, settle, positive} from '../motor/connect.mjs'
 import {bodyMask, maskTTM, gfcPool, collectRaise} from './takeoff.mjs'
@@ -151,6 +152,7 @@ export function flightInputs(a, s, legs, cut) {
   P['long>jump'](this.long, buf.jump, 1 / 48)
   if (!cut.gfcTTM) P['gfc>jump'](this.gfc, buf.jump, 1 / 86)
   if (this.terminal?.shared) for (let i = 0; i < 2; i++) buf.jump[i] += this.terminal.current[i]
+  ttmCurrent(a,buf.jump,cut)
   for (let i = 0; i < 2; i++) {
     const depolarization = buf.jump[i] + (cut.fastGap ? 0 : 1.8 * this.gf[i])
     this.jump[i] = cut.TTMn || cut.flight || maskTTM(i, ids) ? 0 : relu(13 * (depolarization - 0.34))
