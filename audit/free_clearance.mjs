@@ -38,7 +38,8 @@ const cfg = diskLab({
 if (view === 'female') cfg.flies[0].sex = 'F'
 if (view === 'open') cfg.disks = []
 cfg.limits = { x: 52, y: 32, z: height }
-const w = new CandidateRoom(cfg, { cut }),
+const acute=process.argv.includes("--acute")
+const w = new CandidateRoom(cfg, { cut:acute?{}:cut }),
   a = w.flies[0],
   m = a.mech,
   t = a.thorax,
@@ -55,6 +56,7 @@ const d = {
   view,
   initial: cfg,
   ticks,
+  acuteAt:acute?2000:null,
   cut,
   rise,
   scope:
@@ -92,6 +94,7 @@ const tick = (k, v) => {
 for (let j = 0; j < ticks; j++) {
   const prevHits = m.hits,
     prevRoof = t.ceilingHits
+  if(acute&&w.ms===2000)Object.assign(w.cut,cut)
   w.step()
   assert.ok(a.alive && a.z >= 0 && a.z <= height + 1e-8)
   const grounded = !!a.physical.support,
