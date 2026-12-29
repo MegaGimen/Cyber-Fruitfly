@@ -1,6 +1,7 @@
 // The reference motor/flight.mjs is sealed by survival3. Keep its upstream
 // transduction byte-equivalent modulo indentation (checked in the unit test).
 // The local variant changes only recruitment at the final thoracic convergence.
+import {sampleCollaterals, collateralCurrent, blockedIntermediate} from './psi_inputs.mjs'
 import {ttmCurrent} from './ttm_inputs.mjs'
 import {localLoom} from '../motor/retina.mjs'
 import {vector, project as P, clip, types, side, gain, mean, settle, positive} from '../motor/connect.mjs'
@@ -143,11 +144,14 @@ export function flightInputs(a, s, legs, cut) {
   P['long>gfc'](this.long, buf.gfc, 1 / 90)
   const ids = bodyMask(cut)
   gfcPool(a, this, legs, cut, ids)
-  for (let i = 0; i < 2; i++)
-    this.psi[i] = cut.PSI ? 0 : relu(buf.psi[i] + (cut.fastGap ? 0 : 1.6 * this.gf[1 - side.psi[i]]))
+  const aff = sampleCollaterals(a, this, legs, cut, ids)
+  for (let i = 0; i < 2; i++) {
+    const chemical = collateralCurrent(aff, i, buf.psi[i])
+    this.psi[i] = blockedIntermediate(i,cut,ids) ? 0 : relu(chemical + (cut.fastGap ? 0 : 1.6 * this.gf[1 - side.psi[i]]))
+  }
   P['gf>raise'](this.gf, buf.raise.fill(0), 1 / 65)
   P['long>raise'](this.long, buf.raise, 1 / 320)
-  collectRaise(a, this, buf, cut, gain.raise)
+  collectRaise(a, this, buf, cut, gain.raise, ids)
   P['gf>jump'](this.gf, buf.jump.fill(0), 1 / 105)
   P['long>jump'](this.long, buf.jump, 1 / 48)
   if (!cut.gfcTTM) P['gfc>jump'](this.gfc, buf.jump, 1 / 86)

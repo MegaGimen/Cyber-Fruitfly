@@ -1,3 +1,4 @@
+import { collateralState } from './psi_inputs.mjs'
 import { takeoffState } from './takeoff.mjs'
 import { liftPool, musclePool } from './elevator.mjs'
 import { includeInputLoad, feedbackState, feedbackStep, addFeedback } from './flight_feedback.mjs'
@@ -237,6 +238,7 @@ export function bindWingPower(a) {
     efferentSteps: 0,
   }
   t.wingPower.takeoff ??= takeoffState()
+  t.wingPower.collaterals ??= collateralState()
   f.recruit = recruit.bind(f, a)
   if (!previous.has(f)) previous.set(f, f.thoracic)
   f.thoracic = musclePool.bind(f, a, norm.ifm)

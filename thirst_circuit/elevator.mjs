@@ -1,6 +1,7 @@
 // One AN19B001 population for loom, contact, initiation and wing motion.
 // The lower thoracic, TTM and hinge dynamics follow motor/initiation and
 // motor/flight in the archived model. All coordinates here are per cell.
+import { collateralCurrent } from './psi_inputs.mjs'
 import init from '../motor/initiation.json' with { type: 'json' }
 import jump from '../motor/jump-map.json' with { type: 'json' }
 import { projectors } from '../motor/subgraph.mjs'
@@ -45,7 +46,8 @@ export function liftPool(a, b, s, cut, ids) {
       cut.flight ||
       ids?.has(cells[groups.upper[i]][0]) ||
       (caudal[i] ? cut.caudal : cut.rostral)
-    const x = buf.upper[i] + f.buf.raise[slot] + (cut.feedbackToUpper ? 0 : q.u.raise[slot])
+    const base = buf.upper[i] + f.buf.raise[slot] + (cut.feedbackToUpper ? 0 : q.u.raise[slot])
+    const x = q.takeoff.legacy ? base : collateralCurrent(q.collaterals, slot+2, base)
     const rate = positive(tanh((caudal[i] ? 1.35 : 1) * x - (caudal[i] ? this.caudalGain : 0.11)))
     upper[i] = silent ? 0 : upper[i] + (caudal[i] ? 0.31 : 0.56) * (rate - upper[i])
     f.raise[slot] = upper[i]

@@ -1,5 +1,6 @@
 // Candidate-specific thoracic convergence (Cheong et al., Figs 19–20).
 // Do not put a second premotor network downstream of the TTMn spikes.
+import { collateralCurrent, blockedIntermediate } from './psi_inputs.mjs'
 import { localInhibition, jointCurrent } from './ttm_inputs.mjs'
 import jump from '../motor/jump-map.json' with { type: 'json' }
 import thorax from '../motor/projections.json' with { type: 'json' }
@@ -97,12 +98,17 @@ export function gfcPool(a, f, legs, cut, ids) {
 }
 // AN19B001 is integrated by liftPool after the network has sampled the
 // remaining afferents. The 8 non-overlapping units retain their time course.
-export function collectRaise(a, f, buf, cut, gain) {
+export function collectRaise(a, f, buf, cut, gain, ids) {
   for (let i = 0; i < f.raise.length; i++) {
     const j = raise.indexOf(i)
     if (j >= 0) f.raise[i] = a.brain.environment.flight.upper[upper[j]]
     else {
-      const x = buf.raise[i] * (cut.raise ? 0 : 1) * gain[i]
+      const u = collateralCurrent(a.thirstCandidate.wingPower.collaterals, i + 2, buf.raise[i])
+      if (blockedIntermediate(i + 2, cut, ids)) {
+        f.raise[i] = 0
+        continue
+      }
+      const x = u * (cut.raise ? 0 : 1) * gain[i]
       f.raise[i] += 0.62 * ((x > 0 ? Math.tanh(x) : 0) - f.raise[i])
     }
   }
