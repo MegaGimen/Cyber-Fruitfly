@@ -1,3 +1,4 @@
+import {excludeContact,maskContactIN,maskMoon} from './leg_contact.mjs'
 import { gateWing } from './wing_inhibition.mjs'
 import {senseWings} from './wing_afferents.mjs'
 // The reference motor/flight.mjs is sealed by survival3. The source test
@@ -15,6 +16,7 @@ const {tanh, exp, max} = Math
 const relu = (x) => max(0, tanh(x))
 
 export function flightInputs(a, s, legs, cut) {
+  const ids = bodyMask(cut)
   const { contact, previous, buf, loom, flow } = this
   this.transient ??= 0
   if (s.native) {
@@ -38,11 +40,15 @@ export function flightInputs(a, s, legs, cut) {
   }
   this.tactile = total / 6
   P['contact>contactIN'](contact, buf.contactIN.fill(0), 1 / 170)
+  excludeContact(this,'contactIN',ids,1/170)
   settle(this.contactIN, buf.contactIN, 0.64)
+  maskContactIN(this,cut,ids)
   P['contact>moon'](contact, buf.moon.fill(0), 1 / 390)
+  excludeContact(this,'moon',ids,1/390)
   P['contactIN>moon'](this.contactIN, buf.moon, 1 / 500)
   settle(this.moon, buf.moon, 0.6)
   if (cut.moon) this.moon.fill(0)
+  maskMoon(this,cut,ids)
   if (s.native) {
     // The ascending cells integrate contacts from multiple legs. Their
     // influence on thorax damping and the persistence below are inferred.
@@ -156,7 +162,6 @@ export function flightInputs(a, s, legs, cut) {
   P['gf>psi'](this.gf, buf.psi.fill(0), 1 / 16)
   P['gf>gfc'](this.gf, buf.gfc.fill(0), 1 / 27)
   P['long>gfc'](this.long, buf.gfc, 1 / 90)
-  const ids = bodyMask(cut)
   senseWings(a.thirstCandidate.wingPower.wingTerminals,this,cut,ids)
   gateWing(a,this,legs,cut,ids)
   gfcPool(a, this, legs, cut, ids)
