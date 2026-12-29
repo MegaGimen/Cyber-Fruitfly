@@ -51,3 +51,13 @@ node audit/per_compare.mjs /tmp/per-12.json 12
 旧口器回路的 16134、16892、17495、32092 同时存在于中心 MN7 和刚毛驱动的 spread 数组。后者是直接投射的和，不能同时作为单独的运动命令发给泵。后续让全部 211 个 BM_Taste 到 MN7 的接触仅在对应的运动细胞膜汇合一次。按原侧别保持输入差异，不复制另一侧。核验机械感觉、位置和张口。保持 MN8 的 5 个直接接触和已登记图 6 的输入。CNS 对 MN7 与 MN8 的肌肉分派仍不确定，须分别断开。
 
 保留原来直接感觉增益的对照。MN9 仍控制近端姿态，MN4a/b 独立控制中间关节，MN6 按已有[实验视频与唇角标定](../results/unified/bristle/README.md)伸出唇瓣，MN7 参与外展。过往的 [Zhou 等](https://pmc.ncbi.nlm.nih.gov/articles/PMC6531006/)刚毛刺激和 [McKellar 等](https://elifesciences.org/articles/54978)图 9 支持区分伸出与外展。不能给任意动作赋目标。独立比较离体效应、真实双侧活动、解剖断路、干燥运动、撤刺激、水池、糖滴和自然生活。
+
+## 9053a34 的同体口器与测量时间
+
+[上一个模型](../results/audit/phase15bp_depprior.json)恢复到 c938580 的逐帧传入、神经、运动和末帧读数。[新一轮](../results/audit/phase15bp_depFree.json)与[全复接](../results/audit/phase15bp_deprejoin.json)也分别一致。四颗 MN7 的刚毛电流加入该细胞本身，四个 spread 位置只读取同一活动。MN8 保留对共同密封的贡献。两侧不强求对称。外周的口器毛输入仍按触碰信号近似，未宣称测得各毛实际的位移。唇伸出与外展在模型中独立。先前取得的约 24.17° 为视频与几何联合估计的行程，不是活动量到角度的直接实测曲线。
+
+[切断 MN9](../results/audit/phase15bp_depMN9.json)或[共同切断 MN4a、MN4b](../results/audit/phase15bp_depMN4.json)均无唇触。[切断 MN7](../results/audit/phase15bp_depMN7.json)仍有唇触而摄入为零，按名称与按 bodyId 切断结果一致。[切 MN6](../results/audit/phase15bp_depMN6.json)有 7.184 nL，[切 MN8](../results/audit/phase15bp_depMN8.json)有 12.068 nL。完整组 12.447 nL，[只断刚毛到 MN7](../results/audit/phase15bp_depselective.json)为 1.838 nL，[再包括其他刚毛输出](../results/audit/phase15bp_depbristle.json)为 0.397 nL。各臂 5 秒。小滴 10 秒 12.5608 nL。[打包页 10 秒水池](../results/audit/phase15bp_worker.json)也只有 12.4468 nL。
+
+[最初的对位测试](../results/audit/phase15bp_before_timing.txt)将泵送前的几何与泵送后画面作了直接比较，首次差约 1.39 微米。随后独立重建阀门采样时、液压积分结束和下一步起始三个时刻，核对位姿、吞咽及口内充液量，精度仍是 1e-11 mm。[四个新测试和其余单元试验](../results/audit/phase15bp_unit.txt)共 125 项通过。[完整断路](../results/audit/phase15bp_lesion.json)清除额外的神经和触觉投射，同时检验 MN6、MN7 无剩余活动。
+
+[正常生活 180 秒](../results/audit/survival-phase15/bp-180s/run.json)从糖盘取走 798.865 nL，其中留在口中约 0.985 nL，吞入约 797.880 nL。水分中出现约 4.34 nL 超量。模型仍被动受容量限制。没有纯水、没有飞行。更完整的口器运动不能替代饱足反馈。
