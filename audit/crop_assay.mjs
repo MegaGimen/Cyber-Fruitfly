@@ -27,6 +27,13 @@ const fixture = condition.startsWith('fixed')
 const cfg = prepare(fixture ? (condition === 'fixedWater' ? 'dropSip' : 'dropHalf') : condition)
 if (fixture) {
   cfg.flies[0].sex = 'F'
+  // External fixture distance only. Default retains the original
+  // unreachable 3 mm control. Never move a drop during the trial.
+  if(process.argv[8]!==undefined){
+    const mm=Number(process.argv[8])
+    assert.ok(mm>0&&Number.isFinite(mm))
+    cfg.flies[0].x=-mm
+  }
   if (condition === 'fixed100') cfg.food[0].molarity = 0.1
 }
 const w = new CandidateRoom(cfg, { cut }),
