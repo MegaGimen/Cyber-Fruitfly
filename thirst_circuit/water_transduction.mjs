@@ -1,3 +1,4 @@
+import {dryInterval,contactResponse} from './water_recovery.mjs'
 import {afterRecording,mode} from './water_tail.mjs'
 // Water drive, in units of 100 spikes/s like the leg receptors. The time
 // course is from L-type labellar recordings. The leg trace remains an
@@ -38,7 +39,8 @@ export function waterSlots(){
 function terminal(q,j,input,dt,cut){
   const age=q.waterExposure
   if(!input) {
-    // Immediate recovery is the old dew preparation's contact convention.
+    dryInterval(q,j,dt,cut)
+    // The short reference assay keeps the old instantaneous reset.
     // The alternative tests the existing sweet receptor recovery scale.
     age[j]=cut.wetSlowRecovery?age[j]*exp(-dt*Math.log(20)/120):0
     if(q.wetTotalMs)q.wetTotalMs[j]=cut.wetSlowRecovery?q.wetTotalMs[j]*exp(-dt*Math.log(20)/120):0
@@ -51,7 +53,8 @@ function terminal(q,j,input,dt,cut){
   // exposure. Disconnections and the short reference remain reversible.
   const center=(q.wetTotalMs?.[j]??age[j])+width/2
   const key=q.wetTotalMs&&center>fullDuration?mode(cut):'hold'
-  const rate=input*(key==='hold'?waterProfile(age[j]+width/2,cut):afterRecording(center,key))
+  const measured=(key==='hold'?waterProfile(age[j]+width/2,cut):afterRecording(center,key))
+  const rate=input*contactResponse(q,j,measured,center,cut)
   if(q.wetTotalMs)q.wetTotalMs[j]+=width
   age[j]=min(fullDuration,age[j]+width)
   q.waterTerminals[j]=rate

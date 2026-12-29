@@ -1,3 +1,4 @@
+import {recurrentWater} from './water_recovery.mjs'
 import {enableTail} from './water_tail.mjs'
 import { windCore } from './wind_collaterals.mjs'
 import {cropState,senseCrop,ipcInflation,oldStretch} from './crop_pressure.mjs'
@@ -561,6 +562,7 @@ export class UnifiedLocalCircuit {
     this.adaptHumSlow = [NaN, NaN]  // slow AL/VP5 glomerular habituation (tau = 25 s)
     this.gustation = tasteState()
     enableTail(this.gustation)
+    recurrentWater(this.gustation)
     this.oralReturns = newReturnSignals(this.g.n)
     this.restraintInput = new Float64Array(this.g.n)
     this.restraintSensory = new Float64Array(this.g.n)

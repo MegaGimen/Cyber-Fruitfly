@@ -1,0 +1,11 @@
+{
+  "source": "https://doi.org/10.1093/chemse/bjp019",
+  "table": 1,
+  "organ": "foreleg sensillum 5b W-cell",
+  "stimulus": "1 mM KCl",
+  "windowSeconds": 1,
+  "controlHz": [26,29,23,26,24],
+  "n": [23,8,22,7,8],
+  "protocolSeparationS": 60,
+  "limits": "Control means pooled by column count. The protocol discarded sensilla firing less than 10 Hz. The separation is a minimum protocol interval, not a measured recovery time."
+}
