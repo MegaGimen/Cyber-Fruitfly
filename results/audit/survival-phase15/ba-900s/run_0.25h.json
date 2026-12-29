@@ -1,0 +1,213 @@
+{
+  "gitHead": "62926d5",
+  "gitDirty": false,
+  "candidateSha256": "0db4f0ec404e35e1e8951ffd75578faaed72d59fc0505f1bd572eb4d01f02a30",
+  "checkpointSha256": "3936525aed324cc0d0cf107b853aaa7e7961015ac56eb9da5f34774b08638ed9",
+  "circuitSha256": "9c47ae4e99401ae032ee9a7273cda09a45cd5931700110db416707a5988de230",
+  "worldSha256": "dafe923ccc7518f1d0d0aa7393eb33aacba52e6e52b3ef56085e16930626e676",
+  "runtimeSha256": "0e1543ff6e98d2fddeb3cdfd0e886f508a7a272d6c4f6cfa5ad92bd9a9f6e7ff",
+  "timestamp": "2026-12-29T02:58:03.845Z",
+  "command": "node audit/survival_pilot.mjs --mode normal --hours 0.25 --milestones 0.01,0.02,0.05,0.1,0.15,0.167,0.25,0.5,0.75,1,3,6,12,15,24,36,48 --checkpoint-dir /home/research/NNN/phase15/test15ba/normal --checkpoint-interval-hours 0.05 --out /home/research/NNN/phase15/test15ba/normal/run.json",
+  "note": "Continuous Habitat + UnifiedLocalCircuit autonomous survival pilot with SHA-256 checkpoint/resume; does NOT overwrite frozen results/survival3/.",
+  "allAlive": true,
+  "nanFree": true,
+  "rows": [
+    {
+      "label": "matched",
+      "mode": "normal",
+      "tag": "c350a7fde8482c4f",
+      "compatTag": "c350a7fde8482c4f",
+      "checkpointDir": "/home/research/NNN/phase15/test15ba/normal/matched_normal_c350a7fde8482c4f",
+      "initEnergy": null,
+      "initWater": null,
+      "targetHours": 0.25,
+      "elapsedHours": 0.25,
+      "wallSeconds": 1384.78,
+      "secPerSimHour": 5539.12,
+      "est48hHoursWall": 73.85,
+      "alive": true,
+      "cause": null,
+      "nanFree": true,
+      "startWater": 0.7563,
+      "endWater": 1,
+      "startEnergy": 0.7142,
+      "endEnergy": 1,
+      "foodNL": 583.342,
+      "waterNL": 128.682,
+      "sips": 582,
+      "flights": 0,
+      "restFrac": 0,
+      "dayMs": 900000,
+      "nightMs": 0,
+      "dayNightTransitions": [],
+      "firedScheduledEvents": [
+        {
+          "index": 0,
+          "type": "dust",
+          "atSec": 600,
+          "firedMs": 600000
+        }
+      ],
+      "checkpointsSaved": 8,
+      "restores": [],
+      "maxError": 2.944489096989855e-11,
+      "solitary": {
+        "fromMs": 0,
+        "ticks": 90000,
+        "firstSpikeMs": null,
+        "firstLipDriveMs": null,
+        "firstOverlapMs": null,
+        "firstFoodMs": 36140,
+        "firstWaterMs": 1750,
+        "total": [
+          0,
+          0
+        ],
+        "spikeTicks": 0,
+        "labellarTicks": 0,
+        "episodes": 0,
+        "prevActive": false,
+        "peakLabellar": 0,
+        "peakCurl": 0,
+        "peakAN": 0.000614619895811374,
+        "peakAscending": 1.04911357729018,
+        "peerTouchTicks": 0,
+        "firstRecruitment": null,
+        "firstOverlap": null,
+        "sourceNL": [
+          583.3419659389858,
+          128.6824966913326
+        ],
+        "sourceWithDriveNL": [
+          0,
+          0
+        ],
+        "swallowedWithDriveNL": [
+          0,
+          0
+        ],
+        "peakOverflow": 378.3890134105068,
+        "contactMismatch": 0
+      },
+      "foodMeals": [
+        {
+          "start": 36.14,
+          "nL": 94.15228387544144,
+          "last": 50.85
+        },
+        {
+          "start": 187.64,
+          "nL": 57.31807374174582,
+          "last": 196.02
+        },
+        {
+          "start": 313.05,
+          "nL": 144.2684408062466,
+          "last": 384.36
+        },
+        {
+          "start": 502.45,
+          "nL": 34.26120157656413,
+          "last": 509.23
+        },
+        {
+          "start": 587.41,
+          "nL": 146.60120384573457,
+          "last": 613.02
+        },
+        {
+          "start": 819.25,
+          "nL": 106.74076209325608,
+          "last": 836.11
+        }
+      ],
+      "waterMeals": [
+        {
+          "start": 1.75,
+          "nL": 128.68249669131706,
+          "last": 28.43
+        }
+      ],
+      "samples": [
+        {
+          "min": 5,
+          "hours": 0.083,
+          "light": 1,
+          "alive": true,
+          "water": 1,
+          "energy": 0.8618,
+          "foodNL": 151.47,
+          "waterNL": 128.682,
+          "sips": 223,
+          "flights": 0,
+          "eventsFired": 0,
+          "nearWaterTicks": 3715,
+          "nearFoodTicks": 4591,
+          "footWaterTicks": 2539,
+          "footSweetTicks": 4057,
+          "lipTouchTicks": 3953,
+          "waterIntakeDeltaNL": 128.682,
+          "foodIntakeDeltaNL": 151.47,
+          "waterDelta": 0.2437,
+          "energyDelta": 0.1475,
+          "airTicks": 0,
+          "flightDelta": 0,
+          "wakeMean": 1,
+          "er5Mean": 0.1299
+        },
+        {
+          "min": 10,
+          "hours": 0.167,
+          "light": 1,
+          "alive": true,
+          "water": 1,
+          "energy": 1,
+          "foodNL": 413.281,
+          "waterNL": 128.682,
+          "sips": 442,
+          "flights": 0,
+          "eventsFired": 1,
+          "nearWaterTicks": 1140,
+          "nearFoodTicks": 5724,
+          "footWaterTicks": 291,
+          "footSweetTicks": 5306,
+          "lipTouchTicks": 4194,
+          "waterIntakeDeltaNL": 0,
+          "foodIntakeDeltaNL": 261.81,
+          "waterDelta": 0,
+          "energyDelta": 0.1382,
+          "airTicks": 0,
+          "flightDelta": 0,
+          "wakeMean": 1,
+          "er5Mean": 0.1373
+        },
+        {
+          "min": 15,
+          "hours": 0.25,
+          "light": 1,
+          "alive": true,
+          "water": 1,
+          "energy": 1,
+          "foodNL": 583.342,
+          "waterNL": 128.682,
+          "sips": 582,
+          "flights": 0,
+          "eventsFired": 1,
+          "nearWaterTicks": 715,
+          "nearFoodTicks": 4475,
+          "footWaterTicks": 91,
+          "footSweetTicks": 3931,
+          "lipTouchTicks": 2708,
+          "waterIntakeDeltaNL": 0,
+          "foodIntakeDeltaNL": 170.061,
+          "waterDelta": 0,
+          "energyDelta": 0,
+          "airTicks": 0,
+          "flightDelta": 0,
+          "wakeMean": 1,
+          "er5Mean": 0.1445
+        }
+      ]
+    }
+  ]
+}
