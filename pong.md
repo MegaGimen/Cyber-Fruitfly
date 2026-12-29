@@ -1,3 +1,11 @@
+# 15BH 接手点 · 上海时间 2026-12-29 约 12 时 24 分
+
+阅读本段、ping 顶部、[嗉囊与水味](audit/ENTERIC_FEEDBACK.md)及[前肠预定对照](audit/FOREGUT.md)，继续下文的五项验收。维持真实局部连接与具身生理，不跟全脑较劲。按真实数据与失败改模型。观察室 8867 及 Pages local.html 当前是 eaa1bb2，保留默认首页和 8866。
+
+1. P=/home/research/NNN/phase15。研究冻结版 BF 09ed7e2、BG 83e45c4、BH ab68251。当前目录为项目根目录。手动 python "$P/work/snapshot.py" bd bg bh 可核对运行与保留当前里程碑。BD 目标 1 小时、BF 已完成 900 秒、BG/BH 各以 15 分钟为目标。36 秒的 BH 仅存摘要，72 秒及 180 秒保留完整状态。BH 另有 tmux cf15bh_pair 的自由双蝇 shallowAdult、shallow 各 6000 步及 orchard 1400 步，结果在 P/test15bh/{confinedMature,confined,orchard}.json。P/work/save_audit.py 可按具体标签核对复制。先看进度与状态再动，内存与存储紧张。
+2. [实测](audit/foregut_reference.json)来自 P/papers/Cui，与 ../flight-study/papers/gut.html 的正式论文及补表 1 对照。不要用预印本前肠糖感器持续时间差异直接编造信号。图 4h 的差异是在 CEM。优先修复旧 q.crop 还能存 374 nL 而 fluid.gut 已仅有 257 nL 的水体矛盾。候选可在独有的 CalorimetryRoom.exchangeHeat 周围暂时隔离嗉囊，保留原热力学并将有效吸收仅交给中肠。原 0.17 + 0.83*duct 的通量分配是假设，必须做独立对照。注意原始 139 秒、95%/300 秒和 374 nL 的不同含义。保持旧基准文件完整。还要检查当前吞入量分到 CEM 驱动嗉囊、直接通道及物质守恒的实效。
+3. 复现指令见所列两文。P/work/nextRelease.sh bh bi 只在冻结代码提交后使用。新版本的生活和双亲对照必须重跑，保留失败，不能跨版拼接。未核实自由复飞、同版自然谱系和长测前不要宣布完成。阶段结果追加到 ping、验收、交付、研究依据与生存清单，分别提交代码、原始证据和文档。
+
 # 15BE 续接点 · 上海时间 2026-12-29 约 11 时 34 分
 
 先读 ping.md 顶部、本文件的「1.0 的五项验收终点」及 audit/FLIGHT_HISTORY.md、TAKEOFF_POOL.md、WIND_FLIGHT.md、LANDING_GROUPS.md。只做局部神经机制和有依据的具身模型，禁止全脑模拟、手写动作、为成功而调阈值或用旧版行为拼接验收。继续实做并保留失败。重要阶段更新 ping、pong、essay、SURVIVAL、ACCEPTANCE、DELIVERY。只提交自己的明确路径，推送 origin/main。用户的 tools/observation_check.mjs、senses、optic-preview、swap 和原有未跟踪结果不要动。

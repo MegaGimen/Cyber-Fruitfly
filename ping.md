@@ -1,3 +1,13 @@
+# 15BF–BH · 水滴接触停止后不再立即恢复到首触强度
+
+ab68251 的果蝇在自由小滴中吞水 9.91 nL。在躯干受限但足、唇、神经和咽泵都可活动的 35 秒对照中，吞水在 1.88 秒停止。换回原受器时程后，最后一次吞入在 34.87 秒。[全部对照](audit/ENTERIC_FEEDBACK.md)。这项结果说明足端重复刺激会影响摄入，仍未证明体内水量能够决定停止和再饮。
+
+- 神经自主性部分通过。09ed7e2 中取消嗉囊直接压低味觉与饥饿的两处公式，张力输入抵达 16 个已登记 IPC。急性饱食效应未通过。83e45c4 外推实测水感器的两秒后反应，ab68251 增加独立恢复。前足至唇瓣候选输入尚无直接解剖鉴定。
+- 连续生活未通过。[09ed7e2 的 15 分钟](results/audit/survival-phase15/bf-900s/run.json)纯水达 2599.52 nL，胃肠库存相互矛盾。[ab68251 前三分钟](results/audit/survival-phase15/bh-180s/run_0.05h.json)两段食物共 178.72 nL，纯水、飞行均为零。没有以单一轨迹替代多日验收。
+- 同版繁殖未通过。正在检查浅室中成熟及普通初态的实际接触，不以伸翅、靠近或雌雄同处代替交配。
+- 观察室沿用已核对的 eaa1bb2。[线上](https://megagimen.github.io/Cyber-Fruitfly/local.html?scene=landLight&v=dc2ac7b)和[本机 8867](http://127.0.0.1:8867/local.html?scene=landLight&v=dc2ac7b)可用。未把研究版发布到这些入口。
+- 复现部分通过。[93 项测试](results/audit/phase15bh_unit.txt)和[重启](results/audit/phase15bh_resume.json)通过。独立核对了[真实 20 只果蝇的记录](audit/FOREGUT.md)，区分了早期预印本与正式版。目前先修身体分区和胃肠反馈，继续飞行、求偶。五项终点均仍按原要求验收。
+
 # 15BE · 新观察室可用，着陆复飞和长时摄入未解决
 
 [线上亮盘](https://megagimen.github.io/Cyber-Fruitfly/local.html?scene=landLight&v=dc2ac7b)与[本机](http://127.0.0.1:8867/local.html?scene=landLight&v=dc2ac7b)已经同版，运行代码 eaa1bb2，页面 dc2ac7b，默认首页和 8866 仍保留原版。63 个场景共用一套模型。第 1.44 秒看右边「起跳与着陆」前足位置和 LPLC4 脉冲，亮盘为 1.033 mm 和 4 个脉冲，[暗盘](https://megagimen.github.io/Cyber-Fruitfly/local.html?scene=landShade&v=dc2ac7b)及[亮盘远停](https://megagimen.github.io/Cyber-Fruitfly/local.html?scene=landStop&v=dc2ac7b)约 0.949 mm 和零。不能把小信号误读成额外放电。

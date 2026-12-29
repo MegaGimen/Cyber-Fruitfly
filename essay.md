@@ -1,3 +1,11 @@
+## 15BF–BH · 感觉适应和嗉囊的三种证据
+
+[Wang 等](https://pmc.ncbi.nlm.nih.gov/articles/PMC8386590/)的 374 nL 反映特定条件的突变体餐量。人工扩张的活动读数对应另一项实验。09ed7e2 撤下按 374 nL 的 36% 调节味觉和饥饿的捷径。感受器联系 16 颗 IPC，在[本标本](thirst_circuit/crop_receivers.json)中递质未知，不添加假定抑制箭头。机械感受引发的胰岛素变化不足以重现停止摄入。
+
+[Lau 等](https://doi.org/10.1038/s41598-017-16849-6)记录水味的时间变化。[前足 W 细胞](https://doi.org/10.1093/chemse/bjp019)在处理前各组第一秒加权平均 25.15 Hz。两秒以后反应、实际干燥恢复和足端响应时程仍有不确定性。[实验记录](audit/ENTERIC_FEEDBACK.md)分别列出实测值、受器外推、旧模型和不能摄入的对照。
+
+[Cui 等正式版](https://www.nature.com/articles/s41586-026-11315-8)和早期研究在前肠 Gr43a 反应时长的结论上有差别。正式版中嗉囊运动细胞 CEM 的抑制时长随糖浓度变化。对[原始示例的重算](audit/FOREGUT.md)在五只动物实际光轨迹的结束前后观察到入口的食物信号上升。这不能转换成固定的嗉囊流量系数。
+
 ## 着陆下行与触角气流 · 15AZ–BE
 
 [WISL 感觉实验](https://doi.org/10.1038/nature07843)区分风与声音。采用已存在的 335 个 JO-C/E、99 个中继和触角运动神经元，按 MaleCNS 合并其中 11 个与翼肌、温度通路重叠的细胞。[系留风脉冲](https://pmc.ncbi.nlm.nih.gov/articles/PMC5555410/)的 500 ms 时窗下，[模型](audit/WIND_FLIGHT.md)能从触角影响中枢，不能可靠引起翼肌发放。
