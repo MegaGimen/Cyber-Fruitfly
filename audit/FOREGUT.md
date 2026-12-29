@@ -76,3 +76,19 @@ node audit/duct_assay.mjs "$treeE43c4c8" "$out/prior.json" held 15 1000 priorPha
 node audit/duct_assay.mjs "$treeE43c4c8" "$out/merged.json" held 15 1000
 node audit/duct_assay.mjs "$treeE43c4c8" "$out/overlap.json" held 15 1000 phShared
 ```
+
+## 180 秒是否真正离开过
+
+[同初态、同版的连续重放](../results/audit/phase15bj_returns.json)逐项核对盘面、12 个足节、两个唇瓣、实际阀口及盘液减少量，首次和末次吞咽、两段的全部食物量与原结果一致。用身体中心超过盘边 5 mm 的足端碰撞搜索边界、且没有脚和唇接触来认定彻底离开。只有随后再次用嘴取液才算返回。全程未增加神经输入，时间点以 10 ms 身体时钟计。
+
+|到访|首次足触 s|首次唇触并取液 s|最后取液 s|本次离开 s|盘面减少 nL|
+|---|---:|---:|---:|---:|---:|
+|首次|12.74|12.88|33.27|35.27|131.723|
+|第一次返回|121.99|122.46|130.84|132.43|56.099|
+|第二次返回|178.83|179.38|180.00|观察结束|4.412|
+
+两次外出分别最远离开盘边 46.02 与 24.82 mm。程序按 60 秒吞咽空档合并记录，所以显示两餐，而物理上有三次取液到访。另一糖盘没有接触，纯水盘上的足段累计接触 2.80 秒，唇触为零。不能用这次行为区分位置记忆、再寻味或偶然相遇。最后一帧嘴里还有 1.179 nL。复验命令如下。
+
+```bash
+node audit/revisit.mjs "$treeE43c4c8" "$out/contacts.json" results/audit/survival-phase15/bj-180s
+```

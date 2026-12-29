@@ -1,0 +1,47 @@
+Opt-in visual projections 5357463c66b34287abfcf8eae6799609e2e9251631cd53ea7521e79ceb2c36a2 AVX-512F
+✔ Complete direct inputs, no duplicate pair across active and anatomical comparison branches (6.690254ms)
+✔ Acutely raising OA has no effect on DNp10. Central drive has the complementary effect at fixed visual input. (1.066299ms)
+✔ One depleted input removes precisely its measured share from the appropriate DN, without renormalization (1.961754ms)
+✖ Visual projections alone are modulated, independent of recorded stroke or unrelated muscle and tactile inputs (11.63069ms)
+✔ A live flying preparation resumes its pre-movement feedback and landing leg commands exactly (2410.324616ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4133.615689
+
+✖ failing tests:
+
+test at audit/landing_state.test.mjs:90:1
+✖ Visual projections alone are modulated, independent of recorded stroke or unrelated muscle and tactile inputs (11.63069ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    [
+  +   -0.06952909023302374,
+  +   -0.16558428721672375,
+  +   -0.08024807262972483,
+  +   0.06064665048049679
+  -   -0.06950702803610613,
+  -   -0.16555549430384633,
+  -   -0.0801281681367465,
+  -   0.06078721696554799
+    ]
+
+      at TestContext.<anonymous> (file:///home/research/NNN/Cyber-Fruitfly/audit/landing_state.test.mjs:121:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Array],
+    expected: [Array],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
