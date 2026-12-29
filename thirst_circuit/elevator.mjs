@@ -1,3 +1,4 @@
+import {wingProjection} from './wing_afferents.mjs'
 // One AN19B001 population for loom, contact, initiation and wing motion.
 // The lower thoracic, TTM and hinge dynamics follow motor/initiation and
 // motor/flight in the archived model. All coordinates here are per cell.
@@ -36,6 +37,7 @@ export function liftPool(a, b, s, cut, ids) {
 
   const q = a.thirstCandidate.wingPower
   if (!cut.tdtWing && !cut.airFeedback) feedback(q.wingCS, buf.upper, 1 / 230)
+  if (!cut.tdtWing && !cut.airFeedback) wingProjection(q.wingTerminals,'upper',buf.upper,cut,1/230,null,null,destinations)
   // f.buf.raise is the unrectified GF/long projection. The four
   // overlapping entries of f.raise are filled only from this membrane.
   for (let i = 0; i < 4; i++) {
@@ -160,6 +162,7 @@ export function musclePool(a, scale, cut) {
   P['swerve>chin'](swerve, buf.chin, 1 / 32)
   P['haltere>chin'](this.haltere, buf.chin, 1 / 650)
   P['wingCS>chin'](wingCS, buf.chin, 1 / 820)
+  wingProjection(q.wingTerminals,'chin',buf.chin,cut,1/820)
   settle(this.chin, buf.chin, 0.8, cut.chin ? 0 : 1)
   const steering = buf.steerMN.fill(0)
   P['chin>steerMN'](this.chin, steering, 1 / 88)

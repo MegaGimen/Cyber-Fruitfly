@@ -1,3 +1,4 @@
+import {wingProjection} from './wing_afferents.mjs'
 // Input load is one anatomical count per target, independent of the
 // stimulated subset. No target is renormalised by removing an afferent.
 import data from './ttm_inputs.json' with { type: 'json' }
@@ -114,6 +115,8 @@ function sampleInterneurons(a, f, legs, b, cut, ids) {
     const part = k === 'wingCS' ? b.wing : k === 'bristles' ? b.bristles : k === 'gfc' ? b.fromGFC : null
     project(e, shared[k] ?? f[k], b.charge, b.conductance, cut, ids, part)
   }
+  if(!cut.airFeedback && !cut.wingCS && !cut.wingIN13)
+    wingProjection(m.wingTerminals,'in13',b.charge,cut,1,b.conductance,b.wing)
 }
 // A negative current contributes a positive conductance. The fast rate
 // relaxation is inherited from GFC2, not a measured IN13A022 time constant.

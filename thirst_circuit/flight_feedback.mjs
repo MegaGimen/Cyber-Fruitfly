@@ -1,3 +1,4 @@
+import { priorWingSet, addReceptorCounts, wingProjection } from './wing_afferents.mjs'
 // Mechanosensory projections are sampled on the same interval as the
 // existing wing currents. This module has no access to height, collisions,
 // a flight label or the time of a trial.
@@ -39,7 +40,6 @@ const rows = Object.entries(model.edges).map(([k, e]) => {
 })
 // All members of a new type share the same nominal input load, as do
 // their homologues in the previous wing network. No cut rescales a row.
-const population = new Map()
 const types = (key, j) => cells[groups[key][j]]
 const fore = model.fore
 const local = groups.local.map((_, j) => j)
@@ -47,20 +47,27 @@ const hidden = [
   ['local', local],
   ['vpre', fore],
 ]
-for (const [key, list] of hidden)
-  for (const j of list) {
-    const type = types(key, j)[1]
-    const p = population.get(type) ?? [0, 0]
-    p[0] += counts[key][j]
-    p[1]++
-    population.set(type, p)
-  }
-const scale = { local: vec('local'), vpre: vec('vpre') }
-for (const [key, list] of hidden)
-  for (const j of list) {
-    const [load, n] = population.get(types(key, j)[1])
-    scale[key][j] = max(1, load / n)
-  }
+function normalize(){
+  const population = new Map()
+  for (const [key, list] of hidden)
+    for (const j of list) {
+      const type = types(key, j)[1]
+      const p = population.get(type) ?? [0, 0]
+      p[0] += counts[key][j]
+      p[1]++
+      population.set(type, p)
+    }
+  const scale = { local: vec('local'), vpre: vec('vpre') }
+  for (const [key, list] of hidden)
+    for (const j of list) {
+      const [load, n] = population.get(types(key, j)[1])
+      scale[key][j] = max(1, load / n)
+    }
+  return scale
+}
+const oldScale=normalize()
+addReceptorCounts(counts,['local','vpre','wingsIN'])
+const fullScale=normalize()
 export function includeInputLoad(incoming) {
   for (const key of ['raise', 'relay', 'ifm']) {
     const v = incoming[key]
@@ -75,6 +82,7 @@ export function feedbackStep(t, f, flight, clean, cut, ids) {
     m = t.circuit.maintenance,
     extra = q.feedback
   const out = extra.u
+  const scale=priorWingSet(cut)?oldScale:fullScale
   for (const k of targets) out[k].fill(0)
   const src = {
     local: extra.cells,
@@ -101,6 +109,8 @@ export function feedbackStep(t, f, flight, clean, cut, ids) {
         continue
       forward(src[from] ?? f[from], out[to])
     }
+  if(!cut.landingConnections && !cut.airFeedback)
+    for(const key of ['local','vpre','wingsIN'])wingProjection(q.wingTerminals,key,out[key],cut)
   for (const [k, slots] of hidden) {
     const x = src[k]
     for (let h = 0; h < slots.length; h++) {

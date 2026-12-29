@@ -1,3 +1,4 @@
+import { senseWings, wingTerminals, priorWingSet, addReceptorCounts, wingProjection } from './wing_afferents.mjs'
 import { landingSignals } from './landing_state.mjs'
 import {landingState,relayInput} from './landing_ensemble.mjs'
 import { bindAirflow, unbindAirflow, publishAntenna, windCurrent, windPool } from './wind_collaterals.mjs'
@@ -50,17 +51,23 @@ for (const name of convergent) {
 }
 includeInputLoad(incoming)
 const metadata = Object.fromEntries(Object.entries(groups).map(([k, v]) => [k, v.map((i) => cells[i])]))
-const average = new Map()
-const counts = new Map()
-for (const key of targets)
-  for (const [i, entry] of metadata[key].entries()) {
-    const type = entry[1]
-    average.set(type, (average.get(type) ?? 0) + incoming[key][i])
-    counts.set(type, (counts.get(type) ?? 0) + 1)
-  }
-const norm = Object.fromEntries(
-  targets.map((k) => [k, Float64Array.from(metadata[k], ([, t]) => max(1, average.get(t) / counts.get(t)))]),
-)
+function normalize(){
+  const average = new Map()
+  const counts = new Map()
+  for (const key of targets)
+    for (const [i, entry] of metadata[key].entries()) {
+      const type = entry[1]
+      average.set(type, (average.get(type) ?? 0) + incoming[key][i])
+      counts.set(type, (counts.get(type) ?? 0) + 1)
+    }
+  return Object.fromEntries(
+    targets.map((k) => [k, Float64Array.from(metadata[k], ([, t]) => max(1, average.get(t) / counts.get(t)))]),
+  )
+}
+const oldNorm=normalize()
+addReceptorCounts(incoming,['drive','boost','ifm','relay'])
+const updated=normalize()
+const useLoad=cut=>priorWingSet(cut)?oldNorm:updated
 if (!jump.groups.wingCS.every((id, j) => id === groups.wingCS[j])) throw Error('wing strain alignment')
 export const wingContacts = groups.saccade.flatMap((id, j) => {
   const i = thorax.groups.touchIN.indexOf(id)
@@ -145,6 +152,7 @@ function receive(key, q, source, cut) {
     if (cut.postureFeedback && (pre === 'ifm' || pre === 'drive' || pre === 'boost')) continue
     add(source[pre], x)
   }
+  if(!cut.airFeedback && ['drive','boost','ifm','relay'].includes(key))wingProjection(q.wingTerminals,key,x,cut)
   if (key === 'raise' || key === 'relay' || key === 'ifm') addFeedback(q.feedback, key, x)
   return x
 }
@@ -152,7 +160,7 @@ function advance(q, f, key, mask, cut, ids, alpha) {
   const v = f[key],
     base = f.buf[key],
     extra = q.u[key],
-    scale = norm[key]
+    scale = useLoad(cut)[key]
   for (let i = 0; i < v.length; i++) {
     const inactive =
       cut.flight ||
@@ -170,6 +178,7 @@ function recruit(a, b, s, cut = {}) {
     t = a.thirstCandidate,
     state = t.wingPower
   const { buf } = f
+  const norm = useLoad(cut)
   descending(a, cut)
   const ids = cut.bodyIds ? (cut.bodyIds instanceof Set ? cut.bodyIds : new Set(cut.bodyIds)) : null
   P['lc>bridge'](b.lc, buf.bridge.fill(0))
@@ -182,6 +191,9 @@ function recruit(a, b, s, cut = {}) {
   // not state variables in the new path. Legs still recruit the individual
   // Moonlander cells and the visual landing neurons still extend the legs.
   f.arrest = 0
+  // Isolated historical fixtures call Flight.afferents directly.
+  // Sample the same wing receptors there if no intake occurred this tick.
+  if(state.wingTerminals.steps===state.integrations)senseWings(state.wingTerminals,f,cut,ids)
   strain(a, cut, ids)
   feedbackStep(t, f, b.environment.flight, a.clean, cut, ids)
   const extraRaise = receive(
@@ -247,10 +259,11 @@ export function bindWingPower(a) {
   t.wingPower.collaterals ??= collateralState()
   t.wingPower.descent ??= landingState()
   t.wingPower.landingState ??= landingSignals()
+  t.wingPower.wingTerminals ??= wingTerminals()
   bindAirflow(a)
   f.recruit = recruit.bind(f, a)
   if (!previous.has(f)) previous.set(f, f.thoracic)
-  f.thoracic = musclePool.bind(f, a, norm.ifm)
+  f.thoracic = (cut={})=>musclePool.call(f,a,useLoad(cut).ifm,cut)
 }
 export function unbindWingPower(a) {
   const f = a.brain.wings

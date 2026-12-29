@@ -1,3 +1,4 @@
+import { wingProjection } from './wing_afferents.mjs'
 // Additional MaleCNS inputs to the *existing* two PSI and 12 elevator
 // intermediates. Source order, target identities and incoming load do not
 // depend on any trial. GF electrical current remains a separate term.
@@ -157,6 +158,7 @@ export function sampleCollaterals(a, f, legs, cut, bodyIds) {
       if (subtotal) subtotal[k] += x
     }
   }
+  if(!blocked('wingCS',cut))wingProjection(m.wingTerminals,'psi',input,cut,1,open,q.wing)
   return q
 }
 // Call once per cell, including the four exceptional AN19B001 members.
