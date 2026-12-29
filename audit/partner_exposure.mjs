@@ -22,7 +22,17 @@ const mean=x=>x.reduce((a,b)=>a+b,0)/x.length
 const subset=(v,slots)=>slots.reduce((a,j)=>a+v[j],0)/slots.length
 const groups={}
 for(const [k,id] of db.groups.pc.entries())(groups[db.cells[id][1]]??=[]).push(k)
-const w=new CandidateRoom(prepare(scene),{cut})
+// Geometric encounter control after Ohashi et al., Scientific Reports
+// 2023. Our standard world has rectangular walls. The male stays intact,
+// no sound is played, and the chamber supplies no contact or motion cues.
+const small=scene==='shallow'||scene==='shallowAdult'
+const older=scene==='adultOpen'||scene==='shallowAdult'
+const initial=prepare(small||older?'court':scene)
+if(small)initial.limits={x:7.5,y:7.5,z:3}
+if(older)for(const a of initial.flies)a.age=6*86400
+const w=new CandidateRoom(initial,{cut})
+if(small)assert.deepEqual(w.limits,initial.limits)
+if(older)assert.ok(w.flies.every(f=>f.age===6*86400))
 const male=w.flies.find(a=>a.sex==='M'),female=w.flies.find(a=>a.sex==='F')
 assert.ok(male&&female&&w.flies.length===2&&male.thirstCandidate.court&&female.brain.banc)
 const {seal,comb}=w.links[0],z=male.thirstCandidate.court,e=male.reproductive.engagement
@@ -31,6 +41,7 @@ const f=female.brain.banc
 const sha=()=>createHash('sha256')
 const dat={gitHead:git('rev-parse','HEAD'),gitDirty:!clean(),harness:sha().update(readFileSync(new URL(import.meta.url))).digest('hex'),
   scene,cut,count:+count,complete:false,scope:'Exposure at the beginning and movement at the end of each 10 ms step. Leg/cuticle contact requires actual recorded geometry. Tumbling, contact, odor and central activation are separately observed. A close opportunity describes geometry at full possible flexion and never changes the animal.',
+  layout:{limits:{...w.limits},age:w.flies.map(f=>f.age),initial:initial.flies,source:small||older?'court':scene},
   first:{},durationMS:{},peaks:{},when:{},events:[],samples:[],footByLegMS:[0,0,0,0,0,0],maxBalance:0,pcGroups:{},chemCells:{},registration:{},
   totalAsp:[0,0],initial:{received:female.reproductive.tract.spermReceived,stored:female.reproductive.tract.stored}}
 assert.ok(!dat.gitDirty)
@@ -56,6 +67,7 @@ for(let k=1;k<=+count;k++){
  const d=hypot(dx,dy,dz)
  const bearing=atan2(cos(male.yaw)*dy-sin(male.yaw)*dx,cos(male.yaw)*dx+sin(male.yaw)*dy)
  w.step()
+ if(small)assert.ok(w.flies.every(a=>Math.abs(a.x)<=w.limits.x && Math.abs(a.y)<=w.limits.y && a.z<=w.limits.z))
  const sites=s.sites.filter(x=>x.donor===female.id)
  const active=new Set(sites.map(t=>t.leg))
  for(const i of active)dat.footByLegMS[i]+=10

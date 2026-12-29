@@ -39,7 +39,10 @@ const summarize=(v,z)=>{
  }
  return {active,count,depolarized,peak:Math.max(...v),maxVM:Math.max(...z.vm),maxCurrent:Math.max(...z.current)}
 }
-function retreat(start,cut){
+const byClass=JSON.parse(readFileSync(new URL('./relay_transmitters.json',import.meta.url)))
+const split=process.argv.includes('--transmitters')
+const noCurrent=(keys)=>new Set(byClass.unassigned.filter(a=>keys.includes(a.consensus)).map(a=>a.body))
+function retreat(start,cut,block=null){
  const z=structuredClone(start.spikes),v=start.membrane.slice(),u=new Float64Array(n)
  const reservoir=start.reserve?structuredClone(start.reserve):relayReserve?.()
  const h=sha(),series=[],ev=new Uint32Array(n)
@@ -47,7 +50,7 @@ function retreat(start,cut){
  for(let k=1;k<=300;k++){
    u.fill(0)
    for(const [i,,size,,,,sign]of special)u[pair.owner[1]]+=v[i]*(size*sign)
-   relayInput(v,u,cut,null,reservoir)
+   relayInput(v,u,cut,block,reservoir)
    for(let i=0;i<n;i++){
      const count=integrateRelease(z,i,u[i],hz)
      v[i]=filterReleases(z,i,v[i],.035,hz)
@@ -85,6 +88,18 @@ for(const [label,cut]of Object.entries({intact:{},off:{noRelayReturn:true},
   noExcitation:{noRelayExcitation:true},noInhibition:{noRelayInhibition:true},restore:{}})){
  const r=report.arms[label]=retreat(v,{...protocol,...cut})
  console.log(label,r.total,r.last,r.terminal,r.lateCells.length)
+}
+if(split){
+  // All arms start at exactly the same end of exposure. Clamp only these
+  // outgoing currents on the NEW within-relay edges during isolation.
+  report.registry=sha().update(readFileSync(new URL('./relay_transmitters.json',import.meta.url))).digest('hex')
+  for(const [key,classes] of Object.entries({noDA:['dopamine'],noOA:['octopamine'],noUnresolved:['unclear'],
+    noAmines:['dopamine','octopamine'],knownFast:['dopamine','octopamine','unclear']})){
+    const stop=noCurrent(classes)
+    const arm=report.arms[key]=retreat(v,protocol,stop)
+    arm.blockedOutgoingIds=[...stop]
+    console.log(key,arm.total,arm.last,arm.terminal,arm.lateCells.length)
+  }
 }
 report.blank=retreat({spikes:makeBank(n),membrane:new Float64Array(n)},{})
 report.checks={origin:report.source===sha().update(v.spikes.vm).update(v.spikes.current).update(v.membrane).digest('hex'),

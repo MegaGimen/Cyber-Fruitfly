@@ -1,0 +1,312 @@
+{
+  "source": "doomfly/connectome_data/malecns_v1/neurotransmitters.feather",
+  "sha256": "95c9289220663abeb3409f3ad9e5a7f8a53f8093f5139d15502cd08da8879621",
+  "n": 968,
+  "counts": {
+    "acetylcholine": 531,
+    "dopamine": 3,
+    "gaba": 172,
+    "glutamate": 232,
+    "octopamine": 2,
+    "unclear": 28
+  },
+  "unassigned": [
+    {
+      "body": 10100,
+      "name": "LoVCLo3",
+      "consensus": "octopamine",
+      "measured": "octopamine",
+      "automatic": "octopamine",
+      "confidence": 0.8676259321331098,
+      "typePrediction": "octopamine"
+    },
+    {
+      "body": 10353,
+      "name": "AVLP538",
+      "consensus": "unclear",
+      "measured": null,
+      "automatic": "unclear",
+      "confidence": 0.3534522629601059,
+      "typePrediction": "unclear"
+    },
+    {
+      "body": 10432,
+      "name": "LoVCLo3",
+      "consensus": "octopamine",
+      "measured": "octopamine",
+      "automatic": "octopamine",
+      "confidence": 0.8684641268836014,
+      "typePrediction": "octopamine"
+    },
+    {
+      "body": 10641,
+      "name": "PVLP106",
+      "consensus": "unclear",
+      "measured": null,
+      "automatic": "unclear",
+      "confidence": 0.495465130095441,
+      "typePrediction": "unclear"
+    },
+    {
+      "body": 10847,
+      "name": "AVLP532",
+      "consensus": "unclear",
+      "measured": null,
+      "automatic": "serotonin",
+      "confidence": 0.5933073100668342,
+      "typePrediction": "serotonin"
+    },
+    {
+      "body": 10898,
+      "name": "AVLP476",
+      "consensus": "dopamine",
+      "measured": null,
+      "automatic": "dopamine",
+      "confidence": 0.7098902386436916,
+      "typePrediction": "dopamine"
+    },
+    {
+      "body": 10914,
+      "name": "LoVC18",
+      "consensus": "dopamine",
+      "measured": "dopamine",
+      "automatic": "dopamine",
+      "confidence": 0.7317381143104253,
+      "typePrediction": "dopamine"
+    },
+    {
+      "body": 11507,
+      "name": "PLP211",
+      "consensus": "unclear",
+      "measured": null,
+      "automatic": "unclear",
+      "confidence": 0.417853171243112,
+      "typePrediction": "unclear"
+    },
+    {
+      "body": 12271,
+      "name": "NPFL1-I",
+      "consensus": "unclear",
+      "measured": null,
+      "automatic": "serotonin",
+      "confidence": 0.5925445590994373,
+      "typePrediction": "serotonin"
+    },
+    {
+      "body": 12281,
+      "name": "CL344_b",
+      "consensus": "unclear",
+      "measured": null,
+      "automatic": "unclear",
+      "confidence": 0.4780370160884867,
+      "typePrediction": "unclear"
+    },
+    {
+      "body": 13355,
+      "name": "SMP589",
+      "consensus": "unclear",
+      "measured": null,
+      "automatic": "unclear",
+      "confidence": 0.37868344005392196,
+      "typePrediction": "unclear"
+    },
+    {
+      "body": 13698,
+      "name": "PAL01",
+      "consensus": "unclear",
+      "measured": null,
+      "automatic": "unclear",
+      "confidence": 0.46089245705750564,
+      "typePrediction": "unclear"
+    },
+    {
+      "body": 14605,
+      "name": "NPFL1-I",
+      "consensus": "unclear",
+      "measured": null,
+      "automatic": "serotonin",
+      "confidence": 0.5573991962269165,
+      "typePrediction": "serotonin"
+    },
+    {
+      "body": 15117,
+      "name": "SMP385",
+      "consensus": "unclear",
+      "measured": null,
+      "automatic": "serotonin",
+      "confidence": 0.6467916953570726,
+      "typePrediction": "serotonin"
+    },
+    {
+      "body": 17114,
+      "name": "SLP212_c",
+      "consensus": "unclear",
+      "measured": null,
+      "automatic": "unclear",
+      "confidence": 0.3312398604929637,
+      "typePrediction": "unclear"
+    },
+    {
+      "body": 25396,
+      "name": "SMP143",
+      "consensus": "unclear",
+      "measured": null,
+      "automatic": "unclear",
+      "confidence": 0.37799279475103653,
+      "typePrediction": "unclear"
+    },
+    {
+      "body": 29466,
+      "name": "AVLP013",
+      "consensus": "unclear",
+      "measured": null,
+      "automatic": "unclear",
+      "confidence": 0.39524757983268893,
+      "typePrediction": "unclear"
+    },
+    {
+      "body": 30434,
+      "name": "AVLP013",
+      "consensus": "unclear",
+      "measured": null,
+      "automatic": "gaba",
+      "confidence": 0.5633738010451869,
+      "typePrediction": "unclear"
+    },
+    {
+      "body": 32431,
+      "name": "FLA006m",
+      "consensus": "unclear",
+      "measured": null,
+      "automatic": "serotonin",
+      "confidence": 0.5723111469368954,
+      "typePrediction": "serotonin"
+    },
+    {
+      "body": 36165,
+      "name": "AVLP013",
+      "consensus": "unclear",
+      "measured": null,
+      "automatic": "unclear",
+      "confidence": 0.4554329969278559,
+      "typePrediction": "unclear"
+    },
+    {
+      "body": 39542,
+      "name": "AVLP013",
+      "consensus": "unclear",
+      "measured": null,
+      "automatic": "unclear",
+      "confidence": 0.4312234948667913,
+      "typePrediction": "unclear"
+    },
+    {
+      "body": 60026,
+      "name": "SMP039",
+      "consensus": "unclear",
+      "measured": null,
+      "automatic": "serotonin",
+      "confidence": 0.6290848336061102,
+      "typePrediction": "serotonin"
+    },
+    {
+      "body": 512273,
+      "name": "PAL01",
+      "consensus": "unclear",
+      "measured": null,
+      "automatic": "unclear",
+      "confidence": 0.45593229166666666,
+      "typePrediction": "unclear"
+    },
+    {
+      "body": 520023,
+      "name": "AVLP013",
+      "consensus": "unclear",
+      "measured": null,
+      "automatic": "gaba",
+      "confidence": 0.5290115944395324,
+      "typePrediction": "unclear"
+    },
+    {
+      "body": 520168,
+      "name": "SLP212_c",
+      "consensus": "unclear",
+      "measured": null,
+      "automatic": "unclear",
+      "confidence": 0.4257391240936745,
+      "typePrediction": "unclear"
+    },
+    {
+      "body": 520169,
+      "name": "SMP589",
+      "consensus": "unclear",
+      "measured": null,
+      "automatic": "unclear",
+      "confidence": 0.4806189903846154,
+      "typePrediction": "unclear"
+    },
+    {
+      "body": 520188,
+      "name": "AVLP610",
+      "consensus": "dopamine",
+      "measured": null,
+      "automatic": "dopamine",
+      "confidence": 0.6029518574603135,
+      "typePrediction": "dopamine"
+    },
+    {
+      "body": 522405,
+      "name": "PVLP106",
+      "consensus": "unclear",
+      "measured": null,
+      "automatic": "unclear",
+      "confidence": 0.4910044370924949,
+      "typePrediction": "unclear"
+    },
+    {
+      "body": 522410,
+      "name": "AVLP532",
+      "consensus": "unclear",
+      "measured": null,
+      "automatic": "serotonin",
+      "confidence": 0.562268173626779,
+      "typePrediction": "serotonin"
+    },
+    {
+      "body": 523512,
+      "name": "AVLP538",
+      "consensus": "unclear",
+      "measured": null,
+      "automatic": "unclear",
+      "confidence": 0.3452351982657134,
+      "typePrediction": "unclear"
+    },
+    {
+      "body": 523649,
+      "name": "AVLP013",
+      "consensus": "unclear",
+      "measured": null,
+      "automatic": "unclear",
+      "confidence": 0.4925251661309583,
+      "typePrediction": "unclear"
+    },
+    {
+      "body": 524968,
+      "name": "DNp32",
+      "consensus": "unclear",
+      "measured": null,
+      "automatic": "serotonin",
+      "confidence": 0.5798530363340458,
+      "typePrediction": "serotonin"
+    },
+    {
+      "body": 556286,
+      "name": "DNp32",
+      "consensus": "unclear",
+      "measured": null,
+      "automatic": "serotonin",
+      "confidence": 0.5806019806253597,
+      "typePrediction": "serotonin"
+    }
+  ]
+}
