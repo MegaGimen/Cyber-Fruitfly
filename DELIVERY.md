@@ -1,3 +1,7 @@
+# 15BI–BJ · 研究版的胃肠分区和共用咽部回路
+
+[2095a0d 与 e43c4c8 的方法、数据及逐项复算](audit/FOREGUT.md)包含神经输入、物质量和断路。见 [180 秒](results/audit/survival-phase15/bj-180s/run.json)、[快速圆盘 30 秒](results/audit/phase15bj_rapidFree.json)、[浅室两只](results/audit/phase15bh_confined.json)。e43c4c8 有真实物理转运，仍缺止饮、复飞、多日生存和同版后代证明。公开页沿用 15BE。
+
 # 15BF–BH · 研究版交付，保留公开观察室
 
 ab68251 的[水感器](thirst_circuit/water_recovery.mjs)在短时抬足后保留部分适应，[水滴取水](results/audit/phase15bh_waterFresh.json)仍可发生。[09ed7e2 的张力干预与 83e45c4 的重复触足](audit/ENTERIC_FEEDBACK.md)暴露了不能止饮和脏器分区不一致的缺口。3f26d11 [重算作者公开资料](audit/FOREGUT.md)，546e310 保存干预和实际生活证据。[93 项测试](results/audit/phase15bh_unit.txt)不等于整机 48 小时或繁殖已通过。观察室仍为下方已核对的 15BE。

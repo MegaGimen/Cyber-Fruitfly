@@ -1,3 +1,7 @@
+## 15BI–BJ · 前肠的神经控制与分区
+
+[真实食管示例和方法](audit/FOREGUT.md)依据 [Cui 等](https://www.nature.com/articles/s41586-026-11315-8)的正式统计、示例记录和细胞编号。PhG1a/b、PhG3/4 与 120 个局部中继按 v783 原始连接重算。两条输入共享 56 个中继，另有一颗右 PhG1a 原本同时作为水味中继，已合并。原有 21 个咽部甜味直达接触只计一次。用[实际转运器](thirst_circuit/foregut.mjs)保留液体在口中、嗉囊、肠道或已吸收的状态。按 [Solari 等](https://doi.org/10.1371/journal.pone.0174172)的 P5 收缩频率调节通过时间，未将次数直接当成通过体积。流阻、时间尺度和动力学假设逐一列在原实验说明。
+
 ## 15BF–BH · 感觉适应和嗉囊的三种证据
 
 [Wang 等](https://pmc.ncbi.nlm.nih.gov/articles/PMC8386590/)的 374 nL 反映特定条件的突变体餐量。人工扩张的活动读数对应另一项实验。09ed7e2 撤下按 374 nL 的 36% 调节味觉和饥饿的捷径。感受器联系 16 颗 IPC，在[本标本](thirst_circuit/crop_receivers.json)中递质未知，不添加假定抑制箭头。机械感受引发的胰岛素变化不足以重现停止摄入。

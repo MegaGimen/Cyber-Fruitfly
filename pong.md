@@ -1,3 +1,11 @@
+# 15BJ 接手点 · 上海时间 2026-12-29 约 13 时 07 分
+
+沿用下文五个验收终点，读取顶层 ping、[前肠](audit/FOREGUT.md)和[着陆实验](audit/LANDING_STATE.md)。研究控制器 e43c4c8，公开页 eaa1bb2 未替换。继续按同一真实局部网络、同一身体推进。模拟中的行为不靠额外指令，不作全脑重建。既有成果和失败不得跨版本转记。
+
+1. P=/home/research/NNN/phase15。从项目根目录 python "$P/work/snapshot.py" bd bi 核对进度和保存当前里程碑。BD 目标 1 h，BI 目标 0.25 h，BH 15 分钟已保存。BJ 180 秒完成。$P/test15bj/status 及 returns.log 是按 6 足、唇部和取液记录重新检查 180 秒轨迹的进度。bash "$P/work/returnFood" bj 新标签 results/audit/survival-phase15/bj-180s 可重放。完成后 python "$P/work/save_audit.py" bj:returns。不要干扰其他人的文件或已有服务。只退役已推送且无活动进程的临时冻结树，内存优先。
+2. 主体应用 thirst_circuit/foregut.mjs 与 pharyngeal.mjs，证据和命令见上方。旧 0.17 与 0.83 是分流假设，水的 300 秒 95% 吸收假设不计入仍在嗉囊的部分。汇总命令 node audit/animal_inventory.mjs results/audit/survival-phase15/{bi-601s,bj-180s}。无热量甜液仍能产生神经输入。不能用按糖浓度乘固定时长的方法解决等速脉冲无差异。继续查真实饱足与反复接触。
+3. 目前转到 DNp07 与 DNp10 的状态调制。P/papers/PMC7444277.txt 和 Landing/f3.jpg、f4.jpg 记录非飞、飞行、章鱼胺施加和去机械感受。P/work/forwardOA.py 和 landingOwners.py 已在现有细胞内确认四颗 OA-VUMa4/a6 到 DNp07 共 14 个接触，翅神经 drive 和 boost 到 DNp10 共 25 个。后者收到 27 个原有 OA 组的解剖接触，药理实验不支持把它们都当作阳性快速兴奋。候选输入独立切断，比较真实空中和地面反应。P/work/landDrive 复测相同的 standard 240 和 rapid 3000。旧的交付页面、脚本和五项终点仍按 15BE 段所述。性别相遇、摄入后停止、自然着陆及复飞和最终统一生活都没有通过。不要靠刻意换个体、改判据、动作公式或上强制口令来交付。
+
 # 15BH 接手点 · 上海时间 2026-12-29 约 12 时 24 分
 
 阅读本段、ping 顶部、[嗉囊与水味](audit/ENTERIC_FEEDBACK.md)及[前肠预定对照](audit/FOREGUT.md)，继续下文的五项验收。维持真实局部连接与具身生理，不跟全脑较劲。按真实数据与失败改模型。观察室 8867 及 Pages local.html 当前是 eaa1bb2，保留默认首页和 8866。

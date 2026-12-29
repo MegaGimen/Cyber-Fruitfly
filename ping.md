@@ -1,3 +1,11 @@
+# 15BI–BJ · 食物开始按实际转运位置吸收，检查飞行后的着陆
+
+1. 2095a0d 把食物分到嗉囊和中肠，只有离开嗉囊的水、能量和蛋白才能吸收。e43c4c8 将咽部甜味和水味路径中 56 个共用中继合在同一计算体内，右 PhG1a 不再重复。分区和直接甜味接触都能改变摄入。[双路核对](audit/FOREGUT.md)。限制躯干运动、保留正常口器时，1 M 组 15 秒进入嗉囊 57.515 nL，断 IN1 后 18.377，进一步静默 CEM 为 63.594。另对 CEM 加实验电流使入流减少，撤去后恢复。尚未找到完整饱足机制。
+2. 生存与自然复飞未通过。[e43c4c8 的 180 秒](results/audit/survival-phase15/bj-180s/run.json)从糖盘取走 192.23 nL，其中吞入 191.06，留在口中 1.18。折合摄入水 150.51，其中嗉囊 37.76、中肠 48.68、已吸收 64.07。无纯水、无飞行。[2095a0d 的 601.2 秒](results/audit/survival-phase15/bi-601s/run_0.167h.json)水分超量 89.91 nL，未触发存量上限。[另一个只改变外部条件的快速逼近试验](results/audit/phase15bj_rapidFree.json)0.56 秒确认飞行，第 30 秒仍在空中，没有复飞证据。
+3. 繁殖未通过。ab68251 的[浅室普通初态](results/audit/phase15bh_confined.json)与[六日龄](results/audit/phase15bh_confinedMature.json)各 60 秒，有 3.46 和 2.02 秒真实腿接触，两个 aSP22 合计 12 和 2 个脉冲，无实际交配。不是 e43c4c8 的完整谱系。
+4. 统一观察室公开版仍为 eaa1bb2。可用[线上亮盘](https://megagimen.github.io/Cyber-Fruitfly/local.html?scene=landLight&v=dc2ac7b)与[本机 8867](http://127.0.0.1:8867/local.html?scene=landLight&v=dc2ac7b)。分区及咽部实验尚未发布。
+5. [103 项单测](results/audit/phase15bj_unit.txt)、[跨进程恢复](results/audit/phase15bj_resume.json)、恢复旧咽部时与 2095a0d 的水及高糖组运动和观察量摘要一致。仍需同一最终版的多日试验、完整谱系、成品和未见样本。下一个问题是[两种飞行状态信号](audit/LANDING_STATE.md)。
+
 # 15BF–BH · 水滴接触停止后不再立即恢复到首触强度
 
 ab68251 的果蝇在自由小滴中吞水 9.91 nL。在躯干受限但足、唇、神经和咽泵都可活动的 35 秒对照中，吞水在 1.88 秒停止。换回原受器时程后，最后一次吞入在 34.87 秒。[全部对照](audit/ENTERIC_FEEDBACK.md)。这项结果说明足端重复刺激会影响摄入，仍未证明体内水量能够决定停止和再饮。

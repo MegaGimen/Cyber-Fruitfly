@@ -54,3 +54,25 @@ node audit/duct_assay.mjs "$tree2095a0d" "$out/rescue.json" held 15 1000 IN1,CEM
 [Cui 等补表 4](https://www.nature.com/articles/s41586-026-11315-8#MOESM5)、[成年味觉图谱](https://doi.org/10.1016/j.cell.2026.08.016)与[咽部甜味实验](https://pmc.ncbi.nlm.nih.gov/articles/PMC4375776/)支持对同一雌蝇标本中 4 颗 PhG1a/b 和 6 颗 PhG3/4 候选做合并。对这十个感受器和 10 个已存在的 IN1、CEM 受体，提取一跳和两跳解剖投射。旧模型中 720575940658442625 同时作为一颗 PhG1a 和水味传入的中继。需要保留传入和直接投射各一次。新增中继及源细胞之间用完整输入占比，符号按已有递质规则。未提供受体证据的谷氨酸以不贡献快速电流为主条件，两种备选符号另测，单胺不假定快速传递。暂不改变原来口中甜味和前肠输入的时程，仅测接线的影响。
 
 独立复算受体电流。检查只给糖、只给水、混合、清零、甜味或水味断路、共同的中继和感受器间传递、谷氨酸符号、直接与间接投射。对照 2095a0d、复接、检查点和实际泵送均须保留。若信号微小或方向不符，仍按原值记录。不能靠整体放大、改分流比或给特定液体设置强制时长来补差。
+
+## 物理对照与 e43c4c8 的结果
+
+[自由 100 mM](../results/audit/phase15bi_free100.json)与[自由 1 M](../results/audit/phase15bi_free1000.json)在 15 秒内分别吞入 65.93 和 74.47 nL，唇部接触 5.47 和 11.00 秒。保持躯干约束，把两液的黏度都设为水，CEM 以各自峰值一半为界的持续时间分别为 [5.23](../results/audit/phase15bi_sameMu100.json) 和 [10.50 秒](../results/audit/phase15bi_sameMu1000.json)。同时去掉热量，结果仍为 [5.23](../results/audit/phase15bi_sameMuNoCal100.json) 和 [10.50 秒](../results/audit/phase15bi_sameMuNoCal1000.json)。不同甜味受器时程、口器接触和有效泵送时间仍可能解释差异。尚不能归因为前肠细胞鉴别糖浓度。黏度对摄入量本身有大影响。1 M 在此对照进入嗉囊 117.17 nL，正常黏度仅 57.56 nL。
+
+[咽部提取器](../tools/build_pharyngeal.py)在两个端点集合间按批次读取解剖接触。保持旧的 6 个水味候选和 4 个甜味感受器、4 个 IN1 和 6 个 CEM，合入 120 个中继，合计 140 个不重复根 ID。有 83 个水味中继、93 个甜味中继，两组共用 56 个。其余三颗 IN1 与三颗 PhG1 已经有接收位点。右 PhG1a 的三个水味传入接触回到它自身，旧两条路径现在共用一份状态。四颗甜味传入到 IN1 仍为 21 个接触。10 个感受器间有 149 个，感受器到中继 4167 个，中继到 IN1 和 CEM 3288 个。83、93 为去除所有端点后的数字。基于接触数的有符号计算不能单独确认这些通路在活体中的充分性。
+
+[单元核验](pharyngeal.test.mjs)按原 ID 对应的投射重算，比较神经元接收的总量。先前已有四颗甜味感受器直接投射到 IN1 的部分只叠加末端释放差值。感受器之间只传一次，保留同时采样。复接后以新鲜初态重放。[全套 103 项](../results/audit/phase15bj_unit.txt)与[跨进程恢复](../results/audit/phase15bj_resume.json)通过。关掉这次合并沿用旧路的[高糖](../results/audit/phase15bj_priorHigh.json)和[纯水](../results/audit/phase15bj_priorWater.json)分别与 2095a0d 逐帧的运动和观察量摘要一致。
+
+- [原有与新增咽部输入均保留](../results/audit/phase15bj_duct1000.json)时 1 M、15 秒、约束身体，吞入 75.4902 nL，其中 57.5149 nL 进入嗉囊。[原版](../results/audit/phase15bj_priorHigh.json)进入 57.5565 nL。断[直接甜味传入](../results/audit/phase15bj_phDirect.json)为 54.5779 nL，断[中继](../results/audit/phase15bj_phRelay.json)为 57.5806 nL，断[共用集合](../results/audit/phase15bj_phShared.json)为 57.5130 nL。全断[甜味端](../results/audit/phase15bj_phSugar.json)为 56.2246 nL。各项干预后动物会移动口器，不得按吞入差额相加推算投射强度。
+- 断[IN1](../results/audit/phase15bj_IN1.json)为 18.3767 nL，同时断[CEM](../results/audit/phase15bj_rescue.json)检查恢复。强制刺激仅在[干预实验](../results/audit/phase15bj_opto.json)使用。激活 CEM 期间每秒 0.0290 nL，释放后每秒 3.0037 nL。[复接](../results/audit/phase15bj_rejoin.json)与未切断逐帧一致。不能用约束条件的药理试验代替自主生活。
+- [分区核查](animal_inventory.mjs)只读存档。2095a0d 的[六分钟](../results/audit/survival-phase15/bi-360s/run_0.1h.json)内未触发暂用体积上限，累计取食 242.85 nL，嗉囊水 16.56 nL，中肠水 28.56 nL，体水超额 0，最大分区误差低于 4×10⁻¹²。这个时间点不能证明饱足或后续停止摄入。
+- 仍有未通过的项目。等速食管刺激对糖浓度的区分没有恢复。曾有的 35 秒约束组饮水降低只能证明受器适应能够影响饮水。上述短程试验都没有达到多日生存及谱系标准。
+
+```bash
+python tools/build_pharyngeal.py --check
+node --test --test-isolation=none audit/cibarium.test.mjs audit/foregut.test.mjs audit/pharyngeal.test.mjs
+node audit/animal_inventory.mjs results/audit/survival-phase15/{bi-360s,bj-72s}
+node audit/duct_assay.mjs "$treeE43c4c8" "$out/prior.json" held 15 1000 priorPharynx
+node audit/duct_assay.mjs "$treeE43c4c8" "$out/merged.json" held 15 1000
+node audit/duct_assay.mjs "$treeE43c4c8" "$out/overlap.json" held 15 1000 phShared
+```
