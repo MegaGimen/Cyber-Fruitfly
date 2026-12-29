@@ -1,3 +1,7 @@
+## 15BP · 同一个唇运动神经元的两类输入
+
+[Zhou 等](https://pmc.ncbi.nlm.nih.gov/articles/PMC6531006/)把刚毛接触和外展联系起来。[McKellar 等图 7–9](https://elifesciences.org/articles/54978)提供直接刺激和沉默，既有[唇角重建](results/unified/bristle/README.md)单独估计行程。四个 MN7 各自使用同一膜，MN8 参与共同密封是模型假设。关节受力及非线性剂量仍近似。[证据、左右不对称、断路和负结果](audit/WATER_DEPARTURE.md)同时记录按 [Liu 等](https://doi.org/10.1016/j.cub.2021.11.056)估算表面积效力的局限。局部网络的失控放电不能作为驱动动物的依据。
+
 ## 15BK–BO · 翅机械反馈和口器身份更正
 
 [Ache 等](https://pmc.ncbi.nlm.nih.gov/articles/PMC7444277/#F4)区分两条着陆下行神经的飞行调制，见[同版验证](audit/LANDING_STATE.md)。[ADMN 图谱](https://elifesciences.org/articles/107867)与[接触研究预印本](https://pmc.ncbi.nlm.nih.gov/articles/PMC13596260/)支持检查感觉反馈和停止振翅，[局部末端干预](audit/WING_AFFERENTS.md)未产生完整着陆。

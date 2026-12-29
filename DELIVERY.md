@@ -1,3 +1,7 @@
+# 15BP · 口器运动、同版试验和未通过的发布检查
+
+[最新状态](ping.md)，口器代码 9053a34，独立测量 ffb9697，原始证据 5aa5752。按 [口器说明](audit/WATER_DEPARTURE.md)运行，传入模型工作树指向相应干净版本。完整组 10 秒 12.447 nL，未过水池。公开版没有替换。
+
 # 15BK–BO · 研究进展，未切换公开版本
 
 [五项判定、存档与后续缺口](ping.md)列明可复核结果。c938580 增加两个经解剖核验的口器分支，确认旧 GNG228 误名并[更正归因](audit/ORAL_IDENTITIES.md)。新面板的[九场景实测](results/audit/phase15bo_browser.json)和 [63 场景启动](results/audit/phase15bo_worker.json)有数据，水池未通过，未部署。当前[公开观察室](https://megagimen.github.io/Cyber-Fruitfly/local.html?scene=landLight&v=dc2ac7b)仍为 15BE。

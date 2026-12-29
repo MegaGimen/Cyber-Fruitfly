@@ -1,3 +1,7 @@
+# 从 15BP 接续 · 同一口器的触摸、张开和吞入
+
+最新进度看 [ping](ping.md) 顶部。P=/home/research/NNN/phase15，9053a34 在 $P/frozen-9053a34，$P/test15bp 已完成。不要重跑离体脉冲面板来替代整只动物。先看[预先规定的水感时间分析](audit/PPK_TERMINAL_TIME.md)，实测纯水、糖滴和生活。注意旧时段的糖味嗉囊抑制仍未找全。局部骨架临时缓存 $P/papers/per，CYBER_CALIBRE 指到该目录可离线复核。CYBER_DEW=$P/papers/water 复用原始电生理和成像表。BP 的中央核心、左右各自独立的唇角和共同密封均以单独切断、复接、重放和真实入口为准。[原五项验收](#10-的五项验收终点)保持。
+
 # 从 15BO 继续 · 纠正感觉与口器回路，保留所有失败
 
 读顶部 [ping](ping.md)和下文「1.0 的五项验收终点」。只做局部回路，按感受器、神经、具身分层。用户允许生理近似和接触数估权，不接受人工替它选择动作。保持所有场景同一套动物。先看 [口器更正](audit/ORAL_IDENTITIES.md)和[触水剂量](audit/WATER_RECEPTOR.md)。GNG228 和 Clavicle 已分开，不能再把两个称呼混用。

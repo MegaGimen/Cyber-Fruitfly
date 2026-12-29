@@ -1,3 +1,7 @@
+# 15BP · 嘴碰到液面、唇张开、抽取和吞咽
+
+按[断路表](audit/WATER_DEPARTURE.md)分别判定。四颗 MN7 逐帧与执行器相同，断开全部传入包括触觉和新增投射。伸唇和外展互不冒充。测渲染与感受位置时区分液压积分发生前后。分别保存 [5 秒](results/audit/phase15bp_depFree.json)、[10 秒](results/audit/phase15bp_worker.json)和[正常生活](results/audit/survival-phase15/bp-180s/run.json)。水池仍失败。未放宽任何摄入判据。
+
 # 15BK–BO · 区分识别正确、产生作用和完成行为
 
 [口器对照和实测](audit/ORAL_IDENTITIES.md)要求按 bodyId 复核名称、断路与复接，每一分支保持同一初态。旧 GNG228 数据不支持 Clavicle 的因果结论。体内存量、盘中抽取、入口残余、吞下的水及饱足必须分开。撤盘后收嘴通过，保留糖液时的饱足未过。[63 场景启动](results/audit/phase15bo_worker.json)不能抵销水池未超过 30 nL。[翅神经末端的作用](audit/WING_AFFERENTS.md)不能抵销未停翅。维持旧标准及五项终点。

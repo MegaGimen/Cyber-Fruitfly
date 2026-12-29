@@ -1,3 +1,11 @@
+# 15BP · 伸入口器与真正张口可以分开检验
+
+1. **神经局部通过。** 9053a34 将四颗 MN7 同时收到的味觉中继与口器刚毛输入并入各自的膜。MN6 伸唇，MN7 参与外展，MN8 仍影响泵入口。MN9 和 MN4 分别控制近端与中间关节。[断路记录](audit/WATER_DEPARTURE.md)中，切 MN9 无触水，切 MN7 触水但喝不到，切 MN6 仍喝 7.18 nL。来自 123 个细胞的[独立离体比较](results/audit/phase15bp_isolated.json)没有通过，不接管活体。
+2. **生存未通过。** [正常组 180 秒](results/audit/survival-phase15/bp-180s/run.json)吞入 797.88 nL 糖液，未喝纯水、未飞。分别在[72 秒](results/audit/phase15bp_meal72.json)和[180 秒](results/audit/phase15bp_meal180.json)撤盘、停味觉、切断 Roundup 和嗉囊输入。续跑 1.4 秒，撤盘后不再吸，单切嗉囊输入前后取液约 10.96 和 3.91 nL，变化均不足 0.01 nL。仍缺有效停食。
+3. **繁殖未通过。** 本轮没有亲代相遇到后代的整段试验。
+4. **观察室部分通过。** [新包浏览器](results/audit/phase15bp_browser.json)9 场景和 2 个直达链接通过。[打包页](results/audit/phase15bp_worker.json)启动 63/63，10 秒小滴 12.56 nL，水池 12.45 nL，原水池判据未过。可用的[公开页](https://megagimen.github.io/Cyber-Fruitfly/local.html?scene=landLight&v=dc2ac7b)和[本机版](http://127.0.0.1:8867/local.html?scene=landLight&v=dc2ac7b)仍是 15BE。
+5. **复验部分通过。** [125 项](results/audit/phase15bp_unit.txt)、[恢复](results/audit/phase15bp_resume.json)、[断路](results/audit/phase15bp_lesion.json)通过。恢复旧肌肉与 c938580 的输运、感受和神经轨迹一致。含早期失败的归档 5aa5752。BP 已结束，下一步按[预定方法](audit/PPK_TERMINAL_TIME.md)检查末梢以及持续摄入反馈。
+
 # 15BK–BO · 自主起飞提前，撤去食物后能收嘴，饱足和落地仍有缺口
 
 1. **局部神经部分通过。** 5fbf70a 拆开两种[着陆信号](audit/LANDING_STATE.md)。2c4b404 增加 40 个真实翅传入，在快速逼近中确认起飞从 560 ms 提前到 470 ms，静止和远离仍没有起飞。0a2ad81 的[足部刺激](audit/WING_AFFERENTS.md)传到了翅神经末端，未停止翼拍。c938580 修正[口器细胞身份](audit/ORAL_IDENTITIES.md)，原先名为 Clavicle 的断路其实是 GNG228，不能用旧结论解释修正后的细胞。水池切 GNG228 后摄入为零，切真正的 Clavicle 几乎没变。
