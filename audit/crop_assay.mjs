@@ -24,9 +24,10 @@ const cut = Object.fromEntries(
 const hash = () => createHash('sha256')
 const old = git('rev-parse', '--short', 'HEAD') === 'eaa1bb2'
 const fixture = condition.startsWith('fixed')
-const cfg = prepare(fixture ? (condition === 'fixedWater' ? 'dropSip' : 'dropHalf') : condition)
+const slide=condition.startsWith('fixedLate')
+const cfg = prepare(fixture ? (condition.endsWith('Water') ? 'dropSip' : 'dropHalf') : condition)
 if (fixture) {
-  cfg.flies[0].sex = 'F'
+  cfg.flies[0].sex = condition.startsWith('fixedLateM')?'M':'F'
   // External fixture distance only. Default retains the original
   // unreachable 3 mm control. Never move a drop during the trial.
   if(process.argv[8]!==undefined){
@@ -34,7 +35,8 @@ if (fixture) {
     assert.ok(mm>0&&Number.isFinite(mm))
     cfg.flies[0].x=-mm
   }
-  if (condition === 'fixed100') cfg.food[0].molarity = 0.1
+  if (condition.endsWith('100')) cfg.food[0].molarity = 0.1
+  if (condition.endsWith('1000')) cfg.food[0].molarity = 1
 }
 const w = new CandidateRoom(cfg, { cut }),
   a = w.flies[0],
@@ -58,7 +60,7 @@ const d = {
   preloadNL: +initial,
   fixture,
   scope:
-    'Fixed preparations constrain only the position and yaw of a female body at the drop. Legs, mouth, sensory organs and nutrient transport remain active. This does not simulate the four-hour fasting protocol. Preload, if present, represents mechanical inflation only and does not deliver sugar or water. All other conditions retain free body motion.',
+    'Fixed preparations hold body position and yaw at the drop. Late clamps start after 500 ms independent of behavior. Initial sex and coordinates are recorded. Legs, mouth, sensory organs and nutrient transport remain active. This does not simulate the four-hour fasting protocol. Preload, if present, represents mechanical inflation only and does not deliver sugar or water. All other conditions retain free body motion.',
   complete: false,
   peak: {},
   first: {},
@@ -80,10 +82,14 @@ assert.ok(!d.gitDirty)
 assert.equal(q.crop, 0)
 q.crop = +initial / 150
 if (fixture) {
-  const { x, y, yaw } = a
+  let { x, y, yaw } = a
   const original = a.mech.integrate
   a.mech.integrate = function (...args) {
+    if(slide && w.ms===510){
+      x=a.x; y=a.y; yaw=a.yaw; d.fixedPosition={x,y,yaw}
+    }
     original.apply(this, args)
+    if(slide&&w.ms<510)return
     Object.assign(a, { x, y, yaw, z: 0, vz: 0, turn: 0, speed: 0 })
     Object.assign(body, { vx: 0, vy: 0, rot: 0 })
   }
