@@ -42,3 +42,25 @@ node audit/wet_plateau.mjs "$D" "$out/withdraw.json" results/audit/survival-phas
 83e45c4 生活前 36 秒饮水 243.10 nL，72 秒 476.77 nL。[36 秒处的整机干预](../results/audit/phase15bg_firstPause.json)再运行三秒，完整组新取水 22.41 nL。只留足端输入仍有 22.60 nL，只留唇部输入降至 1.46 nL。只把长时响应外推为零仍取 21.88 nL。即使唇部持续适应，足端抬起再接触时立即清零的计时器仍可反复发出新刺激。使用旧的缓慢恢复敏感性条件则降至 6.85 nL。[72 秒处](../results/audit/phase15bg_secondPause.json)同样检查，完整组 7.76 nL，只留唇部 0.24 nL，只留足部 7.76 nL。在口腔仍有液体时，吞咽量和新取水量不同。原 35 秒水滴约束条件下外推版本反而摄入更多，不能把下降的单受器读数直接解释为减少饮水。
 
 [前足 5b 感器 W 细胞测量](https://doi.org/10.1093/chemse/bjp019)使用 1 mM KCl、前一秒频率，表 1 有五个处理前对照。按各列 n 加权，得到约 25.15 Hz，保留各列数值，不假设独立个体数。论文连续刺激至少隔一分钟以减少适应，未测出实际恢复时间常数。准备将此一分钟作为恢复 95% 的建模参照，保留 120 秒、与下降过程相同的时间常数和立即恢复作敏感性条件。首次刺激的唇部波形不变。脚的时间形状仍借用唇部，平均频率改为与 5b 测量相符。只影响受器状态，不读取体水、饮水量、种子、任务、停止和目标信号。对长触、交替接触、左右独立、漂洗、保持 83e45c4、单独频率变化及单独恢复进行比较。只有实际完全离开水面并随后能再饮，才登记为一次完整的停止和再摄入。
+
+## 足端适应和恢复的实测对照
+
+ab68251 的[九项对应处理](../results/audit/phase15bh_licked.json)先活动 0.5 秒，再外部约束躯干，到 35 秒为止。脚、唇、神经、咽泵和转运照常工作。表中「新取」是水滴减少量，「吞入」是进入身体的量，差额还在嘴里。
+
+|处理|新取 nL|吞入 nL|最后有吞入的时刻 s|
+|---|---:|---:|---:|
+|[旧的接触处理](../results/audit/phase15bh_matchOld.json)|188.946|188.480|34.87|
+|[只改第一次足端频率，立即恢复](../results/audit/phase15bh_matchNow.json)|99.170|99.170|16.25|
+|[只改恢复，保留原频率](../results/audit/phase15bh_matchRate.json)|12.935|12.935|2.33|
+|[下降与恢复同时间常数](../results/audit/phase15bh_matchRev.json)|22.060|22.060|4.12|
+|[一分钟恢复 95%](../results/audit/phase15bh_licked.json)|12.343|12.343|1.88|
+|[两分钟恢复 95%](../results/audit/phase15bh_match120.json)|12.343|12.343|1.88|
+|[从开始时只给足端](../results/audit/phase15bh_matchFoot.json)|0|0|无|
+|[从开始时只给唇部](../results/audit/phase15bh_matchLip.json)|12.621|12.621|2.11|
+|[断 ppk28](../results/audit/phase15bh_matchKO.json)|0|0|无|
+
+从一开始只留足端时，唇接触仅 70 ms，与在已经喝水的存档上切断唇部不同。旧处理与 83e45c4 的同条件结果神经摘要相同。自由活动[小滴](../results/audit/phase15bh_waterFresh.json)新取 9.912 nL，[恢复旧处理](../results/audit/phase15bh_waterOld.json)20.355 nL。[水池](../results/audit/phase15bh_pool.json)仍能取 10.919 nL。足端复用同侧候选输入，不能由受器频率证明 5b 的解剖投射。短时接触适应有效，尚未证明依据真实体水完成饮水终止、离开和再饮。
+
+[09ed7e2 的 15 分钟](../results/audit/survival-phase15/bf-900s/run.json)累计纯水 2599.52 nL，无食物。全身超额水分账项 2182.41 nL，嗉囊 373.87 nL，未吸收的全部液态水却只剩 257.05 nL。此时所有食物都是纯水，说明两套独立的旧时钟不可能同时描述同一只动物。[83e45c4 的 6 分钟](../results/audit/survival-phase15/bg-360s/run_0.1h.json)同样矛盾。关闭人工抑制后暴露的问题必须在真实流体路径上修复。
+
+[ab68251 前三分钟](../results/audit/survival-phase15/bh-180s/run_0.05h.json)实际吞入两段含糖食物，首段 12.96 至 32.68 秒，127.72 nL，次段 108.54 至 116.21 秒，51.00 nL。纯水为零，没有证据说明止渴已经正常。180 秒时体水 0.908、能量 0.856、零飞行。新研究和预设干预见[前肠分区](FOREGUT.md)。
