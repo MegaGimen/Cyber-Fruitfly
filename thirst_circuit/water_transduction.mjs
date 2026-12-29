@@ -1,3 +1,4 @@
+import {nerveCurrent} from './ppk_transfer.mjs'
 import {dryInterval,contactResponse} from './water_recovery.mjs'
 import {afterRecording,mode} from './water_tail.mjs'
 // Water drive, in units of 100 spikes/s like the leg receptors. The time
@@ -64,8 +65,9 @@ export function transduceWater(q,i,probe,lip,gate,dt,cut){
   if(cut.taste||cut.ppk28)probe=lip=0
   const foot=terminal(q,i,probe,dt,cut)
   const labellar=terminal(q,i+2,lip,dt,cut)
+  const terminalLip=nerveCurrent(q,i,labellar,lip,cut)
   // Occupancy and presynaptic release are separate observations. Simultaneous
   // unresolved foot and lip inputs must not double-count the same terminal.
   q.water[i]=max(lip,cut.legacyWaterDrive ? 0.9*probe : probe)*gate
-  q.waterRelease[i]=cut.legacyWaterDrive?q.water[i]:max(labellar,foot)*gate*q.ppkGain
+  q.waterRelease[i]=cut.legacyWaterDrive?q.water[i]:max(terminalLip,foot)*gate*q.ppkGain
 }

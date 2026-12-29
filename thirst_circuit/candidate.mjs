@@ -1,3 +1,4 @@
+import { coupleLips } from './ppk_transfer.mjs'
 import { labellarState, registerLabellar, bristleInput, useSharedLobes } from './labellar.mjs'
 import { addOralMotifs, registerOralMotifs, motifState, oralMotifBase, isLuminal, oralSensorCurrents, pharyngealSample, fromMotif, jawOwner, innervateSpread } from './oral_motifs.mjs'
 import {recurrentWater} from './water_recovery.mjs'
@@ -571,6 +572,7 @@ export class UnifiedLocalCircuit {
     this.gustation = tasteState()
     enableTail(this.gustation)
     recurrentWater(this.gustation)
+    coupleLips(this.gustation)
     this.oralReturns = newReturnSignals(this.g.n)
     this.lobes = labellarState()
     this.restraintInput = new Float64Array(this.g.n)
