@@ -35,6 +35,7 @@ const sha = (x) => createHash('sha256').update(x).digest('hex')
 const signed = (_, value) => (Object.is(value, -0) ? JSON.rawJSON('-0') : value)
 assert.ok(Object.is(JSON.parse(JSON.stringify(-0, signed)), -0))
 const root = resolve(arg('--root', '.'))
+const withContact=args.includes('--require-contact-state')||existsSync(resolve(root,'thirst_circuit/contact_readout.mjs'))
 const withCompartments=args.includes('--require-compartments')||existsSync(resolve(root,'thirst_circuit/body_readout.mjs'))
 const withAir=args.includes('--require-air-state')||existsSync(resolve(root,'thirst_circuit/air_readout.mjs'))
 const withWater = args.includes('--require-water-state') || existsSync(resolve(root,'thirst_circuit/water_readout.mjs'))
@@ -132,6 +133,24 @@ if (direct) {
     const r=JSON.parse(readFileSync(resolve(root,'thirst_circuit/wing_afferents.json'))).cells
     for(let k=0;k<2;k++)assert.deepEqual(receptorSlots[k], t.flatMap(([, ,j],i)=>r[j][3]===k?[i]:[]))
   }
+  const hairs=withContact?JSON.parse(readFileSync(resolve(root,'motor/oral.json'))):null
+  // Read from the tick and fluid ledger independently of the UI function.
+  const brush=()=>{
+    const now=w.ms>0&&a.alive
+    const side=[0,0]
+    if(now)for(let k=0;k<hairs.groups.bristle.length;k++)if(c.shafts.hz[k]>0)side[hairs.cells[hairs.groups.bristle[k]][2]-1]++
+    const mean=(name,half)=>{
+      const nodes=c.g.byType.get(name).filter(i=>!half||half===c.g.nodes[i].side)
+      return nodes.reduce((s,i)=>s+c.v[i],0)/nodes.length
+    }
+    const mouth=now?a.jaw.last:null
+    const j=mouth?.index??-1
+    return [...side,...[0,1].map(k=>Number((mouth?.hit[k]??-1)>=0)),
+      j>=0?a.stats.intakeBySource[j]-mouth.before:0, now?(a.intake??0)*.01*150:0,
+      a.digest.volume*150,now?Math.max(...a.oral.pharynx):0,
+      ...['GNG054','GNG252','GNG094','GNG108'].map(name=>mean(name)),
+      mean('MN9'),.5*(mean('MN4a')+mean('MN4b')),mean('MN6'),mean('MN7','L'),mean('MN7','R'),b.mouth.open]
+  }
   const readChemistry=()=>{
     const g=a.digest,cavity=g.cavity,v=cavity.tract,p=b.feeding,w=a.thermal.fluid
     const avg=xs=>xs.reduce((t,y)=>t+y,0)/xs.length
@@ -200,6 +219,7 @@ if (direct) {
     ]}:{}),
     ...(withAir?{airCells:air(),t2:pose(a).t2}:{}),
     ...(withCompartments?readChemistry():{}),
+    ...(withContact?{contactCells:brush(),lipPitch:pose(a).lipPitch}:{}),
   })
   advance=()=>{
     snapshot={x:a.x,y:a.y,yaw:a.yaw}
@@ -260,6 +280,7 @@ if (direct) {
       ...(withWater?{waterCells:a.waterCells}:{}),
       ...(withAir?{airCells:a.airCells,t2:p.t2}:{}),
       ...(withCompartments?{tractCells:a.tractCells,wingCells:a.wingCells}:{}),
+      ...(withContact?{contactCells:a.contactCells,lipPitch:p.lipPitch}:{}),
     }
   }
   replay = (previous, now) => {
@@ -274,6 +295,7 @@ if (direct) {
   }
 }
 const h = createHash('sha256')
+const beforeContact=createHash('sha256')
 const previousPanel = createHash('sha256')
 const sameController = createHash('sha256')
 const seen = () => h.copy().digest('hex')
@@ -318,9 +340,19 @@ for (let i = 1; i <= count; i++) {
     assert.ok(y[4]>=y[6]&&y[5]>=y[7])
     assert.equal(y[17],q.muscle[4])
   }
+  if(withContact){
+    const {contactCells:tip,lipPitch,...prior}=q
+    assert.ok(tip.length===18&&tip.every(Number.isFinite)&&lipPitch.length===2&&lipPitch.every(Number.isFinite))
+    assert.ok(tip[0]>=0&&tip[0]<=23&&tip[1]>=0&&tip[1]<=17)
+    assert.ok(!tip[4]||tip[2]||tip[3])
+    assert.ok(Math.abs(tip[4]-q.tractCells[0]+previous.tractCells[0])<1e-7)
+    assert.ok(Math.abs(tip[5]-q.tractCells[2]+previous.tractCells[2])<1e-7)
+    assert.ok(Math.abs(tip[6]-previous.tractCells[1]-tip[4]+tip[5])<1e-7)
+    beforeContact.update(JSON.stringify(prior,signed)+'\n')
+  }
   h.update(JSON.stringify(q, signed) + '\n')
   if(withWater){
-    const {airCells,t2,tractCells,wingCells,...existing}=q
+    const {airCells,t2,tractCells,wingCells,contactCells,lipPitch,...existing}=q
     if(withAir){
       assert.equal(airCells.length,17)
       assert.ok(airCells.every(Number.isFinite))
@@ -372,6 +404,7 @@ if(withWater){
   report.priorFieldsDigest=previousPanel.digest('hex')
   if(ref)assert.equal(report.priorFieldsDigest,ref.priorFieldsDigest)
 }
+if(withContact)report.beforeContact=beforeContact.digest('hex')
 if(withAir)report.previousReadouts=sameController.digest('hex')
 report.complete = true
 report.same = ref

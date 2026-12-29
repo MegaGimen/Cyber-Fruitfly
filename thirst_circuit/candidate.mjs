@@ -1,3 +1,4 @@
+import { contactReadout } from './contact_readout.mjs'
 import {registerContactLoad,contactDrive} from './contact_load.mjs'
 import { newShaftBank, sampleShafts } from './shaft_touch.mjs'
 import {registerMouthTouch, mouthCurrent, touchPotential} from './mouth_touch.mjs'
@@ -2171,6 +2172,7 @@ export class CandidateObservation extends BaseObservation {
         f.oralCells=oralReadout(a)
         f.waterCells=waterReadout(a)
         f.tractCells=tractReadout(a)
+        f.contactCells=contactReadout(a,this.w.ms)
         f.wingCells=feedbackReadout(a)
         f.court = courtReadout(a)
         f.displayCells=displayReadout(a)

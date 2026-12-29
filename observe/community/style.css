@@ -756,11 +756,13 @@ body.minimal #mapbox {
 /* Keep the full 18-row tables visible next to the scene on a laptop.
    On short screens the existing scrollable panel remains available. */
 @media (min-width: 856px) {
+  #contactCells,
   #tractCells,
   #wingCells {
     margin-top: 9px;
     line-height: clamp(18px, calc((100vh - 418px) / 18), 23.4px);
   }
+  #contactCells .row,
   #tractCells .row,
   #wingCells .row {
     gap: 4px;

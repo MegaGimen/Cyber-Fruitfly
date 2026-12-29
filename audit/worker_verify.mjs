@@ -94,6 +94,24 @@ async function ensureGraph() {
   graphLoaded = true
 }
 
+function contactFrame(f, key, previous) {
+  const q=f.contactCells
+  if (!q&&!process.argv.includes('--require-contact-state'))return
+  assert.ok(q?.length===18&&q.every(Number.isFinite),'touch panel '+key)
+  assert.ok(q[0]>=0&&q[0]<=23&&q[1]>=0&&q[1]<=17&&Number.isInteger(q[0])&&Number.isInteger(q[1]))
+  assert.ok([0,1].includes(q[2])&&[0,1].includes(q[3]))
+  assert.ok(q[4]>=0&&q[5]>=0&&(!q[4]||q[2]||q[3]),'real draw '+key)
+  const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-7,'contact '+key+' '+a+' vs '+b)
+  near(q[6],f.tractCells[1])
+  near(q[12],.5*(f.oralCells[8]+f.oralCells[9]))
+  near(q[17],f.oralCells[13])
+  if(previous){
+    near(q[4],f.tractCells[0]-previous[0])
+    near(q[5],f.tractCells[2]-previous[2])
+    near(q[6],previous[1]+q[4]-q[5])
+  }
+}
+
 // 1. Verify all previous presets and all matched living conditions boot (2 steps) inside the packed Worker
 let bootCount = 0
 let frameChecks = 0
@@ -125,6 +143,7 @@ for (const [key, , cfg] of presets) {
       assert.ok(Number.isInteger(b[14])&&Number.isInteger(b[15]))
       close(b[17],f.flightCells[23])
     }
+    contactFrame(f,key)
     if (process.argv.includes('--require-dsk')) {
       assert.ok(f.body?.length===13 && f.body[12]>=0 && f.body[12]<=1,'DSK readout '+key)
       assert.ok(f.dskCells?.length===6 && f.dskCells.every(Number.isFinite),'individual DSK cells '+key)
@@ -170,9 +189,12 @@ for (const [key, steps] of checks) {
   let maxLocalActive = 0
   let maxMN9Rate = 0
   let sweepFrames = 0
+  let previousTract=v.frame.flies[0]?.tractCells
   for (let i = 0; i < steps; i++) {
     v = send({ step: 1 })
     const f = v.frame.flies[0]
+    contactFrame(f,key,previousTract)
+    previousTract=f.tractCells
     if ((f.local?.active ?? 0) > maxLocalActive) maxLocalActive = f.local.active
     if (key.startsWith('dust')) {
       assert.ok(f.maintenance?.length === 15 && f.maintenance.every(Number.isFinite))
