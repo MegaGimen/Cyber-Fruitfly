@@ -54,6 +54,36 @@ function inventory(path) {
     rightPulses: see(motor.spikes)[1],
     flights: s.flights,
   }
+  const cavity = see(digest.cavity)
+  const t = see(cavity?.tract)
+  if (t) {
+    const close = (x, y) => assert.ok(Math.abs(x - y) < 1e-5, x + ' differs from ' + y)
+    close(t.takenNL, t.enteredNL + t.directNL + digest.volume * 150)
+    close(t.takenWaterNL, digest.waterNL + fluid.swallowed)
+    close(t.enteredNL, t.cropNL + t.emptiedNL)
+    close(t.cropWaterNL + t.passedWaterNL, fluid.swallowed)
+    close(t.takenNMol, t.oralNMol + t.cropNMol + t.intestineNMol + t.absorbedNMol)
+    close(t.passedWaterNL + t.cropWaterNL, fluid.gut + fluid.absorbed)
+    close(t.cropNL, result.cropNL)
+    assert.ok(t.cropWaterNL <= fluid.gut + 1e-7 && t.cropWaterNL <= t.cropNL + 1e-7)
+    assert.ok(t.cropEnergy <= digest.stored + 1e-7 && t.maxError < 1e-5)
+    Object.assign(result, {
+      drawnNL: t.takenNL,
+      retainedInMouthNL: digest.volume * 150,
+      enteredCropNL: t.enteredNL,
+      directToMidgutNL: t.directNL,
+      leftCropNL: t.emptiedNL,
+      heldWaterNL: t.cropWaterNL,
+      intestinalWaterNL: fluid.gut - t.cropWaterNL,
+      swallowedSucroseNMol: t.ingestedNMol,
+      cropSucroseNMol: t.cropNMol,
+      intestinalSucroseNMol: t.intestineNMol,
+      absorbedSucroseNMol: t.absorbedNMol,
+      peakStorageNL: t.peakNL,
+      hydraulicLimits: cavity.limitedSteps,
+      maxCompartmentError: t.maxError,
+    })
+  }
   for (const [k, x] of Object.entries(result)) {
     if (!['room', 'head', 'checkpoint'].includes(k)) assert.ok(Number.isFinite(x), k)
   }
