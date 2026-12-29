@@ -1,3 +1,4 @@
+import { gateWing, makeWingInhibition } from './wing_inhibition.mjs'
 import { senseWings, wingTerminals, priorWingSet, addReceptorCounts, wingProjection } from './wing_afferents.mjs'
 import { landingSignals } from './landing_state.mjs'
 import {landingState,relayInput} from './landing_ensemble.mjs'
@@ -96,7 +97,7 @@ function strain(a, cut, ids) {
     q.contact[j] = cut.powerTarsi || off('contact', j, cut, ids) ? 0 : f.contact[pools.contact[j]]
   }
   for (let i = 0; i < q.wingCS.length; i++) {
-    const v = f.wingCS[pools.wingCS[i]]
+    const v = q.wingInhibition.active ? q.wingInhibition.release[i] : f.wingCS[pools.wingCS[i]]
     q.wingCS[i] = cut.airFeedback || cut.wingCS || off('wingCS', i, cut, ids) ? 0 : v
   }
 }
@@ -193,7 +194,10 @@ function recruit(a, b, s, cut = {}) {
   f.arrest = 0
   // Isolated historical fixtures call Flight.afferents directly.
   // Sample the same wing receptors there if no intake occurred this tick.
-  if(state.wingTerminals.steps===state.integrations)senseWings(state.wingTerminals,f,cut,ids)
+  if(state.wingTerminals.steps===state.integrations){
+    senseWings(state.wingTerminals,f,cut,ids)
+    gateWing(a,f,b.legs,cut,ids)
+  }
   strain(a, cut, ids)
   feedbackStep(t, f, b.environment.flight, a.clean, cut, ids)
   const extraRaise = receive(
@@ -260,6 +264,7 @@ export function bindWingPower(a) {
   t.wingPower.descent ??= landingState()
   t.wingPower.landingState ??= landingSignals()
   t.wingPower.wingTerminals ??= wingTerminals()
+  t.wingPower.wingInhibition ??= makeWingInhibition()
   bindAirflow(a)
   f.recruit = recruit.bind(f, a)
   if (!previous.has(f)) previous.set(f, f.thoracic)

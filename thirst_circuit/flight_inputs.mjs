@@ -1,3 +1,4 @@
+import { gateWing } from './wing_inhibition.mjs'
 import {senseWings} from './wing_afferents.mjs'
 // The reference motor/flight.mjs is sealed by survival3. The source test
 // checks its entire upstream transduction with four antennal inputs
@@ -157,6 +158,7 @@ export function flightInputs(a, s, legs, cut) {
   P['long>gfc'](this.long, buf.gfc, 1 / 90)
   const ids = bodyMask(cut)
   senseWings(a.thirstCandidate.wingPower.wingTerminals,this,cut,ids)
+  gateWing(a,this,legs,cut,ids)
   gfcPool(a, this, legs, cut, ids)
   const aff = sampleCollaterals(a, this, legs, cut, ids)
   for (let i = 0; i < 2; i++) {

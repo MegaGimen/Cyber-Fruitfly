@@ -1,3 +1,4 @@
+import { wingTransfer } from './wing_inhibition.mjs'
 import {wingProjection} from './wing_afferents.mjs'
 // One AN19B001 population for loom, contact, initiation and wing motion.
 // The lower thoracic, TTM and hinge dynamics follow motor/initiation and
@@ -99,7 +100,7 @@ export function musclePool(a, scale, cut) {
   const { buf, drive, boost, tect, restrict, swerve, wingCS, vertical } = this
   P['drive>restrict'](drive, buf.restrict.fill(0), 1 / 100)
   P['boost>restrict'](boost, buf.restrict, 1 / 155)
-  P['wingCS>restrict'](wingCS, buf.restrict, 1 / 225)
+  wingTransfer(q,'wingCS>restrict',wingCS, buf.restrict, 1 / 225)
   P['swerve>restrict'](swerve, buf.restrict, 1 / 60)
   if (!cut.upperToTect) launch['upper>restrict'](upper, buf.restrict, 1 / 100)
   addFeedback(q.feedback, 'restrict', buf.restrict, 1 / 225)
@@ -108,7 +109,7 @@ export function musclePool(a, scale, cut) {
   P['drive>tect'](drive, buf.tect.fill(0), 1 / 95)
   P['saccade>tect'](this.saccade, buf.tect, 1 / 95)
   P['boost>tect'](boost, buf.tect, 1 / 65)
-  P['wingCS>tect'](wingCS, buf.tect, 1 / 260)
+  wingTransfer(q,'wingCS>tect',wingCS, buf.tect, 1 / 260)
   P['swerve>tect'](swerve, buf.tect, 1 / 60)
   P['tect>tect'](tect, buf.tect, 1 / 320)
   P['restrict>tect'](restrict, buf.tect, 1 / 340)
@@ -161,7 +162,7 @@ export function musclePool(a, scale, cut) {
   P['saccade>chin'](this.saccade, buf.chin, 1 / 210)
   P['swerve>chin'](swerve, buf.chin, 1 / 32)
   P['haltere>chin'](this.haltere, buf.chin, 1 / 650)
-  P['wingCS>chin'](wingCS, buf.chin, 1 / 820)
+  wingTransfer(q,'wingCS>chin',wingCS, buf.chin, 1 / 820)
   wingProjection(q.wingTerminals,'chin',buf.chin,cut,1/820)
   settle(this.chin, buf.chin, 0.8, cut.chin ? 0 : 1)
   const steering = buf.steerMN.fill(0)
@@ -177,7 +178,7 @@ export function musclePool(a, scale, cut) {
   P['saccade>steerMN'](this.saccade, steering, 1 / 560)
   P['bank>steerMN'](this.bank, steering, 1 / 125)
   P['haltere>steerMN'](this.haltere, steering, 1 / 940)
-  P['wingCS>steerMN'](wingCS, steering, 1 / 2500)
+  wingTransfer(q,'wingCS>steerMN',wingCS, steering, 1 / 2500)
   P['drive>steerMN'](drive, steering, 1 / 960)
   P['boost>steerMN'](boost, steering, 1 / 875)
   settle(this.steerMN, steering, 0.71, cut.steeringMN ? 0 : 1)

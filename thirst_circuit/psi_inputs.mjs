@@ -34,7 +34,7 @@ if (
 const seen = new Set()
 const counts = new Int32Array(targets.length)
 const columns = Object.entries(db.edges).map(([key, rows]) => {
-  const slots = [],
+  const rawSlots = [], slots = [],
     dst = [],
     gain = [],
     body = [],
@@ -46,6 +46,7 @@ const columns = Object.entries(db.edges).map(([key, rows]) => {
     seen.add(pair)
     counts[k] += count
     if (!polarity) continue
+    rawSlots.push(j)
     slots.push(pools[key]?.[j] ?? j)
     dst.push(k)
     gain.push(count * polarity)
@@ -54,6 +55,7 @@ const columns = Object.entries(db.edges).map(([key, rows]) => {
   }
   return {
     key,
+    rawSlots: Int32Array.from(rawSlots),
     slots: Int32Array.from(slots),
     to: Uint8Array.from(dst),
     gain: Float64Array.from(gain),
@@ -137,7 +139,9 @@ export function sampleCollaterals(a, f, legs, cut, bodyIds) {
   for (const group of columns) {
     const { key, slots, to, gain, body, nt } = group
     if (blocked(key, cut)) continue
-    const rate = extra[key] ?? f[key]
+    const terminal=key==='wingCS'&&m.wingInhibition?.active
+    const rate=terminal?m.wingInhibition.release:(extra[key]??f[key])
+    const from=terminal?group.rawSlots:slots
     const subtotal =
       key === 'wingCS'
         ? q.wing
@@ -152,7 +156,7 @@ export function sampleCollaterals(a, f, legs, cut, bodyIds) {
       const k = to[z]
       if (bodyIds?.has(body[z]) || (cut.noGluPSI && nt[z] === 3)) continue
       if (k < 2 ? cut.noAdditionalPSI : cut.noAdditionalRaise) continue
-      const x = rate[slots[z]] * gain[z]
+      const x = rate[from[z]] * gain[z]
       input[k] += x
       open[k] += Math.abs(x)
       if (subtotal) subtotal[k] += x

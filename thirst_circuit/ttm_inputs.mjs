@@ -37,7 +37,7 @@ const incoming = names.map((label) => {
     if (slot < 0 || slot == null) throw Error('TTM sensory bin ' + label)
     seen.add(key)
     contacts += count
-    return { slot, j, weight: count * sign, body, nt }
+    return { slot, sensor: i, j, weight: count * sign, body, nt }
   })
   if (contacts !== data.contacts[label]) throw Error('TTM input count ' + label)
   return { label, src, dst, rows }
@@ -70,12 +70,12 @@ export function localInhibition() {
   }
 }
 const upper = initiation.groups.upper.map((id) => thorax.groups.raise.indexOf(id))
-function project(edge, v, into, open, cut, ids, part = null) {
+function project(edge, v, into, open, cut, ids, part = null, individual = false) {
   const rows = edge.rows
   for (let k = 0; k < rows.length; k++) {
     const row = rows[k]
     if (ids?.has(row.body) || (cut.noGluIN13 && row.nt === 3)) continue
-    const x = v[row.slot] * row.weight
+    const x = v[individual ? row.sensor : row.slot] * row.weight
     into[row.j] += x
     if (open) open[row.j] += Math.abs(x)
     if (part) part[row.j] += x
@@ -113,7 +113,8 @@ function sampleInterneurons(a, f, legs, b, cut, ids) {
     )
       continue
     const part = k === 'wingCS' ? b.wing : k === 'bristles' ? b.bristles : k === 'gfc' ? b.fromGFC : null
-    project(e, shared[k] ?? f[k], b.charge, b.conductance, cut, ids, part)
+    const terminal=k==='wingCS'&&m.wingInhibition?.active
+    project(e, terminal?m.wingInhibition.release:(shared[k]??f[k]), b.charge, b.conductance, cut, ids, part, terminal)
   }
   if(!cut.airFeedback && !cut.wingCS && !cut.wingIN13)
     wingProjection(m.wingTerminals,'in13',b.charge,cut,1,b.conductance,b.wing)
