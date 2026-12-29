@@ -1,6 +1,6 @@
-// The reference motor/flight.mjs is sealed by survival3. Keep its upstream
-// transduction byte-equivalent modulo indentation (checked in the unit test).
-// The local variant changes only recruitment at the final thoracic convergence.
+// The reference motor/flight.mjs is sealed by survival3. The source test
+// checks its entire upstream transduction with just four registered
+// antennal inputs. Later sections share the existing thoracic membranes.
 import { windPool } from './wind_collaterals.mjs'
 import {sampleCollaterals, collateralCurrent, blockedIntermediate} from './psi_inputs.mjs'
 import {ttmCurrent} from './ttm_inputs.mjs'

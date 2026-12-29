@@ -9,14 +9,30 @@ import { vector, side } from '../motor/connect.mjs'
 const close = (x, y) => assert.ok(Math.abs(x - y) < 1e-10, x + ' differs from ' + y)
 const read = (k) => readFileSync(new URL('../' + k, import.meta.url), 'utf8')
 
-test('the sealed reference and local transduction coincide until thoracic convergence', () => {
+test('preserve every sealed transduction line and require all four registered wind projections at their exact sites', () => {
   const section = (s) =>
     s
       .slice(s.indexOf('const { contact, previous, buf, loom, flow } = this'), s.indexOf("P['long>gfc']("))
       .replace(/\s/g, '')
-  const ref = section(read('motor/flight.mjs'))
-  assert.ok(ref.length > 3700)
-  assert.equal(section(read('thirst_circuit/flight_inputs.mjs')), ref)
+  // Build an exact expectation from the historical module. Do not
+  // strip or ignore any lines in the implementation under test.
+  const ref = read('motor/flight.mjs')
+  const sites = [
+    [
+      'settle(this.flowIN,',
+      "const air=a.thirstCandidate.wingPower.antenna\nwindPool(air,'flowIN',buf.flowIN)",
+    ],
+    ['// AN08B098 increases', "windPool(air,'gf',buf.gf)"],
+    ['settle(this.long,', "windPool(air,'long',buf.long)"],
+    ['settle(this.land,', "windPool(air,'land',buf.land)"],
+  ]
+  let expected = ref
+  for (const [at, addition] of sites) {
+    assert.equal(ref.split(at).length, 2)
+    expected = expected.replace(at, addition + '\n' + at)
+  }
+  assert.ok(section(ref).length > 3700)
+  assert.equal(section(read('thirst_circuit/flight_inputs.mjs')), section(expected))
 })
 test('one sample of tarsal and proprioceptive input, shared identities, fixed output pool', () => {
   const wings = { buf: { gfc: vector('gfc') }, gfc: vector('gfc'), contact: new Float64Array(12).fill(0.4) }
