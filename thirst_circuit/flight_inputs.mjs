@@ -1,6 +1,7 @@
 // The reference motor/flight.mjs is sealed by survival3. The source test
-// checks its entire upstream transduction with just four registered
-// antennal inputs. Later sections share the existing thoracic membranes.
+// checks its entire upstream transduction with four antennal inputs
+// and two explicit landing convergence sites. Later sections share the existing thoracic membranes.
+import {receiveLanding, landingInterneurons} from './landing_ensemble.mjs'
 import { windPool } from './wind_collaterals.mjs'
 import {sampleCollaterals, collateralCurrent, blockedIntermediate} from './psi_inputs.mjs'
 import {ttmCurrent} from './ttm_inputs.mjs'
@@ -132,7 +133,9 @@ export function flightInputs(a, s, legs, cut) {
   P['suppress>land'](this.suppress, buf.land, 1 / 18)
   P['swerve>land'](this.swerve, buf.land, 1 / 18)
   windPool(air,'land',buf.land)
+  receiveLanding(a,this,cut)
   settle(this.land, buf.land, 0.48, cut.landing ? 0 : 1, gain.land)
+  landingInterneurons(a,this,cut)
   this.reach = mean(this.land)
   P['flow>vertical'](flow, buf.vertical.fill(0), 1 / 238)
   P['loom>vertical'](this.expanding, buf.vertical, stroke / 900)

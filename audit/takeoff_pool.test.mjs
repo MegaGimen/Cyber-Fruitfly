@@ -9,7 +9,7 @@ import { vector, side } from '../motor/connect.mjs'
 const close = (x, y) => assert.ok(Math.abs(x - y) < 1e-10, x + ' differs from ' + y)
 const read = (k) => readFileSync(new URL('../' + k, import.meta.url), 'utf8')
 
-test('preserve every sealed transduction line and require all four registered wind projections at their exact sites', () => {
+test('preserve every sealed transduction line and require registered wind and landing inputs at their exact sites', () => {
   const section = (s) =>
     s
       .slice(s.indexOf('const { contact, previous, buf, loom, flow } = this'), s.indexOf("P['long>gfc']("))
@@ -24,7 +24,8 @@ test('preserve every sealed transduction line and require all four registered wi
     ],
     ['// AN08B098 increases', "windPool(air,'gf',buf.gf)"],
     ['settle(this.long,', "windPool(air,'long',buf.long)"],
-    ['settle(this.land,', "windPool(air,'land',buf.land)"],
+    ['settle(this.land,', "windPool(air,'land',buf.land)\nreceiveLanding(a,this,cut)"],
+    ['this.reach = mean(this.land)', 'landingInterneurons(a,this,cut)'],
   ]
   let expected = ref
   for (const [at, addition] of sites) {

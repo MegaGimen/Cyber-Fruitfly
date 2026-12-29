@@ -3,6 +3,7 @@
 // or desired limb position is available here.
 import { project as P, types, leg, gain, id, vector } from '../motor/connect.mjs'
 import db from '../motor/projections.json' with { type: 'json' }
+import {finishLanding} from './landing_ensemble.mjs'
 import { strideRefHz } from './stride.mjs'
 const { tanh, max, sqrt } = Math
 const N = id.legMN.length
@@ -84,6 +85,7 @@ export function preparePosture(a, cut) {
     if (!cut.noLandingPre) P['land>pre'](f.land, q.landPre, strideRefHz)
     if (!cut.noLandingDirect) P['land>legMN'](f.land, q.landDirect, strideRefHz)
   }
+  if(a.thirstCandidate.wingPower?.descent)finishLanding(a,cut,q)
   // Retire the two former parallel readouts even after a reversible cut.
   l.postureMN.fill(0)
   l.landing.fill(0)

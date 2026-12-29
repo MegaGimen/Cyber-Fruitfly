@@ -1,3 +1,4 @@
+import {armInput} from './landing_ensemble.mjs'
 import { newPackets, deliver, useCourtEvents } from './court_events.mjs'
 import { chargeOwner } from './oral_returns.mjs'
 import { updateFeedback } from './song_feedback.mjs'
@@ -104,7 +105,7 @@ function abdomen(e, z, cut, bodyIds, dt) {
   e.unit = mean(motor)
   e.curl = mix(e.curl, clip(e.unit / abdominalMax), 0.062, dt)
 }
-export function transmit(e, z, cut, bodyIds, dt = 0.01, oral = null) {
+export function transmit(e, z, cut, bodyIds, dt = 0.01, oral = null, descent = null) {
   // Signed connections on both limbs, including inhibition. A relay
   // reaching both effector sets has one state and one averaged trace.
   for (const k of ['arm', 'jaw', 'joint']) {
@@ -114,7 +115,8 @@ export function transmit(e, z, cut, bodyIds, dt = 0.01, oral = null) {
     P['asp>' + k](sample, current, k === 'arm' || k === 'fore' ? db.reference.foreGain : 1)
     for (let j = 0; j < current.length; j++) {
       const shut = cut.aspRelay || block(k, j, cut, bodyIds)
-      z[k][j] = shut ? 0 : mix(z[k][j], max(0, tanh(current[j] / 130)), 0.025, dt)
+      const drive=k==='arm'?armInput(descent,j,current[j]/130):current[j]/130
+      z[k][j] = shut ? 0 : mix(z[k][j], max(0, tanh(drive)), 0.025, dt)
     }
   }
   for (const k of ['oral', 'fore']) {
@@ -222,7 +224,7 @@ function update(a, b, w, s, cut, dt) {
   e.current = mean(e.engage)
   if (cut.gradedASP) terminalStep(z, e.engage, dt)
   else z.ms += 10
-  transmit(e, z, cut, bodyIds, dt, tc.circuit)
+  transmit(e, z, cut, bodyIds, dt, tc.circuit,tc.wingPower?.descent)
   sumOral(tc.circuit, z)
   e.pressure = mix(e.pressure, cut.genitalPiezo ? 0 : clip(s.pressure * 1.8), 0.022, dt)
   e.tap = mean(z.foreForce)
