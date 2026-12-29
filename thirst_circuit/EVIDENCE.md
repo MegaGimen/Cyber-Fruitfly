@@ -1,3 +1,7 @@
+## Correction to the oral identities
+
+The archived experiments that used the label Clavicle directly targeted GNG228 (17079 and 25992). The v1 annotation identifies ANXXX462a as Clavicle, and GNG042 as Quasimodo. See the [identity audit and original identifiers](../audit/ORAL_IDENTITIES.md). Earlier results remain evidence about the original body IDs. Below, GNG228 means those original cells.
+
 # Evidence & Connectome Audit for `thirst_circuit`
 
 Every claim below is strictly separated into three layers: **(A) Published literature**, **(B) Single-specimen MaleCNS connectome facts** (`results/thirst_circuit/connectome_survey.json`), and **(C) Biophysical modeling hypotheses & data gaps**. Female FlyWire IDs are never mixed into male graphs.
@@ -30,7 +34,9 @@ All indices, bodyIds, `somaSide`/`rootSide`, predicted NT signs (`ntsign.bin`), 
 ### 1. MaleCNS Type Crosswalk (`flywireType` matches inside the male specimen)
 | Role | MaleCNS `type` | `flywireType` | Male `bodyId`s | Predicted Sign |
 |---|---|---|---|---|
-| Clavicle | `GNG228` | `CB0501` | `17079` (L), `25992` (R) | `+1` |
+| Clavicle | `ANXXX462a` | `AN_GNG_30` | `19480`, `514625` | `+1` |
+| Quasimodo | `GNG042` | `CB0118` | `15321`, `15734` | `-1` |
+| GNG228 | `GNG228` | `CB0501` | `17079` (L), `25992` (R) | `+1` |
 | Usnea | `GNG175` | `CB0008` | `17709`, `518540` | `-1` (GABA pred.) |
 | Phantom | `GNG229` | `CB0062` | `13083`, `18590` | `-1` (GABA pred.) |
 | Fdg | `GNG588` | `CB0038` | `12617`, `14321` | `+1` |
@@ -41,16 +47,16 @@ All indices, bodyIds, `somaSide`/`rootSide`, predicted NT signs (`ntsign.bin`), 
 
 ### 2. Taste & Thirst Interoceptive Wiring
 - **`ISN` (4 cells) → `GNG094` (416 syn)**, `PRW004`/BiT (442 syn), `AstA1` (454 syn), `DNd01` (1,386 syn), `GNG353` (13 syn), `GNG468` (3 syn).
-- **`GNG094` (predicted inhibitory `-1`) → `GNG228`/Clavicle (91 syn)** and **`GNG089` (135 syn)**, forming an anatomical disinhibition motif when `ISN` is silenced by thirst.
-- **`GNG228` (Clavicle, 2 cells, excitatory)**:
+- **`GNG094` (predicted inhibitory `-1`) → `GNG228` (91 syn)** and **`GNG089` (135 syn)**, forming an anatomical disinhibition motif when `ISN` is silenced by thirst.
+- **`GNG228` (2 cells, excitatory)**:
   - Incoming: `LB3d` (247), `GNG542` (190), `LB3c` (184), `GNG198` (104), `GNG582` (103), **`GNG094` (91)**, **`LB3a` (51)**, **`LB3b` (50)**.
   - Outgoing: `GNG498` (110), `GNG128` (107), `DNg96` (95), **`GNG588`/Fdg (95)**, **`DNge173`/Bract (88)**, **`DNge174`/Bract (57)**, `GNG572` (70).
 - **Complete excitatory chains in `thirst_circuit/circuit.json` (`oral`: 109 nodes, 1,451 edges; zero motor shortcuts)**:
   - Tarsal sugar: `LgAG2` (11) → `GNG353` (292) → `GNG468` (226) → `GNG588`/Fdg (459) → `GNG143` (292) → `GNG108`/Roundup (359) → `MN9` (381), `MN4a` (135), `MN4b` (92), `MN6` (63).
   - Labellar sugar: `LB3b`/`LB3c` → `GNG232`/G2N-1 (537) → `GNG108`/Roundup (114) → `MN9`/`MN4a`/`MN4b`/`MN6`.
-  - Labellar water: `LB3a` → `GNG228`/Clavicle (51) → `GNG588`/Fdg (95) & `DNge173/174`/Bract (145) → `GNG143` → `GNG108`/Roundup → `MN9`/`MN4a`/`MN4b`/`MN6`; and `LB3a` → `GNG089` (163) → `MN7` (305) + `GNG108` (61).
+  - Labellar water: `LB3a` → `GNG228` (51) → `GNG588`/Fdg (95) & `DNge173/174`/Bract (145) → `GNG143` → `GNG108`/Roundup → `MN9`/`MN4a`/`MN4b`/`MN6`; and `LB3a` → `GNG089` (163) → `MN7` (305) + `GNG108` (61).
 - **Other tarsal GRNs**: `LgAG5` (4) projects strongly to `GNG087`/Scapula (734) and `GNG016` (522).
-- **Labellar water GRNs (`LB3a`, 17 cells)**: `GNG175`/Usnea (486, reciprocal 824), `GNG229`/Phantom (481), `DNg67` (388), `GNG042` (196), `GNG452` (173), `GNG089` (163), `GNG054` (155), `GNG228`/Clavicle (51).
+- **Labellar water GRNs (`LB3a`, 17 cells)**: `GNG175`/Usnea (486, reciprocal 824), `GNG229`/Phantom (481), `DNg67` (388), `GNG042` (196), `GNG452` (173), `GNG089` (163), `GNG054` (155), `GNG228` (51).
 
 ### 3. Hygrosensory 2-Hop Laterality to `DNa02` / `DNg13` / `DNa03` (using `somaSide` + predicted `ntsign`)
 Direct `HRN → PN`:
@@ -73,5 +79,5 @@ Direct `HRN → PN`:
 2. **`ppk28` osmolarity curve**: Cameron 2010 demonstrates monotonic solute suppression, but exact continuous EC50 for sucrose on MaleCNS `LB3a` firing is not tabulated in raw data here. We parameterize a smooth Hill-type hypo-osmotic suppression curve `1 / (1 + (molarity / K_osm)^n)` (with `K_osm ≈ 0.08 M`, `n = 2`, giving `1.0` at 0 mM pure water, `~0.39` at 100 mM, `~0.013` at 700 mM sucrose) and sweep concentrations `0–1000 mM` in Step 4.
 3. **Physical water activity**: Juice vapor pressure follows a Raoult-law approximation `a_w = 55.5 / (55.5 + molarity)` (~0.988 at 700 mM sucrose) — NOT zeroed!
 4. **Slow hygrosensory adaptation**: `IR68a`/`IR40a`/`IR8a` exhibit a tonic + phasic-adapting receptor current (time constant `τ_adapt` on the order of seconds, qualitatively consistent with Chu 2024 Fig S2 25 s decay), so sustained static high humidity without water ingestion naturally reduces `VP5` moist-drive contrast.
-5. **Fast transmitter vs neuropeptide co-transmission**: `Usnea` (`GNG175`) is predicted GABAergic (`-1`) yet necessary for water PER in Shiu 2024 (`Amontillado` neuropeptide hypothesis). Our local circuit does NOT silently flip `Usnea` to `+1`; instead, we model the verified `LB3a → Clavicle(GNG228) → Fdg(GNG588)/Bract` pathway plus state-dependent interoceptive modulation at `GNG228`/`GNG094`/`ISN`/`BiT` as explicit, documented membrane-level hypotheses.
+5. **Fast transmitter vs neuropeptide co-transmission**: `Usnea` (`GNG175`) is predicted GABAergic (`-1`) yet necessary for water PER in Shiu 2024 (`Amontillado` neuropeptide hypothesis). The original circuit retained its inhibitory sign and the anatomical `LB3a → GNG228 → Fdg(GNG588)/Bract` pathway plus state-dependent interoceptive modulation at `GNG228`/`GNG094`/`ISN`/`BiT` as explicit, documented membrane-level hypotheses.
 6. **Tonic receptor vs central background drive**: Exact resting firing rates and synaptic efficacy scales (mV per contact) are estimated physiological parameters, fixed before running the 10 held-out seeds.

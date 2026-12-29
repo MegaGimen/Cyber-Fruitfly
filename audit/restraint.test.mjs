@@ -1,3 +1,4 @@
+import {oralMotifBase,oralMotifEnd} from '../thirst_circuit/oral_motifs.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { CandidateRoom, UNIFIED_G as g } from '../thirst_circuit/candidate.mjs'
@@ -12,7 +13,8 @@ import engagement from '../thirst_circuit/engagement.json' with { type: 'json' }
 test('DSOG1 uses the four matched cells and 11 independently thresholded two-hop partners', () => {
   assert.equal(data.base, returnEnd)
   assert.equal(data.nodes.length, 13)
-  assert.equal(g.n, restraintEnd)
+  assert.equal(oralMotifBase,restraintEnd)
+  assert.equal(g.n,oralMotifEnd)
   assert.equal(new Set(g.nodes.map(x => x.bodyId)).size, g.n)
   assert.deepEqual(data.dsog.map(i => g.nodes[i].bodyId).sort((a,b)=>a-b), [10394,10959,10967,11131])
   assert.equal(g.dsog.reduce((s,v) => s+v,0), 4)

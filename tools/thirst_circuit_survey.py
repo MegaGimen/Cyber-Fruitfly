@@ -121,12 +121,13 @@ def main():
         "DNge173", "DNge174",
         "MN9", "MN4a", "MN4b", "MN6", "MN7", "MN8",
     ]
-    # Also find Clavicle (CB0501 / SEZ-501) in MaleCNS flywireType
-    clavicle_hits = defaultdict(list)
+    # Historical CB0501 query for GNG228. For Clavicle use the verified
+    # ANXXX462a synonym in build_oral_motifs.py.
+    crosswalk_hits = defaultdict(list)
     for i in range(n):
         fw = fw_of(i)
         if fw and any(tag in str(fw) for tag in ["CB0501", "SEZ-501", "Clavicle", "CB4203", "CB0008", "CB0062", "CB0038", "CB0553", "CB0616", "CB0499"]):
-            clavicle_hits[f"{node_types[i]}|{fw}"].append(int(body_ids[i]))
+            crosswalk_hits[f"{node_types[i]}|{fw}"].append(int(body_ids[i]))
 
     taste_matrix = matrix_between(sensory_types, relay_types)
 
@@ -276,7 +277,7 @@ def main():
 
     data = {
         "specimen": "MaleCNS v1.0 (single male; 165,122 graph nodes)",
-        "flywire_type_crosswalk_in_male": dict(sorted(clavicle_hits.items())),
+        "flywire_type_crosswalk_in_male": dict(sorted(crosswalk_hits.items())),
         "taste_matrix_to_relays_and_motors": taste_matrix,
         "lgag_detail": lgag_detail,
         "lb3_detail": lb3_detail,
@@ -292,7 +293,7 @@ def main():
 
     # Print compact summary
     print("\n=== MaleCNS flywireType crosswalk ===")
-    for k, v in sorted(clavicle_hits.items()):
+    for k, v in sorted(crosswalk_hits.items()):
         print(f"  {k}: {v}")
     print("\n=== Thirst -> sap/slice direct synapses ===")
     for k, v in thirst_to_sap.items():

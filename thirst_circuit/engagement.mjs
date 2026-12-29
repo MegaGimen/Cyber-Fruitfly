@@ -1,3 +1,4 @@
+import { sharedRoundtree, roundtreeSites } from './oral_motifs.mjs'
 import {armInput} from './landing_ensemble.mjs'
 import { newPackets, deliver, useCourtEvents } from './court_events.mjs'
 import { chargeOwner } from './oral_returns.mjs'
@@ -31,7 +32,7 @@ const maxHz = db.reference.referenceHz
 const transmission = db.reference.abdGain
 const newPair = () => new Float64Array(2)
 const channels = Object.keys(seconds)
-export const terminalCells = [...g.arm, ...g.jaw, ...g.joint, ...m.groups.relay, ...m.groups.motor]
+export const terminalCells = [...g.arm, ...g.jaw.filter((_,j)=>!sharedRoundtree(j)), ...g.joint, ...m.groups.relay, ...m.groups.motor]
 export function blank() {
   return {
     ...fields([...names, 'asp', 'arm', 'jaw', 'joint', 'oral', 'fore']),
@@ -115,6 +116,13 @@ export function transmit(e, z, cut, bodyIds, dt = 0.01, oral = null, descent = n
     P['asp>' + k](sample, current, k === 'arm' || k === 'fore' ? db.reference.foreGain : 1)
     for (let j = 0; j < current.length; j++) {
       const shut = cut.aspRelay || block(k, j, cut, bodyIds)
+      // GNG120 has a single membrane in the oral graph. The courtship
+      // projection delivers its actual aSP22 current, but no motor copy.
+      if(k==='jaw'&&oral?.motif&&!cut.priorOralMotifs&&sharedRoundtree(j)){
+        oral.motif.jaw[j]=shut||cut.aspOral?0:current[j]/130
+        z[k][j]=0
+        continue
+      }
       const drive=k==='arm'?armInput(descent,j,current[j]/130):current[j]/130
       z[k][j] = shut ? 0 : mix(z[k][j], max(0, tanh(drive)), 0.025, dt)
     }
@@ -127,6 +135,12 @@ export function transmit(e, z, cut, bodyIds, dt = 0.01, oral = null, descent = n
     for (let j = 0; j < current.length; j++) {
       z[k][j] = cut[k === 'fore' ? 'aspFore' : 'aspOral'] || block(k, j, cut, bodyIds) ? 0 : current[j]
     }
+  }
+  // Expose the owner's last completed voltage after the old projection
+  // has finished. Its 27 outgoing motor pairs are delivered only inside
+  // the common oral graph, including on a fly without male aSP22 cells.
+  if(oral?.motif&&!cut.priorOralMotifs){
+    for(const [slot,index] of roundtreeSites)z.jaw[slot]=oral.v[index]
   }
   abdomen(e, z, cut, bodyIds, dt)
 }

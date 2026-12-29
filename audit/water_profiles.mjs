@@ -21,7 +21,7 @@ const conditions={
     releaseOff:{ppk28:true},noPump:{MN11:true},restore:{}},
   osmotic:{pool:{},sated:{},noState:{noPpkState:true},dryRecord:{ppkDesiccation:true},
     prior:{legacyWaterDrive:true},noProbe:{waterFootProxy:true},noLips:{labellar:true},
-    noClavicle:{GNG228:true},noUsnea:{GNG175:true},restore:{}},
+    noGNG228:{GNG228:true},noClavicle:{ANXXX462a:true},noQuasimodo:{GNG042:true},noUsnea:{GNG175:true},restore:{}},
   challenge:{pool:{},sated:{},small:{},sugar:{},noProbe:{waterFootProxy:true},noLips:{labellar:true},
     noPPK:{ppk28:true},noLB3a:{LB3a:true},noRoundup:{GNG108:true},noMN9:{MN9:true},
     noMN11:{MN11:true},noMN12:{MN12:true},restore:{}},

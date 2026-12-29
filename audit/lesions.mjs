@@ -11,14 +11,18 @@ import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import assert from 'node:assert/strict'
 
-const PEAK_TYPES = ['LB3a', 'GNG228', 'GNG089', 'GNG108', 'MN9', 'MN4a', 'MN4b', 'MN6', 'MN7']
+const PEAK_TYPES = ['LB3a', 'GNG228', 'ANXXX462a', 'GNG042', 'GNG585', 'GNG120', 'GNG089', 'GNG108', 'MN9', 'MN4a', 'MN4b', 'MN6', 'MN7']
 
 const CONDITIONS = [
   'control',
   'ppk28_off',
+  'noDirect_LB3a_to_GNG228_089',
   'noDirect_LB3a_to_Clav_089',
   'noLB3a_all_out',
+  'noGNG228',
   'noClavicle',
+  'noQuasimodo',
+  'noSternum',
   'noRoundup',
   'noLab_MN6_MN7',
   'onlyMN9_cut_MN4_MN6_MN7',
@@ -35,8 +39,12 @@ function applyCut(g, test) {
       const from = g.nodes[j].type
       const hit =
         (test === 'noLB3a_all_out' && from === 'LB3a') ||
-        (test === 'noDirect_LB3a_to_Clav_089' && from === 'LB3a' && (to === 'GNG228' || to === 'GNG089')) ||
-        (test === 'noClavicle' && to === 'GNG228') ||
+        (test === 'noDirect_LB3a_to_Clav_089' && from === 'LB3a' && (to === 'ANXXX462a' || to === 'GNG089')) ||
+        (test === 'noDirect_LB3a_to_GNG228_089' && from === 'LB3a' && (to === 'GNG228' || to === 'GNG089')) ||
+        (test === 'noClavicle' && to === 'ANXXX462a') ||
+        (test === 'noGNG228' && to === 'GNG228') ||
+        (test === 'noQuasimodo' && to === 'GNG042') ||
+        (test === 'noSternum' && to === 'GNG585') ||
         (test === 'noRoundup' && to === 'GNG108') ||
         (test === 'noLab_MN6_MN7' && (to === 'MN6' || to === 'MN7')) ||
         (test === 'onlyMN9_cut_MN4_MN6_MN7' && (to === 'MN6' || to === 'MN7' || to === 'MN4a' || to === 'MN4b'))
@@ -52,7 +60,8 @@ function applyCut(g, test) {
 }
 
 function runCondition(test, steps = 1000) {
-  const cut = test === 'ppk28_off' ? { ppk28: true } : {}
+  const cell={noGNG228:'GNG228',noQuasimodo:'GNG042',noClavicle:'ANXXX462a',noSternum:'GNG585',noRoundup:'GNG108'}
+  const cut = test === 'ppk28_off' ? { ppk28: true } : cell[test]?{[cell[test]]:true}:{}
   const w = new CandidateRoom(prepare('pool'), { cut })
   const a = w.flies[0]
   const c = a.thirstCandidate.circuit

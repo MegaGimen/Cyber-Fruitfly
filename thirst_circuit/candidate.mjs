@@ -1,3 +1,4 @@
+import { addOralMotifs, registerOralMotifs, motifState, oralMotifBase, isLuminal, oralSensorCurrents, pharyngealSample, fromMotif, jawOwner, innervateSpread } from './oral_motifs.mjs'
 import {recurrentWater} from './water_recovery.mjs'
 import {enableTail} from './water_tail.mjs'
 import { windCore } from './wind_collaterals.mjs'
@@ -329,13 +330,14 @@ function oralAfferents(core) {
 }
 
 export const UNIFIED_G = buildUnifiedGraph(
-  addRestraint(addReciprocalRelays(addTasteFeedback(addStateRelays(addHumidityInputs(addLegTaste(oralAfferents(circuit.unified))))))),
+  addOralMotifs(addRestraint(addReciprocalRelays(addTasteFeedback(addStateRelays(addHumidityInputs(addLegTaste(oralAfferents(circuit.unified)))))))),
 )
 UNIFIED_G.dendriticLoad = dendriticLoads(UNIFIED_G)
 includeStateLoads(UNIFIED_G)
 installFeedbackLoads(UNIFIED_G)
 registerReturns(UNIFIED_G)
 registerRestraint(UNIFIED_G)
+registerOralMotifs(UNIFIED_G)
 registerShunts(UNIFIED_G)
 registerRecipients(UNIFIED_G)
 validateSulfakinin(UNIFIED_G)
@@ -472,7 +474,7 @@ const NODE_MOD_MASK = new Uint8Array(UNIFIED_G.n) // 1=oral, 2=hygro, 4=vis_proj
     } else if (!isCoreActive && UNIFIED_G.thermBrMask[i]) {
       NODE_KIND[i] = KIND_THERM_BR
       NODE_TAU_SEC[i] = 0.006
-    } else if (t === 'ISN' || t === 'LB3a' || t === 'LB3b' || t === 'LB3c' || t === 'LgAG2' || t === 'LgLG4') {
+    } else if (isLuminal(t) || t === 'ISN' || t === 'LB3a' || t === 'LB3b' || t === 'LB3c' || t === 'LgAG2' || t === 'LgLG4') {
       NODE_KIND[i] = KIND_SENS_ORAL
       NODE_TAU_SEC[i] = 0.007
     } else if (t === 'HRN_VP4' || t === 'HRN_VP5') {
@@ -507,7 +509,7 @@ const NODE_MOD_MASK = new Uint8Array(UNIFIED_G.n) // 1=oral, 2=hygro, 4=vis_proj
       NODE_TAU_SEC[i] = 0.007
     } else {
       NODE_KIND[i] = KIND_OTHER_ORAL
-      NODE_TAU_SEC[i] = 0.008
+      NODE_TAU_SEC[i] = t==='GNG120' ? 0.025 : 0.008
     }
   }
   for (let slot = 0; slot < UNIFIED_G.visualProjLocal.length; slot++) {
@@ -516,6 +518,7 @@ const NODE_MOD_MASK = new Uint8Array(UNIFIED_G.n) // 1=oral, 2=hygro, 4=vis_proj
 })()
 
 const AFFERENT_TYPES = new Set([
+  'PhG1a','PhG1b','PhG3','PhG4',
   'LB3a',
   'LB3b',
   'LB3c',
@@ -627,7 +630,10 @@ export class UnifiedLocalCircuit {
     this.endoPrwInLocal = this.g.endocrineLocal.prwIn
     this.endoPrwLocal = this.g.endocrineLocal.prw
     this.endoIpcLocal = this.g.endocrineLocal.ipc
-    this.clavicleIdx = bt.get('GNG228') ?? []
+    this.motif=motifState()
+    this.clavicleIdx = bt.get('ANXXX462a') ?? []
+    this.quasimodoIdx = bt.get('GNG042') ?? []
+    this.gng228Idx = bt.get('GNG228') ?? []
     this.usneaIdx = bt.get('GNG175') ?? []
     this.fdgIdx = bt.get('GNG588') ?? []
     this.g2n1Idx = bt.get('GNG232') ?? []
@@ -688,7 +694,7 @@ export class UnifiedLocalCircuit {
     this.isnActivity = 0
     this.bitActivity = 0
     this.ipcActivity = 0
-    this.clavicleActivity = 0
+    this.clavicleActivity = this.quasimodoActivity = this.gng228Activity = 0
     this.fdgActivity = 0
     this.roundupActivity = 0
     this.usneaActivity = 0
@@ -927,6 +933,7 @@ export class UnifiedLocalCircuit {
     const tyramine = clip(h?.tyramine ?? 0)
     const dopamine = cut.DopEcR ? 0 : clip(s.dopamineGain ?? akh * (1 - tyramine))
     senseOsmolality(this.gustation, a?.thermal, cut)
+    pharyngealSample(this,a,cut,ppk28Response)
     const labellarGain = transduce(this.gustation, s, cut, legacyTaste, dt, dopamine, insulin, cut.legacyDsk ? undefined : h?.dsk)
     for (let j=0; j<bluebellContacts.length; j++) {
       const [slot] = bluebellContacts[j]
@@ -1005,7 +1012,7 @@ export class UnifiedLocalCircuit {
     const cutFdg = Boolean(cut.Fdg || cut.GNG588)
     const cutRoundup = Boolean(cut.Roundup || cut.GNG108)
     const cutUsnea = Boolean(cut.Usnea || cut.GNG175)
-    const cutClavicle = Boolean(cut.Clavicle || cut.GNG228)
+    const cutClavicle = Boolean(cut.Clavicle || cut.ANXXX462a)
     const cutVP = Boolean(cut.hygroRelay || cut.VP_PN)
     const cutBodySet = cut.bodyIds ? (cut.bodyIds instanceof Set ? cut.bodyIds : new Set(cut.bodyIds)) : null
 
@@ -1063,7 +1070,9 @@ export class UnifiedLocalCircuit {
       if (cutFdg && t === 'GNG588') return true
       if (cutRoundup && t === 'GNG108') return true
       if (cutUsnea && t === 'GNG175') return true
-      if (cutClavicle && t === 'GNG228') return true
+      if (cutClavicle && t === 'ANXXX462a') return true
+      if ((cut.Quasimodo && t==='GNG042') || (cut.Sternum && t==='GNG585') || (cut.Roundtree && t==='GNG120'))return true
+      if (cut.priorOralMotifs && i>=oralMotifBase)return true
       if (cutVP && (t === 'VP5+Z_adPN' || t === 'VP5+VP3_l2PN' || t === 'VP4_vPN' || t === 'VP4+_vPN')) return true
       if (cut[t] && (NODE_MOD_MASK[i] & (8 | 16))) return true
       return false
@@ -1089,6 +1098,7 @@ export class UnifiedLocalCircuit {
         }
       }
       tasteCurrents(this, nextArr, cut, isBlocked, isMainState)
+      oralSensorCurrents(this,nextArr,cut,isBlocked)
       legCurrents(this, nextArr, cut, isBlocked, isMainState)
       terminalRelease(this, stateArr, nextArr, cut, isBlocked)
       for (const i of this.vp4Idx) {
@@ -1280,6 +1290,7 @@ export class UnifiedLocalCircuit {
         const current = cur+(nav?.[i]??0)+(this.displayCurrent?.[i]??0)
         let central = recipientDrive(this,stateArr,i,current,denom,useFastCSR,cut)
         if (g.extensionRows[i]) central = extensionInput(g,i,stateArr,central,cut)
+        if(g.motifRows?.[i])central=fromMotif(g,i,stateArr,central,cut)
         const synDrive = central + (this.launchDrive?.[i]??0) + (this.aspDrive?.[i]??0) + this.oralReturns.touch[i]
 
         // Converging real MaleCNS thermal drive (TRN -> PN -> bridge -> DNa02)
@@ -1323,7 +1334,9 @@ export class UnifiedLocalCircuit {
           }
           nextArr[i] = max(0, tanh(baseDrive + compassExtra))
         } else {
-          if (g.dsog[i]) {
+          if(i>=oralMotifBase && nd.type==='GNG120'){
+            nextArr[i] = max(0, tanh(synDrive*ORAL_GAIN+this.motif.jaw[jawOwner(i)]))
+          }else if (g.dsog[i]) {
             nextArr[i] = max(0, tanh(tone + synDrive * ORAL_GAIN + this.restraintInput[i]))
           } else {
             nextArr[i] = max(0, tanh((synDrive - ORAL_THR) * ORAL_GAIN + thermExtra + this.restraintInput[i]))
@@ -1362,11 +1375,14 @@ export class UnifiedLocalCircuit {
     this.bitActivity = meanIdx(v, this.bitIdx)
     this.ipcActivity = meanIdx(v, this.ipcIdx)
     this.clavicleActivity = meanIdx(v, this.clavicleIdx)
+    this.quasimodoActivity = meanIdx(v, this.quasimodoIdx)
+    this.gng228Activity = meanIdx(v,this.gng228Idx)
     this.fdgActivity = meanIdx(v, this.fdgIdx)
     this.roundupActivity = meanIdx(v, this.roundupIdx)
     this.usneaActivity = meanIdx(v, this.usneaIdx)
     this.sugarRelayActivity = clip(0.5 * (meanIdx(v, this.g2n1Idx) + this.fdgActivity))
-    this.waterRelayActivity = clip(0.5 * (this.clavicleActivity + this.usneaActivity))
+    // Historical aggregate readout, unchanged constituent identities.
+    this.waterRelayActivity = clip(0.5 * (this.gng228Activity + this.usneaActivity))
 
     const dL = v[this.dna02L]
     const dR = v[this.dna02R]
@@ -1653,11 +1669,12 @@ export function installFlyHooks(w, a) {
     // Honest motor-to-effector mapping: MN4a/b exclusively drive hinge,
     // left/right MN6+MN7 exclusively drive left/right labella (zero MN9 substitute!).
     m.hinge = mn9 * tanh(unified.mn4 * 1.8)
+    const blockedMN = cut.bodyIds ? (cut.bodyIds instanceof Set ? cut.bodyIds : new Set(cut.bodyIds)) : null
+    innervateSpread(unified,s.oral,cut,blockedMN)
     const gate = s.oral?.gate ?? 1
     m.lab[0] = mn9 * tanh(unified.labL * 1.8) * gate
     m.lab[1] = mn9 * tanh(unified.labR * 1.8) * gate
     m.open = clip(1.4 * max(0, m.hinge * 0.5 * (m.lab[0] + m.lab[1])))
-    const blockedMN = cut.bodyIds ? (cut.bodyIds instanceof Set ? cut.bodyIds : new Set(cut.bodyIds)) : null
     compressionInput(unified,s.oral,cut,blockedMN)
     b.feeding.update(s, m.pump, cut)
     if (opts.scrambleLegacy) {
