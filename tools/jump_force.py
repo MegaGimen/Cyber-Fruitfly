@@ -26,10 +26,14 @@ def estimate(pixels, left, right, threshold):
     force = (y-ORIGIN)/PER_UN
     duration = (right-left)/SCALE
     impulse = float(np.sum(force)/SCALE)
+    # Integrate net force twice starting from rest, approximating a
+    # fixed-mass two-leg jump without aerodynamic lift. Millimetre units.
+    remaining = np.arange(right-left,0,-1,dtype=float)-0.5
+    travel = float(np.sum(remaining*(force/MASS_MG-9.81))*1e-3/SCALE**2)
     tau = T_PEAK_MS
     area = math.e*tau*(1-(1+duration/tau)*math.exp(-duration/tau))
     return dict(start=left, endExclusive=right, threshold=threshold,
-                durationMs=duration, peakUN=float(max(force)), impulseUNms=impulse,
+                durationMs=duration, travelMM=travel, peakUN=float(max(force)), impulseUNms=impulse,
                 dvMMperS=impulse/MASS_MG, transmission=impulse/(2*area*ISOMETRIC_UN))
 
 def main(path):

@@ -1,0 +1,19 @@
+{
+  "source": "https://engineering.purdue.edu/oxidemems/conferences/mems2016/PDFs/Papers/044_0256.pdf",
+  "figure": 8,
+  "massMG": 0.98462147,
+  "travelMM": 0.423903854625186,
+  "assumptions": "Symmetric movement from rest. Gravity and measured vertical reaction. No lift. Approximate the equivalent foot travel at a fixed hip by a single femoral depression. This is not a measured leg angle.",
+  "rad": [
+    0.2944169536157254,
+    0.2938793213243761
+  ],
+  "minimum": [
+    0.2393373766361374,
+    0.23892487898564763
+  ],
+  "maximum": [
+    0.35404419671669307,
+    0.3533534099867782
+  ]
+}

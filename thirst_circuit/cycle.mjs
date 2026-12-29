@@ -111,6 +111,7 @@ function adult(a, s, h, cut = {}) {
   const junction = a.thirstCandidate.wingPower.takeoff
   junction.legacy = !!cut.twoJumpPools
   junction.blockMuscle = !!cut.noTDT
+  junction.oldTdtPose = !!(cut.oldTdtPose || cut.axLocalLoad)
   if (junction.legacy) b.wings.afferents(s, l, cut)
   else flightInputs.call(b.wings, a, s, l, cut)
   b.gf = mean(b.wings.gf)
