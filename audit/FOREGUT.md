@@ -27,3 +27,30 @@
 ```bash
 python tools/enteric_examples.py "$cache" --fetch --check
 ```
+
+## 2095a0d 分区与后续验证
+
+原有 [Feeding](../endocrine/feeding.mjs) 将 CEM 活动转换为入口松弛程度，咽泵排出通量的总系数是 0.17 加 0.83 倍入口松弛。新[分区](../thirst_circuit/foregut.mjs)将这两个既有项解释成相同驱动压下的两个并联支路。前项通往中肠，后项通往嗉囊，比例随膜活动改变。比例与流阻并无直接实测。入口全闭时前项仍通行。没有根据糖浓度、摄入需求或口器动作给定分流比例。等效嗉囊与口腔合计的旧安全边界仍保留作比较。摄入不能越过它，需同时报告是否触顶。新增对照只选一路、阻断嗉囊排出或使用恒定收缩频次。
+
+[Solari 等图 3](https://doi.org/10.1371/journal.pone.0174172)测量雄性果蝇在 0、63、125、188、250 nL 处收缩频次分别为每分钟 9.00、29.33、18.00、16.91、12.75 次。采用分段插值，两端截平。以论文用作后续比较的 125 nL 作为现有 139 秒时间尺度的参照。每次排出已有储量的一定比例是模型假设。温度用原生理时钟。每步先处理离开嗉囊的物质，再把只有中肠能接触的部分交给旧的体水、能量和蛋白模型，最后恢复可供总账核查的全部未吸收量。新取蔗糖量依真实浓度随液体混合、压缩、转运和吸收变化。无热量甜液计为零蔗糖，口感本身仍有输入。
+
+[旧口径反例](../results/audit/phase15bi_initial_ledger.txt)发生在混合试验第 11 步，首次吞咽使未分区的嗉囊等于全部吞咽量。现在把[原来的 700 步等值检查](cibarium.test.mjs)保持在关闭分流的对照里，再对实际分流的另 700 步要求旧流量等于新嗉囊加直接通过量，其他总量保持逐步相等。此隔离测试没有推进身体时钟。[前肠单测](foregut.test.mjs)另检验 5 分钟阻断、复流、混合、残留、损坏库存、活体轨迹的检查点重载。99 项均通过，[连续与分进程恢复](../results/audit/phase15bi_resume.json)也通过。
+
+- [等量食管刺激](../results/audit/phase15bi_isolate.json)的糖液速度按独立毛细管读数 9.94 nL/s 设定，20 nL 在 2.01 秒内直接经过食管。100、500、1000 mM 的实际蔗糖量分别为 2、10、20 nmol，前肠甜味模型三组的神经轨迹却逐步相同。IN1 切除使储存从 15.14 降至 7.76 nL。这个孤立试验没有口腔刺激。它无法区分浓度，保留该失败。
+- [1 M 约束](../results/audit/phase15bi_duct1000.json)的前 15 秒累计进入嗉囊 57.56 nL，断 [IN1](../results/audit/phase15bi_weakIN1.json)为 18.67，断[前肠候选](../results/audit/phase15bi_weakSens.json)为 26.57，断 [CEM](../results/audit/phase15bi_noMotor.json)与同时断 [IN1、CEM](../results/audit/phase15bi_rescue.json)均为 63.59。与[复接](../results/audit/phase15bi_rejoin.json)全程一致。
+- 在相同的 1 M 条件下，单给 CEM 加实验电流。[第 1–7 秒](../results/audit/phase15bi_opto.json)进入嗉囊的流量均值 0.029 nL/s，撤去电流后 6 秒为 3.005。按图 5b 五个不同观察窗口重读这一条轨迹都上升。只有一条模拟轨迹，不能算五个独立样本。[断开 CEM 后仍加刺激](../results/audit/phase15bi_optoNull.json)，记录与仅断开 CEM 全程相同。不可据此认定流量绝对值符合实测。
+- 含自主泵送的 100 mM、1 M 试验中，前十秒 CEM 抑制超过各自半峰的时长、持续时间、峰值分别报告。1 M 抑制变长，[低糖组](../results/audit/phase15bi_duct100.json)峰值却更高。不同浓度下食管到达量、足部和唇部感觉以及黏度均有变化。追加按同一水黏度、同一黏度加无热量、全自由条件逐一实测。期间临时固定位置仅限明确的约束对照。
+
+```bash
+node audit/duct_assay.mjs "$tree2095a0d" "$out/equal.json" isolated 15
+node audit/duct_assay.mjs "$tree2095a0d" "$out/duct.json" held 15 1000
+node audit/duct_assay.mjs "$tree2095a0d" "$out/opto.json" optical 15 1000
+node audit/duct_assay.mjs "$tree2095a0d" "$out/knockout.json" held 15 1000 IN1
+node audit/duct_assay.mjs "$tree2095a0d" "$out/rescue.json" held 15 1000 IN1,CEM
+```
+
+## 咽部共用输入的预定检查
+
+[Cui 等补表 4](https://www.nature.com/articles/s41586-026-11315-8#MOESM5)、[成年味觉图谱](https://doi.org/10.1016/j.cell.2026.08.016)与[咽部甜味实验](https://pmc.ncbi.nlm.nih.gov/articles/PMC4375776/)支持对同一雌蝇标本中 4 颗 PhG1a/b 和 6 颗 PhG3/4 候选做合并。对这十个感受器和 10 个已存在的 IN1、CEM 受体，提取一跳和两跳解剖投射。旧模型中 720575940658442625 同时作为一颗 PhG1a 和水味传入的中继。需要保留传入和直接投射各一次。新增中继及源细胞之间用完整输入占比，符号按已有递质规则。未提供受体证据的谷氨酸以不贡献快速电流为主条件，两种备选符号另测，单胺不假定快速传递。暂不改变原来口中甜味和前肠输入的时程，仅测接线的影响。
+
+独立复算受体电流。检查只给糖、只给水、混合、清零、甜味或水味断路、共同的中继和感受器间传递、谷氨酸符号、直接与间接投射。对照 2095a0d、复接、检查点和实际泵送均须保留。若信号微小或方向不符，仍按原值记录。不能靠整体放大、改分流比或给特定液体设置强制时长来补差。
