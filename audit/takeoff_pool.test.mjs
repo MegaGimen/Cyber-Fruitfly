@@ -18,6 +18,7 @@ test('preserve every sealed transduction line and require registered wind and la
   // strip or ignore any lines in the implementation under test.
   const ref = read('motor/flight.mjs')
   const sites = [
+    ['settle(this.moon,', 'receiveMoonReturns(this,a.thirstCandidate.wingPower.descent,cut,ids)'],
     ['settle(this.contactIN,', "excludeContact(this,'contactIN',ids,1/170)"],
     ["P['contact>moon'](", 'maskContactIN(this,cut,ids)'],
     ["P['contactIN>moon'](", "excludeContact(this,'moon',ids,1/390)"],

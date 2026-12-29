@@ -1,3 +1,4 @@
+import {sendMoon} from './moon_returns.mjs'
 // Landing DN convergence, Liessem et al. preprint 10.64898/2025.12.13.693955.
 // No cue label, object or limb target. Signals on previously registered
 // cells are read from their owners; incoming charge reaches the same
@@ -95,6 +96,7 @@ export function receiveLanding(a, f, cut) {
   for (const j of ps) integrate(q, j)
   if (!cut.noPS058Output) projection.visualRelay(q.rate, q.intermediate)
   for (const j of dn) q.input[j] += q.intermediate[j]
+  sendMoon(q,f,'dn',cut)
   const state = t.wingPower.landingState
   for (const [slot, j] of shared.land) {
     // These are the remaining optic and PS058 inputs only. The separate
@@ -124,6 +126,7 @@ export function landingInterneurons(a, f, cut) {
   }
   q.descending.fill(0)
   if (!cut.noEnsembleCore) projection.core(q.rate, q.descending)
+  sendMoon(q,f,'motor',cut)
   for (const j of core) {
     q.input[j] = q.descending[j]
     const owner = units[j].owner[0]

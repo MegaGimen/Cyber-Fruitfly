@@ -1,3 +1,4 @@
+import {receiveMoonReturns} from './moon_returns.mjs'
 import {excludeContact,maskContactIN,maskMoon} from './leg_contact.mjs'
 import { gateWing } from './wing_inhibition.mjs'
 import {senseWings} from './wing_afferents.mjs'
@@ -46,6 +47,7 @@ export function flightInputs(a, s, legs, cut) {
   P['contact>moon'](contact, buf.moon.fill(0), 1 / 390)
   excludeContact(this,'moon',ids,1/390)
   P['contactIN>moon'](this.contactIN, buf.moon, 1 / 500)
+  receiveMoonReturns(this,a.thirstCandidate.wingPower.descent,cut,ids)
   settle(this.moon, buf.moon, 0.6)
   if (cut.moon) this.moon.fill(0)
   maskMoon(this,cut,ids)
