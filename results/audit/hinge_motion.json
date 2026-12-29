@@ -1,0 +1,5056 @@
+{
+  "doi": "10.22002/aypcy-ck464",
+  "source": "https://data.caltech.edu/api/records/aypcy-ck464/files/main_muscle_and_wing_data.h5/content",
+  "units": "Raw recorded muscle trace by wingbeat, frequency in Hz and wing excursion in degrees. Each session centered separately. This tests concurrent variation during flight only.",
+  "protocol": "First numbered available movie per session. Every fourth HDF5 session in sorted key order is held out. s1_s2 bounds use zero-based half-open slices. Quantiles 0/5/50/95/100 percent. No behavioral control.",
+  "primary": {
+    "trainSessions": 56,
+    "heldSessions": 18,
+    "wbs": 16760,
+    "usable": 16543,
+    "overlap": 181,
+    "quietIII1": 5,
+    "leftUnder5": 0,
+    "rightUnder5": 0,
+    "minMaxHz": [
+      133.92857143,
+      750.0
+    ],
+    "minMaxLeftDeg": [
+      15.08712194,
+      359.9454003
+    ],
+    "all": {
+      "rSquared": {
+        "leftDeg": -0.19593302,
+        "rightDeg": -0.3783782,
+        "differenceDeg": 0.04549963
+      },
+      "rmseDeg": {
+        "leftDeg": 10.5863456,
+        "rightDeg": 9.90749415,
+        "differenceDeg": 12.34301969
+      },
+      "coefficients": {
+        "b1": {
+          "leftDeg": -7.65475805,
+          "rightDeg": -18.91752943,
+          "differenceDeg": 11.26277138
+        },
+        "b2": {
+          "leftDeg": 1.50710044,
+          "rightDeg": -5.40873696,
+          "differenceDeg": 6.9158374
+        },
+        "b3": {
+          "leftDeg": -31.3779505,
+          "rightDeg": -27.64855197,
+          "differenceDeg": -3.72939853
+        },
+        "i1": {
+          "leftDeg": 3.67010965,
+          "rightDeg": 17.42430609,
+          "differenceDeg": -13.75419644
+        },
+        "i2": {
+          "leftDeg": -25.89089353,
+          "rightDeg": -25.79336177,
+          "differenceDeg": -0.09753176
+        },
+        "iii1": {
+          "leftDeg": 29.5834378,
+          "rightDeg": 18.67141202,
+          "differenceDeg": 10.91202578
+        },
+        "iii24": {
+          "leftDeg": 3.80529232,
+          "rightDeg": -0.05397103,
+          "differenceDeg": 3.85926335
+        },
+        "iii3": {
+          "leftDeg": -3.55324173,
+          "rightDeg": -13.79911653,
+          "differenceDeg": 10.24587479
+        },
+        "hg1": {
+          "leftDeg": 16.04790159,
+          "rightDeg": 11.77775192,
+          "differenceDeg": 4.27014967
+        },
+        "hg2": {
+          "leftDeg": -13.42696895,
+          "rightDeg": -6.53016727,
+          "differenceDeg": -6.89680167
+        },
+        "hg3": {
+          "leftDeg": 18.15722255,
+          "rightDeg": 9.66919014,
+          "differenceDeg": 8.48803241
+        },
+        "hg4": {
+          "leftDeg": 6.1346267,
+          "rightDeg": 8.99257551,
+          "differenceDeg": -2.85794881
+        },
+        "frequencyHz": {
+          "leftDeg": -0.1645093,
+          "rightDeg": -0.08112898,
+          "differenceDeg": -0.08338033
+        }
+      }
+    },
+    "withoutPair": {
+      "rSquared": {
+        "leftDeg": -0.22754765,
+        "rightDeg": -0.29023976,
+        "differenceDeg": 0.04728072
+      },
+      "rmseDeg": {
+        "leftDeg": 10.72535856,
+        "rightDeg": 9.58550143,
+        "differenceDeg": 12.33149834
+      },
+      "coefficients": {
+        "b1": {
+          "leftDeg": -7.11650665,
+          "rightDeg": -19.33678072,
+          "differenceDeg": 12.22027407
+        },
+        "b2": {
+          "leftDeg": 0.83380391,
+          "rightDeg": -9.57626186,
+          "differenceDeg": 10.41006577
+        },
+        "b3": {
+          "leftDeg": -37.24009681,
+          "rightDeg": -30.41131151,
+          "differenceDeg": -6.8287853
+        },
+        "i1": {
+          "leftDeg": 10.73241508,
+          "rightDeg": 22.18103492,
+          "differenceDeg": -11.44861984
+        },
+        "i2": {
+          "leftDeg": -24.75920185,
+          "rightDeg": -23.70226677,
+          "differenceDeg": -1.05693508
+        },
+        "iii24": {
+          "leftDeg": 0.38210289,
+          "rightDeg": 5.63794857,
+          "differenceDeg": -5.25584568
+        },
+        "hg1": {
+          "leftDeg": 14.62297344,
+          "rightDeg": 18.07776781,
+          "differenceDeg": -3.45479437
+        },
+        "hg2": {
+          "leftDeg": -13.51753714,
+          "rightDeg": -7.13106351,
+          "differenceDeg": -6.38647363
+        },
+        "hg3": {
+          "leftDeg": 21.22881586,
+          "rightDeg": 9.2273815,
+          "differenceDeg": 12.00143436
+        },
+        "hg4": {
+          "leftDeg": 11.0340052,
+          "rightDeg": 8.35382897,
+          "differenceDeg": 2.68017623
+        },
+        "frequencyHz": {
+          "leftDeg": -0.16327432,
+          "rightDeg": -0.08126719,
+          "differenceDeg": -0.08200713
+        }
+      }
+    },
+    "withoutThree": {
+      "rSquared": {
+        "leftDeg": -0.22726588,
+        "rightDeg": -0.2923699,
+        "differenceDeg": 0.04411924
+      },
+      "rmseDeg": {
+        "leftDeg": 10.72412754,
+        "rightDeg": 9.59341083,
+        "differenceDeg": 12.35194167
+      },
+      "coefficients": {
+        "b1": {
+          "leftDeg": -7.1040665,
+          "rightDeg": -19.15322574,
+          "differenceDeg": 12.04915924
+        },
+        "b2": {
+          "leftDeg": 0.7863761,
+          "rightDeg": -10.27606174,
+          "differenceDeg": 11.06243784
+        },
+        "b3": {
+          "leftDeg": -37.229277,
+          "rightDeg": -30.25166455,
+          "differenceDeg": -6.97761245
+        },
+        "i1": {
+          "leftDeg": 10.75467696,
+          "rightDeg": 22.50951004,
+          "differenceDeg": -11.75483308
+        },
+        "i2": {
+          "leftDeg": -24.99567535,
+          "rightDeg": -27.19144597,
+          "differenceDeg": 2.19577062
+        },
+        "hg1": {
+          "leftDeg": 14.50080273,
+          "rightDeg": 16.27513246,
+          "differenceDeg": -1.77432973
+        },
+        "hg2": {
+          "leftDeg": -13.56522315,
+          "rightDeg": -7.83467313,
+          "differenceDeg": -5.73055003
+        },
+        "hg3": {
+          "leftDeg": 21.24076528,
+          "rightDeg": 9.40369592,
+          "differenceDeg": 11.83706936
+        },
+        "hg4": {
+          "leftDeg": 11.06776525,
+          "rightDeg": 8.85196023,
+          "differenceDeg": 2.21580502
+        },
+        "frequencyHz": {
+          "leftDeg": -0.16328397,
+          "rightDeg": -0.0814096,
+          "differenceDeg": -0.08187437
+        }
+      }
+    },
+    "frequencyOnly": {
+      "rSquared": {
+        "leftDeg": 0.11254034,
+        "rightDeg": 0.18511479,
+        "differenceDeg": -0.06178179
+      },
+      "rmseDeg": {
+        "leftDeg": 9.11941435,
+        "rightDeg": 7.61776977,
+        "differenceDeg": 13.01820207
+      },
+      "coefficients": {
+        "frequencyHz": {
+          "leftDeg": -0.15204158,
+          "rightDeg": -0.06970255,
+          "differenceDeg": -0.08233903
+        }
+      }
+    },
+    "pairAndFrequency": {
+      "rSquared": {
+        "leftDeg": 0.0931783,
+        "rightDeg": -0.02449941,
+        "differenceDeg": -0.06303366
+      },
+      "rmseDeg": {
+        "leftDeg": 9.21835845,
+        "rightDeg": 8.54152629,
+        "differenceDeg": 13.02587422
+      },
+      "coefficients": {
+        "iii1": {
+          "leftDeg": 14.60555964,
+          "rightDeg": 29.44427234,
+          "differenceDeg": -14.8387127
+        },
+        "iii3": {
+          "leftDeg": 1.40538453,
+          "rightDeg": -22.39267839,
+          "differenceDeg": 23.79806291
+        },
+        "frequencyHz": {
+          "leftDeg": -0.15227034,
+          "rightDeg": -0.07003835,
+          "differenceDeg": -0.082232
+        }
+      }
+    },
+    "lowerSquaredErrorWithPair": {
+      "leftDeg": 13,
+      "rightDeg": 9,
+      "differenceDeg": 7
+    },
+    "meanSquaredErrorReductionDeg2": {
+      "leftDeg": 2.96260309,
+      "rightDeg": -6.27660268,
+      "differenceDeg": -0.28428378
+    },
+    "resampledSessionIntervalDeg2": {
+      "leftDeg": [
+        -1.80953372,
+        7.79208973
+      ],
+      "rightDeg": [
+        -17.5067676,
+        1.70073162
+      ],
+      "differenceDeg": [
+        -3.62162887,
+        3.31852191
+      ]
+    },
+    "leaveOutFitSession": {
+      "iii1": {
+        "leftDeg": [
+          4.96774947,
+          28.27280639,
+          29.62806665,
+          32.98763286,
+          33.78818597
+        ],
+        "rightDeg": [
+          -1.28224133,
+          16.91027438,
+          18.76868527,
+          20.94170067,
+          21.60617422
+        ],
+        "differenceDeg": [
+          6.24999079,
+          8.74872621,
+          10.95496885,
+          12.30123681,
+          12.94447092
+        ]
+      },
+      "iii3": {
+        "leftDeg": [
+          -8.46441337,
+          -5.81688466,
+          -3.55016895,
+          -2.57205611,
+          8.80024946
+        ],
+        "rightDeg": [
+          -18.81655224,
+          -16.11049688,
+          -13.8307482,
+          -12.73095672,
+          -1.58057677
+        ],
+        "differenceDeg": [
+          7.77460505,
+          9.36951434,
+          10.23031677,
+          11.16929787,
+          12.83656344
+        ]
+      }
+    }
+  },
+  "exploratory150to250NoAngleWrap": {
+    "trainSessions": 56,
+    "heldSessions": 18,
+    "wbs": 16760,
+    "usable": 15828,
+    "overlap": 181,
+    "quietIII1": 5,
+    "leftUnder5": 0,
+    "rightUnder5": 0,
+    "minMaxHz": [
+      150.0,
+      250.0
+    ],
+    "minMaxLeftDeg": [
+      22.74988872,
+      199.02707093
+    ],
+    "all": {
+      "rSquared": {
+        "leftDeg": 0.1376055,
+        "rightDeg": 0.09911177,
+        "differenceDeg": 0.11535316
+      },
+      "rmseDeg": {
+        "leftDeg": 5.75652845,
+        "rightDeg": 5.84972372,
+        "differenceDeg": 8.25764738
+      },
+      "coefficients": {
+        "b1": {
+          "leftDeg": 8.12715578,
+          "rightDeg": -8.28065977,
+          "differenceDeg": 16.40781555
+        },
+        "b2": {
+          "leftDeg": -3.73320443,
+          "rightDeg": -7.60127101,
+          "differenceDeg": 3.86806658
+        },
+        "b3": {
+          "leftDeg": -3.72535834,
+          "rightDeg": 0.39835641,
+          "differenceDeg": -4.12371475
+        },
+        "i1": {
+          "leftDeg": -9.50155081,
+          "rightDeg": 2.48437061,
+          "differenceDeg": -11.98592142
+        },
+        "i2": {
+          "leftDeg": 7.53786042,
+          "rightDeg": 3.45250653,
+          "differenceDeg": 4.08535389
+        },
+        "iii1": {
+          "leftDeg": 0.46424188,
+          "rightDeg": -6.78126928,
+          "differenceDeg": 7.24551116
+        },
+        "iii24": {
+          "leftDeg": -0.47115267,
+          "rightDeg": -4.65132142,
+          "differenceDeg": 4.18016875
+        },
+        "iii3": {
+          "leftDeg": 8.89281852,
+          "rightDeg": -0.0294866,
+          "differenceDeg": 8.92230512
+        },
+        "hg1": {
+          "leftDeg": -10.01028956,
+          "rightDeg": -8.7388449,
+          "differenceDeg": -1.27144466
+        },
+        "hg2": {
+          "leftDeg": 7.61700879,
+          "rightDeg": 9.69830181,
+          "differenceDeg": -2.08129301
+        },
+        "hg3": {
+          "leftDeg": 4.83456734,
+          "rightDeg": -3.88243291,
+          "differenceDeg": 8.71700025
+        },
+        "hg4": {
+          "leftDeg": -4.93315136,
+          "rightDeg": -1.63218316,
+          "differenceDeg": -3.3009682
+        },
+        "frequencyHz": {
+          "leftDeg": 0.01161651,
+          "rightDeg": -0.27357312,
+          "differenceDeg": 0.28518962
+        }
+      }
+    },
+    "withoutPair": {
+      "rSquared": {
+        "leftDeg": 0.16926684,
+        "rightDeg": 0.07181832,
+        "differenceDeg": 0.14039894
+      },
+      "rmseDeg": {
+        "leftDeg": 5.64986979,
+        "rightDeg": 5.93767462,
+        "differenceDeg": 8.13991445
+      },
+      "coefficients": {
+        "b1": {
+          "leftDeg": 8.82631094,
+          "rightDeg": -8.60760687,
+          "differenceDeg": 17.43391781
+        },
+        "b2": {
+          "leftDeg": -0.92736547,
+          "rightDeg": -7.72354659,
+          "differenceDeg": 6.79618112
+        },
+        "b3": {
+          "leftDeg": -4.72742936,
+          "rightDeg": 1.5781366,
+          "differenceDeg": -6.30556596
+        },
+        "i1": {
+          "leftDeg": -9.45263025,
+          "rightDeg": 0.96253635,
+          "differenceDeg": -10.41516659
+        },
+        "i2": {
+          "leftDeg": 6.30832771,
+          "rightDeg": 3.21070621,
+          "differenceDeg": 3.09762151
+        },
+        "iii24": {
+          "leftDeg": -6.66147608,
+          "rightDeg": -3.20464917,
+          "differenceDeg": -3.45682691
+        },
+        "hg1": {
+          "leftDeg": -15.44093072,
+          "rightDeg": -7.72708795,
+          "differenceDeg": -7.71384277
+        },
+        "hg2": {
+          "leftDeg": 7.8206542,
+          "rightDeg": 9.56280991,
+          "differenceDeg": -1.74215571
+        },
+        "hg3": {
+          "leftDeg": 6.7108198,
+          "rightDeg": -4.70912267,
+          "differenceDeg": 11.41994247
+        },
+        "hg4": {
+          "leftDeg": -2.05481965,
+          "rightDeg": -2.93779113,
+          "differenceDeg": 0.88297148
+        },
+        "frequencyHz": {
+          "leftDeg": 0.01827201,
+          "rightDeg": -0.27593872,
+          "differenceDeg": 0.29421073
+        }
+      }
+    },
+    "withoutThree": {
+      "rSquared": {
+        "leftDeg": 0.17434592,
+        "rightDeg": 0.07450855,
+        "differenceDeg": 0.14028282
+      },
+      "rmseDeg": {
+        "leftDeg": 5.63257174,
+        "rightDeg": 5.92906352,
+        "differenceDeg": 8.14046422
+      },
+      "coefficients": {
+        "b1": {
+          "leftDeg": 8.63366036,
+          "rightDeg": -8.70028566,
+          "differenceDeg": 17.33394602
+        },
+        "b2": {
+          "leftDeg": -0.10742464,
+          "rightDeg": -7.32909607,
+          "differenceDeg": 7.22167142
+        },
+        "b3": {
+          "leftDeg": -4.93806095,
+          "rightDeg": 1.47680765,
+          "differenceDeg": -6.41486861
+        },
+        "i1": {
+          "leftDeg": -9.76147459,
+          "rightDeg": 0.81396,
+          "differenceDeg": -10.57543459
+        },
+        "i2": {
+          "leftDeg": 10.33242211,
+          "rightDeg": 5.14658507,
+          "differenceDeg": 5.18583703
+        },
+        "hg1": {
+          "leftDeg": -13.23489712,
+          "rightDeg": -6.66582711,
+          "differenceDeg": -6.56907002
+        },
+        "hg2": {
+          "leftDeg": 8.60557438,
+          "rightDeg": 9.94041298,
+          "differenceDeg": -1.3348386
+        },
+        "hg3": {
+          "leftDeg": 6.57781876,
+          "rightDeg": -4.77310574,
+          "differenceDeg": 11.3509245
+        },
+        "hg4": {
+          "leftDeg": -2.52607336,
+          "rightDeg": -3.16449806,
+          "differenceDeg": 0.6384247
+        },
+        "frequencyHz": {
+          "leftDeg": 0.02002305,
+          "rightDeg": -0.27509635,
+          "differenceDeg": 0.29511939
+        }
+      }
+    },
+    "frequencyOnly": {
+      "rSquared": {
+        "leftDeg": -0.00961236,
+        "rightDeg": 0.01242626,
+        "differenceDeg": -0.03701161
+      },
+      "rmseDeg": {
+        "leftDeg": 6.22852188,
+        "rightDeg": 6.12469781,
+        "differenceDeg": 8.94052819
+      },
+      "coefficients": {
+        "frequencyHz": {
+          "leftDeg": 0.03415526,
+          "rightDeg": -0.27865243,
+          "differenceDeg": 0.31280769
+        }
+      }
+    },
+    "pairAndFrequency": {
+      "rSquared": {
+        "leftDeg": 0.03399019,
+        "rightDeg": -0.02277984,
+        "differenceDeg": -0.06111872
+      },
+      "rmseDeg": {
+        "leftDeg": 6.09254062,
+        "rightDeg": 6.23291175,
+        "differenceDeg": 9.04385015
+      },
+      "coefficients": {
+        "iii1": {
+          "leftDeg": -10.38453078,
+          "rightDeg": 5.54778598,
+          "differenceDeg": -15.93231677
+        },
+        "iii3": {
+          "leftDeg": 16.86008725,
+          "rightDeg": -7.20424441,
+          "differenceDeg": 24.06433167
+        },
+        "frequencyHz": {
+          "leftDeg": 0.02217723,
+          "rightDeg": -0.27258573,
+          "differenceDeg": 0.29476296
+        }
+      }
+    },
+    "lowerSquaredErrorWithPair": {
+      "leftDeg": 9,
+      "rightDeg": 12,
+      "differenceDeg": 6
+    },
+    "meanSquaredErrorReductionDeg2": {
+      "leftDeg": -1.2165912,
+      "rightDeg": 1.03671229,
+      "differenceDeg": -1.93053304
+    },
+    "resampledSessionIntervalDeg2": {
+      "leftDeg": [
+        -3.49017441,
+        0.79742065
+      ],
+      "rightDeg": [
+        0.0801051,
+        2.26031788
+      ],
+      "differenceDeg": [
+        -4.94231699,
+        0.91876955
+      ]
+    },
+    "leaveOutFitSession": {
+      "iii1": {
+        "leftDeg": [
+          -1.40470906,
+          -0.65605168,
+          0.45491413,
+          1.50657792,
+          3.51363753
+        ],
+        "rightDeg": [
+          -9.72585638,
+          -8.47104255,
+          -6.76887146,
+          -5.60897799,
+          -1.45080734
+        ],
+        "differenceDeg": [
+          4.27405641,
+          5.81434345,
+          7.25102049,
+          8.52593706,
+          9.47850562
+        ]
+      },
+      "iii3": {
+        "leftDeg": [
+          7.22210235,
+          7.69768551,
+          8.89771896,
+          9.41089199,
+          10.79128369
+        ],
+        "rightDeg": [
+          -1.80810871,
+          -1.22287472,
+          -0.01531904,
+          0.59166114,
+          2.34434207
+        ],
+        "differenceDeg": [
+          6.35432646,
+          8.18524017,
+          8.91756702,
+          9.78427344,
+          11.00821508
+        ]
+      }
+    },
+    "sessionCounts": [
+      234,
+      111,
+      223,
+      196,
+      233,
+      228,
+      172,
+      243,
+      204,
+      224,
+      215,
+      186,
+      219,
+      223,
+      242,
+      192,
+      221,
+      227,
+      255,
+      212,
+      225,
+      222,
+      208,
+      219,
+      210,
+      161,
+      169,
+      225,
+      231,
+      214,
+      230,
+      198,
+      252,
+      218,
+      206,
+      234,
+      232,
+      214,
+      220,
+      220,
+      247,
+      198,
+      219,
+      235,
+      9,
+      203,
+      220,
+      231,
+      234,
+      197,
+      232,
+      224,
+      217,
+      208,
+      215,
+      238,
+      204,
+      224,
+      210,
+      219,
+      233,
+      209,
+      229,
+      194,
+      195,
+      244,
+      220,
+      233,
+      233,
+      214,
+      205,
+      221,
+      241,
+      205
+    ]
+  },
+  "removeOverlappingWindows": {
+    "trainSessions": 56,
+    "heldSessions": 18,
+    "wbs": 16760,
+    "usable": 16362,
+    "overlap": 181,
+    "quietIII1": 5,
+    "leftUnder5": 0,
+    "rightUnder5": 0,
+    "minMaxHz": [
+      133.92857143,
+      750.0
+    ],
+    "minMaxLeftDeg": [
+      15.08712194,
+      359.9454003
+    ],
+    "all": {
+      "rSquared": {
+        "leftDeg": -0.17114069,
+        "rightDeg": -0.3665038,
+        "differenceDeg": 0.04784943
+      },
+      "rmseDeg": {
+        "leftDeg": 10.49139669,
+        "rightDeg": 9.91779866,
+        "differenceDeg": 12.34922237
+      },
+      "coefficients": {
+        "b1": {
+          "leftDeg": -6.65930477,
+          "rightDeg": -18.61238923,
+          "differenceDeg": 11.95308445
+        },
+        "b2": {
+          "leftDeg": 1.24184731,
+          "rightDeg": -5.51636728,
+          "differenceDeg": 6.75821459
+        },
+        "b3": {
+          "leftDeg": -30.38323273,
+          "rightDeg": -27.72828565,
+          "differenceDeg": -2.65494708
+        },
+        "i1": {
+          "leftDeg": 4.13841094,
+          "rightDeg": 17.62988641,
+          "differenceDeg": -13.49147547
+        },
+        "i2": {
+          "leftDeg": -26.11501235,
+          "rightDeg": -25.76894462,
+          "differenceDeg": -0.34606772
+        },
+        "iii1": {
+          "leftDeg": 30.23735262,
+          "rightDeg": 18.5892597,
+          "differenceDeg": 11.64809292
+        },
+        "iii24": {
+          "leftDeg": 3.95555564,
+          "rightDeg": 0.2337369,
+          "differenceDeg": 3.72181874
+        },
+        "iii3": {
+          "leftDeg": -3.10022755,
+          "rightDeg": -13.69255238,
+          "differenceDeg": 10.59232484
+        },
+        "hg1": {
+          "leftDeg": 16.41906689,
+          "rightDeg": 12.13766741,
+          "differenceDeg": 4.28139948
+        },
+        "hg2": {
+          "leftDeg": -13.91147066,
+          "rightDeg": -6.70892732,
+          "differenceDeg": -7.20254334
+        },
+        "hg3": {
+          "leftDeg": 17.94798295,
+          "rightDeg": 9.63261613,
+          "differenceDeg": 8.31536682
+        },
+        "hg4": {
+          "leftDeg": 5.86881669,
+          "rightDeg": 9.17981015,
+          "differenceDeg": -3.31099346
+        },
+        "frequencyHz": {
+          "leftDeg": -0.15757413,
+          "rightDeg": -0.07842674,
+          "differenceDeg": -0.07914739
+        }
+      }
+    },
+    "withoutPair": {
+      "rSquared": {
+        "leftDeg": -0.2011902,
+        "rightDeg": -0.27837035,
+        "differenceDeg": 0.05141729
+      },
+      "rmseDeg": {
+        "leftDeg": 10.62514002,
+        "rightDeg": 9.59264143,
+        "differenceDeg": 12.32606341
+      },
+      "coefficients": {
+        "b1": {
+          "leftDeg": -6.06072229,
+          "rightDeg": -19.03501575,
+          "differenceDeg": 12.97429347
+        },
+        "b2": {
+          "leftDeg": 0.72308776,
+          "rightDeg": -9.63719977,
+          "differenceDeg": 10.36028753
+        },
+        "b3": {
+          "leftDeg": -36.40232979,
+          "rightDeg": -30.47990324,
+          "differenceDeg": -5.92242654
+        },
+        "i1": {
+          "leftDeg": 11.33745059,
+          "rightDeg": 22.3544327,
+          "differenceDeg": -11.01698211
+        },
+        "i2": {
+          "leftDeg": -25.00115713,
+          "rightDeg": -23.6798025,
+          "differenceDeg": -1.32135463
+        },
+        "iii24": {
+          "leftDeg": 0.0977606,
+          "rightDeg": 5.87426771,
+          "differenceDeg": -5.77650711
+        },
+        "hg1": {
+          "leftDeg": 14.61509196,
+          "rightDeg": 18.36270812,
+          "differenceDeg": -3.74761617
+        },
+        "hg2": {
+          "leftDeg": -13.96370727,
+          "rightDeg": -7.28338811,
+          "differenceDeg": -6.68031915
+        },
+        "hg3": {
+          "leftDeg": 21.20942958,
+          "rightDeg": 9.21155858,
+          "differenceDeg": 11.997871
+        },
+        "hg4": {
+          "leftDeg": 11.02581175,
+          "rightDeg": 8.53523274,
+          "differenceDeg": 2.49057901
+        },
+        "frequencyHz": {
+          "leftDeg": -0.15615735,
+          "rightDeg": -0.07854038,
+          "differenceDeg": -0.07761697
+        }
+      }
+    },
+    "withoutThree": {
+      "rSquared": {
+        "leftDeg": -0.20112663,
+        "rightDeg": -0.28089854,
+        "differenceDeg": 0.04809584
+      },
+      "rmseDeg": {
+        "leftDeg": 10.62485886,
+        "rightDeg": 9.60212226,
+        "differenceDeg": 12.34762431
+      },
+      "coefficients": {
+        "b1": {
+          "leftDeg": -6.05754499,
+          "rightDeg": -18.84409729,
+          "differenceDeg": 12.7865523
+        },
+        "b2": {
+          "leftDeg": 0.71101423,
+          "rightDeg": -10.36267795,
+          "differenceDeg": 11.07369218
+        },
+        "b3": {
+          "leftDeg": -36.39954068,
+          "rightDeg": -30.31231052,
+          "differenceDeg": -6.08723016
+        },
+        "i1": {
+          "leftDeg": 11.34314439,
+          "rightDeg": 22.69656315,
+          "differenceDeg": -11.35341876
+        },
+        "i2": {
+          "leftDeg": -25.06161461,
+          "rightDeg": -27.31258954,
+          "differenceDeg": 2.25097493
+        },
+        "hg1": {
+          "leftDeg": 14.58375688,
+          "rightDeg": 16.47983649,
+          "differenceDeg": -1.89607961
+        },
+        "hg2": {
+          "leftDeg": -13.97587539,
+          "rightDeg": -8.0145496,
+          "differenceDeg": -5.96132579
+        },
+        "hg3": {
+          "leftDeg": 21.21246941,
+          "rightDeg": 9.39421684,
+          "differenceDeg": 11.81825257
+        },
+        "hg4": {
+          "leftDeg": 11.03437822,
+          "rightDeg": 9.04997786,
+          "differenceDeg": 1.98440037
+        },
+        "frequencyHz": {
+          "leftDeg": -0.15615975,
+          "rightDeg": -0.07868481,
+          "differenceDeg": -0.07747494
+        }
+      }
+    },
+    "frequencyOnly": {
+      "rSquared": {
+        "leftDeg": 0.11326987,
+        "rightDeg": 0.17838656,
+        "differenceDeg": -0.06197297
+      },
+      "rmseDeg": {
+        "leftDeg": 9.1290273,
+        "rightDeg": 7.69030623,
+        "differenceDeg": 13.04197992
+      },
+      "coefficients": {
+        "frequencyHz": {
+          "leftDeg": -0.14409977,
+          "rightDeg": -0.0646078,
+          "differenceDeg": -0.07949197
+        }
+      }
+    },
+    "pairAndFrequency": {
+      "rSquared": {
+        "leftDeg": 0.09440588,
+        "rightDeg": -0.0293605,
+        "differenceDeg": -0.06332944
+      },
+      "rmseDeg": {
+        "leftDeg": 9.22562013,
+        "rightDeg": 8.60782869,
+        "differenceDeg": 13.0503066
+      },
+      "coefficients": {
+        "iii1": {
+          "leftDeg": 14.86160505,
+          "rightDeg": 29.46776846,
+          "differenceDeg": -14.60616341
+        },
+        "iii3": {
+          "leftDeg": 1.68952425,
+          "rightDeg": -22.36796133,
+          "differenceDeg": 24.05748559
+        },
+        "frequencyHz": {
+          "leftDeg": -0.14445393,
+          "rightDeg": -0.06541003,
+          "differenceDeg": -0.0790439
+        }
+      }
+    },
+    "lowerSquaredErrorWithPair": {
+      "leftDeg": 13,
+      "rightDeg": 9,
+      "differenceDeg": 7
+    },
+    "meanSquaredErrorReductionDeg2": {
+      "leftDeg": 2.82419606,
+      "rightDeg": -6.34396055,
+      "differenceDeg": -0.57145404
+    },
+    "resampledSessionIntervalDeg2": {
+      "leftDeg": [
+        -1.70686615,
+        7.53381252
+      ],
+      "rightDeg": [
+        -17.48681059,
+        1.55490063
+      ],
+      "differenceDeg": [
+        -4.0769192,
+        3.14890686
+      ]
+    },
+    "leaveOutFitSession": {
+      "iii1": {
+        "leftDeg": [
+          5.51441285,
+          29.00522697,
+          30.29402281,
+          33.59384952,
+          34.53906189
+        ],
+        "rightDeg": [
+          -1.41286671,
+          16.82757948,
+          18.68510973,
+          20.8666066,
+          21.51162981
+        ],
+        "differenceDeg": [
+          6.92727956,
+          9.5250995,
+          11.69034821,
+          13.06065382,
+          13.65694356
+        ]
+      },
+      "iii3": {
+        "leftDeg": [
+          -7.84831974,
+          -5.35479403,
+          -3.08850699,
+          -2.11438403,
+          9.28421411
+        ],
+        "rightDeg": [
+          -18.67759448,
+          -16.00844114,
+          -13.72959431,
+          -12.62183708,
+          -1.52710953
+        ],
+        "differenceDeg": [
+          8.17668794,
+          9.71250882,
+          10.57333473,
+          11.52510448,
+          13.14089129
+        ]
+      }
+    }
+  },
+  "sessions": [
+    {
+      "index": 0,
+      "held": false,
+      "selected": "/Session_01_03_2021_11_14/mov_1",
+      "count": 236,
+      "sha256": "ec8468d5a33f57862fb3db376590d3f2f535027e67dac5e38cccd194b06947ec",
+      "analyzed": 236,
+      "overlap": 2,
+      "frequencyHz": [
+        205.47945205,
+        211.26760563,
+        217.39130435,
+        223.88059701,
+        230.76923077
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        102.57869938,
+        108.69679136,
+        113.89182042,
+        120.37845754,
+        127.89404501
+      ],
+      "rightDeg": [
+        113.2501406,
+        116.48255373,
+        123.61574396,
+        129.05145006,
+        135.09248436
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": -0.5340662,
+          "rightDeg": 0.03812563,
+          "differenceDeg": -0.5221244
+        },
+        "iii3": {
+          "leftDeg": -0.16425476,
+          "rightDeg": -0.31463865,
+          "differenceDeg": 0.11338062
+        }
+      }
+    },
+    {
+      "index": 1,
+      "held": false,
+      "selected": "/Session_01_03_2021_11_42/mov_1",
+      "count": 222,
+      "sha256": "6a7da439c74cedf6ca64a151d7a46c474ff56b5a6c543e411b4fb41b59ba9360",
+      "analyzed": 222,
+      "overlap": 0,
+      "frequencyHz": [
+        133.92857143,
+        154.71971649,
+        204.09107738,
+        283.01886792,
+        294.11764706
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        51.21677121,
+        153.46653994,
+        180.01503857,
+        358.8397733,
+        359.86013809
+      ],
+      "rightDeg": [
+        33.45408592,
+        133.94775435,
+        172.12139439,
+        358.21832996,
+        359.29127076
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": 0.40998678,
+          "rightDeg": 0.30094884,
+          "differenceDeg": 0.23817269
+        },
+        "iii3": {
+          "leftDeg": -0.65493226,
+          "rightDeg": -0.71230884,
+          "differenceDeg": 0.18130642
+        }
+      }
+    },
+    {
+      "index": 2,
+      "held": false,
+      "selected": "/Session_01_03_2021_14_26/mov_1",
+      "count": 223,
+      "sha256": "2e34fa28e44aceda6d42cb8ac39cba702ab37077f2ac27387c163617829910b2",
+      "analyzed": 223,
+      "overlap": 0,
+      "frequencyHz": [
+        200.0,
+        202.7027027,
+        205.47945205,
+        208.33333333,
+        211.26760563
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        134.33521112,
+        135.79052569,
+        138.27395362,
+        142.63615263,
+        157.72516674
+      ],
+      "rightDeg": [
+        128.86517508,
+        132.22360057,
+        138.74109983,
+        147.42276364,
+        156.44826455
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": true,
+      "association": {
+        "iii1": {
+          "leftDeg": -0.01439261,
+          "rightDeg": 0.0061097,
+          "differenceDeg": -0.01326942
+        },
+        "iii3": {
+          "leftDeg": -0.09609696,
+          "rightDeg": -0.02346474,
+          "differenceDeg": -0.0295081
+        }
+      }
+    },
+    {
+      "index": 3,
+      "held": true,
+      "selected": "/Session_01_03_2021_14_58/mov_1",
+      "count": 196,
+      "sha256": "e27ecefdd8937b2093ba251db72194edd06ff6fc52166b35eaf8ad6a8ca66050",
+      "analyzed": 196,
+      "overlap": 0,
+      "frequencyHz": [
+        170.45454545,
+        176.47058824,
+        178.57142857,
+        182.92682927,
+        192.30769231
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        136.44679465,
+        139.9809026,
+        145.91693915,
+        150.86966922,
+        154.29751543
+      ],
+      "rightDeg": [
+        155.23539695,
+        156.9604771,
+        160.97532136,
+        165.47792072,
+        175.62393876
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": -0.3520943,
+          "rightDeg": 0.34992655,
+          "differenceDeg": -0.4613115
+        },
+        "iii3": {
+          "leftDeg": 0.20674593,
+          "rightDeg": -0.32081461,
+          "differenceDeg": 0.34136252
+        }
+      }
+    },
+    {
+      "index": 4,
+      "held": false,
+      "selected": "/Session_02_03_2021_11_54/mov_1",
+      "count": 233,
+      "sha256": "d5c5685bea61cecdc3144f41234444d89770ea5e55b2d217cf239e115523c2ec",
+      "analyzed": 233,
+      "overlap": 0,
+      "frequencyHz": [
+        205.47945205,
+        208.33333333,
+        214.28571429,
+        217.39130435,
+        223.88059701
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        141.52475413,
+        144.58436195,
+        147.69220768,
+        152.81647793,
+        160.77748152
+      ],
+      "rightDeg": [
+        131.66274047,
+        133.542091,
+        137.23864335,
+        143.94564177,
+        149.1968074
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": 0.06207496,
+          "rightDeg": 0.15455313,
+          "differenceDeg": -0.0795681
+        },
+        "iii3": {
+          "leftDeg": 0.19664075,
+          "rightDeg": 0.0538024,
+          "differenceDeg": 0.08541236
+        }
+      }
+    },
+    {
+      "index": 5,
+      "held": false,
+      "selected": "/Session_02_03_2021_12_50/mov_1",
+      "count": 228,
+      "sha256": "ed90a8b80ef6a7e5d023aa5c18d98e102e849efb4fad00f62b7da23dd1fb0814",
+      "analyzed": 228,
+      "overlap": 0,
+      "frequencyHz": [
+        200.0,
+        202.7027027,
+        208.33333333,
+        214.28571429,
+        217.39130435
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        157.38174336,
+        161.47108729,
+        166.5508216,
+        172.14774836,
+        176.77160133
+      ],
+      "rightDeg": [
+        138.7525038,
+        141.30360309,
+        147.39204216,
+        153.75429368,
+        157.65221446
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": -0.48428888,
+          "rightDeg": -0.39127175,
+          "differenceDeg": -0.04810156
+        },
+        "iii3": {
+          "leftDeg": -0.45664539,
+          "rightDeg": -0.40657805,
+          "differenceDeg": -0.00121757
+        }
+      }
+    },
+    {
+      "index": 6,
+      "held": false,
+      "selected": "/Session_02_11_2020_11_15/mov_3",
+      "count": 178,
+      "sha256": "557c373dc40a7a0c6ed3c3000540115e59abfb7f10a725ee017f7b2819a39625",
+      "analyzed": 178,
+      "overlap": 0,
+      "frequencyHz": [
+        138.88888889,
+        150.0,
+        166.66666667,
+        178.57142857,
+        185.18518519
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        124.98926063,
+        130.02918457,
+        149.22380891,
+        164.99107007,
+        175.86445062
+      ],
+      "rightDeg": [
+        102.25789484,
+        105.71818217,
+        114.09845945,
+        124.42562279,
+        143.78674583
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": 0.59266313,
+          "rightDeg": -0.13378583,
+          "differenceDeg": 0.56048668
+        },
+        "iii3": {
+          "leftDeg": 0.50014564,
+          "rightDeg": -0.04746201,
+          "differenceDeg": 0.43985443
+        }
+      }
+    },
+    {
+      "index": 7,
+      "held": true,
+      "selected": "/Session_03_03_2021_14_57/mov_1",
+      "count": 243,
+      "sha256": "189dcbd7f857272a7a09303b1109e89f7eaaf0b239d97ca09c987375b0f4ca1a",
+      "analyzed": 243,
+      "overlap": 0,
+      "frequencyHz": [
+        211.26760563,
+        217.39130435,
+        223.88059701,
+        230.76923077,
+        234.375
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        95.59770577,
+        100.20449499,
+        116.09698583,
+        124.11796069,
+        133.67640766
+      ],
+      "rightDeg": [
+        109.91889415,
+        112.50179588,
+        121.55307112,
+        132.48699096,
+        137.55904841
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": -0.6817917,
+          "rightDeg": 0.72784505,
+          "differenceDeg": -0.85799447
+        },
+        "iii3": {
+          "leftDeg": 0.23539249,
+          "rightDeg": 0.29005572,
+          "differenceDeg": -0.01920977
+        }
+      }
+    },
+    {
+      "index": 8,
+      "held": false,
+      "selected": "/Session_03_03_2021_15_32/mov_1",
+      "count": 204,
+      "sha256": "37cadfc3c8f4dfa8a4c21443ab8127390f88a127b0bcd2af31847a2f2f37f939",
+      "analyzed": 204,
+      "overlap": 0,
+      "frequencyHz": [
+        180.72289157,
+        185.18518519,
+        187.5,
+        189.87341772,
+        192.30769231
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        159.4275288,
+        163.40438981,
+        168.26582792,
+        173.16423176,
+        175.26788815
+      ],
+      "rightDeg": [
+        163.93176938,
+        166.01332607,
+        168.86236531,
+        172.75465889,
+        177.0878165
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": -0.07875914,
+          "rightDeg": -0.09813526,
+          "differenceDeg": -0.00776131
+        },
+        "iii3": {
+          "leftDeg": -0.55556199,
+          "rightDeg": 0.24081026,
+          "differenceDeg": -0.54975971
+        }
+      }
+    },
+    {
+      "index": 9,
+      "held": false,
+      "selected": "/Session_04_01_2021_14_42/mov_1",
+      "count": 224,
+      "sha256": "d9bc0902f1cf8201eee670a1226eb6783e77740270ff02e11cdb9f0d6a1cbaa0",
+      "analyzed": 224,
+      "overlap": 0,
+      "frequencyHz": [
+        194.80519481,
+        197.36842105,
+        205.47945205,
+        214.28571429,
+        217.39130435
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        119.25073414,
+        122.06338085,
+        130.6410311,
+        140.99630346,
+        145.21358394
+      ],
+      "rightDeg": [
+        144.29389481,
+        147.43420526,
+        153.69767407,
+        163.07420745,
+        167.55171515
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": 0.31284244,
+          "rightDeg": -0.05436781,
+          "differenceDeg": 0.23642142
+        },
+        "iii3": {
+          "leftDeg": 0.40881341,
+          "rightDeg": -0.51215061,
+          "differenceDeg": 0.53961595
+        }
+      }
+    },
+    {
+      "index": 10,
+      "held": false,
+      "selected": "/Session_04_01_2021_15_30/mov_1",
+      "count": 216,
+      "sha256": "78a24870775e634168b5a7a56f333d736b0e1d4d920a5762bf3bbdfaa76b31fc",
+      "analyzed": 216,
+      "overlap": 1,
+      "frequencyHz": [
+        192.30769231,
+        194.80519481,
+        197.36842105,
+        202.7027027,
+        220.58823529
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        115.06975569,
+        117.10945814,
+        119.80240681,
+        123.51927829,
+        125.95951573
+      ],
+      "rightDeg": [
+        153.13853219,
+        157.97579024,
+        166.42062585,
+        173.33864837,
+        181.05586421
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": 0.18714963,
+          "rightDeg": 0.08383015,
+          "differenceDeg": -0.00988902
+        },
+        "iii3": {
+          "leftDeg": 0.01868327,
+          "rightDeg": -0.13539777,
+          "differenceDeg": 0.15022271
+        }
+      }
+    },
+    {
+      "index": 11,
+      "held": true,
+      "selected": "/Session_04_01_2021_16_14/mov_1",
+      "count": 232,
+      "sha256": "24b79e8ec3ea627a9d777e91e6823e3104a067443a08321715d25afb65fb003c",
+      "analyzed": 232,
+      "overlap": 41,
+      "frequencyHz": [
+        159.57446809,
+        163.04347826,
+        170.45454545,
+        205.23648649,
+        750.0
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        34.30308206,
+        116.24413824,
+        121.97314666,
+        130.57104441,
+        137.62854253
+      ],
+      "rightDeg": [
+        25.31493774,
+        145.60389733,
+        157.74247891,
+        168.55492631,
+        178.68262414
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": -0.05054651,
+          "rightDeg": 0.09555289,
+          "differenceDeg": -0.26384943
+        },
+        "iii3": {
+          "leftDeg": 0.28598796,
+          "rightDeg": 0.1597754,
+          "differenceDeg": 0.05756413
+        }
+      }
+    },
+    {
+      "index": 12,
+      "held": false,
+      "selected": "/Session_04_01_2021_16_30/mov_1",
+      "count": 219,
+      "sha256": "e82a6fd59e9e37b9fc18f67cc647b549c291c9c28dac827aeeed9f6883cab7d6",
+      "analyzed": 219,
+      "overlap": 0,
+      "frequencyHz": [
+        192.30769231,
+        194.80519481,
+        200.0,
+        208.33333333,
+        211.26760563
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        109.62816418,
+        111.61317545,
+        115.81374052,
+        123.49326877,
+        127.26776617
+      ],
+      "rightDeg": [
+        149.7924751,
+        153.25698502,
+        164.68641695,
+        176.78932966,
+        184.39991938
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": 0.46666683,
+          "rightDeg": 0.54325607,
+          "differenceDeg": -0.39178825
+        },
+        "iii3": {
+          "leftDeg": -0.13823508,
+          "rightDeg": -0.34773154,
+          "differenceDeg": 0.3350986
+        }
+      }
+    },
+    {
+      "index": 13,
+      "held": false,
+      "selected": "/Session_04_02_2021_11_58/mov_4",
+      "count": 223,
+      "sha256": "1470a945a56b6c07839308036072ef81f74f64c89035a0a20a479eebe25f5ef7",
+      "analyzed": 223,
+      "overlap": 0,
+      "frequencyHz": [
+        200.0,
+        200.0,
+        205.47945205,
+        211.26760563,
+        214.28571429
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        145.61081325,
+        149.25852649,
+        158.60002324,
+        164.22654171,
+        170.11632006
+      ],
+      "rightDeg": [
+        155.65508423,
+        158.19371141,
+        165.07696729,
+        171.53864152,
+        174.94333284
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": -0.77132256,
+          "rightDeg": 0.64322867,
+          "differenceDeg": -0.81118988
+        },
+        "iii3": {
+          "leftDeg": -0.09189983,
+          "rightDeg": 0.07535916,
+          "differenceDeg": -0.09598537
+        }
+      }
+    },
+    {
+      "index": 14,
+      "held": false,
+      "selected": "/Session_04_02_2021_12_44/mov_2",
+      "count": 242,
+      "sha256": "d86e72e53b06528020b72daea009792696f8a321d70239675e499da51ceee7e4",
+      "analyzed": 242,
+      "overlap": 0,
+      "frequencyHz": [
+        214.28571429,
+        217.39130435,
+        220.58823529,
+        227.27272727,
+        230.76923077
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        127.35664948,
+        142.00355026,
+        147.86981244,
+        151.30627634,
+        155.43405867
+      ],
+      "rightDeg": [
+        141.67558341,
+        144.24485508,
+        152.1333107,
+        173.92006039,
+        183.59897272
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": 0.01457816,
+          "rightDeg": 0.69602827,
+          "differenceDeg": -0.58855146
+        },
+        "iii3": {
+          "leftDeg": -0.04347066,
+          "rightDeg": 0.67105873,
+          "differenceDeg": -0.5874692
+        }
+      }
+    },
+    {
+      "index": 15,
+      "held": true,
+      "selected": "/Session_04_02_2021_13_51/mov_1",
+      "count": 192,
+      "sha256": "62d0630e048155527214655a9433f286ad6a07a5d398ae82475d678a8f437606",
+      "analyzed": 192,
+      "overlap": 0,
+      "frequencyHz": [
+        170.45454545,
+        172.4137931,
+        176.47058824,
+        182.92682927,
+        187.5
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        126.13903544,
+        130.02419075,
+        133.54346118,
+        135.8623419,
+        136.49001535
+      ],
+      "rightDeg": [
+        141.02790494,
+        143.31494386,
+        150.26347399,
+        160.63741102,
+        170.45404466
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": -0.44476675,
+          "rightDeg": 0.13575947,
+          "differenceDeg": -0.26183685
+        },
+        "iii3": {
+          "leftDeg": 0.50575828,
+          "rightDeg": -0.13732513,
+          "differenceDeg": 0.28156588
+        }
+      }
+    },
+    {
+      "index": 16,
+      "held": false,
+      "selected": "/Session_04_03_2021_11_17/mov_1",
+      "count": 221,
+      "sha256": "89b94a9c552af2d3c5fe25f0e54f2e098dbd4f78c2bf482172d6b1058ca729bf",
+      "analyzed": 221,
+      "overlap": 0,
+      "frequencyHz": [
+        180.72289157,
+        189.87341772,
+        202.7027027,
+        217.39130435,
+        227.27272727
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        103.14019847,
+        107.3320142,
+        114.85478252,
+        130.64720081,
+        150.70096977
+      ],
+      "rightDeg": [
+        116.33879575,
+        120.01024176,
+        152.76028111,
+        176.82031833,
+        184.78951617
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": 0.10870941,
+          "rightDeg": 0.76598411,
+          "differenceDeg": -0.7042356
+        },
+        "iii3": {
+          "leftDeg": -0.18655527,
+          "rightDeg": -0.45333411,
+          "differenceDeg": 0.36967332
+        }
+      }
+    },
+    {
+      "index": 17,
+      "held": false,
+      "selected": "/Session_04_03_2021_12_45/mov_1",
+      "count": 227,
+      "sha256": "7ca265eaa06854c4f31d1ed267cb224f736c6d4fa7e0f676a74ae5e431f8e039",
+      "analyzed": 227,
+      "overlap": 0,
+      "frequencyHz": [
+        200.0,
+        205.47945205,
+        208.33333333,
+        214.28571429,
+        217.39130435
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        138.05707026,
+        143.60523137,
+        162.40546236,
+        168.77524057,
+        173.11677142
+      ],
+      "rightDeg": [
+        158.20501027,
+        162.37437707,
+        170.79512563,
+        184.06736304,
+        205.28234545
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": -0.28434267,
+          "rightDeg": -0.2384352,
+          "differenceDeg": -0.05471517
+        },
+        "iii3": {
+          "leftDeg": 0.79076216,
+          "rightDeg": 0.30860708,
+          "differenceDeg": 0.44494738
+        }
+      }
+    },
+    {
+      "index": 18,
+      "held": false,
+      "selected": "/Session_04_03_2021_15_06/mov_2",
+      "count": 256,
+      "sha256": "c9cd849943fa22d13408c5706b07524f9d072119df7ef3332e05ecf950b8c911",
+      "analyzed": 256,
+      "overlap": 0,
+      "frequencyHz": [
+        217.39130435,
+        227.27272727,
+        234.375,
+        245.90163934,
+        254.23728814
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        101.56219675,
+        104.80833168,
+        110.41297564,
+        119.01372663,
+        132.03190428
+      ],
+      "rightDeg": [
+        89.37867312,
+        91.01175409,
+        95.98389827,
+        108.89061463,
+        127.36857727
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": 0.073023,
+          "rightDeg": 0.14550696,
+          "differenceDeg": -0.06947291
+        },
+        "iii3": {
+          "leftDeg": -0.0222879,
+          "rightDeg": 0.08214786,
+          "differenceDeg": -0.07755223
+        }
+      }
+    },
+    {
+      "index": 19,
+      "held": true,
+      "selected": "/Session_04_11_2020_13_43/mov_1",
+      "count": 212,
+      "sha256": "eadc403e4e390f7339315941c11232a565258ce8fb59858ba50fd08adf08b4c7",
+      "analyzed": 212,
+      "overlap": 0,
+      "frequencyHz": [
+        174.41860465,
+        185.18518519,
+        194.80519481,
+        205.47945205,
+        217.39130435
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        138.79534013,
+        141.43811989,
+        145.589888,
+        151.40576061,
+        161.24615167
+      ],
+      "rightDeg": [
+        146.58245296,
+        147.75588038,
+        151.43113965,
+        156.45382132,
+        161.62881608
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": -0.04449152,
+          "rightDeg": 0.06342062,
+          "differenceDeg": -0.0886351
+        },
+        "iii3": {
+          "leftDeg": -0.03777652,
+          "rightDeg": -0.30317904,
+          "differenceDeg": 0.18741174
+        }
+      }
+    },
+    {
+      "index": 20,
+      "held": false,
+      "selected": "/Session_05_01_2021_13_40/mov_8",
+      "count": 225,
+      "sha256": "cc1f844a43c8b124597d8c3bc9ebe9a90498257fedc8568cbc63106e14a5b460",
+      "analyzed": 225,
+      "overlap": 0,
+      "frequencyHz": [
+        194.80519481,
+        200.0,
+        205.47945205,
+        214.28571429,
+        230.76923077
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        121.07611572,
+        127.69040691,
+        140.05304991,
+        157.23717119,
+        160.99115529
+      ],
+      "rightDeg": [
+        165.56893798,
+        171.46286103,
+        180.15444439,
+        189.84498093,
+        192.84849488
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": -0.79174287,
+          "rightDeg": 0.33159168,
+          "differenceDeg": -0.7677718
+        },
+        "iii3": {
+          "leftDeg": 0.68341698,
+          "rightDeg": -0.31390192,
+          "differenceDeg": 0.67503545
+        }
+      }
+    },
+    {
+      "index": 21,
+      "held": false,
+      "selected": "/Session_05_01_2021_14_17/mov_1",
+      "count": 222,
+      "sha256": "3dc07168c596d29543978b6c58ab7e48bf160f17ba1aa57335e9e39b58a89d2a",
+      "analyzed": 222,
+      "overlap": 0,
+      "frequencyHz": [
+        194.80519481,
+        200.0,
+        202.7027027,
+        211.26760563,
+        214.28571429
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        143.48365601,
+        145.50545592,
+        156.44185509,
+        170.00384982,
+        173.2973342
+      ],
+      "rightDeg": [
+        144.0120248,
+        149.32522216,
+        159.72991055,
+        169.91581872,
+        178.70429633
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": 0.87909043,
+          "rightDeg": -0.60560219,
+          "differenceDeg": 0.84174954
+        },
+        "iii3": {
+          "leftDeg": 0.85813787,
+          "rightDeg": -0.65698118,
+          "differenceDeg": 0.85424418
+        }
+      }
+    },
+    {
+      "index": 22,
+      "held": false,
+      "selected": "/Session_05_01_2021_14_55/mov_1",
+      "count": 216,
+      "sha256": "d761a343809dfb06496c1d890890a4a5f8c37f2cad6fc5b8cb3cf66a4071e095",
+      "analyzed": 216,
+      "overlap": 7,
+      "frequencyHz": [
+        187.5,
+        189.87341772,
+        192.30769231,
+        194.80519481,
+        197.36842105
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        141.59634489,
+        144.02497785,
+        147.13667387,
+        150.62726709,
+        152.72318492
+      ],
+      "rightDeg": [
+        164.62581026,
+        166.75332467,
+        171.00244263,
+        178.04457504,
+        261.12204203
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": -0.37281664,
+          "rightDeg": 0.01016151,
+          "differenceDeg": -0.10341254
+        },
+        "iii3": {
+          "leftDeg": 0.1240385,
+          "rightDeg": -0.08596997,
+          "differenceDeg": 0.11590971
+        }
+      }
+    },
+    {
+      "index": 23,
+      "held": true,
+      "selected": "/Session_05_01_2021_15_21/mov_1",
+      "count": 219,
+      "sha256": "7af491d4d8d3bbf8af1b0bf092d9dbf61e8079222a715436d1fba0f34c553034",
+      "analyzed": 219,
+      "overlap": 0,
+      "frequencyHz": [
+        192.30769231,
+        194.80519481,
+        200.0,
+        208.33333333,
+        211.26760563
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        153.24022599,
+        155.5212069,
+        160.59873917,
+        166.08093751,
+        167.95624061
+      ],
+      "rightDeg": [
+        133.32285014,
+        136.997446,
+        142.3091671,
+        164.8236624,
+        176.01405756
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": 0.39571521,
+          "rightDeg": -0.20776017,
+          "differenceDeg": 0.30690345
+        },
+        "iii3": {
+          "leftDeg": 0.65637696,
+          "rightDeg": -0.37509284,
+          "differenceDeg": 0.53607
+        }
+      }
+    },
+    {
+      "index": 24,
+      "held": false,
+      "selected": "/Session_05_03_2021_10_53/mov_1",
+      "count": 210,
+      "sha256": "619e3678596ed439a70617d0c8444d7408b863572005c3e2321637385da39dfc",
+      "analyzed": 210,
+      "overlap": 0,
+      "frequencyHz": [
+        185.18518519,
+        187.5,
+        192.30769231,
+        197.36842105,
+        202.7027027
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        151.34648909,
+        154.37583616,
+        159.50345732,
+        165.31339037,
+        170.39862303
+      ],
+      "rightDeg": [
+        144.27837003,
+        146.60486647,
+        151.50987769,
+        154.96112571,
+        160.4803993
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": -0.06807513,
+          "rightDeg": -0.28793974,
+          "differenceDeg": 0.14924204
+        },
+        "iii3": {
+          "leftDeg": -0.20697222,
+          "rightDeg": -0.38119448,
+          "differenceDeg": 0.08459602
+        }
+      }
+    },
+    {
+      "index": 25,
+      "held": false,
+      "selected": "/Session_05_03_2021_11_35/mov_1",
+      "count": 209,
+      "sha256": "9bbf650ccf61b05130a2fe8edad98d1bd24a8b0acda0eaad5c8bcd59428cbb02",
+      "analyzed": 209,
+      "overlap": 0,
+      "frequencyHz": [
+        187.5,
+        187.5,
+        192.30769231,
+        194.80519481,
+        197.36842105
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        157.04057417,
+        158.17777412,
+        161.97331458,
+        166.73377032,
+        169.65269384
+      ],
+      "rightDeg": [
+        175.95628624,
+        180.10825949,
+        206.40274476,
+        310.62155165,
+        348.17025661
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": -0.10694853,
+          "rightDeg": 0.00956503,
+          "differenceDeg": -0.0158014
+        },
+        "iii3": {
+          "leftDeg": -0.18323579,
+          "rightDeg": -0.02521145,
+          "differenceDeg": 0.01446501
+        }
+      }
+    },
+    {
+      "index": 26,
+      "held": false,
+      "selected": "/Session_05_03_2021_14_32/mov_1",
+      "count": 176,
+      "sha256": "e7710b7deed3930314187a581a6406a3bcb558e8a1ea4e5721dea9247cf58d33",
+      "analyzed": 176,
+      "overlap": 0,
+      "frequencyHz": [
+        141.50943396,
+        150.0,
+        163.04347826,
+        176.47058824,
+        187.5
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        130.90771446,
+        138.23911785,
+        146.4205096,
+        158.95464418,
+        171.5909024
+      ],
+      "rightDeg": [
+        116.59379519,
+        122.74603055,
+        130.86385518,
+        147.99846122,
+        158.63490293
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": 0.40162188,
+          "rightDeg": -0.26145175,
+          "differenceDeg": 0.45385931
+        },
+        "iii3": {
+          "leftDeg": 0.37519539,
+          "rightDeg": -0.25373775,
+          "differenceDeg": 0.43110658
+        }
+      }
+    },
+    {
+      "index": 27,
+      "held": true,
+      "selected": "/Session_06_01_2021_14_02/mov_1",
+      "count": 225,
+      "sha256": "c55efbe3687e3c151603731027440cc1d83a2f94a819f37e1f099c698cf7d31f",
+      "analyzed": 225,
+      "overlap": 0,
+      "frequencyHz": [
+        197.36842105,
+        200.0,
+        208.33333333,
+        214.28571429,
+        217.39130435
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        138.54085838,
+        140.79876289,
+        147.12937936,
+        154.49362959,
+        157.19160325
+      ],
+      "rightDeg": [
+        127.40290405,
+        128.85413726,
+        135.46064832,
+        143.55929758,
+        151.46664709
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": 0.27026995,
+          "rightDeg": -0.06269895,
+          "differenceDeg": 0.28240264
+        },
+        "iii3": {
+          "leftDeg": 0.73618868,
+          "rightDeg": 0.2438132,
+          "differenceDeg": 0.42269737
+        }
+      }
+    },
+    {
+      "index": 28,
+      "held": false,
+      "selected": "/Session_06_01_2021_15_32/mov_1",
+      "count": 233,
+      "sha256": "939ba6057696daad0ffa389fd6b1d34080fb8ff7dbd6bbb1fc0b8bbd40ffe178",
+      "analyzed": 233,
+      "overlap": 1,
+      "frequencyHz": [
+        205.47945205,
+        208.33333333,
+        214.28571429,
+        217.39130435,
+        263.15789474
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        131.50970562,
+        136.63270899,
+        142.521726,
+        147.57553076,
+        150.28183874
+      ],
+      "rightDeg": [
+        119.23863308,
+        129.06927781,
+        141.63606118,
+        148.07890446,
+        152.30123868
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": 0.06873046,
+          "rightDeg": -0.56675088,
+          "differenceDeg": 0.57872494
+        },
+        "iii3": {
+          "leftDeg": -0.02116674,
+          "rightDeg": -0.61351345,
+          "differenceDeg": 0.57272063
+        }
+      }
+    },
+    {
+      "index": 29,
+      "held": false,
+      "selected": "/Session_06_11_2020_10_55/mov_1",
+      "count": 214,
+      "sha256": "c85ba7a64c90c53a44199bf2609581e38073ddf41014ac8a56c95cb84008616e",
+      "analyzed": 214,
+      "overlap": 0,
+      "frequencyHz": [
+        189.87341772,
+        192.30769231,
+        197.36842105,
+        202.7027027,
+        208.33333333
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        146.99898598,
+        150.58868691,
+        164.6611618,
+        176.70199461,
+        199.02707093
+      ],
+      "rightDeg": [
+        116.21898091,
+        118.25656507,
+        123.4034969,
+        127.06135503,
+        131.09264089
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": 0.88693163,
+          "rightDeg": -0.63557208,
+          "differenceDeg": 0.89720924
+        },
+        "iii3": {
+          "leftDeg": 0.82051222,
+          "rightDeg": -0.67028095,
+          "differenceDeg": 0.85164903
+        }
+      }
+    },
+    {
+      "index": 30,
+      "held": false,
+      "selected": "/Session_06_11_2020_11_36/mov_1",
+      "count": 230,
+      "sha256": "20ac1822a26218d53217bd2deafa6d2425da721aad5ce8c6e51fb3556808e19c",
+      "analyzed": 230,
+      "overlap": 0,
+      "frequencyHz": [
+        202.7027027,
+        208.33333333,
+        211.26760563,
+        217.39130435,
+        223.88059701
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        137.11357822,
+        140.42767419,
+        153.44097151,
+        163.85370898,
+        168.27296299
+      ],
+      "rightDeg": [
+        142.7032488,
+        145.60421477,
+        151.77975218,
+        155.86241913,
+        159.02660683
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": -0.91098096,
+          "rightDeg": -0.52439722,
+          "differenceDeg": -0.78844695
+        },
+        "iii3": {
+          "leftDeg": 0.75693745,
+          "rightDeg": 0.63783906,
+          "differenceDeg": 0.56323069
+        }
+      }
+    },
+    {
+      "index": 31,
+      "held": true,
+      "selected": "/Session_06_11_2020_12_16/mov_1",
+      "count": 199,
+      "sha256": "eb694c1c82449eea88876c4ac69826077d2a204c1e76e91d228502472dac72b3",
+      "analyzed": 199,
+      "overlap": 1,
+      "frequencyHz": [
+        174.41860465,
+        178.36134454,
+        182.92682927,
+        187.5,
+        189.87341772
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        152.48697828,
+        155.0765775,
+        162.5623577,
+        171.05973453,
+        173.82098018
+      ],
+      "rightDeg": [
+        147.51778853,
+        151.00584436,
+        157.71865187,
+        165.92772149,
+        178.81296446
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": -0.09208619,
+          "rightDeg": 0.2667303,
+          "differenceDeg": -0.20472585
+        },
+        "iii3": {
+          "leftDeg": 0.24638572,
+          "rightDeg": 0.20226695,
+          "differenceDeg": 0.03427795
+        }
+      }
+    },
+    {
+      "index": 32,
+      "held": false,
+      "selected": "/Session_07_01_2021_14_17/mov_1",
+      "count": 252,
+      "sha256": "5ddf15b6333031dd17a7abf82b6cf5a60376a00ce9dc23654565b173edb608a2",
+      "analyzed": 252,
+      "overlap": 0,
+      "frequencyHz": [
+        217.39130435,
+        223.88059701,
+        230.76923077,
+        238.0952381,
+        245.90163934
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        112.12946831,
+        116.25201496,
+        122.93927746,
+        131.18825232,
+        134.56557699
+      ],
+      "rightDeg": [
+        97.60520829,
+        100.667177,
+        107.30051859,
+        121.5530304,
+        132.06772705
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": -0.41575759,
+          "rightDeg": -0.13242191,
+          "differenceDeg": -0.14419015
+        },
+        "iii3": {
+          "leftDeg": -0.31675871,
+          "rightDeg": -0.279024,
+          "differenceDeg": 0.0593104
+        }
+      }
+    },
+    {
+      "index": 33,
+      "held": false,
+      "selected": "/Session_07_01_2021_15_55/mov_1",
+      "count": 218,
+      "sha256": "ea9692c2d2b81348ab1ff33e55aef3f8afdcb66cf6aa125b1caea1075134be0d",
+      "analyzed": 218,
+      "overlap": 0,
+      "frequencyHz": [
+        194.80519481,
+        197.36842105,
+        200.0,
+        202.7027027,
+        205.47945205
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        157.1884831,
+        160.92804791,
+        164.36499635,
+        168.10076956,
+        173.91983604
+      ],
+      "rightDeg": [
+        150.37145364,
+        151.37595965,
+        156.99476235,
+        162.9146256,
+        166.16176146
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": 0.30792731,
+          "rightDeg": 0.58662664,
+          "differenceDeg": -0.35377985
+        },
+        "iii3": {
+          "leftDeg": 0.25301524,
+          "rightDeg": 0.63715299,
+          "differenceDeg": -0.43227558
+        }
+      }
+    },
+    {
+      "index": 34,
+      "held": false,
+      "selected": "/Session_08_02_2021_14_31/mov_1",
+      "count": 207,
+      "sha256": "41d8e40005624b58bce6b71d8b00ef3d03eb8b718b950a2b8332783ada5221d1",
+      "analyzed": 207,
+      "overlap": 1,
+      "frequencyHz": [
+        182.92682927,
+        185.18518519,
+        189.87341772,
+        194.80519481,
+        230.76923077
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        119.02047079,
+        121.59087161,
+        125.0624812,
+        128.1983663,
+        129.67775886
+      ],
+      "rightDeg": [
+        138.4587759,
+        143.09473222,
+        151.5560174,
+        163.22359126,
+        168.56989074
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": -0.15993043,
+          "rightDeg": 0.25738305,
+          "differenceDeg": -0.28823931
+        },
+        "iii3": {
+          "leftDeg": 0.03749643,
+          "rightDeg": -0.31787005,
+          "differenceDeg": 0.30410321
+        }
+      }
+    },
+    {
+      "index": 35,
+      "held": true,
+      "selected": "/Session_08_02_2021_15_14/mov_1",
+      "count": 234,
+      "sha256": "50abd57121148b0225cb1ec53eca27898f3aa8acc795558b4c26a926ab6589da",
+      "analyzed": 234,
+      "overlap": 0,
+      "frequencyHz": [
+        208.33333333,
+        211.26760563,
+        214.28571429,
+        217.39130435,
+        220.58823529
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        122.20483686,
+        123.09648584,
+        126.51495399,
+        131.77137392,
+        141.11763861
+      ],
+      "rightDeg": [
+        127.99409729,
+        131.82917994,
+        139.93193145,
+        146.41503176,
+        153.41811805
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": true,
+      "association": {
+        "iii1": {
+          "leftDeg": 0.04822447,
+          "rightDeg": 0.0429952,
+          "differenceDeg": -0.01551079
+        },
+        "iii3": {
+          "leftDeg": 0.46744493,
+          "rightDeg": 0.38175044,
+          "differenceDeg": -0.11224824
+        }
+      }
+    },
+    {
+      "index": 36,
+      "held": false,
+      "selected": "/Session_08_02_2021_15_51/mov_1",
+      "count": 232,
+      "sha256": "a7b201845da92e22fb24c221314f2cf56e986b8b5cde3df6fcf6bcd24e327e37",
+      "analyzed": 232,
+      "overlap": 0,
+      "frequencyHz": [
+        205.47945205,
+        211.26760563,
+        214.28571429,
+        217.39130435,
+        217.39130435
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        158.22238604,
+        160.14364487,
+        163.97888157,
+        168.43988816,
+        170.65951076
+      ],
+      "rightDeg": [
+        145.99094237,
+        148.32604987,
+        152.76364921,
+        158.47883932,
+        163.27287303
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": 0.34087431,
+          "rightDeg": -0.13678146,
+          "differenceDeg": 0.29881691
+        },
+        "iii3": {
+          "leftDeg": 0.14096055,
+          "rightDeg": -0.00957786,
+          "differenceDeg": 0.08933598
+        }
+      }
+    },
+    {
+      "index": 37,
+      "held": false,
+      "selected": "/Session_08_11_2020_11_24/mov_1",
+      "count": 214,
+      "sha256": "570b72655a23e8deff5f49bdb07e58bb2dc11e1420fd4316cfd7c3dc4ddbeb8d",
+      "analyzed": 214,
+      "overlap": 0,
+      "frequencyHz": [
+        187.5,
+        192.30769231,
+        197.36842105,
+        200.94594595,
+        205.47945205
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        148.02675552,
+        149.5940648,
+        153.26346889,
+        161.53062969,
+        169.20108614
+      ],
+      "rightDeg": [
+        137.37904796,
+        140.7208244,
+        145.50397873,
+        149.00398272,
+        156.26589734
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": 0.53382972,
+          "rightDeg": -0.46268104,
+          "differenceDeg": 0.67223388
+        },
+        "iii3": {
+          "leftDeg": 0.50373472,
+          "rightDeg": -0.42123083,
+          "differenceDeg": 0.62569166
+        }
+      }
+    },
+    {
+      "index": 38,
+      "held": false,
+      "selected": "/Session_08_11_2020_11_56/mov_1",
+      "count": 220,
+      "sha256": "d15671eca238cd5bdceb8ddfc19bf42d65f0c352da0b7a54ef0b2881c5f2512f",
+      "analyzed": 220,
+      "overlap": 0,
+      "frequencyHz": [
+        192.30769231,
+        197.36842105,
+        202.7027027,
+        208.33333333,
+        211.26760563
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        145.35331847,
+        148.55315374,
+        154.83401656,
+        169.17796263,
+        175.23924178
+      ],
+      "rightDeg": [
+        129.34924102,
+        132.5936857,
+        137.23902924,
+        148.51846917,
+        156.07180906
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": 0.53416739,
+          "rightDeg": 0.5114255,
+          "differenceDeg": 0.1944037
+        },
+        "iii3": {
+          "leftDeg": 0.51656532,
+          "rightDeg": 0.47597546,
+          "differenceDeg": 0.20738999
+        }
+      }
+    },
+    {
+      "index": 39,
+      "held": true,
+      "selected": "/Session_08_11_2020_12_24/mov_1",
+      "count": 220,
+      "sha256": "b2a5741341f00409cc718f00757d58301d55269c6a26555dc904ad53287f1d86",
+      "analyzed": 220,
+      "overlap": 0,
+      "frequencyHz": [
+        194.80519481,
+        197.36842105,
+        202.7027027,
+        208.33333333,
+        211.26760563
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        144.84541007,
+        153.28035656,
+        159.12940122,
+        165.17576668,
+        170.56383779
+      ],
+      "rightDeg": [
+        154.34544247,
+        158.62574803,
+        165.89997852,
+        174.23801566,
+        182.38158009
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": -0.08327718,
+          "rightDeg": -0.04806724,
+          "differenceDeg": -0.01229265
+        },
+        "iii3": {
+          "leftDeg": 0.10247554,
+          "rightDeg": 0.06740882,
+          "differenceDeg": 0.00959892
+        }
+      }
+    },
+    {
+      "index": 40,
+      "held": false,
+      "selected": "/Session_08_12_2020_14_40/mov_1",
+      "count": 247,
+      "sha256": "f1162aa595857c5ce6dbde8f9e56700597fd925c8ade05b6b188f6b2f14aa3c5",
+      "analyzed": 247,
+      "overlap": 0,
+      "frequencyHz": [
+        208.33333333,
+        215.2173913,
+        227.27272727,
+        241.93548387,
+        245.90163934
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        130.56335569,
+        133.17577887,
+        144.37454186,
+        153.07394023,
+        160.29693639
+      ],
+      "rightDeg": [
+        107.97982157,
+        109.93015516,
+        116.87675351,
+        125.56145688,
+        133.60939365
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": true,
+      "association": {
+        "iii1": {
+          "leftDeg": 0.351919,
+          "rightDeg": 0.47899592,
+          "differenceDeg": -0.06420308
+        },
+        "iii3": {
+          "leftDeg": 0.56078178,
+          "rightDeg": 0.74582659,
+          "differenceDeg": -0.08516488
+        }
+      }
+    },
+    {
+      "index": 41,
+      "held": false,
+      "selected": "/Session_08_12_2020_15_30/mov_1",
+      "count": 199,
+      "sha256": "2579ff88ec8e7bf58f960b1941d10947d5e18e7d829494da436df8f535135b64",
+      "analyzed": 199,
+      "overlap": 1,
+      "frequencyHz": [
+        168.53932584,
+        172.4137931,
+        182.92682927,
+        194.80519481,
+        208.33333333
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        99.8421135,
+        102.75089771,
+        107.65829045,
+        115.52818733,
+        123.47134555
+      ],
+      "rightDeg": [
+        100.15995502,
+        102.84530621,
+        108.69663591,
+        121.74200663,
+        125.72933221
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": -0.41251302,
+          "rightDeg": 0.39402255,
+          "differenceDeg": -0.56851925
+        },
+        "iii3": {
+          "leftDeg": 0.46823742,
+          "rightDeg": -0.38452074,
+          "differenceDeg": 0.59259095
+        }
+      }
+    },
+    {
+      "index": 42,
+      "held": false,
+      "selected": "/Session_10_02_2021_12_08/mov_1",
+      "count": 219,
+      "sha256": "ba8d9155b9d0c92ddfafcb3191ae1491ba34e1fe2be8b6c22b782a1a0eb8689d",
+      "analyzed": 219,
+      "overlap": 0,
+      "frequencyHz": [
+        189.87341772,
+        194.80519481,
+        202.7027027,
+        208.33333333,
+        211.26760563
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        96.45125733,
+        103.88773384,
+        121.04606816,
+        141.83372526,
+        146.35369348
+      ],
+      "rightDeg": [
+        108.66888607,
+        126.18702714,
+        145.93266246,
+        164.56893022,
+        168.7511539
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": -0.10959946,
+          "rightDeg": -0.07040082,
+          "differenceDeg": -0.02047091
+        },
+        "iii3": {
+          "leftDeg": 0.92057473,
+          "rightDeg": -0.65350265,
+          "differenceDeg": 0.86099189
+        }
+      }
+    },
+    {
+      "index": 43,
+      "held": true,
+      "selected": "/Session_10_02_2021_12_59/mov_1",
+      "count": 235,
+      "sha256": "9349ef06424de980364ee82a1e68f6bec7b05976061f5074d16ba92684650969",
+      "analyzed": 235,
+      "overlap": 0,
+      "frequencyHz": [
+        208.33333333,
+        211.26760563,
+        217.39130435,
+        220.58823529,
+        223.88059701
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        135.86457476,
+        138.09623974,
+        145.06656443,
+        153.71463735,
+        159.9655046
+      ],
+      "rightDeg": [
+        106.4113369,
+        110.2360646,
+        127.71435909,
+        138.35159654,
+        145.72852854
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": 0.21461048,
+          "rightDeg": -0.82204386,
+          "differenceDeg": 0.82417653
+        },
+        "iii3": {
+          "leftDeg": 0.2283519,
+          "rightDeg": -0.75995118,
+          "differenceDeg": 0.77580885
+        }
+      }
+    },
+    {
+      "index": 44,
+      "held": false,
+      "selected": "/Session_11_03_2021_10_51/mov_1",
+      "count": 457,
+      "sha256": "2db875800b1d4c55beb7149d6a6f3641b37fe23cfb9e2901ec7abfc9438cf429",
+      "analyzed": 457,
+      "overlap": 120,
+      "frequencyHz": [
+        136.36363636,
+        157.89473684,
+        288.46153846,
+        714.28571429,
+        750.0
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        15.08712194,
+        30.14513033,
+        356.81437576,
+        359.47268746,
+        359.9454003
+      ],
+      "rightDeg": [
+        13.00140323,
+        37.29190985,
+        80.13930179,
+        181.43775594,
+        330.7427034
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": -0.00751445,
+          "rightDeg": -0.09521524,
+          "differenceDeg": 0.03077322
+        },
+        "iii3": {
+          "leftDeg": -0.04463591,
+          "rightDeg": -0.03638308,
+          "differenceDeg": -0.02896896
+        }
+      }
+    },
+    {
+      "index": 45,
+      "held": false,
+      "selected": "/Session_13_03_2021_13_53/mov_1",
+      "count": 203,
+      "sha256": "076986b74b4ffa42a1be7adc7bcf8b22c707673b05ff5b1594c6a73cfd9f3d56",
+      "analyzed": 203,
+      "overlap": 0,
+      "frequencyHz": [
+        170.45454545,
+        176.47058824,
+        187.5,
+        197.36842105,
+        205.47945205
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        111.86444007,
+        120.34939647,
+        134.66677214,
+        154.36989035,
+        166.70706849
+      ],
+      "rightDeg": [
+        118.99058918,
+        123.74150924,
+        140.41627965,
+        161.79974089,
+        198.6273768
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": -0.41587787,
+          "rightDeg": 0.45744804,
+          "differenceDeg": -0.5937434
+        },
+        "iii3": {
+          "leftDeg": 0.06548009,
+          "rightDeg": 0.01327941,
+          "differenceDeg": 0.03317766
+        }
+      }
+    },
+    {
+      "index": 46,
+      "held": false,
+      "selected": "/Session_13_11_2020_10_23/mov_2",
+      "count": 220,
+      "sha256": "9a6e0a9b73859de82c6a0d041c8112dc173a98eed0c44c188fa4f29a47ace800",
+      "analyzed": 220,
+      "overlap": 0,
+      "frequencyHz": [
+        194.80519481,
+        197.36842105,
+        202.7027027,
+        205.47945205,
+        208.33333333
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        123.1212348,
+        128.18617208,
+        136.61989719,
+        143.86566283,
+        150.59912287
+      ],
+      "rightDeg": [
+        149.40805183,
+        151.45477316,
+        157.80992045,
+        168.92832206,
+        177.06355023
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": true,
+      "association": {
+        "iii1": {
+          "leftDeg": -0.09877282,
+          "rightDeg": 0.26519874,
+          "differenceDeg": -0.31231767
+        },
+        "iii3": {
+          "leftDeg": 0.19489937,
+          "rightDeg": 0.13313854,
+          "differenceDeg": 0.03553791
+        }
+      }
+    },
+    {
+      "index": 47,
+      "held": true,
+      "selected": "/Session_13_11_2020_11_31/mov_1",
+      "count": 232,
+      "sha256": "b2f47044024c3b4f75a06862d92798241a4807175186d42504be70418ef53b87",
+      "analyzed": 232,
+      "overlap": 0,
+      "frequencyHz": [
+        200.0,
+        205.47945205,
+        211.26760563,
+        223.88059701,
+        272.72727273
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        136.93310069,
+        142.90120933,
+        157.08037181,
+        171.14653571,
+        178.00506101
+      ],
+      "rightDeg": [
+        123.72185166,
+        126.22132585,
+        133.74440302,
+        143.70703098,
+        150.68954193
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": 0.41219907,
+          "rightDeg": -0.49659043,
+          "differenceDeg": 0.59776763
+        },
+        "iii3": {
+          "leftDeg": 0.60055818,
+          "rightDeg": -0.32704167,
+          "differenceDeg": 0.66873394
+        }
+      }
+    },
+    {
+      "index": 48,
+      "held": false,
+      "selected": "/Session_15_01_2021_15_35/mov_1",
+      "count": 234,
+      "sha256": "be5f60e16e039750e805f2b6e13aedc40f1e80dd68ec2dab9a06a3f8f4fa3a9d",
+      "analyzed": 234,
+      "overlap": 0,
+      "frequencyHz": [
+        205.47945205,
+        211.26760563,
+        215.83850932,
+        223.88059701,
+        223.88059701
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        125.1480171,
+        129.11268654,
+        138.52090821,
+        149.97840917,
+        159.64809515
+      ],
+      "rightDeg": [
+        147.84708791,
+        151.3718764,
+        160.81782948,
+        169.4804629,
+        172.129202
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": -0.52472056,
+          "rightDeg": 0.37053899,
+          "differenceDeg": -0.68456634
+        },
+        "iii3": {
+          "leftDeg": 0.72617172,
+          "rightDeg": -0.12823962,
+          "differenceDeg": 0.69159247
+        }
+      }
+    },
+    {
+      "index": 49,
+      "held": false,
+      "selected": "/Session_15_01_2021_16_34/mov_1",
+      "count": 197,
+      "sha256": "0eeb1303c7708026dfbe8117358919050832730f6584826afd0ca4bec7bd4318",
+      "analyzed": 197,
+      "overlap": 0,
+      "frequencyHz": [
+        176.47058824,
+        176.47058824,
+        180.72289157,
+        187.5,
+        189.87341772
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        147.35466644,
+        148.92355289,
+        154.03955565,
+        160.34959262,
+        162.837131
+      ],
+      "rightDeg": [
+        150.92434777,
+        153.84598512,
+        157.96882006,
+        163.28851462,
+        168.47765064
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": 0.07088579,
+          "rightDeg": -0.03286915,
+          "differenceDeg": 0.06818278
+        },
+        "iii3": {
+          "leftDeg": -0.31879965,
+          "rightDeg": -0.02169975,
+          "differenceDeg": -0.20948973
+        }
+      }
+    },
+    {
+      "index": 50,
+      "held": false,
+      "selected": "/Session_17_02_2021_12_27/mov_1",
+      "count": 234,
+      "sha256": "a223268749521d2df1a4244c1e7813877fcde3a0073b3775d51437f997195808",
+      "analyzed": 234,
+      "overlap": 1,
+      "frequencyHz": [
+        205.47945205,
+        208.33333333,
+        214.28571429,
+        220.58823529,
+        272.72727273
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        109.43248921,
+        113.2835122,
+        122.08612994,
+        131.0245714,
+        137.24906994
+      ],
+      "rightDeg": [
+        119.17739485,
+        121.70534382,
+        137.60834098,
+        149.12299253,
+        154.51216514
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": -0.6676141,
+          "rightDeg": -0.40635005,
+          "differenceDeg": -0.0239219
+        },
+        "iii3": {
+          "leftDeg": -0.58881108,
+          "rightDeg": -0.8160383,
+          "differenceDeg": 0.43083311
+        }
+      }
+    },
+    {
+      "index": 51,
+      "held": true,
+      "selected": "/Session_17_02_2021_13_18/mov_1",
+      "count": 224,
+      "sha256": "46f5fc1f3d8e777b65e281e30644b9c644f38b85e1e6086e7f43b0ac04ce9985",
+      "analyzed": 224,
+      "overlap": 0,
+      "frequencyHz": [
+        197.36842105,
+        200.0,
+        205.47945205,
+        214.28571429,
+        217.39130435
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        112.69735403,
+        120.05608894,
+        126.54067887,
+        140.7426975,
+        147.80992632
+      ],
+      "rightDeg": [
+        146.26529723,
+        150.05882071,
+        156.64816104,
+        163.45763851,
+        166.29149109
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": -0.46390831,
+          "rightDeg": -0.05248557,
+          "differenceDeg": -0.38142239
+        },
+        "iii3": {
+          "leftDeg": 0.72901401,
+          "rightDeg": 0.30400513,
+          "differenceDeg": 0.47169098
+        }
+      }
+    },
+    {
+      "index": 52,
+      "held": false,
+      "selected": "/Session_17_02_2021_14_16/mov_1",
+      "count": 217,
+      "sha256": "67c67889ce644b45efb1ecd3bb70ed723b54ab9bffa461606a01f307f9626d0f",
+      "analyzed": 217,
+      "overlap": 0,
+      "frequencyHz": [
+        182.92682927,
+        192.30769231,
+        200.0,
+        208.33333333,
+        211.26760563
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        107.19874569,
+        111.78406304,
+        123.94659718,
+        141.94741607,
+        146.07838755
+      ],
+      "rightDeg": [
+        119.5991216,
+        124.15922862,
+        135.39947674,
+        146.26531479,
+        151.49001399
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": -0.07001159,
+          "rightDeg": -0.34427752,
+          "differenceDeg": 0.2362088
+        },
+        "iii3": {
+          "leftDeg": 0.62415109,
+          "rightDeg": 0.24305057,
+          "differenceDeg": 0.70097999
+        }
+      }
+    },
+    {
+      "index": 53,
+      "held": false,
+      "selected": "/Session_17_11_2020_12_38/mov_1",
+      "count": 209,
+      "sha256": "2ef2d1492bf261ed1ef47d2e05eb124ff93d3b4b83599de7929c2db5b9a8542e",
+      "analyzed": 209,
+      "overlap": 1,
+      "frequencyHz": [
+        176.47058824,
+        182.92682927,
+        192.30769231,
+        201.62162162,
+        220.58823529
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        125.57027673,
+        129.25972027,
+        137.51227054,
+        150.04749607,
+        155.65260451
+      ],
+      "rightDeg": [
+        101.57587965,
+        105.99913285,
+        119.169272,
+        129.2319598,
+        132.1153234
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": 0.13285877,
+          "rightDeg": -0.68366201,
+          "differenceDeg": 0.55115751
+        },
+        "iii3": {
+          "leftDeg": 0.18540268,
+          "rightDeg": -0.70435241,
+          "differenceDeg": 0.59725414
+        }
+      }
+    },
+    {
+      "index": 54,
+      "held": false,
+      "selected": "/Session_17_11_2020_13_51/mov_1",
+      "count": 215,
+      "sha256": "9968d021d5793cd70bd8ec57d33e731decfe50d84ecbc1b3bec3fbc3058f16d3",
+      "analyzed": 215,
+      "overlap": 0,
+      "frequencyHz": [
+        182.92682927,
+        187.5,
+        197.36842105,
+        208.33333333,
+        214.28571429
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        119.6149344,
+        123.36942062,
+        129.88492877,
+        147.11060664,
+        163.85346643
+      ],
+      "rightDeg": [
+        104.88319374,
+        106.11348887,
+        115.02716859,
+        126.789963,
+        141.7611797
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": 0.06790151,
+          "rightDeg": 0.3939206,
+          "differenceDeg": -0.24733341
+        },
+        "iii3": {
+          "leftDeg": 0.21773129,
+          "rightDeg": 0.5044924,
+          "differenceDeg": -0.20750874
+        }
+      }
+    },
+    {
+      "index": 55,
+      "held": true,
+      "selected": "/Session_17_11_2020_14_34/mov_1",
+      "count": 239,
+      "sha256": "6faf3969f462a84e82fb727343c74e79b583d1d86602ccc3d59253d51ed91d80",
+      "analyzed": 239,
+      "overlap": 1,
+      "frequencyHz": [
+        208.33333333,
+        214.28571429,
+        220.58823529,
+        223.88059701,
+        227.27272727
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        143.10653321,
+        146.47568284,
+        151.52821471,
+        157.18902602,
+        160.52778957
+      ],
+      "rightDeg": [
+        153.19497276,
+        156.75233951,
+        162.2494241,
+        168.82565695,
+        178.26510114
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": 0.05717762,
+          "rightDeg": 0.07151261,
+          "differenceDeg": -0.01551407
+        },
+        "iii3": {
+          "leftDeg": 0.26973304,
+          "rightDeg": -0.08748721,
+          "differenceDeg": 0.25235589
+        }
+      }
+    },
+    {
+      "index": 56,
+      "held": false,
+      "selected": "/Session_18_02_2021_14_16/mov_1",
+      "count": 205,
+      "sha256": "f109d5afd8e5ab4c7f71f90718b260d509fa80791c68b9f78a3c76dc0aed7fcc",
+      "analyzed": 205,
+      "overlap": 1,
+      "frequencyHz": [
+        172.4137931,
+        179.00172117,
+        189.87341772,
+        194.30569431,
+        197.36842105
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        126.11332424,
+        129.52246261,
+        145.86278175,
+        150.50386822,
+        152.62604678
+      ],
+      "rightDeg": [
+        150.65982548,
+        152.91978274,
+        158.53455155,
+        169.36949598,
+        180.98467766
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": -0.87197533,
+          "rightDeg": 0.84613426,
+          "differenceDeg": -0.90985564
+        },
+        "iii3": {
+          "leftDeg": 0.71741332,
+          "rightDeg": -0.60418992,
+          "differenceDeg": 0.70528292
+        }
+      }
+    },
+    {
+      "index": 57,
+      "held": false,
+      "selected": "/Session_19_02_2021_13_00/mov_1",
+      "count": 224,
+      "sha256": "3cd4e8560302aa3d39f02035aa09f16fdf51182c9020205925fba419405ea658",
+      "analyzed": 224,
+      "overlap": 0,
+      "frequencyHz": [
+        197.36842105,
+        202.7027027,
+        205.47945205,
+        208.33333333,
+        214.28571429
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        128.08253155,
+        129.78292393,
+        137.23899037,
+        144.39385206,
+        146.66855536
+      ],
+      "rightDeg": [
+        129.60676571,
+        135.61139674,
+        139.17274273,
+        144.67033149,
+        149.24420821
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": -0.68806712,
+          "rightDeg": -0.09846345,
+          "differenceDeg": -0.61387001
+        },
+        "iii3": {
+          "leftDeg": 0.30127138,
+          "rightDeg": 0.1124939,
+          "differenceDeg": 0.22716772
+        }
+      }
+    },
+    {
+      "index": 58,
+      "held": false,
+      "selected": "/Session_19_02_2021_15_47/mov_1",
+      "count": 210,
+      "sha256": "5800c414a61bb1dcd42ff5142af19b976c3993654100531f7e33c02336edbd2a",
+      "analyzed": 210,
+      "overlap": 0,
+      "frequencyHz": [
+        187.5,
+        189.87341772,
+        192.30769231,
+        197.36842105,
+        202.7027027
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        150.21302045,
+        152.94510195,
+        156.49387654,
+        161.76302908,
+        166.9684326
+      ],
+      "rightDeg": [
+        164.26726774,
+        168.03442792,
+        173.09332621,
+        178.30884163,
+        192.93857218
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": -0.06455763,
+          "rightDeg": -0.36185584,
+          "differenceDeg": 0.2742845
+        },
+        "iii3": {
+          "leftDeg": 0.05739547,
+          "rightDeg": 0.37437823,
+          "differenceDeg": -0.28952127
+        }
+      }
+    },
+    {
+      "index": 59,
+      "held": true,
+      "selected": "/Session_22_02_2021_11_36/mov_1",
+      "count": 219,
+      "sha256": "f15c827b255fa69088d140f4d1a3dc9e91f5bb3e7a74792a4bd2a63fcb25ddfd",
+      "analyzed": 219,
+      "overlap": 0,
+      "frequencyHz": [
+        192.30769231,
+        194.80519481,
+        202.7027027,
+        208.33333333,
+        208.33333333
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        126.90816591,
+        129.91060737,
+        138.54332993,
+        145.53673728,
+        151.57026029
+      ],
+      "rightDeg": [
+        147.98690429,
+        152.37911571,
+        160.5541878,
+        169.74101142,
+        182.84884717
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": -0.49584057,
+          "rightDeg": 0.06160726,
+          "differenceDeg": -0.36908133
+        },
+        "iii3": {
+          "leftDeg": 0.17922059,
+          "rightDeg": -0.01346992,
+          "differenceDeg": 0.12695778
+        }
+      }
+    },
+    {
+      "index": 60,
+      "held": false,
+      "selected": "/Session_22_02_2021_12_45/mov_1",
+      "count": 233,
+      "sha256": "817008ef4b6b2ab6e347da5dc3591f009396217dfdda17a5ba48fd9e03e82dc5",
+      "analyzed": 233,
+      "overlap": 0,
+      "frequencyHz": [
+        205.47945205,
+        211.26760563,
+        214.28571429,
+        220.58823529,
+        223.88059701
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        135.74004806,
+        140.52498885,
+        152.53956593,
+        171.58458018,
+        175.02858856
+      ],
+      "rightDeg": [
+        147.62426459,
+        150.86682187,
+        158.21397232,
+        173.67549545,
+        179.29804664
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": -0.80080364,
+          "rightDeg": 0.70721086,
+          "differenceDeg": -0.8065047
+        },
+        "iii3": {
+          "leftDeg": 0.57506037,
+          "rightDeg": -0.63561719,
+          "differenceDeg": 0.63287648
+        }
+      }
+    },
+    {
+      "index": 61,
+      "held": false,
+      "selected": "/Session_22_02_2021_15_57/mov_1",
+      "count": 209,
+      "sha256": "acabf22044e2dc7ac34b9a7b0d24c2fe8327ad413ca251549e273baafc3567e1",
+      "analyzed": 209,
+      "overlap": 0,
+      "frequencyHz": [
+        185.18518519,
+        187.5,
+        192.30769231,
+        200.0,
+        202.7027027
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        111.39843018,
+        112.76563621,
+        121.86837992,
+        132.50847476,
+        137.4880141
+      ],
+      "rightDeg": [
+        146.88186827,
+        150.41139179,
+        161.37436818,
+        176.83310694,
+        186.27851662
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": -0.01778667,
+          "rightDeg": 0.55853712,
+          "differenceDeg": -0.53610551
+        },
+        "iii3": {
+          "leftDeg": 0.53191778,
+          "rightDeg": -0.26646376,
+          "differenceDeg": 0.63581545
+        }
+      }
+    },
+    {
+      "index": 62,
+      "held": false,
+      "selected": "/Session_22_03_2021_11_19/mov_1",
+      "count": 446,
+      "sha256": "5e73eb0007287cf9903a241df204ff72fa4acf34b781ed1680a5b3325d32154e",
+      "analyzed": 229,
+      "overlap": 0,
+      "frequencyHz": [
+        205.47945205,
+        208.33333333,
+        211.26760563,
+        214.28571429,
+        220.58823529
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        131.1771948,
+        133.72823217,
+        136.12242787,
+        139.40374589,
+        141.18793334
+      ],
+      "rightDeg": [
+        135.17697506,
+        137.75519885,
+        142.84744302,
+        151.61254494,
+        159.08227899
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": -0.26400687,
+          "rightDeg": -0.19146107,
+          "differenceDeg": 0.10363505
+        },
+        "iii3": {
+          "leftDeg": -0.06014582,
+          "rightDeg": -0.2455542,
+          "differenceDeg": 0.25458183
+        }
+      }
+    },
+    {
+      "index": 63,
+      "held": true,
+      "selected": "/Session_23_03_2021_13_19/mov_1",
+      "count": 202,
+      "sha256": "eb94cba638d575a5718758450121d6c67e6d980a643eafcd0a663d73d520ac67",
+      "analyzed": 202,
+      "overlap": 0,
+      "frequencyHz": [
+        166.66666667,
+        176.47058824,
+        182.92682927,
+        200.0,
+        294.11764706
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        17.53291287,
+        123.93551589,
+        148.95877638,
+        160.9030378,
+        357.70857109
+      ],
+      "rightDeg": [
+        18.09621587,
+        118.0490658,
+        127.53887251,
+        141.04758434,
+        169.08496465
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": -0.02263499,
+          "rightDeg": -0.47230386,
+          "differenceDeg": 0.16158412
+        },
+        "iii3": {
+          "leftDeg": -0.06685874,
+          "rightDeg": -0.410566,
+          "differenceDeg": 0.10307317
+        }
+      }
+    },
+    {
+      "index": 64,
+      "held": false,
+      "selected": "/Session_24_03_2021_13_39/mov_1",
+      "count": 196,
+      "sha256": "3da4ceb3a251e6c46fa2d4e58a88153a0be0119f39a53c32332c9bc3d835c54b",
+      "analyzed": 196,
+      "overlap": 1,
+      "frequencyHz": [
+        170.45454545,
+        172.4137931,
+        180.72289157,
+        187.5,
+        189.87341772
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        111.39802004,
+        115.21901666,
+        121.862607,
+        135.36481433,
+        146.97376853
+      ],
+      "rightDeg": [
+        149.55195222,
+        150.8862214,
+        156.5775944,
+        164.8833736,
+        191.11295738
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": -0.71159297,
+          "rightDeg": 0.60330996,
+          "differenceDeg": -0.77174502
+        },
+        "iii3": {
+          "leftDeg": 0.65816194,
+          "rightDeg": -0.63231719,
+          "differenceDeg": 0.7539886
+        }
+      }
+    },
+    {
+      "index": 65,
+      "held": false,
+      "selected": "/Session_25_02_2021_13_35/mov_1",
+      "count": 260,
+      "sha256": "43b37a41141da946a48b58fb5419c12dc51cac096d6d801624b33dd44888707a",
+      "analyzed": 260,
+      "overlap": 0,
+      "frequencyHz": [
+        156.25,
+        227.27272727,
+        238.0952381,
+        254.23728814,
+        277.77777778
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        84.99781545,
+        98.86430406,
+        109.86454106,
+        119.34146994,
+        137.00487638
+      ],
+      "rightDeg": [
+        75.44581209,
+        99.52230062,
+        107.07084846,
+        122.9700227,
+        357.15551757
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": -0.33167124,
+          "rightDeg": 0.02598626,
+          "differenceDeg": -0.14968716
+        },
+        "iii3": {
+          "leftDeg": -0.20873941,
+          "rightDeg": 0.08448372,
+          "differenceDeg": -0.16576188
+        }
+      }
+    },
+    {
+      "index": 66,
+      "held": false,
+      "selected": "/Session_25_02_2021_14_05/mov_1",
+      "count": 220,
+      "sha256": "57432e14ca512535fef2aa728ce7a9ca81c355ed6a63890865e76836a1551bde",
+      "analyzed": 220,
+      "overlap": 0,
+      "frequencyHz": [
+        187.5,
+        194.80519481,
+        202.7027027,
+        211.26760563,
+        217.39130435
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        103.21382349,
+        107.19864509,
+        125.14787279,
+        139.96265761,
+        149.10619986
+      ],
+      "rightDeg": [
+        113.99347021,
+        120.42359638,
+        136.77625836,
+        148.2680497,
+        162.65790982
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": 0.18490356,
+          "rightDeg": 0.49894005,
+          "differenceDeg": -0.19627774
+        },
+        "iii3": {
+          "leftDeg": 0.77413955,
+          "rightDeg": 0.19211118,
+          "differenceDeg": 0.53962525
+        }
+      }
+    },
+    {
+      "index": 67,
+      "held": true,
+      "selected": "/Session_27_02_2021_13_19/mov_1",
+      "count": 233,
+      "sha256": "81ce1b777cef5ae9685960144a2c1e90ec1d81f1f1b4d61e15c17dd21075bcad",
+      "analyzed": 233,
+      "overlap": 0,
+      "frequencyHz": [
+        194.80519481,
+        202.7027027,
+        214.28571429,
+        223.88059701,
+        227.27272727
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        111.48673513,
+        115.49224491,
+        121.16912111,
+        128.84828123,
+        139.03663311
+      ],
+      "rightDeg": [
+        135.30533391,
+        138.47504552,
+        146.60205117,
+        174.00062208,
+        187.8879148
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": -0.08479465,
+          "rightDeg": 0.79493155,
+          "differenceDeg": -0.83676416
+        },
+        "iii3": {
+          "leftDeg": 0.29834962,
+          "rightDeg": 0.47835845,
+          "differenceDeg": -0.37591914
+        }
+      }
+    },
+    {
+      "index": 68,
+      "held": false,
+      "selected": "/Session_27_02_2021_14_57/mov_1",
+      "count": 233,
+      "sha256": "105ecac81bd0dbb9013a6f9151a442d8f939a139636fe2788db019bdb122b452",
+      "analyzed": 233,
+      "overlap": 0,
+      "frequencyHz": [
+        200.0,
+        208.33333333,
+        214.28571429,
+        220.58823529,
+        227.27272727
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        110.78580457,
+        120.560251,
+        138.26333591,
+        147.54662501,
+        150.42525343
+      ],
+      "rightDeg": [
+        109.06606027,
+        118.37912742,
+        142.62366799,
+        155.06989736,
+        166.98936106
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": -0.78438733,
+          "rightDeg": -0.46488124,
+          "differenceDeg": -0.26264902
+        },
+        "iii3": {
+          "leftDeg": -0.30135306,
+          "rightDeg": -0.28732822,
+          "differenceDeg": 0.0324399
+        }
+      }
+    },
+    {
+      "index": 69,
+      "held": false,
+      "selected": "/Session_27_02_2021_15_12/mov_1",
+      "count": 215,
+      "sha256": "d8097b9c74d1292fea204abfdb716ead2e015ba6519d06dae55c3dd51eed15cc",
+      "analyzed": 215,
+      "overlap": 1,
+      "frequencyHz": [
+        178.57142857,
+        189.87341772,
+        197.36842105,
+        202.7027027,
+        238.0952381
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        132.87089287,
+        142.85019841,
+        154.0438034,
+        163.90008539,
+        170.51149111
+      ],
+      "rightDeg": [
+        155.95737898,
+        161.65530539,
+        170.01034142,
+        180.92933828,
+        192.71609334
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": 0.14879498,
+          "rightDeg": 0.30563316,
+          "differenceDeg": -0.11082775
+        },
+        "iii3": {
+          "leftDeg": -0.19679089,
+          "rightDeg": 0.18581036,
+          "differenceDeg": -0.2841981
+        }
+      }
+    },
+    {
+      "index": 70,
+      "held": false,
+      "selected": "/Session_28_10_2020_11_58/mov_1",
+      "count": 205,
+      "sha256": "1eb6d9a81b28babdfc31eea84ce1f3e53ce4ffbc4bc60fab75361ff70f2a69f0",
+      "analyzed": 205,
+      "overlap": 0,
+      "frequencyHz": [
+        178.57142857,
+        182.92682927,
+        189.87341772,
+        194.80519481,
+        200.0
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        152.79365201,
+        158.04915856,
+        167.31164646,
+        175.2066701,
+        179.9482068
+      ],
+      "rightDeg": [
+        129.68511079,
+        136.9577712,
+        147.23108009,
+        152.65753954,
+        158.05343764
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": 0.19345455,
+          "rightDeg": -0.74670892,
+          "differenceDeg": 0.64032632
+        },
+        "iii3": {
+          "leftDeg": 0.25987856,
+          "rightDeg": -0.71252075,
+          "differenceDeg": 0.66477785
+        }
+      }
+    },
+    {
+      "index": 71,
+      "held": true,
+      "selected": "/Session_28_10_2020_13_18/mov_1",
+      "count": 221,
+      "sha256": "50ce6a8bf9d7be537c1e2f9c4618a36a9a14cad949f250a792c7b4b4810e8001",
+      "analyzed": 221,
+      "overlap": 0,
+      "frequencyHz": [
+        194.80519481,
+        197.36842105,
+        202.7027027,
+        211.26760563,
+        217.39130435
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        145.65158833,
+        151.69889233,
+        167.45129715,
+        176.73370893,
+        181.12246036
+      ],
+      "rightDeg": [
+        123.81037097,
+        125.95148336,
+        132.78476903,
+        141.23437459,
+        147.15719885
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": 0.49506816,
+          "rightDeg": -0.09792514,
+          "differenceDeg": 0.46104395
+        },
+        "iii3": {
+          "leftDeg": 0.51566682,
+          "rightDeg": -0.14813184,
+          "differenceDeg": 0.50175003
+        }
+      }
+    },
+    {
+      "index": 72,
+      "held": false,
+      "selected": "/Session_28_10_2020_14_05/mov_1",
+      "count": 241,
+      "sha256": "ca487d23e5eb483b986b79f8790eac3fd8e60983e693cecf34a8cabee3bf2a21",
+      "analyzed": 241,
+      "overlap": 0,
+      "frequencyHz": [
+        214.28571429,
+        217.39130435,
+        220.58823529,
+        227.27272727,
+        230.76923077
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        138.75461512,
+        144.41090025,
+        157.1772844,
+        161.91801245,
+        164.2991161
+      ],
+      "rightDeg": [
+        142.45449245,
+        148.1105733,
+        157.59322231,
+        168.45804693,
+        172.81986168
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": true,
+      "association": {
+        "iii1": {
+          "leftDeg": -0.48929503,
+          "rightDeg": -0.04295734,
+          "differenceDeg": -0.29567444
+        },
+        "iii3": {
+          "leftDeg": 0.74000992,
+          "rightDeg": -0.15668789,
+          "differenceDeg": 0.62833611
+        }
+      }
+    },
+    {
+      "index": 73,
+      "held": false,
+      "selected": "/Session_31_03_2021_16_07/mov_1",
+      "count": 205,
+      "sha256": "5cef95fc79d54df5cb9404f4b0f4bbf9fa5a0a1c6d3281bc0555f57ee21df217",
+      "analyzed": 205,
+      "overlap": 0,
+      "frequencyHz": [
+        180.72289157,
+        182.92682927,
+        189.87341772,
+        194.80519481,
+        197.36842105
+      ],
+      "frameRateHz": [
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0,
+        15000.0
+      ],
+      "periodError": 0.0,
+      "leftDeg": [
+        119.88281969,
+        122.31581067,
+        135.84130277,
+        153.38541062,
+        163.00649514
+      ],
+      "rightDeg": [
+        93.35135485,
+        95.92665365,
+        101.1799106,
+        108.72986937,
+        125.80351515
+      ],
+      "leftUnder5": 0,
+      "rightUnder5": 0,
+      "iii1LowVariance": false,
+      "association": {
+        "iii1": {
+          "leftDeg": 0.84575751,
+          "rightDeg": 0.2144333,
+          "differenceDeg": 0.78957317
+        },
+        "iii3": {
+          "leftDeg": 0.80945053,
+          "rightDeg": 0.10753189,
+          "differenceDeg": 0.79648462
+        }
+      }
+    }
+  ]
+}

@@ -34,3 +34,15 @@ python tools/moonlander_atlas.py --check
 ## 先登记回返
 
 [视觉着陆组](LANDING_GROUPS.md)保留七类下行及运动前群。复核发现 5 个 Moonlander 到这组中原有 6 个 IN12B018 的 942 个接触尚未递送。确认各目标在求偶前足、飞行动力与着陆中的既有归属。原始 DNp07/10、aSP22 与已存在的 IN12A001 投射不得再加入，其他新增投射按同一受体的既有电导计算。回到 Moonlander 的输入用上一个积分步。为避免按输出筛选，保留所有方向、五颗之间的非自突触、各自符号与原始接触数。分别测关掉回返、只关到运动前或下行的部分、切除触觉或抑制、全复接和翼肌时程。无翼停或折翼证据不能通过。
+
+## cafbd7c 复测
+
+[骨架投射登记](../tools/build_moon_returns.py)将已归属的 24 对共 549 个接触与 99 个下行、1070 个运动前级、38 个同型和 13 个回返接触分开。后两类使用上一个积分步。新加入的 1070 个接触中 942 个到 IN12B018，其余 128 个到前足的 IN12A001。[断开回返并恢复原接线](../results/audit/phase15bx_priorMoon.json)的五个比较臂与 d68215b 逐帧相同。[修正型号的全部条件](../results/audit/phase15bx_moon.json)仍未在 710 ms 内停振。[快速逼近](../results/audit/phase15bx_rapidFree.json)在 490 ms 起飞，第 30 秒仍高约 22.92 mm，未验证停止和复飞。没有赋予触地强制制动。
+
+```sh
+python tools/build_moon_returns.py --check
+node audit/moon_response.mjs "$D" /tmp/moon.json panel
+node audit/moon_response.mjs "$D" /tmp/moon-before.json basic noMoonLoop
+node audit/landing_drive.mjs "$D" /tmp/visual.json standard 240
+node audit/landing_drive.mjs "$D" /tmp/rapid.json rapid 3000
+```
