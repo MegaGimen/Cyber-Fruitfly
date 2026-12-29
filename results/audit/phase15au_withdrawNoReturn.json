@@ -1,0 +1,3121 @@
+{
+  "gitHead": "c9331cfd39eb4febd0dffb7c182c2a194159b0bc",
+  "gitDirty": false,
+  "harness": "d3ea4303bb49f81915aff857d5547fe98a843a30928dafeb330c747f5b7693ad",
+  "complete": true,
+  "scene": "orchard",
+  "ticks": 140,
+  "mask": {
+    "noRelayReturn": true
+  },
+  "scope": "A copy of relay voltages and release states at one natural time. After the copy, isolate the 968-cell pool from every external afferent. Retain its own 22 previously registered PLP terms. Per-cell terms come from the same specimen. Not a free-behavior assay after isolation.",
+  "intact": [
+    {
+      "ms": 10,
+      "exposure": 0,
+      "emitted": 0,
+      "active": 0,
+      "count": 0,
+      "depolarized": 27,
+      "peak": 0,
+      "maxVM": 4.980271088468402,
+      "maxCurrent": 22.326773464070303
+    },
+    {
+      "ms": 100,
+      "exposure": 0,
+      "emitted": 68,
+      "active": 5,
+      "count": 6,
+      "depolarized": 792,
+      "peak": 0.7964612556900625,
+      "maxVM": 6.637980482524747,
+      "maxCurrent": 29.107087534151525
+    },
+    {
+      "ms": 200,
+      "exposure": 0,
+      "emitted": 223,
+      "active": 17,
+      "count": 17,
+      "depolarized": 766,
+      "peak": 0.8131237312556568,
+      "maxVM": 6.885970204803481,
+      "maxCurrent": 38.04822729900186
+    },
+    {
+      "ms": 300,
+      "exposure": 1,
+      "emitted": 417,
+      "active": 21,
+      "count": 22,
+      "depolarized": 795,
+      "peak": 0.8624563924176731,
+      "maxVM": 6.812642501476067,
+      "maxCurrent": 29.364294259360953
+    },
+    {
+      "ms": 400,
+      "exposure": 2,
+      "emitted": 617,
+      "active": 18,
+      "count": 19,
+      "depolarized": 772,
+      "peak": 0.9276240824309598,
+      "maxVM": 6.993959361191659,
+      "maxCurrent": 34.72973957402731
+    },
+    {
+      "ms": 500,
+      "exposure": 2,
+      "emitted": 849,
+      "active": 20,
+      "count": 22,
+      "depolarized": 735,
+      "peak": 1.0495398028678617,
+      "maxVM": 6.944115843372921,
+      "maxCurrent": 37.75107764051811
+    },
+    {
+      "ms": 600,
+      "exposure": 2,
+      "emitted": 1168,
+      "active": 35,
+      "count": 38,
+      "depolarized": 751,
+      "peak": 1.008517900515687,
+      "maxVM": 6.661528732996895,
+      "maxCurrent": 34.09038755716758
+    },
+    {
+      "ms": 700,
+      "exposure": 3,
+      "emitted": 1504,
+      "active": 30,
+      "count": 34,
+      "depolarized": 817,
+      "peak": 1.2263705521004795,
+      "maxVM": 6.9733997489239306,
+      "maxCurrent": 81.01536944550035
+    },
+    {
+      "ms": 800,
+      "exposure": 6,
+      "emitted": 1854,
+      "active": 31,
+      "count": 33,
+      "depolarized": 784,
+      "peak": 0.9814536823265811,
+      "maxVM": 6.986057428332493,
+      "maxCurrent": 68.84677982640322
+    },
+    {
+      "ms": 900,
+      "exposure": 11,
+      "emitted": 2137,
+      "active": 18,
+      "count": 22,
+      "depolarized": 690,
+      "peak": 0.9955535531128321,
+      "maxVM": 6.969929621391021,
+      "maxCurrent": 34.357417490680284
+    },
+    {
+      "ms": 1000,
+      "exposure": 12,
+      "emitted": 2353,
+      "active": 18,
+      "count": 20,
+      "depolarized": 696,
+      "peak": 0.8993594092462538,
+      "maxVM": 6.790597207463014,
+      "maxCurrent": 36.75515773467361
+    },
+    {
+      "ms": 1100,
+      "exposure": 14,
+      "emitted": 2583,
+      "active": 24,
+      "count": 27,
+      "depolarized": 713,
+      "peak": 0.9359866047662514,
+      "maxVM": 6.972340909094972,
+      "maxCurrent": 58.74038946923472
+    },
+    {
+      "ms": 1200,
+      "exposure": 14,
+      "emitted": 2770,
+      "active": 19,
+      "count": 22,
+      "depolarized": 625,
+      "peak": 0.9546534870430343,
+      "maxVM": 6.869680742590343,
+      "maxCurrent": 60.95478169640504
+    },
+    {
+      "ms": 1300,
+      "exposure": 14,
+      "emitted": 2994,
+      "active": 19,
+      "count": 22,
+      "depolarized": 669,
+      "peak": 1.1256592462953678,
+      "maxVM": 6.961199517554093,
+      "maxCurrent": 67.2759369667869
+    },
+    {
+      "ms": 1400,
+      "exposure": 15,
+      "emitted": 3199,
+      "active": 21,
+      "count": 23,
+      "depolarized": 796,
+      "peak": 0.9383807722970567,
+      "maxVM": 6.925283734576651,
+      "maxCurrent": 61.85334343590296
+    }
+  ],
+  "arms": {
+    "intact": {
+      "cut": {},
+      "digest": "6d57627369fe69df05fec3c61aaa98b4fd15eb99d9c4825848648cdafc32ba8e",
+      "series": [
+        {
+          "ms": 10,
+          "active": 14,
+          "count": 14,
+          "depolarized": 695,
+          "peak": 0.8599714675950781,
+          "maxVM": 6.913228007576515,
+          "maxCurrent": 19.635777111718582
+        },
+        {
+          "ms": 20,
+          "active": 5,
+          "count": 5,
+          "depolarized": 612,
+          "peak": 0.6462490305903303,
+          "maxVM": 6.811484384469395,
+          "maxCurrent": 24.704081997650118
+        },
+        {
+          "ms": 30,
+          "active": 3,
+          "count": 3,
+          "depolarized": 551,
+          "peak": 0.48564147216054915,
+          "maxVM": 6.815224293609859,
+          "maxCurrent": 22.698935428027898
+        },
+        {
+          "ms": 40,
+          "active": 3,
+          "count": 3,
+          "depolarized": 519,
+          "peak": 0.478968670921487,
+          "maxVM": 6.036555149077169,
+          "maxCurrent": 17.591223580428743
+        },
+        {
+          "ms": 50,
+          "active": 2,
+          "count": 2,
+          "depolarized": 489,
+          "peak": 0.38504745828016274,
+          "maxVM": 6.243583367178074,
+          "maxCurrent": 13.36768089010841
+        },
+        {
+          "ms": 60,
+          "active": 2,
+          "count": 2,
+          "depolarized": 456,
+          "peak": 0.4362691449456516,
+          "maxVM": 6.254958511801776,
+          "maxCurrent": 11.598506236930612
+        },
+        {
+          "ms": 70,
+          "active": 0,
+          "count": 0,
+          "depolarized": 437,
+          "peak": 0.32784635609602786,
+          "maxVM": 6.593053955711055,
+          "maxCurrent": 9.672428089780194
+        },
+        {
+          "ms": 80,
+          "active": 1,
+          "count": 1,
+          "depolarized": 430,
+          "peak": 0.2463690922236393,
+          "maxVM": 6.896135105614199,
+          "maxCurrent": 7.5899797352635865
+        },
+        {
+          "ms": 90,
+          "active": 0,
+          "count": 0,
+          "depolarized": 423,
+          "peak": 0.18514077852163596,
+          "maxVM": 6.466739629861286,
+          "maxCurrent": 5.780795243565826
+        },
+        {
+          "ms": 100,
+          "active": 0,
+          "count": 0,
+          "depolarized": 414,
+          "peak": 0.13912909108129004,
+          "maxVM": 5.647452565969439,
+          "maxCurrent": 4.354570416441008
+        },
+        {
+          "ms": 110,
+          "active": 0,
+          "count": 0,
+          "depolarized": 406,
+          "peak": 0.10455235275379275,
+          "maxVM": 4.722973291800523,
+          "maxCurrent": 3.2737728848393313
+        },
+        {
+          "ms": 120,
+          "active": 0,
+          "count": 0,
+          "depolarized": 400,
+          "peak": 0.0785687190320726,
+          "maxVM": 3.915663065350289,
+          "maxCurrent": 2.460357092025556
+        },
+        {
+          "ms": 130,
+          "active": 0,
+          "count": 0,
+          "depolarized": 393,
+          "peak": 0.05904260829861462,
+          "maxVM": 3.168904635353792,
+          "maxCurrent": 1.84892835095045
+        },
+        {
+          "ms": 140,
+          "active": 0,
+          "count": 0,
+          "depolarized": 391,
+          "peak": 0.04436917946034733,
+          "maxVM": 2.5186628621986142,
+          "maxCurrent": 1.3894311724979012
+        },
+        {
+          "ms": 150,
+          "active": 0,
+          "count": 0,
+          "depolarized": 391,
+          "peak": 0.03334243087683339,
+          "maxVM": 1.9759965509153146,
+          "maxCurrent": 1.0441264501285068
+        },
+        {
+          "ms": 160,
+          "active": 0,
+          "count": 0,
+          "depolarized": 389,
+          "peak": 0.02505607969987259,
+          "maxVM": 1.5354275817924683,
+          "maxCurrent": 0.7846373824799274
+        },
+        {
+          "ms": 170,
+          "active": 0,
+          "count": 0,
+          "depolarized": 388,
+          "peak": 0.018829074947938878,
+          "maxVM": 1.1844754612613593,
+          "maxCurrent": 0.5896371849079101
+        },
+        {
+          "ms": 180,
+          "active": 0,
+          "count": 0,
+          "depolarized": 385,
+          "peak": 0.01414962227298879,
+          "maxVM": 0.9086883892431805,
+          "maxCurrent": 0.44309895678532635
+        },
+        {
+          "ms": 190,
+          "active": 0,
+          "count": 0,
+          "depolarized": 384,
+          "peak": 0.010633119843743391,
+          "maxVM": 0.6943700423071856,
+          "maxCurrent": 0.33297880476843056
+        },
+        {
+          "ms": 200,
+          "active": 0,
+          "count": 0,
+          "depolarized": 382,
+          "peak": 0.00799054811712139,
+          "maxVM": 0.5326628173528081,
+          "maxCurrent": 0.2502260108803306
+        },
+        {
+          "ms": 210,
+          "active": 0,
+          "count": 0,
+          "depolarized": 381,
+          "peak": 0.006004715469242206,
+          "maxVM": 0.4068706303331228,
+          "maxCurrent": 0.1880391653162884
+        },
+        {
+          "ms": 220,
+          "active": 0,
+          "count": 0,
+          "depolarized": 381,
+          "peak": 0.004512407326513429,
+          "maxVM": 0.30974902581351255,
+          "maxCurrent": 0.1413071629444145
+        },
+        {
+          "ms": 230,
+          "active": 0,
+          "count": 0,
+          "depolarized": 381,
+          "peak": 0.0033909716429813995,
+          "maxVM": 0.2351924408839351,
+          "maxCurrent": 0.10618912430167027
+        },
+        {
+          "ms": 240,
+          "active": 0,
+          "count": 0,
+          "depolarized": 381,
+          "peak": 0.002548238191162717,
+          "maxVM": 0.17821145200726524,
+          "maxCurrent": 0.07979871568426147
+        },
+        {
+          "ms": 250,
+          "active": 0,
+          "count": 0,
+          "depolarized": 381,
+          "peak": 0.0019149431380060219,
+          "maxVM": 0.13481326139288655,
+          "maxCurrent": 0.05996692285329415
+        },
+        {
+          "ms": 300,
+          "active": 0,
+          "count": 0,
+          "depolarized": 378,
+          "peak": 0.0004589181077502098,
+          "maxVM": 0.03289587175611997,
+          "maxCurrent": 0.014371135214016008
+        },
+        {
+          "ms": 400,
+          "active": 0,
+          "count": 0,
+          "depolarized": 374,
+          "peak": 0.000026356868957433213,
+          "maxVM": 0.001904817956180267,
+          "maxCurrent": 0.0008253719371900306
+        },
+        {
+          "ms": 500,
+          "active": 0,
+          "count": 0,
+          "depolarized": 367,
+          "peak": 0.0000015137440199187452,
+          "maxVM": 0.00010950327004361995,
+          "maxCurrent": 0.000047403272222810835
+        },
+        {
+          "ms": 600,
+          "active": 0,
+          "count": 0,
+          "depolarized": 367,
+          "peak": 8.69382839646259e-8,
+          "maxVM": 0.000006289764309151412,
+          "maxCurrent": 0.000002722494085611917
+        },
+        {
+          "ms": 700,
+          "active": 0,
+          "count": 0,
+          "depolarized": 367,
+          "peak": 4.993093362720365e-9,
+          "maxVM": 3.612423870290814e-7,
+          "maxCurrent": 1.5635996627728938e-7
+        },
+        {
+          "ms": 800,
+          "active": 0,
+          "count": 0,
+          "depolarized": 366,
+          "peak": 2.867664300687861e-10,
+          "maxVM": 2.0747128470541862e-8,
+          "maxCurrent": 8.980162411901053e-9
+        },
+        {
+          "ms": 900,
+          "active": 0,
+          "count": 0,
+          "depolarized": 366,
+          "peak": 1.6469747196874422e-11,
+          "maxVM": 1.1915621459119475e-9,
+          "maxCurrent": 5.157542487640819e-10
+        },
+        {
+          "ms": 1000,
+          "active": 0,
+          "count": 0,
+          "depolarized": 366,
+          "peak": 9.459007201919974e-13,
+          "maxVM": 6.843453651234492e-11,
+          "maxCurrent": 2.9621117404923536e-11
+        },
+        {
+          "ms": 1100,
+          "active": 0,
+          "count": 0,
+          "depolarized": 365,
+          "peak": 5.432555592775207e-14,
+          "maxVM": 3.930374690056091e-12,
+          "maxCurrent": 1.7012183581983686e-12
+        },
+        {
+          "ms": 1200,
+          "active": 0,
+          "count": 0,
+          "depolarized": 364,
+          "peak": 3.1200589701002392e-15,
+          "maxVM": 2.2573171321901361e-13,
+          "maxCurrent": 9.770542625748802e-14
+        },
+        {
+          "ms": 1300,
+          "active": 0,
+          "count": 0,
+          "depolarized": 364,
+          "peak": 1.7919315892228144e-16,
+          "maxVM": 1.2964363542378918e-14,
+          "maxCurrent": 5.6114785466265764e-15
+        },
+        {
+          "ms": 1400,
+          "active": 0,
+          "count": 0,
+          "depolarized": 364,
+          "peak": 1.0291532471745044e-17,
+          "maxVM": 7.445773553794213e-16,
+          "maxCurrent": 3.222819108968071e-16
+        },
+        {
+          "ms": 1500,
+          "active": 0,
+          "count": 0,
+          "depolarized": 363,
+          "peak": 5.910696661300543e-19,
+          "maxVM": 4.276302776681592e-17,
+          "maxCurrent": 1.8509494285376504e-17
+        },
+        {
+          "ms": 1600,
+          "active": 0,
+          "count": 0,
+          "depolarized": 363,
+          "peak": 3.3946679095485124e-20,
+          "maxVM": 2.455992692462225e-18,
+          "maxCurrent": 1.0630487381281685e-18
+        },
+        {
+          "ms": 1700,
+          "active": 0,
+          "count": 0,
+          "depolarized": 363,
+          "peak": 1.9496466958909832e-21,
+          "maxVM": 1.4105409323023442e-19,
+          "maxCurrent": 6.105367343983621e-20
+        },
+        {
+          "ms": 1800,
+          "active": 0,
+          "count": 0,
+          "depolarized": 363,
+          "peak": 1.1197331639147506e-22,
+          "maxVM": 8.101106032631067e-21,
+          "maxCurrent": 3.5064723815595564e-21
+        },
+        {
+          "ms": 1900,
+          "active": 0,
+          "count": 0,
+          "depolarized": 363,
+          "peak": 6.430920848444045e-24,
+          "maxVM": 4.652677384186983e-22,
+          "maxCurrent": 2.0138589326252556e-22
+        },
+        {
+          "ms": 2000,
+          "active": 0,
+          "count": 0,
+          "depolarized": 363,
+          "peak": 3.6934462862886985e-25,
+          "maxVM": 2.672154487810649e-23,
+          "maxCurrent": 1.156611933361566e-23
+        },
+        {
+          "ms": 2100,
+          "active": 0,
+          "count": 0,
+          "depolarized": 363,
+          "peak": 2.1212429434581423e-26,
+          "maxVM": 1.5346883132268421e-24,
+          "maxCurrent": 6.642725280913769e-25
+        },
+        {
+          "ms": 2200,
+          "active": 0,
+          "count": 0,
+          "depolarized": 363,
+          "peak": 1.2182853834575151e-27,
+          "maxVM": 8.814116958801916e-26,
+          "maxCurrent": 3.815091119580973e-26
+        },
+        {
+          "ms": 2300,
+          "active": 0,
+          "count": 0,
+          "depolarized": 363,
+          "peak": 6.996932058741872e-29,
+          "maxVM": 5.0621782347512e-27,
+          "maxCurrent": 2.1911067574216217e-27
+        },
+        {
+          "ms": 2400,
+          "active": 0,
+          "count": 0,
+          "depolarized": 363,
+          "peak": 4.018521349711082e-30,
+          "maxVM": 2.907341552212851e-28,
+          "maxCurrent": 1.2584100017369968e-28
+        },
+        {
+          "ms": 2500,
+          "active": 0,
+          "count": 0,
+          "depolarized": 363,
+          "peak": 2.307942066967485e-31,
+          "maxVM": 1.669762404491644e-29,
+          "maxCurrent": 7.227378251232265e-30
+        },
+        {
+          "ms": 2600,
+          "active": 0,
+          "count": 0,
+          "depolarized": 363,
+          "peak": 1.3255115802386148e-32,
+          "maxVM": 9.589882844454996e-31,
+          "maxCurrent": 4.150872634060811e-31
+        },
+        {
+          "ms": 2700,
+          "active": 0,
+          "count": 0,
+          "depolarized": 363,
+          "peak": 7.6127601922662235e-34,
+          "maxVM": 5.507720902266393e-32,
+          "maxCurrent": 2.3839548762038667e-32
+        },
+        {
+          "ms": 2800,
+          "active": 0,
+          "count": 0,
+          "depolarized": 363,
+          "peak": 4.3722075769809966e-35,
+          "maxVM": 3.1632283761216386e-33,
+          "maxCurrent": 1.369167727561966e-33
+        },
+        {
+          "ms": 2900,
+          "active": 0,
+          "count": 0,
+          "depolarized": 363,
+          "peak": 2.5110733312774156e-36,
+          "maxVM": 1.8167249098231765e-34,
+          "maxCurrent": 7.863488881057528e-35
+        },
+        {
+          "ms": 3000,
+          "active": 0,
+          "count": 0,
+          "depolarized": 363,
+          "peak": 1.4421751858832347e-37,
+          "maxVM": 1.0433927005987107e-35,
+          "maxCurrent": 4.516207630209196e-36
+        }
+      ],
+      "total": 30,
+      "last": 80,
+      "terminal": 0,
+      "lateCells": []
+    },
+    "off": {
+      "cut": {
+        "noRelayReturn": true
+      },
+      "digest": "1351456dd950158226be4c1e53618868d49d6fbaaa6bb063fd90d9d4a15540ba",
+      "series": [
+        {
+          "ms": 10,
+          "active": 11,
+          "count": 11,
+          "depolarized": 801,
+          "peak": 0.8599714675950781,
+          "maxVM": 6.60702198446876,
+          "maxCurrent": 12.682503042542058
+        },
+        {
+          "ms": 20,
+          "active": 0,
+          "count": 0,
+          "depolarized": 801,
+          "peak": 0.6462490305903303,
+          "maxVM": 4.938125724880385,
+          "maxCurrent": 1.7163901414116227
+        },
+        {
+          "ms": 30,
+          "active": 0,
+          "count": 0,
+          "depolarized": 801,
+          "peak": 0.48564147216054915,
+          "maxVM": 3.2647096866096863,
+          "maxCurrent": 0.23228814593247168
+        },
+        {
+          "ms": 40,
+          "active": 0,
+          "count": 0,
+          "depolarized": 801,
+          "peak": 0.36494853890430634,
+          "maxVM": 2.016630886780787,
+          "maxCurrent": 0.0400573814982261
+        },
+        {
+          "ms": 50,
+          "active": 0,
+          "count": 0,
+          "depolarized": 801,
+          "peak": 0.2742505401275888,
+          "maxVM": 1.2280860842694181,
+          "maxCurrent": 0.030080392224543954
+        },
+        {
+          "ms": 60,
+          "active": 0,
+          "count": 0,
+          "depolarized": 801,
+          "peak": 0.20609305351951554,
+          "maxVM": 0.7455400973630664,
+          "maxCurrent": 0.022601778654689056
+        },
+        {
+          "ms": 70,
+          "active": 0,
+          "count": 0,
+          "depolarized": 801,
+          "peak": 0.1548742499804656,
+          "maxVM": 0.4522833627994396,
+          "maxCurrent": 0.01698432378770272
+        },
+        {
+          "ms": 80,
+          "active": 0,
+          "count": 0,
+          "depolarized": 801,
+          "peak": 0.11638448214238545,
+          "maxVM": 0.27433596555735357,
+          "maxCurrent": 0.012763279577354285
+        },
+        {
+          "ms": 90,
+          "active": 0,
+          "count": 0,
+          "depolarized": 801,
+          "peak": 0.08746029559632877,
+          "maxVM": 0.1663948305600937,
+          "maxCurrent": 0.009591307467627428
+        },
+        {
+          "ms": 100,
+          "active": 0,
+          "count": 0,
+          "depolarized": 801,
+          "peak": 0.0657244261862935,
+          "maxVM": 0.10092379052008263,
+          "maxCurrent": 0.007207648782181198
+        },
+        {
+          "ms": 110,
+          "active": 0,
+          "count": 0,
+          "depolarized": 801,
+          "peak": 0.04939041387940228,
+          "maxVM": 0.06121340358264413,
+          "maxCurrent": 0.00541638426220179
+        },
+        {
+          "ms": 120,
+          "active": 0,
+          "count": 0,
+          "depolarized": 801,
+          "peak": 0.03711577452596126,
+          "maxVM": 0.03712781016401142,
+          "maxCurrent": 0.004070289765470699
+        },
+        {
+          "ms": 130,
+          "active": 0,
+          "count": 0,
+          "depolarized": 801,
+          "peak": 0.02789166177116202,
+          "maxVM": 0.022519155748119427,
+          "maxCurrent": 0.0030587303325324
+        },
+        {
+          "ms": 140,
+          "active": 0,
+          "count": 0,
+          "depolarized": 801,
+          "peak": 0.020959950487164272,
+          "maxVM": 0.0136585584672783,
+          "maxCurrent": 0.0022985663902063934
+        },
+        {
+          "ms": 150,
+          "active": 0,
+          "count": 0,
+          "depolarized": 801,
+          "peak": 0.01575092685508623,
+          "maxVM": 0.008284334488059082,
+          "maxCurrent": 0.001727320448821157
+        },
+        {
+          "ms": 160,
+          "active": 0,
+          "count": 0,
+          "depolarized": 801,
+          "peak": 0.011836463876487027,
+          "maxVM": 0.00502470286369993,
+          "maxCurrent": 0.0012980420951476245
+        },
+        {
+          "ms": 170,
+          "active": 0,
+          "count": 0,
+          "depolarized": 801,
+          "peak": 0.008894833833485877,
+          "maxVM": 0.003047636342966279,
+          "maxCurrent": 0.0009754491599584858
+        },
+        {
+          "ms": 180,
+          "active": 0,
+          "count": 0,
+          "depolarized": 801,
+          "peak": 0.006684265651542436,
+          "maxVM": 0.0018484848816887613,
+          "maxCurrent": 0.0007330278942580529
+        },
+        {
+          "ms": 190,
+          "active": 0,
+          "count": 0,
+          "depolarized": 801,
+          "peak": 0.005023073858017223,
+          "maxVM": 0.0012920472287276258,
+          "maxCurrent": 0.0005508538177257036
+        },
+        {
+          "ms": 200,
+          "active": 0,
+          "count": 0,
+          "depolarized": 801,
+          "peak": 0.003774725945740016,
+          "maxVM": 0.0009681331328742036,
+          "maxCurrent": 0.0004139541358246967
+        },
+        {
+          "ms": 210,
+          "active": 0,
+          "count": 0,
+          "depolarized": 801,
+          "peak": 0.002836620835805756,
+          "maxVM": 0.0007258250955493085,
+          "maxCurrent": 0.0003110771334468621
+        },
+        {
+          "ms": 220,
+          "active": 0,
+          "count": 0,
+          "depolarized": 801,
+          "peak": 0.002131656147172265,
+          "maxVM": 0.0005444069611797868,
+          "maxCurrent": 0.00023376740218026737
+        },
+        {
+          "ms": 230,
+          "active": 0,
+          "count": 0,
+          "depolarized": 801,
+          "peak": 0.001601891191244307,
+          "maxVM": 0.0004084822459315183,
+          "maxCurrent": 0.00017567089459966903
+        },
+        {
+          "ms": 240,
+          "active": 0,
+          "count": 0,
+          "depolarized": 801,
+          "peak": 0.001203784856197417,
+          "maxVM": 0.00030658470210579266,
+          "maxCurrent": 0.00013201268834587318
+        },
+        {
+          "ms": 250,
+          "active": 0,
+          "count": 0,
+          "depolarized": 801,
+          "peak": 0.0009046169851802574,
+          "maxVM": 0.00023016069937400153,
+          "maxCurrent": 0.00009920453768974812
+        },
+        {
+          "ms": 300,
+          "active": 0,
+          "count": 0,
+          "depolarized": 801,
+          "peak": 0.00021679239808128326,
+          "maxVM": 0.0000550061130506008,
+          "maxCurrent": 0.00002377447027707535
+        },
+        {
+          "ms": 400,
+          "active": 0,
+          "count": 0,
+          "depolarized": 801,
+          "peak": 0.000012450955259116088,
+          "maxVM": 0.000003155127252686047,
+          "maxCurrent": 0.000001365430099712555
+        },
+        {
+          "ms": 500,
+          "active": 0,
+          "count": 0,
+          "depolarized": 801,
+          "peak": 7.150909729149527e-7,
+          "maxVM": 1.8118014987720082e-7,
+          "maxCurrent": 7.842022705333601e-8
+        },
+        {
+          "ms": 600,
+          "active": 0,
+          "count": 0,
+          "depolarized": 801,
+          "peak": 4.106954758913457e-8,
+          "maxVM": 1.040546815457179e-8,
+          "maxCurrent": 4.503879043234356e-9
+        },
+        {
+          "ms": 700,
+          "active": 0,
+          "count": 0,
+          "depolarized": 801,
+          "peak": 2.358731690180059e-9,
+          "maxVM": 5.976120617392695e-10,
+          "maxCurrent": 2.586695703174795e-10
+        },
+        {
+          "ms": 800,
+          "active": 0,
+          "count": 0,
+          "depolarized": 801,
+          "peak": 1.3546813911657494e-10,
+          "maxVM": 3.432241773010736e-11,
+          "maxCurrent": 1.485607094816198e-11
+        },
+        {
+          "ms": 900,
+          "active": 0,
+          "count": 0,
+          "depolarized": 801,
+          "peak": 7.780290056774875e-12,
+          "maxVM": 1.971226294037069e-12,
+          "maxCurrent": 8.532230665784989e-13
+        },
+        {
+          "ms": 1000,
+          "active": 0,
+          "count": 0,
+          "depolarized": 801,
+          "peak": 4.4684243662238054e-13,
+          "maxVM": 1.1321268885976785e-13,
+          "maxCurrent": 4.900283553315188e-14
+        },
+        {
+          "ms": 1100,
+          "active": 0,
+          "count": 0,
+          "depolarized": 801,
+          "peak": 2.5663331535147635e-14,
+          "maxVM": 6.502101253012944e-15,
+          "maxCurrent": 2.8143611962091846e-15
+        },
+        {
+          "ms": 1200,
+          "active": 0,
+          "count": 0,
+          "depolarized": 801,
+          "peak": 1.4739123491967726e-15,
+          "maxVM": 3.7343270568672086e-16,
+          "maxCurrent": 1.6163613506343828e-16
+        },
+        {
+          "ms": 1300,
+          "active": 0,
+          "count": 0,
+          "depolarized": 801,
+          "peak": 8.465064678525778e-17,
+          "maxVM": 2.1447218407666643e-17,
+          "maxCurrent": 9.283186604987629e-18
+        },
+        {
+          "ms": 1400,
+          "active": 0,
+          "count": 0,
+          "depolarized": 801,
+          "peak": 4.861708367575268e-18,
+          "maxVM": 1.2317699291561783e-18,
+          "maxCurrent": 5.331577218745002e-19
+        },
+        {
+          "ms": 1500,
+          "active": 0,
+          "count": 0,
+          "depolarized": 801,
+          "peak": 2.7922064566513997e-19,
+          "maxVM": 7.074377336652162e-20,
+          "maxCurrent": 3.062064445000841e-20
+        },
+        {
+          "ms": 1600,
+          "active": 0,
+          "count": 0,
+          "depolarized": 801,
+          "peak": 1.6036373034144286e-20,
+          "maxVM": 4.063000201314011e-21,
+          "maxCurrent": 1.7586238144264147e-21
+        },
+        {
+          "ms": 1700,
+          "active": 0,
+          "count": 0,
+          "depolarized": 801,
+          "peak": 9.210109069034949e-22,
+          "maxVM": 2.3334874364632015e-22,
+          "maxCurrent": 1.0100237196891725e-22
+        },
+        {
+          "ms": 1800,
+          "active": 0,
+          "count": 0,
+          "depolarized": 801,
+          "peak": 5.2896068757511424e-23,
+          "maxVM": 1.3401829550415956e-23,
+          "maxCurrent": 5.800830774417094e-24
+        },
+        {
+          "ms": 1900,
+          "active": 0,
+          "count": 0,
+          "depolarized": 801,
+          "peak": 3.0379597777038643e-24,
+          "maxVM": 7.697021740585434e-25,
+          "maxCurrent": 3.3315690530297516e-25
+        },
+        {
+          "ms": 2000,
+          "active": 0,
+          "count": 0,
+          "depolarized": 801,
+          "peak": 1.7447798726320157e-25,
+          "maxVM": 4.4206011912161705e-26,
+          "maxCurrent": 1.9134073698643426e-26
+        },
+        {
+          "ms": 2100,
+          "active": 0,
+          "count": 0,
+          "depolarized": 801,
+          "peak": 1.0020727813067652e-26,
+          "maxVM": 2.5388670514909405e-27,
+          "maxCurrent": 1.0989199697727191e-27
+        },
+        {
+          "ms": 2200,
+          "active": 0,
+          "count": 0,
+          "depolarized": 801,
+          "peak": 5.755166452723387e-28,
+          "maxVM": 1.4581378473937745e-28,
+          "maxCurrent": 6.311385222953818e-29
+        },
+        {
+          "ms": 2300,
+          "active": 0,
+          "count": 0,
+          "depolarized": 801,
+          "peak": 3.305342837010263e-29,
+          "maxVM": 8.374467582906981e-30,
+          "maxCurrent": 3.62479384561173e-30
+        },
+        {
+          "ms": 2400,
+          "active": 0,
+          "count": 0,
+          "depolarized": 801,
+          "peak": 1.8983449670695674e-30,
+          "maxVM": 4.8096760825810065e-31,
+          "maxCurrent": 2.081814048586212e-31
+        },
+        {
+          "ms": 2500,
+          "active": 0,
+          "count": 0,
+          "depolarized": 801,
+          "peak": 1.0902692373230414e-31,
+          "maxVM": 2.7623229525144055e-32,
+          "maxCurrent": 1.1956403363842902e-32
+        },
+        {
+          "ms": 2600,
+          "active": 0,
+          "count": 0,
+          "depolarized": 801,
+          "peak": 6.261701800636982e-33,
+          "maxVM": 1.5864744242596052e-33,
+          "maxCurrent": 6.866875622056491e-34
+        },
+        {
+          "ms": 2700,
+          "active": 0,
+          "count": 0,
+          "depolarized": 801,
+          "peak": 3.59625935483338e-34,
+          "maxVM": 9.111538158631445e-35,
+          "maxCurrent": 3.943826531596538e-35
+        },
+        {
+          "ms": 2800,
+          "active": 0,
+          "count": 0,
+          "depolarized": 801,
+          "peak": 2.0654259431375271e-35,
+          "maxVM": 5.232995020070472e-36,
+          "maxCurrent": 2.2650428764671197e-36
+        },
+        {
+          "ms": 2900,
+          "active": 0,
+          "count": 0,
+          "depolarized": 801,
+          "peak": 1.1862282181767712e-36,
+          "maxVM": 3.0054461061704524e-37,
+          "maxCurrent": 1.30087345148965e-37
+        },
+        {
+          "ms": 3000,
+          "active": 0,
+          "count": 0,
+          "depolarized": 801,
+          "peak": 6.812819361905067e-38,
+          "maxVM": 1.7261064194503068e-38,
+          "maxCurrent": 7.471256965475637e-39
+        }
+      ],
+      "total": 11,
+      "last": 10,
+      "terminal": 0,
+      "lateCells": []
+    },
+    "noExcitation": {
+      "cut": {
+        "noRelayExcitation": true
+      },
+      "digest": "6ef8e0cbe7f50f8297766b593bcb32688bba5eb71aac910c2318162c7ee77dfb",
+      "series": [
+        {
+          "ms": 10,
+          "active": 11,
+          "count": 11,
+          "depolarized": 669,
+          "peak": 0.8599714675950781,
+          "maxVM": 6.5612640560517885,
+          "maxCurrent": 12.016911847788341
+        },
+        {
+          "ms": 20,
+          "active": 0,
+          "count": 0,
+          "depolarized": 558,
+          "peak": 0.6462490305903303,
+          "maxVM": 4.5752494851565215,
+          "maxCurrent": 1.171094616179845
+        },
+        {
+          "ms": 30,
+          "active": 0,
+          "count": 0,
+          "depolarized": 477,
+          "peak": 0.48564147216054915,
+          "maxVM": 2.7819637872462737,
+          "maxCurrent": 0.11676878761200377
+        },
+        {
+          "ms": 40,
+          "active": 0,
+          "count": 0,
+          "depolarized": 438,
+          "peak": 0.36494853890430634,
+          "maxVM": 1.605391735292237,
+          "maxCurrent": 0.0400573814982261
+        },
+        {
+          "ms": 50,
+          "active": 0,
+          "count": 0,
+          "depolarized": 402,
+          "peak": 0.2742505401275888,
+          "maxVM": 0.9361452566138897,
+          "maxCurrent": 0.030080392224543954
+        },
+        {
+          "ms": 60,
+          "active": 0,
+          "count": 0,
+          "depolarized": 370,
+          "peak": 0.20609305351951554,
+          "maxVM": 0.5386875519582254,
+          "maxCurrent": 0.022601778654689056
+        },
+        {
+          "ms": 70,
+          "active": 0,
+          "count": 0,
+          "depolarized": 346,
+          "peak": 0.1548742499804656,
+          "maxVM": 0.3234079302868166,
+          "maxCurrent": 0.01698432378770272
+        },
+        {
+          "ms": 80,
+          "active": 0,
+          "count": 0,
+          "depolarized": 333,
+          "peak": 0.11638448214238545,
+          "maxVM": 0.1959322045148833,
+          "maxCurrent": 0.012763279577354285
+        },
+        {
+          "ms": 90,
+          "active": 0,
+          "count": 0,
+          "depolarized": 314,
+          "peak": 0.08746029559632877,
+          "maxVM": 0.11866874346457493,
+          "maxCurrent": 0.009591307467627428
+        },
+        {
+          "ms": 100,
+          "active": 0,
+          "count": 0,
+          "depolarized": 301,
+          "peak": 0.0657244261862935,
+          "maxVM": 0.07184818807459144,
+          "maxCurrent": 0.007207648782181198
+        },
+        {
+          "ms": 110,
+          "active": 0,
+          "count": 0,
+          "depolarized": 286,
+          "peak": 0.04939041387940228,
+          "maxVM": 0.043481882668796344,
+          "maxCurrent": 0.00541638426220179
+        },
+        {
+          "ms": 120,
+          "active": 0,
+          "count": 0,
+          "depolarized": 279,
+          "peak": 0.03711577452596126,
+          "maxVM": 0.02630076477203807,
+          "maxCurrent": 0.004070289765470699
+        },
+        {
+          "ms": 130,
+          "active": 0,
+          "count": 0,
+          "depolarized": 267,
+          "peak": 0.02789166177116202,
+          "maxVM": 0.015897865246426477,
+          "maxCurrent": 0.0030587303325324
+        },
+        {
+          "ms": 140,
+          "active": 0,
+          "count": 0,
+          "depolarized": 257,
+          "peak": 0.020959950487164272,
+          "maxVM": 0.009601696115234771,
+          "maxCurrent": 0.0022985663902063934
+        },
+        {
+          "ms": 150,
+          "active": 0,
+          "count": 0,
+          "depolarized": 250,
+          "peak": 0.01575092685508623,
+          "maxVM": 0.005793027792950965,
+          "maxCurrent": 0.001727320448821157
+        },
+        {
+          "ms": 160,
+          "active": 0,
+          "count": 0,
+          "depolarized": 244,
+          "peak": 0.011836463876487027,
+          "maxVM": 0.0034905821573002825,
+          "maxCurrent": 0.0012980420951476245
+        },
+        {
+          "ms": 170,
+          "active": 0,
+          "count": 0,
+          "depolarized": 243,
+          "peak": 0.008894833833485877,
+          "maxVM": 0.002306325788264588,
+          "maxCurrent": 0.0009754491599584858
+        },
+        {
+          "ms": 180,
+          "active": 0,
+          "count": 0,
+          "depolarized": 240,
+          "peak": 0.006684265651542436,
+          "maxVM": 0.0017255103127516358,
+          "maxCurrent": 0.0007330278942580529
+        },
+        {
+          "ms": 190,
+          "active": 0,
+          "count": 0,
+          "depolarized": 238,
+          "peak": 0.005023073858017223,
+          "maxVM": 0.0012920472287276258,
+          "maxCurrent": 0.0005508538177257036
+        },
+        {
+          "ms": 200,
+          "active": 0,
+          "count": 0,
+          "depolarized": 236,
+          "peak": 0.003774725945740016,
+          "maxVM": 0.0009681331328742036,
+          "maxCurrent": 0.0004139541358246967
+        },
+        {
+          "ms": 210,
+          "active": 0,
+          "count": 0,
+          "depolarized": 235,
+          "peak": 0.002836620835805756,
+          "maxVM": 0.0007258250955493085,
+          "maxCurrent": 0.0003110771334468621
+        },
+        {
+          "ms": 220,
+          "active": 0,
+          "count": 0,
+          "depolarized": 234,
+          "peak": 0.002131656147172265,
+          "maxVM": 0.0005444069611797868,
+          "maxCurrent": 0.00023376740218026737
+        },
+        {
+          "ms": 230,
+          "active": 0,
+          "count": 0,
+          "depolarized": 233,
+          "peak": 0.001601891191244307,
+          "maxVM": 0.0004084822459315183,
+          "maxCurrent": 0.00017567089459966903
+        },
+        {
+          "ms": 240,
+          "active": 0,
+          "count": 0,
+          "depolarized": 231,
+          "peak": 0.001203784856197417,
+          "maxVM": 0.00030658470210579266,
+          "maxCurrent": 0.00013201268834587318
+        },
+        {
+          "ms": 250,
+          "active": 0,
+          "count": 0,
+          "depolarized": 231,
+          "peak": 0.0009046169851802574,
+          "maxVM": 0.00023016069937400153,
+          "maxCurrent": 0.00009920453768974812
+        },
+        {
+          "ms": 300,
+          "active": 0,
+          "count": 0,
+          "depolarized": 222,
+          "peak": 0.00021679239808128326,
+          "maxVM": 0.0000550061130506008,
+          "maxCurrent": 0.00002377447027707535
+        },
+        {
+          "ms": 400,
+          "active": 0,
+          "count": 0,
+          "depolarized": 173,
+          "peak": 0.000012450955259116088,
+          "maxVM": 0.000003155127252686047,
+          "maxCurrent": 0.000001365430099712555
+        },
+        {
+          "ms": 500,
+          "active": 0,
+          "count": 0,
+          "depolarized": 124,
+          "peak": 7.150909729149527e-7,
+          "maxVM": 1.8118014987720082e-7,
+          "maxCurrent": 7.842022705333601e-8
+        },
+        {
+          "ms": 600,
+          "active": 0,
+          "count": 0,
+          "depolarized": 108,
+          "peak": 4.106954758913457e-8,
+          "maxVM": 1.040546815457179e-8,
+          "maxCurrent": 4.503879043234356e-9
+        },
+        {
+          "ms": 700,
+          "active": 0,
+          "count": 0,
+          "depolarized": 100,
+          "peak": 2.358731690180059e-9,
+          "maxVM": 5.976120617392695e-10,
+          "maxCurrent": 2.586695703174795e-10
+        },
+        {
+          "ms": 800,
+          "active": 0,
+          "count": 0,
+          "depolarized": 87,
+          "peak": 1.3546813911657494e-10,
+          "maxVM": 3.432241773010736e-11,
+          "maxCurrent": 1.485607094816198e-11
+        },
+        {
+          "ms": 900,
+          "active": 0,
+          "count": 0,
+          "depolarized": 79,
+          "peak": 7.780290056774875e-12,
+          "maxVM": 1.971226294037069e-12,
+          "maxCurrent": 8.532230665784989e-13
+        },
+        {
+          "ms": 1000,
+          "active": 0,
+          "count": 0,
+          "depolarized": 75,
+          "peak": 4.4684243662238054e-13,
+          "maxVM": 1.1321268885976785e-13,
+          "maxCurrent": 4.900283553315188e-14
+        },
+        {
+          "ms": 1100,
+          "active": 0,
+          "count": 0,
+          "depolarized": 72,
+          "peak": 2.5663331535147635e-14,
+          "maxVM": 6.502101253012944e-15,
+          "maxCurrent": 2.8143611962091846e-15
+        },
+        {
+          "ms": 1200,
+          "active": 0,
+          "count": 0,
+          "depolarized": 70,
+          "peak": 1.4739123491967726e-15,
+          "maxVM": 3.7343270568672086e-16,
+          "maxCurrent": 1.6163613506343828e-16
+        },
+        {
+          "ms": 1300,
+          "active": 0,
+          "count": 0,
+          "depolarized": 70,
+          "peak": 8.465064678525778e-17,
+          "maxVM": 2.1447218407666643e-17,
+          "maxCurrent": 9.283186604987629e-18
+        },
+        {
+          "ms": 1400,
+          "active": 0,
+          "count": 0,
+          "depolarized": 70,
+          "peak": 4.861708367575268e-18,
+          "maxVM": 1.2317699291561783e-18,
+          "maxCurrent": 5.331577218745002e-19
+        },
+        {
+          "ms": 1500,
+          "active": 0,
+          "count": 0,
+          "depolarized": 69,
+          "peak": 2.7922064566513997e-19,
+          "maxVM": 7.074377336652162e-20,
+          "maxCurrent": 3.062064445000841e-20
+        },
+        {
+          "ms": 1600,
+          "active": 0,
+          "count": 0,
+          "depolarized": 69,
+          "peak": 1.6036373034144286e-20,
+          "maxVM": 4.063000201314011e-21,
+          "maxCurrent": 1.7586238144264147e-21
+        },
+        {
+          "ms": 1700,
+          "active": 0,
+          "count": 0,
+          "depolarized": 69,
+          "peak": 9.210109069034949e-22,
+          "maxVM": 2.3334874364632015e-22,
+          "maxCurrent": 1.0100237196891725e-22
+        },
+        {
+          "ms": 1800,
+          "active": 0,
+          "count": 0,
+          "depolarized": 69,
+          "peak": 5.2896068757511424e-23,
+          "maxVM": 1.3401829550415956e-23,
+          "maxCurrent": 5.800830774417094e-24
+        },
+        {
+          "ms": 1900,
+          "active": 0,
+          "count": 0,
+          "depolarized": 69,
+          "peak": 3.0379597777038643e-24,
+          "maxVM": 7.697021740585434e-25,
+          "maxCurrent": 3.3315690530297516e-25
+        },
+        {
+          "ms": 2000,
+          "active": 0,
+          "count": 0,
+          "depolarized": 69,
+          "peak": 1.7447798726320157e-25,
+          "maxVM": 4.4206011912161705e-26,
+          "maxCurrent": 1.9134073698643426e-26
+        },
+        {
+          "ms": 2100,
+          "active": 0,
+          "count": 0,
+          "depolarized": 69,
+          "peak": 1.0020727813067652e-26,
+          "maxVM": 2.5388670514909405e-27,
+          "maxCurrent": 1.0989199697727191e-27
+        },
+        {
+          "ms": 2200,
+          "active": 0,
+          "count": 0,
+          "depolarized": 69,
+          "peak": 5.755166452723387e-28,
+          "maxVM": 1.4581378473937745e-28,
+          "maxCurrent": 6.311385222953818e-29
+        },
+        {
+          "ms": 2300,
+          "active": 0,
+          "count": 0,
+          "depolarized": 69,
+          "peak": 3.305342837010263e-29,
+          "maxVM": 8.374467582906981e-30,
+          "maxCurrent": 3.62479384561173e-30
+        },
+        {
+          "ms": 2400,
+          "active": 0,
+          "count": 0,
+          "depolarized": 69,
+          "peak": 1.8983449670695674e-30,
+          "maxVM": 4.8096760825810065e-31,
+          "maxCurrent": 2.081814048586212e-31
+        },
+        {
+          "ms": 2500,
+          "active": 0,
+          "count": 0,
+          "depolarized": 69,
+          "peak": 1.0902692373230414e-31,
+          "maxVM": 2.7623229525144055e-32,
+          "maxCurrent": 1.1956403363842902e-32
+        },
+        {
+          "ms": 2600,
+          "active": 0,
+          "count": 0,
+          "depolarized": 69,
+          "peak": 6.261701800636982e-33,
+          "maxVM": 1.5864744242596052e-33,
+          "maxCurrent": 6.866875622056491e-34
+        },
+        {
+          "ms": 2700,
+          "active": 0,
+          "count": 0,
+          "depolarized": 69,
+          "peak": 3.59625935483338e-34,
+          "maxVM": 9.111538158631445e-35,
+          "maxCurrent": 3.943826531596538e-35
+        },
+        {
+          "ms": 2800,
+          "active": 0,
+          "count": 0,
+          "depolarized": 69,
+          "peak": 2.0654259431375271e-35,
+          "maxVM": 5.232995020070472e-36,
+          "maxCurrent": 2.2650428764671197e-36
+        },
+        {
+          "ms": 2900,
+          "active": 0,
+          "count": 0,
+          "depolarized": 69,
+          "peak": 1.1862282181767712e-36,
+          "maxVM": 3.0054461061704524e-37,
+          "maxCurrent": 1.30087345148965e-37
+        },
+        {
+          "ms": 3000,
+          "active": 0,
+          "count": 0,
+          "depolarized": 69,
+          "peak": 6.812819361905067e-38,
+          "maxVM": 1.7261064194503068e-38,
+          "maxCurrent": 7.471256965475637e-39
+        }
+      ],
+      "total": 11,
+      "last": 10,
+      "terminal": 0,
+      "lateCells": []
+    },
+    "noInhibition": {
+      "cut": {
+        "noRelayInhibition": true
+      },
+      "digest": "d6fe1b18f5f347db410e71cad9c57782458e6f2b0edbbdba569891f36fdc9ffa",
+      "series": [
+        {
+          "ms": 10,
+          "active": 17,
+          "count": 17,
+          "depolarized": 815,
+          "peak": 0.8599714675950781,
+          "maxVM": 6.748095801273673,
+          "maxCurrent": 19.775208817223934
+        },
+        {
+          "ms": 20,
+          "active": 7,
+          "count": 8,
+          "depolarized": 833,
+          "peak": 0.707716028434602,
+          "maxVM": 6.864863030810106,
+          "maxCurrent": 26.316347208362803
+        },
+        {
+          "ms": 30,
+          "active": 6,
+          "count": 6,
+          "depolarized": 842,
+          "peak": 0.5318325253140268,
+          "maxVM": 6.5105892704173485,
+          "maxCurrent": 22.95879531863881
+        },
+        {
+          "ms": 40,
+          "active": 3,
+          "count": 3,
+          "depolarized": 859,
+          "peak": 0.4687506290265895,
+          "maxVM": 6.723019694302476,
+          "maxCurrent": 17.8108479422573
+        },
+        {
+          "ms": 50,
+          "active": 6,
+          "count": 6,
+          "depolarized": 872,
+          "peak": 0.37819670588156296,
+          "maxVM": 6.6860440869264695,
+          "maxCurrent": 13.468129690892292
+        },
+        {
+          "ms": 60,
+          "active": 2,
+          "count": 2,
+          "depolarized": 878,
+          "peak": 0.4160134538380973,
+          "maxVM": 6.818345892342184,
+          "maxCurrent": 11.713290533831852
+        },
+        {
+          "ms": 70,
+          "active": 6,
+          "count": 6,
+          "depolarized": 886,
+          "peak": 0.36315669603870704,
+          "maxVM": 6.211635595675854,
+          "maxCurrent": 11.12479987520642
+        },
+        {
+          "ms": 80,
+          "active": 1,
+          "count": 1,
+          "depolarized": 891,
+          "peak": 0.31512303065504077,
+          "maxVM": 6.259791670348224,
+          "maxCurrent": 12.432985195301539
+        },
+        {
+          "ms": 90,
+          "active": 1,
+          "count": 1,
+          "depolarized": 897,
+          "peak": 0.32433235490139956,
+          "maxVM": 6.915666462931687,
+          "maxCurrent": 10.421353664049096
+        },
+        {
+          "ms": 100,
+          "active": 2,
+          "count": 2,
+          "depolarized": 900,
+          "peak": 0.2534306695950743,
+          "maxVM": 5.5296311268508775,
+          "maxCurrent": 8.334920413645897
+        },
+        {
+          "ms": 110,
+          "active": 0,
+          "count": 0,
+          "depolarized": 903,
+          "peak": 0.19044739356956364,
+          "maxVM": 4.926900803177579,
+          "maxCurrent": 7.434680443762431
+        },
+        {
+          "ms": 120,
+          "active": 0,
+          "count": 0,
+          "depolarized": 904,
+          "peak": 0.1431168917928993,
+          "maxVM": 5.436258827190252,
+          "maxCurrent": 5.885189531830073
+        },
+        {
+          "ms": 130,
+          "active": 0,
+          "count": 0,
+          "depolarized": 909,
+          "peak": 0.10754909443787658,
+          "maxVM": 5.279703583093453,
+          "maxCurrent": 4.462942738338399
+        },
+        {
+          "ms": 140,
+          "active": 0,
+          "count": 0,
+          "depolarized": 910,
+          "peak": 0.08082070236087378,
+          "maxVM": 4.6984037879572025,
+          "maxCurrent": 3.3592617783569763
+        },
+        {
+          "ms": 150,
+          "active": 0,
+          "count": 0,
+          "depolarized": 910,
+          "peak": 0.060734922634592806,
+          "maxVM": 3.9748702325098955,
+          "maxCurrent": 2.525148101907787
+        },
+        {
+          "ms": 160,
+          "active": 0,
+          "count": 0,
+          "depolarized": 911,
+          "peak": 0.04564091525658072,
+          "maxVM": 3.25651714011994,
+          "maxCurrent": 1.8976914938486678
+        },
+        {
+          "ms": 170,
+          "active": 0,
+          "count": 0,
+          "depolarized": 911,
+          "peak": 0.0342981114504938,
+          "maxVM": 2.6106698108568938,
+          "maxCurrent": 1.426085604966715
+        },
+        {
+          "ms": 180,
+          "active": 0,
+          "count": 0,
+          "depolarized": 911,
+          "peak": 0.025774251950411553,
+          "maxVM": 2.0610114585574784,
+          "maxCurrent": 1.0716727822935475
+        },
+        {
+          "ms": 190,
+          "active": 0,
+          "count": 0,
+          "depolarized": 911,
+          "peak": 0.019368765086735684,
+          "maxVM": 1.6089425556614847,
+          "maxCurrent": 0.805338009458951
+        },
+        {
+          "ms": 200,
+          "active": 0,
+          "count": 0,
+          "depolarized": 912,
+          "peak": 0.01455518715759124,
+          "maxVM": 1.2455601305968536,
+          "maxCurrent": 0.6051932609163901
+        },
+        {
+          "ms": 210,
+          "active": 0,
+          "count": 0,
+          "depolarized": 912,
+          "peak": 0.01093789264539083,
+          "maxVM": 0.9581341755929081,
+          "maxCurrent": 0.45478899804237316
+        },
+        {
+          "ms": 220,
+          "active": 0,
+          "count": 0,
+          "depolarized": 912,
+          "peak": 0.00821957795710638,
+          "maxVM": 0.7334349740124707,
+          "maxCurrent": 0.3417636057839319
+        },
+        {
+          "ms": 230,
+          "active": 0,
+          "count": 0,
+          "depolarized": 913,
+          "peak": 0.006176826193427592,
+          "maxVM": 0.5592987016673792,
+          "maxCurrent": 0.2568275894293391
+        },
+        {
+          "ms": 240,
+          "active": 0,
+          "count": 0,
+          "depolarized": 914,
+          "peak": 0.00464174462763349,
+          "maxVM": 0.4252368108738747,
+          "maxCurrent": 0.193000101702668
+        },
+        {
+          "ms": 250,
+          "active": 0,
+          "count": 0,
+          "depolarized": 914,
+          "peak": 0.0034881656879207665,
+          "maxVM": 0.3225499683080448,
+          "maxCurrent": 0.14503519399229933
+        },
+        {
+          "ms": 300,
+          "active": 0,
+          "count": 0,
+          "depolarized": 914,
+          "peak": 0.0008359425223908517,
+          "maxVM": 0.07927359423972775,
+          "maxCurrent": 0.03475783456086875
+        },
+        {
+          "ms": 400,
+          "active": 0,
+          "count": 0,
+          "depolarized": 914,
+          "peak": 0.000048010368618085494,
+          "maxVM": 0.004605027134042247,
+          "maxCurrent": 0.0019962334789012087
+        },
+        {
+          "ms": 500,
+          "active": 0,
+          "count": 0,
+          "depolarized": 914,
+          "peak": 0.00000275736122174047,
+          "maxVM": 0.00026483006630160133,
+          "maxCurrent": 0.00011464891736300438
+        },
+        {
+          "ms": 600,
+          "active": 0,
+          "count": 0,
+          "depolarized": 915,
+          "peak": 1.5836247723151275e-7,
+          "maxVM": 0.00001521225138366134,
+          "maxCurrent": 0.000006584587620353958
+        },
+        {
+          "ms": 700,
+          "active": 0,
+          "count": 0,
+          "depolarized": 921,
+          "peak": 9.095171861114198e-9,
+          "maxVM": 8.736953907436913e-7,
+          "maxCurrent": 3.781701138340557e-7
+        },
+        {
+          "ms": 800,
+          "active": 0,
+          "count": 0,
+          "depolarized": 923,
+          "peak": 5.223595426729187e-10,
+          "maxVM": 5.0178722194775874e-8,
+          "maxCurrent": 2.1719300166222845e-8
+        },
+        {
+          "ms": 900,
+          "active": 0,
+          "count": 0,
+          "depolarized": 927,
+          "peak": 3.000047673514047e-11,
+          "maxVM": 2.8818961712235294e-9,
+          "maxCurrent": 1.2473962972057755e-9
+        },
+        {
+          "ms": 1000,
+          "active": 0,
+          "count": 0,
+          "depolarized": 928,
+          "peak": 1.723005958176335e-12,
+          "maxVM": 1.6551485044946715e-10,
+          "maxCurrent": 7.164123661325498e-11
+        },
+        {
+          "ms": 1100,
+          "active": 0,
+          "count": 0,
+          "depolarized": 929,
+          "peak": 9.895674519177772e-14,
+          "maxVM": 9.505951421873848e-12,
+          "maxCurrent": 4.114543866270363e-12
+        },
+        {
+          "ms": 1200,
+          "active": 0,
+          "count": 0,
+          "depolarized": 929,
+          "peak": 5.683345070561998e-15,
+          "maxVM": 5.459516890104431e-13,
+          "maxCurrent": 2.3630903133141623e-13
+        },
+        {
+          "ms": 1300,
+          "active": 0,
+          "count": 0,
+          "depolarized": 929,
+          "peak": 3.264093936040773e-16,
+          "maxVM": 3.135543549494186e-14,
+          "maxCurrent": 1.35718466259567e-14
+        },
+        {
+          "ms": 1400,
+          "active": 0,
+          "count": 0,
+          "depolarized": 929,
+          "peak": 1.8746546428236837e-17,
+          "maxVM": 1.800824788761388e-15,
+          "maxCurrent": 7.794667000270688e-16
+        },
+        {
+          "ms": 1500,
+          "active": 0,
+          "count": 0,
+          "depolarized": 929,
+          "peak": 1.0766632635956387e-18,
+          "maxVM": 1.0342608446068802e-16,
+          "maxCurrent": 4.476681421444075e-17
+        },
+        {
+          "ms": 1600,
+          "active": 0,
+          "count": 0,
+          "depolarized": 929,
+          "peak": 6.18355912975187e-20,
+          "maxVM": 5.940030931171591e-18,
+          "maxCurrent": 2.5710753966021378e-18
+        },
+        {
+          "ms": 1700,
+          "active": 0,
+          "count": 0,
+          "depolarized": 929,
+          "peak": 3.5513799721783865e-21,
+          "maxVM": 3.4115153490785185e-19,
+          "maxCurrent": 1.4766359436138894e-19
+        },
+        {
+          "ms": 1800,
+          "active": 0,
+          "count": 0,
+          "depolarized": 929,
+          "peak": 2.039650538167629e-22,
+          "maxVM": 1.9593226216925964e-20,
+          "maxCurrent": 8.480706994645544e-21
+        },
+        {
+          "ms": 1900,
+          "active": 0,
+          "count": 0,
+          "depolarized": 929,
+          "peak": 1.1714247279757236e-23,
+          "maxVM": 1.1252903015410077e-21,
+          "maxCurrent": 4.870692159436972e-22
+        },
+        {
+          "ms": 2000,
+          "active": 0,
+          "count": 0,
+          "depolarized": 929,
+          "peak": 6.727799040250199e-25,
+          "maxVM": 6.462836945394706e-23,
+          "maxCurrent": 2.7973660836271286e-23
+        },
+        {
+          "ms": 2100,
+          "active": 0,
+          "count": 0,
+          "depolarized": 929,
+          "peak": 3.863951207877313e-26,
+          "maxVM": 3.711776536735455e-24,
+          "maxCurrent": 1.6066006123310277e-24
+        },
+        {
+          "ms": 2200,
+          "active": 0,
+          "count": 0,
+          "depolarized": 929,
+          "peak": 2.2191683859066802e-27,
+          "maxVM": 2.1317704864080285e-25,
+          "maxCurrent": 9.227128128312887e-26
+        },
+        {
+          "ms": 2300,
+          "active": 0,
+          "count": 0,
+          "depolarized": 929,
+          "peak": 1.2745265299851134e-28,
+          "maxVM": 1.2243316271181582e-26,
+          "maxCurrent": 5.29938136726917e-27
+        },
+        {
+          "ms": 2400,
+          "active": 0,
+          "count": 0,
+          "depolarized": 929,
+          "peak": 7.319939694311255e-30,
+          "maxVM": 7.031657219757965e-28,
+          "maxCurrent": 3.043573524202759e-28
+        },
+        {
+          "ms": 2500,
+          "active": 0,
+          "count": 0,
+          "depolarized": 929,
+          "peak": 4.204033095252979e-31,
+          "maxVM": 4.0384649192275227e-29,
+          "maxCurrent": 1.7480039942853755e-29
+        },
+        {
+          "ms": 2600,
+          "active": 0,
+          "count": 0,
+          "depolarized": 929,
+          "peak": 2.414486321481274e-32,
+          "maxVM": 2.319396181316235e-30,
+          "maxCurrent": 1.0039244788206638e-30
+        },
+        {
+          "ms": 2700,
+          "active": 0,
+          "count": 0,
+          "depolarized": 929,
+          "peak": 1.3867027362850405e-33,
+          "maxVM": 1.3320899781230095e-31,
+          "maxCurrent": 5.765801236554839e-32
+        },
+        {
+          "ms": 2800,
+          "active": 0,
+          "count": 0,
+          "depolarized": 929,
+          "peak": 7.964197029042197e-35,
+          "maxVM": 7.650541654374754e-33,
+          "maxCurrent": 3.311450671918116e-33
+        },
+        {
+          "ms": 2900,
+          "active": 0,
+          "count": 0,
+          "depolarized": 929,
+          "peak": 4.5740469574127e-36,
+          "maxVM": 4.39390646026753e-34,
+          "maxCurrent": 1.9018528566376892e-34
+        },
+        {
+          "ms": 3000,
+          "active": 0,
+          "count": 0,
+          "depolarized": 929,
+          "peak": 2.6269949741728724e-37,
+          "maxVM": 2.523535568300695e-35,
+          "maxCurrent": 1.0922839101830292e-35
+        }
+      ],
+      "total": 52,
+      "last": 100,
+      "terminal": 0,
+      "lateCells": []
+    },
+    "restore": {
+      "cut": {},
+      "digest": "6d57627369fe69df05fec3c61aaa98b4fd15eb99d9c4825848648cdafc32ba8e",
+      "series": [
+        {
+          "ms": 10,
+          "active": 14,
+          "count": 14,
+          "depolarized": 695,
+          "peak": 0.8599714675950781,
+          "maxVM": 6.913228007576515,
+          "maxCurrent": 19.635777111718582
+        },
+        {
+          "ms": 20,
+          "active": 5,
+          "count": 5,
+          "depolarized": 612,
+          "peak": 0.6462490305903303,
+          "maxVM": 6.811484384469395,
+          "maxCurrent": 24.704081997650118
+        },
+        {
+          "ms": 30,
+          "active": 3,
+          "count": 3,
+          "depolarized": 551,
+          "peak": 0.48564147216054915,
+          "maxVM": 6.815224293609859,
+          "maxCurrent": 22.698935428027898
+        },
+        {
+          "ms": 40,
+          "active": 3,
+          "count": 3,
+          "depolarized": 519,
+          "peak": 0.478968670921487,
+          "maxVM": 6.036555149077169,
+          "maxCurrent": 17.591223580428743
+        },
+        {
+          "ms": 50,
+          "active": 2,
+          "count": 2,
+          "depolarized": 489,
+          "peak": 0.38504745828016274,
+          "maxVM": 6.243583367178074,
+          "maxCurrent": 13.36768089010841
+        },
+        {
+          "ms": 60,
+          "active": 2,
+          "count": 2,
+          "depolarized": 456,
+          "peak": 0.4362691449456516,
+          "maxVM": 6.254958511801776,
+          "maxCurrent": 11.598506236930612
+        },
+        {
+          "ms": 70,
+          "active": 0,
+          "count": 0,
+          "depolarized": 437,
+          "peak": 0.32784635609602786,
+          "maxVM": 6.593053955711055,
+          "maxCurrent": 9.672428089780194
+        },
+        {
+          "ms": 80,
+          "active": 1,
+          "count": 1,
+          "depolarized": 430,
+          "peak": 0.2463690922236393,
+          "maxVM": 6.896135105614199,
+          "maxCurrent": 7.5899797352635865
+        },
+        {
+          "ms": 90,
+          "active": 0,
+          "count": 0,
+          "depolarized": 423,
+          "peak": 0.18514077852163596,
+          "maxVM": 6.466739629861286,
+          "maxCurrent": 5.780795243565826
+        },
+        {
+          "ms": 100,
+          "active": 0,
+          "count": 0,
+          "depolarized": 414,
+          "peak": 0.13912909108129004,
+          "maxVM": 5.647452565969439,
+          "maxCurrent": 4.354570416441008
+        },
+        {
+          "ms": 110,
+          "active": 0,
+          "count": 0,
+          "depolarized": 406,
+          "peak": 0.10455235275379275,
+          "maxVM": 4.722973291800523,
+          "maxCurrent": 3.2737728848393313
+        },
+        {
+          "ms": 120,
+          "active": 0,
+          "count": 0,
+          "depolarized": 400,
+          "peak": 0.0785687190320726,
+          "maxVM": 3.915663065350289,
+          "maxCurrent": 2.460357092025556
+        },
+        {
+          "ms": 130,
+          "active": 0,
+          "count": 0,
+          "depolarized": 393,
+          "peak": 0.05904260829861462,
+          "maxVM": 3.168904635353792,
+          "maxCurrent": 1.84892835095045
+        },
+        {
+          "ms": 140,
+          "active": 0,
+          "count": 0,
+          "depolarized": 391,
+          "peak": 0.04436917946034733,
+          "maxVM": 2.5186628621986142,
+          "maxCurrent": 1.3894311724979012
+        },
+        {
+          "ms": 150,
+          "active": 0,
+          "count": 0,
+          "depolarized": 391,
+          "peak": 0.03334243087683339,
+          "maxVM": 1.9759965509153146,
+          "maxCurrent": 1.0441264501285068
+        },
+        {
+          "ms": 160,
+          "active": 0,
+          "count": 0,
+          "depolarized": 389,
+          "peak": 0.02505607969987259,
+          "maxVM": 1.5354275817924683,
+          "maxCurrent": 0.7846373824799274
+        },
+        {
+          "ms": 170,
+          "active": 0,
+          "count": 0,
+          "depolarized": 388,
+          "peak": 0.018829074947938878,
+          "maxVM": 1.1844754612613593,
+          "maxCurrent": 0.5896371849079101
+        },
+        {
+          "ms": 180,
+          "active": 0,
+          "count": 0,
+          "depolarized": 385,
+          "peak": 0.01414962227298879,
+          "maxVM": 0.9086883892431805,
+          "maxCurrent": 0.44309895678532635
+        },
+        {
+          "ms": 190,
+          "active": 0,
+          "count": 0,
+          "depolarized": 384,
+          "peak": 0.010633119843743391,
+          "maxVM": 0.6943700423071856,
+          "maxCurrent": 0.33297880476843056
+        },
+        {
+          "ms": 200,
+          "active": 0,
+          "count": 0,
+          "depolarized": 382,
+          "peak": 0.00799054811712139,
+          "maxVM": 0.5326628173528081,
+          "maxCurrent": 0.2502260108803306
+        },
+        {
+          "ms": 210,
+          "active": 0,
+          "count": 0,
+          "depolarized": 381,
+          "peak": 0.006004715469242206,
+          "maxVM": 0.4068706303331228,
+          "maxCurrent": 0.1880391653162884
+        },
+        {
+          "ms": 220,
+          "active": 0,
+          "count": 0,
+          "depolarized": 381,
+          "peak": 0.004512407326513429,
+          "maxVM": 0.30974902581351255,
+          "maxCurrent": 0.1413071629444145
+        },
+        {
+          "ms": 230,
+          "active": 0,
+          "count": 0,
+          "depolarized": 381,
+          "peak": 0.0033909716429813995,
+          "maxVM": 0.2351924408839351,
+          "maxCurrent": 0.10618912430167027
+        },
+        {
+          "ms": 240,
+          "active": 0,
+          "count": 0,
+          "depolarized": 381,
+          "peak": 0.002548238191162717,
+          "maxVM": 0.17821145200726524,
+          "maxCurrent": 0.07979871568426147
+        },
+        {
+          "ms": 250,
+          "active": 0,
+          "count": 0,
+          "depolarized": 381,
+          "peak": 0.0019149431380060219,
+          "maxVM": 0.13481326139288655,
+          "maxCurrent": 0.05996692285329415
+        },
+        {
+          "ms": 300,
+          "active": 0,
+          "count": 0,
+          "depolarized": 378,
+          "peak": 0.0004589181077502098,
+          "maxVM": 0.03289587175611997,
+          "maxCurrent": 0.014371135214016008
+        },
+        {
+          "ms": 400,
+          "active": 0,
+          "count": 0,
+          "depolarized": 374,
+          "peak": 0.000026356868957433213,
+          "maxVM": 0.001904817956180267,
+          "maxCurrent": 0.0008253719371900306
+        },
+        {
+          "ms": 500,
+          "active": 0,
+          "count": 0,
+          "depolarized": 367,
+          "peak": 0.0000015137440199187452,
+          "maxVM": 0.00010950327004361995,
+          "maxCurrent": 0.000047403272222810835
+        },
+        {
+          "ms": 600,
+          "active": 0,
+          "count": 0,
+          "depolarized": 367,
+          "peak": 8.69382839646259e-8,
+          "maxVM": 0.000006289764309151412,
+          "maxCurrent": 0.000002722494085611917
+        },
+        {
+          "ms": 700,
+          "active": 0,
+          "count": 0,
+          "depolarized": 367,
+          "peak": 4.993093362720365e-9,
+          "maxVM": 3.612423870290814e-7,
+          "maxCurrent": 1.5635996627728938e-7
+        },
+        {
+          "ms": 800,
+          "active": 0,
+          "count": 0,
+          "depolarized": 366,
+          "peak": 2.867664300687861e-10,
+          "maxVM": 2.0747128470541862e-8,
+          "maxCurrent": 8.980162411901053e-9
+        },
+        {
+          "ms": 900,
+          "active": 0,
+          "count": 0,
+          "depolarized": 366,
+          "peak": 1.6469747196874422e-11,
+          "maxVM": 1.1915621459119475e-9,
+          "maxCurrent": 5.157542487640819e-10
+        },
+        {
+          "ms": 1000,
+          "active": 0,
+          "count": 0,
+          "depolarized": 366,
+          "peak": 9.459007201919974e-13,
+          "maxVM": 6.843453651234492e-11,
+          "maxCurrent": 2.9621117404923536e-11
+        },
+        {
+          "ms": 1100,
+          "active": 0,
+          "count": 0,
+          "depolarized": 365,
+          "peak": 5.432555592775207e-14,
+          "maxVM": 3.930374690056091e-12,
+          "maxCurrent": 1.7012183581983686e-12
+        },
+        {
+          "ms": 1200,
+          "active": 0,
+          "count": 0,
+          "depolarized": 364,
+          "peak": 3.1200589701002392e-15,
+          "maxVM": 2.2573171321901361e-13,
+          "maxCurrent": 9.770542625748802e-14
+        },
+        {
+          "ms": 1300,
+          "active": 0,
+          "count": 0,
+          "depolarized": 364,
+          "peak": 1.7919315892228144e-16,
+          "maxVM": 1.2964363542378918e-14,
+          "maxCurrent": 5.6114785466265764e-15
+        },
+        {
+          "ms": 1400,
+          "active": 0,
+          "count": 0,
+          "depolarized": 364,
+          "peak": 1.0291532471745044e-17,
+          "maxVM": 7.445773553794213e-16,
+          "maxCurrent": 3.222819108968071e-16
+        },
+        {
+          "ms": 1500,
+          "active": 0,
+          "count": 0,
+          "depolarized": 363,
+          "peak": 5.910696661300543e-19,
+          "maxVM": 4.276302776681592e-17,
+          "maxCurrent": 1.8509494285376504e-17
+        },
+        {
+          "ms": 1600,
+          "active": 0,
+          "count": 0,
+          "depolarized": 363,
+          "peak": 3.3946679095485124e-20,
+          "maxVM": 2.455992692462225e-18,
+          "maxCurrent": 1.0630487381281685e-18
+        },
+        {
+          "ms": 1700,
+          "active": 0,
+          "count": 0,
+          "depolarized": 363,
+          "peak": 1.9496466958909832e-21,
+          "maxVM": 1.4105409323023442e-19,
+          "maxCurrent": 6.105367343983621e-20
+        },
+        {
+          "ms": 1800,
+          "active": 0,
+          "count": 0,
+          "depolarized": 363,
+          "peak": 1.1197331639147506e-22,
+          "maxVM": 8.101106032631067e-21,
+          "maxCurrent": 3.5064723815595564e-21
+        },
+        {
+          "ms": 1900,
+          "active": 0,
+          "count": 0,
+          "depolarized": 363,
+          "peak": 6.430920848444045e-24,
+          "maxVM": 4.652677384186983e-22,
+          "maxCurrent": 2.0138589326252556e-22
+        },
+        {
+          "ms": 2000,
+          "active": 0,
+          "count": 0,
+          "depolarized": 363,
+          "peak": 3.6934462862886985e-25,
+          "maxVM": 2.672154487810649e-23,
+          "maxCurrent": 1.156611933361566e-23
+        },
+        {
+          "ms": 2100,
+          "active": 0,
+          "count": 0,
+          "depolarized": 363,
+          "peak": 2.1212429434581423e-26,
+          "maxVM": 1.5346883132268421e-24,
+          "maxCurrent": 6.642725280913769e-25
+        },
+        {
+          "ms": 2200,
+          "active": 0,
+          "count": 0,
+          "depolarized": 363,
+          "peak": 1.2182853834575151e-27,
+          "maxVM": 8.814116958801916e-26,
+          "maxCurrent": 3.815091119580973e-26
+        },
+        {
+          "ms": 2300,
+          "active": 0,
+          "count": 0,
+          "depolarized": 363,
+          "peak": 6.996932058741872e-29,
+          "maxVM": 5.0621782347512e-27,
+          "maxCurrent": 2.1911067574216217e-27
+        },
+        {
+          "ms": 2400,
+          "active": 0,
+          "count": 0,
+          "depolarized": 363,
+          "peak": 4.018521349711082e-30,
+          "maxVM": 2.907341552212851e-28,
+          "maxCurrent": 1.2584100017369968e-28
+        },
+        {
+          "ms": 2500,
+          "active": 0,
+          "count": 0,
+          "depolarized": 363,
+          "peak": 2.307942066967485e-31,
+          "maxVM": 1.669762404491644e-29,
+          "maxCurrent": 7.227378251232265e-30
+        },
+        {
+          "ms": 2600,
+          "active": 0,
+          "count": 0,
+          "depolarized": 363,
+          "peak": 1.3255115802386148e-32,
+          "maxVM": 9.589882844454996e-31,
+          "maxCurrent": 4.150872634060811e-31
+        },
+        {
+          "ms": 2700,
+          "active": 0,
+          "count": 0,
+          "depolarized": 363,
+          "peak": 7.6127601922662235e-34,
+          "maxVM": 5.507720902266393e-32,
+          "maxCurrent": 2.3839548762038667e-32
+        },
+        {
+          "ms": 2800,
+          "active": 0,
+          "count": 0,
+          "depolarized": 363,
+          "peak": 4.3722075769809966e-35,
+          "maxVM": 3.1632283761216386e-33,
+          "maxCurrent": 1.369167727561966e-33
+        },
+        {
+          "ms": 2900,
+          "active": 0,
+          "count": 0,
+          "depolarized": 363,
+          "peak": 2.5110733312774156e-36,
+          "maxVM": 1.8167249098231765e-34,
+          "maxCurrent": 7.863488881057528e-35
+        },
+        {
+          "ms": 3000,
+          "active": 0,
+          "count": 0,
+          "depolarized": 363,
+          "peak": 1.4421751858832347e-37,
+          "maxVM": 1.0433927005987107e-35,
+          "maxCurrent": 4.516207630209196e-36
+        }
+      ],
+      "total": 30,
+      "last": 80,
+      "terminal": 0,
+      "lateCells": []
+    }
+  },
+  "source": "cf6ac96131be1ef590e5d47a14634f00c8418283725feb621d1e2bcd3900af7d",
+  "blank": {
+    "cut": {},
+    "digest": "4c6df5a0b8fb85d21d4da8a16b91a4987d6be9af5f17012f696c4b75b3df1cc4",
+    "series": [
+      {
+        "ms": 10,
+        "active": 0,
+        "count": 0,
+        "depolarized": 0,
+        "peak": 0,
+        "maxVM": 0,
+        "maxCurrent": 0
+      },
+      {
+        "ms": 20,
+        "active": 0,
+        "count": 0,
+        "depolarized": 0,
+        "peak": 0,
+        "maxVM": 0,
+        "maxCurrent": 0
+      },
+      {
+        "ms": 30,
+        "active": 0,
+        "count": 0,
+        "depolarized": 0,
+        "peak": 0,
+        "maxVM": 0,
+        "maxCurrent": 0
+      },
+      {
+        "ms": 40,
+        "active": 0,
+        "count": 0,
+        "depolarized": 0,
+        "peak": 0,
+        "maxVM": 0,
+        "maxCurrent": 0
+      },
+      {
+        "ms": 50,
+        "active": 0,
+        "count": 0,
+        "depolarized": 0,
+        "peak": 0,
+        "maxVM": 0,
+        "maxCurrent": 0
+      },
+      {
+        "ms": 60,
+        "active": 0,
+        "count": 0,
+        "depolarized": 0,
+        "peak": 0,
+        "maxVM": 0,
+        "maxCurrent": 0
+      },
+      {
+        "ms": 70,
+        "active": 0,
+        "count": 0,
+        "depolarized": 0,
+        "peak": 0,
+        "maxVM": 0,
+        "maxCurrent": 0
+      },
+      {
+        "ms": 80,
+        "active": 0,
+        "count": 0,
+        "depolarized": 0,
+        "peak": 0,
+        "maxVM": 0,
+        "maxCurrent": 0
+      },
+      {
+        "ms": 90,
+        "active": 0,
+        "count": 0,
+        "depolarized": 0,
+        "peak": 0,
+        "maxVM": 0,
+        "maxCurrent": 0
+      },
+      {
+        "ms": 100,
+        "active": 0,
+        "count": 0,
+        "depolarized": 0,
+        "peak": 0,
+        "maxVM": 0,
+        "maxCurrent": 0
+      },
+      {
+        "ms": 110,
+        "active": 0,
+        "count": 0,
+        "depolarized": 0,
+        "peak": 0,
+        "maxVM": 0,
+        "maxCurrent": 0
+      },
+      {
+        "ms": 120,
+        "active": 0,
+        "count": 0,
+        "depolarized": 0,
+        "peak": 0,
+        "maxVM": 0,
+        "maxCurrent": 0
+      },
+      {
+        "ms": 130,
+        "active": 0,
+        "count": 0,
+        "depolarized": 0,
+        "peak": 0,
+        "maxVM": 0,
+        "maxCurrent": 0
+      },
+      {
+        "ms": 140,
+        "active": 0,
+        "count": 0,
+        "depolarized": 0,
+        "peak": 0,
+        "maxVM": 0,
+        "maxCurrent": 0
+      },
+      {
+        "ms": 150,
+        "active": 0,
+        "count": 0,
+        "depolarized": 0,
+        "peak": 0,
+        "maxVM": 0,
+        "maxCurrent": 0
+      },
+      {
+        "ms": 160,
+        "active": 0,
+        "count": 0,
+        "depolarized": 0,
+        "peak": 0,
+        "maxVM": 0,
+        "maxCurrent": 0
+      },
+      {
+        "ms": 170,
+        "active": 0,
+        "count": 0,
+        "depolarized": 0,
+        "peak": 0,
+        "maxVM": 0,
+        "maxCurrent": 0
+      },
+      {
+        "ms": 180,
+        "active": 0,
+        "count": 0,
+        "depolarized": 0,
+        "peak": 0,
+        "maxVM": 0,
+        "maxCurrent": 0
+      },
+      {
+        "ms": 190,
+        "active": 0,
+        "count": 0,
+        "depolarized": 0,
+        "peak": 0,
+        "maxVM": 0,
+        "maxCurrent": 0
+      },
+      {
+        "ms": 200,
+        "active": 0,
+        "count": 0,
+        "depolarized": 0,
+        "peak": 0,
+        "maxVM": 0,
+        "maxCurrent": 0
+      },
+      {
+        "ms": 210,
+        "active": 0,
+        "count": 0,
+        "depolarized": 0,
+        "peak": 0,
+        "maxVM": 0,
+        "maxCurrent": 0
+      },
+      {
+        "ms": 220,
+        "active": 0,
+        "count": 0,
+        "depolarized": 0,
+        "peak": 0,
+        "maxVM": 0,
+        "maxCurrent": 0
+      },
+      {
+        "ms": 230,
+        "active": 0,
+        "count": 0,
+        "depolarized": 0,
+        "peak": 0,
+        "maxVM": 0,
+        "maxCurrent": 0
+      },
+      {
+        "ms": 240,
+        "active": 0,
+        "count": 0,
+        "depolarized": 0,
+        "peak": 0,
+        "maxVM": 0,
+        "maxCurrent": 0
+      },
+      {
+        "ms": 250,
+        "active": 0,
+        "count": 0,
+        "depolarized": 0,
+        "peak": 0,
+        "maxVM": 0,
+        "maxCurrent": 0
+      },
+      {
+        "ms": 300,
+        "active": 0,
+        "count": 0,
+        "depolarized": 0,
+        "peak": 0,
+        "maxVM": 0,
+        "maxCurrent": 0
+      },
+      {
+        "ms": 400,
+        "active": 0,
+        "count": 0,
+        "depolarized": 0,
+        "peak": 0,
+        "maxVM": 0,
+        "maxCurrent": 0
+      },
+      {
+        "ms": 500,
+        "active": 0,
+        "count": 0,
+        "depolarized": 0,
+        "peak": 0,
+        "maxVM": 0,
+        "maxCurrent": 0
+      },
+      {
+        "ms": 600,
+        "active": 0,
+        "count": 0,
+        "depolarized": 0,
+        "peak": 0,
+        "maxVM": 0,
+        "maxCurrent": 0
+      },
+      {
+        "ms": 700,
+        "active": 0,
+        "count": 0,
+        "depolarized": 0,
+        "peak": 0,
+        "maxVM": 0,
+        "maxCurrent": 0
+      },
+      {
+        "ms": 800,
+        "active": 0,
+        "count": 0,
+        "depolarized": 0,
+        "peak": 0,
+        "maxVM": 0,
+        "maxCurrent": 0
+      },
+      {
+        "ms": 900,
+        "active": 0,
+        "count": 0,
+        "depolarized": 0,
+        "peak": 0,
+        "maxVM": 0,
+        "maxCurrent": 0
+      },
+      {
+        "ms": 1000,
+        "active": 0,
+        "count": 0,
+        "depolarized": 0,
+        "peak": 0,
+        "maxVM": 0,
+        "maxCurrent": 0
+      },
+      {
+        "ms": 1100,
+        "active": 0,
+        "count": 0,
+        "depolarized": 0,
+        "peak": 0,
+        "maxVM": 0,
+        "maxCurrent": 0
+      },
+      {
+        "ms": 1200,
+        "active": 0,
+        "count": 0,
+        "depolarized": 0,
+        "peak": 0,
+        "maxVM": 0,
+        "maxCurrent": 0
+      },
+      {
+        "ms": 1300,
+        "active": 0,
+        "count": 0,
+        "depolarized": 0,
+        "peak": 0,
+        "maxVM": 0,
+        "maxCurrent": 0
+      },
+      {
+        "ms": 1400,
+        "active": 0,
+        "count": 0,
+        "depolarized": 0,
+        "peak": 0,
+        "maxVM": 0,
+        "maxCurrent": 0
+      },
+      {
+        "ms": 1500,
+        "active": 0,
+        "count": 0,
+        "depolarized": 0,
+        "peak": 0,
+        "maxVM": 0,
+        "maxCurrent": 0
+      },
+      {
+        "ms": 1600,
+        "active": 0,
+        "count": 0,
+        "depolarized": 0,
+        "peak": 0,
+        "maxVM": 0,
+        "maxCurrent": 0
+      },
+      {
+        "ms": 1700,
+        "active": 0,
+        "count": 0,
+        "depolarized": 0,
+        "peak": 0,
+        "maxVM": 0,
+        "maxCurrent": 0
+      },
+      {
+        "ms": 1800,
+        "active": 0,
+        "count": 0,
+        "depolarized": 0,
+        "peak": 0,
+        "maxVM": 0,
+        "maxCurrent": 0
+      },
+      {
+        "ms": 1900,
+        "active": 0,
+        "count": 0,
+        "depolarized": 0,
+        "peak": 0,
+        "maxVM": 0,
+        "maxCurrent": 0
+      },
+      {
+        "ms": 2000,
+        "active": 0,
+        "count": 0,
+        "depolarized": 0,
+        "peak": 0,
+        "maxVM": 0,
+        "maxCurrent": 0
+      },
+      {
+        "ms": 2100,
+        "active": 0,
+        "count": 0,
+        "depolarized": 0,
+        "peak": 0,
+        "maxVM": 0,
+        "maxCurrent": 0
+      },
+      {
+        "ms": 2200,
+        "active": 0,
+        "count": 0,
+        "depolarized": 0,
+        "peak": 0,
+        "maxVM": 0,
+        "maxCurrent": 0
+      },
+      {
+        "ms": 2300,
+        "active": 0,
+        "count": 0,
+        "depolarized": 0,
+        "peak": 0,
+        "maxVM": 0,
+        "maxCurrent": 0
+      },
+      {
+        "ms": 2400,
+        "active": 0,
+        "count": 0,
+        "depolarized": 0,
+        "peak": 0,
+        "maxVM": 0,
+        "maxCurrent": 0
+      },
+      {
+        "ms": 2500,
+        "active": 0,
+        "count": 0,
+        "depolarized": 0,
+        "peak": 0,
+        "maxVM": 0,
+        "maxCurrent": 0
+      },
+      {
+        "ms": 2600,
+        "active": 0,
+        "count": 0,
+        "depolarized": 0,
+        "peak": 0,
+        "maxVM": 0,
+        "maxCurrent": 0
+      },
+      {
+        "ms": 2700,
+        "active": 0,
+        "count": 0,
+        "depolarized": 0,
+        "peak": 0,
+        "maxVM": 0,
+        "maxCurrent": 0
+      },
+      {
+        "ms": 2800,
+        "active": 0,
+        "count": 0,
+        "depolarized": 0,
+        "peak": 0,
+        "maxVM": 0,
+        "maxCurrent": 0
+      },
+      {
+        "ms": 2900,
+        "active": 0,
+        "count": 0,
+        "depolarized": 0,
+        "peak": 0,
+        "maxVM": 0,
+        "maxCurrent": 0
+      },
+      {
+        "ms": 3000,
+        "active": 0,
+        "count": 0,
+        "depolarized": 0,
+        "peak": 0,
+        "maxVM": 0,
+        "maxCurrent": 0
+      }
+    ],
+    "total": 0,
+    "last": 0,
+    "terminal": 0,
+    "lateCells": []
+  },
+  "checks": {
+    "origin": true,
+    "same": true,
+    "silent": true,
+    "passive": true,
+    "immutable": true
+  },
+  "observed": {
+    "activeAfterTwoSeconds": false
+  },
+  "integrity": true
+}
