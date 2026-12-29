@@ -1,0 +1,139 @@
+{
+  "gitHead": "3069664",
+  "gitDirty": false,
+  "candidateSha256": "e94035fafb5f5e6f4b685b0b5809e51805eb3bd41e6d95f4c81fa9943d8ec4cb",
+  "checkpointSha256": "3936525aed324cc0d0cf107b853aaa7e7961015ac56eb9da5f34774b08638ed9",
+  "circuitSha256": "9c47ae4e99401ae032ee9a7273cda09a45cd5931700110db416707a5988de230",
+  "worldSha256": "c75835f6a598c5b9be0433152c0cbb0faa6e76071ddca551a1ebe8c71d911c66",
+  "runtimeSha256": "2ed8dad4d32556692f05fc192362960244be84f178c34802d7b4cca6ebab31dd",
+  "timestamp": "2026-12-29T00:46:10.993Z",
+  "command": "node audit/survival_pilot.mjs --mode normal --hours 1 --milestones 0.01,0.02,0.05,0.1,0.15,0.167,0.25,0.5,0.75,1,3,6,12,15,24,36,48 --checkpoint-dir /home/research/NNN/phase15/test15at/normal --checkpoint-interval-hours 0.05 --out /home/research/NNN/phase15/test15at/normal/run.json",
+  "note": "Continuous Habitat + UnifiedLocalCircuit autonomous survival pilot with SHA-256 checkpoint/resume; does NOT overwrite frozen results/survival3/.",
+  "allAlive": true,
+  "nanFree": true,
+  "rows": [
+    {
+      "label": "matched",
+      "mode": "normal",
+      "tag": "01babbc33f4d782c",
+      "compatTag": "01babbc33f4d782c",
+      "checkpointDir": "/home/research/NNN/phase15/test15at/normal/matched_normal_01babbc33f4d782c",
+      "initEnergy": null,
+      "initWater": null,
+      "targetHours": 0.1,
+      "elapsedHours": 0.1,
+      "wallSeconds": 483.45,
+      "secPerSimHour": 4834.5,
+      "est48hHoursWall": 64.46,
+      "alive": true,
+      "cause": null,
+      "nanFree": true,
+      "startWater": 0.7563,
+      "endWater": 1,
+      "startEnergy": 0.7142,
+      "endEnergy": 0.9025,
+      "foodNL": 198.596,
+      "waterNL": 149.435,
+      "sips": 278,
+      "flights": 0,
+      "restFrac": 0,
+      "dayMs": 360000,
+      "nightMs": 0,
+      "dayNightTransitions": [],
+      "firedScheduledEvents": [],
+      "checkpointsSaved": 4,
+      "restores": [],
+      "maxError": 5.525180313270539e-11,
+      "solitary": {
+        "fromMs": 0,
+        "ticks": 36000,
+        "firstSpikeMs": null,
+        "firstLipDriveMs": null,
+        "firstOverlapMs": null,
+        "firstFoodMs": 44980,
+        "firstWaterMs": 1750,
+        "total": [
+          0,
+          0
+        ],
+        "spikeTicks": 0,
+        "labellarTicks": 0,
+        "episodes": 0,
+        "prevActive": false,
+        "peakLabellar": 0,
+        "peakCurl": 0,
+        "peakAN": 0.000555520576197854,
+        "peakAscending": 0.9477526131783022,
+        "peerTouchTicks": 0,
+        "firstRecruitment": null,
+        "firstOverlap": null,
+        "sourceNL": [
+          199.6879045064587,
+          149.43513982067904
+        ],
+        "sourceWithDriveNL": [
+          0,
+          0
+        ],
+        "swallowedWithDriveNL": [
+          0,
+          0
+        ],
+        "peakOverflow": 107.67578297816476,
+        "contactMismatch": 0
+      },
+      "foodMeals": [
+        {
+          "start": 44.98,
+          "nL": 119.50600362381431,
+          "last": 106.36
+        },
+        {
+          "start": 245.38,
+          "nL": 63.961497390426814,
+          "last": 254.81
+        },
+        {
+          "start": 357.82,
+          "nL": 15.12896250849957,
+          "last": 360
+        }
+      ],
+      "waterMeals": [
+        {
+          "start": 1.75,
+          "nL": 149.43513982064533,
+          "last": 25.59
+        }
+      ],
+      "samples": [
+        {
+          "min": 5,
+          "hours": 0.083,
+          "light": 1,
+          "alive": true,
+          "water": 1,
+          "energy": 0.8704,
+          "foodNL": 183.468,
+          "waterNL": 149.435,
+          "sips": 265,
+          "flights": 0,
+          "eventsFired": 0,
+          "nearWaterTicks": 3432,
+          "nearFoodTicks": 5361,
+          "footWaterTicks": 2660,
+          "footSweetTicks": 4908,
+          "lipTouchTicks": 4847,
+          "waterIntakeDeltaNL": 149.435,
+          "foodIntakeDeltaNL": 183.468,
+          "waterDelta": 0.2437,
+          "energyDelta": 0.1562,
+          "airTicks": 0,
+          "flightDelta": 0,
+          "wakeMean": 1,
+          "er5Mean": 0.1299
+        }
+      ]
+    }
+  ]
+}
