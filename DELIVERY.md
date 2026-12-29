@@ -1,3 +1,27 @@
+# AT 公开入口和后续局部实验
+
+打开[公开观察室](https://megagimen.github.io/Cyber-Fruitfly/local.html?scene=life&v=3069664)或[本机](http://127.0.0.1:8867/local.html?scene=life&v=3069664)。点启动后可观察第 1.75 秒左右首次吞水、44.98 秒左右首次摄取糖液。暂停后可以按左右箭头逐帧，点“口器”放大。右侧可选“水感与体液”，将前足代理、唇瓣响应、相对渗透压、末梢增益和释放、LB3a 活动及实际收支分开。
+
+控制器 3069664，页面提交 8bab6cf。核实本机与 GitHub Pages 的 SHA-256 均为 `f1dc0494e0f1aa2de2285ac1301cdb825ef70897a276579bd66782dcd0203a13`。[启动与 Worker](results/audit/phase15at_worker.json)通过 60 个场景和 79 项检查，[浏览器](results/audit/phase15at_browser.json)验证六个场景、WebGL、暂停、前后逐帧和[新面板](results/audit/phase15at_wet-life.png)。[生活](results/audit/phase15at_packed-exact-life-18000.json)、[糖滴](results/audit/phase15at_packed-exact-dropHalf-450.json)和[水滴](results/audit/phase15at_packed-exact-dropSip-450.json)的逐步记录和回放均与同一后台一致。前版 AS 的[第 175 步差异](results/audit/phase15as_parity_failure.json)保留。AT 的旧字段摘要另与 AS 原始程序完全一致。后续神经实验暂不覆盖此入口。
+
+在仓库运行，D 是对应的干净版本，P 为原始实验目录。每次选用新的输出文件名。
+
+```bash
+P=/home/research/NNN/phase15
+export CYBER_CNS_MMAP=1 MALLOC_ARENA_MAX=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+D="$P/frozen-3069664"
+git show 8bab6cf:docs/local.html > /tmp/at.html
+node --expose-gc --import "$D/tools/retina/preload.mjs" audit/living_parity.mjs raw --root "$D" --scene life --steps 18000 --require-water-state --out /tmp/at-live.json
+node --expose-gc audit/living_parity.mjs packed --root "$D" --scene life --steps 18000 --require-water-state --ref /tmp/at-live.json --html /tmp/at.html --out /tmp/at-page.json
+node audit/historical_lineage.mjs
+python tools/relay_transmitters.py --check
+python tools/build_court_recurrent.py --check
+D="$P/frozen-027595d"
+node --import "$D/tools/retina/preload.mjs" --import "$D/tools/cord/preload.mjs" audit/relay_washout.mjs "$D" /tmp/av-source.json orchard 140 noRelayDepletion --transmitters
+```
+
+AQ 的同体触碰和 AU 至 AW 的机制说明见 [essay.md](essay.md) 及 [COURT_RETURN.md](audit/COURT_RETURN.md)。原有 AP 网页按 99eb716 取出归档。下文 AP 和更早的网页链接都指向可更新地址，查看原版本时使用相应提交。
+
 # 15AQ–AS · 观察室和自主生活分阶段记录
 
 打开[生活场景](https://megagimen.github.io/Cyber-Fruitfly/local.html?scene=life&v=66564da)点启动，可在 1.66 秒附近看首次吞水，35.1–51.92 秒看摄取糖液及收喙，约 150.6 秒再次喝水，168.55 秒再次吃糖液。可暂停、放大、左右逐帧。本机 [8867](http://127.0.0.1:8867/local.html?scene=life&v=66564da)与 GitHub Pages 都实取过相同入口。发布提交 99eb716，控制器 66564da，SHA-256 为 `eb5cd3d20704f98204c9faa5e6c07314c9c4c33d5d31eef0fd3fdb7d84c0f916`。核对了[打包程序](results/audit/phase15ap_worker.json)、[浏览器](results/audit/phase15ap_browser.json)、[生活三分钟](results/audit/phase15ap_packed-exact-life-18000.json)、[小水滴](results/audit/phase15ap_packed-exact-dropSip-450.json)及[糖滴](results/audit/phase15ap_packed-exact-dropHalf-450.json)。纯水组没有摄取营养，recovered 为假，原始程序与页面依然一致。后续 AQ、AR、AS 各版本单独标明。

@@ -1,3 +1,13 @@
+# 15AW 接手点 · 上海时间 2026-12-29 约 09 时 18 分
+
+按 ping.md 顶部和后文“1.0 的五项验收终点”继续，用户已明确原验收方接手实施。真实局部回路、同标本突触计数、可溯源生理与力学。禁止全脑重建、训练替代控制器、向动作输出直接加策略或为通过而改阈值。保留用户另行改动的 tools/observation_check.mjs、senses、optic-preview、swap 与旧未跟踪结果。仅以明确路径提交自己的工作，推进后更新交付和本文件，推送 origin/main。
+
+- 主仓库 /home/research/NNN/Cyber-Fruitfly，P=/home/research/NNN/phase15。先查 git status、tmux ls、free -m、df -h .、P/test15{aw,at}/status 与 normal.log、P/logs/noWater.log、P/test15p/normal.log。使用 P/work/{keep,packMilestones,save_audit}.py 按实际 ms 归档。AT 到 30 分钟与 1 小时的里程点及 AW 36、72、180、360、540、601.2、900 秒按需保留。现在每份冻结树约 104 MB，内存与磁盘都很紧，只退休干净、无进程使用且已推送的自建实验树，可用 P/small.sh 还原。严禁改正在计算的冻结文件。
+- 当前对外 AT 3069664 对应提交 8bab6cf 的 docs/local.html。已核实网页、浏览器、Worker 和实物轨迹。P/ui/life/local.html 由 8867/local.html 提供。自动场景版本不要替换此前独立首页。新版本必须重新做打包核验。P/test15at/{package,parity}.sh、P/ui/checkDirect.sh at 18746、P/work/checkAT.py 可作参考。P/work/nextRelease.sh aw ax 可建新版本。
+- 旧 524c0f7 的未预受精亲代确实产生了卵并转移到育幼场景，同一子代自主进食并恢复，运行 node audit/historical_lineage.mjs 复核。旧 48 小时有存活、食物和飞行，纯水为零，且存在恢复缺陷。新模型尚缺未预受精双亲的实际接合与整条谱系、同版生活和对照、完整功能试验、冻结后新样本。AT 和 AS 的取食表明水满后额外纯水减弱，但高糖摄入和超容量仍存在。嗉囊 139 秒时间尺度未充分标定。PMC2714410 的评分和首次中肠显色不能直接解释成实测时间常数。
+- 按 audit/COURT_RETURN.md、audit/AUDITORY_RETURN.md 继续。AU c9331cf 无耗竭回返使独处时仍大范围持续放电。AV 027595d 逐时刻更新乙酰胆碱可用量，消除了大部分异常。AV 继续拆分发现抑制三颗 DA 候选在新增投射上的快速电流，单独也能去除持续放电。AW 2017770 已按递质共识处理，有 15×15×3 mm 方形浅室与正常场地的配对实验，成体六日龄和原始年龄分开。看 P/test15aw/{dish60,court60,mature60,adult60,withdraw,solo,long,prior}.json，P/work/partnerProbe 和 wash。对照必须检查活动来路和几何接触，不能把 s.touch 当真实接触。小室原本被 Community 丢弃 limits，AV 失败照录。需要从真实配偶线索到 pC1_16、aSP22、肢体及雌性听觉继续验证。保留雌性间隔偏好失败。
+- 可选 CPU 优化 tools/iteration 仍在验证。P/test15at/iteration-audit.log 对比不同进程，独立读取存档逐字段严格比较，并保留压缩字节不一致结果。P/work/probe-diff.log 检查了两个原版之间也存在 V8 整数与双精度序列化差异。只在验证通过后考虑使用。不要改变 10 ms 步长、跳过睡眠或以外推动作代替长期模拟。
+
 # 15AS 接手点 · 上海时间 2026-12-29 约 08 时 23 分
 
 阅读 ping.md 顶部和后文“1.0 的五项验收终点”继续。用户已让原验收方亲自落实。只做有文献及解剖约束的局部神经回路，允许生理和身体模型。禁止重建全脑、训练控制器、写策略或按种子调行为。保护用户自己的 observation_check、senses、optic-preview、swap 及其余无关文件。工作路径 /home/research/NNN/Cyber-Fruitfly，P=/home/research/NNN/phase15。按明确路径提交，分开冻结、结果和文档，推送 origin/main。
