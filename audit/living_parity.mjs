@@ -35,6 +35,7 @@ const sha = (x) => createHash('sha256').update(x).digest('hex')
 const signed = (_, value) => (Object.is(value, -0) ? JSON.rawJSON('-0') : value)
 assert.ok(Object.is(JSON.parse(JSON.stringify(-0, signed)), -0))
 const root = resolve(arg('--root', '.'))
+const withCompartments=args.includes('--require-compartments')||existsSync(resolve(root,'thirst_circuit/body_readout.mjs'))
 const withAir=args.includes('--require-air-state')||existsSync(resolve(root,'thirst_circuit/air_readout.mjs'))
 const withWater = args.includes('--require-water-state') || existsSync(resolve(root,'thirst_circuit/water_readout.mjs'))
 const git = (...cmd) => execFileSync('git', ['-C', root, ...cmd], { encoding: 'utf8' }).trim()
@@ -123,6 +124,31 @@ if (direct) {
       snapshot?(reach[0]+reach[1])/2:null, Math.max(...b.wings.gfc),...m.tdt.activation,
       m.stance.impulse,kicks,a.thorax.air.total]
   }
+  // Read the raw object graph independently of the two shipped render functions.
+  const fibers=withCompartments?(await load('motor/connect.mjs')).types.ifm:[]
+  const receptorSlots=[[0,1,5,7],[2,3,4,6]]
+  if(withCompartments) {
+    const t=JSON.parse(readFileSync(resolve(root,'thirst_circuit/wing_inhibition.json'))).terminals
+    const r=JSON.parse(readFileSync(resolve(root,'thirst_circuit/wing_afferents.json'))).cells
+    for(let k=0;k<2;k++)assert.deepEqual(receptorSlots[k], t.flatMap(([, ,j],i)=>r[j][3]===k?[i]:[]))
+  }
+  const readChemistry=()=>{
+    const g=a.digest,cavity=g.cavity,v=cavity.tract,p=b.feeding,w=a.thermal.fluid
+    const avg=xs=>xs.reduce((t,y)=>t+y,0)/xs.length
+    const side=(arr,k)=>avg(receptorSlots[k].map(i=>arr[i]))
+    const u=a.thirstCandidate.wingPower, z=u.wingInhibition,y=u.landingState
+    const counts=[0,0]
+    if(a.thorax.pulses)for(const word of b.wings.power.spikes){
+      for(const [j,typ] of fibers.entries())counts[typ.startsWith('DLMn')?0:1]+=(word>>>j)&1
+    }
+    return {tractCells:[v.takenNL,g.volume*150,cavity.totalTransferredNL,v.enteredNL,v.directNL,v.emptiedNL,v.cropNL,
+      v.cropWaterNL,w.gut-v.cropWaterNL,w.absorbed,w.overflow,v.ingestedNMol,v.absorbedNMol,v.p5Rate,
+      avg(p.stn6),avg(p.in1),avg(p.cem),p.entry],
+      wingCells:[avg(a.thorax.pads),avg(b.wings.moon),z.v[0],z.v[1],side(z.incoming,0),side(z.incoming,1),
+        side(z.outgoing,0),side(z.outgoing,1),avg(b.environment.flight.upper),avg(b.wings.drive),
+        (y.exposure[0]+y.exposure[1])/2,(y.baseline[2]+y.baseline[3])/2,(y.gain[0]+y.gain[1])/2,(y.gain[2]+y.gain[3])/2,
+        counts[0],counts[1],a.body.stroke,a.thorax.force]}
+  }
   read = () => ({
     ms: w.ms,
     x: a.x,
@@ -173,6 +199,7 @@ if (direct) {
       a.digest.crop*150,a.thermal.fluid.pure,a.thermal.fluid.swallowed-a.thermal.fluid.pure,a.thermal.fluid.overflow
     ]}:{}),
     ...(withAir?{airCells:air(),t2:pose(a).t2}:{}),
+    ...(withCompartments?readChemistry():{}),
   })
   advance=()=>{
     snapshot={x:a.x,y:a.y,yaw:a.yaw}
@@ -232,6 +259,7 @@ if (direct) {
       cells: a.oralCells,
       ...(withWater?{waterCells:a.waterCells}:{}),
       ...(withAir?{airCells:a.airCells,t2:p.t2}:{}),
+      ...(withCompartments?{tractCells:a.tractCells,wingCells:a.wingCells}:{}),
     }
   }
   replay = (previous, now) => {
@@ -281,9 +309,18 @@ for (let i = 1; i <= count; i++) {
       q.waterNL,
     ].every(Number.isFinite),
   )
+  if(withCompartments){
+    const x=q.tractCells,y=q.wingCells
+    assert.ok(x.length===18&&y.length===18&&x.every(Number.isFinite)&&y.every(Number.isFinite))
+    assert.ok(Math.abs(x[1]+x[2]-x[0])<1e-5&&Math.abs(x[3]+x[4]-x[2])<1e-5)
+    assert.ok(Math.abs(x[6]+x[5]-x[3])<1e-5&&Math.abs(x[7]+x[8]-q.cells[14])<1e-5)
+    assert.ok(x[7]<=x[6]+1e-6&&x[8]>=-1e-6)
+    assert.ok(y[4]>=y[6]&&y[5]>=y[7])
+    assert.equal(y[17],q.muscle[4])
+  }
   h.update(JSON.stringify(q, signed) + '\n')
   if(withWater){
-    const {airCells,t2,...existing}=q
+    const {airCells,t2,tractCells,wingCells,...existing}=q
     if(withAir){
       assert.equal(airCells.length,17)
       assert.ok(airCells.every(Number.isFinite))

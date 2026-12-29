@@ -218,7 +218,64 @@ const airTip=i=>i===0?'97 个 LPLC4 在当前 10 毫秒内的模型放电总数�
  i===16?'已经满足高度、支撑和持续气动力判据的次数。':
  '同组单细胞的当前峰值。神经活动为归一化模型值。'
 const airValue=(i,v)=> v==null?'—':i===0||i===15||i===16?String(v):v!==0&&Math.abs(v)<.001?v.toExponential(1):ratio(v)
+const organHelp={
+  tractCells:[
+    '累计从各液体来源取走的体积，含暂留口中的部分。',
+    '还在咽泵的液体，移开嘴后也可能继续吞咽。',
+    '累计从口中吞进消化道的糖液与纯水总量。',
+    '吞入后先进入嗉囊的累计体积。',
+    '不经过嗉囊，直接进中肠的累计体积。分流比例为生理模型估计。',
+    '从嗉囊转到中肠的累计体积。',
+    '嗉囊内当前全部液体，按进入和排出相减。',
+    '当前嗉囊内的水分，仍不能被身体吸收。',
+    '当前已到中肠且还未吸收的水分。',
+    '从两种来源累计吸收的水分，包括后来蒸发或超出储量的部分。',
+    '超过身体储水量的累计水分。该值不能视为实际排泄次数。',
+    '累计吞入的蔗糖物质的量。无热量甜液不计作蔗糖。',
+    '累计吸收的蔗糖当量。消化过程按营养物质转运估计。',
+    '根据当前存量估计的嗉囊收缩频次。单次通过体积未实测。',
+    '前肠传入第 6 组的平均活动。Gr43a 身份为候选。',
+    '4 个 IN1 神经元平均活动，接受咽部与前肠信号。',
+    '6 个嗉囊入口运动神经元的平均活动。受 IN1 抑制。',
+    'CEM 所控制的入口松弛度。是否有液体通过还取决于实际泵送。'
+  ],
+  wingCells:[
+    '本步六足的受力采样均值，取样先于运动更新。',
+    '五个 AN06B002 上行神经元平均活动，接收足部接触反馈。',
+    'IN17B006，标本编号 800593。可能抑制翅部感觉末端。',
+    'IN17B006，标本编号 800826。可能抑制翅部感觉末端。',
+    '左翅四个 SNpp30 的感受器输入，来自振幅估计。','右翅四个 SNpp30 的感受器输入，来自振幅估计。',
+    '左侧在抑制后的末端输出。受体作用仍属推测。','右侧在抑制后的末端输出。受体作用仍属推测。',
+    '4 个 AN19B001 升翅相关中继的当前平均活动。',
+    'DNg02 和 DNa08 下行细胞平均活动。',
+    '到 DNp07 的章鱼胺输入份额。没有用体内浓度换算。',
+    '按照中央运动反馈估计的 DNp10 膜电位偏移。',
+    'DNp07 当前视觉敏感度，飞行参考值为 1。',
+    'DNp10 当前视觉敏感度，飞行参考值为 1。',
+    '10 个背纵肌运动神经元在本步发出的脉冲总数。',
+    '14 个背腹肌运动神经元在本步发出的脉冲总数。',
+    '当前的归一化振幅，不能据此单独确认折翼。',
+    '当前 10 毫秒内的平均气动力，未计算前一帧的力。'
+  ],
+}
+function organValue(key,i,v){
+  if(v==null)return '—'
+  if(key==='wingCells'&&(i===14||i===15))return String(v)
+  if(Math.abs(v)<1e-11)return '0.000'
+  return Math.abs(v)<.001?v.toExponential(1):ratio(v)
+}
 const localPanels={
+ tractCells:[
+  '累计取液 · nL','仍在口中 · nL','累计吞入 · nL','进入嗉囊 · nL','直入中肠 · nL','嗉囊排出 · nL',
+  '嗉囊存液 · nL','嗉囊含水 · nL','待吸收水 · nL','累计吸收水 · nL','超过储量 · nL',
+  '吞入糖 · nmol','吸收糖 · nmol','P5 收缩 · 次/分','前肠传入 StN6','摄食中继 IN1','入口运动 CEM','嗉囊入口松弛',
+ ],
+ wingCells:[
+  '足端负荷','触地上行 AN06B002','IN17B006 · A','IN17B006 · B',
+  '左翅感受','右翅感受','左末梢释放','右末梢释放',
+  '升翅 AN19B001','翅下行活动','DNp07 章鱼胺输入','DNp10 偏移 · mV','DNp07 视觉增益','DNp10 视觉增益',
+  '背纵肌脉冲','背腹肌脉冲','振翅幅度','气动力 · µN',
+ ],
  airCells:[
    'LPLC4 脉冲','视觉中继 PS058','DNp07','DNp10','DNp47','DNg79','DNb05',
    '兴奋 IN12A001','抑制 IN12B018','前足伸展','前足位置 · mm','跳肌中继 GFC2',
@@ -254,9 +311,9 @@ const detailPanels=Object.entries(localPanels).map(([key,labels])=>{
   host.hidden=true
   const render=labels.map((value,i)=>{
     const [label,index]=Array.isArray(value)?value:[value,i]
-    const tip=key==='airCells'?airTip(i):key==='waterCells'?waterTip(i):key==='flightCells'&&i===21?'当前 10 毫秒内至少一个动力肌运动神经元放电的毫秒数。':key==='flightCells'&&i===23?'本帧平均翼部气动力。飞行还要求持续离地、上升和足够的支撑。':key==='oralCells' ? (i<2?'胸部节律网络的下行神经放电率估计。':i===6||i===7?'唇瓣水味与同侧前足水味代理的合并输入。前足细胞身份未确定。':i===12?'正值向左，负值向右。':i>=14?'食物中的水和纯水均可进入消化道。已吸收水和蒸发水为累计量。':'本帧归一化的活动或身体读数。') : key==='displayCells'?'候选回路活动。数值不能单独判定攻击。':key==='court'?'积分为衰减加权脉冲数。接触与接合分开记录。':'足端为带方向的速度输入。其他数值为本帧的模型活动和身体状态。'
+    const tip=organHelp[key]?organHelp[key][i]:key==='airCells'?airTip(i):key==='waterCells'?waterTip(i):key==='flightCells'&&i===21?'当前 10 毫秒内至少一个动力肌运动神经元放电的毫秒数。':key==='flightCells'&&i===23?'本帧平均翼部气动力。飞行还要求持续离地、上升和足够的支撑。':key==='oralCells' ? (i<2?'胸部节律网络的下行神经放电率估计。':i===6||i===7?'唇瓣水味与同侧前足水味代理的合并输入。前足细胞身份未确定。':i===12?'正值向左，负值向右。':i>=14?'食物中的水和纯水均可进入消化道。已吸收水和蒸发水为累计量。':'本帧归一化的活动或身体读数。') : key==='displayCells'?'候选回路活动。数值不能单独判定攻击。':key==='court'?'积分为衰减加权脉冲数。接触与接合分开记录。':'足端为带方向的速度输入。其他数值为本帧的模型活动和身体状态。'
     const write=line(host,label,tip)
-    return row=>write(key==='airCells'?airValue(i,row[index]):key==='flightCells'&&(i===15||i===21) ? String(row[index]) : ratio(row[index]))
+    return row=>write(organHelp[key]?organValue(key,i,row[index]):key==='airCells'?airValue(i,row[index]):key==='flightCells'&&(i===15||i===21) ? String(row[index]) : ratio(row[index]))
   })
   if(window.assets.integrated)$('moisture').before(host)
   return {host,key,render}

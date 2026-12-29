@@ -2,6 +2,7 @@ import {recurrentWater} from './water_recovery.mjs'
 import {enableTail} from './water_tail.mjs'
 import { windCore } from './wind_collaterals.mjs'
 import {cropState,senseCrop,ipcInflation,oldStretch} from './crop_pressure.mjs'
+import {tractReadout, feedbackReadout} from './body_readout.mjs'
 import {airReadout} from './air_readout.mjs'
 import {lplcDots} from './lplc4.mjs'
 import { attachPharyngeal, unbindPharyngeal } from './pharyngeal.mjs'
@@ -2129,6 +2130,8 @@ export class CandidateObservation extends BaseObservation {
         f.airCells=airReadout(a)
         f.oralCells=oralReadout(a)
         f.waterCells=waterReadout(a)
+        f.tractCells=tractReadout(a)
+        f.wingCells=feedbackReadout(a)
         f.court = courtReadout(a)
         f.displayCells=displayReadout(a)
         if (c.maintenance && a.clean) {

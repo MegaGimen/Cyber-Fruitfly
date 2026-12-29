@@ -363,10 +363,12 @@ function show() {
       'airCells',
       'oralCells',
       'waterCells',
+      'tractCells',
+      'wingCells',
       'court',
       'displayCells',
     ].includes(item.value)
-    const lacksSignal=['airCells','flightCells','court','displayCells','oralCells','waterCells'].includes(item.value)&&!a?.[item.value]
+    const lacksSignal=['airCells','flightCells','court','displayCells','oralCells','waterCells','tractCells','wingCells'].includes(item.value)&&!a?.[item.value]
     item.disabled = item.hidden = lacksSignal || (!local && !canSee)
   }
   if (channel.selectedOptions[0]?.disabled) channel.value = 'auto'
@@ -503,6 +505,8 @@ async function init() {
       $('channel').add(new Option('清洁与姿态', 'maintenance'), 5)
       $('channel').add(new Option('水感与体液', 'waterCells'), 3)
       $('channel').add(new Option('起跳与着陆', 'airCells'), 4)
+      $('channel').add(new Option('吞咽与吸收', 'tractCells'), 4)
+      $('channel').add(new Option('翅感与停振', 'wingCells'), 6)
       $('channel').add(new Option('局部神经空间图（连续活动）', 'atlas'), 2)
       document.querySelector('.dropsHelp p').textContent =
         presets.length + ' 个场景共用同一个体模型，每步 10 毫秒。局部神经图显示连续活动，数值不等于放电次数。点「怎么看」查看本场景的刺激和观察指标。灰尘、食物和水只有在发生实际接触后才可能转移。'
@@ -549,6 +553,9 @@ async function init() {
   $('scene').append(visionGroup, solo, scents, trials)
   if (presets.some(([id]) => id === link.searchParams.get('scene')))
     $('scene').value = link.searchParams.get('scene')
+  const requested = link.searchParams.get('channel')
+  if (assets.integrated && Array.from($('channel').options).some(item => item.value===requested))
+    $('channel').value=requested
   const src = await unpack(assets.worker)
   delete assets.worker
   const [mesh, lod] = await Promise.all([assets.mesh, assets.lod].map(unpack))
@@ -577,6 +584,12 @@ async function init() {
   $('scene').disabled = false
   $('scene').onchange = reset
   $('channel').onchange = () => {
+    if (assets.integrated) {
+      const selectedChannel = $('channel').value
+      if (selectedChannel === 'auto') link.searchParams.delete('channel')
+      else link.searchParams.set('channel',selectedChannel)
+      if (location.protocol !== 'file:') history.replaceState(null,'',link)
+    }
     suggestedPanel = null
     show()
     $('neural').scrollTop = 0

@@ -109,6 +109,22 @@ for (const [key, , cfg] of presets) {
       assert.ok(f.airCells?.length===17&&f.airCells.every(Number.isFinite),'flight state '+key)
       assert.ok(f.airCells[14]>=0&&Number.isInteger(f.airCells[15])&&f.airCells[16]===f.air,'ground impulse '+key)
     }
+    if(process.argv.includes('--require-compartments') || f.tractCells!==undefined || f.wingCells!==undefined) {
+      const a=f.tractCells,b=f.wingCells
+      for (const row of [a,b])assert.ok(row?.length===18&&row.every(Number.isFinite),'regional readouts '+key)
+      const close=(x,y)=>assert.ok(Math.abs(x-y)<1e-5,'inconsistent compartments '+key+' '+x+' vs '+y)
+      close(a[0],a[1]+a[2])
+      close(a[2],a[3]+a[4])
+      close(a[6],a[3]-a[5])
+      close(a[6],f.waterCells[10])
+      close(a[7]+a[8],f.oralCells[14])
+      close(a[9],f.oralCells[15])
+      close(a[10],f.waterCells[13])
+      assert.ok(a[7]<=a[6]+1e-7&&a[12]<=a[11]+1e-7&&a[8]>=-1e-7)
+      assert.ok(b[6]<=b[4]+1e-10&&b[7]<=b[5]+1e-10)
+      assert.ok(Number.isInteger(b[14])&&Number.isInteger(b[15]))
+      close(b[17],f.flightCells[23])
+    }
     if (process.argv.includes('--require-dsk')) {
       assert.ok(f.body?.length===13 && f.body[12]>=0 && f.body[12]<=1,'DSK readout '+key)
       assert.ok(f.dskCells?.length===6 && f.dskCells.every(Number.isFinite),'individual DSK cells '+key)
