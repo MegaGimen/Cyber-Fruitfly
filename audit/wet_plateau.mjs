@@ -9,6 +9,7 @@ import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
 const [repo, out, start, ticks = '250'] = process.argv.slice(2)
 const N = Number(ticks)
+const oral=process.argv[6]==='oral'
 assert.ok(out && !existsSync(out) && start && N > 0)
 const git = (...cmd) => execFileSync('git', ['-C', repo, ...cmd], { encoding: 'utf8' }).trim()
 const load = (k) => import(pathToFileURL(resolve(repo, k + '.mjs')))
@@ -57,6 +58,8 @@ function run(cut) {
     f = t.fluid,
     l = a.brain.legs
   const stock = () => w.food.reduce((r, v) => r + v.amount * 150, 0)
+  const receptors=['ANXXX462a','GNG042','GNG228','GNG015','GNG017','GNG585','GNG120','GNG472','GNG175','GNG229','GNG108','GNG089','GNG588','GNG054','GNG414','GNG256','GNG094','PhG1a','PhG1b','PhG3','PhG4','MN7']
+  const motorGroups=receptors.map(name=>c.g.byType.get(name))
   const read = () => ({
     ms: w.ms,
     cropNL: a.digest.crop * 150,
@@ -91,10 +94,23 @@ function run(cut) {
     y: a.y,
     support: a.mech.foot,
     walk: l.activity,
+    ...(oral?{
+      ...Object.fromEntries(receptors.map((k,j)=>[k,max(...motorGroups[j].map(i=>c.v[i]))])),
+      sweetLip:max(...q.sweet),sweetFoot:max(...q.tarsal),tasteInMouth:c.motif.sugar,contact:max(...s.lipTouch),
+      activePad:max(...s.tarsal),pressureInput:c.cropSensor.increment.reduce((x,y)=>x+y,0),insulin:a.h.insulin,
+      dsk:a.h.dsk, gate:a.oral.gate,foodRemaining:w.food.filter(v=>!v.pure).reduce((x,y)=>x+y.amount*150,0),
+      pendingSugar:a.digest.cavity.tract.oralNMol
+    }:{}),
   })
   const initial = read(),
     z = { cut, initial, last: {}, peaks: {}, frames: [], seconds: 0 }
   Object.assign(w.cut, cut)
+  const removed=oral&&cut.removeDish
+  if(removed)for(const dish of w.food){
+    dish.removed=(dish.removed??0)+dish.amount
+    dish.amount=0
+  }
+  const actualStart=stock()
   const physical = hash(),
     activity = hash()
   for (let i = 0; i < N; i++) {
@@ -113,7 +129,7 @@ function run(cut) {
   }
   const end = read()
   z.end = end
-  z.drawNL = initial.stock - end.stock
+  z.drawNL = actualStart - end.stock
   z.ingestedNL = end.ingested - initial.ingested
   z.limited = end.capacity - initial.capacity
   z.maxError = w.maxError
@@ -131,6 +147,14 @@ for (const [name, cut] of Object.entries({
   noIPC: { IPC: true },
   noBit: { BiT: true },
   noTaste: { taste: true },
+  ...(oral?{
+    removeDish:{removeDish:true},noSensing:{taste:true,noMalePharynx:true},noSweetFoot:{tarsus:true},
+    noLips:{labellar:true},noExternal:{labellar:true,tarsus:true},noThroat:{noMalePharynx:true},
+    noSugarThroat:{noMalePhSugar:true},noMotifs:{priorOralMotifs:true},noOut:{noMotifOutput:true},
+    noClavicle:{Clavicle:true},noQuasi:{Quasimodo:true},oldName:{GNG228:true},
+    noSternum:{Sternum:true}, noRoundtree:{Roundtree:true},noRoundup:{Roundup:true},
+    noFdg:{Fdg:true},noMN9:{MN9:true},offInhibition:{GNG015:true,GNG017:true}
+  }:{}),
   ...(process.argv[6]==='tails'?{
     hold:{holdWaterTail:true},single:{waterTail:'relax'},pureDecay:{waterTail:'two'},power:{waterTail:'power'},
     lipOnly:{waterFootProxy:true},footOnly:{labellar:true},
@@ -164,6 +188,12 @@ d.outcome = {
   stopsWithoutPpk: A.noPpk.drawNL < A.intact.drawNL,
   noNewDrawWithoutPpk: A.noPpk.drawNL === 0,
   lessWithStretch: A.intact.drawNL < A.noStretch.drawNL,
+}
+if(oral){
+ d.checks.removed=A.removeDish.drawNL===0
+ d.outcome.noSustainedResponse=A.removeDish.last.MN9<.05
+ d.outcome.noTasteNoResponse=A.noSensing.last.MN9<.05
+ d.scope='Acute perturbations after real free feeding. No numerical change in the simulated animal history before this sample. The dish-removal control preserves material already in the mouth.'
 }
 d.complete = true
 d.integrity = Object.values(d.checks).every(Boolean)
