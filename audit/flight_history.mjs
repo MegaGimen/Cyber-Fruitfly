@@ -138,7 +138,7 @@ if (mode === 'history') {
   if (mode !== 'geometry')
     Object.assign(cfg.flies[0], { energy: start.position.energy, water: start.position.water })
   assert.equal(cfg.food.length, start.resources.length)
-  for (const [i, f] of cfg.food.entries()) Object.assign(f, start.resources[i])
+  for (const [i, f] of cfg.food.entries()) Object.assign(f, start.resources[i], {initial:start.resources[i].amount,removed:0})
   if (mode === 'empty') cfg.food = []
   d.initial = cfg.flies[0]
   w = new CandidateRoom(cfg, { cut })
