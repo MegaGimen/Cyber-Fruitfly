@@ -23,3 +23,21 @@ e43c4c8 的[原始试验](../results/audit/phase15bj_airborne.json)有静止圆�
 node audit/landing_drive.mjs "$treeE43c4c8" "$out/airborne.json" standard 240
 node audit/landing_drive.mjs "$treeE43c4c8" "$out/rapidFree.json" rapid 3000
 ```
+
+## 5fbf70a 的测试
+
+[按实际编号提取的 34 对投射](../tools/build_landing_state.py)中，原有章鱼胺组到 DNp07 左右分别 8、6 个接触，驱动翅膀的神经到 DNp10 分别 11、14 个接触。其余包括反方向选择的 27 个章鱼胺相关接触和一个翅运动相关接触。因本次功能分解仅采纳有相应电生理方向的两类，后两项只留作记录。章鱼胺的具体作用部位、实时浓度以及哪一组运动细胞传递中枢反馈均未实证。
+
+[读图参照](../thirst_circuit/landing_reference.json)记录坐标和图片校验值。文献章鱼胺浴为 1.6 mM、至少 20 分钟，不能把实验浓度当作体内浓度。新模型按原接触数占本次登记组的比例读取末端活动，用静息到浴处理的参考范围对 DNp07 的视输入作线性插值。DNp10 用静息到飞行的端点，估计背景去极化量和相对视响应。两者均为受器响应假设。不会因已飞行或处于特定高度而触发动作。没有把 DNp10 的去极化额外叠加到输出上。两种视觉输入分别覆盖直接和 PS058 渠道。触觉、气流、抑制等其他信号不乘这项增益。两种调制换掉的是共同的振翅乘数。上方飞行避让、取样和高度稳定仍有其他近似。
+
+- [108 个测试](../results/audit/phase15bk_unit.txt)通过。[最初的隔离对照](../results/audit/phase15bk_initial_fixture.txt)把同一 PS058 的不同时间点当成条件对照，保留该失败。重新以同一初态比较 30 个连续样本后，单独改变振翅读数对该视投射没有影响。活体快速逼近后的中途恢复能保持一致。
+- [八个初态](../results/audit/phase15bk_airborne.json)的[重新运行](../results/audit/phase15bk_replayAir.json)逐帧的视输入、下降投射和运动摘要相同。[恢复旧增益](../results/audit/phase15bk_oldFlight.json)的八组与 e43c4c8 完全一致。快速逼近仍在 0.56 秒确认飞行，静止、远离及慢速等对照没有飞起来。第二个亮盘在空中引起的 DNp07 活动峰值从旧约 0.088 降到 0.0133，[施加药理上界](../results/audit/phase15bk_landingBath.json)约 0.0432。DNp10 的等效去极化只达约 0.63 mV，明显弱于论文约 3 mV 的参照。刺激类别也不同，未作成功宣称。[自由 30 秒](../results/audit/phase15bk_rapidFree.json)最高 21.897 mm，末帧 21.559 mm，没有落地。
+- [感觉干预](../results/audit/phase15bk_pad.json)首先用真实的扩张光学刺激启动飞行，第 2 秒对触足感受器加 1 秒输入。不施加承重，不修改刚体或翅肌，不把它登记为落地。与[早期的系留实验](../results/audit/phase15w_substrate.json)不同，此处没有写入起飞电流。[Kuo 等预印本](https://pmc.ncbi.nlm.nih.gov/articles/PMC13596260/)使用的 0.71 秒既包含停飞也要求折翼，不能从振幅单独证明成功。与 FANC、BANC 不同，本标本仅有五个已注释的 Moonlander。
+- 六足刺激后前 100 ms 的 Moonlander 平均活动为 0.612，撤去刺激对应的对照为 0。接触后第 100–710 ms，背纵肌神经输入的均值从 1.100 降至 1.079，实际仍在振翅。[断开 Moonlander](../results/audit/phase15bk_padPaths.json)后该值回到 1.099。切断动力肌运动神经后，参考振幅仍要 740 ms 才首次降过 0.01。断开翼部感觉后，无足触和有足触均在约 800 ms 降过该界线。仅切除翼部到 AN19B001 的投射时，分别为 1040 和 1010 ms。两项干预都能在无足触时破坏飞行，不能作为着陆修复方法。详见[同初态干预](../results/audit/phase15bk_wingHold.json)。
+
+```bash
+python tools/build_landing_state.py --check
+node audit/tarsal_pulse.mjs "$tree5fbf70a" "$out/pads.json" core
+node audit/tarsal_pulse.mjs "$tree5fbf70a" "$out/paths.json" paths
+node audit/tarsal_pulse.mjs "$tree5fbf70a" "$out/wing.json" wing
+```
