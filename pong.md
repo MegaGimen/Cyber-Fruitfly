@@ -1,3 +1,9 @@
+# 从 15BW 继续 · 查足部接触和翼停之间的缺口
+
+阅读 [ping](ping.md) 顶部及下方「1.0 的五项验收终点」。局部回路只用实际标本编号和实有接触，不重建全脑，不按场景写动作。当前行为代码 d68215b，旧研究观察室 2f1d8aa 在 0.0.0.0:8867/research-2f1d8aa.html?scene=life&channel=contactCells，仍有水池失败。[观察室](audit/CONTACT_VIEW.md)、[两餐断路](audit/MOUTH_TOUCH.md)、[感觉传递](audit/PPK_TERMINAL_TIME.md)、[飞行停振](audit/MOONLANDER.md)均有结果。旧公开页保持不变。
+
+P=/home/research/NNN/phase15。先看 tmux ls、free -m、df -h .、$P/test15bt/normal.log 和 $P/test15bw/status。7163f8d 的 1 小时长测经 0.05、0.25 小时续跑，磁盘内存留心，已有任务不重复启动。用 python "$P/work/snapshot.py" bt 归档相同时钟的检查点。后续模型另起，不得混入这个结果。冻结工作树 $P/frozen-d68215b，运行 bash "$P/work/moon" bw 新标签 panel 可重放测试。BANC 数据在 ../banc/888，逐批筛出六颗的相关边，不要追加第六颗到雄性。下一步按 MOONLANDER 内的约定补接同标本原触足回返、共享前足神经和第三腋片的已有中继，核对真实停止与复飞。还须查纯水摄入、过量糖液、同伴和后代。所有后续保留未通过记录。
+
 # 从 15BT 接续 · 先保留两次自主停食，再推进真正补水、复飞和繁殖
 
 先读 [ping](ping.md) 的最新记录与下面原定五项终点。只用局部回路。当前代码 7163f8d，新增实测见[接触与停食](audit/MOUTH_TOUCH.md)。这两个停食事件在容量上限之前，发生于同一只，必须留作同版复测。检查缺水条件下真实吞咽、身体水分与恢复，不能因场景成功率而改变放电或设行为脚本。旧的 4189ead 光学假设用 ppkOptical 才启用。普通水池仍未超过 30 nL。不要为某个刺激写定时动作。仍须继续真实触地停翅、折翼及复飞、动作竞争、求偶抱合、精子转移、后代同版和多日对照。

@@ -1,3 +1,7 @@
+# 15BU–BW · 研究预览，尚未正式发布
+
+[研究观察室](http://127.0.0.1:8867/research-2f1d8aa.html?scene=life&channel=contactCells)已上线本机。[上手和复验方法](audit/CONTACT_VIEW.md)含近景、场景和 20000 步核对。[当前五项](ping.md)与[足部到翼的测试](audit/MOONLANDER.md)。保留水池短饮、摄入超量、420 ms 口腔含液和触地未停翅等失败。
+
 # 15BT · 研究控制器 7163f8d
 
 [统一清单](ping.md)与[停食、再访和复算方法](audit/MOUTH_TOUCH.md)。首个 180 秒的正常试验已经完整复算。摄食主动中止有了两段证据，补水、饱足、复飞、后代及多日生活仍有缺口。公开页面保持 15BE。

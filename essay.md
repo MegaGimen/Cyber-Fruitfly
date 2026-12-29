@@ -1,3 +1,7 @@
+## 15BU–BW · 触觉、传力和时钟
+
+[翼部触觉与停飞预印本图 6](https://pmc.ncbi.nlm.nih.gov/articles/PMC13596260/)使用 BANC 的六颗 Moonlander。从两个独立标本重查对应关系。右 T1 的形态搜索结果与明确标记不一致，保留缺失。[标本内接触清单和干预](audit/MOONLANDER.md)显示中继反应并不足以停飞。动力肌的[发放和机械动力](https://pmc.ncbi.nlm.nih.gov/articles/PMC1449689/)有不同的时间过程。没有将光照强度换成实测电流。另见[保持首个电极峰值的水感对照](audit/PPK_TERMINAL_TIME.md)和[口器面板物理量的来源](audit/CONTACT_VIEW.md)。
+
 ## 15BQ–BT · 感觉传播、接触与离开食物
 
 依据 [Shiu 等](https://elifesciences.org/articles/79887/figures#fig3s1)的末梢记录做了[保留剂量的时间比较](audit/PPK_TERMINAL_TIME.md)。仅作为敏感性试验。[Zhou 等的触觉测量](https://pmc.ncbi.nlm.nih.gov/articles/PMC6531006/)、[Hiroi 等的感毛图谱](https://doi.org/10.2108/zsj.19.1009)及 [MaleCNS 味觉连接研究](https://doi.org/10.1016/j.cell.2026.08.016)支持检查口器的不同感觉与运动路径。不同标本的感毛未能逐一配对，入液深度不等同于实际受力。原有测量和放大系数在[局部输入试验](audit/MOUTH_TOUCH.md)列出。原始数据支持接触关系，两个停食事件、GNG054 和 GNG252 的作用来自这里的模拟。

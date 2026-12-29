@@ -26,3 +26,11 @@ node audit/crop_assay.mjs "$D" /tmp/ppk-direct.json pool 10 directPpk
 4189ead 按两秒等累计剂量检验了饱和曲线，降低了最初放电时的有效响应。Shiu 的 1.2 秒采样不能分辨 Lau 的 200 ms 早期放电，拟合中还存在一个不可辨识的绝对转换系数。因此在不改变感毛实测波形、足部代理、体水增益、接触强度、突触和运动器的条件下，检验另一个可明确核算的假设。以观测到的第一个 200 ms 的 54.42 Hz 为一次未适应的参照，固定该处的有效响应。随后只用现有饱和关系压缩频率间差异。同一传递函数用于每个时间点，不按时间切换。半频率继续用普通组测量及其撤液边界对照 26.44、63.91 Hz，不用行为重新拟合。另报按两秒等剂量、保持直通和稀疏受器三项独立敏感性检查。
 
 假设有效频率为 R × (K + R₀) / (K + R)，其中 R 是独立外周模型当下的感毛发放，R₀ 为实测响应波形中的最大值。等效响应不代表实测频率，尤其不能据此声称真实 Ppk28 有突触增强。S 型非线性也可能来自指示剂。仪器层的比较参考[果蝇嗅觉末梢的滤波分解](https://elifesciences.org/articles/43735)，仅作方法参照。此模型的两秒累计有效输入将高于原剂量，需明确列出增幅。外周放电测量不可被换算后的读数覆盖。须分别核对纯水初反应与衰减、无刺激、切除相应神经元、接触后移开、摄食量、浓度和未指定触发时刻的生活轨迹。不能因水池摄入增加而取消第一轮假设的失败，也不能根据短饮量继续挑选锚点。
+
+[7cd9148 原峰值试验](../results/audit/phase15bu_ppeak.json)对孤立唇部首两秒有效输入的放大量为 59.46%，计入撤液边界的对照为 31.82%。水池摄入分别为 6.942 与 4.207 nL，[直通](../results/audit/phase15bu_pdirect.json)为 3.948 nL，[两秒等剂量](../results/audit/phase15bu_pdose.json)为 2.765 nL。小滴 6.904 nL，断 ppk28、切 GNG228 或仅保留实际唇部刺激均无摄入。在糖滴刺激下，稀疏募集和单细胞频率降低仍有区别。校准只能缩小可能范围，不能据此认定增加的传递强度是真实的。保留 onsetPpk 对照并保持观察室默认直通。
+
+```sh
+node audit/contact_series.mjs "$D" /tmp/peak.json pool 10 onsetPpk
+node audit/contact_series.mjs "$D" /tmp/equal.json pool 10 ppkOptical
+node audit/contact_series.mjs "$D" /tmp/base.json pool 10
+```
