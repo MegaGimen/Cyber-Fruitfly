@@ -25,7 +25,16 @@ export function nerveCurrent(q, side, raw, occupancy, cut) {
   const output = q.labellarOutput
   if (!output) return raw
   let value = raw
-  if (raw > 0 && !cut.directPpk && !cut.legacyWaterDrive && !cut.oldWetContacts && !cut.oldCropGate) {
+  // Retained sensitivity arm. The 200 ms PER contrast failed at equal dose.
+  const optical = cut.ppkOptical || cut.terminalBoundary || cut.sparsePpk
+  if (
+    optical &&
+    raw > 0 &&
+    !cut.directPpk &&
+    !cut.legacyWaterDrive &&
+    !cut.oldWetContacts &&
+    !cut.oldCropGate
+  ) {
     // Uncertain distinction between reduced frequency within a fiber
     // and recruitment of fewer fibers at lower ligand occupancy.
     value =

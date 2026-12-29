@@ -6,7 +6,8 @@ import { transduceWater } from '../thirst_circuit/water_transduction.mjs'
 import results from './ppk_terminal_time.json' with { type: 'json' }
 const close = (x, y, e = 1e-10) => assert.ok(Math.abs(x - y) < e, x + ' differs from ' + y)
 const unit = () => new UnifiedLocalCircuit().gustation
-const tick = (q, l, r, cut = {}, side = 0) => transduceWater(q, side, l, r, 1, 0.01, cut)
+const tick = (q, l, r, cut = {}, side = 0) =>
+  transduceWater(q, side, l, r, 1, 0.01, { ppkOptical: true, ...cut })
 test('Fitted release keeps the measured number of impulses over 2 s without changing the electrode or opposite side', () => {
   for (const [cut, ref] of [
     [{}, results.major],

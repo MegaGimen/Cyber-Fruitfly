@@ -1,3 +1,4 @@
+import {registerMouthTouch, mouthCurrent, touchPotential} from './mouth_touch.mjs'
 import { coupleLips } from './ppk_transfer.mjs'
 import { labellarState, registerLabellar, bristleInput, useSharedLobes } from './labellar.mjs'
 import { addOralMotifs, registerOralMotifs, motifState, oralMotifBase, isLuminal, oralSensorCurrents, pharyngealSample, fromMotif, jawOwner, innervateSpread } from './oral_motifs.mjs'
@@ -341,6 +342,7 @@ registerReturns(UNIFIED_G)
 registerRestraint(UNIFIED_G)
 registerOralMotifs(UNIFIED_G)
 registerLabellar(UNIFIED_G)
+registerMouthTouch(UNIFIED_G)
 registerShunts(UNIFIED_G)
 registerRecipients(UNIFIED_G)
 validateSulfakinin(UNIFIED_G)
@@ -575,6 +577,7 @@ export class UnifiedLocalCircuit {
     coupleLips(this.gustation)
     this.oralReturns = newReturnSignals(this.g.n)
     this.lobes = labellarState()
+    this.mouthContact = new Float64Array(this.g.n)
     this.restraintInput = new Float64Array(this.g.n)
     this.restraintSensory = new Float64Array(this.g.n)
     this.blueContact = new Float64Array(2)
@@ -1042,6 +1045,7 @@ export class UnifiedLocalCircuit {
     sampleReturnInputs(this, a, cut, cutBodySet)
     bristleInput(this, s.oral, cut, cutBodySet, ORAL_GAIN)
     sampleOralOrgan(this, s.oral, cut, cutBodySet)
+    mouthCurrent(this, s.oral, cut)
     const tone = cut.silentDSOG ? 0 : dsogTone
     const isCutNode = (i, nd, isMainState) => {
       const t = nd.type
@@ -1297,6 +1301,7 @@ export class UnifiedLocalCircuit {
         let central = recipientDrive(this,stateArr,i,current,denom,useFastCSR,cut)
         if (g.extensionRows[i]) central = extensionInput(g,i,stateArr,central,cut)
         if(g.motifRows?.[i])central=fromMotif(g,i,stateArr,central,cut)
+        if(this.mouthContact[i])central=touchPotential(g,i,central,this.mouthContact[i])
         const synDrive = central + (this.launchDrive?.[i]??0) + (this.aspDrive?.[i]??0) + this.oralReturns.touch[i]
 
         // Converging real MaleCNS thermal drive (TRN -> PN -> bridge -> DNa02)

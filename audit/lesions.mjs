@@ -70,7 +70,17 @@ function applyCut(g, test) {
     })
     return {...r, afferents}
   })
-  return { graph: { ...g, incoming, motifRows, extensionRows, labellarRows }, edgesZeroed, weightZeroed }
+  const touchSynapses = g.touchSynapses.map(row => {
+    const w = row.w.slice()
+    for (let j=0;j<w.length;j++) {
+      const name=g.nodes[row.to[j]].type
+      const hit = test==='onlyMN9_cut_MN4_MN6_MN7' && ['MN4a','MN4b','MN6','MN7'].includes(name)
+        || test==='noLab_MN6_MN7' && ['MN6','MN7'].includes(name)
+      if (hit) { edgesZeroed++;weightZeroed+=Math.abs(w[j]);w[j]=0 }
+    }
+    return {...row,w}
+  })
+  return { graph: { ...g, incoming, motifRows, extensionRows, labellarRows, touchSynapses }, edgesZeroed, weightZeroed }
 }
 
 function runCondition(test, steps = 1000) {

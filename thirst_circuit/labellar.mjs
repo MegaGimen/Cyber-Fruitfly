@@ -53,26 +53,46 @@ export function registerLabellar(g) {
     throw Error('Incorrect MN6 pair')
   g.lipPitch = pitch
 }
-// This resampling is needed only for an individual body-ID disconnection.
-// An interrupted bristle must not reach another muscle through OralFeedback.
+// Disabled body IDs are removed from the sensory vector seen by every
+// recipient, including direct cibarial motor projections.
+const pharynx = groups.pharynx.map((i) => cells[i])
+const pharynxTypes = Array.from(new Set(pharynx.map((x) => x[1])))
+const meanSignal = (v) => v.reduce((s, x) => s + tanh(x), 0) / v.length
 function blockAfferents(o, cut, ids) {
-  if (!o?.bristle || (!ids && !cut.BM_Taste)) return
-  let dirty = false
-  for (let j = 0; j < sensors.length; j++)
-    if (cut.BM_Taste || ids?.has(sensors[j])) {
-      if (o.bristle[j]) dirty = true
-      o.bristle[j] = 0
+  if (!o?.bristle) return
+  let bristle = false,
+    inner = false
+  if (ids || cut.BM_Taste)
+    for (let j = 0; j < sensors.length; j++) {
+      if (cut.BM_Taste || ids?.has(sensors[j])) {
+        if (o.bristle[j]) bristle = true
+        o.bristle[j] = 0
+      }
     }
-  if (!dirty) return
-  P['bristle>spread'](o.bristle, o.spread.fill(0), 1 / 12)
+  if (o.pharynx && (ids || pharynxTypes.some((t) => cut[t])))
+    for (let j = 0; j < pharynx.length; j++) {
+      const f = pharynx[j]
+      if (cut[f[1]] || ids?.has(f[0])) {
+        if (o.pharynx[j]) inner = true
+        o.pharynx[j] = 0
+      }
+    }
+  if (!bristle && !inner) return
+  if (bristle) P['bristle>spread'](o.bristle, o.spread.fill(0), 1 / 12)
   P['bristle>fill'](o.bristle, o.fill.fill(0), 1 / 54)
   P['pharynx>fill'](o.pharynx, o.fill, 1 / 55)
-  o.dilation = o.fill.reduce((s, x) => s + tanh(x), 0) / o.fill.length
+  o.dilation = meanSignal(o.fill)
+  if (inner) {
+    P['pharynx>empty'](o.pharynx, o.empty.fill(0), 1 / 35)
+    P['pharynx>valve'](o.pharynx, o.valve.fill(0), 1 / 32)
+    o.compression = meanSignal(o.empty)
+    o.inlet = meanSignal(o.valve)
+  }
 }
 export function bristleInput(c, o, cut, ids, gain) {
   const prior = !!cut.priorMouthMuscles
   c.lobes.independent = !prior
-  if (!prior) blockAfferents(o, cut, ids)
+  if (!prior || !cut.priorMouthTouch) blockAfferents(o, cut, ids)
   for (const { i, afferents } of c.g.labellarRows) {
     let charge = 0
     if (o?.bristle && !prior && !cut.noBristleMN7) {
