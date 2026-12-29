@@ -1,0 +1,521 @@
+{
+  "gitHead": "306966460149ec2526c267be9c693f379c1f543a",
+  "gitDirty": false,
+  "complete": true,
+  "node": "24.22.1",
+  "source": "787f4af76b1e5894057524ae5698db791c74fad42e698fcf917ee236bbf5c7c2",
+  "loader": "f576f143f5c638acd4560f572eb703609cde24ef782bc2b0965f202b99684424",
+  "test": "7e060902faa3b38040cea763af9f84c5a39b00282a4a0037ce469b4e0289a1e5",
+  "scope": "CPU seconds in isolated processes, including model initialization and state checks. Timings are local, not a biological test. The check arm repeats every new numerical output against the original scalar formula.",
+  "runs": {
+    "vanilla": {
+      "trials": [
+        {
+          "key": "life",
+          "count": 315,
+          "cut": {},
+          "hash": "02a3bc8d0393481564528eead1e850271c031e8d794e56903abe914dc9f4f9d8",
+          "checkpoint": "14064559d794052092aac15f5fc1f817c9198b3cc4d0212b26dc8aa7c3f6b9e4",
+          "savedObjects": 4678
+        },
+        {
+          "key": "pool",
+          "count": 125,
+          "cut": {},
+          "hash": "33792f5543c7fc196ba8fa550821a9879f9578d20840c65a590dd7b5fef5321e",
+          "checkpoint": "b468f2b8488494e791e85a01aef3a947b7015ae2692fe518045c22ee031fa9e4",
+          "savedObjects": 4662
+        },
+        {
+          "key": "orchard",
+          "count": 140,
+          "cut": {},
+          "hash": "28bbd1c644fc9a44604d03433278c8d2e23f446a059c4c3f0a04c1f5c305cf01",
+          "checkpoint": "77210993576a64272f669e7e5c94dbf0caf3aaaa75b208fce34cfc0ead9fa02b",
+          "savedObjects": 7397
+        },
+        {
+          "key": "rivals",
+          "count": 70,
+          "cut": {
+            "T5": true
+          },
+          "hash": "feda58d8097b9cfd662e4cbd69c4731adf055c9d7baa7e2f267d837aa8162988",
+          "checkpoint": "01fadb137b3bd02dfb6aa9747a32929b3c5d79c806dd498c2deb9609519904b5",
+          "savedObjects": 8613
+        },
+        {
+          "key": "loomFast",
+          "count": 112,
+          "cut": {
+            "T4": true,
+            "Dm3": true
+          },
+          "hash": "5e5c3724d3cbf8f7bc50ccc44b2c9ea450651ebade8868fb1ee62f40e7c4df82",
+          "checkpoint": "8ecf9b3e91fb81141b4edfc5be30cf878c3ed38999200319dbe6d9ed99d4aa3b",
+          "savedObjects": 4156
+        },
+        {
+          "key": "dropHalf",
+          "count": 110,
+          "cut": {
+            "bodyIds": [
+              10504,
+              17610
+            ]
+          },
+          "hash": "b1b453539df466fbb99391460ea186b96e671e5f8d5ccb3d7716f56a8ade3321",
+          "checkpoint": "be0f311be3ff0555336d5f7680bd22c9e649b03cfd6ccd5fe271b2e4948a6649",
+          "savedObjects": 4661
+        },
+        {
+          "key": "dropSip",
+          "count": 119,
+          "cut": {
+            "frontalCells": true,
+            "LPLC4": true
+          },
+          "hash": "406f473656302fa04b3694a6920b41433ca832a2f7ef919db42e4b47da61703f",
+          "checkpoint": "5ee470c57e6c7dd098a27303e89aa8028e691b2256cd7a5be39be43e4feb792f",
+          "savedObjects": 4660
+        },
+        {
+          "key": "life",
+          "count": 100,
+          "cut": {
+            "T4": true,
+            "T5": true,
+            "gradedIntermediates": true
+          },
+          "hash": "dfb19a1eddd2b2da511fc39ac74d3ff7e028384050b2aaccea71a6c3eb10ad94",
+          "checkpoint": "077e3ff254b75c55553cc594b1f6167d6efd1446780f6f96897e3339c1689a17",
+          "savedObjects": 4835
+        }
+      ],
+      "cpu": 28.312328
+    },
+    "repeat": {
+      "trials": [
+        {
+          "key": "life",
+          "count": 315,
+          "cut": {},
+          "hash": "02a3bc8d0393481564528eead1e850271c031e8d794e56903abe914dc9f4f9d8",
+          "checkpoint": "4004821cdc7e2592c9447157df688a42c7543e2fb21bf4f9e8c97c0b1c35f9a9",
+          "sameBytes": false,
+          "sameState": true,
+          "savedObjects": 4678
+        },
+        {
+          "key": "pool",
+          "count": 125,
+          "cut": {},
+          "hash": "33792f5543c7fc196ba8fa550821a9879f9578d20840c65a590dd7b5fef5321e",
+          "checkpoint": "808b35d16c762bf14df2866e503493868a2666ab55d358fb05f1daf09e6e6494",
+          "sameBytes": false,
+          "sameState": true,
+          "savedObjects": 4662
+        },
+        {
+          "key": "orchard",
+          "count": 140,
+          "cut": {},
+          "hash": "28bbd1c644fc9a44604d03433278c8d2e23f446a059c4c3f0a04c1f5c305cf01",
+          "checkpoint": "1d2fbebd72c1c78c66442add9f1e5b575db15a8efca60bfdd9e3d131ced5bc3f",
+          "sameBytes": false,
+          "sameState": true,
+          "savedObjects": 7397
+        },
+        {
+          "key": "rivals",
+          "count": 70,
+          "cut": {
+            "T5": true
+          },
+          "hash": "feda58d8097b9cfd662e4cbd69c4731adf055c9d7baa7e2f267d837aa8162988",
+          "checkpoint": "b87c0d48a316415bcc19ac7d66be6f5b4754ceb45c8938358222b833026cb459",
+          "sameBytes": false,
+          "sameState": true,
+          "savedObjects": 8613
+        },
+        {
+          "key": "loomFast",
+          "count": 112,
+          "cut": {
+            "T4": true,
+            "Dm3": true
+          },
+          "hash": "5e5c3724d3cbf8f7bc50ccc44b2c9ea450651ebade8868fb1ee62f40e7c4df82",
+          "checkpoint": "bab7955e21e2ea117ae7089799dd8d3afe123deb66453954332894057bae6d84",
+          "sameBytes": false,
+          "sameState": true,
+          "savedObjects": 4156
+        },
+        {
+          "key": "dropHalf",
+          "count": 110,
+          "cut": {
+            "bodyIds": [
+              10504,
+              17610
+            ]
+          },
+          "hash": "b1b453539df466fbb99391460ea186b96e671e5f8d5ccb3d7716f56a8ade3321",
+          "checkpoint": "29b796fee909e9c814c798f7e07eea3ac34948808707d84d2a3f3bd028a52ed5",
+          "sameBytes": false,
+          "sameState": true,
+          "savedObjects": 4661
+        },
+        {
+          "key": "dropSip",
+          "count": 119,
+          "cut": {
+            "frontalCells": true,
+            "LPLC4": true
+          },
+          "hash": "406f473656302fa04b3694a6920b41433ca832a2f7ef919db42e4b47da61703f",
+          "checkpoint": "92413fad64ed4d2266a450b48fc0ca3efe4fb4bc1fe4ad064384c1fc0c166e7e",
+          "sameBytes": false,
+          "sameState": true,
+          "savedObjects": 4660
+        },
+        {
+          "key": "life",
+          "count": 100,
+          "cut": {
+            "T4": true,
+            "T5": true,
+            "gradedIntermediates": true
+          },
+          "hash": "dfb19a1eddd2b2da511fc39ac74d3ff7e028384050b2aaccea71a6c3eb10ad94",
+          "checkpoint": "6a207d2cc9f1eb3185946e3bc21dc6806ebd7ce7f00b851a12a25441f51bcab4",
+          "sameBytes": false,
+          "sameState": true,
+          "savedObjects": 4835
+        }
+      ],
+      "cpu": 29.277724
+    },
+    "projection": {
+      "trials": [
+        {
+          "key": "life",
+          "count": 315,
+          "cut": {},
+          "hash": "02a3bc8d0393481564528eead1e850271c031e8d794e56903abe914dc9f4f9d8",
+          "checkpoint": "793c81358826b05842a662471f51183564c8d6210f2ce4edc7b77028421f8048",
+          "sameBytes": false,
+          "sameState": true,
+          "savedObjects": 4678
+        },
+        {
+          "key": "pool",
+          "count": 125,
+          "cut": {},
+          "hash": "33792f5543c7fc196ba8fa550821a9879f9578d20840c65a590dd7b5fef5321e",
+          "checkpoint": "b468f2b8488494e791e85a01aef3a947b7015ae2692fe518045c22ee031fa9e4",
+          "sameBytes": true,
+          "sameState": true,
+          "savedObjects": 4662
+        },
+        {
+          "key": "orchard",
+          "count": 140,
+          "cut": {},
+          "hash": "28bbd1c644fc9a44604d03433278c8d2e23f446a059c4c3f0a04c1f5c305cf01",
+          "checkpoint": "1b850200fbec8fab84e75ee8922cbda5ec145994a219818406051ab084e9f1c2",
+          "sameBytes": false,
+          "sameState": true,
+          "savedObjects": 7397
+        },
+        {
+          "key": "rivals",
+          "count": 70,
+          "cut": {
+            "T5": true
+          },
+          "hash": "feda58d8097b9cfd662e4cbd69c4731adf055c9d7baa7e2f267d837aa8162988",
+          "checkpoint": "1e7676f42d7ae98b36a692392312f8b9295daa3ea0872f44a5926137e8a3221c",
+          "sameBytes": false,
+          "sameState": true,
+          "savedObjects": 8613
+        },
+        {
+          "key": "loomFast",
+          "count": 112,
+          "cut": {
+            "T4": true,
+            "Dm3": true
+          },
+          "hash": "5e5c3724d3cbf8f7bc50ccc44b2c9ea450651ebade8868fb1ee62f40e7c4df82",
+          "checkpoint": "8ecf9b3e91fb81141b4edfc5be30cf878c3ed38999200319dbe6d9ed99d4aa3b",
+          "sameBytes": true,
+          "sameState": true,
+          "savedObjects": 4156
+        },
+        {
+          "key": "dropHalf",
+          "count": 110,
+          "cut": {
+            "bodyIds": [
+              10504,
+              17610
+            ]
+          },
+          "hash": "b1b453539df466fbb99391460ea186b96e671e5f8d5ccb3d7716f56a8ade3321",
+          "checkpoint": "3627524981436ebe2b8ec08c6a7e741fdfaa2b3c41a3c27a17d728106749f552",
+          "sameBytes": false,
+          "sameState": true,
+          "savedObjects": 4661
+        },
+        {
+          "key": "dropSip",
+          "count": 119,
+          "cut": {
+            "frontalCells": true,
+            "LPLC4": true
+          },
+          "hash": "406f473656302fa04b3694a6920b41433ca832a2f7ef919db42e4b47da61703f",
+          "checkpoint": "a99a217e8cb6376f2755e14442e1421da2cd763386ae76a22a844859ecd04340",
+          "sameBytes": false,
+          "sameState": true,
+          "savedObjects": 4660
+        },
+        {
+          "key": "life",
+          "count": 100,
+          "cut": {
+            "T4": true,
+            "T5": true,
+            "gradedIntermediates": true
+          },
+          "hash": "dfb19a1eddd2b2da511fc39ac74d3ff7e028384050b2aaccea71a6c3eb10ad94",
+          "checkpoint": "f786642ebdff1c33e65f32a9799fe6329d8f8dceed2462300119c22f806995ff",
+          "sameBytes": false,
+          "sameState": true,
+          "savedObjects": 4835
+        }
+      ],
+      "cpu": 26.776608
+    },
+    "batch": {
+      "trials": [
+        {
+          "key": "life",
+          "count": 315,
+          "cut": {},
+          "hash": "02a3bc8d0393481564528eead1e850271c031e8d794e56903abe914dc9f4f9d8",
+          "checkpoint": "2afb7ad5c1d9ab2c0ff263d6bacf98d5390e347c29aec94593b440ecfc06b1a1",
+          "sameBytes": false,
+          "sameState": true,
+          "savedObjects": 4678
+        },
+        {
+          "key": "pool",
+          "count": 125,
+          "cut": {},
+          "hash": "33792f5543c7fc196ba8fa550821a9879f9578d20840c65a590dd7b5fef5321e",
+          "checkpoint": "8b2379ae75fbf224673f2d159df0ab9eef6b90a3457733daad9ca2fe87d96cda",
+          "sameBytes": false,
+          "sameState": true,
+          "savedObjects": 4662
+        },
+        {
+          "key": "orchard",
+          "count": 140,
+          "cut": {},
+          "hash": "28bbd1c644fc9a44604d03433278c8d2e23f446a059c4c3f0a04c1f5c305cf01",
+          "checkpoint": "1b850200fbec8fab84e75ee8922cbda5ec145994a219818406051ab084e9f1c2",
+          "sameBytes": false,
+          "sameState": true,
+          "savedObjects": 7397
+        },
+        {
+          "key": "rivals",
+          "count": 70,
+          "cut": {
+            "T5": true
+          },
+          "hash": "feda58d8097b9cfd662e4cbd69c4731adf055c9d7baa7e2f267d837aa8162988",
+          "checkpoint": "1e7676f42d7ae98b36a692392312f8b9295daa3ea0872f44a5926137e8a3221c",
+          "sameBytes": false,
+          "sameState": true,
+          "savedObjects": 8613
+        },
+        {
+          "key": "loomFast",
+          "count": 112,
+          "cut": {
+            "T4": true,
+            "Dm3": true
+          },
+          "hash": "5e5c3724d3cbf8f7bc50ccc44b2c9ea450651ebade8868fb1ee62f40e7c4df82",
+          "checkpoint": "8ecf9b3e91fb81141b4edfc5be30cf878c3ed38999200319dbe6d9ed99d4aa3b",
+          "sameBytes": true,
+          "sameState": true,
+          "savedObjects": 4156
+        },
+        {
+          "key": "dropHalf",
+          "count": 110,
+          "cut": {
+            "bodyIds": [
+              10504,
+              17610
+            ]
+          },
+          "hash": "b1b453539df466fbb99391460ea186b96e671e5f8d5ccb3d7716f56a8ade3321",
+          "checkpoint": "3627524981436ebe2b8ec08c6a7e741fdfaa2b3c41a3c27a17d728106749f552",
+          "sameBytes": false,
+          "sameState": true,
+          "savedObjects": 4661
+        },
+        {
+          "key": "dropSip",
+          "count": 119,
+          "cut": {
+            "frontalCells": true,
+            "LPLC4": true
+          },
+          "hash": "406f473656302fa04b3694a6920b41433ca832a2f7ef919db42e4b47da61703f",
+          "checkpoint": "a99a217e8cb6376f2755e14442e1421da2cd763386ae76a22a844859ecd04340",
+          "sameBytes": false,
+          "sameState": true,
+          "savedObjects": 4660
+        },
+        {
+          "key": "life",
+          "count": 100,
+          "cut": {
+            "T4": true,
+            "T5": true,
+            "gradedIntermediates": true
+          },
+          "hash": "dfb19a1eddd2b2da511fc39ac74d3ff7e028384050b2aaccea71a6c3eb10ad94",
+          "checkpoint": "8c6c7240f48c10efdebbde37ee9372c5ac70393149ddc3fb6077d61652448560",
+          "sameBytes": false,
+          "sameState": true,
+          "savedObjects": 4835
+        }
+      ],
+      "cpu": 25.513338,
+      "calls": {
+        "motion": 1301,
+        "project": 4924,
+        "release": 3523,
+        "checked": 0
+      }
+    },
+    "checked": {
+      "trials": [
+        {
+          "key": "life",
+          "count": 315,
+          "cut": {},
+          "hash": "02a3bc8d0393481564528eead1e850271c031e8d794e56903abe914dc9f4f9d8",
+          "checkpoint": "2ae9cf138a316be9ec47c2c9f066cbf6a1d03abc05a6339730d99a3d28e1e069",
+          "sameBytes": false,
+          "sameState": true,
+          "savedObjects": 4678
+        },
+        {
+          "key": "pool",
+          "count": 125,
+          "cut": {},
+          "hash": "33792f5543c7fc196ba8fa550821a9879f9578d20840c65a590dd7b5fef5321e",
+          "checkpoint": "e1f12afd05574a90c08e2c2ea049513c91f5bc52f866bdea9622d57f40340e5f",
+          "sameBytes": false,
+          "sameState": true,
+          "savedObjects": 4662
+        },
+        {
+          "key": "orchard",
+          "count": 140,
+          "cut": {},
+          "hash": "28bbd1c644fc9a44604d03433278c8d2e23f446a059c4c3f0a04c1f5c305cf01",
+          "checkpoint": "7cf06d3a12a4d1c9aa6ac6a6d7b17810590688de67141d94e369407c5d26efc0",
+          "sameBytes": false,
+          "sameState": true,
+          "savedObjects": 7397
+        },
+        {
+          "key": "rivals",
+          "count": 70,
+          "cut": {
+            "T5": true
+          },
+          "hash": "feda58d8097b9cfd662e4cbd69c4731adf055c9d7baa7e2f267d837aa8162988",
+          "checkpoint": "01fadb137b3bd02dfb6aa9747a32929b3c5d79c806dd498c2deb9609519904b5",
+          "sameBytes": true,
+          "sameState": true,
+          "savedObjects": 8613
+        },
+        {
+          "key": "loomFast",
+          "count": 112,
+          "cut": {
+            "T4": true,
+            "Dm3": true
+          },
+          "hash": "5e5c3724d3cbf8f7bc50ccc44b2c9ea450651ebade8868fb1ee62f40e7c4df82",
+          "checkpoint": "8ecf9b3e91fb81141b4edfc5be30cf878c3ed38999200319dbe6d9ed99d4aa3b",
+          "sameBytes": true,
+          "sameState": true,
+          "savedObjects": 4156
+        },
+        {
+          "key": "dropHalf",
+          "count": 110,
+          "cut": {
+            "bodyIds": [
+              10504,
+              17610
+            ]
+          },
+          "hash": "b1b453539df466fbb99391460ea186b96e671e5f8d5ccb3d7716f56a8ade3321",
+          "checkpoint": "be0f311be3ff0555336d5f7680bd22c9e649b03cfd6ccd5fe271b2e4948a6649",
+          "sameBytes": true,
+          "sameState": true,
+          "savedObjects": 4661
+        },
+        {
+          "key": "dropSip",
+          "count": 119,
+          "cut": {
+            "frontalCells": true,
+            "LPLC4": true
+          },
+          "hash": "406f473656302fa04b3694a6920b41433ca832a2f7ef919db42e4b47da61703f",
+          "checkpoint": "5ee470c57e6c7dd098a27303e89aa8028e691b2256cd7a5be39be43e4feb792f",
+          "sameBytes": true,
+          "sameState": true,
+          "savedObjects": 4660
+        },
+        {
+          "key": "life",
+          "count": 100,
+          "cut": {
+            "T4": true,
+            "T5": true,
+            "gradedIntermediates": true
+          },
+          "hash": "dfb19a1eddd2b2da511fc39ac74d3ff7e028384050b2aaccea71a6c3eb10ad94",
+          "checkpoint": "a4e50053904da904624c55492a43d93fb6e032f37cac19bbbf05fe5ded620910",
+          "sameBytes": false,
+          "sameState": true,
+          "savedObjects": 4835
+        }
+      ],
+      "cpu": 28.732632,
+      "calls": {
+        "motion": 1301,
+        "project": 4924,
+        "release": 3523,
+        "checked": 103291048
+      }
+    }
+  },
+  "byteIdentical": false,
+  "decodedIdentical": true,
+  "same": true
+}
