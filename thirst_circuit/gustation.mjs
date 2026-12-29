@@ -1,3 +1,4 @@
+import { transduceWater, waterSlots } from './water_transduction.mjs'
 import { lipTransmission, prolegTransmission } from './sulfakinin.mjs'
 import sustained from './sustained_taste.json' with { type: 'json' }
 import spikeRates from '../sap/rates.json' with { type: 'json' }
@@ -35,6 +36,7 @@ export function tasteState() {
     lipAdapt: new Float64Array(2),
     tarsal: new Float64Array(6),
     water: new Float64Array(2),
+    ...waterSlots(),
     sweet: new Float64Array(2),
     force: new Float64Array(2),
     deflection: 0,
@@ -127,7 +129,7 @@ export function transduce(q, s, cut, gate, dt, dopamine, insulin, dsk) {
   for (let i = 0; i < 2; i++) {
     const probe = cut.tarsus || cut.waterFootProxy ? 0 : clip(s.waterPads?.[i] ?? s.waterFoot ?? 0)
     const lip = cut.labellar ? 0 : clip(s.waterLips?.[i] ?? 0)
-    q.water[i] = cut.taste || cut.ppk28 ? 0 : max(lip, 0.9 * probe) * gate
+    transduceWater(q,i,probe,lip,gate,dt,cut)
     const level = cut.taste || cut.labellar ? 0 : clip(s.sweetLips?.[i] ?? s.sweet ?? 0)
     const concentration = Math.min(1000, Math.max(0, s.sweetLipsMM?.[i] ?? 1000))
     const fraction = exposure(q.lipAdapt, i, concentration * level, concentration, dt, rest, cut.lipAdaptation, shortLip)
@@ -146,7 +148,7 @@ export function tasteCurrents(c, out, cut, blocked, real) {
     out[i] = blocked(i) || cut.LgAG2 || cut.atGRN ? 0 : r
   }
   for (const i of c.lb3aIdx)
-    out[i] = blocked(i) || cut.LB3a ? 0 : real ? q.water[side[i]] : 0.5 * (q.water[0] + q.water[1])
+    out[i] = blocked(i) || cut.LB3a ? 0 : real ? q.waterRelease[side[i]] : 0.5 * (q.waterRelease[0] + q.waterRelease[1])
   for (const id of [c.lb3bIdx, c.lb3cIdx])
     for (const i of id) {
       const r = real ? q.sweet[side[i]] : 0.5 * (q.sweet[0] + q.sweet[1])
@@ -183,7 +185,7 @@ export function oralReadout(a) {
     c.bluebell,
     c.gustation.tarsal[0],
     c.gustation.tarsal[1],
-    ...c.gustation.water,
+    ...c.gustation.waterRelease,
     v[base[0]],
     v[base[1]],
     mn2(0),
