@@ -138,7 +138,8 @@ if (mode === 'history') {
   if (mode !== 'geometry')
     Object.assign(cfg.flies[0], { energy: start.position.energy, water: start.position.water })
   assert.equal(cfg.food.length, start.resources.length)
-  for (const [i, f] of cfg.food.entries()) Object.assign(f, start.resources[i], {initial:start.resources[i].amount,removed:0})
+  for (const [i, f] of cfg.food.entries())
+    Object.assign(f, start.resources[i], { initial: start.resources[i].amount, removed: 0 })
   if (mode === 'empty') cfg.food = []
   d.initial = cfg.flies[0]
   w = new CandidateRoom(cfg, { cut })
@@ -157,7 +158,26 @@ const state = sha(),
   trajectory = sha()
 const first = t.air.total
 const priorCount = a.mech.tdt.spikes.slice()
-const result = mode === 'history' && +tag >= 29.5 && +tag <= 30 ? [...archive('30.5').exposure.starts] : null
+// A saved flight list is a 120-entry ring. A discarded time is
+// unobservable, not a recorded absence of flight.
+const future = mode === 'history' && +tag >= 29.5 && +tag <= 30 ? archive('30.5').exposure : null
+const result = future?.starts
+let writes = 0,
+  peakSuppressed = 0
+if (cut.silenceTonic) {
+  assert.ok(d.gitHead.startsWith('524c0f7') && Object.hasOwn(f, 'tonic'))
+  // Whole-scalar ablation in the old experimental arm only.
+  // Leave every chemical projection, sensory signal and muscle intact.
+  Object.defineProperty(f, 'tonic', {
+    get() {
+      return 0
+    },
+    set(v) {
+      writes++
+      peakSuppressed = Math.max(peakSuppressed, v)
+    },
+  })
+}
 let previous = first
 for (let i = 0; i < ticks; i++) {
   w.step()
@@ -227,7 +247,15 @@ for (let i = 0; i < ticks; i++) {
 }
 if (result) {
   d.earlierStarts = result.filter((k) => k * 10 >= h.ms && k * 10 < w.ms)
-  d.identicalStarts = JSON.stringify(d.earlierStarts) === JSON.stringify(d.starts.map((v) => v.record))
+  d.referenceCoversExposure = (result.length < 120 || result[0] * 10 < h.ms) && w.ms <= 30.5 * 3600000
+  d.identicalStarts =
+    d.referenceCoversExposure && !Object.keys(cut).length
+      ? JSON.stringify(d.earlierStarts) === JSON.stringify(d.starts.map((v) => v.record))
+      : null
+}
+if (cut.silenceTonic) {
+  assert.ok(writes > 0)
+  d.suppressed = { writes, peakSuppressed }
 }
 d.pulses = a.mech.tdt.spikes.map((v, i) => v - priorCount[i])
 d.neural = state.digest('hex')
