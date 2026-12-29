@@ -1,5 +1,6 @@
 // One live membrane per leg MN. Keep the original leg kinetics and the
 // two five-millisecond updates, summing currents before the nonlinearity.
+import { rotatorInput } from './takeoff.mjs'
 import front from '../motor/grooming.json' with { type: 'json' }
 import back from '../motor/thoracic-groom.json' with { type: 'json' }
 import locomotor from '../motor/projections.json' with { type: 'json' }
@@ -58,6 +59,7 @@ function motor(a, cut) {
   P['rhythmIN>legMN'](this.aux, mIn)
   P['rhythmDN>legMN'](alt, mIn)
   P['legCS>legMN'](sense, mIn, 0.75)
+  rotatorInput(a, cut, mIn)
   rate.fill(0)
   if (z) z.forceSum.fill(0)
   for (let i = 0; i < mn.length; i++) {

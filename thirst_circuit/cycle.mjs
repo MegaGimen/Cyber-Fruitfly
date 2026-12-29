@@ -1,6 +1,7 @@
 // Adult sensorimotor tick for CandidateRoom. The earlier Brain.update
 // remains available to archived experiments only. Input origin, bilateral
 // signs and the old pulse clocks are retained. No action label is read.
+import { flightInputs } from './flight_inputs.mjs'
 import { settleTouch } from './recruitment.mjs'
 import net from '../ecology/circuits.json' with { type: 'json' }
 import extra from '../endocrine/extra.json' with { type: 'json' }
@@ -107,7 +108,11 @@ function adult(a, s, h, cut = {}) {
     b.copGABA = cord.activity
     b.release = cord.release
   }
-  b.wings.afferents(s, l, cut)
+  const junction = a.thirstCandidate.wingPower.takeoff
+  junction.legacy = !!cut.twoJumpPools
+  junction.blockMuscle = !!cut.noTDT
+  if (junction.legacy) b.wings.afferents(s, l, cut)
+  else flightInputs.call(b.wings, a, s, l, cut)
   b.gf = mean(b.wings.gf)
   b.jump = mean(b.wings.jump)
   b.alarm = mix(b.alarm, clip(1.95 * b.wings.startle + 0.81 * b.alarm), 0.046)

@@ -1,0 +1,297 @@
+{
+  "source": "https://engineering.purdue.edu/oxidemems/conferences/mems2016/PDFs/Papers/044_0256.pdf",
+  "sha256": "27996679b161a78e7618c5b3e5cbc2ec6432860c52e450874b9f6a33508e4732",
+  "figure": 8,
+  "interpretation": "Single illustrated ground reaction. Area includes support, with gravity subtracted separately by body dynamics. The unknown split between both legs is modelled equally. The transmission estimate is conditional on isometric female force, and not measured joint leverage.",
+  "ticks": {
+    "x0ms": 87,
+    "x40ms": 355,
+    "y0uN": 779.5,
+    "yMinus90uN": 990
+  },
+  "massMG": 0.98462147,
+  "peakMs": 8.2,
+  "peakIsometricUN": 101,
+  "primary": {
+    "start": 276,
+    "endExclusive": 327,
+    "threshold": 10,
+    "durationMs": 7.611940298507463,
+    "peakUN": 68.04962543394848,
+    "impulseUNms": 266.9876017178719,
+    "dvMMperS": 271.15760711359655,
+    "transmission": 0.24926963737834873
+  },
+  "sensitivity": [
+    {
+      "start": 274,
+      "endExclusive": 325,
+      "threshold": 5,
+      "durationMs": 7.611940298507463,
+      "peakUN": 67.96440484663471,
+      "impulseUNms": 261.6642302262193,
+      "dvMMperS": 265.75109135718856,
+      "transmission": 0.24429953811974464
+    },
+    {
+      "start": 274,
+      "endExclusive": 325,
+      "threshold": 10,
+      "durationMs": 7.611940298507463,
+      "peakUN": 68.04962543394848,
+      "impulseUNms": 261.32593849832716,
+      "dvMMperS": 265.40751594450523,
+      "transmission": 0.24398369627616392
+    },
+    {
+      "start": 274,
+      "endExclusive": 325,
+      "threshold": 20,
+      "durationMs": 7.611940298507463,
+      "peakUN": 68.20462313886797,
+      "impulseUNms": 260.55790152604663,
+      "dvMMperS": 264.6274832155007,
+      "transmission": 0.24326662815636474
+    },
+    {
+      "start": 274,
+      "endExclusive": 327,
+      "threshold": 5,
+      "durationMs": 7.91044776119403,
+      "peakUN": 67.96440484663471,
+      "impulseUNms": 269.303776789126,
+      "dvMMperS": 273.5099578817086,
+      "transmission": 0.2380512557083655
+    },
+    {
+      "start": 274,
+      "endExclusive": 327,
+      "threshold": 10,
+      "durationMs": 7.91044776119403,
+      "peakUN": 68.04962543394848,
+      "impulseUNms": 268.96310154734175,
+      "dvMMperS": 273.16396172768987,
+      "transmission": 0.2377501155978835
+    },
+    {
+      "start": 274,
+      "endExclusive": 327,
+      "threshold": 20,
+      "durationMs": 7.91044776119403,
+      "peakUN": 68.20462313886797,
+      "impulseUNms": 268.2466155281258,
+      "dvMMperS": 272.4362851118063,
+      "transmission": 0.23711677729641067
+    },
+    {
+      "start": 274,
+      "endExclusive": 329,
+      "threshold": 5,
+      "durationMs": 8.208955223880597,
+      "peakUN": 67.96440484663471,
+      "impulseUNms": 272.58507266703714,
+      "dvMMperS": 276.8425034110186,
+      "transmission": 0.22876108789671892
+    },
+    {
+      "start": 274,
+      "endExclusive": 329,
+      "threshold": 10,
+      "durationMs": 8.208955223880597,
+      "peakUN": 68.04962543394848,
+      "impulseUNms": 272.07333945016916,
+      "dvMMperS": 276.32277757478636,
+      "transmission": 0.22833162693519882
+    },
+    {
+      "start": 274,
+      "endExclusive": 329,
+      "threshold": 20,
+      "durationMs": 8.208955223880597,
+      "peakUN": 68.20462313886797,
+      "impulseUNms": 271.18275880786314,
+      "dvMMperS": 275.41828720011875,
+      "transmission": 0.22758422651961357
+    },
+    {
+      "start": 276,
+      "endExclusive": 325,
+      "threshold": 5,
+      "durationMs": 7.313432835820896,
+      "peakUN": 67.96440484663471,
+      "impulseUNms": 259.6884613792198,
+      "dvMMperS": 263.7444635238553,
+      "transmission": 0.2568518291197903
+    },
+    {
+      "start": 276,
+      "endExclusive": 325,
+      "threshold": 10,
+      "durationMs": 7.313432835820896,
+      "peakUN": 68.04962543394848,
+      "impulseUNms": 259.3504386688573,
+      "dvMMperS": 263.40116133041187,
+      "transmission": 0.25651749870333856
+    },
+    {
+      "start": 276,
+      "endExclusive": 325,
+      "threshold": 20,
+      "durationMs": 7.313432835820896,
+      "peakUN": 68.20462313886797,
+      "impulseUNms": 258.5922114543773,
+      "dvMMperS": 262.6310915750977,
+      "transmission": 0.2557675537658806
+    },
+    {
+      "start": 276,
+      "endExclusive": 327,
+      "threshold": 5,
+      "durationMs": 7.611940298507463,
+      "peakUN": 67.96440484663471,
+      "impulseUNms": 267.32800794212653,
+      "dvMMperS": 271.5033300483754,
+      "transmission": 0.24958745339503013
+    },
+    {
+      "start": 276,
+      "endExclusive": 327,
+      "threshold": 10,
+      "durationMs": 7.611940298507463,
+      "peakUN": 68.04962543394848,
+      "impulseUNms": 266.9876017178719,
+      "dvMMperS": 271.15760711359655,
+      "transmission": 0.24926963737834873
+    },
+    {
+      "start": 276,
+      "endExclusive": 327,
+      "threshold": 20,
+      "durationMs": 7.611940298507463,
+      "peakUN": 68.20462313886797,
+      "impulseUNms": 266.2809254564565,
+      "dvMMperS": 270.43989347140325,
+      "transmission": 0.2486098579193271
+    },
+    {
+      "start": 276,
+      "endExclusive": 329,
+      "threshold": 5,
+      "durationMs": 7.91044776119403,
+      "peakUN": 67.96440484663471,
+      "impulseUNms": 270.60930382003767,
+      "dvMMperS": 274.8358755776854,
+      "transmission": 0.23920527721068216
+    },
+    {
+      "start": 276,
+      "endExclusive": 329,
+      "threshold": 10,
+      "durationMs": 7.91044776119403,
+      "peakUN": 68.04962543394848,
+      "impulseUNms": 270.0978396206993,
+      "dvMMperS": 274.316422960693,
+      "transmission": 0.23875316808561142
+    },
+    {
+      "start": 276,
+      "endExclusive": 329,
+      "threshold": 20,
+      "durationMs": 7.91044776119403,
+      "peakUN": 68.20462313886797,
+      "impulseUNms": 269.2170687361938,
+      "dvMMperS": 273.4218955597158,
+      "transmission": 0.2379746100663079
+    },
+    {
+      "start": 278,
+      "endExclusive": 325,
+      "threshold": 5,
+      "durationMs": 7.014925373134328,
+      "peakUN": 67.96440484663471,
+      "impulseUNms": 257.6942492692291,
+      "dvMMperS": 261.71910436731497,
+      "transmission": 0.27089405673776573
+    },
+    {
+      "start": 278,
+      "endExclusive": 325,
+      "threshold": 10,
+      "durationMs": 7.014925373134328,
+      "peakUN": 68.04962543394848,
+      "impulseUNms": 257.3604787711357,
+      "dvMMperS": 261.38012080026624,
+      "transmission": 0.2705431895977178
+    },
+    {
+      "start": 278,
+      "endExclusive": 325,
+      "threshold": 20,
+      "durationMs": 7.014925373134328,
+      "peakUN": 68.20462313886797,
+      "impulseUNms": 256.6093099572381,
+      "dvMMperS": 260.617219688738,
+      "transmission": 0.26975354385331846
+    },
+    {
+      "start": 278,
+      "endExclusive": 327,
+      "threshold": 5,
+      "durationMs": 7.313432835820896,
+      "peakUN": 67.96440484663471,
+      "impulseUNms": 265.3337958321359,
+      "dvMMperS": 269.47797089183507,
+      "transmission": 0.2624354983845831
+    },
+    {
+      "start": 278,
+      "endExclusive": 327,
+      "threshold": 10,
+      "durationMs": 7.313432835820896,
+      "peakUN": 68.04962543394848,
+      "impulseUNms": 264.99764182015025,
+      "dvMMperS": 269.1365665834509,
+      "transmission": 0.2621030162543186
+    },
+    {
+      "start": 278,
+      "endExclusive": 327,
+      "threshold": 20,
+      "durationMs": 7.313432835820896,
+      "peakUN": 68.20462313886797,
+      "impulseUNms": 264.29802395931733,
+      "dvMMperS": 268.4260215850436,
+      "transmission": 0.26141104046808067
+    },
+    {
+      "start": 278,
+      "endExclusive": 329,
+      "threshold": 5,
+      "durationMs": 7.611940298507463,
+      "peakUN": 67.96440484663471,
+      "impulseUNms": 268.61509171004695,
+      "dvMMperS": 272.81051642114505,
+      "transmission": 0.2507891230682313
+    },
+    {
+      "start": 278,
+      "endExclusive": 329,
+      "threshold": 10,
+      "durationMs": 7.611940298507463,
+      "peakUN": 68.04962543394848,
+      "impulseUNms": 268.1078797229777,
+      "dvMMperS": 272.29538243054736,
+      "transmission": 0.25031557093593304
+    },
+    {
+      "start": 278,
+      "endExclusive": 329,
+      "threshold": 20,
+      "durationMs": 7.611940298507463,
+      "peakUN": 68.20462313886797,
+      "impulseUNms": 267.23416723905467,
+      "dvMMperS": 271.40802367335607,
+      "transmission": 0.2494998401954825
+    }
+  ]
+}

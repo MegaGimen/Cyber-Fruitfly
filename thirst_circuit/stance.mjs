@@ -1,3 +1,4 @@
+import { tdtContraction } from './tdt.mjs'
 import { advanceGround } from './ground.mjs'
 // Live six-leg preparation. The contact, air, force and collision solver
 // is kept parallel to habitat/mechanics.mjs plus wake/field.mjs. The frozen
@@ -46,9 +47,10 @@ function freeBody(a, drive, env, limits, boxes, dt) {
   p.legWork = clip(((abs(limb[0]) + abs(limb[1])) * 3 * contact) / 75)
   const muscle = this.tdt
   let impulse = 0
-  // Afferents come from actual wing motion and averaged loaded stance.
-  // Resolve the fast pulse only when descending excitation or Ca remains.
-  if (drive.leg > 1e-6 || this.tension > 1e-6 || muscle.activation[0] + muscle.activation[1] > 1e-5) {
+  const junction = a.thirstCandidate.wingPower.takeoff
+  if (!junction.legacy) {
+    impulse = tdtContraction(a, this, drive, junction.blockMuscle, dt, mass)
+  } else if (drive.leg > 1e-6 || this.tension > 1e-6 || muscle.activation[0] + muscle.activation[1] > 1e-5) {
     for (let i = 0; i < 2; i++) {
       muscle.angular[i] = clip((p.frequency * 5 * (i ? p.right : p.left) - 30) / 600)
       muscle.angle[i] = contact
