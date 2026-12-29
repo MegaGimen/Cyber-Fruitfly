@@ -40,10 +40,10 @@ const groups = Object.fromEntries(
 const t1 = (name) => types.legMN.flatMap((v, j) => (leg.legMN[j] < 2 && v === name ? [j] : []))
 const ext = t1('Ti extensor MN'),
   flx = t1('Ti flexor MN')
-function run(label, az = 0, el = 0, still = false, cut = {}, light = 0, sex = 'M') {
+function run(label, az = 0, el = 0, still = false, cut = {}, light = 0, sex = 'M', rv = 40) {
   const cfg = diskLab({ rv: 20 })
   cfg.flies[0].sex = sex
-  const disk = diskLab({ rv: 40, az, el, light }).disks[0]
+  const disk = diskLab({ rv, az, el, light }).disks[0]
   const ratio = 1 - disk.v / hypot(disk.x, disk.y, disk.z)
   for (const k of ['x', 'y', 'z']) disk[k] *= ratio
   if (still) disk.v = 0
@@ -121,14 +121,15 @@ function run(label, az = 0, el = 0, still = false, cut = {}, light = 0, sex = 'M
     for (const [name, j] of Object.entries(groups)) v[name] = max(...j.map((k) => q.rate[k]))
     for (const [j, unit] of units.entries()) {
       const [name, k] = unit.owner
+      if (q.bypass) continue
       if (name === 'land') eq('landing', f.land[k] - q.rate[j])
       if (name === 'relay') eq('wing', s.wingPower.relay[k] - q.rate[j])
       if (name === 'arm' && z) eq('arm', arm[k] - q.rate[j])
       if (name === 'asp') eq('asp', q.rate[j] - (trace?.[k] || 0))
       d.rateMax[j] = max(d.rateMax[j], q.rate[j])
     }
-    eq('clock', q.steps - i - 1)
-    eq('cycles', q.cycles - i - 1)
+    eq('clock', q.bypass ? q.steps : q.steps - i - 1)
+    eq('cycles', q.bypass ? q.cycles : q.cycles - i - 1)
     eq('balance', w.maxError)
     d.events[t] += spikes
     const which = t ? d.late : d.early
@@ -155,7 +156,7 @@ function run(label, az = 0, el = 0, still = false, cut = {}, light = 0, sex = 'M
   d.integrity = Object.entries(d.errors).every(([k, v]) => v < (k === 'balance' ? 1e-5 : 1e-12))
   return d
 }
-const trial =
+const original =
   mode === 'fields'
     ? [
         ['fixed', 0, 0, true],
@@ -178,6 +179,41 @@ const trial =
         ['noExcitatory', 0, 0, false, { IN12A001: true }],
         ['restore'],
       ]
+// Retain both polarities. Changes in terminal pulses, motor output
+// and contact are tested independently of flight detection.
+const trial =
+  mode === 'brightCuts' || mode === 'darkCuts'
+    ? [['fixed', 0, 0, true], ...original, ['noAdded', 0, 0, false, { noLandingEnsemble: true }]].map(
+        ([name, az = 0, el = 0, still = false, cut = {}]) => [
+          name,
+          az,
+          el,
+          still,
+          cut,
+          mode === 'brightCuts' ? 2 : 0,
+        ],
+      )
+    : mode === 'pairedSpeeds'
+      ? [
+          ['fixed', 0, 0, true],
+          ['front'],
+          ...[20, 40, 80].flatMap((rv) =>
+            [0, 2].flatMap((light) =>
+              [false, true].map((still) => [
+                'rv' + rv + 'L' + light + (still ? 'fixed' : 'moving'),
+                0,
+                0,
+                still,
+                {},
+                light,
+                'M',
+                rv,
+              ]),
+            ),
+          ),
+          ['restore'],
+        ]
+      : original
 const A = d.arms
 for (const row of trial) {
   const v = (A[row[0]] = run(...row))
@@ -208,8 +244,8 @@ if (A.noPS)
   })
 d.functional = {
   visualEvents: A.front.events[1] > 0,
-  visualRelay: A.front.late.PS058 > 0,
-  distal: A.front.late.DNp47 > 0,
+  visualRelay: A.front.events[1] > 0 && A.front.late.PS058 > 0,
+  distal: A.front.events[1] > 0 && A.front.late.DNp47 > 0,
 }
 if (A.fixed)
   Object.assign(d.functional, {
@@ -218,9 +254,25 @@ if (A.fixed)
   })
 if (A.noPS)
   Object.assign(d.functional, {
-    mediated: A.front.late.DNp47 > A.noVisualRelay.late.DNp47,
+    mediated: A.front.events[1] > 0 && A.front.late.DNp47 > A.noVisualRelay.late.DNp47,
     body: A.noCore.body !== A.front.body,
   })
+if (A.noAdded) {
+  d.interventions = Object.fromEntries(
+    ['noCore', 'noExtra', 'noInhibitory', 'noExcitatory', 'noAdded', 'noLPLC4', 'noVisualRelay'].map((k) => [
+      k,
+      {
+        deltaReach: A.front.excursion - A[k].excursion,
+        deltaT1: A.front.late.T1extension - A[k].late.T1extension,
+        deltaDNp47: A.front.late.DNp47 - A[k].late.DNp47,
+        bodyChanged: A.front.body !== A[k].body,
+        legsChanged: A.front.legs !== A[k].legs,
+      },
+    ]),
+  )
+  d.functional.relayReach = A.front.excursion > A.noVisualRelay.excursion
+  d.functional.addedReach = A.front.excursion > A.noAdded.excursion
+}
 d.complete = true
 d.integrity = Object.values(d.checks).every(Boolean)
 d.allPassed = d.integrity && Object.values(d.functional).every(Boolean)
