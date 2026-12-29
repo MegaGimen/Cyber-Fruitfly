@@ -1,3 +1,4 @@
+import { newShaftBank, sampleShafts } from './shaft_touch.mjs'
 import {registerMouthTouch, mouthCurrent, touchPotential} from './mouth_touch.mjs'
 import { coupleLips } from './ppk_transfer.mjs'
 import { labellarState, registerLabellar, bristleInput, useSharedLobes } from './labellar.mjs'
@@ -577,6 +578,7 @@ export class UnifiedLocalCircuit {
     coupleLips(this.gustation)
     this.oralReturns = newReturnSignals(this.g.n)
     this.lobes = labellarState()
+    this.shafts = newShaftBank()
     this.mouthContact = new Float64Array(this.g.n)
     this.restraintInput = new Float64Array(this.g.n)
     this.restraintSensory = new Float64Array(this.g.n)
@@ -1562,7 +1564,9 @@ export class UnifiedLocalCircuit {
         s.humidity[i] = wet
       }
     }
-    return this.step(s, a.h, a, { ...w.cut, ...cut }, 0.01)
+    const afferentCut={ ...w.cut, ...cut }
+    sampleShafts(w,a,s.oral,afferentCut)
+    return this.step(s, a.h, a, afferentCut, 0.01)
   }
 }
 
