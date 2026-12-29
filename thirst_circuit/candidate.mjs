@@ -1,3 +1,4 @@
+import {registerContactLoad,contactDrive} from './contact_load.mjs'
 import { newShaftBank, sampleShafts } from './shaft_touch.mjs'
 import {registerMouthTouch, mouthCurrent, touchPotential} from './mouth_touch.mjs'
 import { coupleLips } from './ppk_transfer.mjs'
@@ -346,6 +347,7 @@ registerLabellar(UNIFIED_G)
 registerMouthTouch(UNIFIED_G)
 registerShunts(UNIFIED_G)
 registerRecipients(UNIFIED_G)
+registerContactLoad(UNIFIED_G)
 validateSulfakinin(UNIFIED_G)
 
 // --- Exact 1-to-1 (bodyId, idx) maps for compass.json (62 shared cells) & sleep.json (71 shared cells) ---
@@ -1300,10 +1302,15 @@ export class UnifiedLocalCircuit {
           }
         }
         const current = cur+(nav?.[i]??0)+(this.displayCurrent?.[i]??0)
-        let central = recipientDrive(this,stateArr,i,current,denom,useFastCSR,cut)
-        if (g.extensionRows[i]) central = extensionInput(g,i,stateArr,central,cut)
-        if(g.motifRows?.[i])central=fromMotif(g,i,stateArr,central,cut)
-        if(this.mouthContact[i])central=touchPotential(g,i,central,this.mouthContact[i])
+        let central
+        if (g.touchLoads[i] && !cut.splitContacts) {
+          central = contactDrive(this,stateArr,i,current,denom,useFastCSR,cut)
+        } else {
+          central = recipientDrive(this,stateArr,i,current,denom,useFastCSR,cut)
+          if (g.extensionRows[i]) central = extensionInput(g,i,stateArr,central,cut)
+          if (g.motifRows?.[i]) central = fromMotif(g,i,stateArr,central,cut)
+          if (this.mouthContact[i]) central=touchPotential(g,i,central,this.mouthContact[i])
+        }
         const synDrive = central + (this.launchDrive?.[i]??0) + (this.aspDrive?.[i]??0) + this.oralReturns.touch[i]
 
         // Converging real MaleCNS thermal drive (TRN -> PN -> bridge -> DNa02)
