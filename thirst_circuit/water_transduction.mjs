@@ -1,3 +1,4 @@
+import {afterRecording,mode} from './water_tail.mjs'
 // Water drive, in units of 100 spikes/s like the leg receptors. The time
 // course is from L-type labellar recordings. The leg trace remains an
 // explicitly removable proxy, not an identified projection to a lip cell.
@@ -40,11 +41,18 @@ function terminal(q,j,input,dt,cut){
     // Immediate recovery is the old dew preparation's contact convention.
     // The alternative tests the existing sweet receptor recovery scale.
     age[j]=cut.wetSlowRecovery?age[j]*exp(-dt*Math.log(20)/120):0
+    if(q.wetTotalMs)q.wetTotalMs[j]=cut.wetSlowRecovery?q.wetTotalMs[j]*exp(-dt*Math.log(20)/120):0
     q.waterTerminals[j]=0
     return 0
   }
   const width=dt*1000*(cut.wetClock?1:input)
-  const rate=input*waterProfile(age[j]+width/2,cut)
+  // Keep the original capped sampling clock and all ten measured bins.
+  // A separate, serializable counter holds uninterrupted equivalent
+  // exposure. Disconnections and the short reference remain reversible.
+  const center=(q.wetTotalMs?.[j]??age[j])+width/2
+  const key=q.wetTotalMs&&center>fullDuration?mode(cut):'hold'
+  const rate=input*(key==='hold'?waterProfile(age[j]+width/2,cut):afterRecording(center,key))
+  if(q.wetTotalMs)q.wetTotalMs[j]+=width
   age[j]=min(fullDuration,age[j]+width)
   q.waterTerminals[j]=rate
   return rate

@@ -1,3 +1,4 @@
+import {enableTail} from './water_tail.mjs'
 import { windCore } from './wind_collaterals.mjs'
 import {cropState,senseCrop,ipcInflation,oldStretch} from './crop_pressure.mjs'
 import {airReadout} from './air_readout.mjs'
@@ -559,6 +560,7 @@ export class UnifiedLocalCircuit {
     this.adaptHum = [NaN, NaN]      // fast peripheral receptor adaptation (tau = 4 s)
     this.adaptHumSlow = [NaN, NaN]  // slow AL/VP5 glomerular habituation (tau = 25 s)
     this.gustation = tasteState()
+    enableTail(this.gustation)
     this.oralReturns = newReturnSignals(this.g.n)
     this.restraintInput = new Float64Array(this.g.n)
     this.restraintSensory = new Float64Array(this.g.n)
