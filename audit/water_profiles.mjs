@@ -19,6 +19,9 @@ const conditions={
   dose:{measured:{},raw:{waterRaw:true},relative:{waterRelative:true},
     static:{waterConstant:true},prior:{legacyWaterDrive:true},
     releaseOff:{ppk28:true},noPump:{MN11:true},restore:{}},
+  osmotic:{pool:{},sated:{},noState:{noPpkState:true},dryRecord:{ppkDesiccation:true},
+    prior:{legacyWaterDrive:true},noProbe:{waterFootProxy:true},noLips:{labellar:true},
+    noClavicle:{GNG228:true},noUsnea:{GNG175:true},restore:{}},
   challenge:{pool:{},sated:{},small:{},sugar:{},noProbe:{waterFootProxy:true},noLips:{labellar:true},
     noPPK:{ppk28:true},noLB3a:{LB3a:true},noRoundup:{GNG108:true},noMN9:{MN9:true},
     noMN11:{MN11:true},noMN12:{MN12:true},restore:{}},
@@ -56,7 +59,7 @@ function trial(arm,mask){
    const now=y.waterNL+y.foodNL
    const signals={ms:w.ms,waterNL:y.waterNL,foodNL:y.foodNL,drawNL:total,oralNL:q.volume*150,
      cropNL:q.crop*150,bodyWater:a.thermal.water,energy:a.e,overflow:a.thermal.fluid.overflow,
-     wet,lip,lipTouch:max(...f.lipTouch),occupancy:max(...t.water),afferent:max(...(t.waterRelease??t.water)),
+     wet,lip,osmoShift:t.internalShift??0,ppkGain:t.ppkGain??1,lipTouch:max(...f.lipTouch),occupancy:max(...t.water),afferent:max(...(t.waterRelease??t.water)),
      foot:max(...(t.waterTerminals??[0]).slice(0,2)),labellar:max(...(t.waterTerminals??[0,0,0,0]).slice(2)),
      LB3a:read('LB3a'),GNG175:read('GNG175'),GNG228:read('GNG228'),GNG108:read('GNG108'),
      DNge173:read('DNge173'),BiT:read('PRW004'),ISN:read('ISN'),MN9:c.mn9,MN4:c.mn4,

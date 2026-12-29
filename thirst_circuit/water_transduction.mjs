@@ -1,6 +1,8 @@
 // Water drive, in units of 100 spikes/s like the leg receptors. The time
 // course is from L-type labellar recordings. The leg trace remains an
 // explicitly removable proxy, not an identified projection to a lip cell.
+import measurements from './water_state.json' with {type:'json'}
+import {osmo} from '../endocrine/hydration.mjs'
 import bins from '../dew/bins.json' with {type:'json'}
 const {max,min,exp}=Math
 const ms=bins.binMs, last=bins.corrected.length-1
@@ -14,8 +16,22 @@ export function waterProfile(ageMs,cut={}){
   if(cut.waterRelative)return bins.corrected[j]/bins.corrected[0]
   return bins.corrected[j]/100
 }
+// Shiu, Sterne et al. measured calcium in Ppk28 terminals in a normal
+// vs high-osmolarity bath. The gain is a transfer hypothesis, not a
+// firing-rate measurement or a command to the pharyngeal pump.
+const range=measurements.bathApproxMOsm[1]-measurements.bathApproxMOsm[0]
+const relative=measurements.high/measurements.regular
+export function ppkOutputGain(delta,cut={}){
+  if(cut.noPpkState||cut.legacyWaterDrive)return 1
+  const ratio=cut.ppkDesiccation?measurements.dryControlRatio:relative
+  return 1+(ratio-1)*max(0,min(1,delta/range))
+}
+export function senseOsmolality(q,thermal,cut) {
+  q.internalShift=thermal?.fluid && Number.isFinite(thermal.water)?osmo(thermal):0
+  q.ppkGain=ppkOutputGain(q.internalShift,cut)
+}
 export function waterSlots(){
-  return {waterExposure:new Float64Array(4),waterTerminals:new Float64Array(4),
+  return {internalShift:0,ppkGain:1,waterExposure:new Float64Array(4),waterTerminals:new Float64Array(4),
     waterRelease:new Float64Array(2)}
 }
 function terminal(q,j,input,dt,cut){
@@ -40,5 +56,5 @@ export function transduceWater(q,i,probe,lip,gate,dt,cut){
   // Occupancy and presynaptic release are separate observations. Simultaneous
   // unresolved foot and lip inputs must not double-count the same terminal.
   q.water[i]=max(lip,cut.legacyWaterDrive ? 0.9*probe : probe)*gate
-  q.waterRelease[i]=cut.legacyWaterDrive?q.water[i]:max(labellar,foot)*gate
+  q.waterRelease[i]=cut.legacyWaterDrive?q.water[i]:max(labellar,foot)*gate*q.ppkGain
 }

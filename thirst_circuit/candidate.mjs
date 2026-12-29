@@ -41,6 +41,7 @@ import { Observation as BaseObservation } from '../meniscus/record.mjs'
 import { prepare as prepareScene } from '../integrated/room_catalog.mjs'
 import { assimilate } from '../endocrine/reserves.mjs'
 import { internalState } from '../endocrine/hydration.mjs'
+import { senseOsmolality } from './water_transduction.mjs'
 import { projectCompass } from '../motor/compass.mjs'
 import { mean, clip, positive } from '../motor/connect.mjs'
 
@@ -912,6 +913,7 @@ export class UnifiedLocalCircuit {
     // 3. Oral gustatory inputs (zero duplicate water injection anywhere downstream!)
     const tyramine = clip(h?.tyramine ?? 0)
     const dopamine = cut.DopEcR ? 0 : clip(s.dopamineGain ?? akh * (1 - tyramine))
+    senseOsmolality(this.gustation, a?.thermal, cut)
     const labellarGain = transduce(this.gustation, s, cut, gatePhys, dt, dopamine, insulin, cut.legacyDsk ? undefined : h?.dsk)
     for (let j=0; j<bluebellContacts.length; j++) {
       const [slot] = bluebellContacts[j]
