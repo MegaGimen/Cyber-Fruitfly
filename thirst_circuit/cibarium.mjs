@@ -2,6 +2,7 @@
 // swept volume follows from valve/pressure dynamics and may be smaller.
 // The neural and muscle solver is shared with the frozen legacy preparation.
 // The two fitted quantities come only from an independent capillary assay.
+import {hydraulicLimit} from './crop_pressure.mjs'
 import fit from './cibarium.json' with { type: 'json' }
 import { ingest, oralSenses } from '../endocrine/feeding.mjs'
 import { mealNL } from '../endocrine/hydration.mjs'
@@ -51,6 +52,9 @@ export function attachCavity(w,a) {
   const q=a.digest
   q.cavity??={chamberNL,conductance,inletViscosity:waterRef,outletViscosity:waterRef,
     temperature:fit.temperature,peakNL:0,totalTransferredNL:0}
+  q.cavity.storageNL??=hydraulicLimit(w.cut)
+  q.cavity.limitedSteps??=0
+  q.cavity.unavailableNL??=0
   const probe=a.brain?.feeding?.aqueous
   if(probe){
     if(probe.digest!==q)throw Error('Pharyngeal and oral reservoirs differ')
@@ -91,8 +95,15 @@ function empty(a,q,u,scale) {
 function fill(q,f,u,capacity,scale){
   const opening=clip(1.4*(u.hinge||0)*((u.labL||0)+(u.labR||0))*.5)
   const suction=positive((u.suction||0)-.035), inlet=positive((u.pharynx||0)-.035)
-  const amount=max(0,min(f.amount,capacity-q.volume,374/mealNL-q.crop-q.volume,
-    delta*1.25*scale*opening*suction*inlet))
+  const demand=max(0,min(f.amount,capacity-q.volume,delta*1.25*scale*opening*suction*inlet))
+  const remaining=q.cavity.storageNL/mealNL-q.crop-q.volume
+  const amount=max(0,min(demand,remaining))
+  if(amount<demand){
+    q.cavity.limitedSteps++
+    // Unsatisfied instantaneous flow at 0.5 ms resolution. This is not
+    // swallowed fluid and is never debited to a dish or a body account.
+    q.cavity.unavailableNL+=(demand-amount)*mealNL
+  }
   f.amount-=amount
   q.volume+=amount
   q.waterNL+=amount*mealNL*(f.waterFraction??1)

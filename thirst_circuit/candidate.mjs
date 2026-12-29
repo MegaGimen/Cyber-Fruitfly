@@ -1,4 +1,5 @@
 import { windCore } from './wind_collaterals.mjs'
+import {cropState,senseCrop,ipcInflation,oldStretch} from './crop_pressure.mjs'
 import {airReadout} from './air_readout.mjs'
 import {lplcDots} from './lplc4.mjs'
 import { attachCavity, pumpLiquid } from './cibarium.mjs'
@@ -539,6 +540,7 @@ function meanIdx(arr, idxs) {
 export class UnifiedLocalCircuit {
   constructor() {
     this.g = UNIFIED_G
+    this.cropSensor=cropState(this.g)
     this.v = new Float64Array(this.g.n)
     this.next = new Float64Array(this.g.n)
     this.vMean = new Float64Array(this.g.n)
@@ -769,7 +771,9 @@ export class UnifiedLocalCircuit {
       v[i] = vMean[i] = relax(v[i], clip(u), 0.11)
     }
 
-    // 3. IPC (16 cells): receives excitatory PRW075 + inhibitory PRW004/BiT edges
+    // 3. One volume sample, placed in the existing IPC membranes.
+    senseCrop(this.cropSensor,a,cut)
+    // 16 cells receive PRW075 and inhibitory PRW004/BiT input.
     for (let k = 0; k < this.endoIpcLocal.length; k++) {
       const i = this.endoIpcLocal[k]
       if (cut.IPC || cutBodySet?.has(nodes[i].bodyId)) {
@@ -783,7 +787,7 @@ export class UnifiedLocalCircuit {
         if (st === 'PRW075') current += edgeW[p] * v[sNode]
         else if (st === 'PRW004') current += edgeW[p] * v[sNode] * 0.68
       }
-      const gated = clip(current / 134 + 0.15 * endo.glucose)
+      const gated = ipcInflation(this.cropSensor,k,clip(current / 134 + 0.15 * endo.glucose))
       v[i] = vMean[i] = relax(v[i], gated, 0.16)
     }
 
@@ -910,14 +914,13 @@ export class UnifiedLocalCircuit {
     const akh = cut.AKHR ? 0 : clip(h?.akh ?? 0)
     const insulin = cut.InR ? 0 : clip(h?.insulin ?? 0)
     const isnTarget = cut.ISN ? 0 : clip(0.1 + 0.9 * akh - 0.85 * thirsty)
-    const stretch = s.native && !cut.Piezo ? 1 / (1 + exp(-(((s.crop ?? 0) * 150) / 374 - 0.36) * 18)) : 0
-    const gatePhys = 1 - stretch
+    const legacyTaste = 1 - oldStretch(s,cut)
 
     // 3. Oral gustatory inputs (zero duplicate water injection anywhere downstream!)
     const tyramine = clip(h?.tyramine ?? 0)
     const dopamine = cut.DopEcR ? 0 : clip(s.dopamineGain ?? akh * (1 - tyramine))
     senseOsmolality(this.gustation, a?.thermal, cut)
-    const labellarGain = transduce(this.gustation, s, cut, gatePhys, dt, dopamine, insulin, cut.legacyDsk ? undefined : h?.dsk)
+    const labellarGain = transduce(this.gustation, s, cut, legacyTaste, dt, dopamine, insulin, cut.legacyDsk ? undefined : h?.dsk)
     for (let j=0; j<bluebellContacts.length; j++) {
       const [slot] = bluebellContacts[j]
       this.blueContact[j] = cut.touchIN ? 0 : (a?.brain?.legs?.touchCurrent?.[slot] ?? 0)

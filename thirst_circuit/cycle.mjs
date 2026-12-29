@@ -1,6 +1,7 @@
 // Adult sensorimotor tick for CandidateRoom. The earlier Brain.update
 // remains available to archived experiments only. Input origin, bilateral
 // signs and the old pulse clocks are retained. No action label is read.
+import {oldStretch} from './crop_pressure.mjs'
 import { preparePosture } from './leg_posture.mjs'
 import { flightInputs } from './flight_inputs.mjs'
 import { settleTouch } from './recruitment.mjs'
@@ -58,7 +59,7 @@ function chemistry(a, s, h, cut = {}, seconds = dt) {
     0.064,
     seconds,
   )
-  const stretch = s.native && !cut.Piezo ? firing((s.crop * 150) / 374, 0.36, 18) : 0
+  const stretch=oldStretch(s,cut)
   b.hunger = mix(
     b.hunger,
     firing(-0.96 * stretch + 0.9 * b.akhr + 0.8 * b.tyrR - 0.48 * b.ast, 0.57, 8),
