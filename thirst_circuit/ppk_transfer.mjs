@@ -3,6 +3,7 @@
 // Do not turn the recording's calcium tail into continued neural input.
 import parameter from './ppk_transfer.json' with { type: 'json' }
 import bins from '../dew/bins.json' with { type: 'json' }
+const firstMaximum = Math.max(...bins.corrected) / 100
 const dose = bins.corrected.reduce((s, x) => s + x, 0)
 function fit(halfFrequencyHz) {
   if (!(halfFrequencyHz > 0 && Number.isFinite(halfFrequencyHz))) throw Error('Invalid Ppk28 half-frequency')
@@ -14,7 +15,10 @@ const regular = fit(parameter.halfFrequencyHz)
 const boundary = fit(parameter.edgeHz)
 export function terminalFit(rate, cut) {
   const t = cut.terminalBoundary ? boundary : regular
-  return (t.gain * rate) / (rate + t.half)
+  // An alternate amplitude constraint independent of behavior. The
+  // strongest measured receptor bin is preserved. This changes dose.
+  const scale = cut.onsetPpk ? t.half + firstMaximum : t.gain
+  return (scale * rate) / (rate + t.half)
 }
 export function coupleLips(q) {
   q.labellarOutput = new Float64Array(2)
@@ -26,7 +30,7 @@ export function nerveCurrent(q, side, raw, occupancy, cut) {
   if (!output) return raw
   let value = raw
   // Retained sensitivity arm. The 200 ms PER contrast failed at equal dose.
-  const optical = cut.ppkOptical || cut.terminalBoundary || cut.sparsePpk
+  const optical = cut.onsetPpk || cut.ppkOptical || cut.terminalBoundary || cut.sparsePpk
   if (
     optical &&
     raw > 0 &&
