@@ -1,5 +1,6 @@
 // One live membrane per leg MN. Keep the original leg kinetics and the
 // two five-millisecond updates, summing currents before the nonlinearity.
+import { articulate, bindPosture, unbindPosture } from './leg_posture.mjs'
 import { rotatorInput } from './takeoff.mjs'
 import front from '../motor/grooming.json' with { type: 'json' }
 import back from '../motor/thoracic-groom.json' with { type: 'json' }
@@ -45,12 +46,14 @@ function motor(a, cut) {
   const { pre, pIn, mn, mIn, r, alt, sense, rate } = this
   const z = a.reproductive.engagement?.terminal
   const clean = a.clean
+  const joint = a.thirstCandidate.legPosture
   const block = cut.bodyIds ? (cut.bodyIds instanceof Set ? cut.bodyIds : new Set(cut.bodyIds)) : null
   P['cpg>pre'](r, pIn.fill(0))
   P['rhythmIN>pre'](this.aux, pIn)
   P['rhythmDN>pre'](alt, pIn)
   P['legCS>pre'](sense, pIn, 0.5)
   for (let j = 0; j < pre.length; j++) {
+    if (!joint.legacy) pIn[j] += joint.landPre[j]
     const x = (pIn[j] * gain.pre[j]) / 130 - 1
     pre[j] += 0.42 * ((x > 0 && !cut.legPremotor ? 35 * tanh(x / 35) : 0) - pre[j])
   }
@@ -59,7 +62,9 @@ function motor(a, cut) {
   P['rhythmIN>legMN'](this.aux, mIn)
   P['rhythmDN>legMN'](alt, mIn)
   P['legCS>legMN'](sense, mIn, 0.75)
-  rotatorInput(a, cut, mIn)
+  if (!joint.legacy)
+    for (let i = 0; i < mn.length; i++) mIn[i] += joint.landDirect[i] + joint.postureDirect[i]
+  rotatorInput(a, cut, mIn, joint.legacy || cut.oldRotatorUnit ? 1 : joint.reference)
   rate.fill(0)
   if (z) z.forceSum.fill(0)
   for (let i = 0; i < mn.length; i++) {
@@ -84,6 +89,7 @@ function motor(a, cut) {
       if (z && q >= 0) z.forceSum[k] += allocatedRate(mn[i], reach, denom)
     }
   }
+  articulate(this, joint, normalization)
   if (z)
     for (let j = 0; j < 2; j++) {
       const torque = tanh(z.forceSum[j] / t1Counts[j] / 15)
@@ -104,7 +110,12 @@ export function readSweep(clean) {
   force(n, pMN, n.efferent, 4)
   clean.drive = max(g.strength, ...n.efferent)
 }
+export function unbindSegmental(a) {
+  unbindPosture(a)
+  delete a.brain.legs.motor
+}
 export function bindSegmental(a) {
+  bindPosture(a)
   a.brain.legs.motor = motor.bind(a.brain.legs, a)
   const z = a.reproductive.engagement?.terminal
   if (z) z.forceSum ??= new Float64Array(2)

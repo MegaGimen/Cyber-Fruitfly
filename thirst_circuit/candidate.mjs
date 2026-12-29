@@ -23,7 +23,7 @@ import {updateDisplay,displayReadout}from './display.mjs'
 // motor/water.mjs, motor/periphery.mjs, or habitat/sense.mjs.
 import { bindEngagement, unbindEngagement } from './engagement.mjs'
 import { oralReadout, tasteState, transduce, tasteCurrents, shaftForce, bluebellContacts } from './gustation.mjs'
-import { bindSegmental } from './segmental.mjs'
+import { bindSegmental,unbindSegmental } from './segmental.mjs'
 import { bindStance, unbindStance, supportFeedback } from './stance.mjs'
 import { bindLaunch,launchStep,syncTouch,steerIds,flightReadout,flightDots } from './recruitment.mjs'
 import { attachCourt, detachCourt, updateCourt, reportCourt, courtReadout, courtDots } from './social.mjs'
@@ -1949,7 +1949,7 @@ export function detachCandidateHooks(w) {
     unbindCycle(a)
     unbindDirection(a)
     unbindStride(a)
-    delete a.brain.legs.motor
+    unbindSegmental(a)
     unbindStance(a)
     detachCourt(a)
     if (a.endocrine && Object.hasOwn(a.endocrine, 'secrete')) delete a.endocrine.secrete

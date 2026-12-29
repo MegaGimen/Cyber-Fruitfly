@@ -1,6 +1,7 @@
 // Adult sensorimotor tick for CandidateRoom. The earlier Brain.update
 // remains available to archived experiments only. Input origin, bilateral
 // signs and the old pulse clocks are retained. No action label is read.
+import { preparePosture } from './leg_posture.mjs'
 import { flightInputs } from './flight_inputs.mjs'
 import { settleTouch } from './recruitment.mjs'
 import net from '../ecology/circuits.json' with { type: 'json' }
@@ -138,8 +139,7 @@ function adult(a, s, h, cut = {}) {
   b.flight = mean(b.wings.drive)
   b.power = mean(b.wings.power.rate)
   l.touchDrive(s, cut)
-  l.postureDrive(b.wings.long, cut)
-  l.landingDrive(b.wings.land)
+  preparePosture(a,cut)
   l.update(0, 0, 0, s.pads ?? clip(s.foot + mean(l.extension) * 0.2), cut)
   b.phase = l.phase[0]
   b.activity = l.activity

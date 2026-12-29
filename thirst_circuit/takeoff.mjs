@@ -115,7 +115,7 @@ export function collectRaise(a, f, buf, cut, gain, ids) {
 }
 // Mid-leg rotators receive spike-rate currents in the same units as
 // pre>legMN. Both 5 ms steps read the same completed 10 ms interval.
-export function rotatorInput(a, cut, current) {
+export function rotatorInput(a, cut, current, scale=1) {
   if (cut.twoJumpPools || cut.jumpRotators) return
   const q = a.thirstCandidate.wingPower?.takeoff
   if (!q) return
@@ -125,5 +125,5 @@ export function rotatorInput(a, cut, current) {
   q.rotator.fill(0)
   if (!cut.upperRotators) P['upper>rotator'](q.atLeg, q.rotator)
   if (!cut.gfcRotators) P['gfc>rotator'](a.brain.wings.gfc, q.rotator)
-  for (let j = 0; j < rotator.length; j++) current[rotator[j]] += q.rotator[j]
+  for (let j = 0; j < rotator.length; j++) current[rotator[j]] += q.rotator[j]*scale
 }
