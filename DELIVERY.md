@@ -1,3 +1,34 @@
+# 15AQ–AS · 观察室和自主生活分阶段记录
+
+打开[生活场景](https://megagimen.github.io/Cyber-Fruitfly/local.html?scene=life&v=66564da)点启动，可在 1.66 秒附近看首次吞水，35.1–51.92 秒看摄取糖液及收喙，约 150.6 秒再次喝水，168.55 秒再次吃糖液。可暂停、放大、左右逐帧。本机 [8867](http://127.0.0.1:8867/local.html?scene=life&v=66564da)与 GitHub Pages 都实取过相同入口。发布提交 99eb716，控制器 66564da，SHA-256 为 `eb5cd3d20704f98204c9faa5e6c07314c9c4c33d5d31eef0fd3fdb7d84c0f916`。核对了[打包程序](results/audit/phase15ap_worker.json)、[浏览器](results/audit/phase15ap_browser.json)、[生活三分钟](results/audit/phase15ap_packed-exact-life-18000.json)、[小水滴](results/audit/phase15ap_packed-exact-dropSip-450.json)及[糖滴](results/audit/phase15ap_packed-exact-dropHalf-450.json)。纯水组没有摄取营养，recovered 为假，原始程序与页面依然一致。后续 AQ、AR、AS 各版本单独标明。
+
+[旧版成蝇终点](results/audit/survival-phase15/normal-48/)和[早期谱系子代首次进食](results/audit/survival-phase15/f1-70800/)分开交付。二者都保留可恢复的数据。旧版 524c0f7 在亲代未受精的条件下已完成交配、转精、产卵，移入育幼场景后由同一枚卵羽化的子代完成取食。运行 `node audit/historical_lineage.mjs` 可核对原始卵、羽化、进食前存档及 15 份续跑记录。当前局部回路尚未重现整条谱系。[AS](results/audit/phase15as_osmotic.json)三秒的饮水差异尚不能算长期稳态。直接干预和误差见 [essay.md](essay.md) 与 [WATER_RECEPTOR.md](audit/WATER_RECEPTOR.md)。
+
+在仓库目录运行，输出使用新路径。P 下的工作树来自相应提交，缺失的工作树可用 `bash "$P/small.sh" 版本号` 按需重建。
+
+```bash
+P=/home/research/NNN/phase15
+export CYBER_CNS_MMAP=1 MALLOC_ARENA_MAX=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+D="$P/frozen-66564da"
+node --import "$D/tools/retina/preload.mjs" --expose-gc audit/water_reentry.mjs "$D" results/audit/survival-phase15/ap-72s 149 160 /tmp/ap-return.json
+node --import "$D/tools/retina/preload.mjs" --expose-gc audit/living_parity.mjs raw --root "$D" --scene life --steps 18000 --out /tmp/ap-base.json
+git show 99eb716:docs/local.html >/tmp/ap.html
+node --expose-gc audit/living_parity.mjs packed --root "$D" --scene life --steps 18000 --ref /tmp/ap-base.json --html /tmp/ap.html --out /tmp/ap-page.json
+D="$P/frozen-74a2f8d"
+node --expose-gc audit/interval_response.mjs "$D" /tmp/aq-interval.json
+(cd "$D" && node --import ./tools/retina/preload.mjs --import ./tools/cord/preload.mjs --expose-gc audit/paired_sound.mjs --ticks 300 --out /tmp/aq-play.json)
+export CYBER_DEW="$P/papers/water"
+python tools/dew_phasic.py --check
+python tools/dew_taste.py --check
+python tools/dew_report.py --check
+python tools/measure_ppk_osmolality.py --check
+D="$P/frozen-6d1426c"
+node --import "$D/tools/retina/preload.mjs" --expose-gc audit/water_profiles.mjs "$D" /tmp/as-osmotic.json osmotic 300
+node --import "$D/tools/retina/preload.mjs" --expose-gc audit/water_profiles.mjs "$D" /tmp/as-challenge.json challenge 1000
+```
+
+AQ 配对因没有达到同步接合而返回非零。AS 的相对渗透信号实验不改原始失败。旧 F1 使用 `audit/offspring_resume.mjs --root "$P/frozen-524c0f7" --lineage results/audit/phase14_reproduction_lineage.json --artifacts results/audit/survival-phase15/f1-origin --out-dir /tmp/f1-independent-replay --hours 24 --until-recovery`，从原有谱系文件载入，使用与上面相同的 Node 参数和视觉加速模块。
+
 # 15AP–AQ · 真实接触的用餐中断和返回
 
 66564da 从初始位置自由移动，在糖液还有余量时停止并返回。[同体重放](results/audit/phase15ap_taste-long-36-72.json)与[仅恢复旧足部测量窗](results/audit/phase15ap_taste-shortFoot-36-72.json)显示第 72 秒累计食物分别为 99.59 和 192.22 nL。实际单一的足部传入能影响伸喙、接触与摄入。旧版跨支路误差及饮水反例见 [ACCEPTANCE.md](ACCEPTANCE.md)。该实验不表明现有果蝇已经完成自主生存。公开入口仍按下一节。

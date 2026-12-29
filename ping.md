@@ -1,3 +1,11 @@
+# 15AQ–AS · 分段子代自己进食，旧版活过两天，公开预览能观察停餐和返回
+
+1. **神经自主性部分通过。** AP 水饱时仍会从水池饮入约 50 nL，撤前足代理为零，撤去唇部感觉仍有 46.79 nL。[AR](results/audit/phase15ar_challenge.json)用原始水感时程的扣底频率后，缺水试验反而没有喝到。修复了 Shiu 数据里一个跨列分组错误，[AS](results/audit/phase15as_osmotic.json)用独立测得的钙响应比例调整末梢释放。相同池水三秒，缺水 20.98 nL、满水 5.07 nL。若撤去该作用则缺水零摄入。高渗处理不等于真实干燥，足部神经身份仍是缺口。
+2. **生活未通过。** 旧 524c0f7 [48 小时](results/audit/survival-phase15/normal-48/run_48h.json)终点存活，体水 0.5248，能量 0.4763，摄食 298.434 nL，纯水 0，飞行计数 590。旧版有恢复误差，且未取得最终同版的长程对照。[AP 15 分钟](results/audit/survival-phase15/ap-900s/run_0.25h.json)六段纯水与六段摄食，体液溢出约 655 nL，尚未解决。AS [第 360 秒](results/audit/survival-phase15/as-360s/run_0.1h.json)纯水 149.44 nL，摄食 198.60 nL，溢出约 107.68 nL。
+3. **谱系部分通过。** [分段雄性 F1](results/audit/survival-phase15/f1-70800/record.json)在 70336.34 秒龄首次进食，70356.36 秒龄已满足原先的恢复判据。70800 秒龄能量 0.5703，体水 0.8835。[亲代与卵的核验](results/audit/phase15_f1_linkage.json)表明，早期 524c0f7 的未受精亲代确实完成了交配和转精，实验将它们产下的这枚卵移至单独的育幼场景。旧版的行为选择仍有人工近似。AQ [未受精双亲相遇三分钟](results/audit/phase15aq_long180.json)有 10 次 aSP22 放电，未接合。触觉残留的累计时间不是两身体真实接触的持续时间。
+4. **观察室部分通过。** [线上](https://megagimen.github.io/Cyber-Fruitfly/local.html?scene=life&v=66564da)与[本机](http://127.0.0.1:8867/local.html?scene=life&v=66564da)为 66564da。60 场景、79 帧检查、6 场景真实浏览器、生活 18000 步、两种液滴各 450 步均通过。原首页保留。AQ–AS 为实验分支，尚未替换该预览。
+5. **复现部分通过。** [AQ 单测](results/audit/phase15aq_unit.txt) 56 项通过，[恢复](results/audit/phase15aq_resume.json)相同。听觉的作用确实传到身体，等脉冲数的早期 B1 偏好仍错误。AR 两项失败完整保留。AS [61 项单测](results/audit/phase15as_unit.txt)和[接触恢复](results/audit/phase15as_resume.json)通过。阶段之间未拼接，仍缺最终冻结版本、新样本与全闭环验收。
+
 # 15AP–AQ · 在糖液还有余量时停止，过一段时间再取食
 
 1. **神经自主性部分通过。** [实测时间窗](thirst_circuit/sustained_taste.json)延长后，AP 在未耗尽糖液时收回口器。[同一第 36 秒存档](results/audit/survival-phase15/ap-36s/)只把足部感受器换回七秒曲线，到第 72 秒仍在饮用。前足上行甜味输入是这一餐的重要来源。该时间窗来自唇部，向前足的外推仍待直接数据。AQ 加入雌性 BANC 的 424 对投射，正在检验声音与状态汇聚。

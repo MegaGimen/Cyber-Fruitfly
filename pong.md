@@ -1,3 +1,12 @@
+# 15AS 接手点 · 上海时间 2026-12-29 约 08 时 23 分
+
+阅读 ping.md 顶部和后文“1.0 的五项验收终点”继续。用户已让原验收方亲自落实。只做有文献及解剖约束的局部神经回路，允许生理和身体模型。禁止重建全脑、训练控制器、写策略或按种子调行为。保护用户自己的 observation_check、senses、optic-preview、swap 及其余无关文件。工作路径 /home/research/NNN/Cyber-Fruitfly，P=/home/research/NNN/phase15。按明确路径提交，分开冻结、结果和文档，推送 origin/main。
+
+- 先检查 git status、tmux ls、free -m、df -h .、P/test15as/status、normal.log、challenge.log、history.log、P/logs/noWater.log、P/test15p/normal.log。旧 524c0f7 48h 和分段 F1 实际恢复已结束并归档，见 ping，不能算最终 1.0。旧 noFood、T、V 也已归档。按 P/work/save_audit.py 和 packMilestones.py 收齐 AS 72、180、360、540、601、900 秒可取得的里程点，注意滚动存档。两核机内存小，避免并行多个高峰试验。不得改正在使用的冻结源码。已推送的试验树可按需用 bash "$P/small.sh" 提交号恢复。
+- AS 6d1426c。主线追查实际补水恢复、过量摄入与身体反馈。AP 水满仍喝、AR 没喝，均保留。AS 三秒饮水出现缺水与满水差异，先看原有同体 15 分钟，继续同版本中长期、缺水缺食对照、飞行与复飞、障碍和同伴等验收。已确认测量表改组，禁止将高渗人工处理等同普通干燥。未证实前足水感器与标本的同一性，不能将 LB3a 代理称为已还原。P/work/wetProfiles、reentry、tasteReplay 可用。P/work/nextRelease.sh as at 可建下一干净试验树。旧 perf 画像 P/work/perf/AQ-stats.log。需要在同一物理时间步和神经模型下加速 CPU 模拟，先证实有效而且与基准结果一致。
+- AQ 74a2f8d 的听觉回返、真实配对和 20 脉冲已测。下一步检查 B1 候选的局部 GABA 输入、视觉追随和前足 / 生殖器的真实接触。P/work/earExposure 用于独立测试。P/papers/PMC9825394.xml 和 ear23 子目录为 Ohashi 等的原表。不得把论文的间隔曲线当作控制公式。audit/court_integration.mjs 里的 contactMS 读取 s.touch，极小的衰减尾迹也会计数，保留原数据并另查几何接触。看 P/work/anatomy 下的雌性 BANC 查询。不可把 EFFabg95f 当成 VPO 的肌肉神经元。AQ 真正配对未通过。
+- AP 66564da 在 99eb716 发布，docs/local.html 与 8867/local.html 同内容。浏览器和 Worker 的散列及结果均已归档。打包入口 P/test15ap/{package,parity}.sh，浏览器 P/ui/checkDirect.sh ap 18744 与 P/work/checkAP.py。需要足够内存再开浏览器。上线必须核对实际文件，保留首页与用户另行开发的文件。
+
 # 15AQ 接手点 · 上海时间 2026-12-29 约 02 时 58 分
 
 按 ping.md 最新一轮和下文“1.0 的五项验收终点”直接继续。用户已让原验收方接手实现，只用论文支持的局部回路和身体模型。禁止全脑重建、训练替代控制器、按场景写动作或修改验收门槛。用户另在编辑的 observation_check、senses、optic-preview 和 swap 及旧未跟踪结果必须保留。分批以明确路径提交并推送 origin/main。

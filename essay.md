@@ -2474,3 +2474,25 @@ AI 的[静息对照](results/audit/phase15ai_history.json)按现有 160 Hz 尺�
 [Kim 等图 3F–I](https://pmc.ncbi.nlm.nih.gov/articles/PMC11100615/#F3)是对补图 S1B 的独立补充，仍属预印本。使用 [同一原图的四个时间点](thirst_circuit/sustained_taste.json)，记录读图方式和向高浓度足部刺激外推的[限制](audit/SUSTAINED_TASTE.md)。从第 36 秒的同档重放时，第 51.0 到 51.8 秒，足部和唇部仍触液，GNG108 约从 0.508 降至 0.290，MN9 从 0.831 到 0.629。最后一次取液在 51.83 秒，最后一次唇接触在 51.84 秒，最后吞咽在 51.92 秒。[仅使用旧的足部响应](results/audit/phase15ap_taste-shortFoot-36-72.json)，第 72 秒仍在吞咽。这样的改变足以影响模拟结果，不能证明真实跗节与唇瓣有同一时间曲线。
 
 [只恢复旧唇瓣记录](results/audit/phase15ap_taste-shortLip-36-72.json)时也会停下，第 49.34 秒完成最后一次吞咽，约 89.74 nL。单改足部和单改唇部的结果方向不同。足部刺激史、唇部动作与后续身体接触均能相互改变。
+
+## Phase 15AQ · 雌性听觉的有向回返和真实相遇
+
+[Wang 等](https://www.nature.com/articles/s41586-020-2972-7)验证了 pC1 与 vpoEN 至 vpoDN 的汇聚。按 [BANC 888](https://www.nature.com/articles/s41586-026-10735-w)核对后，原听觉子图的已有细胞之间尚有 424 对未纳入的连接，合计 1530 个突触接触。1377 个投向 pC1，另有 vpoDN、DNp13 投向既有听觉和下行细胞。[提取工具](tools/build_auditory_return.py)复核了原有边和 pC1 群内传递。406 个新增接触缺乏已采用的快速递质符号，实际电流置零。其余沿用实测优先、其次预测及对谷氨酸符号的假设。没有增加第二份神经元。输入为同一对触角的振动，在每毫秒累积新电导。对 pC1 原有 65 ms 更新，只加同一次积分中新旧目标的差值。所用膜电压尺度、时间常数和限制在[说明](audit/AUDITORY_RETURN.md)。
+
+[标准播放](results/audit/phase15aq_receiver.json)的未交配组开度峰值 0.09445，撤回新增投射为 0.07648。撤回后原有上游、神经和身体摘要与 [X](results/audit/phase15x_receiver.json)一致。模拟交配后组无开启。旧的 upstreamIntact 包含改为接收声反馈的 pC1，因此不相等。单独触角读数通过。没有抹掉旧判据失败。真实两只相遇的[空气传播](results/audit/phase15aq_realair.json)中，雌性开度峰值 0.11954，切断双方的 JO-A 与 JO-B 后为零，复接逐帧摘要一致。[三分钟相遇](results/audit/phase15aq_long180.json)雄性左右 aSP22 各 0、10 个脉冲，未实现稳定抓握、生殖板充分开启和转精。原 contactMS 汇总 s.touch 的所有正值，包含衰减中的体感和近距离估计，不能解释为实际皮肤连续相贴。
+
+[Ohashi 等图 4 及表 1](https://doi.org/10.1038/s41598-022-27349-7)使用单周期正弦，每序列 20 个脉冲。峰峰气流速度 47.2 mm/s，设计频率 167 Hz。间隔 15 至 105 ms。测量是 100 ms 暴露的 GCaMP6f 峰值。[比较实验](audit/interval_response.mjs)取同一时窗平均后的活动峰值，缺少钙指示剂动力学，量纲不同。表 1 的双指数描述间隔与响应的关系，不能当作两个突触时间常数。它仅进入分析端。表中群体拟合在采样点上以 25 ms 最大。[模拟 26 颗 B1 候选](results/audit/phase15aq_pulse20.json)以 15 ms 最大，重现失败。按实际 JO-B 输入、GABA 类型和投向 B1 的边找到 105 个候选。移除这些细胞不影响相同气流下的 JO-B 读数，15 ms 的 B1 峰值从 0.778 升至 0.885。[Yamada 等](https://pubmed.ncbi.nlm.nih.gov/29691331/)的抑制效应方向得到部分支持，不能由此将每一颗候选命名为 AMMC-B2 或 AMMC-LN。
+
+## Phase 15AR–AS · 水感时程与体内渗透信号
+
+[AP 水量已满的第二次饮水](results/audit/phase15ap_reentry-72-149-160.json)中，第 149 秒体水为 1、嗉囊为 111.67 nL，已有约 15.25 nL 超量水。撤去足部代理使 50.11 nL 的饮水归零，去唇味仍有 46.79 nL。阻断 MN9、LB3a 或 GNG108 也归零。撤去嗉囊反馈反而升至 91.43 nL。各臂保持同一先前摄入史、初始位置和运动条件。触足引起活动，实际抽液仍要通过唇接触和泵。
+
+[Lau 等的记录](https://doi.org/10.1038/s41598-017-16849-6)可检查持续触水时的放电衰减。[AR](results/audit/phase15ar_dose.json)按 100 Hz 单位使用扣底后的 54.42 到 9.76 Hz。3 秒水池未触唇，未扣底为 5.44 nL，同一时间窗按首段峰值归一为 21.16 nL。按首段归一的[十秒实验](results/audit/phase15ar_relative.json)缺水及饱水均喝了六十多 nL。虽然可以超过原始摄入标准，它解释不了状态选择性。未发布该曲线。两个单测的失败留在[日志](results/audit/phase15ar_unit.txt)。
+
+[Shiu 等补图 1B](https://elifesciences.org/articles/79887/figures#fig3s1)含 ppk28 神经元在普通和高渗人工血淋巴中的原始测量。以每个 Excel 列名识别组别，修复第十只对照动物曾被误归到高渗组的问题。原工作簿经 XML 和 openpyxl 分别读取，比较所有 33 条个体记录与改组后的[数据](audit/ppk_osmolality.json)。两组各十只，基线扣除后的均值为 0.4782 与 1.1287。另一组两小时实际干燥后换成普通人工血淋巴，均值 0.3911，对照 0.3892。此结果限制了前者的外推。细胞中钙变化并非发放次数，也不是肌肉开度。AS 仅用其比值表示相对末梢效能。沿用已有的[体水模型](endocrine/hydration.mjs)，将相对渗透压变化 0 至 100 mOsm 间作线性插值，范围外保留最近的测量端点。将离体一小时后的状态外推到在线生理信号及持续足部输入仍属假设。
+
+[AS 3 秒](results/audit/phase15as_osmotic.json)缺水 20.98 nL，饱水 5.07 nL，去增益及改用真实干燥组的相对读数均为零，切 Clavicle 亦为零。移除 Usnea 仍有 21.21 nL，未重现之前观察到的抑制 Usnea 所致严重障碍。[10 秒](results/audit/phase15as_challenge.json)缺水 69.46 nL，饱水 5.07 nL，小水滴 20.44 nL，半微升糖液 98.92 nL。移除前足代理后无饮水，去唇部感觉仍有 68.80 nL。不能声称腿部神经身份已经解决。[口器信号、实验范围及局限](audit/WATER_RECEPTOR.md)列出所有比较。测试不要求果蝇每次成功接近或绕过障碍。
+
+## 历史谱系复核
+
+[亲代记录](results/audit/phase14_reproduction_lineage.json)初始雌蝇储精和受精卵均为零。旧 524c0f7 记录第 429.06 秒的精子转移与第 3682.61 秒产下的卵。将该卵转移至育幼场景，使用独立发育时钟。比较卵、羽化及初始观察结束的原存档，原编号和内容散列全部吻合。[15 个子代存档和 235 行观察](results/audit/phase15_f1_linkage.json)的编号、原始出处、连续历史和每个存档的内容检验通过。第一口食物在羽化约 19 小时 32 分，约 20 秒后能量首次比餐前高 0.01。[2026 年的首次取食研究图 1D](https://doi.org/10.1126/sciadv.ady2183)在染色食物条件下观察到最早约三小时启动，到 24 小时几乎全部雌性和约七成雄性出现摄入。个体时间不应硬编码。单一旧模型样本不能证明分布拟合、幼体器官或肠道发育已还原。该次旧版存档恢复仍有已记录的运行时绑定风险。
