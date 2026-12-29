@@ -67,3 +67,20 @@ node audit/ifm_input.mjs "$D" "$out/ifmStill.json" loomStill 4
 node audit/ifm_input.mjs "$D" "$out/ifmQuiet.json" open 30
 node audit/animal_inventory.mjs results/audit/survival-phase15/{p-10800s,at-900s,at-1800s,at-2700s,at-3600s,aw-900s,ay-36s,ay-72s,ay-180s}
 ```
+
+## 15AZ · 非巨纤维输入和中足触地
+
+32ef540 新接入了已有局部神经元的 2320 对化学投射。两枚 PSI 先前的化学输入限于 GF 的 16 个接触，另有电耦合近似。新接入 6236 个接触。12 枚抬翼通路中继新接入 13127 个。对无快速递质依据的连接保留解剖计数，新增快电流为零。原 1515 对投射不重复。[图 20](https://pmc.ncbi.nlm.nih.gov/articles/PMC13384506/)提出感觉输入和局部协同的可能作用，并未测量这些连接的转换增益。
+
+[低能量 22 秒](../results/audit/phase15az_hunger.json)的左跳肌 16.90 秒收缩，与 AY 同时。左足高出 0.371 mm，不传力。去除额外抬翼投射可恢复 [0.239 mm 短跳](../results/audit/phase15az_ifmNoRaise.json)，只去除额外 [PSI 输入](../results/audit/phase15az_ifmNoPSI.json)未恢复。两组均没有飞行肌放电。[完全回接 AY](../results/audit/phase15az_ifmPrev.json)的摘要与 AY 相同。[延长至 60 秒](../results/audit/phase15az_depleted60.json)出现第二次收缩及一次承重，仍未飞行。静止、逼近及切断可区分。[4 秒启动](../results/audit/phase15az_launch.json)仍未通过。
+
+[气流对照](../results/audit/phase15az_puff.json)采用[系留实验图 3](https://pmc.ncbi.nlm.nih.gov/articles/PMC5555410/)的 500 ms 风脉冲。速度 100 与 300 mm/s 属房间现有范围，原论文未给出触角局部速度，均匀风场也不等同喷口。固定胸部前后的肌肉和传感器照常运行，脚不承重，不将固定高度计入飞行。JO 风感有响应，切断 JO 风感前后所记录的启动、翼肌和身体完全一致。与无风比较时另有非神经气流效应，不能拿有风与无风的差充当 JO 因果。无翅肌放电，阴性保留。首个空白试验把负零作为预期风速，断言报错，改正刺激生成的零值后用原断言重跑了全部组。
+
+```bash
+python tools/build_psi.py --check
+node --test audit/psi_inputs.test.mjs
+node audit/air_pulse.mjs "$D" "$out/puff.json" free
+node audit/ifm_input.mjs "$D" "$out/ifmNoRaise.json" depleted 22 noAdditionalRaise
+node audit/ifm_input.mjs "$D" "$out/ifmNoPSI.json" depleted 22 noAdditionalPSI
+node audit/ifm_input.mjs "$D" "$out/ifmPrev.json" depleted 22 noPSIInputs
+```
