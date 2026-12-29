@@ -140,3 +140,15 @@ export function landingDots(a, emit) {
   if (!q) return
   for (let i = 0; i < q.cells.length; i++) if (q.cells[i] > 0.02) emit(groups.local[i], q.cells[i], false, false)
 }
+
+// Source silencing must precede the first read, including feedback that
+// uses the previous interval and the PSI collateral projector. Filtering
+// only at integration left one sample of activity after a type cut.
+export function maskPreviousFlightInputs(state,cut,ids){
+  if(!state?.feedback?.cells)return
+  if(!ids&&!Object.keys(cut).length)return
+  if(cut.landingHidden)state.feedback.cells.fill(0)
+  else blockFlightCells('local',state.feedback.cells,cut,ids)
+  if(cut.powerRelay)state.relay.fill(0)
+  else if(state.relay)blockFlightCells('relay',state.relay,cut,ids)
+}

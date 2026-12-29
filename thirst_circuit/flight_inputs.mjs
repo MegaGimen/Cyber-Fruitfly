@@ -1,3 +1,4 @@
+import { maskPreviousFlightInputs } from './flight_feedback.mjs'
 import {receiveMoonReturns} from './moon_returns.mjs'
 import {excludeContact,maskContactIN,maskMoon} from './leg_contact.mjs'
 import { gateWing } from './wing_inhibition.mjs'
@@ -18,6 +19,7 @@ const relu = (x) => max(0, tanh(x))
 
 export function flightInputs(a, s, legs, cut) {
   const ids = bodyMask(cut)
+  maskPreviousFlightInputs(a.thirstCandidate.wingPower,cut,ids)
   const { contact, previous, buf, loom, flow } = this
   this.transient ??= 0
   if (s.native) {
