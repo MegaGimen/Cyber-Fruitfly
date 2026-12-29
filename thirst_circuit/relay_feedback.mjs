@@ -34,7 +34,9 @@ export function relayInput(previous,current,cut={},blocked=null,reserve=null){
   if(previous===current||previous.length!==n||current.length!==n)throw Error('Synchronous relay input required')
   for(let i=0;i<n;i++){
     const nt=table.transmitters[i]
-    if(cut.relayFastOnly && (nt===0 || nt>3))continue
+    // A monoamine or an unresolved transmitter does not establish
+    // fast excitatory release. The old inferred signs remain testable.
+    if((!cut.relayLegacySigns||cut.relayFastOnly) && (nt===0||nt>3))continue
     const v=reserve&&nt===1&&!cut.noRelayDepletion&&!cut.gradedIntermediates?reserve.filtered[i]:previous[i]
     if(!v||blocked?.has(source[i][0])||cut[source[i][1]])continue
     if((cut.noRelayInhibition&&polarity[i]<0)||(cut.noRelayExcitation&&polarity[i]>0))continue

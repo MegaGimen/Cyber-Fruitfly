@@ -70,7 +70,7 @@ function retreat(start,cut,block=null){
 // Keep only the chosen transfer assumptions in the isolated preparation.
 // The noRelayReturn exposure control changes the lead-in only.
 const protocol=Object.fromEntries(Object.entries(mask).filter(([k])=>
- ['noRelayDepletion','relayEvoked','relayFastOnly'].includes(k)))
+ ['noRelayDepletion','relayEvoked','relayFastOnly','relayLegacySigns'].includes(k)))
 report.postWithdrawalProtocol=protocol
 const w=new CandidateRoom(prepare(scene),{cut:mask})
 const m=w.flies.find(a=>a.sex==='M')

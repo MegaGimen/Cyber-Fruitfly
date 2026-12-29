@@ -304,6 +304,7 @@ export class Community extends Habitat {
     events = null,
     control = undefined,
     layout = undefined,
+    limits = undefined,
   }) {
     const baseEnv = env ? ambient(env) : defaults
     // Preserve pre-built target() resource objects from survival2/survival3 layouts
@@ -319,6 +320,12 @@ export class Community extends Habitat {
       env: baseEnv,
       boxes,
       food: builtFood,
+    }
+    if (limits !== undefined) {
+      const { x, y, z } = limits
+      if (![x, y, z].every(Number.isFinite) || x <= radius || y <= radius || z <= 0)
+        throw RangeError('Invalid chamber dimensions')
+      cfgIn.limits = { x, y, z }
     }
     if (events) cfgIn.events = structuredClone(events)
     if (control !== undefined) cfgIn.control = control

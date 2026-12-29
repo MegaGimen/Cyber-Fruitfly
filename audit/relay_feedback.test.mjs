@@ -36,19 +36,19 @@ test('Each signed anatomical contact acts once, with no extra gain and no modifi
     for(let j=from[i];j<from[i+1];j++)expected[dest[j]]+=x[i]*(count[j]*cell(i)[3])
   }
   const prev=x.slice()
-  relayInput(x,current)
+  relayInput(x,current,{relayLegacySigns:true})
   assert.deepEqual(current,expected)
   assert.deepEqual(x,prev)
   assert.throws(()=>relayInput(x,x))
   const pos=vec(),neg=vec()
-  relayInput(x,pos,{noRelayInhibition:true})
-  relayInput(x,neg,{noRelayExcitation:true})
+  relayInput(x,pos,{noRelayInhibition:true,relayLegacySigns:true})
+  relayInput(x,neg,{noRelayExcitation:true,relayLegacySigns:true})
   assert.ok(pos.some(q=>q>0)&&neg.some(q=>q<0))
   assert.ok(pos.every((q,i)=>q>=0&&neg[i]<=0&&Math.abs(q+neg[i]-current[i])<1e-10))
 })
 test('Zero activity, group and cell lesions, and exact reconnection',()=>{
   const i=cellIndex(), x=vec(), y=vec(), off=vec()
-  function cellIndex(){return db.owners.findIndex((v,j)=>from[j+1]>from[j]&&cell(j)[3]>0)}
+  function cellIndex(){return db.owners.findIndex((v,j)=>from[j+1]>from[j]&&cell(j)[3]>0&&db.transmitters[j]===1)}
   relayInput(x,y)
   assert.deepEqual(y,off)
   x[i]=1
@@ -102,4 +102,11 @@ test('Both replay controls preserve noncholinergic signs and the intact spike ve
   relayInput(x,fast,{relayFastOnly:true})
   relayInput(x.map((u,i)=>[1,2,3].includes(db.transmitters[i])?u:0),check)
   assert.deepEqual(fast,check)
+  assert.deepEqual(fast,prior)
+  const left=x.map((u,i)=>[1,2,3].includes(db.transmitters[i])?0:u)
+  const muted=vec(),previous=vec()
+  relayInput(left,muted)
+  relayInput(left,previous,{relayLegacySigns:true})
+  assert.ok(previous.some(x=>x!==0))
+  assert.deepEqual(muted,vec())
 })
