@@ -1,3 +1,4 @@
+import { labellarState, registerLabellar, bristleInput, useSharedLobes } from './labellar.mjs'
 import { addOralMotifs, registerOralMotifs, motifState, oralMotifBase, isLuminal, oralSensorCurrents, pharyngealSample, fromMotif, jawOwner, innervateSpread } from './oral_motifs.mjs'
 import {recurrentWater} from './water_recovery.mjs'
 import {enableTail} from './water_tail.mjs'
@@ -338,6 +339,7 @@ installFeedbackLoads(UNIFIED_G)
 registerReturns(UNIFIED_G)
 registerRestraint(UNIFIED_G)
 registerOralMotifs(UNIFIED_G)
+registerLabellar(UNIFIED_G)
 registerShunts(UNIFIED_G)
 registerRecipients(UNIFIED_G)
 validateSulfakinin(UNIFIED_G)
@@ -570,6 +572,7 @@ export class UnifiedLocalCircuit {
     enableTail(this.gustation)
     recurrentWater(this.gustation)
     this.oralReturns = newReturnSignals(this.g.n)
+    this.lobes = labellarState()
     this.restraintInput = new Float64Array(this.g.n)
     this.restraintSensory = new Float64Array(this.g.n)
     this.blueContact = new Float64Array(2)
@@ -1035,6 +1038,7 @@ export class UnifiedLocalCircuit {
     const alphaGng458Off = 1 - exp(-dtSub / 0.120)
 
     sampleReturnInputs(this, a, cut, cutBodySet)
+    bristleInput(this, s.oral, cut, cutBodySet, ORAL_GAIN)
     sampleOralOrgan(this, s.oral, cut, cutBodySet)
     const tone = cut.silentDSOG ? 0 : dsogTone
     const isCutNode = (i, nd, isMainState) => {
@@ -1666,14 +1670,14 @@ export function installFlyHooks(w, a) {
     b.mn = mn9
     const m = b.mouth
     m.pump = mn9
-    // Honest motor-to-effector mapping: MN4a/b exclusively drive hinge,
-    // left/right MN6+MN7 exclusively drive left/right labella (zero MN9 substitute!).
-    m.hinge = mn9 * tanh(unified.mn4 * 1.8)
     const blockedMN = cut.bodyIds ? (cut.bodyIds instanceof Set ? cut.bodyIds : new Set(cut.bodyIds)) : null
     innervateSpread(unified,s.oral,cut,blockedMN)
-    const gate = s.oral?.gate ?? 1
-    m.lab[0] = mn9 * tanh(unified.labL * 1.8) * gate
-    m.lab[1] = mn9 * tanh(unified.labR * 1.8) * gate
+    if (cut.priorMouthMuscles) {
+      const gate = s.oral?.gate ?? 1
+      m.hinge = mn9 * tanh(unified.mn4 * 1.8)
+      m.lab[0] = mn9 * tanh(unified.labL * 1.8) * gate
+      m.lab[1] = mn9 * tanh(unified.labR * 1.8) * gate
+    } else useSharedLobes(unified, s.oral, m, cut)
     m.open = clip(1.4 * max(0, m.hinge * 0.5 * (m.lab[0] + m.lab[1])))
     compressionInput(unified,s.oral,cut,blockedMN)
     b.feeding.update(s, m.pump, cut)
@@ -2013,6 +2017,7 @@ function attachCandidate(w, a, opts) {
   const b = a.brain
   const env = b.environment
   const unified = new UnifiedLocalCircuit()
+  unified.lobes.independent = !w.cut?.priorMouthMuscles
   a.thirstCandidate = {
     circuit: unified,
     opts: {

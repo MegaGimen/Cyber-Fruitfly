@@ -81,6 +81,8 @@ export function skinPose(a) {
   }
   if(a.thirstCandidate?.direction)wingPosture(pose)
   a.jaw?.orient(pose, a)
+  const lips=a.thirstCandidate?.circuit?.lobes
+  if(lips?.independent)pose.lipPitch=lips.pitch.slice()
   const shaft=a.thirstCandidate?.circuit?.gustation
   if(shaft){
     pose.abduct=.0873*shaft.deflection

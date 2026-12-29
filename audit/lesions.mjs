@@ -1,5 +1,5 @@
 // Criterion B: Real synaptic projection lesion & reconnect test suite on
-// UnifiedLocalCircuit (single deduplicated 551-node MaleCNS graph).
+// UnifiedLocalCircuit (single deduplicated local MaleCNS graph).
 // Preserves original incoming normalization denominator (g.inSum) on every cut.
 // Includes bilateral LgAG2 -> DNa02 sugar-turning lesion check, oral self-latching
 // test (LB3a ON 200 ms -> OFF 250 ms), and static code scans.
@@ -33,8 +33,8 @@ function applyCut(g, test) {
   let edgesZeroed = 0
   let weightZeroed = 0
   // Keep original g.inSum untouched so remaining synapses are never re-normalized.
-  const incoming = g.incoming.map((row, i) =>
-    row.map(([j, x]) => {
+  const cutRows = rows => rows.map((row, i) =>
+    row && row.map(([j, x]) => {
       const to = g.nodes[i].type
       const from = g.nodes[j].type
       const hit =
@@ -56,7 +56,21 @@ function applyCut(g, test) {
       return [j, x]
     }),
   )
-  return { graph: { ...g, incoming }, edgesZeroed, weightZeroed }
+  // Include the motif returns and shared peripheral afferents as well
+  // as the original CSR rows. A cut must reach all postsynaptic inputs.
+  const incoming = cutRows(g.incoming)
+  const motifRows = cutRows(g.motifRows)
+  const extensionRows = cutRows(g.extensionRows)
+  const labellarRows = g.labellarRows.map(r => {
+    if (test !== 'noLab_MN6_MN7' && test !== 'onlyMN9_cut_MN4_MN6_MN7') return r
+    const afferents = r.afferents.map(([j, x]) => {
+      edgesZeroed++
+      weightZeroed += Math.abs(x)
+      return [j,0]
+    })
+    return {...r, afferents}
+  })
+  return { graph: { ...g, incoming, motifRows, extensionRows, labellarRows }, edgesZeroed, weightZeroed }
 }
 
 function runCondition(test, steps = 1000) {
@@ -205,7 +219,8 @@ export function runLesions({ steps = 1000, quiet = false } = {}) {
     intactDrinks: ctrl.waterNL > 1,
     ppk28Causal: results.ppk28_off.waterNL === 0,
     lb3aCausal: results.noLB3a_all_out.waterNL < Math.min(0.5, 0.05 * ctrl.waterNL),
-    labellaCausal: results.noLab_MN6_MN7.waterNL === 0,
+    labellaCausal: results.noLab_MN6_MN7.waterNL === 0 &&
+      results.noLab_MN6_MN7.peaks.MN6 === 0 && results.noLab_MN6_MN7.peaks.MN7 === 0,
     hingeCausal: results.onlyMN9_cut_MN4_MN6_MN7.waterNL === 0,
     reconnectBitExact: results.reconnect_control.hash === ctrl.hash,
     noDirectWaterShortcut: !sourceHasWaterShortcut,
