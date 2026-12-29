@@ -32,6 +32,12 @@ def extract():
     original_count = sum(preassigned.values())
     row, post, counts = [np.load(GRAPH/(k + '.npy'), mmap_mode='r') for k in ('ptr', 'post', 'counts')]
     signs = np.fromfile(ROOT/'fly-brain/public/data/ntsign.bin', dtype='<f4')
+    with (ROOT/'fly-brain/public/data/neurons.bin').open('rb') as f:
+        size = int.from_bytes(f.read(4), 'little')
+        assert size == len(signs)
+        f.seek(8 + size * 30)
+        nt = f.read(size)
+        assert len(nt) == size
     # Maintain file order within each presynaptic row.
     offsets, columns, weights, existing = [0], [], [], 0
     for j, global_id in enumerate(owners):
@@ -53,7 +59,8 @@ def extract():
             weights.append(count)
         offsets.append(len(columns))
     assert not preassigned
-    return dict(specimen=net['specimen'], owners=owners, omitted=[existing, original_count],
+    return dict(specimen=net['specimen'], owners=owners, transmitters=[nt[i] for i in owners],
+                omitted=[existing, original_count],
                 sources={k:hashlib.sha256((DATA/k).read_bytes()).hexdigest() for k in ('court_inputs.json','plp_pair.json')},
                 pairs=len(columns), contacts=sum(weights), offsets=packed(offsets, '<u4'),
                 columns=packed(columns,'<u2'), weights=packed(weights,'<u2'))
