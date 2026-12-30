@@ -1,0 +1,162 @@
+{
+  "head": "3b9873ebe10c458ab82262747fb289a1024368f8",
+  "script": "35fbf77315a6b136190e803dca0c047a6891e448459b32120304f2e0aee0de1b",
+  "n": 156,
+  "meanCount": 148,
+  "control": {
+    "mode": "control",
+    "reads": 9000,
+    "writes": 9000,
+    "peakAssigned": 0.023325390177694354,
+    "from": [
+      "at modulate (file://./unified/maturation.mjs:60:5)",
+      "at CourtshipFilter.step (file://./reproduction/engagement.mjs:119:58)",
+      "at CourtshipFilter.step (file://./reproduction/engagement.mjs:150:5)"
+    ],
+    "atMax": {
+      "top": 0.9918548665860537,
+      "ms": 750,
+      "cell": [
+        519297,
+        "pC1_2a"
+      ],
+      "inMean": true,
+      "inPc16": false,
+      "inPcSong": false,
+      "activeAboveHalf": 3
+    },
+    "pk": {
+      "mean": 0.023325390177694354,
+      "pc16": 0.011216809216606814,
+      "pip": 0.0959194362377273,
+      "songMotor": 0.15547752571825604,
+      "emission": 0.09810628919236662,
+      "asp": 0.10848431639383324,
+      "clasp": 0.02066686905862699,
+      "curl": 0.021368266721446875,
+      "opening": 0.1163652265404223,
+      "hearing": 0.7639002121823286,
+      "da": 0
+    },
+    "ts": {
+      "mean": 720,
+      "pc16": 12710,
+      "pip": 1570,
+      "songMotor": 1710,
+      "emission": 1750,
+      "asp": 6430,
+      "clasp": 6660,
+      "curl": 6610,
+      "opening": 2070,
+      "hearing": 1760,
+      "da": 10
+    },
+    "engagedMs": 0,
+    "physical": "51df59d5d3b17e84403902bc8ae9f08eaf817b80be5df90f330919cd100c1848",
+    "neural": "74604097f61518e28bd6d695afbfde8464394ed6888bae1881d7af5c9162cada"
+  },
+  "scalarHigh": {
+    "mode": "scalarHigh",
+    "reads": 9000,
+    "writes": 9000,
+    "peakAssigned": 0.9639,
+    "from": [
+      "at modulate (file://./unified/maturation.mjs:60:5)",
+      "at CourtshipFilter.step (file://./reproduction/engagement.mjs:119:58)",
+      "at CourtshipFilter.step (file://./reproduction/engagement.mjs:150:5)"
+    ],
+    "atMax": {
+      "top": 0.9918565197019001,
+      "ms": 750,
+      "cell": [
+        519297,
+        "pC1_2a"
+      ],
+      "inMean": true,
+      "inPc16": false,
+      "inPcSong": false,
+      "activeAboveHalf": 3
+    },
+    "pk": {
+      "mean": 0.023319742273957732,
+      "pc16": 0.011054924280181021,
+      "pip": 0.09601908594364489,
+      "songMotor": 0.15567887444965756,
+      "emission": 0.09825910322208241,
+      "asp": 0.1816390590472574,
+      "clasp": 0.04181491112522431,
+      "curl": 0.04318946177232289,
+      "opening": 0.11639558034421352,
+      "hearing": 0.7650897686199061,
+      "da": 0
+    },
+    "ts": {
+      "mean": 720,
+      "pc16": 12710,
+      "pip": 1570,
+      "songMotor": 1700,
+      "emission": 1750,
+      "asp": 8330,
+      "clasp": 8540,
+      "curl": 8490,
+      "opening": 2070,
+      "hearing": 1760,
+      "da": 10
+    },
+    "engagedMs": 0,
+    "physical": "ca776224f2e3c2827d21a736f6ec5027c19274b630016017e738de959cf45a26",
+    "neural": "edee22d5a25de27012862a9573acd824a80cc71ba5be33066a97ec3d97d19dad"
+  },
+  "off": {
+    "mode": "off",
+    "reads": 9000,
+    "writes": 9000,
+    "peakAssigned": 0,
+    "from": [
+      "at modulate (file://./unified/maturation.mjs:60:5)",
+      "at CourtshipFilter.step (file://./reproduction/engagement.mjs:119:58)",
+      "at CourtshipFilter.step (file://./reproduction/engagement.mjs:150:5)"
+    ],
+    "atMax": {
+      "top": 0,
+      "ms": 10,
+      "cell": [
+        12442,
+        "pC1_4a"
+      ],
+      "inMean": true,
+      "inPc16": false,
+      "inPcSong": false,
+      "activeAboveHalf": 0
+    },
+    "pk": {
+      "mean": 0,
+      "pc16": 0,
+      "pip": 0.002019706092760566,
+      "songMotor": 0.002522211007460275,
+      "emission": 0.00006319091629165626,
+      "asp": 0.06691249802857274,
+      "clasp": 0.01047332205150093,
+      "curl": 0.010831832522245122,
+      "opening": 0,
+      "hearing": 0.00043986034561583286,
+      "da": 0
+    },
+    "ts": {
+      "mean": 10,
+      "pc16": 10,
+      "pip": 1830,
+      "songMotor": 1950,
+      "emission": 22950,
+      "asp": 950,
+      "clasp": 1190,
+      "curl": 1140,
+      "opening": 10,
+      "hearing": 1880,
+      "da": 10
+    },
+    "engagedMs": 0,
+    "physical": "0a12726477c585d4abddd1c883588b7b1565d965dbd273e8688ba15f15f7b8c2",
+    "neural": "dd092455188963b30057312d79754e27ed23dcd704c6777ab1accba49b278169"
+  }
+}
