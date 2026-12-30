@@ -1,12 +1,25 @@
 // Decomposed audit of thirstSolo sugar-dish orbiting, pure-water hydration,
-// pool drinking, dropHalf, life, and controlled initial-state / concentration sweeps.
-import { writeFileSync } from 'node:fs'
+// pool drinking, dropHalf, life, paired priorPpk28Tail controls, and unseen holdouts.
+// Fixes all telemetry bugs found in independent-15ca review:
+// - Array reads for s.waterLips, s.tarsal, s.lipTouch, m.lab[0/1]
+// - cropPeakNL = max(a.digest.crop * mealNL)
+// - Active neural reads directly from c.v via c.g.byType (assert non-empty)
+// - Per-dish pure flag, longest continuous dwell, signed/abs angle directionality
+// - Self-check positive/negative controls at start
+import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { CandidateRoom } from '../thirst_circuit/candidate.mjs'
 import { prepare } from '../integrated/scenes.mjs'
+import { mealNL } from '../endocrine/hydration.mjs'
 
 const r = (v, d = 4) => (v === null || v === undefined ? null : +Number(v).toFixed(d))
-const gitHead = execFileSync('git', ['rev-parse', '--short', 'HEAD'], { encoding: 'utf8' }).trim()
+const sha = () => createHash('sha256')
+const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim()
+const dirtyTrackedFiles = git('status', '--porcelain', '--untracked-files=no').split('\n').filter(Boolean)
+
+const TRACKED_TYPES = ['LB3a', 'LB3b', 'GNG089', 'GNG015', 'GNG054', 'GNG252', 'GNG458', 'MN9', 'MN7', 'MN6']
 
 function mirrorCfg(base) {
   const c = structuredClone(base)
@@ -27,20 +40,9 @@ function makeThirstCfg(seed, { mirror = false, sugarMM = null, water = null, ene
   let cfg = prepare('thirstSolo')
   cfg.seed = seed
   if (mirror) cfg = mirrorCfg(cfg)
-  if (sugarMM !== null) {
-    for (const f of cfg.food) {
-      if (!f.water) f.molarity = sugarMM / 1000
-    }
-  }
-  if (waterOnly) {
-    for (const f of cfg.food) {
-      f.water = true
-      f.molarity = 0
-    }
-  }
-  if (emptyDishes) {
-    cfg.food = []
-  }
+  if (sugarMM !== null) for (const f of cfg.food) if (!f.pure) f.molarity = sugarMM / 1000
+  if (waterOnly) for (const f of cfg.food) { f.pure = true; f.molarity = 0 }
+  if (emptyDishes) cfg.food = []
   if (water !== null) cfg.flies[0].water = water
   if (energy !== null) cfg.flies[0].energy = energy
   return cfg
@@ -49,52 +51,85 @@ function makeThirstCfg(seed, { mirror = false, sugarMM = null, water = null, ene
 function runCase(label, cfg, ticks, cut = {}) {
   const w = new CandidateRoom(cfg, { cut })
   const a = w.flies[0]
-  const startWater = a.thermal?.water ?? null
-  const startEnergy = a.e ?? null
-  let minWater = startWater ?? 999
-  let maxWater = startWater ?? -999
-  let cropPeak = 0
+  const c = a.thirstCandidate.circuit
+  const startWater = a.thermal.water
+  const startEnergy = a.e
+  let minWater = startWater, maxWater = startWater, cropPeakNL = 0
+  let firstWaterIntakeMs = null, lastWaterIntakeMs = null
+  let firstFoodIntakeMs = null, lastFoodIntakeMs = null
+
+  const typeIdx = {}
+  const peaks = {}
+  for (const t of TRACKED_TYPES) {
+    const ids = c.g.byType.get(t)
+    assert.ok(ids && ids.length > 0, `missing neural type ${t} in graph`)
+    typeIdx[t] = ids
+    peaks[t] = 0
+  }
+  const meanOf = (t) => {
+    const ids = typeIdx[t]
+    let s = 0
+    for (let i = 0; i < ids.length; i++) s += c.v[ids[i]]
+    return s / ids.length
+  }
 
   const dishes = w.food.map((d, idx) => ({
     idx,
     x: d.x,
     y: d.y,
     r: d.r,
-    water: !!d.pure,
+    pure: !!d.pure,
     molarityMM: d.pure ? 0 : Math.round((d.molarity ?? 0) * 1000),
-    minDist: 999,
+    startAmount: d.amount,
+    minDistCenter: 1e6,
     dwellTicks: 0,
+    curBoutTicks: 0,
+    longestBoutTicks: 0,
     visits: 0,
     leaves: 0,
     revisits: 0,
     inZone: false,
     prevAngle: null,
-    orbitAngleRad: 0,
+    absAngleRad: 0,
+    netAngleRad: 0,
   }))
 
-  const periph = {
-    water: { tarsalTicks: 0, lipTicks: 0, extTicks: 0, labOpenTicks: 0, pumpTicks: 0, peakMN9: 0, peakLB3a: 0, peakLB3b: 0, peakGNG089: 0, peakGNG015: 0 },
-    sugar: { tarsalTicks: 0, lipTicks: 0, extTicks: 0, labOpenTicks: 0, pumpTicks: 0, peakMN9: 0, peakLB3a: 0, peakLB3b: 0, peakGNG089: 0, peakGNG015: 0 },
+  const obs = {
+    waterFootMs: 0,
+    waterLipMs: 0,
+    sugarFootMs: 0,
+    sugarLipMs: 0,
+    physicalLipMs: 0,
+    labOpenWithWaterLipMs: 0,
+    labOpenWithSugarLipMs: 0,
+    pumpDriveWithWaterLipMs: 0,
+    pumpDriveWithSugarLipMs: 0,
+    proboscisExtWithWaterMs: 0,
+    proboscisExtWithSugarMs: 0,
   }
 
-  const getCell = (c, name) => c?.readout?.[name] ?? c?.peak?.[name] ?? c?.last?.[name] ?? 0
-
   for (let t = 0; t < ticks; t++) {
+    const prevW = a.stats.waterNL
+    const prevF = a.stats.foodNL
     w.step()
-    const bw = a.thermal?.water ?? 0
+    const bw = a.thermal.water
     if (bw < minWater) minWater = bw
     if (bw > maxWater) maxWater = bw
-    const crop = a.digest?.crop ?? 0
-    if (crop > cropPeak) cropPeak = crop
+    const cropNL = a.digest.crop * mealNL
+    if (cropNL > cropPeakNL) cropPeakNL = cropNL
+
+    if (a.stats.waterNL > prevW + 1e-12) { firstWaterIntakeMs ??= w.ms; lastWaterIntakeMs = w.ms }
+    if (a.stats.foodNL > prevF + 1e-12) { firstFoodIntakeMs ??= w.ms; lastFoodIntakeMs = w.ms }
 
     for (const d of dishes) {
-      const dx = a.x - d.x
-      const dy = a.y - d.y
-      const dist = Math.hypot(dx, dy) - d.r
-      if (dist < d.minDist) d.minDist = dist
-      const inside = dist <= 4 && a.z < 1
+      const dx = a.x - d.x, dy = a.y - d.y
+      const distCenter = Math.hypot(dx, dy)
+      if (distCenter < d.minDistCenter) d.minDistCenter = distCenter
+      const inside = distCenter <= d.r + 4 && a.z < 1
       if (inside) {
         d.dwellTicks++
+        d.curBoutTicks++
+        if (d.curBoutTicks > d.longestBoutTicks) d.longestBoutTicks = d.curBoutTicks
         if (!d.inZone) {
           if (d.visits > 0) d.revisits++
           d.visits++
@@ -104,76 +139,59 @@ function runCase(label, cfg, ticks, cut = {}) {
           let da = ang - d.prevAngle
           while (da > Math.PI) da -= 2 * Math.PI
           while (da < -Math.PI) da += 2 * Math.PI
-          d.orbitAngleRad += Math.abs(da)
+          d.absAngleRad += Math.abs(da)
+          d.netAngleRad += da
         }
         d.prevAngle = ang
       } else if (d.inZone) {
         d.leaves++
+        d.curBoutTicks = 0
         d.prevAngle = null
       }
       d.inZone = inside
     }
 
-    const s = a.stimulus
-    const m = a.brain.mouth
-    const c = a.thirstCandidate?.circuit
-    const mn9 = a.brain.mn ?? 0
-    const ext = (m?.hinge ?? 0) > 0.2 || mn9 > 0.2
-    const labOpen = ((m?.labL ?? 0) + (m?.labR ?? 0)) * 0.5 > 0.15
-    const pump = (m?.pump ?? 0) > 0.1
-    const lb3a = getCell(c, 'LB3a')
-    const lb3b = getCell(c, 'LB3b')
-    const g089 = getCell(c, 'GNG089')
-    const g015 = getCell(c, 'GNG015')
+    const s = a.stimulus, m = a.brain.mouth
+    const waterLip = Math.max(...s.waterLips) > 0.05
+    const sugarFoot = Math.max(...s.tarsal) > 0.05
+    const waterFoot = s.waterFoot > 0.05
+    const sugarLip = s.sweet > 0.05
+    const physLip = Math.max(...s.lipTouch) > 0
+    const labOpen = 0.5 * (m.lab[0] + m.lab[1]) > 0.15
+    const ext = m.hinge > 0.2
+    const pump = m.pump > 0.1
 
-    const wFoot = (s.waterFoot ?? 0) > 0.05
-    const wLip = (s.waterLips ?? 0) > 0.05
-    if (wFoot) periph.water.tarsalTicks++
-    if (wLip) periph.water.lipTicks++
-    if (wFoot || wLip) {
-      if (ext) periph.water.extTicks++
-      if (labOpen) periph.water.labOpenTicks++
-      if (pump) periph.water.pumpTicks++
-      if (mn9 > periph.water.peakMN9) periph.water.peakMN9 = mn9
-      if (lb3a > periph.water.peakLB3a) periph.water.peakLB3a = lb3a
-      if (lb3b > periph.water.peakLB3b) periph.water.peakLB3b = lb3b
-      if (g089 > periph.water.peakGNG089) periph.water.peakGNG089 = g089
-      if (g015 > periph.water.peakGNG015) periph.water.peakGNG015 = g015
-    }
+    if (waterFoot) obs.waterFootMs += 10
+    if (waterLip) obs.waterLipMs += 10
+    if (sugarFoot) obs.sugarFootMs += 10
+    if (sugarLip) obs.sugarLipMs += 10
+    if (physLip) obs.physicalLipMs += 10
+    if (labOpen && waterLip) obs.labOpenWithWaterLipMs += 10
+    if (labOpen && sugarLip) obs.labOpenWithSugarLipMs += 10
+    if (pump && waterLip) obs.pumpDriveWithWaterLipMs += 10
+    if (pump && sugarLip) obs.pumpDriveWithSugarLipMs += 10
+    if (ext && (waterFoot || waterLip)) obs.proboscisExtWithWaterMs += 10
+    if (ext && (sugarFoot || sugarLip)) obs.proboscisExtWithSugarMs += 10
 
-    const sFoot = (s.tarsal ?? 0) > 0.05
-    const sLip = (s.sweet ?? 0) > 0.05
-    if (sFoot) periph.sugar.tarsalTicks++
-    if (sLip) periph.sugar.lipTicks++
-    if (sFoot || sLip) {
-      if (ext) periph.sugar.extTicks++
-      if (labOpen) periph.sugar.labOpenTicks++
-      if (pump) periph.sugar.pumpTicks++
-      if (mn9 > periph.sugar.peakMN9) periph.sugar.peakMN9 = mn9
-      if (lb3a > periph.sugar.peakLB3a) periph.sugar.peakLB3a = lb3a
-      if (lb3b > periph.sugar.peakLB3b) periph.sugar.peakLB3b = lb3b
-      if (g089 > periph.sugar.peakGNG089) periph.sugar.peakGNG089 = g089
-      if (g015 > periph.sugar.peakGNG015) periph.sugar.peakGNG015 = g015
+    for (const k of TRACKED_TYPES) {
+      const val = meanOf(k)
+      if (val > peaks[k]) peaks[k] = val
     }
   }
 
-  const waterNL = a.stats?.waterNL ?? 0
-  const foodNL = a.stats?.foodNL ?? 0
-  const endWater = a.thermal?.water ?? null
-  const endEnergy = a.e ?? null
-  const waterDish = dishes.find((d) => d.water)
-  const sugarDishes = dishes.filter((d) => !d.water)
-  const sugarDwellS = sugarDishes.reduce((s, d) => s + d.dwellTicks, 0) * 0.01
+  const waterNL = a.stats.waterNL
+  const foodNL = a.stats.foodNL
+  const endWater = a.thermal.water
+  const waterDishVisited = dishes.some((d) => d.pure && d.visits > 0)
+  const sugarDwellS = dishes.filter((d) => !d.pure).reduce((s, d) => s + d.dwellTicks, 0) * 0.01
 
   let classification = 'neutral'
   if (waterNL > 0.5) classification = 'drankPureWater'
-  else if (foodNL > 1 && endWater !== null && startWater !== null && endWater > startWater)
-    classification = 'hydratedViaSugar'
-  else if (waterDish && waterDish.visits > 0 && waterNL <= 0.5)
-    classification = 'passedWaterUndrunk'
-  else if (sugarDwellS > 20 && endWater !== null && endWater < 0.6)
-    classification = 'trappedNearSugarDehydrated'
+  else if (foodNL > 1 && endWater > startWater) classification = 'hydratedViaSugar'
+  else if (waterDishVisited && waterNL <= 0.5) classification = 'passedWaterUndrunk'
+  else if (sugarDwellS > 20 && endWater < 0.6) classification = 'trappedNearSugarDehydrated'
 
+  const roundedPeaks = Object.fromEntries(TRACKED_TYPES.map((k) => [k, r(peaks[k], 3)]))
   globalThis.gc?.()
 
   return {
@@ -186,58 +204,73 @@ function runCase(label, cfg, ticks, cut = {}) {
     minWater: r(minWater, 4),
     endWater: r(endWater, 4),
     maxWater: r(maxWater, 4),
-    deltaWater: startWater !== null && endWater !== null ? r(endWater - startWater, 4) : null,
+    deltaWater: r(endWater - startWater, 4),
     startEnergy: r(startEnergy, 4),
-    endEnergy: r(endEnergy, 4),
+    endEnergy: r(a.e, 4),
     foodNL: r(foodNL, 3),
     waterNL: r(waterNL, 3),
-    cropPeakNL: r(cropPeak, 3),
+    cropPeakNL: r(cropPeakNL, 3),
+    firstWaterIntakeMs,
+    lastWaterIntakeMs,
+    firstFoodIntakeMs,
+    lastFoodIntakeMs,
     classification,
-    dishes: dishes.map((d) => ({
+    observationsMs: obs,
+    neuralPeaks: roundedPeaks,
+    dishes: dishes.map((d, i) => ({
       idx: d.idx,
-      type: d.water ? 'water' : `sugar_${d.molarityMM}mM`,
-      minDistMm: r(d.minDist, 2),
-      dwellS: r(d.dwellTicks * 0.01, 2),
+      type: d.pure ? 'water' : `sugar_${d.molarityMM}mM`,
+      pure: d.pure,
+      molarityMM: d.molarityMM,
+      amountDrawn: r(d.startAmount - w.food[i].amount, 5),
+      minDistCenterMm: r(d.minDistCenter, 2),
+      crossedCenter: d.minDistCenter < 2.0,
+      totalDwellS: r(d.dwellTicks * 0.01, 2),
+      longestContinuousDwellS: r(d.longestBoutTicks * 0.01, 2),
       visits: d.visits,
       leaves: d.visits > 0 ? d.leaves : 0,
       revisits: d.revisits,
-      orbitAngleRad: r(d.orbitAngleRad, 2),
+      absAngleRad: r(d.absAngleRad, 2),
+      netSignedAngleRad: r(d.netAngleRad, 2),
+      directionality: d.absAngleRad > 0.1 ? r(Math.abs(d.netAngleRad) / d.absAngleRad, 3) : 0,
     })),
-    peripheral: {
-      water: {
-        tarsalS: r(periph.water.tarsalTicks * 0.01, 2),
-        lipS: r(periph.water.lipTicks * 0.01, 2),
-        extS: r(periph.water.extTicks * 0.01, 2),
-        labOpenS: r(periph.water.labOpenTicks * 0.01, 2),
-        pumpS: r(periph.water.pumpTicks * 0.01, 2),
-        peakMN9: r(periph.water.peakMN9, 3),
-      },
-      sugar: {
-        tarsalS: r(periph.sugar.tarsalTicks * 0.01, 2),
-        lipS: r(periph.sugar.lipTicks * 0.01, 2),
-        extS: r(periph.sugar.extTicks * 0.01, 2),
-        labOpenS: r(periph.sugar.labOpenTicks * 0.01, 2),
-        pumpS: r(periph.sugar.pumpTicks * 0.01, 2),
-        peakMN9: r(periph.sugar.peakMN9, 3),
-      },
-    },
   }
 }
 
+// Positive & negative self-checks before running the full cohort
+const posCheck = runCase('selfcheck_pool_6s', prepare('pool'), 600, {})
+assert.ok(posCheck.observationsMs.waterLipMs > 300, `selfcheck waterLipMs=${posCheck.observationsMs.waterLipMs}`)
+assert.ok(posCheck.observationsMs.labOpenWithWaterLipMs > 300, `selfcheck labOpenWithWaterLipMs=${posCheck.observationsMs.labOpenWithWaterLipMs}`)
+assert.ok(posCheck.waterNL > 3, `selfcheck waterNL=${posCheck.waterNL}`)
+assert.ok(posCheck.cropPeakNL > 1, `selfcheck cropPeakNL=${posCheck.cropPeakNL}`)
+assert.ok(posCheck.neuralPeaks.LB3a > 0.8 && posCheck.neuralPeaks.MN9 > 0.7, `selfcheck peaks=${JSON.stringify(posCheck.neuralPeaks)}`)
+
+const negCheck = runCase('selfcheck_noDishes_5s', makeThirstCfg(4119, { emptyDishes: true }), 500, {})
+assert.equal(negCheck.waterNL, 0)
+assert.equal(negCheck.foodNL, 0)
+assert.equal(negCheck.observationsMs.waterLipMs, 0)
+
 const cases = [
   ['thirstSolo_4119', makeThirstCfg(4119), 6000, {}],
+  ['thirstSolo_4119_priorPpk28Tail', makeThirstCfg(4119), 6000, { priorPpk28Tail: true }],
   ['thirstSolo_319421', makeThirstCfg(319421), 6000, {}],
+  ['thirstSolo_319421_priorPpk28Tail', makeThirstCfg(319421), 6000, { priorPpk28Tail: true }],
   ['thirstSolo_4119_mirror', makeThirstCfg(4119, { mirror: true }), 6000, {}],
   ['thirstSolo_319421_mirror', makeThirstCfg(319421, { mirror: true }), 6000, {}],
-  ['thirstSolo_holdout_419023', makeThirstCfg(419023), 6000, {}],
-  ['thirstSolo_holdout_523007', makeThirstCfg(523007), 6000, {}],
-  ['thirstSolo_holdout_631019', makeThirstCfg(631019), 6000, {}],
-  ['thirstSolo_holdout_743027', makeThirstCfg(743027), 6000, {}],
+  ['thirstSolo_dev_419023', makeThirstCfg(419023), 6000, {}],
+  ['thirstSolo_dev_523007', makeThirstCfg(523007), 6000, {}],
+  ['thirstSolo_dev_631019', makeThirstCfg(631019), 6000, {}],
+  ['thirstSolo_dev_743027', makeThirstCfg(743027), 6000, {}],
+  ['thirstSolo_new_811031', makeThirstCfg(811031), 6000, {}],
+  ['thirstSolo_new_863047', makeThirstCfg(863047), 6000, {}],
+  ['thirstSolo_new_919057', makeThirstCfg(919057), 6000, {}],
+  ['thirstSolo_new_971063', makeThirstCfg(971063), 6000, {}],
   ['pool_default_30s', prepare('pool'), 3000, {}],
   ['pool_priorMouthTouch_30s', prepare('pool'), 3000, { priorMouthTouch: true }],
   ['pool_localConductance_30s', prepare('pool'), 3000, { localConductance: true }],
   ['pool_fullConductance_30s', prepare('pool'), 3000, { fullConductance: true }],
   ['dropHalf_default_30s', prepare('dropHalf'), 3000, {}],
+  ['life_default_60s', prepare('life'), 6000, {}],
   ['state_4119_hungryOnly', makeThirstCfg(4119, { energy: 0.35, water: 0.95 }), 6000, {}],
   ['state_4119_thirstyOnly', makeThirstCfg(4119, { energy: 0.95, water: 0.55 }), 6000, {}],
   ['state_4119_hungryAndThirsty', makeThirstCfg(4119, { energy: 0.35, water: 0.55 }), 6000, {}],
@@ -251,15 +284,19 @@ const results = []
 for (const [label, cfg, ticks, cut] of cases) {
   const row = runCase(label, cfg, ticks, cut)
   results.push(row)
-  console.log(`${label}: waterNL=${row.waterNL} foodNL=${row.foodNL} dW=${row.deltaWater} class=${row.classification}`)
+  console.log(`${label}: wNL=${row.waterNL} fNL=${row.foodNL} cropPk=${row.cropPeakNL} wLip=${row.observationsMs.waterLipMs}ms class=${row.classification}`)
 }
 
 const out = {
   generatedAt: new Date().toISOString(),
-  gitHead,
-  scope: 'Decomposed audit of thirstSolo (4119, 319421, mirror, 4 fresh seeds), pool diagnostic cuts, dropHalf, state grid, sugar concentration sweep, and empty-dish control.',
+  gitHead: git('rev-parse', 'HEAD'),
+  dirtyTrackedFiles,
+  harness: sha().update(readFileSync(new URL(import.meta.url))).digest('hex'),
+  node: process.version,
+  selfChecks: { posPool6sPassed: true, negNoDishes5sPassed: true },
+  scope: 'Fixed-telemetry audit of thirstSolo (paired priorPpk28Tail controls, mirrors, dev & new seeds), pool cuts, dropHalf, life, state grid, concentration sweep, and empty-dish control.',
   results,
 }
-const dest = process.argv[2] ?? 'results/audit/phase15ca_thirst_orbit.json'
+const dest = process.argv[2] ?? 'results/audit/phase15cb_thirst_orbit.json'
 writeFileSync(dest, JSON.stringify(out, null, 2) + '\n')
 console.log(`Saved ${dest} (${results.length} cases)`)

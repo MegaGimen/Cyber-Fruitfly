@@ -66,11 +66,20 @@ const { tanh, exp, expm1, max, min, abs, hypot, sqrt, cos, sin, PI } = Math
 // Continuous hypo-osmotic ppk28 water-receptor curve (Cameron 2010; Chen 2010).
 // Pure water (0 M) -> 1.0, 100 mM sucrose -> ~0.39, 700 mM sucrose -> ~0.013.
 // Strictly separate from post-ingestion waterFraction (mass balance).
+// Cameron et al. (2010, Nature 465:91-95): Ppk28 is a hypo-osmotic channel
+// silenced at hyperosmotic concentrations (>= 0.4 M / ~400 mOsm, above
+// Drosophila hemolymph ~250-300 mOsm). Legacy unbounded Hill tail stays
+// reproducible via cut.priorPpk28Tail.
 export function ppk28Response(molarity, cut = {}) {
   if (cut.ppk28 || cut.taste) return 0
   if (!Number.isFinite(molarity) || molarity <= 0) return 1
-  const K_osm = 0.08 // M (hypothesis constrained by solute-suppression trend)
-  return 1 / (1 + (molarity / K_osm) ** 2)
+  const K_osm = 0.08 // M
+  const raw = 1 / (1 + (molarity / K_osm) ** 2)
+  if (cut.priorPpk28Tail) return raw
+  const isoCut = 0.4 // M (~400 mOsm hyperosmotic ceiling)
+  if (molarity >= isoCut) return 0
+  const floor = 1 / (1 + (isoCut / K_osm) ** 2)
+  return (raw - floor) / (1 - floor)
 }
 
 // Physical Raoult-law water-activity approximation (never zeros juice humidity).

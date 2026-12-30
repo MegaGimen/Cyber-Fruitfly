@@ -1,6 +1,10 @@
 // Reproducible 1-ms open-loop & closed-loop diagnosis of Wang, Zhao & Swank (2011)
 // Hill tension conversion (opt-in cut.hillIFMForce) vs reference motor/body.mjs.
-import { writeFileSync } from 'node:fs'
+// Uses exact four-group geometric-mean readiness with brake factor, and records
+// exact first closed-loop pulse divergence index.
+import { createHash } from 'node:crypto'
+import { execFileSync } from 'node:child_process'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { Thorax } from '../motor/body.mjs'
 import { family } from '../motor/flight.mjs'
 import { CandidateRoom } from '../thirst_circuit/candidate.mjs'
@@ -9,6 +13,14 @@ import { diskLab } from '../radial/disk.mjs'
 
 const round = (v, d = 4) => +Number(v).toFixed(d)
 const work = () => ({ body: new Thorax(), thirstCandidate: { wingPower: {} } })
+const sha = () => createHash('sha256')
+const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim()
+const dirtyTrackedFiles = git('status', '--porcelain', '--untracked-files=no').split('\n').filter(Boolean)
+
+function exactPriorReadiness(groups, brake = 0) {
+  const [dL, vL, dR, vR] = groups
+  return (1 - Math.exp(-3.1 * Math.sqrt(((dL + dR) * (vL + vR)) / 4))) * Math.exp(-6 * brake)
+}
 
 const variants = [
   ['prior', {}],
@@ -22,6 +34,7 @@ const variants = [
 
 const totalSteps = 150 // 1500 ms
 const trace = []
+const masks = { prior: [], defaultHill: [] }
 const closedLoop = []
 const trajectories = { prior: [], defaultHill: [] }
 
@@ -37,26 +50,31 @@ for (const [name, cut] of variants) {
   let msCount = 0
   if (name === 'prior' || name === 'defaultHill') {
     a.body.millisecond = function (mask, u, rho, c, tf) {
-      const res = orig.call(this, mask, u, rho, c, tf)
+      orig.call(this, mask, u, rho, c, tf)
       msCount++
+      const brake = u.wingBrake || 0
       if (name === 'prior') trace.push({ mask, u: { ...u }, rho, tf })
-      const realMs = w.ms + (msCount % 10)
-      if (realMs >= 180 && realMs <= 500 && msCount % 20 === 0) {
+      masks[name].push([w.ms, mask])
+      if (w.ms >= 180 && w.ms <= 500 && msCount % 20 === 0) {
         const active = Array.from(this.calcium).filter((v) => v > 0).length
         const caMean = this.calcium.reduce((s, v) => s + v, 0) / 24
-        const r = name === 'defaultHill' ? a.thirstCandidate.wingPower.fiber.readiness : null
+        const readiness =
+          name === 'defaultHill'
+            ? a.thirstCandidate.wingPower.fiber.readiness * Math.exp(-6 * brake)
+            : exactPriorReadiness(this.groups, brake)
+        const cs = a.thirstCandidate.wingPower.wingCS
         trajectories[name].push({
-          ms: realMs,
+          ms: w.ms,
           z: round(a.z, 3),
           stroke: round(this.stroke, 4),
           liftMicroN: round(this.fl + this.fr, 2),
           activeFibers: active,
           caMean: round(caMean, 4),
-          readiness: r === null ? round(1 - Math.exp(-3.1 * caMean), 4) : round(r, 4),
-          wingCS: round(a.brain.wings.wingCS ? a.brain.wings.wingCS.reduce((s, v) => s + v, 0) / a.brain.wings.wingCS.length : 0, 4),
+          readiness: round(readiness, 4),
+          brake: round(brake, 4),
+          wingCS: round(cs.reduce((s, v) => s + v, 0) / cs.length, 4),
         })
       }
-      return res
     }
   }
   for (let k = 0; k < totalSteps; k++) {
@@ -79,6 +97,19 @@ for (const [name, cut] of variants) {
     tookOff: maxZ > 0.5,
   })
 }
+
+const divIdx = masks.prior.findIndex(
+  ([t, m], i) => !masks.defaultHill[i] || masks.defaultHill[i][0] !== t || masks.defaultHill[i][1] !== m,
+)
+const firstMaskDivergence =
+  divIdx >= 0
+    ? {
+        idx: divIdx,
+        ms: masks.prior[divIdx][0],
+        priorMask: masks.prior[divIdx][1],
+        hillMask: masks.defaultHill[divIdx]?.[1] ?? null,
+      }
+    : null
 
 // Compute mean firing rate per cell across the captured prior trace
 const spikes = new Uint32Array(24)
@@ -104,8 +135,8 @@ for (const [name, cut] of variants) {
   for (let i = 0; i < trace.length; i++) {
     const f = trace[i]
     prep.body.millisecond(f.mask, f.u, f.rho, cut, f.tf)
-    const caMean = prep.body.calcium.reduce((s, v) => s + v, 0) / 24
-    const r = name === 'prior' ? 1 - Math.exp(-3.1 * caMean) : fib.readiness
+    const brake = f.u.wingBrake || 0
+    const r = name === 'prior' ? exactPriorReadiness(prep.body.groups, brake) : fib.readiness * Math.exp(-6 * brake)
     if (r > maxReadiness) maxReadiness = r
     if (prep.body.stroke > maxStroke) maxStroke = prep.body.stroke
     const lift = prep.body.fl + prep.body.fr
@@ -152,10 +183,16 @@ for (const parity of [0, 1]) {
 
 const out = {
   generatedAt: new Date().toISOString(),
+  gitHead: git('rev-parse', 'HEAD'),
+  dirtyTrackedFiles,
+  harness: sha().update(readFileSync(new URL(import.meta.url))).digest('hex'),
+  node: process.version,
   scenario: 'diskLab({ rv: 20 })',
   reference: forceReference,
   defaultMode: 'priorIFMForce (motor/body.mjs); Hill model is opt-in via cut.hillIFMForce',
+  readinessFormula: 'exact 4-group geometric mean with wingBrake factor (matches motor/body.mjs)',
   hopfThreshold: round(0.18 / 1.34, 4),
+  firstMaskDivergence,
   priorTrace: {
     activeThoraxMs: trace.length,
     meanSpikeHz,
@@ -173,6 +210,6 @@ const out = {
   },
 }
 
-const dest = process.argv[2] ?? 'results/audit/phase15ca_ifm_diagnosis.json'
+const dest = process.argv[2] ?? 'results/audit/phase15cb_ifm_diagnosis.json'
 writeFileSync(dest, JSON.stringify(out, null, 2) + '\n')
-console.log(JSON.stringify({ dest, closedLoop, openLoop, priorTrace: out.priorTrace, isolatedPools }, null, 2))
+console.log(JSON.stringify({ dest, gitHead: out.gitHead, firstMaskDivergence, closedLoop, openLoop }, null, 2))
