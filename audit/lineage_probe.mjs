@@ -142,6 +142,8 @@ function runFertilizedLineage() {
   if (!w.deposited) return { laid: false, layMs: w.ms, motherAlive: mother.alive }
   const layMs = w.ms
   const egg = structuredClone(w.brood[0])
+  const laidRecord = mother.reproductive.tract.eggs.at(-1)
+  assert.ok(laidRecord && laidRecord.fertilized === true && egg.stage === 0, 'laid egg must have verified fertilization record')
   const childCfg = {
     ...prepare('thirstSolo'),
     flies: [],
@@ -176,7 +178,14 @@ function runFertilizedLineage() {
     laid: true,
     emerged: true,
     transferMap: {
-      sourceWorld: { motherLocalId: mother.id, layMs, eggStage: egg.stage, fertilized: egg.fertilized },
+      sourceWorld: {
+        motherLocalId: mother.id,
+        layMs,
+        eggStage: egg.stage,
+        fertilized: laidRecord.fertilized,
+        spermUsed: laidRecord.spermUsed,
+        fertilizedAt: r(laidRecord.fertilizedAt, 3),
+      },
       childWorld: { childLocalId: child.id, childSex: child.sex, emergenceMs, endMs, observationMs: endMs - emergenceMs },
     },
     childAlive: child.alive,
@@ -205,6 +214,6 @@ const out = {
   unmatedCourt,
   fertilizedLineage,
 }
-const dest = process.argv[2] ?? 'results/audit/phase15cd_lineage.json'
+const dest = process.argv[2] ?? 'results/audit/phase15ce_lineage.json'
 writeFileSync(dest, JSON.stringify(out, null, 2) + '\n')
 console.log(JSON.stringify(out, null, 2))

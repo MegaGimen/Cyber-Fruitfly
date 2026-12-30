@@ -8,6 +8,7 @@ import { CandidateRoom } from '../thirst_circuit/candidate.mjs'
 import { saveCandidate, restoreCandidate } from '../thirst_circuit/checkpoint.mjs'
 import { prepare } from '../integrated/scenes.mjs'
 import { mealNL } from '../endocrine/hydration.mjs'
+import { parameters } from '../labella/placement.mjs'
 
 const r = (v, d = 4) => (v === null || v === undefined ? null : +Number(v).toFixed(d))
 const sha = () => createHash('sha256')
@@ -37,17 +38,18 @@ function runArm(name, cut, steps, keepTimes) {
   const rows = []
   const snapRow = () => {
     const s = a.stimulus, m = a.brain.mouth, j = a.jaw.last
-    assert.ok(j && j.at !== undefined && j.low !== undefined && j.hit, `missing jaw.last fields at ${w.ms}`)
+    assert.ok(j && j.at !== undefined && j.low !== undefined && j.hit && j.pose, `missing jaw.last fields at ${w.ms}`)
+    const ang = parameters(j.pose)
     const row = {
       ms: w.ms,
       poseAt: j.at,
       lipLowMm: r(j.low, 5),
       hit: Array.from(j.hit),
-      poseHinge: r(j.pose?.hinge, 4),
+      poseHinge: r(ang.hinge, 4),
       afterHinge: r(m.hinge, 4),
-      head: r(j.pose?.head, 4),
-      rostrum: r(j.pose?.rostrum, 4),
-      haustellum: r(j.pose?.haustellum, 4),
+      head: r(ang.head, 4),
+      rostrum: r(ang.rostrum, 4),
+      haustellum: r(ang.haustellum, 4),
       wet: Math.max(...s.waterLips) > 0.05,
       physLip: Math.max(...s.lipTouch) > 0,
       labMean: r(0.5 * (m.lab[0] + m.lab[1]), 3),
@@ -56,7 +58,11 @@ function runArm(name, cut, steps, keepTimes) {
       waterNL: r(a.stats.waterNL, 3),
       speed: r(a.speed, 4),
     }
-    assert.ok(row.poseAt !== null && row.lipLowMm !== null && row.hit !== null)
+    assert.ok(
+      row.poseAt !== null && row.lipLowMm !== null && row.hit !== null &&
+      row.head !== null && row.rostrum !== null && row.haustellum !== null,
+      `null pose angle at ${w.ms}`,
+    )
     for (const t of TYPES) row[t] = r(meanOf(t), 3)
     rows.push(row)
   }
@@ -88,7 +94,7 @@ const out = {
   branchPointMs: 500,
   arms,
 }
-const dest = process.argv[2] ?? 'results/audit/phase15cd_oral_pose.json'
+const dest = process.argv[2] ?? 'results/audit/phase15ce_oral_pose.json'
 writeFileSync(dest, JSON.stringify(out, null, 2) + '\n')
 console.log(JSON.stringify({
   dest,

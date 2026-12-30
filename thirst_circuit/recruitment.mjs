@@ -1,4 +1,5 @@
 import {plpLaunch} from './plp_pair.mjs'
+import { addCourtToLaunch } from './launch_court.mjs'
 import { settleSulfakinin } from './sulfakinin.mjs'
 import { chargeOwner, returnTouch } from './oral_returns.mjs'
 import { addFrontal } from './frontal_vision.mjs'
@@ -168,6 +169,7 @@ export function launchStep(a, s, cut) {
       v[i] = z.display[key][j]
     }
   if(!z)femaleAfferents(a,u,cut)
+  addCourtToLaunch(a, u, cut, blocked)
   shareDirection(a,q,u,cut,blocked)
   const air=tc.wingPower?.antenna
   for (const k of z?.display ? freeMale : z ? free : freeFemale) {

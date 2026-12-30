@@ -7,6 +7,7 @@ import { PeerCord } from './peer_cord.mjs'
 import { tasteFeedbackCells } from './taste_feedback.mjs'
 import { frontalCells, addFrontal, frontalDots } from './frontal_vision.mjs'
 import {attachConvergence,intermediates,converge,convergenceCurrent,projectionDots}from './court_projection.mjs'
+import { addLaunchToCourt } from './launch_court.mjs'
 import { displayLocal, attachDisplay, displayDots } from './display.mjs'
 // MaleCNS v1.0 local courtship circuit. Inputs are LC10a receptive fields,
 // upstream spike trains, ascending feedback and the fly's own physiology.
@@ -202,6 +203,7 @@ export function updateCourt(a, cut) {
   const g = (1 + b.dopamine) / (1 + b.tyrR + a.h.satiety)
   const inputs = z.display?.output
   if (inputs) for (let i = 0; i < current.length; i++) current[i] += inputs.pc[i] / 130
+  addLaunchToCourt(a, 'pc', current, cut, blocked)
   z.modulation = g * exp(-0.01 * (inhibition / 0.005 + r.filter.inhibition / 0.042))
   stepPool('pc', z.pc, current, 1, 0.055, cut, blocked, cut.P1, z.modulation)
   if (cut.pc16) for (const j of views.pc16) z.pc[j] = 0
@@ -224,6 +226,7 @@ export function updateCourt(a, cut) {
     const other = key === 'pip' ? 'pmp' : 'pip'
     for (let j = 0; j < target.length; j++) target[j] /= key === 'pip' ? 466 : 980
     for(let i=0;i<target.length;i++)target[i]+=convergenceCurrent(key,i,extension[key])
+    addLaunchToCourt(a, key, target, cut, blocked)
     recurrent(z, key, target, [
       [other, w[other]],
       ['an', an],
@@ -244,6 +247,7 @@ export function updateCourt(a, cut) {
   P['mal>engage'](z.mal, e, z.inhArea)
   olfactory(z, 'engage', e, 1)
   if (inputs) for (let j = 0; j < e.length; j++) e[j] += inputs.engage[j]
+  addLaunchToCourt(a, 'engage', e, cut, blocked)
   z.engagement = b.mate = r.engagement.current
 }
 
