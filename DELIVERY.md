@@ -1,3 +1,11 @@
+# 15CA · 动力肌失飞根因定位与恢复默认、着陆/绕糖复核（`a95380d`）
+
+**未达 1.0 发布标准，公开页保持 15BE。** 代码 `a95380d`，结果 `e6ded28`。详述见 [ping.md 顶部](ping.md) 与 [IFM_CALCIUM.md](audit/IFM_CALCIUM.md)。
+
+- **已修复**：Wang 2011 Hill 动力肌换算改为可选实验分支 `cut.hillIFMForce`，恢复默认 `motor/body.mjs` 转换；`audit/ifm_force.test.mjs` 5/5 通过，50 文件单测 161/162 通过（[phase15ca_unit.txt](results/audit/phase15ca_unit.txt)，唯一失败为历史 420 ms 口腔含液断言）。
+- **新证据**：[phase15ca_ifm_diagnosis.json](results/audit/phase15ca_ifm_diagnosis.json)、[phase15ca_landing_reflight.json](results/audit/phase15ca_landing_reflight.json)、[phase15ca_thirst_orbit.json](results/audit/phase15ca_thirst_orbit.json)。
+- **保留失败/未通过**：自然触地停翅与复飞、纯水 ~3.9 nL 天花板（`priorMouthTouch` 为 10.857 nL、`fullConductance` 为 0 nL）、饱态仍进食 70.9 nL、同版繁殖谱系、48 小时生存与对照。
+
 # 15BU–BW · 研究预览，尚未正式发布
 
 [研究观察室](http://127.0.0.1:8867/research-2f1d8aa.html?scene=life&channel=contactCells)已上线本机。[上手和复验方法](audit/CONTACT_VIEW.md)含近景、场景和 20000 步核对。[当前五项](ping.md)与[足部到翼的测试](audit/MOONLANDER.md)。保留水池短饮、摄入超量、420 ms 口腔含液和触地未停翅等失败。

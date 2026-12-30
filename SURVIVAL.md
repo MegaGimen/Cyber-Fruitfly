@@ -1,3 +1,8 @@
+# 15CA · 短期饥渴/纯水对照与 6 小时存档说明
+
+- BT `7163f8d` 的 6 小时存档保持在 `81482ae`（存活，41 组进食共 2,580 nL，纯水 0 nL，飞行 0 次）；新版本 `a95380d` 尚未运行多日长测或剥夺对照。
+- 短期对照 [phase15ca_thirst_orbit.json](results/audit/phase15ca_thirst_orbit.json) 显示：`thirstSolo` 60 s 多数个体通过糖液补水（`Δwater = +0.0059` 至 `+0.0158`），纯水摄入在 `pool_default_30s`（3.948 nL）、`state_4119_thirstyOnly`（3.902 nL）与全水对照 `conc_4119_0mM_allWater`（3.821 nL）均止步于 ~3.8–3.95 nL；`pool_priorMouthTouch_30s` 达 10.857 nL，`pool_fullConductance_30s` 为 0 nL，`state_4119_sated` 仍进食 70.885 nL。
+
 # 15BU–BW · 一只成年个体的重复进食
 
 慢速长测以 7163f8d 运行。前 30 分钟 11 组共 723.9 nL 糖液，嗉囊储量最高 64.32 nL，未触及上限，体水超量 372.76 nL。仍然没有纯水和飞行。没有把有外部逼近的另一场起飞或过去的 48 小时计入。校核命令为 `node audit/animal_inventory.mjs results/audit/survival-phase15/{bt-900s,bt-1800s}`。

@@ -1,3 +1,10 @@
+# 15CA · 动力肌诊断、着陆分离指标与 `b.hunger` 审计
+
+- **飞行肌回归保护**：`audit/ifm_force.test.mjs` 强制要求默认 `{}` 在 `diskLab({ rv: 20 })` 600 ms 内保持起飞（`z > 1.0 mm`，24/24 肌纤维活跃），同时可选 `cut.hillIFMForce` 必须复现闭环失飞与开环回放 `maxStroke > 0.9`。
+- **着陆/复飞指标分离**：[phase15ca_landing_reflight.json](results/audit/phase15ca_landing_reflight.json) 分开记录足触、支撑力、翼拍、第三腋片（`iii1/iii3`）、停稳与复飞；仅在强断 `ifm` 时出现停振与停稳，不能计为自然着陆通过。
+- **`b.hunger` 产卵门控核查**：`CandidateRoom` 雌性 `court` 场景下强制 `hunger = 0` vs `1` 对 `banc.vpo` 与 `bend` 的影响均为 `0`（因 `receiveSound` 覆盖了 `reproduction/oviposition.mjs:82` 的旧分支）。剩余消费点为 `motor/initiation.mjs:67,74`、`motor/odor-history.mjs:28`、`physiology/sleep.mjs:113` 及旧 `reproduction/arena.mjs:123`。
+- **保留旧失败**：`audit/oral_motifs.test.mjs:122`（420 ms `motif.volumeNL > 0`）与纯水 ~3.9 nL 上限未放宽、未隐藏。
+
 # 15BU–BW · 查看真实入口和落地时序
 
 [三组面板 20,000 步对比](audit/CONTACT_VIEW.md)通过，存档内和真实网页的取液、咽下、余量和神经活动都按选定帧比对。研究版不能覆盖旧的纯水失败。按[触足传入标准](audit/MOONLANDER.md)还须按 bodyId 验证，说明是否曾承重、保持安静、折翼及再起飞。仅关闭肌肉神经还不能在原窗内停振，不降低限时。

@@ -1,3 +1,42 @@
+# 2026-12-30 · 15CA 根因定位与恢复、着陆/复飞及绕糖补水复核（`a95380d`）
+
+**状态：15CA 动力肌失飞已定位并恢复默认起飞；1.0 尚未验收。** 代码提交 `a95380d`，结果提交 `e6ded28`。未触碰 `NNN` / `NNN-bridge` 分支或旁人改动文件。磁盘已恢复至 ~27 GiB 可用，RAM 可用 ~1.59 GiB。
+
+## 五项终点进展
+
+1. **局部神经与飞行肌（Priority 1 已解决，着陆/复飞仍未过）**
+   - [IFM_CALCIUM.md](audit/IFM_CALCIUM.md) + [phase15ca_ifm_diagnosis.json](results/audit/phase15ca_ifm_diagnosis.json)：精确 1 ms 开环回放 `prior` 24 路脉冲序列（1,380 ms 活跃，均值 8.30 Hz），**全部 6 种 Wang 2011 Hill 变体均达完整翼拍与升力**（`defaultHill` `maxStroke=1.0696`、`maxLift=9.98 µN`，停放电后衰减 535 ms，比 `prior` 736 ms 快 201 ms）。闭环 `diskLab({ rv: 20 })` 下全部 6 种 Hill 变体失飞（`maxZ=0, maxActiveFibers=7/24`）：因初始逼近脉冲仅募集 7/24 根肌纤维，逐纤维 Hill 平均将 `readiness` 锁死在 ≤ 0.29（实际 0.249 vs `prior` 0.481），无法跨过 `wingCS` 反馈点燃门槛及 Hopf 阈值 0.1343。
+   - **修复**：`thirst_circuit/ifm_force.mjs` 改为显式可选实验分支 `cut.hillIFMForce`，保留全部敏感性开关；默认 `main` 恢复已验证 `motor/body.mjs` 换算。50 文件全量单测 **161/162 通过**（[phase15ca_unit.txt](results/audit/phase15ca_unit.txt)），新增 `audit/ifm_force.test.mjs` 5/5 通过，唯一失败仍为历史 `audit/oral_motifs.test.mjs:122` 420 ms 口内含液断言。
+   - **着陆/复飞复核**（[phase15ca_landing_reflight.json](results/audit/phase15ca_landing_reflight.json)）：`rapid_19mm_riser0` 与 `riser3` 正常起飞（620 ms 离地，`maxZ=3.967/4.507 mm`），`stationary_19mm` 与 `reverse_19mm` 均未起飞（`maxZ=0, maxStroke=0`）。`noMoon`、`noDNp07`、`noDNp10`、`noWingFB` 均保持起飞且 6 s 内未着陆；仅 `noIFM_acute2s` 在 2000 ms 强断动力肌神经后于 2300 ms 获支撑、2750 ms 停振、5100 ms 停稳。自然触地停翅与停稳复飞仍未通过。
+   - **`b.hunger` 门控核查**：在 `CandidateRoom` 的雌性 `court` 场景下，将 `f.brain.hunger` 强制设为 0 vs 1 运行 30 步，`f.brain.banc.vpo` 最大差异为 **`0`**，`bend`（产卵）差异为 **`0`**（因 `bindHearing(a)` 已覆盖 `receiveSound`，绕过 `reproduction/oviposition.mjs:82` 的旧 `else` 分支）。`motor/initiation.mjs:67,74`、`motor/odor-history.mjs:28`、`physiology/sleep.mjs:113` 仍读取 `b.hunger`。
+2. **绕糖与纯水补水（Priority 3 发现关键上限，待下一轮定位机制）**
+   - [phase15ca_thirst_orbit.json](results/audit/phase15ca_thirst_orbit.json)（20 例）：
+     - `thirstSolo` 60 s：4119（原/镜像）纯水 0 nL、糖液 66.95/43.205 nL、体水 +0.0111/+0.0059；319421（原/镜像）纯水 **2.779/2.815 nL**、糖液 94.714/55.328 nL、体水 +0.0158/+0.0089；4 个新留出种子中 1/4 喝到纯水（523007: 2.784 nL），4/4 均经糖液补水（62.46–67.02 nL，体水 +0.0096 至 +0.0115）。
+     - **关键线索**：`pool_default_30s`（3.948 nL，实测前 6 s 已喝完 3.9479 nL）、`state_4119_thirstyOnly`（3.902 nL）、以及三盘全为纯水的 `conc_4119_0mM_allWater`（3.821 nL）全部撞在同一 ~3.8–3.95 nL 天花板；而 `pool_priorMouthTouch_30s` 升至 **10.857 nL**，`pool_fullConductance_30s` 降至 **0 nL**。
+     - `state_4119_hungryOnly` 饮水 0、进食 0；`state_4119_sated` 仍进食 70.885 nL；`ctrl_4119_noDishes` 全零。
+     - 注明：本次 `phase15ca_thirst_orbit.json` 运行时脚本误读 `d.water`（实际字段为 `d.pure`），因此 per-dish `wDwell`/`wVis` 标签未拆分；`audit/thirst_orbit_audit.mjs` 已在 `a95380d` 中修正为 `d.pure` 供复跑。
+3. **繁殖（未通过）**：仍缺当前版未受精双亲自主相遇至同谱系后代独立生活的证据。
+4. **观察室（未更新）**：本机研究版仍为 `2f1d8aa`（8867），公开页仍为旧版 15BE，未替换。
+5. **长测与复现（未通过）**：BT 6 小时基线仍保持存档 `81482ae`；新版本未跑 48 小时及剥夺对照。
+
+## 复现命令
+
+```bash
+cd /home/research/NNN/Cyber-Fruitfly
+CYBER_CNS_MMAP=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 MALLOC_ARENA_MAX=1 \
+  node --expose-gc --max-old-space-size=184 --max-semi-space-size=3 \
+  --import ./tools/retina/preload.mjs --import ./tools/cord/preload.mjs \
+  --test audit/ifm_force.test.mjs
+```
+
+## 下一步
+
+1. 基于 `pool_priorMouthTouch_30s = 10.857 nL` vs `pool_default_30s = 3.948 nL` vs `pool_fullConductance_30s = 0 nL` 的强烈对比，定位口器触觉/电导归一化为何在约 3.9 nL 后停止纯水泵吸，并在 `audit/thirst_orbit_audit.mjs`（已修 `d.pure`）上复核分盘轨迹与唇触。
+2. 排查自然着陆时翅反馈/Moonlander/第三腋片为何不能在不强断 `ifm` 的条件下停振。
+3. 在磁盘充裕的前提下评估新模型独立目录长测及 `motor/initiation.mjs` 等剩余 `b.hunger` 消费点。
+
+---
+
 # 2026-12-30 · 15BX–BZ 与 15CA 草稿交接
 
 **状态为交接，1.0 尚未验收。** 收到“阅读 pong.md 交付回应继续”请执行 [pong 顶部](pong.md)。本次只整理既有证据与检查点，未启动新计算。下方各轮的“正在运行”按当时状态理解。

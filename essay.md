@@ -1,3 +1,7 @@
+## 15CA · 离体肌纤维张力与胸腔振荡器耦合
+
+依据 [Wang、Zhao 与 Swank，2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3207158/)表 2 的 pCa₅₀ 与 Hill 斜率构建的逐纤维张力模型在精确回放 24 路脉冲（均值 8.30 Hz）时能达到 `stroke = 1.0696`、`lift = 9.98 µN` 且停放电后衰减比原模型快 201 ms（535 vs 736 ms）；但在闭环 `diskLab({ rv: 20 })` 中因初始逼近只募集 7/24 根肌纤维，逐纤维平均将 `readiness` 上限锁在活跃比例 ≤ 0.29（实际 0.249），低于点燃 `wingCS` 反馈募集其余 17 根纤维的阈值，最终跌破 Van der Pol Hopf 阈值 `0.18/1.34 = 0.1343` 而失飞。故保留为 `cut.hillIFMForce` 可选实验分支，默认恢复 `motor/body.mjs`。详见 [IFM_CALCIUM.md](audit/IFM_CALCIUM.md)。
+
 ## 15BU–BW · 触觉、传力和时钟
 
 [翼部触觉与停飞预印本图 6](https://pmc.ncbi.nlm.nih.gov/articles/PMC13596260/)使用 BANC 的六颗 Moonlander。从两个独立标本重查对应关系。右 T1 的形态搜索结果与明确标记不一致，保留缺失。[标本内接触清单和干预](audit/MOONLANDER.md)显示中继反应并不足以停飞。动力肌的[发放和机械动力](https://pmc.ncbi.nlm.nih.gov/articles/PMC1449689/)有不同的时间过程。没有将光照强度换成实测电流。另见[保持首个电极峰值的水感对照](audit/PPK_TERMINAL_TIME.md)和[口器面板物理量的来源](audit/CONTACT_VIEW.md)。
