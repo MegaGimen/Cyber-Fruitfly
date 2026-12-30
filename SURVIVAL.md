@@ -1,3 +1,11 @@
+# 15CD · 同版 `test15cc`（`ce9813f`）续跑至 15 分钟
+
+- 180 秒原始存档备份于 `/home/research/NNN/phase15/test15cc-180s-bak`；续跑结果见 [phase15cd_inventory_15m.json](results/audit/phase15cd_inventory_15m.json)：
+  - [normal](results/audit/phase15cd_survival_15m_normal.json)：`0.25 h` 存活，7 餐 `441.22 nL`，纯水 `0`，`w: 0.7563→1.0`，`e: 0.7142→1.0`，`overflow=136.63 nL`，`maxError=2.74e-11`。
+  - [noFood](results/audit/phase15cd_survival_15m_noFood.json)：`0.25 h` 存活，0 餐 `0 nL`，纯水 `0`，`w: 0.7563→0.7496`，`e: 0.7142→0.7109`，`overflow=0`，`maxError=5.13e-12`。
+  - [noWater](results/audit/phase15cd_survival_15m_noWater.json)：`0.25 h` 存活，5 餐 `468.401 nL`，纯水 `0`，`w: 0.7563→1.0`，`e: 0.7142→1.0`，`overflow=144.92 nL`，`maxError=2.34e-11`。
+- 均已触发 `600 s` 灰尘事件；全程亮期、零飞行、零纯水，且存在糖液超量，尚无 48 小时验收。
+
 # 15CC · 同版 `ce9813f` 180 秒生存与剥夺对照
 
 - [phase15cc_survival_180s.json](results/audit/phase15cc_survival_180s.json)（检查点 `/home/research/NNN/phase15/test15cc`，可续跑）：

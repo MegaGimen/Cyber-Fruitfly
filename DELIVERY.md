@@ -1,3 +1,10 @@
+# 15CD · 求偶 `P1` 坍缩定位、`AN19B001` 停振分析与 `test15cc` 15 分钟对照（`f3b2db1` / `a03d063` / `e668801`）
+
+**未达 1.0 发布标准，公开页保持 15BE。** 零控制器改动（保持 `ce9813f` 存档兼容），8 份紧凑结果提交 `e668801`。详述见 [ping.md 顶部](ping.md)。
+
+- **新证据**：[phase15cd_court_bottleneck.json](results/audit/phase15cd_court_bottleneck.json)（定位 `CandidateRoom` `peakP1Mean=0.0233` vs `peakP1MaxCell=0.9919`）、[phase15cd_landing_an19.json](results/audit/phase15cd_landing_an19.json)（`cut_tdtWing` 升台 990 ms / 地面 650 ms 停振，`cut_priorWingSet` 不停振）、[phase15cd_lineage.json](results/audit/phase15cd_lineage.json)（阳性夹具通过，羽化时刻修正为 `921580385 ms`）、[phase15cd_oral_pose.json](results/audit/phase15cd_oral_pose.json)（零空值）、[phase15cd_survival_15m_normal.json](results/audit/phase15cd_survival_15m_normal.json) 等 15 分钟对照与 [phase15cd_inventory_15m.json](results/audit/phase15cd_inventory_15m.json)。
+- **保留失败/未过**：未配对求偶接合、自然触地停翅与复飞、`normal`/`noWater` 15 分钟超量 `136.6/144.9 nL`、420 ms 历史断言、同版 48 小时与昼夜对照。
+
 # 15CC · 全水与逐段绕圈修正、口器/着陆电流预算与同版生存/繁殖实测（`ce9813f` / `13bf09d`）
 
 **未达 1.0 发布标准，公开页保持 15BE。** 代码冻结 `ce9813f`，结果 `13bf09d`。详述与 `wingCS_acute2s` 时刻勘误见 [ping.md 顶部](ping.md)。

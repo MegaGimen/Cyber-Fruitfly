@@ -1,3 +1,7 @@
+## 15CD · 求偶 `P1` 均值坍缩与 `AN19B001` 翅传入维持环
+
+[phase15cd_court_bottleneck.json](results/audit/phase15cd_court_bottleneck.json) 显示在 `orchard` 30 秒内，`CandidateRoom` 的 `court.pc` 单细胞峰值达 `0.9919`，但群体均值仅 `0.0233`（对比 `IntegratedRoom` `0.9639`），直接拉低 `pIP10`（`0.0959` vs `0.8033`）、发声（`0.0981` vs `1.0`）、`aSP22` 与夹持（`0.0207` vs `0.6741`）。[phase15cd_landing_an19.json](results/audit/phase15cd_landing_an19.json) 进一步证明仅切断翅应变至 `AN19B001`（`cut_tdtWing`）即可在升台 `990 ms`、地面 `650 ms` 内停振，而仅移除额外 164 条翅传入（`cut_priorWingSet`）不能停振。
+
 ## 15CC · 口器触姿、飞行肌电流预算、同版繁殖与 180 秒剥夺对照
 
 冻结版 `ce9813f` 下：[oral_pose_budget.mjs](audit/oral_pose_budget.mjs) 确认 `pool` 在 `600 ms` 失触、`noPharynxCollaterals` 在 `850 ms` 失触 / `900 ms` 再触 / `1350 ms` 再失触；[landing_budget.mjs](audit/landing_budget.mjs) 定量显示 `stage19mm_support`（`2800 ms`）下 `wingCS=0.910` 仍维持 `uIfm=228.92`、`raiseAtPower=0.580`、`ifm=0.976`，而急性切断 `wingCS` 仅 `200 ms` 后 `uIfm` 骤降至 `30.94`、`fbIfm` 转为 `-0.40`、`ifm` 降至 `0.081`；同版 [lineage_probe.mjs](audit/lineage_probe.mjs) 与 [survival_pilot.mjs](audit/survival_pilot.mjs) 完成 180 秒 `normal`/`noFood`/`noWater` 对照与受精卵发育→子代自主活动验证。

@@ -1,3 +1,9 @@
+# 15CD · 物理接合守恒、阳性夹具与 `jaw.last` 非空校验
+
+- **繁殖物理读数**：`audit/lineage_probe.mjs` 强制读取 `w.links[0].seal`、`m.reproductive.store.sperm/ejected`、`f.reproductive.tract.spermReceived/stored`，校验精子守恒并先跑阳性夹具；羽化时刻 `emergenceMs` 在子代步进前记录，并附跨世界 `transferMap`。
+- **口器姿态校验**：`audit/oral_pose_budget.mjs` 强制读取并断言 `jaw.last.at`、`low`、`hit` 非空。
+- **求偶与着陆对照**：[phase15cd_court_bottleneck.json](results/audit/phase15cd_court_bottleneck.json) 与 [phase15cd_landing_an19.json](results/audit/phase15cd_landing_an19.json) 均保留完整失败项，不以断路对照替代自然行为通过。
+
 # 15CC · 假设标注、逐段角范围与同版对照准则
 
 - **假设透明性**：Cameron 等 (2010, [PMID 20364123](https://pubmed.ncbi.nlm.nih.gov/20364123/)) 仅支持溶质抑制趋势；`0.4 M` 截断、`0.08 M` 尺度与低浓度重标定均标注为建模假设。

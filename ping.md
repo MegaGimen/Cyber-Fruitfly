@@ -1,3 +1,57 @@
+# 2026-12-30 · 15CD 定位求偶 P1 坍缩、`AN19B001` 翅传入停振机制与 `test15cc` 15 分钟对照（`f3b2db1` / `a03d063` / `e668801`）
+
+**状态：15CC 全部读数与缺口已修正，定位出两个单点根因（求偶 `P1` 均值坍缩与 `tdtWing` 维持飞行），并完成同版 `test15cc` 3→15 分钟续跑；1.0 尚未验收。** 脚本冻结 `f3b2db1` / `a03d063`（零控制器改动，保持 `ce9813f` 存档兼容），8 份紧凑结果提交于 `e668801`（`1.8–23 KB`）。未触碰 `NNN` / `NNN-bridge`、未改 `pong.md` / `swap.md` 或旁人文件。
+
+## 五项终点进展
+
+1. **繁殖与求偶瓶颈定位（[phase15cd_lineage.json](results/audit/phase15cd_lineage.json)、[phase15cd_court_bottleneck.json](results/audit/phase15cd_court_bottleneck.json)）**
+   - **修正读数与阳性夹具**：`lineage_probe.mjs` 改读 `w.links[0].seal`、雄 `store.sperm/ejected`、雌 `tract.spermReceived/stored`，内置合成阳性夹具已验证检出（`engagedMs=10, ejected=25, spermReceived=25`）。`unmatedCourt`（60 s）结果与独立复核完全一致：`nearMs=3130`, `sitesMs=1150`, `frontLegMs=1120`, `songMotorMs=520`, `emissionAbove01Ms=0`, `peakEmission=0.0953`, `peakFemaleHearing=0.7037`, `peakFemalePC1=0.649`, `peakFemaleVPO=0.129`, `peakFemaleOpening=0.120`, `peakClasp=0.0208`, `engagedMs=0`, `ejected=0`, `spermReceived=0`（`spermConserved=true, mated=false`）。
+   - **预受精谱系时间与映射修正**：羽化前首刻 `emergenceMs=921580385 ms`（观察至 `921640385 ms`，共 `60000 ms`），附跨世界 `transferMap`（`motherLocalId: 1` → `childLocalId: 1`，雌，自主存活移动 `455.02 mm`，`foodNL=0, waterNL=0`）。
+   - **单点瓶颈定位（`orchard 30 s`）**：
+     | 模型 | `peakP1Mean` | `peakP1MaxCell` | `peakPip` | `peakSongMotor` | `peakEmission` | `peakAsp` | `peakCurl` | `peakClasp` | `peakFemVPO` | `peakFemOpen` |
+     | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+     | `CandidateRoom_default` | `0.0233` | `0.9919` | `0.0959` | `0.1555` | `0.0981` | `0.1085` | `0.0214` | `0.0207` | `0.125` | `0.116` |
+     | `CandidateRoom_gradedASP` | `0.0233` | `0.9919` | `0.0850` | `0.1473` | `0.0884` | `0.0297` | `0.0344` | `0.0336` | `0.125` | `0.116` |
+     | `IntegratedRoom_baseline` | `0.9639` | `0` | `0.8033` | `0.6694` | `1.0000` | `0.7710` | `0.7384` | `0.6741` | `0.995` | `0.944` |
+     - **`CandidateRoom` 中少数 P1 细胞高达 `0.9919` 但群体均值塌缩至 `0.0233`（低 42×）**，是下游发声、夹持与雌性开唇全面偏低的直接起点；`gradedASP` 并不能弥补。
+
+2. **着陆与 `AN19B001` 同状态干预（[phase15cd_landing_an19.json](results/audit/phase15cd_landing_an19.json)）**
+   - 均从各自 `2710 ms` 存档分叉至 `7000 ms`（不重复计 `fbIfm`）：
+     - **`cut_tdtWing`**（仅断翅应变 → `AN19B001`）：升台 `2720 ms` 首触 → `3710 ms` 停振（`dt=990 ms`, `endStroke=0`）；静止地面 `3330 ms` → `3980 ms` 停振（`dt=650 ms`, `endStroke=0`）。
+     - **`cut_raiseToPower`**：升台 `2720→3910 ms`（`1190 ms`）；静止地面 `4330→5590 ms`（`1260 ms`）。
+     - **`cut_wingCS`**：升台 `2730→3520 ms`（`790 ms`）；静止地面 `3120→3520 ms`（`400 ms`）。
+     - **`cut_priorWingSet`**、**`cut_moon`**、**`cut_noWingGABA`** 在两种条件下均不停振（`endStroke=1.046–1.079`）。自然触地停翅与停稳复飞仍未通过。
+
+3. **口器姿态修复（[phase15cd_oral_pose.json](results/audit/phase15cd_oral_pose.json)）**
+   - 改读 `jaw.last.at`、`low`、`pose`、`hit`（断言零空值）：`600 ms` 步读取 `590 ms` 姿态，`lipLowMm=0.26012`（高于 `0.25 mm` 液面），`hit=[-1,-1]`，`poseHinge=0.8178`，`afterHinge=0.7121`。保留 `600 ms` 断唇及 `noPharynxCollaterals` `850/900/1350 ms` 失触再触。
+
+4. **同版 `test15cc` 15 分钟生存与剥夺对照（[phase15cd_inventory_15m.json](results/audit/phase15cd_inventory_15m.json)）**
+   - 原 180 秒存档已备份至 `/home/research/NNN/phase15/test15cc-180s-bak`；三组同版续跑至 `0.25 h`（均触发 `600 s` 灰尘事件）：
+     - [normal](results/audit/phase15cd_survival_15m_normal.json)：存活，7 餐 `441.22 nL`，纯水 `0`，`w: 0.7563→1.0`，`e: 0.7142→1.0`，`overflow=136.63 nL`，`maxError=2.74e-11`。
+     - [noFood](results/audit/phase15cd_survival_15m_noFood.json)：存活，0 餐 `0 nL`，纯水 `0`，`w: 0.7563→0.7496`，`e: 0.7142→0.7109`，`overflow=0`，`maxError=5.13e-12`。
+     - [noWater](results/audit/phase15cd_survival_15m_noWater.json)：存活，5 餐 `468.401 nL`，纯水 `0`，`w: 0.7563→1.0`，`e: 0.7142→1.0`，`overflow=144.92 nL`，`maxError=2.34e-11`。
+   - 仍处全亮期且无飞行/纯水摄入，尚有糖液超量，未过 48 小时验收。
+
+5. **观察室**：研究版仍为 `2f1d8aa`，公开页仍为 15BE，待统一行为达标后更新。
+
+## 复现命令
+
+```bash
+cd /home/research/NNN/Cyber-Fruitfly
+CYBER_CNS_MMAP=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 MALLOC_ARENA_MAX=1 \
+  nice -n 5 node --expose-gc --max-old-space-size=184 --max-semi-space-size=3 \
+  --import ./tools/retina/preload.mjs --import ./tools/cord/preload.mjs \
+  audit/court_bottleneck.mjs /tmp/court_bottleneck.json
+```
+
+## 下一步
+
+1. 在 `thirst_circuit/social.mjs` 中排查 `CandidateRoom` 雄蝇 `court.pc` 为何少数细胞饱和（`0.9919`）而均值仅 `0.0233`（对比 `IntegratedRoom` `0.9639`），重点核查 `da`（`0`）、`tarsal`（`1.1505`）与 `pc` 稀疏投射/抑制权重。
+2. 结合 `cut_tdtWing`（升台 `990 ms` / 地面 `650 ms` 停振）进一步核查 `AN19B001` 翅传入在触地卸载时的自然减弱与足触抑制耦合，在不强加“足触即关翅”规则的前提下探索具身修复。
+3. 资源空闲时继续将 `test15cc` 推进至更长里程碑（跨昼夜）。
+
+---
+
 # 2026-12-30 · 15CC 假设澄清、全水与逐段绕圈修正、口器/着陆电流预算与同版生存/繁殖实测（`ce9813f` / `13bf09d`）
 
 **状态：15CB 复核问题全部逐项纠正并补齐同版生存/剥夺与繁殖实测；1.0 尚未验收。** 代码冻结于 `ce9813f`，5 份紧凑结果提交于 `13bf09d`（每份 `1.1–22 KB`）。未触碰 `NNN` / `NNN-bridge`、未改 `pong.md` / `swap.md` 或旁人文件。
