@@ -1,0 +1,109 @@
+{
+  "head": "4a4b0463bf5e2653124252d0ae7ab8692fb440d6",
+  "script": "7f6b75429b8d0bcb043d2b424afb897c9bd5a30af2524fac4acb8662af3c5ff2",
+  "pulse": {
+    "mode": "pulse",
+    "epochs": [
+      {
+        "feedback": 34.92299669825055,
+        "forward": 0.8869969110668168,
+        "frames": 50
+      },
+      {
+        "feedback": 0,
+        "forward": 0,
+        "frames": 30
+      },
+      {
+        "feedback": 65.23017544994049,
+        "forward": 3.2942601907899403,
+        "frames": 70
+      }
+    ],
+    "peaks": {
+      "P1": 0.02335552830299972,
+      "pip": 0.08545377631364573,
+      "emit": 0.03635789955096907,
+      "clasp": 0.010471213608853542,
+      "curl": 0.010829651927323406,
+      "opening": 0.08617156327161474
+    },
+    "spikes": 1,
+    "engaged": 0,
+    "ejected": 0,
+    "received": 0,
+    "early": "5e742538af51743f5c2499ca544d65e6e011782bc6ee413cd636d7fdf82ab0f1",
+    "physicalSha": "f0b28bea153dd30c0ad6b6987797ef049bb96ba87ac24deea25d73c41278c3c0",
+    "neuralSha": "3ea6bacef3eb11e5d99f094c0e297e0782be8962c2b0e2e223359b641195ba40"
+  },
+  "intact": {
+    "mode": "intact",
+    "epochs": [
+      {
+        "feedback": 34.92299669825055,
+        "forward": 0.8869969110668168,
+        "frames": 50
+      },
+      {
+        "feedback": 36.30957755714179,
+        "forward": 2.7524015843205447,
+        "frames": 30
+      },
+      {
+        "feedback": 65.21113395283865,
+        "forward": 3.311727695301454,
+        "frames": 70
+      }
+    ],
+    "peaks": {
+      "P1": 0.02324277816092317,
+      "pip": 0.08548859142712777,
+      "emit": 0.040772717035677246,
+      "clasp": 0.010469105590495378,
+      "curl": 0.010827471771204479,
+      "opening": 0.0865682935017272
+    },
+    "spikes": 1,
+    "engaged": 0,
+    "ejected": 0,
+    "received": 0,
+    "early": "d02a37f54166ee1d78449b54c50233109e37059bb5fe5b43a5c6354dfd5ce5f6",
+    "physicalSha": "1d2d68daadbc5e5710a8076c139ff9c0a5062ac03cae1e155e0dbee50e5c1c96",
+    "neuralSha": "cf9226b9284cd484329d5f4816f491b0dae08a22261489558bace340dc817588"
+  },
+  "off": {
+    "mode": "off",
+    "epochs": [
+      {
+        "feedback": 0,
+        "forward": 0,
+        "frames": 50
+      },
+      {
+        "feedback": 0,
+        "forward": 0,
+        "frames": 30
+      },
+      {
+        "feedback": 0,
+        "forward": 0,
+        "frames": 70
+      }
+    ],
+    "peaks": {
+      "P1": 0.023325390177694354,
+      "pip": 0.11482437178308327,
+      "emit": 0.09810628919236662,
+      "clasp": 0.02066686905862699,
+      "curl": 0.021368266721446875,
+      "opening": 0.1163652265404223
+    },
+    "spikes": 3,
+    "engaged": 0,
+    "ejected": 0,
+    "received": 0,
+    "early": "adf4a1553708e51729a74e03087bd0305fdac984aa608ad865c1cb5c2a3b456e",
+    "physicalSha": "e3c118164ab8cd019b4ef36b2537b57d8aeecc18ea31e144598ce5014dfe4aa8",
+    "neuralSha": "12a0833031f949deced0cc8706531a2dcb27f5d30b209f585bef9ee05ade3a9a"
+  }
+}

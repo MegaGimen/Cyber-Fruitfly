@@ -1,0 +1,108 @@
+{
+  "gitHead": "4a4b046",
+  "gitDirty": false,
+  "candidateSha256": "250a463fa2a9e06b29288c8dbf6ef4436bf0e0af34328ad8f50a56d69817965b",
+  "checkpointSha256": "3936525aed324cc0d0cf107b853aaa7e7961015ac56eb9da5f34774b08638ed9",
+  "circuitSha256": "9c47ae4e99401ae032ee9a7273cda09a45cd5931700110db416707a5988de230",
+  "worldSha256": "dafe923ccc7518f1d0d0aa7393eb33aacba52e6e52b3ef56085e16930626e676",
+  "runtimeSha256": "94c2d13d70da8f148ab92a053ac8a9479d2cd41bb9597f24fdb1abfd876c918f",
+  "timestamp": "2026-12-30T13:06:33.193Z",
+  "command": "node audit/survival_pilot.mjs --mode noWater --resume /home/research/NNN/audit-db0adcb.V2OEPQ/resume/noWater --checkpoint-dir /home/research/NNN/audit-db0adcb.V2OEPQ/resume/noWater --hours 0.0501 --out /home/research/NNN/audit-db0adcb.V2OEPQ/resume/noWater.json",
+  "note": "Continuous Habitat + UnifiedLocalCircuit autonomous survival pilot with SHA-256 checkpoint/resume; does NOT overwrite frozen results/survival3/.",
+  "allAlive": true,
+  "nanFree": true,
+  "rows": [
+    {
+      "label": "matched",
+      "mode": "noWater",
+      "tag": "7421a7797f88e9d1",
+      "compatTag": "7421a7797f88e9d1",
+      "checkpointDir": "/home/research/NNN/audit-db0adcb.V2OEPQ/resume/noWater",
+      "initEnergy": null,
+      "initWater": null,
+      "targetHours": 0.0501,
+      "elapsedHours": 0.0501,
+      "wallSeconds": 121.95,
+      "secPerSimHour": 2434.13,
+      "est48hHoursWall": 32.46,
+      "alive": true,
+      "cause": null,
+      "nanFree": true,
+      "startWater": 0.7563,
+      "endWater": 0.818,
+      "startEnergy": 0.7142,
+      "endEnergy": 0.7707,
+      "foodNL": 140.788,
+      "waterNL": 0,
+      "sips": 121,
+      "flights": 0,
+      "restFrac": 0,
+      "dayMs": 180360,
+      "nightMs": 0,
+      "dayNightTransitions": [],
+      "firedScheduledEvents": [],
+      "checkpointsSaved": 2,
+      "restores": [
+        {
+          "ms": 180000,
+          "at": "2026-12-30T13:06:32.224Z",
+          "from": "/home/research/NNN/audit-db0adcb.V2OEPQ/resume/noWater/180000.v8.gz",
+          "prevTag": "7421a7797f88e9d1"
+        }
+      ],
+      "maxError": 1.5702994460298214e-11,
+      "solitary": {
+        "fromMs": 0,
+        "ticks": 18036,
+        "firstSpikeMs": null,
+        "firstLipDriveMs": null,
+        "firstOverlapMs": null,
+        "firstFoodMs": 6940,
+        "firstWaterMs": null,
+        "total": [
+          0,
+          0
+        ],
+        "spikeTicks": 0,
+        "labellarTicks": 0,
+        "episodes": 0,
+        "prevActive": false,
+        "peakLabellar": 0,
+        "peakCurl": 0,
+        "peakAN": 0.00045035619000879294,
+        "peakAscending": 0.9115459595128289,
+        "peerTouchTicks": 0,
+        "firstRecruitment": null,
+        "firstOverlap": null,
+        "sourceNL": [
+          140.787841513724,
+          0
+        ],
+        "sourceWithDriveNL": [
+          0,
+          0
+        ],
+        "swallowedWithDriveNL": [
+          0,
+          0
+        ],
+        "peakOverflow": 0,
+        "contactMismatch": 0
+      },
+      "foodMeals": [
+        {
+          "start": 6.94,
+          "nL": 75.85569016862205,
+          "last": 21.18
+        },
+        {
+          "start": 100.02,
+          "nL": 64.93215134510272,
+          "last": 163.16
+        }
+      ],
+      "waterMeals": [],
+      "samples": []
+    }
+  ]
+}

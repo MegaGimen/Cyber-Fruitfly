@@ -1,0 +1,82 @@
+{
+  "head": "4a4b0463bf5e2653124252d0ae7ab8692fb440d6",
+  "script": "1169f09298b2795482d273b503dbbef8fb015023cb69f152416ad7430724d9f5",
+  "intact": {
+    "cut": {},
+    "visits": [
+      {
+        "pure": false,
+        "longestMs": 19290,
+        "current": 1500,
+        "n": 6,
+        "lipMs": 11750
+      },
+      {
+        "pure": false,
+        "longestMs": 0,
+        "current": 0,
+        "n": 0,
+        "lipMs": 0
+      },
+      {
+        "pure": true,
+        "longestMs": 2830,
+        "current": 0,
+        "n": 3,
+        "lipMs": 420
+      }
+    ],
+    "ms": 60000,
+    "first": 26070,
+    "initial": 0.59,
+    "water": 0.6021587604372473,
+    "waterNL": 3.981233283644953,
+    "foodNL": 66.94658623271918,
+    "drawn": [
+      66.94658623273514,
+      0,
+      3.981233283641039
+    ],
+    "residual": 0
+  },
+  "off": {
+    "cut": {
+      "noLaunchCourt": true
+    },
+    "visits": [
+      {
+        "pure": false,
+        "longestMs": 19330,
+        "current": 0,
+        "n": 5,
+        "lipMs": 11770
+      },
+      {
+        "pure": false,
+        "longestMs": 0,
+        "current": 0,
+        "n": 0,
+        "lipMs": 0
+      },
+      {
+        "pure": true,
+        "longestMs": 3090,
+        "current": 0,
+        "n": 3,
+        "lipMs": 460
+      }
+    ],
+    "ms": 60000,
+    "first": 26260,
+    "initial": 0.59,
+    "water": 0.6022479900157138,
+    "waterNL": 4.09051591607738,
+    "foodNL": 67.00802269489,
+    "drawn": [
+      67.00802269490795,
+      0,
+      4.090515916076143
+    ],
+    "residual": 0
+  }
+}
