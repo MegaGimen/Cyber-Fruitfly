@@ -12,6 +12,7 @@ import { execFileSync } from 'node:child_process'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { CandidateRoom } from '../thirst_circuit/candidate.mjs'
 import { prepare } from '../integrated/scenes.mjs'
+import { prepare as prepareCatalog } from '../integrated/room_catalog.mjs'
 import { mealNL } from '../endocrine/hydration.mjs'
 
 const r = (v, d = 4) => (v === null || v === undefined ? null : +Number(v).toFixed(d))
@@ -270,7 +271,7 @@ const cases = [
   ['pool_localConductance_30s', prepare('pool'), 3000, { localConductance: true }],
   ['pool_fullConductance_30s', prepare('pool'), 3000, { fullConductance: true }],
   ['dropHalf_default_30s', prepare('dropHalf'), 3000, {}],
-  ['life_default_60s', prepare('life'), 6000, {}],
+  ['life_default_60s', prepareCatalog('life'), 6000, {}],
   ['state_4119_hungryOnly', makeThirstCfg(4119, { energy: 0.35, water: 0.95 }), 6000, {}],
   ['state_4119_thirstyOnly', makeThirstCfg(4119, { energy: 0.95, water: 0.55 }), 6000, {}],
   ['state_4119_hungryAndThirsty', makeThirstCfg(4119, { energy: 0.35, water: 0.55 }), 6000, {}],
