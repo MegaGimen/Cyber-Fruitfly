@@ -1,0 +1,80 @@
+{
+  "gitHead": "c239bad9ccbabd84c0da57c1accdf8a5d2fe0cb7",
+  "harness": "15217dcd458d125c0c4c6af361248a88791c6645a5e7eeceb380dcfecf64a8f4",
+  "node": "v24.22.1",
+  "court": {
+    "scene": "court",
+    "sex": "F",
+    "receiveSound": "function",
+    "reads": [
+      "at decide (file://./unified/world.mjs:202:18)",
+      "at ReceptiveBrain.chemistry (file://./thirst_circuit/cycle.mjs:64:7)"
+    ]
+  },
+  "thirstSolo": {
+    "scene": "thirstSolo",
+    "sex": "M",
+    "receiveSound": "undefined",
+    "reads": [
+      "at Brain.chemistry (file://./thirst_circuit/cycle.mjs:64:7)"
+    ]
+  },
+  "stage": {
+    "air": 500,
+    "supportStart": 2720,
+    "supportMs": 270,
+    "msWithReaction": 270,
+    "wingStop": null,
+    "count": 2
+  },
+  "poolX1": {
+    "x": 1,
+    "firstWet": 120,
+    "lastWet": 590,
+    "lastOpen": 620,
+    "lastIntake": 630,
+    "lipMs": 430,
+    "waterNL": 3.9495437538756435,
+    "foodNL": 0
+  },
+  "poolX2": {
+    "x": 2,
+    "firstWet": 120,
+    "lastWet": 590,
+    "lastOpen": 620,
+    "lastIntake": 630,
+    "lipMs": 430,
+    "waterNL": 3.9497898843252486,
+    "foodNL": 0
+  },
+  "poolX3": {
+    "x": 3,
+    "firstWet": 120,
+    "lastWet": 590,
+    "lastOpen": 620,
+    "lastIntake": 630,
+    "lipMs": 430,
+    "waterNL": 3.9479246149496308,
+    "foodNL": 0
+  },
+  "poolX4": {
+    "x": 4,
+    "firstWet": 290,
+    "lastWet": 800,
+    "lastOpen": 830,
+    "lastIntake": 840,
+    "lipMs": 430,
+    "waterNL": 3.923459979798509,
+    "foodNL": 0
+  },
+  "poolX5": {
+    "x": 5,
+    "firstWet": 450,
+    "lastWet": 1050,
+    "lastOpen": 1080,
+    "lastIntake": 1080,
+    "lipMs": 460,
+    "waterNL": 4.029855142143955,
+    "foodNL": 0
+  }
+}

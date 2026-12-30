@@ -1,0 +1,43 @@
+Opt-in visual projections 5357463c66b34287abfcf8eae6799609e2e9251631cd53ea7521e79ceb2c36a2 AVX-512F
+Opt-in JS-ordered event kernel 522bc2742a1a733bac2bee91cfb7152ee52c0115842d0ef63d92979bce011618
+✔ Fiber tension at each independently reported pCa50 is half maximal, with the tabulated log slope (4.028903ms)
+✔ Exactly five spikes per second reproduce the derived steady calcium reference. Isolated DLM or DVM cannot synthesize coactivation (36.768417ms)
+✔ Only the applied tension differs. All pulse histories, groups and the disconnected control remain bit-identical (21.140771ms)
+✔ Actual motor pulses and the 24 intracellular pools survive checkpointing (1640.44051ms)
+✔ Default preserves closed-loop looming takeoff; opt-in hillIFMForce fails closed-loop but succeeds open-loop (1388.087563ms)
+✔ Current v1 crosswalk identifies the named pairs and the separate former GNG228 target (0.842033ms)
+✔ One signed connection per Fig 6 segment, including the pre-existing motor relay and external MN8 (11.4924ms)
+✔ Actual mouth volume and solute set the ten candidate pharyngeal inputs. No bulk reserve or hidden drink command. (1.319897ms)
+✔ New inhibitory dendrites suppress existing drive and disinhibition cannot create current in a silent terminal (0.417792ms)
+✖ Roundtree and luminal records survive checkpoint and preserve active neural and mechanical state (596.529582ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 9
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4829.322501
+
+✖ failing tests:
+
+test at audit/oral_motifs.test.mjs:116:1
+✖ Roundtree and luminal records survive checkpoint and preserve active neural and mechanical state (596.529582ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+    assert.ok(c.motif.volumeNL > 0)
+
+      at TestContext.<anonymous> (file:///home/research/NNN/Cyber-Fruitfly/audit/oral_motifs.test.mjs:122:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

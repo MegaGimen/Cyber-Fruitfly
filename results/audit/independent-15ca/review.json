@@ -1,0 +1,112 @@
+{
+  "gitHead": "c239bad9ccbabd84c0da57c1accdf8a5d2fe0cb7",
+  "harness": "89d170ea41bb6e3c0c7155472d846007882286a7d66cf66b2eb1cbd8879b02cc",
+  "node": "v24.22.1",
+  "control": {
+    "cut": {},
+    "z": 21.7470332823728,
+    "stroke": 1.0921802052888478,
+    "wingCS": 1,
+    "airMs": 5510,
+    "trace": "9ed085752012bf725170914c633c7c5e2aa0d847e89ce255a7a82e221d198555"
+  },
+  "reportedCut": {
+    "cut": {
+      "wingFeedback": true
+    },
+    "z": 21.7470332823728,
+    "stroke": 1.0921802052888478,
+    "wingCS": 1,
+    "airMs": 5510,
+    "trace": "9ed085752012bf725170914c633c7c5e2aa0d847e89ce255a7a82e221d198555"
+  },
+  "airCut": {
+    "cut": {
+      "airFeedback": true
+    },
+    "z": 0,
+    "stroke": 0.6089581949235163,
+    "wingCS": 0,
+    "airMs": 0,
+    "trace": "d7f276ff26f58c9dd8348a211cd27df9e0ccfb9278582763eaf6a0fc7c44f675"
+  },
+  "pool6": {
+    "scene": "pool",
+    "ticks": 600,
+    "waterNL": 3.9479246149496308,
+    "foodNL": 0,
+    "initialWater": 0.6,
+    "endWater": 0.6001604425986728,
+    "cropPeakNL": 1.7304367315224,
+    "firstWaterIntakeMs": 190,
+    "lastWaterIntakeMs": 630,
+    "observationsMs": {
+      "waterFootSignal": 1400,
+      "waterLipSignal": 430,
+      "physicalLip": 430,
+      "labOpenWithWaterLip": 410
+    },
+    "dishes": [
+      {
+        "pure": true,
+        "molarity": 0,
+        "minDistanceToCenter": 0.7286365241196855,
+        "visits": 1,
+        "longestVisitMs": 2420,
+        "currentMs": 0
+      },
+      {
+        "pure": false,
+        "molarity": 1,
+        "minDistanceToCenter": 21.47090716215053,
+        "visits": 0,
+        "longestVisitMs": 0,
+        "currentMs": 0
+      }
+    ]
+  },
+  "4119_60s": {
+    "scene": "thirstSolo",
+    "seed": 4119,
+    "ticks": 6000,
+    "waterNL": 0,
+    "foodNL": 66.95044295295448,
+    "initialWater": 0.59,
+    "endWater": 0.6010526381523104,
+    "cropPeakNL": 47.309456770930815,
+    "firstWaterIntakeMs": null,
+    "lastWaterIntakeMs": null,
+    "observationsMs": {
+      "sugarFootSignal": 24470,
+      "physicalLip": 11770,
+      "labOpenWithSugarLip": 11760,
+      "waterFootSignal": 990
+    },
+    "dishes": [
+      {
+        "pure": false,
+        "molarity": 1,
+        "minDistanceToCenter": 0.34579929153152816,
+        "visits": 6,
+        "longestVisitMs": 19280,
+        "currentMs": 0
+      },
+      {
+        "pure": false,
+        "molarity": 1,
+        "minDistanceToCenter": 21.47086507814946,
+        "visits": 0,
+        "longestVisitMs": 0,
+        "currentMs": 0
+      },
+      {
+        "pure": true,
+        "molarity": 0,
+        "minDistanceToCenter": 4.306241602612539,
+        "visits": 2,
+        "longestVisitMs": 2170,
+        "currentMs": 0
+      }
+    ]
+  }
+}
