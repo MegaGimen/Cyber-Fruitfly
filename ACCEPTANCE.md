@@ -1,3 +1,9 @@
+# 15CF · 单位边界、真运行中复接、双雄/N/A 读数与兼容续跑校验
+
+- **单位与真复接校验**（[launch_court.test.mjs](audit/launch_court.test.mjs) 6/6）：区分 `engage` 原始带符号接触量与 `pc`/`pip`/`pmp`/`launch` 的 `fullIn` 归一化；区分确定性重放（`orchard_determinism`）与真运行中 `500–800 ms` 断开/接回（`orchard_live_reconnect`），确认双向投影恢复且轨迹不回弹。
+- **双雄与不适用值校验**（[launch_court_study.mjs](audit/launch_court_study.mjs)）：无雌雄链接的场景（`rivals`、`openFed`）强制以 `null` 表示雌性/接合指标，禁止填 `0`；`rivals` 以 `males: [...]` 记录全部雄性个体。
+- **饮水与存档兼容性**：[drink_4119_check.mjs](audit/drink_4119_check.mjs) 强制校验 `4119` 纯水 `> 3.5 nL`、双盘再访及 `maxLedgerError < 1e-9`；[test15ce](results/audit/phase15cf_inventory.json) 保持 `runtimeSha256` 不变并完成隔离副本 `+0.36 s` 恢复校验。
+
 # 15CE · `launch↔court` 无重复快递质校验、关节角零空值与受精记录闭环
 
 - **桥接完整性**（[launch_court.test.mjs](audit/launch_court.test.mjs)）：强制校验 `launch_court.json` 与 7 份源 JSON 哈希、`build_launch_court.py --check` 复现、零拥有/共享槽泄漏、仅限快递质（`nt ∈ {1,2,3}`）、完整 `fullIn` 分母、单路断路因果敏感、`orchard_intact === orchard_restore` 逐位一致，以及 `openFed` 独处雄零自发 `aSP22`/零卷腹。

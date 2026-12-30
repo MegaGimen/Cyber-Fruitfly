@@ -1,3 +1,9 @@
+## 15CF · `launch↔court` 单位边界、接触前净抑制机制与着陆钙衰减下限
+
+**单位边界勘误**：[launch_court.mjs](thirst_circuit/launch_court.mjs) 将 `engage` 目标分支（`257` 对 / `2,984` 接触）按**原始带符号接触量**送入 `release_bank.mjs` 脉冲模型，与 `P['pc>engage']` 单位一致，不应再除 `fullIn`；其余目标（`pc`、`pip`、`pmp`、`launch`）则按 MaleCNS 完整入度 `fullIn` 归一化。此处递质符号取自 `ntsign.bin` 预测、接触数取自 MaleCNS v1.0，不等同于已实测的突触效力。
+
+接触前分叉实验（[phase15cf_launch_court_branch.json](results/audit/phase15cf_launch_court_branch.json)）解释了 `orchard` 与 `court` 方向不同的原因：在 `orchard@200+1500ms` 中，`court→launch` 整体呈净抑制（`-0.5410`/帧，`launch→pc` 亦净抑制 `-0.0459`/帧，`launch→engage` `-6.687` 原始带符号接触/帧），切断 `court→launch` 或抑制分支即可在更少前足接触（`180 vs 210 ms`）下显著提高发声（`0.0361 → 0.0885` / `0.0760`）；而在 `court@250+1500ms` 中全部 9 分支发声基本一致（`0.0182–0.0185`），轨迹在 `670 ms` 后才开始分离。着陆物理预算（[phase15cf_landing_budget.json](results/audit/phase15cf_landing_budget.json)）进一步表明，在无人工制动（`u.wingBrake=0`）条件下，即便瞬时完全沉默全部 IFM，受限于 `tauCa=155 ms` 与 Hopf 阈值，双翅仍需约 `750 ms`（至 `3460 ms`）才停止振荡；触地瞬间 `relay→ifm` 均值 `150.443` 远强于 `moon→raise`（`-0.107`）与 `IN17B006`（`[0.036, 0.022]`）等抑制通路。
+
 ## 15CE · 恢复 `launch↔court` 快递质连接、短断翅反馈回弹与 15CD 勘误
 
 **勘误（更正下方 15CD 两项结论）**：第一，独立验收 [independent-15cd/p1.json](results/audit/independent-15cd/p1.json) 证明仅把 `brain.P1` 汇总读数固定为 `0.9639` 并不能恢复求偶发声（`0.09826` vs `0.09811`）或接合（仍为 `0`），旧版 `IntegratedRoom` 的 `peakP1MaxCell=0` 为脚本缺少 `tc.pc` 的占位值而非细胞静默；第二，[independent-15cd/window.json](results/audit/independent-15cd/window.json) 与本轮 [phase15ce_landing_timecourse.json](results/audit/phase15ce_landing_timecourse.json) 证明 `2710 ms` 短断 `tdtWing` `270 ms` 后复接不能停振（升台 `IFM` 从 `0.2531` 回弹至 `1.1766`，地面从 `0.4911` 回弹至 `1.1836`），因胸腔钙与 `stroke` 未衰减导致 `wingCS → AN19B001 → IFM` 环重新锁定，故持续 `cut_tdtWing` 并非自然着陆制动。

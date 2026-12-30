@@ -1,3 +1,11 @@
+# 15CF · `test15ce`（`db0adcb`）兼容续跑至 `1800 s`（`normal`）与 `900 s`（`noFood` / `noWater`）
+
+- 180 s 备份于 `/home/research/NNN/phase15/test15ce-180s-bak`，`normal` 900 s 备份于 `/home/research/NNN/phase15/test15ce-900s-normal-bak`；清单见 [phase15cf_inventory.json](results/audit/phase15cf_inventory.json)：
+  - `normal`（[900 s](results/audit/phase15cf_survival_900s_normal.json) → [1800 s](results/audit/phase15cf_survival_1800s_normal.json)）：`0.50 h` 存活、无 NaN、8 餐 `714.321 nL`（`625 sips`）、纯水 `0`、`w=1.0, e=1.0`、`peakOverflow: 0 → 148.08 → 365.25 nL`、`peakStorageNL=66.26 nL < 200 nL` Piezo 阈值、`maxError=1.84e-11`。
+  - `noFood`（[900 s](results/audit/phase15cf_survival_900s_noFood.json)）：`0.25 h` 存活、0 餐 `0 nL`、纯水 `0`、`w: 0.7563→0.7498`、`e: 0.7142→0.7109`、`overflow=0`、`maxError=1.31e-11`。
+  - `noWater`（[900 s](results/audit/phase15cf_survival_900s_noWater.json)）：`0.25 h` 存活、6 餐 `477.492 nL`（`418 sips`）、纯水 `0`、`w=1.0, e=1.0`、`overflow=131.32 nL`、`maxError=3.21e-11`。
+- 三组均已触发 `600 s` 灰尘事件并通过隔离副本恢复 `+0.36 s`；全程亮期、零飞行、零纯水，且新版 `db0adcb` 同样复现满态糖液过量与体水溢出。尚无同版 48 小时与昼夜切换验证。
+
 # 15CE · 新版 `test15ce`（`db0adcb`）独立 180 秒生存与剥夺对照
 
 - 独立目录 `/home/research/NNN/phase15/test15ce`（未触碰 `test15cc`），结果见 [phase15ce_survival_180s.json](results/audit/phase15ce_survival_180s.json) 与 [phase15ce_inventory_180s.json](results/audit/phase15ce_inventory_180s.json)：

@@ -1,3 +1,12 @@
+# 15CF · 接触前分叉定位、单位/真复接/双雄读数勘误、着陆预算与 `test15ce` 续跑（`4ca60c7` / `156d2ea`）
+
+**未达 1.0 发布标准，公开页保持 15BE。** 控制器保持冻结（零改动 `thirst_circuit/` 等运行时依赖，保持 `test15ce` `runtimeSha256 = 94c2d13d...` 兼容）。审计脚本 `4ca60c7`，紧凑结果 `156d2ea`。全量顺序单测 **207/208 通过**（唯一失败为历史 `audit/oral_motifs.test.mjs:122`）。详述见 [ping.md 顶部](ping.md)。
+
+- **接触前分叉机制**：[phase15cf_launch_court_branch.json](results/audit/phase15cf_launch_court_branch.json) 证实 `orchard@200+1500ms` 中 `court→launch` 为净抑制（`-0.5410`/帧），断开后即使前足接触更少（`180 vs 210 ms`），发声仍从 `0.0361` 升至 `0.0885`；而 `court@250+1500ms` 全部 9 分支发声一致（`0.0182–0.0185`），轨迹在 `670 ms` 后才开始分叉。
+- **勘误与修复**：明确 `launch_court.mjs` 的 `engage` 分支按原始带符号接触量传入脉冲模型（其余按 `fullIn` 归一化）；[launch_court.test.mjs](audit/launch_court.test.mjs) 扩至 6/6 通过（含真实 `500–800 ms` 断开/接回与单位核验）；[phase15cf_launch_court.json](results/audit/phase15cf_launch_court.json) 更名 `orchard_determinism`、新增 `orchard_live_reconnect`、`rivals` 读取两只雄性、无雌雄链接字段统一为 `null`。
+- **着陆、饮水与兼容续跑**：[phase15cf_landing_budget.json](results/audit/phase15cf_landing_budget.json)（瞬时全断 IFM 仍需 `750 ms` 受 `tauCa=155 ms` 约束停振，`u.wingBrake=0`）；[phase15cf_drink_4119.json](results/audit/phase15cf_drink_4119.json)（完整组纯水 `3.981233 nL`、`maxLedgerError=1.21e-11`）；`test15ce` 兼容续跑至 `normal` `1800 s`（8 餐 `714.321 nL`, `peakOverflow=365.25 nL`, `maxError=1.84e-11`）及 `noFood`/`noWater` `900 s`（[phase15cf_inventory.json](results/audit/phase15cf_inventory.json)），三组均已隔离恢复 `+0.36 s`。
+- **保留失败/未过**：未配对求偶接合与精子转移、自然触地停翅与复飞、满态糖液过量与体水溢出、自由生活纯水 `0 nL`、420 ms 历史断言、同版 48 小时与昼夜对照。
+
 # 15CE · 恢复 `launch↔court` 快递质突触、撤回 15CD 误判与读数/对照补齐（`a6698c4` / `db0adcb` / `64e9e1b`）
 
 **未达 1.0 发布标准，公开页保持 15BE。** 冻结代码 `a6698c4`（测量小修 `db0adcb`），紧凑结果 `64e9e1b`。全量单测 **205/206 通过**（唯一失败为历史 `audit/oral_motifs.test.mjs:122`）。详述见 [ping.md 顶部](ping.md)。
