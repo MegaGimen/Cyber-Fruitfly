@@ -45,7 +45,7 @@ function runArm(name, cut, steps, keepTimes) {
       poseAt: j.at,
       lipLowMm: r(j.low, 5),
       hit: Array.from(j.hit),
-      poseHinge: r(ang.hinge, 4),
+      poseHinge: r(j.pose?.hinge, 4),
       afterHinge: r(m.hinge, 4),
       head: r(ang.head, 4),
       rostrum: r(ang.rostrum, 4),

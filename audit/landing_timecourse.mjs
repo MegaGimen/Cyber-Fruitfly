@@ -9,8 +9,8 @@ import { execFileSync } from 'node:child_process'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { CandidateRoom } from '../thirst_circuit/candidate.mjs'
 import { saveCandidate, restoreCandidate } from '../thirst_circuit/checkpoint.mjs'
-import { setup } from '../unified/scenes.mjs'
-import { attachStage } from '../thirst_circuit/platform.mjs'
+import { diskLab } from '../radial/disk.mjs'
+import { attachPlatform } from '../thirst_circuit/platform.mjs'
 
 const r = (v, d = 4) => (v === null || v === undefined ? null : +Number(v).toFixed(d))
 const avg = (x) => (x?.length ? x.reduce((s, v) => s + v, 0) / x.length : 0)
@@ -19,8 +19,10 @@ const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim()
 const dirtyTrackedFiles = git('status', '--porcelain', '--untracked-files=no').split('\n').filter(Boolean)
 
 const makeWorld = (height) => {
-  const w = new CandidateRoom(setup('loom'))
-  if (height > 0) attachStage(w.flies[0], { height, velocity: 0 })
+  const cfg = diskLab({ rv: 20 })
+  cfg.limits = { x: 52, y: 32, z: 38 }
+  const w = new CandidateRoom(cfg)
+  if (height > 0) attachPlatform(w, height)
   return { w }
 }
 
