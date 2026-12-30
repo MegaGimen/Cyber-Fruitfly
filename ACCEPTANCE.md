@@ -1,3 +1,9 @@
+# 15CB · 遥测纠偏、真复接与活跃口内含液恢复
+
+- **味觉/口器遥测硬校验**：`audit/thirst_orbit_audit.mjs` 已改为数组最大值读取 `s.waterLips`/`s.tarsal`/`s.lipTouch`、`m.lab[0/1]`、`crop*mealNL` 及直接从 `c.v` 读神经群体（禁静默回退 0），并内置 `pool 6s` 阳性自检与空盘阴性自检。
+- **着陆/复飞真断路与时序分离**：[phase15cb_landing_reflight.json](results/audit/phase15cb_landing_reflight.json) 移除无效 `wingFeedback`，修正 `stageHeightMm`，将无停翅回弹（`reboundLiftoffWithoutWingStopMs=3150`）与停稳后真复飞分开，并用 `2000 ms` 断开 + `3000 ms` 恢复验证 `ifm` 真复接（`reIFM=0.0754`）。
+- **活跃口内含液恢复**：`audit/ppk28_osmolarity.test.mjs` 验证 `220 ms` `motif.volumeNL > 0` 存档逐位恢复；历史 `audit/oral_motifs.test.mjs:122`（420 ms）继续原样保留。
+
 # 15CA · 动力肌诊断、着陆分离指标与 `b.hunger` 审计
 
 - **飞行肌回归保护**：`audit/ifm_force.test.mjs` 强制要求默认 `{}` 在 `diskLab({ rv: 20 })` 600 ms 内保持起飞（`z > 1.0 mm`，24/24 肌纤维活跃），同时可选 `cut.hillIFMForce` 必须复现闭环失飞与开环回放 `maxStroke > 0.9`。

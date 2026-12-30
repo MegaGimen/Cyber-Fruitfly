@@ -1,3 +1,7 @@
+## 15CB · Ppk28 高渗静默边界与 `pool` 提前缩喙因果
+
+依据 [Cameron 等，2010 (*Nature* 465:91–95)](https://pubmed.ncbi.nlm.nih.gov/20376007/)，Ppk28 为低渗水通道，在高渗溶液中被完全抑制。旧 `ppk28Response` 在 1000 mM 蔗糖下残留 `0.00636` 尾部电流，使长时糖接触跳过 `dryInterval` 并误耗竭 `wetFast`，导致 `4119` 首次经过纯水盘时 `LB3a` 仅 `0.36` 而零唇触。引入 `>= 0.4 M` 截断后（保留 `cut.priorPpk28Tail`），`4119` 恢复 `460 ms` 唇触与 `4.091 nL` 纯水饮入。同状态分支（[phase15cb_pool_causal.json](results/audit/phase15cb_pool_causal.json)）表明 `pool` 的断唇源于 `600 ms` 缩喙（早于 `710 ms` 行走），且仅断咽部机械侧支即将缩喙延至 `1460 ms`（`5.576 nL`）。
+
 ## 15CA · 离体肌纤维张力与胸腔振荡器耦合
 
 依据 [Wang、Zhao 与 Swank，2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3207158/)表 2 的 pCa₅₀ 与 Hill 斜率构建的逐纤维张力模型在精确回放 24 路脉冲（均值 8.30 Hz）时能达到 `stroke = 1.0696`、`lift = 9.98 µN` 且停放电后衰减比原模型快 201 ms（535 vs 736 ms）；但在闭环 `diskLab({ rv: 20 })` 中因初始逼近只募集 7/24 根肌纤维，逐纤维平均将 `readiness` 上限锁在活跃比例 ≤ 0.29（实际 0.249），低于点燃 `wingCS` 反馈募集其余 17 根纤维的阈值，最终跌破 Van der Pol Hopf 阈值 `0.18/1.34 = 0.1343` 而失飞。故保留为 `cut.hillIFMForce` 可选实验分支，默认恢复 `motor/body.mjs`。详见 [IFM_CALCIUM.md](audit/IFM_CALCIUM.md)。

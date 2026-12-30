@@ -1,3 +1,53 @@
+# 2026-12-30 · 15CB 高渗 Ppk28 截断修复 4119 饮水、纠正全部遥测/断路与 `pool` 因果分支（`8eb40d5` / `79c1e4c`）
+
+**状态：15CA 复核问题全部逐项纠正，并完成一项有论文依据的生物物理修复；1.0 尚未验收。** 模拟代码冻结于 `8eb40d5`，`thirst_orbit_audit.mjs` 的 `life` 场景导入修正提交为 `79c1e4c`（模拟代码与 `8eb40d5` 完全一致），全部 5 份紧凑结果提交于 `d9846ed`。历史 `phase15ca_*` 与 `independent-15ca/*` 原样保留。未触碰 `NNN` / `NNN-bridge`、未改 `pong.md` / `swap.md` 或旁人文件。
+
+## 五项终点进展
+
+1. **绕糖、纯水补水与 `pool` 因果分支（实质行为改进）**
+   - **根因与修复**：依据 Cameron 等 (2010, *Nature* 465:91–95)，Ppk28 是低渗通道，在高渗溶液中完全静默。旧 `ppk28Response(1.0)` 仍残留 `0.00636` 尾部电流，使 1000 mM 蔗糖接触持续跳过 `dryInterval` 并在离开糖盘后误耗竭 `wetFast` 至 `0.299–0.437`，导致 `4119` 首次经过水盘时 `LB3a` 仅 `0.36`、无法触发伸喙唇触。`8eb40d5` 在 [candidate.mjs](thirst_circuit/candidate.mjs#L69-L83) 加入 `>= 0.4 M` 高渗截断（保留 `cut.priorPpk28Tail` 对照）。
+   - **修复后 `thirstSolo` 60 s（[phase15cb_thirst_orbit.json](results/audit/phase15cb_thirst_orbit.json)，27 例，已过正负自检）**：
+     - **`4119` 配对**：`priorPpk28Tail` 纯水 `0 nL`（`0 ms` 唇触，`wMin=4.31 mm`）→ **修复后 `4.091 nL`（`460 ms` 唇触，`wMin=0.32 mm`）**，糖液 `67.008` vs `66.950 nL`，嗉囊峰值 `47.374` nL。
+     - **`319421` 配对**：`priorPpk28Tail` 纯水 `2.779 nL`（`310 ms` 唇触）→ **修复后 `3.772 nL`（`420 ms` 唇触，`wMin=0.11 mm`）**，糖液 `95.681` nL。
+     - **开发与留出**：旧开发 4 种子纯水喝水由 1/4 升至 **3/4**（`523007: 4.072`, `631019: 3.886`, `743027: 2.814`）；新未见 4 种子 **2/4** 喝纯水（`811031: 3.991`, `971063: 3.866`）、**4/4** 补水。
+     - **单向绕圈区分**：以 `|netAngle|/absAngle` 区分，`319421` 为单向绕盘（`0.989`），`4119_priorPpk28Tail`（`0.094`）与 `919057`（`0.034`）为往复摆动。
+     - **诚实保留失败**：`4119_mirror` 仍为 `0 nL`、`319421_mirror` 从旧版 `2.815` 退至 `0 nL`、`life_default_60s` 与 `dropHalf_default_30s` 纯水均为 `0 nL`、`state_4119_sated` 仍食糖 `70.832 nL`；另 `conc_4119_0mM_allWater` 在 `makeThirstCfg` 构造时改 `f.pure` 导致 `4.082 nL` 计入 `foodNL`（需在构造前改写）。
+   - **`pool` 同状态因果分支（[phase15cb_pool_causal.json](results/audit/phase15cb_pool_causal.json)，从 `500 ms` 同存档分叉）**：
+     - `free_default` 与 `tethered_default`（锁定 `x,y,yaw`）**完全一致**：`retractMs=600`, `breakLipMs=600`, `moveMs=710`, `lastIntakeMs=630`, `totalWaterNL=3.948`。证明**断唇由 600 ms 缩喙引发，早于 710 ms 行走启动 110 ms**，并非走离所致。
+     - 仅断 `noPharynxCollaterals` 使缩喙延至 `1460 ms`、`totalWaterNL=5.576 nL`；`free_priorMouthTouch` 为 `10.229 nL`；`free_wetReverseKinetics` 无变化（`3.948 nL`）。因此保留现有口器触觉，后续应查咽部机械反馈增益与 `GNG252`/缩喙动力学。
+
+2. **着陆、复飞与动力肌（纠正全部遥测/断路错误）**
+   - **IFM 勘误**（[IFM_CALCIUM.md](audit/IFM_CALCIUM.md) + [phase15cb_ifm_diagnosis.json](results/audit/phase15cb_ifm_diagnosis.json)）：按 `motor/body.mjs` 精确四肌群几何均值与制动复算，`200 ms` `readiness=0`、`300 ms` `readiness=0.4668`；首次闭环脉冲分化发生在第 104 次调用（`idx=103`, `ms=230`, `0` vs `4`）。
+   - **着陆/复飞审计**（[phase15cb_landing_reflight.json](results/audit/phase15cb_landing_reflight.json)）：已移除无效的 `wingFeedback` 开关，改记 `stageHeightMm` 并补测 `38 mm + 19 mm` 升台与真复接：
+     - `rapid_38mm_airFeedback`：广义切断翅应变导致无法起飞（`tookOff=false`），明确不作着陆结论。
+     - `rapid_38mm_wingCS_acute2s`：2000 ms 急性切断 `wingCS` 后，`3620 ms` 获支撑、`2820 ms` 停振（`postIFM=0.9699 → 0`）；`noWingGABA_acute2s` 持续飞行。
+     - `rapid_38mm_stage19mm`：500 ms 离地，支撑 `270 ms`，`wingStop=null`，`reboundLiftoffWithoutWingStop=3150 ms`，`trueReflightAfterSteadyStop=null`。`noDNp07_stage19mm` 支撑降至 `100 ms`（`noMoon`、`noDNp10` 仍 270 ms）。
+     - `rapid_38mm_noIFM_acute2s_reconnect3s`：真复接后 `reIFM` 从 `0` 恢复至 `0.0754`（不再是从头未断路）。自然触地停翅与停稳复飞仍未通过。
+
+3. **单测与口内含液存档恢复**
+   - 51 文件全量单测 **165/166 通过**（[phase15cb_unit.txt](results/audit/phase15cb_unit.txt)），新增 [ppk28_osmolarity.test.mjs](audit/ppk28_osmolarity.test.mjs) **4/4 通过**（含 `220 ms` `motif.volumeNL > 0` 活跃口内含液状态存档逐位恢复验证）。唯一失败仍为历史 `audit/oral_motifs.test.mjs:122` 420 ms 断言。
+
+4. **观察室与繁殖（未更新 / 未通过）**：研究观察室仍为 `2f1d8aa`，公开页仍为 15BE；繁殖仍缺同版未受精双亲至后代自主生活证据。
+5. **长测与对照（未通过）**：BT 6 小时存档仍保持 `81482ae`；`8eb40d5` 尚未运行 48 小时与剥夺对照。
+
+## 复现命令
+
+```bash
+cd /home/research/NNN/Cyber-Fruitfly
+CYBER_CNS_MMAP=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 MALLOC_ARENA_MAX=1 \
+  nice -n 5 node --expose-gc --max-old-space-size=184 --max-semi-space-size=3 \
+  --import ./tools/retina/preload.mjs --import ./tools/cord/preload.mjs \
+  --test audit/ppk28_osmolarity.test.mjs audit/ifm_force.test.mjs
+```
+
+## 下一步
+
+1. 基于 `phase15cb_pool_causal.json` 中 `noPharynxCollaterals` 将缩喙延至 `1460 ms` 的证据，结合论文核查咽部机械反馈时间尺度与 `GNG252`/缩喙关系，并修复 `conc_4119_0mM_allWater` 的构造顺序与 `mirror` 差异。
+2. 继续排查 `stage19mm` 下足触 `0.06–0.13` / `Moonlander 0.234` 无法将 `ifm` 降至停振阈值的力学-神经缺口。
+3. 推进 `8eb40d5` 同版长测、繁殖谱系与统一观察室更新。
+
+---
+
 # 2026-12-30 · 15CA 根因定位与恢复、着陆/复飞及绕糖补水复核（`a95380d`）
 
 **状态：15CA 动力肌失飞已定位并恢复默认起飞；1.0 尚未验收。** 代码提交 `a95380d`，结果提交 `e6ded28`。未触碰 `NNN` / `NNN-bridge` 分支或旁人改动文件。磁盘已恢复至 ~27 GiB 可用，RAM 可用 ~1.59 GiB。

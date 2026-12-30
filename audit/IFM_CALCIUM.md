@@ -42,6 +42,14 @@
 | `meanCalcium` | 0.9898 | 1.0706 | 10.06 | 229 | 527 |
 | `oldTensionDifference` | 0.9882 | 1.0881 | 10.32 | 233 | 535 |
 
+### 15CB 勘误与精确复核（[phase15cb_ifm_diagnosis.json](../results/audit/phase15cb_ifm_diagnosis.json)，冻结 `8eb40d5`）
+
+- 早期 `phase15ca_ifm_diagnosis.json` 用 24 根肌纤维全体平均钙近似 `prior` 的 `readiness`，与实际解算器（四肌群均值 + DLM/DVM 几何均值 + `exp(-6 * wingBrake)`）存在偏差；同时早期文字误称 180–260 ms 两组脉冲完全相同。
+- 经 [audit/ifm_diagnosis.mjs](ifm_diagnosis.mjs) 按原式修正并逐毫秒比对掩码后：
+  - **首次闭环脉冲分化**：第 104 次调用（下标 `idx = 103`，外层 `ms = 230`），`priorMask = 0` vs `hillMask = 4`。
+  - **精确 `prior` `readiness`**：`200 ms` 为 **`0`**（原误报 `0.387`），`300 ms` 为 **`0.4668`**（原误报 `0.5488`）。
+  - **开环与闭环区分**：开环同脉冲结论不变（全部 6 种 Hill 变体达完整振幅，停放电衰减 535 vs 736 ms），闭环因初始脉冲分化与逐纤维 Hill 上限（≤ 0.29）仍失飞。默认继续使用已验证 `motor/body.mjs`。
+
 ### 三环失配机制
 
 1. **初始逼近反射只募集 7/24 根肌纤维（29% 运动池）**：180–260 ms 内，`prior` 与 `defaultHill` 发放完全相同的稀疏初始脉冲（仅 7/24 根纤维活跃，`caMean ≈ 0.238`）。

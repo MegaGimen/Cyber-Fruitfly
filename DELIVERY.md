@@ -1,3 +1,11 @@
+# 15CB · 高渗 Ppk28 截断、全部遥测纠偏与 `pool` 因果分支（`8eb40d5` / `d9846ed`）
+
+**未达 1.0 发布标准，公开页保持 15BE。** 模拟冻结 `8eb40d5`，脚本小修 `79c1e4c`，结果 `d9846ed`。详述见 [ping.md 顶部](ping.md)。
+
+- **实质修复**：`ppk28Response` 加入 `>= 0.4 M` 高渗截断（保留 `cut.priorPpk28Tail`），`thirstSolo` 4119 由纯水 `0 nL` 恢复至 `4.091 nL`（`460 ms` 唇触），319421 由 `2.779` 升至 `3.772 nL`，开发种子纯水 1/4→3/4，新留出 2/4。新增 `audit/ppk28_osmolarity.test.mjs` 4/4 通过（含 220 ms 活跃口内含液存档恢复）；51 文件单测 165/166 通过（[phase15cb_unit.txt](results/audit/phase15cb_unit.txt)）。
+- **新证据**：[phase15cb_ifm_diagnosis.json](results/audit/phase15cb_ifm_diagnosis.json)、[phase15cb_landing_reflight.json](results/audit/phase15cb_landing_reflight.json)、[phase15cb_pool_causal.json](results/audit/phase15cb_pool_causal.json)、[phase15cb_thirst_orbit.json](results/audit/phase15cb_thirst_orbit.json)。
+- **保留失败/未过**：`319421_mirror` 0 nL、4119/319421 镜像、`life`/`dropHalf` 纯水 0 nL、饱态食糖 70.8 nL、自然触地停翅与停稳复飞、420 ms 历史断言、同版繁殖与 48 小时对照。
+
 # 15CA · 动力肌失飞根因定位与恢复默认、着陆/绕糖复核（`a95380d`）
 
 **未达 1.0 发布标准，公开页保持 15BE。** 代码 `a95380d`，结果 `e6ded28`。详述见 [ping.md 顶部](ping.md) 与 [IFM_CALCIUM.md](audit/IFM_CALCIUM.md)。
