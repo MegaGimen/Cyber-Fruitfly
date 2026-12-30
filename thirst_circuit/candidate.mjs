@@ -66,10 +66,13 @@ const { tanh, exp, expm1, max, min, abs, hypot, sqrt, cos, sin, PI } = Math
 // Continuous hypo-osmotic ppk28 water-receptor curve (Cameron 2010; Chen 2010).
 // Pure water (0 M) -> 1.0, 100 mM sucrose -> ~0.39, 700 mM sucrose -> ~0.013.
 // Strictly separate from post-ingestion waterFraction (mass balance).
-// Cameron et al. (2010, Nature 465:91-95): Ppk28 is a hypo-osmotic channel
-// silenced at hyperosmotic concentrations (>= 0.4 M / ~400 mOsm, above
-// Drosophila hemolymph ~250-300 mOsm). Legacy unbounded Hill tail stays
-// reproducible via cut.priorPpk28Tail.
+// Modeling hypothesis constrained by Cameron et al. (2010, Nature 465:91-95,
+// PMID 20364123, Fig. 1e): Ppk28 responds to hypo-osmotic stimuli and is
+// suppressed as solute concentration rises. Note: the paper does NOT prove
+// complete channel closure at 0.4 M. The K_osm = 0.08 M scale, 0.4 M zero
+// cutoff, and low-concentration rescaling (0.2 M: ~0.138 -> ~0.103) are
+// modeling hypotheses, not directly measured single-channel currents.
+// Legacy unbounded Hill tail stays reproducible via cut.priorPpk28Tail.
 export function ppk28Response(molarity, cut = {}) {
   if (cut.ppk28 || cut.taste) return 0
   if (!Number.isFinite(molarity) || molarity <= 0) return 1

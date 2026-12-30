@@ -41,8 +41,19 @@ function makeThirstCfg(seed, { mirror = false, sugarMM = null, water = null, ene
   let cfg = prepare('thirstSolo')
   cfg.seed = seed
   if (mirror) cfg = mirrorCfg(cfg)
-  if (sugarMM !== null) for (const f of cfg.food) if (!f.pure) f.molarity = sugarMM / 1000
-  if (waterOnly) for (const f of cfg.food) { f.pure = true; f.molarity = 0 }
+  if (sugarMM !== null) {
+    for (const f of cfg.food) {
+      if (!f.water) f.molarity = sugarMM / 1000
+    }
+  }
+  if (waterOnly) {
+    for (const f of cfg.food) {
+      f.water = true
+      delete f.molarity
+      f.protein = 0
+      f.aroma = 0
+    }
+  }
   if (emptyDishes) cfg.food = []
   if (water !== null) cfg.flies[0].water = water
   if (energy !== null) cfg.flies[0].energy = energy
@@ -74,6 +85,15 @@ function runCase(label, cfg, ticks, cut = {}) {
     return s / ids.length
   }
 
+  if (label.includes('allWater')) {
+    for (const d of w.food) {
+      assert.equal(d.pure, true, `${label}: dish must be pure water`)
+      assert.equal(d.sweetness, 0, `${label}: dish sweetness must be 0`)
+      assert.equal(d.protein, 0, `${label}: dish protein must be 0`)
+      assert.equal(d.aroma, 0, `${label}: dish aroma must be 0`)
+    }
+  }
+
   const dishes = w.food.map((d, idx) => ({
     idx,
     x: d.x,
@@ -81,6 +101,9 @@ function runCase(label, cfg, ticks, cut = {}) {
     r: d.r,
     pure: !!d.pure,
     molarityMM: d.pure ? 0 : Math.round((d.molarity ?? 0) * 1000),
+    sweetness: d.sweetness ?? 0,
+    protein: d.protein ?? 0,
+    aroma: d.aroma ?? 0,
     startAmount: d.amount,
     minDistCenter: 1e6,
     dwellTicks: 0,
@@ -91,6 +114,10 @@ function runCase(label, cfg, ticks, cut = {}) {
     revisits: 0,
     inZone: false,
     prevAngle: null,
+    curBoutNet: 0,
+    curBoutMin: 0,
+    curBoutMax: 0,
+    visitTurns: [],
     absAngleRad: 0,
     netAngleRad: 0,
   }))
@@ -134,6 +161,9 @@ function runCase(label, cfg, ticks, cut = {}) {
         if (!d.inZone) {
           if (d.visits > 0) d.revisits++
           d.visits++
+          d.curBoutNet = 0
+          d.curBoutMin = 0
+          d.curBoutMax = 0
         }
         const ang = Math.atan2(dy, dx)
         if (d.prevAngle !== null) {
@@ -142,10 +172,18 @@ function runCase(label, cfg, ticks, cut = {}) {
           while (da < -Math.PI) da += 2 * Math.PI
           d.absAngleRad += Math.abs(da)
           d.netAngleRad += da
+          d.curBoutNet += da
+          if (d.curBoutNet < d.curBoutMin) d.curBoutMin = d.curBoutNet
+          if (d.curBoutNet > d.curBoutMax) d.curBoutMax = d.curBoutNet
         }
         d.prevAngle = ang
       } else if (d.inZone) {
         d.leaves++
+        d.visitTurns.push({
+          dwellS: r(d.curBoutTicks * 0.01, 2),
+          netTurns: r(d.curBoutNet / (2 * Math.PI), 4),
+          spanTurns: r((d.curBoutMax - d.curBoutMin) / (2 * Math.PI), 4),
+        })
         d.curBoutTicks = 0
         d.prevAngle = null
       }
@@ -180,14 +218,29 @@ function runCase(label, cfg, ticks, cut = {}) {
     }
   }
 
+  // Flush any in-progress dish visits at end of trial
+  for (const d of dishes) {
+    if (d.inZone && d.curBoutTicks > 0) {
+      d.visitTurns.push({
+        dwellS: r(d.curBoutTicks * 0.01, 2),
+        netTurns: r(d.curBoutNet / (2 * Math.PI), 4),
+        spanTurns: r((d.curBoutMax - d.curBoutMin) / (2 * Math.PI), 4),
+      })
+    }
+  }
+
   const waterNL = a.stats.waterNL
   const foodNL = a.stats.foodNL
   const endWater = a.thermal.water
+  const endMouthResidualNL = a.digest.volume * mealNL
+  const hasPureDish = dishes.some((d) => d.pure)
   const waterDishVisited = dishes.some((d) => d.pure && d.visits > 0)
   const sugarDwellS = dishes.filter((d) => !d.pure).reduce((s, d) => s + d.dwellTicks, 0) * 0.01
 
   let classification = 'neutral'
-  if (waterNL > 0.5) classification = 'drankPureWater'
+  if (dishes.length === 0) classification = 'noDishes'
+  else if (!hasPureDish) classification = 'sugarOnlyScene'
+  else if (waterNL > 0.5) classification = 'drankPureWater'
   else if (foodNL > 1 && endWater > startWater) classification = 'hydratedViaSugar'
   else if (waterDishVisited && waterNL <= 0.5) classification = 'passedWaterUndrunk'
   else if (sugarDwellS > 20 && endWater < 0.6) classification = 'trappedNearSugarDehydrated'
@@ -210,6 +263,7 @@ function runCase(label, cfg, ticks, cut = {}) {
     endEnergy: r(a.e, 4),
     foodNL: r(foodNL, 3),
     waterNL: r(waterNL, 3),
+    endMouthResidualNL: r(endMouthResidualNL, 3),
     cropPeakNL: r(cropPeakNL, 3),
     firstWaterIntakeMs,
     lastWaterIntakeMs,
@@ -223,6 +277,9 @@ function runCase(label, cfg, ticks, cut = {}) {
       type: d.pure ? 'water' : `sugar_${d.molarityMM}mM`,
       pure: d.pure,
       molarityMM: d.molarityMM,
+      sweetness: d.sweetness,
+      protein: d.protein,
+      aroma: d.aroma,
       amountDrawn: r(d.startAmount - w.food[i].amount, 5),
       minDistCenterMm: r(d.minDistCenter, 2),
       crossedCenter: d.minDistCenter < 2.0,
@@ -231,6 +288,8 @@ function runCase(label, cfg, ticks, cut = {}) {
       visits: d.visits,
       leaves: d.visits > 0 ? d.leaves : 0,
       revisits: d.revisits,
+      maxContinuousSpanTurns: d.visitTurns.length ? Math.max(...d.visitTurns.map((v) => v.spanTurns)) : 0,
+      visitTurns: d.visitTurns,
       absAngleRad: r(d.absAngleRad, 2),
       netSignedAngleRad: r(d.netAngleRad, 2),
       directionality: d.absAngleRad > 0.1 ? r(Math.abs(d.netAngleRad) / d.absAngleRad, 3) : 0,
@@ -281,8 +340,24 @@ const cases = [
   ['ctrl_4119_noDishes', makeThirstCfg(4119, { emptyDishes: true }), 6000, {}],
 ]
 
+const subsetIdx = process.argv.indexOf('--subset')
+const subsetMode = subsetIdx >= 0 ? process.argv[subsetIdx + 1] : 'full'
+const selectedCases =
+  subsetMode === 'verify'
+    ? cases.filter(([label]) =>
+        [
+          'thirstSolo_4119',
+          'thirstSolo_319421',
+          'conc_4119_0mM_allWater',
+          'conc_4119_100mM',
+          'dropHalf_default_30s',
+          'pool_default_30s',
+        ].includes(label),
+      )
+    : cases
+
 const results = []
-for (const [label, cfg, ticks, cut] of cases) {
+for (const [label, cfg, ticks, cut] of selectedCases) {
   const row = runCase(label, cfg, ticks, cut)
   results.push(row)
   console.log(`${label}: wNL=${row.waterNL} fNL=${row.foodNL} cropPk=${row.cropPeakNL} wLip=${row.observationsMs.waterLipMs}ms class=${row.classification}`)
@@ -294,10 +369,12 @@ const out = {
   dirtyTrackedFiles,
   harness: sha().update(readFileSync(new URL(import.meta.url))).digest('hex'),
   node: process.version,
+  subsetMode,
   selfChecks: { posPool6sPassed: true, negNoDishes5sPassed: true },
-  scope: 'Fixed-telemetry audit of thirstSolo (paired priorPpk28Tail controls, mirrors, dev & new seeds), pool cuts, dropHalf, life, state grid, concentration sweep, and empty-dish control.',
+  scope: 'Fixed-telemetry audit with true raw waterOnly dish specs, per-visit unwrapped angular spans, residual mouth volume, and sugar-only classification.',
   results,
 }
-const dest = process.argv[2] ?? 'results/audit/phase15cb_thirst_orbit.json'
+const positional = process.argv.slice(2).filter((a, i, arr) => a !== '--subset' && arr[i - 1] !== '--subset')
+const dest = positional[0] ?? 'results/audit/phase15cc_thirst_verify.json'
 writeFileSync(dest, JSON.stringify(out, null, 2) + '\n')
 console.log(`Saved ${dest} (${results.length} cases)`)
