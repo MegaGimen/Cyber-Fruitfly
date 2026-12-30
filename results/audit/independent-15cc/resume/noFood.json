@@ -1,0 +1,97 @@
+{
+  "gitHead": "b610418",
+  "gitDirty": false,
+  "candidateSha256": "250a463fa2a9e06b29288c8dbf6ef4436bf0e0af34328ad8f50a56d69817965b",
+  "checkpointSha256": "3936525aed324cc0d0cf107b853aaa7e7961015ac56eb9da5f34774b08638ed9",
+  "circuitSha256": "9c47ae4e99401ae032ee9a7273cda09a45cd5931700110db416707a5988de230",
+  "worldSha256": "dafe923ccc7518f1d0d0aa7393eb33aacba52e6e52b3ef56085e16930626e676",
+  "runtimeSha256": "66ad2813226de458ce26e96dc53c443f84b5ec64f4aac8f704e5a4aea4853fe3",
+  "timestamp": "2026-12-30T07:39:26.185Z",
+  "command": "node audit/survival_pilot.mjs --mode noFood --resume /home/research/NNN/audit-ce9813f.7BNWVE/resume/noFood --checkpoint-dir /home/research/NNN/audit-ce9813f.7BNWVE/resume/noFood --hours 0.0501 --out /home/research/NNN/audit-ce9813f.7BNWVE/resume/noFood.json",
+  "note": "Continuous Habitat + UnifiedLocalCircuit autonomous survival pilot with SHA-256 checkpoint/resume; does NOT overwrite frozen results/survival3/.",
+  "allAlive": true,
+  "nanFree": true,
+  "rows": [
+    {
+      "label": "matched",
+      "mode": "noFood",
+      "tag": "7cb457b2340a84bc",
+      "compatTag": "7cb457b2340a84bc",
+      "checkpointDir": "/home/research/NNN/audit-ce9813f.7BNWVE/resume/noFood",
+      "initEnergy": null,
+      "initWater": null,
+      "targetHours": 0.0501,
+      "elapsedHours": 0.0501,
+      "wallSeconds": 116.6,
+      "secPerSimHour": 2327.35,
+      "est48hHoursWall": 31.03,
+      "alive": true,
+      "cause": null,
+      "nanFree": true,
+      "startWater": 0.7563,
+      "endWater": 0.755,
+      "startEnergy": 0.7142,
+      "endEnergy": 0.7136,
+      "foodNL": 0,
+      "waterNL": 0,
+      "sips": 0,
+      "flights": 0,
+      "restFrac": 0,
+      "dayMs": 180360,
+      "nightMs": 0,
+      "dayNightTransitions": [],
+      "firedScheduledEvents": [],
+      "checkpointsSaved": 2,
+      "restores": [
+        {
+          "ms": 180000,
+          "at": "2026-12-30T07:39:25.235Z",
+          "from": "/home/research/NNN/audit-ce9813f.7BNWVE/resume/noFood/180000.v8.gz",
+          "prevTag": "7cb457b2340a84bc"
+        }
+      ],
+      "maxError": 3.3937297416741785e-12,
+      "solitary": {
+        "fromMs": 0,
+        "ticks": 18036,
+        "firstSpikeMs": null,
+        "firstLipDriveMs": null,
+        "firstOverlapMs": null,
+        "firstFoodMs": null,
+        "firstWaterMs": null,
+        "total": [
+          0,
+          0
+        ],
+        "spikeTicks": 0,
+        "labellarTicks": 0,
+        "episodes": 0,
+        "prevActive": false,
+        "peakLabellar": 0,
+        "peakCurl": 0,
+        "peakAN": 0.0005339651076334491,
+        "peakAscending": 1.0748106126337098,
+        "peerTouchTicks": 0,
+        "firstRecruitment": null,
+        "firstOverlap": null,
+        "sourceNL": [
+          0,
+          0
+        ],
+        "sourceWithDriveNL": [
+          0,
+          0
+        ],
+        "swallowedWithDriveNL": [
+          0,
+          0
+        ],
+        "peakOverflow": 0,
+        "contactMismatch": 0
+      },
+      "foodMeals": [],
+      "waterMeals": [],
+      "samples": []
+    }
+  ]
+}

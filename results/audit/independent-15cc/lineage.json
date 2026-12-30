@@ -1,0 +1,39 @@
+{
+  "generatedAt": "2026-12-30T07:39:15.933Z",
+  "gitHead": "b610418969c696552f320771312302037fb37e78",
+  "dirtyTrackedFiles": [
+    "M tools/observation_check.mjs"
+  ],
+  "harness": "57c8a7600875a18b271c9be8a82cb349e7c3f61d27a1f8467eea81e11bde303e",
+  "node": "v24.22.1",
+  "scope": "Same-version CandidateRoom probe. Strictly separates unmated pair courtship/mating from pre-fertilized lay -> isolated egg development -> adult autonomous life.",
+  "unmatedCourt": {
+    "simSeconds": 60,
+    "minSepMm": 1.72,
+    "contactS": 3.13,
+    "songS": 0.52,
+    "claspS": 0,
+    "lockS": 0,
+    "transfers": 0,
+    "depositedEggs": 0,
+    "maxFemalePC1": 0.649,
+    "maxFemaleVPO": 0.129,
+    "maxFemaleOpening": 0.12,
+    "mated": false
+  },
+  "fertilizedLineage": {
+    "laid": true,
+    "layMs": 23710,
+    "emerged": true,
+    "emergenceMs": 921640385,
+    "childSex": "F",
+    "childAlive": true,
+    "distanceMm": 455.02,
+    "foodNL": 0,
+    "waterNL": 0,
+    "startWater": 0.86,
+    "endWater": 0.8597,
+    "startEnergy": 0.64,
+    "endEnergy": 0.6396
+  }
+}

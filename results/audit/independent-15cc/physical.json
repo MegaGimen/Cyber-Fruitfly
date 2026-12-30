@@ -1,0 +1,67 @@
+{
+  "head": "b610418969c696552f320771312302037fb37e78",
+  "harness": "ac69315272ac36360d1e694f292a238af6ef199bda8cbdbda861536c03d7231f",
+  "court": {
+    "steps": 6000,
+    "nearMs": 3130,
+    "sitesMs": 1150,
+    "frontLegMs": 1120,
+    "songMotorMs": 520,
+    "emissionPositiveMs": 59990,
+    "emissionAbovePointOneMs": 0,
+    "peakEmission": 0.09534673907502664,
+    "peakClasp": 0.02080230818286423,
+    "engagedMs": 0,
+    "peakSignal": 0.703707808731093,
+    "initial": {
+      "sperm": 0,
+      "stored": 0,
+      "ejected": 0,
+      "linkOnWorld": false,
+      "transfersInMaleStats": false,
+      "hasMaleTract": false
+    },
+    "final": {
+      "sperm": 0,
+      "stored": 0,
+      "ejected": 0,
+      "events": 0
+    }
+  },
+  "egg": {
+    "ms": 23710,
+    "stage": 0,
+    "mother": 1,
+    "motherId": 1
+  },
+  "child": {
+    "firstMs": 921580385,
+    "stage": 5,
+    "history": [
+      {
+        "age": 78218.58230894431,
+        "stage": 1
+      },
+      {
+        "age": 198331.00001644995,
+        "stage": 2
+      },
+      {
+        "age": 301837.1056061622,
+        "stage": 3
+      },
+      {
+        "age": 535514.246506314,
+        "stage": 4
+      },
+      {
+        "age": 921556.6840796501,
+        "stage": 5
+      }
+    ],
+    "mother": 1,
+    "id": 1,
+    "sex": "F",
+    "lastMs": 921640385
+  }
+}
