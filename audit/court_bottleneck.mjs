@@ -1,5 +1,6 @@
 // Diagnoses exact male/female courtship bottleneck comparing CandidateRoom
 // (default, gradedASP) vs IntegratedRoom baseline on setup('orchard') for 30 s.
+import '../unified/native_node.mjs'
 import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
 import { readFileSync, writeFileSync } from 'node:fs'
