@@ -1,0 +1,47 @@
+Opt-in visual projections 5357463c66b34287abfcf8eae6799609e2e9251631cd53ea7521e79ceb2c36a2 AVX-512F
+Opt-in JS-ordered event kernel 522bc2742a1a733bac2bee91cfb7152ee52c0115842d0ef63d92979bce011618
+✔ Fiber tension at each independently reported pCa50 is half maximal, with the tabulated log slope (5.69466ms)
+✔ Exactly five spikes per second reproduce the derived steady calcium reference. Isolated DLM or DVM cannot synthesize coactivation (37.776158ms)
+✔ Only the applied tension differs. All pulse histories, groups and the disconnected control remain bit-identical (16.060304ms)
+✔ Actual motor pulses and the 24 intracellular pools survive checkpointing (1678.798027ms)
+✔ Default preserves closed-loop looming takeoff; opt-in hillIFMForce fails closed-loop but succeeds open-loop (1240.661687ms)
+✔ Current v1 crosswalk identifies the named pairs and the separate former GNG228 target (0.784712ms)
+✔ One signed connection per Fig 6 segment, including the pre-existing motor relay and external MN8 (21.670773ms)
+✔ Actual mouth volume and solute set the ten candidate pharyngeal inputs. No bulk reserve or hidden drink command. (0.903586ms)
+✔ New inhibitory dendrites suppress existing drive and disinhibition cannot create current in a silent terminal (2.625784ms)
+✖ Roundtree and luminal records survive checkpoint and preserve active neural and mechanical state (636.458684ms)
+✔ ppk28Response is hypo-osmotic and strictly silenced at hyperosmotic >= 0.4 M; priorPpk28Tail preserves legacy tail (0.239297ms)
+✔ 20 s exposure to 1.0 M sucrose does not falsely deplete wetFast/wetSlow; priorPpk28Tail reproduces depletion (2.312246ms)
+✔ thirstSolo 4119 (35 s) recovers real lip water contact and pure-water drinking without losing sugar intake (56236.33764ms)
+✔ Live oral-fluid state survives checkpoint save/restore bit-identically during active drinking (665.259477ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 13
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 61315.679255
+
+✖ failing tests:
+
+test at audit/oral_motifs.test.mjs:116:1
+✖ Roundtree and luminal records survive checkpoint and preserve active neural and mechanical state (636.458684ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+    assert.ok(c.motif.volumeNL > 0)
+
+      at TestContext.<anonymous> (file:///home/research/NNN/Cyber-Fruitfly/audit/oral_motifs.test.mjs:122:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
