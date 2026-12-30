@@ -1,0 +1,94 @@
+{
+  "generatedAt": "2026-12-30T13:53:21.302Z",
+  "gitHead": "20e4de37cfe3b5abbd21bd2c19fc6f7909e1fc04",
+  "dirtyTrackedFiles": [
+    "M audit/launch_court.test.mjs",
+    " M audit/launch_court_study.mjs",
+    " M tools/observation_check.mjs"
+  ],
+  "harness": "a5ee2edc037963dcf4b9c6cb86f770877a064a8fc8eb166cd34121c368654b7b",
+  "node": "v24.22.1",
+  "seed": 4119,
+  "intact": {
+    "arm": "intact",
+    "cut": {},
+    "ms": 60000,
+    "firstWaterMs": 26070,
+    "initialWater": 0.59,
+    "endWater": 0.602159,
+    "waterNL": 3.981233,
+    "foodNL": 66.946586,
+    "drawn": [
+      66.946586,
+      0,
+      3.981233
+    ],
+    "residual": 0,
+    "maxLedgerError": 1.2050804798491299e-11,
+    "visits": [
+      {
+        "pure": false,
+        "n": 6,
+        "longestMs": 19290,
+        "current": 1500,
+        "lipMs": 11750
+      },
+      {
+        "pure": false,
+        "n": 0,
+        "longestMs": 0,
+        "current": 0,
+        "lipMs": 0
+      },
+      {
+        "pure": true,
+        "n": 3,
+        "longestMs": 2830,
+        "current": 0,
+        "lipMs": 420
+      }
+    ]
+  },
+  "off": {
+    "arm": "noLaunchCourt",
+    "cut": {
+      "noLaunchCourt": true
+    },
+    "ms": 60000,
+    "firstWaterMs": 26260,
+    "initialWater": 0.59,
+    "endWater": 0.602248,
+    "waterNL": 4.090516,
+    "foodNL": 67.008023,
+    "drawn": [
+      67.008023,
+      0,
+      4.090516
+    ],
+    "residual": 0,
+    "maxLedgerError": 1.6711965145077556e-11,
+    "visits": [
+      {
+        "pure": false,
+        "n": 5,
+        "longestMs": 19330,
+        "current": 0,
+        "lipMs": 11770
+      },
+      {
+        "pure": false,
+        "n": 0,
+        "longestMs": 0,
+        "current": 0,
+        "lipMs": 0
+      },
+      {
+        "pure": true,
+        "n": 3,
+        "longestMs": 3090,
+        "current": 0,
+        "lipMs": 460
+      }
+    ]
+  }
+}

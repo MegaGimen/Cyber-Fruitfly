@@ -1,0 +1,2383 @@
+{
+  "generatedAt": "2026-12-30T13:33:46.096Z",
+  "gitHead": "20e4de37cfe3b5abbd21bd2c19fc6f7909e1fc04",
+  "dirtyTrackedFiles": [
+    "M audit/launch_court.test.mjs",
+    " M audit/launch_court_study.mjs",
+    " M tools/observation_check.mjs"
+  ],
+  "harness": "39de154f0d1cbe8c652ea4e6695a388a6ed19064092dfd9b871dc408ab0c199f",
+  "node": "v24.22.1",
+  "note": "Same-state pre-contact branching. Predicted NT signs from ntsign.bin, contact counts from MaleCNS v1.0. engage branch uses raw signed contacts (matching P[pc>engage]); pc/pip/pmp/launch divide by intact fullIn.",
+  "orchard": {
+    "scene": "orchard",
+    "branchMs": 200,
+    "windowMs": 1500,
+    "branches": [
+      {
+        "arm": "intact",
+        "cut": {},
+        "frontLegMs": 210,
+        "minSepMm": 1.72,
+        "peakPipLR": [
+          0.0855,
+          0.0589
+        ],
+        "peakHgLR": [
+          0.0223,
+          0.0289
+        ],
+        "peakEmission": 0.0361,
+        "peakAspLR": [
+          0,
+          0.0668
+        ],
+        "aspSpikesLR": [
+          0,
+          1
+        ],
+        "peakCurl": 0.0108,
+        "peakClasp": 0.0105,
+        "engagedMs": 0,
+        "peakFemaleHearing": 0.2735,
+        "peakFemaleVPO": 0.1955,
+        "peakFemaleOpening": 0.0861,
+        "eiBudget": {
+          "courtToLaunch": {
+            "unit": "normalized_by_launchFullIn",
+            "excMeanPerFrame": 0.2047,
+            "inhMeanPerFrame": -0.7457,
+            "netMeanPerFrame": -0.541
+          },
+          "launchToPc": {
+            "unit": "normalized_by_targetFullIn",
+            "excMeanPerFrame": 0.0029,
+            "inhMeanPerFrame": -0.0488,
+            "netMeanPerFrame": -0.0459
+          },
+          "launchToPip": {
+            "unit": "normalized_by_targetFullIn",
+            "excMeanPerFrame": 0.0003,
+            "inhMeanPerFrame": 0,
+            "netMeanPerFrame": 0.0003
+          },
+          "launchToPmp": {
+            "unit": "normalized_by_targetFullIn",
+            "excMeanPerFrame": 0,
+            "inhMeanPerFrame": -0.0004,
+            "netMeanPerFrame": -0.0004
+          },
+          "launchToEngage": {
+            "unit": "raw_signed_contacts",
+            "excMeanPerFrame": 0,
+            "inhMeanPerFrame": -6.687,
+            "netMeanPerFrame": -6.687
+          }
+        },
+        "snapshots": {
+          "+200ms": {
+            "ms": 400,
+            "sepMm": 2.069,
+            "relHeadingRad": 0.116,
+            "mx": -0.749,
+            "my": -0.132,
+            "yaw": -0.0671,
+            "pipMax": 0.0192,
+            "emit": 0.0034,
+            "frontLegMs": 20
+          },
+          "+500ms": {
+            "ms": 700,
+            "sepMm": 1.923,
+            "relHeadingRad": -0.1312,
+            "mx": -0.752,
+            "my": -0.211,
+            "yaw": 0.1927,
+            "pipMax": 0.0818,
+            "emit": 0.0131,
+            "frontLegMs": 40
+          },
+          "+1500ms": {
+            "ms": 1700,
+            "sepMm": 1.732,
+            "relHeadingRad": -1.6794,
+            "mx": 0.535,
+            "my": 1.298,
+            "yaw": 1.229,
+            "pipMax": 0.0214,
+            "emit": 0.0032,
+            "frontLegMs": 210
+          }
+        }
+      },
+      {
+        "arm": "noLaunchCourt",
+        "cut": {
+          "noLaunchCourt": true
+        },
+        "frontLegMs": 200,
+        "minSepMm": 1.72,
+        "peakPipLR": [
+          0.104,
+          0.0706
+        ],
+        "peakHgLR": [
+          0.0225,
+          0.0299
+        ],
+        "peakEmission": 0.0577,
+        "peakAspLR": [
+          0,
+          0.0662
+        ],
+        "aspSpikesLR": [
+          0,
+          1
+        ],
+        "peakCurl": 0.0108,
+        "peakClasp": 0.0105,
+        "engagedMs": 0,
+        "peakFemaleHearing": 0.4514,
+        "peakFemaleVPO": 0.1989,
+        "peakFemaleOpening": 0.086,
+        "eiBudget": {
+          "courtToLaunch": {
+            "unit": "normalized_by_launchFullIn",
+            "excMeanPerFrame": 0,
+            "inhMeanPerFrame": 0,
+            "netMeanPerFrame": 0
+          },
+          "launchToPc": {
+            "unit": "normalized_by_targetFullIn",
+            "excMeanPerFrame": 0,
+            "inhMeanPerFrame": 0,
+            "netMeanPerFrame": 0
+          },
+          "launchToPip": {
+            "unit": "normalized_by_targetFullIn",
+            "excMeanPerFrame": 0,
+            "inhMeanPerFrame": 0,
+            "netMeanPerFrame": 0
+          },
+          "launchToPmp": {
+            "unit": "normalized_by_targetFullIn",
+            "excMeanPerFrame": 0,
+            "inhMeanPerFrame": 0,
+            "netMeanPerFrame": 0
+          },
+          "launchToEngage": {
+            "unit": "raw_signed_contacts",
+            "excMeanPerFrame": 0,
+            "inhMeanPerFrame": 0,
+            "netMeanPerFrame": 0
+          }
+        },
+        "snapshots": {
+          "+200ms": {
+            "ms": 400,
+            "sepMm": 2.069,
+            "relHeadingRad": 0.1159,
+            "mx": -0.749,
+            "my": -0.132,
+            "yaw": -0.067,
+            "pipMax": 0.0191,
+            "emit": 0.0033,
+            "frontLegMs": 20
+          },
+          "+500ms": {
+            "ms": 700,
+            "sepMm": 1.923,
+            "relHeadingRad": -0.1318,
+            "mx": -0.752,
+            "my": -0.211,
+            "yaw": 0.1933,
+            "pipMax": 0.0819,
+            "emit": 0.0133,
+            "frontLegMs": 40
+          },
+          "+1500ms": {
+            "ms": 1700,
+            "sepMm": 1.734,
+            "relHeadingRad": -1.7376,
+            "mx": 0.618,
+            "my": 1.281,
+            "yaw": 1.2086,
+            "pipMax": 0.0302,
+            "emit": 0.0165,
+            "frontLegMs": 200
+          }
+        }
+      },
+      {
+        "arm": "noCourtToLaunch",
+        "cut": {
+          "noCourtToLaunch": true
+        },
+        "frontLegMs": 180,
+        "minSepMm": 1.72,
+        "peakPipLR": [
+          0.1148,
+          0.0771
+        ],
+        "peakHgLR": [
+          0.0225,
+          0.0302
+        ],
+        "peakEmission": 0.0885,
+        "peakAspLR": [
+          0,
+          0.0662
+        ],
+        "aspSpikesLR": [
+          0,
+          1
+        ],
+        "peakCurl": 0.0108,
+        "peakClasp": 0.0105,
+        "engagedMs": 0,
+        "peakFemaleHearing": 0.6542,
+        "peakFemaleVPO": 0.2016,
+        "peakFemaleOpening": 0.0861,
+        "eiBudget": {
+          "courtToLaunch": {
+            "unit": "normalized_by_launchFullIn",
+            "excMeanPerFrame": 0,
+            "inhMeanPerFrame": 0,
+            "netMeanPerFrame": 0
+          },
+          "launchToPc": {
+            "unit": "normalized_by_targetFullIn",
+            "excMeanPerFrame": 0.0027,
+            "inhMeanPerFrame": -0.0471,
+            "netMeanPerFrame": -0.0444
+          },
+          "launchToPip": {
+            "unit": "normalized_by_targetFullIn",
+            "excMeanPerFrame": 0.0002,
+            "inhMeanPerFrame": 0,
+            "netMeanPerFrame": 0.0002
+          },
+          "launchToPmp": {
+            "unit": "normalized_by_targetFullIn",
+            "excMeanPerFrame": 0,
+            "inhMeanPerFrame": -0.0002,
+            "netMeanPerFrame": -0.0002
+          },
+          "launchToEngage": {
+            "unit": "raw_signed_contacts",
+            "excMeanPerFrame": 0,
+            "inhMeanPerFrame": -6.3015,
+            "netMeanPerFrame": -6.3015
+          }
+        },
+        "snapshots": {
+          "+200ms": {
+            "ms": 400,
+            "sepMm": 2.069,
+            "relHeadingRad": 0.1159,
+            "mx": -0.749,
+            "my": -0.132,
+            "yaw": -0.067,
+            "pipMax": 0.0192,
+            "emit": 0.0034,
+            "frontLegMs": 20
+          },
+          "+500ms": {
+            "ms": 700,
+            "sepMm": 1.923,
+            "relHeadingRad": -0.1318,
+            "mx": -0.752,
+            "my": -0.211,
+            "yaw": 0.1934,
+            "pipMax": 0.0819,
+            "emit": 0.0132,
+            "frontLegMs": 40
+          },
+          "+1500ms": {
+            "ms": 1700,
+            "sepMm": 1.726,
+            "relHeadingRad": -1.7251,
+            "mx": 0.601,
+            "my": 1.285,
+            "yaw": 1.2091,
+            "pipMax": 0.1055,
+            "emit": 0.0885,
+            "frontLegMs": 180
+          }
+        }
+      },
+      {
+        "arm": "noLaunchToCourt",
+        "cut": {
+          "noLaunchToCourt": true
+        },
+        "frontLegMs": 210,
+        "minSepMm": 1.72,
+        "peakPipLR": [
+          0.0864,
+          0.0598
+        ],
+        "peakHgLR": [
+          0.0226,
+          0.0292
+        ],
+        "peakEmission": 0.0366,
+        "peakAspLR": [
+          0,
+          0.0666
+        ],
+        "aspSpikesLR": [
+          0,
+          1
+        ],
+        "peakCurl": 0.0108,
+        "peakClasp": 0.0105,
+        "engagedMs": 0,
+        "peakFemaleHearing": 0.2786,
+        "peakFemaleVPO": 0.1956,
+        "peakFemaleOpening": 0.0861,
+        "eiBudget": {
+          "courtToLaunch": {
+            "unit": "normalized_by_launchFullIn",
+            "excMeanPerFrame": 0.2055,
+            "inhMeanPerFrame": -0.7458,
+            "netMeanPerFrame": -0.5402
+          },
+          "launchToPc": {
+            "unit": "normalized_by_targetFullIn",
+            "excMeanPerFrame": 0,
+            "inhMeanPerFrame": 0,
+            "netMeanPerFrame": 0
+          },
+          "launchToPip": {
+            "unit": "normalized_by_targetFullIn",
+            "excMeanPerFrame": 0,
+            "inhMeanPerFrame": 0,
+            "netMeanPerFrame": 0
+          },
+          "launchToPmp": {
+            "unit": "normalized_by_targetFullIn",
+            "excMeanPerFrame": 0,
+            "inhMeanPerFrame": 0,
+            "netMeanPerFrame": 0
+          },
+          "launchToEngage": {
+            "unit": "raw_signed_contacts",
+            "excMeanPerFrame": 0,
+            "inhMeanPerFrame": 0,
+            "netMeanPerFrame": 0
+          }
+        },
+        "snapshots": {
+          "+200ms": {
+            "ms": 400,
+            "sepMm": 2.069,
+            "relHeadingRad": 0.1161,
+            "mx": -0.749,
+            "my": -0.132,
+            "yaw": -0.0671,
+            "pipMax": 0.019,
+            "emit": 0.0033,
+            "frontLegMs": 20
+          },
+          "+500ms": {
+            "ms": 700,
+            "sepMm": 1.923,
+            "relHeadingRad": -0.1311,
+            "mx": -0.752,
+            "my": -0.211,
+            "yaw": 0.1927,
+            "pipMax": 0.0828,
+            "emit": 0.0135,
+            "frontLegMs": 40
+          },
+          "+1500ms": {
+            "ms": 1700,
+            "sepMm": 1.732,
+            "relHeadingRad": -1.6795,
+            "mx": 0.535,
+            "my": 1.298,
+            "yaw": 1.2293,
+            "pipMax": 0.0215,
+            "emit": 0.0032,
+            "frontLegMs": 210
+          }
+        }
+      },
+      {
+        "arm": "noLaunchCourtExc",
+        "cut": {
+          "noLaunchCourtExc": true
+        },
+        "frontLegMs": 190,
+        "minSepMm": 1.72,
+        "peakPipLR": [
+          0.0853,
+          0.0587
+        ],
+        "peakHgLR": [
+          0.0223,
+          0.0288
+        ],
+        "peakEmission": 0.0362,
+        "peakAspLR": [
+          0,
+          0.0671
+        ],
+        "aspSpikesLR": [
+          0,
+          1
+        ],
+        "peakCurl": 0.0108,
+        "peakClasp": 0.0105,
+        "engagedMs": 0,
+        "peakFemaleHearing": 0.272,
+        "peakFemaleVPO": 0.1952,
+        "peakFemaleOpening": 0.0858,
+        "eiBudget": {
+          "courtToLaunch": {
+            "unit": "normalized_by_launchFullIn",
+            "excMeanPerFrame": 0,
+            "inhMeanPerFrame": -0.9307,
+            "netMeanPerFrame": -0.9307
+          },
+          "launchToPc": {
+            "unit": "normalized_by_targetFullIn",
+            "excMeanPerFrame": 0,
+            "inhMeanPerFrame": -0.0534,
+            "netMeanPerFrame": -0.0534
+          },
+          "launchToPip": {
+            "unit": "normalized_by_targetFullIn",
+            "excMeanPerFrame": 0,
+            "inhMeanPerFrame": -0.0001,
+            "netMeanPerFrame": -0.0001
+          },
+          "launchToPmp": {
+            "unit": "normalized_by_targetFullIn",
+            "excMeanPerFrame": 0,
+            "inhMeanPerFrame": -0.0002,
+            "netMeanPerFrame": -0.0002
+          },
+          "launchToEngage": {
+            "unit": "raw_signed_contacts",
+            "excMeanPerFrame": 0,
+            "inhMeanPerFrame": -6.5956,
+            "netMeanPerFrame": -6.5956
+          }
+        },
+        "snapshots": {
+          "+200ms": {
+            "ms": 400,
+            "sepMm": 2.07,
+            "relHeadingRad": 0.1159,
+            "mx": -0.75,
+            "my": -0.132,
+            "yaw": -0.0671,
+            "pipMax": 0.019,
+            "emit": 0.0033,
+            "frontLegMs": 20
+          },
+          "+500ms": {
+            "ms": 700,
+            "sepMm": 1.923,
+            "relHeadingRad": -0.1307,
+            "mx": -0.752,
+            "my": -0.21,
+            "yaw": 0.1919,
+            "pipMax": 0.0815,
+            "emit": 0.013,
+            "frontLegMs": 40
+          },
+          "+1500ms": {
+            "ms": 1700,
+            "sepMm": 1.722,
+            "relHeadingRad": -1.6291,
+            "mx": 0.546,
+            "my": 1.263,
+            "yaw": 1.1791,
+            "pipMax": 0.0781,
+            "emit": 0.0132,
+            "frontLegMs": 190
+          }
+        }
+      },
+      {
+        "arm": "noLaunchCourtInh",
+        "cut": {
+          "noLaunchCourtInh": true
+        },
+        "frontLegMs": 180,
+        "minSepMm": 1.72,
+        "peakPipLR": [
+          0.1051,
+          0.0704
+        ],
+        "peakHgLR": [
+          0.0227,
+          0.0303
+        ],
+        "peakEmission": 0.076,
+        "peakAspLR": [
+          0,
+          0.0698
+        ],
+        "aspSpikesLR": [
+          0,
+          1
+        ],
+        "peakCurl": 0.0109,
+        "peakClasp": 0.0106,
+        "engagedMs": 0,
+        "peakFemaleHearing": 0.594,
+        "peakFemaleVPO": 0.2012,
+        "peakFemaleOpening": 0.0863,
+        "eiBudget": {
+          "courtToLaunch": {
+            "unit": "normalized_by_launchFullIn",
+            "excMeanPerFrame": 0.4459,
+            "inhMeanPerFrame": 0,
+            "netMeanPerFrame": 0.4459
+          },
+          "launchToPc": {
+            "unit": "normalized_by_targetFullIn",
+            "excMeanPerFrame": 0.0193,
+            "inhMeanPerFrame": 0,
+            "netMeanPerFrame": 0.0193
+          },
+          "launchToPip": {
+            "unit": "normalized_by_targetFullIn",
+            "excMeanPerFrame": 0.0008,
+            "inhMeanPerFrame": 0,
+            "netMeanPerFrame": 0.0008
+          },
+          "launchToPmp": {
+            "unit": "normalized_by_targetFullIn",
+            "excMeanPerFrame": 0.0002,
+            "inhMeanPerFrame": 0,
+            "netMeanPerFrame": 0.0002
+          },
+          "launchToEngage": {
+            "unit": "raw_signed_contacts",
+            "excMeanPerFrame": 2.4167,
+            "inhMeanPerFrame": 0,
+            "netMeanPerFrame": 2.4167
+          }
+        },
+        "snapshots": {
+          "+200ms": {
+            "ms": 400,
+            "sepMm": 2.069,
+            "relHeadingRad": 0.1166,
+            "mx": -0.748,
+            "my": -0.132,
+            "yaw": -0.0674,
+            "pipMax": 0.0192,
+            "emit": 0.0034,
+            "frontLegMs": 20
+          },
+          "+500ms": {
+            "ms": 700,
+            "sepMm": 1.924,
+            "relHeadingRad": -0.1324,
+            "mx": -0.751,
+            "my": -0.212,
+            "yaw": 0.1944,
+            "pipMax": 0.0819,
+            "emit": 0.0134,
+            "frontLegMs": 40
+          },
+          "+1500ms": {
+            "ms": 1700,
+            "sepMm": 1.732,
+            "relHeadingRad": -1.6872,
+            "mx": 0.589,
+            "my": 1.291,
+            "yaw": 1.1666,
+            "pipMax": 0.104,
+            "emit": 0.073,
+            "frontLegMs": 180
+          }
+        }
+      },
+      {
+        "arm": "noLaunchToPc",
+        "cut": {
+          "noLaunchToPc": true
+        },
+        "frontLegMs": 210,
+        "minSepMm": 1.72,
+        "peakPipLR": [
+          0.0864,
+          0.0599
+        ],
+        "peakHgLR": [
+          0.0225,
+          0.0291
+        ],
+        "peakEmission": 0.0366,
+        "peakAspLR": [
+          0,
+          0.0668
+        ],
+        "aspSpikesLR": [
+          0,
+          1
+        ],
+        "peakCurl": 0.0108,
+        "peakClasp": 0.0105,
+        "engagedMs": 0,
+        "peakFemaleHearing": 0.2774,
+        "peakFemaleVPO": 0.1953,
+        "peakFemaleOpening": 0.0859,
+        "eiBudget": {
+          "courtToLaunch": {
+            "unit": "normalized_by_launchFullIn",
+            "excMeanPerFrame": 0.2056,
+            "inhMeanPerFrame": -0.7458,
+            "netMeanPerFrame": -0.5403
+          },
+          "launchToPc": {
+            "unit": "normalized_by_targetFullIn",
+            "excMeanPerFrame": 0,
+            "inhMeanPerFrame": 0,
+            "netMeanPerFrame": 0
+          },
+          "launchToPip": {
+            "unit": "normalized_by_targetFullIn",
+            "excMeanPerFrame": 0.0003,
+            "inhMeanPerFrame": 0,
+            "netMeanPerFrame": 0.0003
+          },
+          "launchToPmp": {
+            "unit": "normalized_by_targetFullIn",
+            "excMeanPerFrame": 0,
+            "inhMeanPerFrame": -0.0004,
+            "netMeanPerFrame": -0.0004
+          },
+          "launchToEngage": {
+            "unit": "raw_signed_contacts",
+            "excMeanPerFrame": 0,
+            "inhMeanPerFrame": -6.6866,
+            "netMeanPerFrame": -6.6866
+          }
+        },
+        "snapshots": {
+          "+200ms": {
+            "ms": 400,
+            "sepMm": 2.069,
+            "relHeadingRad": 0.1161,
+            "mx": -0.749,
+            "my": -0.132,
+            "yaw": -0.0671,
+            "pipMax": 0.0188,
+            "emit": 0.0033,
+            "frontLegMs": 20
+          },
+          "+500ms": {
+            "ms": 700,
+            "sepMm": 1.923,
+            "relHeadingRad": -0.1311,
+            "mx": -0.752,
+            "my": -0.211,
+            "yaw": 0.1927,
+            "pipMax": 0.0828,
+            "emit": 0.0134,
+            "frontLegMs": 40
+          },
+          "+1500ms": {
+            "ms": 1700,
+            "sepMm": 1.732,
+            "relHeadingRad": -1.6795,
+            "mx": 0.535,
+            "my": 1.298,
+            "yaw": 1.2293,
+            "pipMax": 0.0213,
+            "emit": 0.003,
+            "frontLegMs": 210
+          }
+        }
+      },
+      {
+        "arm": "noLaunchToPip",
+        "cut": {
+          "noLaunchToPip": true
+        },
+        "frontLegMs": 210,
+        "minSepMm": 1.72,
+        "peakPipLR": [
+          0.0855,
+          0.0588
+        ],
+        "peakHgLR": [
+          0.0223,
+          0.0288
+        ],
+        "peakEmission": 0.0361,
+        "peakAspLR": [
+          0,
+          0.0668
+        ],
+        "aspSpikesLR": [
+          0,
+          1
+        ],
+        "peakCurl": 0.0108,
+        "peakClasp": 0.0105,
+        "engagedMs": 0,
+        "peakFemaleHearing": 0.2729,
+        "peakFemaleVPO": 0.1949,
+        "peakFemaleOpening": 0.0858,
+        "eiBudget": {
+          "courtToLaunch": {
+            "unit": "normalized_by_launchFullIn",
+            "excMeanPerFrame": 0.2044,
+            "inhMeanPerFrame": -0.746,
+            "netMeanPerFrame": -0.5417
+          },
+          "launchToPc": {
+            "unit": "normalized_by_targetFullIn",
+            "excMeanPerFrame": 0.0029,
+            "inhMeanPerFrame": -0.0488,
+            "netMeanPerFrame": -0.0459
+          },
+          "launchToPip": {
+            "unit": "normalized_by_targetFullIn",
+            "excMeanPerFrame": 0,
+            "inhMeanPerFrame": 0,
+            "netMeanPerFrame": 0
+          },
+          "launchToPmp": {
+            "unit": "normalized_by_targetFullIn",
+            "excMeanPerFrame": 0,
+            "inhMeanPerFrame": -0.0004,
+            "netMeanPerFrame": -0.0004
+          },
+          "launchToEngage": {
+            "unit": "raw_signed_contacts",
+            "excMeanPerFrame": 0,
+            "inhMeanPerFrame": -6.6849,
+            "netMeanPerFrame": -6.6849
+          }
+        },
+        "snapshots": {
+          "+200ms": {
+            "ms": 400,
+            "sepMm": 2.069,
+            "relHeadingRad": 0.116,
+            "mx": -0.749,
+            "my": -0.132,
+            "yaw": -0.0671,
+            "pipMax": 0.019,
+            "emit": 0.0033,
+            "frontLegMs": 20
+          },
+          "+500ms": {
+            "ms": 700,
+            "sepMm": 1.923,
+            "relHeadingRad": -0.1312,
+            "mx": -0.752,
+            "my": -0.211,
+            "yaw": 0.1927,
+            "pipMax": 0.0817,
+            "emit": 0.0131,
+            "frontLegMs": 40
+          },
+          "+1500ms": {
+            "ms": 1700,
+            "sepMm": 1.732,
+            "relHeadingRad": -1.6795,
+            "mx": 0.535,
+            "my": 1.298,
+            "yaw": 1.229,
+            "pipMax": 0.0213,
+            "emit": 0.0031,
+            "frontLegMs": 210
+          }
+        }
+      },
+      {
+        "arm": "noLaunchToEngage",
+        "cut": {
+          "noLaunchToEngage": true
+        },
+        "frontLegMs": 210,
+        "minSepMm": 1.72,
+        "peakPipLR": [
+          0.0855,
+          0.0589
+        ],
+        "peakHgLR": [
+          0.0224,
+          0.0289
+        ],
+        "peakEmission": 0.0361,
+        "peakAspLR": [
+          0,
+          0.0666
+        ],
+        "aspSpikesLR": [
+          0,
+          1
+        ],
+        "peakCurl": 0.0108,
+        "peakClasp": 0.0105,
+        "engagedMs": 0,
+        "peakFemaleHearing": 0.2735,
+        "peakFemaleVPO": 0.1955,
+        "peakFemaleOpening": 0.0861,
+        "eiBudget": {
+          "courtToLaunch": {
+            "unit": "normalized_by_launchFullIn",
+            "excMeanPerFrame": 0.2046,
+            "inhMeanPerFrame": -0.7457,
+            "netMeanPerFrame": -0.541
+          },
+          "launchToPc": {
+            "unit": "normalized_by_targetFullIn",
+            "excMeanPerFrame": 0.0029,
+            "inhMeanPerFrame": -0.0488,
+            "netMeanPerFrame": -0.0459
+          },
+          "launchToPip": {
+            "unit": "normalized_by_targetFullIn",
+            "excMeanPerFrame": 0.0003,
+            "inhMeanPerFrame": 0,
+            "netMeanPerFrame": 0.0003
+          },
+          "launchToPmp": {
+            "unit": "normalized_by_targetFullIn",
+            "excMeanPerFrame": 0,
+            "inhMeanPerFrame": -0.0004,
+            "netMeanPerFrame": -0.0004
+          },
+          "launchToEngage": {
+            "unit": "raw_signed_contacts",
+            "excMeanPerFrame": 0,
+            "inhMeanPerFrame": 0,
+            "netMeanPerFrame": 0
+          }
+        },
+        "snapshots": {
+          "+200ms": {
+            "ms": 400,
+            "sepMm": 2.069,
+            "relHeadingRad": 0.116,
+            "mx": -0.749,
+            "my": -0.132,
+            "yaw": -0.0671,
+            "pipMax": 0.0192,
+            "emit": 0.0034,
+            "frontLegMs": 20
+          },
+          "+500ms": {
+            "ms": 700,
+            "sepMm": 1.923,
+            "relHeadingRad": -0.1312,
+            "mx": -0.752,
+            "my": -0.211,
+            "yaw": 0.1927,
+            "pipMax": 0.0818,
+            "emit": 0.0131,
+            "frontLegMs": 40
+          },
+          "+1500ms": {
+            "ms": 1700,
+            "sepMm": 1.732,
+            "relHeadingRad": -1.6794,
+            "mx": 0.535,
+            "my": 1.298,
+            "yaw": 1.229,
+            "pipMax": 0.0214,
+            "emit": 0.0032,
+            "frontLegMs": 210
+          }
+        }
+      }
+    ],
+    "longDivergence": null,
+    "cellDiffWindowMs": 1000,
+    "topChangedLaunchCells": [
+      {
+        "slot": 654,
+        "gid": 90289,
+        "bodyId": 120579,
+        "type": "SMP723m",
+        "meanDRate": 0.00638,
+        "ntSign": -1,
+        "launchToMiddlePairs": 58,
+        "launchToMiddleContacts": 162,
+        "topMiddleTargets": [
+          "AVLP709m:20",
+          "AVLP714m:12",
+          "ICL012m:12",
+          "ICL003m:10",
+          "ICL002m:7",
+          "AVLP703m:7"
+        ]
+      },
+      {
+        "slot": 877,
+        "gid": 140934,
+        "bodyId": 555707,
+        "type": "AVLP733m",
+        "meanDRate": 0.00628,
+        "ntSign": 1,
+        "launchToMiddlePairs": 80,
+        "launchToMiddleContacts": 312,
+        "topMiddleTargets": [
+          "DNp34:28",
+          "AVLP708m:18",
+          "SIP115m:16",
+          "PVLP149:15",
+          "AVLP080:12",
+          "AVLP001:12"
+        ]
+      },
+      {
+        "slot": 264,
+        "gid": 3705,
+        "bodyId": 13975,
+        "type": "PVLP211m_b",
+        "meanDRate": -0.00613,
+        "ntSign": 1,
+        "launchToMiddlePairs": 107,
+        "launchToMiddleContacts": 546,
+        "topMiddleTargets": [
+          "PVLP149:43",
+          "PVLP048:40",
+          "AVLP714m:36",
+          "PVLP048:25",
+          "AVLP713m:24",
+          "SIP108m:23"
+        ]
+      },
+      {
+        "slot": 247,
+        "gid": 3310,
+        "bodyId": 13543,
+        "type": "PVLP203m",
+        "meanDRate": 0.00587,
+        "ntSign": 1,
+        "launchToMiddlePairs": 48,
+        "launchToMiddleContacts": 106,
+        "topMiddleTargets": [
+          "DNp46:17",
+          "GNG007:6",
+          "ICL004m_a:6",
+          "AVLP538:5",
+          "PVLP048:5",
+          "ICL002m:4"
+        ]
+      },
+      {
+        "slot": 490,
+        "gid": 14680,
+        "bodyId": 26255,
+        "type": "VES204m",
+        "meanDRate": 0.00568,
+        "ntSign": 1,
+        "launchToMiddlePairs": 36,
+        "launchToMiddleContacts": 121,
+        "topMiddleTargets": [
+          "AVLP706m:14",
+          "VES204m:11",
+          "AVLP746m:9",
+          "AVLP706m:9",
+          "VES203m:8",
+          "VES203m:5"
+        ]
+      },
+      {
+        "slot": 441,
+        "gid": 10516,
+        "bodyId": 21605,
+        "type": "VES204m",
+        "meanDRate": 0.00504,
+        "ntSign": 1,
+        "launchToMiddlePairs": 37,
+        "launchToMiddleContacts": 161,
+        "topMiddleTargets": [
+          "SMP163:60",
+          "VES203m:15",
+          "AVLP706m:13",
+          "AVLP706m:6",
+          "aIPg1:4",
+          "CL123_d:4"
+        ]
+      },
+      {
+        "slot": 383,
+        "gid": 7402,
+        "bodyId": 18108,
+        "type": "LHAV2b2_a",
+        "meanDRate": -0.00496,
+        "ntSign": 1,
+        "launchToMiddlePairs": 50,
+        "launchToMiddleContacts": 639,
+        "topMiddleTargets": [
+          "PVLP149:93",
+          "PVLP149:92",
+          "AVLP597:69",
+          "VA1v_vPN:33",
+          "PVLP211m_a:27",
+          "LHAV2b2_a:25"
+        ]
+      },
+      {
+        "slot": 417,
+        "gid": 8818,
+        "bodyId": 19694,
+        "type": "LHAV2b2_a",
+        "meanDRate": -0.00493,
+        "ntSign": 1,
+        "launchToMiddlePairs": 50,
+        "launchToMiddleContacts": 378,
+        "topMiddleTargets": [
+          "PVLP149:49",
+          "PVLP149:43",
+          "AVLP597:28",
+          "PVLP082:26",
+          "LHPV2g1:21",
+          "PVLP211m_a:20"
+        ]
+      },
+      {
+        "slot": 115,
+        "gid": 1194,
+        "bodyId": 11286,
+        "type": "SIP126m_a",
+        "meanDRate": -0.00481,
+        "ntSign": 1,
+        "launchToMiddlePairs": 70,
+        "launchToMiddleContacts": 228,
+        "topMiddleTargets": [
+          "VES022:26",
+          "AVLP462:24",
+          "VES045:21",
+          "PVLP209m:16",
+          "ICL006m:11",
+          "SIP126m_b:10"
+        ]
+      },
+      {
+        "slot": 343,
+        "gid": 6032,
+        "bodyId": 16577,
+        "type": "aIPg1",
+        "meanDRate": 0.0047,
+        "ntSign": 1,
+        "launchToMiddlePairs": 58,
+        "launchToMiddleContacts": 123,
+        "topMiddleTargets": [
+          "AOTU035:18",
+          "AOTU064:10",
+          "SMP081:6",
+          "AOTU103m:5",
+          "aIPg1:5",
+          "AOTU103m:4"
+        ]
+      },
+      {
+        "slot": 711,
+        "gid": 126326,
+        "bodyId": 515445,
+        "type": "VES204m",
+        "meanDRate": 0.00455,
+        "ntSign": 1,
+        "launchToMiddlePairs": 40,
+        "launchToMiddleContacts": 189,
+        "topMiddleTargets": [
+          "AVLP706m:41",
+          "AVLP706m:29",
+          "AVLP706m:23",
+          "AVLP746m:20",
+          "VES204m:14",
+          "FLA001m:6"
+        ]
+      },
+      {
+        "slot": 416,
+        "gid": 8703,
+        "bodyId": 19567,
+        "type": "PVLP210m",
+        "meanDRate": 0.00453,
+        "ntSign": 1,
+        "launchToMiddlePairs": 58,
+        "launchToMiddleContacts": 274,
+        "topMiddleTargets": [
+          "aIPg7:21",
+          "aIPg7:21",
+          "AVLP714m:19",
+          "ICL006m:19",
+          "SIP110m_b:17",
+          "ICL006m:17"
+        ]
+      },
+      {
+        "slot": 408,
+        "gid": 8528,
+        "bodyId": 19368,
+        "type": "PVLP210m",
+        "meanDRate": 0.00422,
+        "ntSign": 1,
+        "launchToMiddlePairs": 46,
+        "launchToMiddleContacts": 142,
+        "topMiddleTargets": [
+          "aIPg7:23",
+          "ICL006m:10",
+          "ICL006m:9",
+          "VES203m:8",
+          "SIP141m:8",
+          "aIPg7:7"
+        ]
+      },
+      {
+        "slot": 484,
+        "gid": 13916,
+        "bodyId": 25395,
+        "type": "PVLP209m",
+        "meanDRate": 0.00422,
+        "ntSign": 1,
+        "launchToMiddlePairs": 38,
+        "launchToMiddleContacts": 60,
+        "topMiddleTargets": [
+          "SIP137m_a:4",
+          "SIP108m:4",
+          "ICL013m_a:3",
+          "SIP108m:3",
+          "aSP10A_b:3",
+          "SIP140m:3"
+        ]
+      },
+      {
+        "slot": 248,
+        "gid": 3350,
+        "bodyId": 13587,
+        "type": "AVLP321",
+        "meanDRate": 0.00421,
+        "ntSign": 1,
+        "launchToMiddlePairs": 33,
+        "launchToMiddleContacts": 223,
+        "topMiddleTargets": [
+          "AVLP532:82",
+          "AVLP532:30",
+          "PVLP093:26",
+          "AVLP001:25",
+          "PVLP096:8",
+          "PVLP010:5"
+        ]
+      }
+    ]
+  },
+  "court": {
+    "scene": "court",
+    "branchMs": 250,
+    "windowMs": 1500,
+    "branches": [
+      {
+        "arm": "intact",
+        "cut": {},
+        "frontLegMs": 150,
+        "minSepMm": 3.056,
+        "peakPipLR": [
+          0.0591,
+          0.0427
+        ],
+        "peakHgLR": [
+          0.0222,
+          0.0265
+        ],
+        "peakEmission": 0.0183,
+        "peakAspLR": [
+          0,
+          0
+        ],
+        "aspSpikesLR": [
+          0,
+          0
+        ],
+        "peakCurl": 0,
+        "peakClasp": 0,
+        "engagedMs": 0,
+        "peakFemaleHearing": 0.1174,
+        "peakFemaleVPO": 0.1074,
+        "peakFemaleOpening": 0.0398,
+        "eiBudget": {
+          "courtToLaunch": {
+            "unit": "normalized_by_launchFullIn",
+            "excMeanPerFrame": 0.0816,
+            "inhMeanPerFrame": -0.5637,
+            "netMeanPerFrame": -0.4821
+          },
+          "launchToPc": {
+            "unit": "normalized_by_targetFullIn",
+            "excMeanPerFrame": 0.0017,
+            "inhMeanPerFrame": -0.006,
+            "netMeanPerFrame": -0.0043
+          },
+          "launchToPip": {
+            "unit": "normalized_by_targetFullIn",
+            "excMeanPerFrame": 0.0002,
+            "inhMeanPerFrame": 0,
+            "netMeanPerFrame": 0.0002
+          },
+          "launchToPmp": {
+            "unit": "normalized_by_targetFullIn",
+            "excMeanPerFrame": 0,
+            "inhMeanPerFrame": 0,
+            "netMeanPerFrame": 0
+          },
+          "launchToEngage": {
+            "unit": "raw_signed_contacts",
+            "excMeanPerFrame": 0,
+            "inhMeanPerFrame": -0.7208,
+            "netMeanPerFrame": -0.7208
+          }
+        },
+        "snapshots": {
+          "+200ms": {
+            "ms": 450,
+            "sepMm": 3.138,
+            "relHeadingRad": 0.1971,
+            "mx": 0.707,
+            "my": -0.441,
+            "yaw": -0.1889,
+            "pipMax": 0.0095,
+            "emit": 0.0077,
+            "frontLegMs": 40
+          },
+          "+500ms": {
+            "ms": 750,
+            "sepMm": 3.175,
+            "relHeadingRad": 0.2792,
+            "mx": 3.683,
+            "my": -1.037,
+            "yaw": -0.2482,
+            "pipMax": 0.0001,
+            "emit": 0,
+            "frontLegMs": 120
+          },
+          "+1500ms": {
+            "ms": 1750,
+            "sepMm": 5.174,
+            "relHeadingRad": 1.2185,
+            "mx": 11.941,
+            "my": -4.131,
+            "yaw": -0.751,
+            "pipMax": 0.0148,
+            "emit": 0.0001,
+            "frontLegMs": 150
+          }
+        }
+      },
+      {
+        "arm": "noLaunchCourt",
+        "cut": {
+          "noLaunchCourt": true
+        },
+        "frontLegMs": 160,
+        "minSepMm": 3.056,
+        "peakPipLR": [
+          0.0589,
+          0.0425
+        ],
+        "peakHgLR": [
+          0.0222,
+          0.0265
+        ],
+        "peakEmission": 0.0182,
+        "peakAspLR": [
+          0,
+          0
+        ],
+        "aspSpikesLR": [
+          0,
+          0
+        ],
+        "peakCurl": 0,
+        "peakClasp": 0,
+        "engagedMs": 0,
+        "peakFemaleHearing": 0.1169,
+        "peakFemaleVPO": 0.1071,
+        "peakFemaleOpening": 0.0396,
+        "eiBudget": {
+          "courtToLaunch": {
+            "unit": "normalized_by_launchFullIn",
+            "excMeanPerFrame": 0,
+            "inhMeanPerFrame": 0,
+            "netMeanPerFrame": 0
+          },
+          "launchToPc": {
+            "unit": "normalized_by_targetFullIn",
+            "excMeanPerFrame": 0,
+            "inhMeanPerFrame": 0,
+            "netMeanPerFrame": 0
+          },
+          "launchToPip": {
+            "unit": "normalized_by_targetFullIn",
+            "excMeanPerFrame": 0,
+            "inhMeanPerFrame": 0,
+            "netMeanPerFrame": 0
+          },
+          "launchToPmp": {
+            "unit": "normalized_by_targetFullIn",
+            "excMeanPerFrame": 0,
+            "inhMeanPerFrame": 0,
+            "netMeanPerFrame": 0
+          },
+          "launchToEngage": {
+            "unit": "raw_signed_contacts",
+            "excMeanPerFrame": 0,
+            "inhMeanPerFrame": 0,
+            "netMeanPerFrame": 0
+          }
+        },
+        "snapshots": {
+          "+200ms": {
+            "ms": 450,
+            "sepMm": 3.138,
+            "relHeadingRad": 0.1978,
+            "mx": 0.706,
+            "my": -0.441,
+            "yaw": -0.1895,
+            "pipMax": 0.0094,
+            "emit": 0.0077,
+            "frontLegMs": 40
+          },
+          "+500ms": {
+            "ms": 750,
+            "sepMm": 3.186,
+            "relHeadingRad": 0.2806,
+            "mx": 3.672,
+            "my": -1.04,
+            "yaw": -0.249,
+            "pipMax": 0.0001,
+            "emit": 0,
+            "frontLegMs": 120
+          },
+          "+1500ms": {
+            "ms": 1750,
+            "sepMm": 5.161,
+            "relHeadingRad": 1.2196,
+            "mx": 11.959,
+            "my": -4.14,
+            "yaw": -0.7488,
+            "pipMax": 0.0074,
+            "emit": 0,
+            "frontLegMs": 160
+          }
+        }
+      },
+      {
+        "arm": "noCourtToLaunch",
+        "cut": {
+          "noCourtToLaunch": true
+        },
+        "frontLegMs": 160,
+        "minSepMm": 3.056,
+        "peakPipLR": [
+          0.059,
+          0.0427
+        ],
+        "peakHgLR": [
+          0.0222,
+          0.0265
+        ],
+        "peakEmission": 0.0183,
+        "peakAspLR": [
+          0,
+          0
+        ],
+        "aspSpikesLR": [
+          0,
+          0
+        ],
+        "peakCurl": 0,
+        "peakClasp": 0,
+        "engagedMs": 0,
+        "peakFemaleHearing": 0.1172,
+        "peakFemaleVPO": 0.1073,
+        "peakFemaleOpening": 0.0397,
+        "eiBudget": {
+          "courtToLaunch": {
+            "unit": "normalized_by_launchFullIn",
+            "excMeanPerFrame": 0,
+            "inhMeanPerFrame": 0,
+            "netMeanPerFrame": 0
+          },
+          "launchToPc": {
+            "unit": "normalized_by_targetFullIn",
+            "excMeanPerFrame": 0.0014,
+            "inhMeanPerFrame": -0.006,
+            "netMeanPerFrame": -0.0047
+          },
+          "launchToPip": {
+            "unit": "normalized_by_targetFullIn",
+            "excMeanPerFrame": 0.0002,
+            "inhMeanPerFrame": 0,
+            "netMeanPerFrame": 0.0002
+          },
+          "launchToPmp": {
+            "unit": "normalized_by_targetFullIn",
+            "excMeanPerFrame": 0,
+            "inhMeanPerFrame": 0,
+            "netMeanPerFrame": 0
+          },
+          "launchToEngage": {
+            "unit": "raw_signed_contacts",
+            "excMeanPerFrame": 0,
+            "inhMeanPerFrame": -0.7513,
+            "netMeanPerFrame": -0.7513
+          }
+        },
+        "snapshots": {
+          "+200ms": {
+            "ms": 450,
+            "sepMm": 3.138,
+            "relHeadingRad": 0.1978,
+            "mx": 0.706,
+            "my": -0.441,
+            "yaw": -0.1895,
+            "pipMax": 0.0095,
+            "emit": 0.0077,
+            "frontLegMs": 40
+          },
+          "+500ms": {
+            "ms": 750,
+            "sepMm": 3.186,
+            "relHeadingRad": 0.2806,
+            "mx": 3.672,
+            "my": -1.04,
+            "yaw": -0.249,
+            "pipMax": 0.0001,
+            "emit": 0,
+            "frontLegMs": 120
+          },
+          "+1500ms": {
+            "ms": 1750,
+            "sepMm": 5.161,
+            "relHeadingRad": 1.2195,
+            "mx": 11.959,
+            "my": -4.14,
+            "yaw": -0.7488,
+            "pipMax": 0.0075,
+            "emit": 0,
+            "frontLegMs": 160
+          }
+        }
+      },
+      {
+        "arm": "noLaunchToCourt",
+        "cut": {
+          "noLaunchToCourt": true
+        },
+        "frontLegMs": 150,
+        "minSepMm": 3.056,
+        "peakPipLR": [
+          0.0589,
+          0.0425
+        ],
+        "peakHgLR": [
+          0.0222,
+          0.0265
+        ],
+        "peakEmission": 0.0182,
+        "peakAspLR": [
+          0,
+          0
+        ],
+        "aspSpikesLR": [
+          0,
+          0
+        ],
+        "peakCurl": 0,
+        "peakClasp": 0,
+        "engagedMs": 0,
+        "peakFemaleHearing": 0.1169,
+        "peakFemaleVPO": 0.1071,
+        "peakFemaleOpening": 0.0396,
+        "eiBudget": {
+          "courtToLaunch": {
+            "unit": "normalized_by_launchFullIn",
+            "excMeanPerFrame": 0.0817,
+            "inhMeanPerFrame": -0.5638,
+            "netMeanPerFrame": -0.4821
+          },
+          "launchToPc": {
+            "unit": "normalized_by_targetFullIn",
+            "excMeanPerFrame": 0,
+            "inhMeanPerFrame": 0,
+            "netMeanPerFrame": 0
+          },
+          "launchToPip": {
+            "unit": "normalized_by_targetFullIn",
+            "excMeanPerFrame": 0,
+            "inhMeanPerFrame": 0,
+            "netMeanPerFrame": 0
+          },
+          "launchToPmp": {
+            "unit": "normalized_by_targetFullIn",
+            "excMeanPerFrame": 0,
+            "inhMeanPerFrame": 0,
+            "netMeanPerFrame": 0
+          },
+          "launchToEngage": {
+            "unit": "raw_signed_contacts",
+            "excMeanPerFrame": 0,
+            "inhMeanPerFrame": 0,
+            "netMeanPerFrame": 0
+          }
+        },
+        "snapshots": {
+          "+200ms": {
+            "ms": 450,
+            "sepMm": 3.138,
+            "relHeadingRad": 0.1971,
+            "mx": 0.707,
+            "my": -0.441,
+            "yaw": -0.1889,
+            "pipMax": 0.0094,
+            "emit": 0.0077,
+            "frontLegMs": 40
+          },
+          "+500ms": {
+            "ms": 750,
+            "sepMm": 3.175,
+            "relHeadingRad": 0.2792,
+            "mx": 3.683,
+            "my": -1.037,
+            "yaw": -0.2482,
+            "pipMax": 0.0001,
+            "emit": 0,
+            "frontLegMs": 120
+          },
+          "+1500ms": {
+            "ms": 1750,
+            "sepMm": 5.174,
+            "relHeadingRad": 1.2184,
+            "mx": 11.94,
+            "my": -4.131,
+            "yaw": -0.7508,
+            "pipMax": 0.0144,
+            "emit": 0.0001,
+            "frontLegMs": 150
+          }
+        }
+      },
+      {
+        "arm": "noLaunchCourtExc",
+        "cut": {
+          "noLaunchCourtExc": true
+        },
+        "frontLegMs": 150,
+        "minSepMm": 3.056,
+        "peakPipLR": [
+          0.0589,
+          0.0425
+        ],
+        "peakHgLR": [
+          0.0222,
+          0.0264
+        ],
+        "peakEmission": 0.0182,
+        "peakAspLR": [
+          0,
+          0
+        ],
+        "aspSpikesLR": [
+          0,
+          0
+        ],
+        "peakCurl": 0,
+        "peakClasp": 0,
+        "engagedMs": 0,
+        "peakFemaleHearing": 0.1165,
+        "peakFemaleVPO": 0.1069,
+        "peakFemaleOpening": 0.0396,
+        "eiBudget": {
+          "courtToLaunch": {
+            "unit": "normalized_by_launchFullIn",
+            "excMeanPerFrame": 0,
+            "inhMeanPerFrame": -0.6299,
+            "netMeanPerFrame": -0.6299
+          },
+          "launchToPc": {
+            "unit": "normalized_by_targetFullIn",
+            "excMeanPerFrame": 0,
+            "inhMeanPerFrame": -0.0066,
+            "netMeanPerFrame": -0.0066
+          },
+          "launchToPip": {
+            "unit": "normalized_by_targetFullIn",
+            "excMeanPerFrame": 0,
+            "inhMeanPerFrame": 0,
+            "netMeanPerFrame": 0
+          },
+          "launchToPmp": {
+            "unit": "normalized_by_targetFullIn",
+            "excMeanPerFrame": 0,
+            "inhMeanPerFrame": 0,
+            "netMeanPerFrame": 0
+          },
+          "launchToEngage": {
+            "unit": "raw_signed_contacts",
+            "excMeanPerFrame": 0,
+            "inhMeanPerFrame": -0.8766,
+            "netMeanPerFrame": -0.8766
+          }
+        },
+        "snapshots": {
+          "+200ms": {
+            "ms": 450,
+            "sepMm": 3.137,
+            "relHeadingRad": 0.1971,
+            "mx": 0.707,
+            "my": -0.441,
+            "yaw": -0.1888,
+            "pipMax": 0.0094,
+            "emit": 0.0076,
+            "frontLegMs": 40
+          },
+          "+500ms": {
+            "ms": 750,
+            "sepMm": 3.175,
+            "relHeadingRad": 0.2792,
+            "mx": 3.682,
+            "my": -1.037,
+            "yaw": -0.2483,
+            "pipMax": 0.0001,
+            "emit": 0,
+            "frontLegMs": 120
+          },
+          "+1500ms": {
+            "ms": 1750,
+            "sepMm": 5.175,
+            "relHeadingRad": 1.2181,
+            "mx": 11.939,
+            "my": -4.13,
+            "yaw": -0.7508,
+            "pipMax": 0.0142,
+            "emit": 0.0001,
+            "frontLegMs": 150
+          }
+        }
+      },
+      {
+        "arm": "noLaunchCourtInh",
+        "cut": {
+          "noLaunchCourtInh": true
+        },
+        "frontLegMs": 160,
+        "minSepMm": 3.056,
+        "peakPipLR": [
+          0.0592,
+          0.0428
+        ],
+        "peakHgLR": [
+          0.0222,
+          0.0266
+        ],
+        "peakEmission": 0.0185,
+        "peakAspLR": [
+          0,
+          0
+        ],
+        "aspSpikesLR": [
+          0,
+          0
+        ],
+        "peakCurl": 0,
+        "peakClasp": 0,
+        "engagedMs": 0,
+        "peakFemaleHearing": 0.1182,
+        "peakFemaleVPO": 0.1078,
+        "peakFemaleOpening": 0.0399,
+        "eiBudget": {
+          "courtToLaunch": {
+            "unit": "normalized_by_launchFullIn",
+            "excMeanPerFrame": 0.1398,
+            "inhMeanPerFrame": 0,
+            "netMeanPerFrame": 0.1398
+          },
+          "launchToPc": {
+            "unit": "normalized_by_targetFullIn",
+            "excMeanPerFrame": 0.0049,
+            "inhMeanPerFrame": 0,
+            "netMeanPerFrame": 0.0049
+          },
+          "launchToPip": {
+            "unit": "normalized_by_targetFullIn",
+            "excMeanPerFrame": 0.0003,
+            "inhMeanPerFrame": 0,
+            "netMeanPerFrame": 0.0003
+          },
+          "launchToPmp": {
+            "unit": "normalized_by_targetFullIn",
+            "excMeanPerFrame": 0.0001,
+            "inhMeanPerFrame": 0,
+            "netMeanPerFrame": 0.0001
+          },
+          "launchToEngage": {
+            "unit": "raw_signed_contacts",
+            "excMeanPerFrame": 0.6696,
+            "inhMeanPerFrame": 0,
+            "netMeanPerFrame": 0.6696
+          }
+        },
+        "snapshots": {
+          "+200ms": {
+            "ms": 450,
+            "sepMm": 3.139,
+            "relHeadingRad": 0.1979,
+            "mx": 0.706,
+            "my": -0.441,
+            "yaw": -0.1896,
+            "pipMax": 0.0096,
+            "emit": 0.0078,
+            "frontLegMs": 40
+          },
+          "+500ms": {
+            "ms": 750,
+            "sepMm": 3.186,
+            "relHeadingRad": 0.2797,
+            "mx": 3.672,
+            "my": -1.041,
+            "yaw": -0.2478,
+            "pipMax": 0.0001,
+            "emit": 0,
+            "frontLegMs": 120
+          },
+          "+1500ms": {
+            "ms": 1750,
+            "sepMm": 5.141,
+            "relHeadingRad": 1.2154,
+            "mx": 11.971,
+            "my": -4.121,
+            "yaw": -0.7468,
+            "pipMax": 0.0076,
+            "emit": 0,
+            "frontLegMs": 160
+          }
+        }
+      },
+      {
+        "arm": "noLaunchToPc",
+        "cut": {
+          "noLaunchToPc": true
+        },
+        "frontLegMs": 150,
+        "minSepMm": 3.056,
+        "peakPipLR": [
+          0.0591,
+          0.0427
+        ],
+        "peakHgLR": [
+          0.0222,
+          0.0265
+        ],
+        "peakEmission": 0.0183,
+        "peakAspLR": [
+          0,
+          0
+        ],
+        "aspSpikesLR": [
+          0,
+          0
+        ],
+        "peakCurl": 0,
+        "peakClasp": 0,
+        "engagedMs": 0,
+        "peakFemaleHearing": 0.1174,
+        "peakFemaleVPO": 0.1074,
+        "peakFemaleOpening": 0.0398,
+        "eiBudget": {
+          "courtToLaunch": {
+            "unit": "normalized_by_launchFullIn",
+            "excMeanPerFrame": 0.0818,
+            "inhMeanPerFrame": -0.5636,
+            "netMeanPerFrame": -0.4818
+          },
+          "launchToPc": {
+            "unit": "normalized_by_targetFullIn",
+            "excMeanPerFrame": 0,
+            "inhMeanPerFrame": 0,
+            "netMeanPerFrame": 0
+          },
+          "launchToPip": {
+            "unit": "normalized_by_targetFullIn",
+            "excMeanPerFrame": 0.0002,
+            "inhMeanPerFrame": 0,
+            "netMeanPerFrame": 0.0002
+          },
+          "launchToPmp": {
+            "unit": "normalized_by_targetFullIn",
+            "excMeanPerFrame": 0,
+            "inhMeanPerFrame": 0,
+            "netMeanPerFrame": 0
+          },
+          "launchToEngage": {
+            "unit": "raw_signed_contacts",
+            "excMeanPerFrame": 0,
+            "inhMeanPerFrame": -0.7214,
+            "netMeanPerFrame": -0.7214
+          }
+        },
+        "snapshots": {
+          "+200ms": {
+            "ms": 450,
+            "sepMm": 3.138,
+            "relHeadingRad": 0.1971,
+            "mx": 0.707,
+            "my": -0.441,
+            "yaw": -0.1889,
+            "pipMax": 0.0095,
+            "emit": 0.0077,
+            "frontLegMs": 40
+          },
+          "+500ms": {
+            "ms": 750,
+            "sepMm": 3.175,
+            "relHeadingRad": 0.2792,
+            "mx": 3.683,
+            "my": -1.037,
+            "yaw": -0.2482,
+            "pipMax": 0.0001,
+            "emit": 0,
+            "frontLegMs": 120
+          },
+          "+1500ms": {
+            "ms": 1750,
+            "sepMm": 5.174,
+            "relHeadingRad": 1.2185,
+            "mx": 11.94,
+            "my": -4.131,
+            "yaw": -0.751,
+            "pipMax": 0.0148,
+            "emit": 0.0001,
+            "frontLegMs": 150
+          }
+        }
+      },
+      {
+        "arm": "noLaunchToPip",
+        "cut": {
+          "noLaunchToPip": true
+        },
+        "frontLegMs": 150,
+        "minSepMm": 3.056,
+        "peakPipLR": [
+          0.059,
+          0.0425
+        ],
+        "peakHgLR": [
+          0.0222,
+          0.0265
+        ],
+        "peakEmission": 0.0182,
+        "peakAspLR": [
+          0,
+          0
+        ],
+        "aspSpikesLR": [
+          0,
+          0
+        ],
+        "peakCurl": 0,
+        "peakClasp": 0,
+        "engagedMs": 0,
+        "peakFemaleHearing": 0.1168,
+        "peakFemaleVPO": 0.1071,
+        "peakFemaleOpening": 0.0396,
+        "eiBudget": {
+          "courtToLaunch": {
+            "unit": "normalized_by_launchFullIn",
+            "excMeanPerFrame": 0.0817,
+            "inhMeanPerFrame": -0.5637,
+            "netMeanPerFrame": -0.482
+          },
+          "launchToPc": {
+            "unit": "normalized_by_targetFullIn",
+            "excMeanPerFrame": 0.0017,
+            "inhMeanPerFrame": -0.006,
+            "netMeanPerFrame": -0.0043
+          },
+          "launchToPip": {
+            "unit": "normalized_by_targetFullIn",
+            "excMeanPerFrame": 0,
+            "inhMeanPerFrame": 0,
+            "netMeanPerFrame": 0
+          },
+          "launchToPmp": {
+            "unit": "normalized_by_targetFullIn",
+            "excMeanPerFrame": 0,
+            "inhMeanPerFrame": 0,
+            "netMeanPerFrame": 0
+          },
+          "launchToEngage": {
+            "unit": "raw_signed_contacts",
+            "excMeanPerFrame": 0,
+            "inhMeanPerFrame": -0.7208,
+            "netMeanPerFrame": -0.7208
+          }
+        },
+        "snapshots": {
+          "+200ms": {
+            "ms": 450,
+            "sepMm": 3.138,
+            "relHeadingRad": 0.1971,
+            "mx": 0.707,
+            "my": -0.441,
+            "yaw": -0.1889,
+            "pipMax": 0.0094,
+            "emit": 0.0077,
+            "frontLegMs": 40
+          },
+          "+500ms": {
+            "ms": 750,
+            "sepMm": 3.175,
+            "relHeadingRad": 0.2792,
+            "mx": 3.683,
+            "my": -1.037,
+            "yaw": -0.2482,
+            "pipMax": 0.0001,
+            "emit": 0,
+            "frontLegMs": 120
+          },
+          "+1500ms": {
+            "ms": 1750,
+            "sepMm": 5.174,
+            "relHeadingRad": 1.2184,
+            "mx": 11.94,
+            "my": -4.131,
+            "yaw": -0.7508,
+            "pipMax": 0.0148,
+            "emit": 0.0001,
+            "frontLegMs": 150
+          }
+        }
+      },
+      {
+        "arm": "noLaunchToEngage",
+        "cut": {
+          "noLaunchToEngage": true
+        },
+        "frontLegMs": 150,
+        "minSepMm": 3.056,
+        "peakPipLR": [
+          0.0591,
+          0.0427
+        ],
+        "peakHgLR": [
+          0.0222,
+          0.0265
+        ],
+        "peakEmission": 0.0183,
+        "peakAspLR": [
+          0,
+          0
+        ],
+        "aspSpikesLR": [
+          0,
+          0
+        ],
+        "peakCurl": 0,
+        "peakClasp": 0,
+        "engagedMs": 0,
+        "peakFemaleHearing": 0.1174,
+        "peakFemaleVPO": 0.1074,
+        "peakFemaleOpening": 0.0398,
+        "eiBudget": {
+          "courtToLaunch": {
+            "unit": "normalized_by_launchFullIn",
+            "excMeanPerFrame": 0.0816,
+            "inhMeanPerFrame": -0.5637,
+            "netMeanPerFrame": -0.4821
+          },
+          "launchToPc": {
+            "unit": "normalized_by_targetFullIn",
+            "excMeanPerFrame": 0.0017,
+            "inhMeanPerFrame": -0.006,
+            "netMeanPerFrame": -0.0043
+          },
+          "launchToPip": {
+            "unit": "normalized_by_targetFullIn",
+            "excMeanPerFrame": 0.0002,
+            "inhMeanPerFrame": 0,
+            "netMeanPerFrame": 0.0002
+          },
+          "launchToPmp": {
+            "unit": "normalized_by_targetFullIn",
+            "excMeanPerFrame": 0,
+            "inhMeanPerFrame": 0,
+            "netMeanPerFrame": 0
+          },
+          "launchToEngage": {
+            "unit": "raw_signed_contacts",
+            "excMeanPerFrame": 0,
+            "inhMeanPerFrame": 0,
+            "netMeanPerFrame": 0
+          }
+        },
+        "snapshots": {
+          "+200ms": {
+            "ms": 450,
+            "sepMm": 3.138,
+            "relHeadingRad": 0.1971,
+            "mx": 0.707,
+            "my": -0.441,
+            "yaw": -0.1889,
+            "pipMax": 0.0095,
+            "emit": 0.0077,
+            "frontLegMs": 40
+          },
+          "+500ms": {
+            "ms": 750,
+            "sepMm": 3.175,
+            "relHeadingRad": 0.2792,
+            "mx": 3.683,
+            "my": -1.037,
+            "yaw": -0.2482,
+            "pipMax": 0.0001,
+            "emit": 0,
+            "frontLegMs": 120
+          },
+          "+1500ms": {
+            "ms": 1750,
+            "sepMm": 5.174,
+            "relHeadingRad": 1.2185,
+            "mx": 11.941,
+            "my": -4.131,
+            "yaw": -0.751,
+            "pipMax": 0.0148,
+            "emit": 0.0001,
+            "frontLegMs": 150
+          }
+        }
+      }
+    ],
+    "longDivergence": {
+      "windowMs": 3000,
+      "firstPosDiffOver0p01MmMs": 670,
+      "firstSepDiffOver0p01MmMs": 670,
+      "peakEmitIntact": 0.0183,
+      "peakEmitOff": 0.0182,
+      "frontLegMsIntact": 150,
+      "frontLegMsOff": 160,
+      "marks": {
+        "+500ms": {
+          "ms": 750,
+          "posDiffMm": 0.0107,
+          "yawDiffRad": 0.0008,
+          "sepDiffMm": -0.0105,
+          "emitIntact": 0,
+          "emitOff": 0,
+          "flMsIntact": 120,
+          "flMsOff": 120
+        },
+        "+1000ms": {
+          "ms": 1250,
+          "posDiffMm": 0.0033,
+          "yawDiffRad": -0.0002,
+          "sepDiffMm": 0.0005,
+          "emitIntact": 0.0001,
+          "emitOff": 0,
+          "flMsIntact": 140,
+          "flMsOff": 150
+        },
+        "+1500ms": {
+          "ms": 1750,
+          "posDiffMm": 0.0204,
+          "yawDiffRad": -0.0022,
+          "sepDiffMm": 0.0129,
+          "emitIntact": 0.0001,
+          "emitOff": 0,
+          "flMsIntact": 150,
+          "flMsOff": 160
+        },
+        "+2000ms": {
+          "ms": 2250,
+          "posDiffMm": 0.0377,
+          "yawDiffRad": -0.0017,
+          "sepDiffMm": 0.0187,
+          "emitIntact": 0.0015,
+          "emitOff": 0.0014,
+          "flMsIntact": 150,
+          "flMsOff": 160
+        },
+        "+2500ms": {
+          "ms": 2750,
+          "posDiffMm": 0.0509,
+          "yawDiffRad": -0.011,
+          "sepDiffMm": 0.0472,
+          "emitIntact": 0.0009,
+          "emitOff": 0.0008,
+          "flMsIntact": 150,
+          "flMsOff": 160
+        },
+        "+3000ms": {
+          "ms": 3250,
+          "posDiffMm": 0.1354,
+          "yawDiffRad": -0.0242,
+          "sepDiffMm": 0.1451,
+          "emitIntact": 0.0014,
+          "emitOff": 0.0011,
+          "flMsIntact": 150,
+          "flMsOff": 160
+        }
+      }
+    },
+    "cellDiffWindowMs": 1000,
+    "topChangedLaunchCells": [
+      {
+        "slot": 416,
+        "gid": 8703,
+        "bodyId": 19567,
+        "type": "PVLP210m",
+        "meanDRate": 0.00688,
+        "ntSign": 1,
+        "launchToMiddlePairs": 58,
+        "launchToMiddleContacts": 274,
+        "topMiddleTargets": [
+          "aIPg7:21",
+          "aIPg7:21",
+          "AVLP714m:19",
+          "ICL006m:19",
+          "SIP110m_b:17",
+          "ICL006m:17"
+        ]
+      },
+      {
+        "slot": 408,
+        "gid": 8528,
+        "bodyId": 19368,
+        "type": "PVLP210m",
+        "meanDRate": 0.00644,
+        "ntSign": 1,
+        "launchToMiddlePairs": 46,
+        "launchToMiddleContacts": 142,
+        "topMiddleTargets": [
+          "aIPg7:23",
+          "ICL006m:10",
+          "ICL006m:9",
+          "VES203m:8",
+          "SIP141m:8",
+          "aIPg7:7"
+        ]
+      },
+      {
+        "slot": 469,
+        "gid": 12656,
+        "bodyId": 23978,
+        "type": "PVLP209m",
+        "meanDRate": 0.00473,
+        "ntSign": 1,
+        "launchToMiddlePairs": 34,
+        "launchToMiddleContacts": 77,
+        "topMiddleTargets": [
+          "SIP108m:10",
+          "DNpe056:8",
+          "SIP108m:7",
+          "aIPg7:7",
+          "PVLP209m:4",
+          "SIP141m:4"
+        ]
+      },
+      {
+        "slot": 342,
+        "gid": 6005,
+        "bodyId": 16548,
+        "type": "mAL_m2b",
+        "meanDRate": -0.00434,
+        "ntSign": -1,
+        "launchToMiddlePairs": 0,
+        "launchToMiddleContacts": 0,
+        "topMiddleTargets": []
+      },
+      {
+        "slot": 398,
+        "gid": 8023,
+        "bodyId": 18800,
+        "type": "PVLP210m",
+        "meanDRate": 0.00423,
+        "ntSign": 1,
+        "launchToMiddlePairs": 59,
+        "launchToMiddleContacts": 270,
+        "topMiddleTargets": [
+          "SIP110m_b:47",
+          "SIP110m_b:27",
+          "aIPg7:25",
+          "aIPg7:16",
+          "ICL006m:15",
+          "SIP109m:13"
+        ]
+      },
+      {
+        "slot": 484,
+        "gid": 13916,
+        "bodyId": 25395,
+        "type": "PVLP209m",
+        "meanDRate": 0.00415,
+        "ntSign": 1,
+        "launchToMiddlePairs": 38,
+        "launchToMiddleContacts": 60,
+        "topMiddleTargets": [
+          "SIP137m_a:4",
+          "SIP108m:4",
+          "ICL013m_a:3",
+          "SIP108m:3",
+          "aSP10A_b:3",
+          "SIP140m:3"
+        ]
+      },
+      {
+        "slot": 853,
+        "gid": 133728,
+        "bodyId": 531864,
+        "type": "mAL_m2b",
+        "meanDRate": -0.00394,
+        "ntSign": -1,
+        "launchToMiddlePairs": 0,
+        "launchToMiddleContacts": 0,
+        "topMiddleTargets": []
+      },
+      {
+        "slot": 654,
+        "gid": 90289,
+        "bodyId": 120579,
+        "type": "SMP723m",
+        "meanDRate": 0.00358,
+        "ntSign": -1,
+        "launchToMiddlePairs": 58,
+        "launchToMiddleContacts": 162,
+        "topMiddleTargets": [
+          "AVLP709m:20",
+          "AVLP714m:12",
+          "ICL012m:12",
+          "ICL003m:10",
+          "ICL002m:7",
+          "AVLP703m:7"
+        ]
+      },
+      {
+        "slot": 490,
+        "gid": 14680,
+        "bodyId": 26255,
+        "type": "VES204m",
+        "meanDRate": 0.00297,
+        "ntSign": 1,
+        "launchToMiddlePairs": 36,
+        "launchToMiddleContacts": 121,
+        "topMiddleTargets": [
+          "AVLP706m:14",
+          "VES204m:11",
+          "AVLP746m:9",
+          "AVLP706m:9",
+          "VES203m:8",
+          "VES203m:5"
+        ]
+      },
+      {
+        "slot": 548,
+        "gid": 21843,
+        "bodyId": 34350,
+        "type": "AOTU002_a",
+        "meanDRate": -0.0023,
+        "ntSign": 1,
+        "launchToMiddlePairs": 3,
+        "launchToMiddleContacts": 17,
+        "topMiddleTargets": [
+          "AOTU042:13",
+          "SIP126m_b:3",
+          "PS230:1"
+        ]
+      },
+      {
+        "slot": 441,
+        "gid": 10516,
+        "bodyId": 21605,
+        "type": "VES204m",
+        "meanDRate": 0.00217,
+        "ntSign": 1,
+        "launchToMiddlePairs": 37,
+        "launchToMiddleContacts": 161,
+        "topMiddleTargets": [
+          "SMP163:60",
+          "VES203m:15",
+          "AVLP706m:13",
+          "AVLP706m:6",
+          "aIPg1:4",
+          "CL123_d:4"
+        ]
+      },
+      {
+        "slot": 92,
+        "gid": 889,
+        "bodyId": 10962,
+        "type": "LAL026_a",
+        "meanDRate": -0.00199,
+        "ntSign": 1,
+        "launchToMiddlePairs": 40,
+        "launchToMiddleContacts": 123,
+        "topMiddleTargets": [
+          "AVLP080:21",
+          "AVLP370_b:16",
+          "DNp34:11",
+          "aIPg_m4:10",
+          "SIP126m_b:7",
+          "DNpe056:6"
+        ]
+      },
+      {
+        "slot": 508,
+        "gid": 16445,
+        "bodyId": 28227,
+        "type": "AOTU002_a",
+        "meanDRate": -0.00197,
+        "ntSign": 1,
+        "launchToMiddlePairs": 2,
+        "launchToMiddleContacts": 3,
+        "topMiddleTargets": [
+          "AOTU042:2",
+          "AOTU041:1"
+        ]
+      },
+      {
+        "slot": 711,
+        "gid": 126326,
+        "bodyId": 515445,
+        "type": "VES204m",
+        "meanDRate": 0.00192,
+        "ntSign": 1,
+        "launchToMiddlePairs": 40,
+        "launchToMiddleContacts": 189,
+        "topMiddleTargets": [
+          "AVLP706m:41",
+          "AVLP706m:29",
+          "AVLP706m:23",
+          "AVLP746m:20",
+          "VES204m:14",
+          "FLA001m:6"
+        ]
+      },
+      {
+        "slot": 277,
+        "gid": 4000,
+        "bodyId": 14309,
+        "type": "AVLP163",
+        "meanDRate": 0.00191,
+        "ntSign": 1,
+        "launchToMiddlePairs": 23,
+        "launchToMiddleContacts": 355,
+        "topMiddleTargets": [
+          "AVLP251:139",
+          "DNpe031:45",
+          "AVLP610:34",
+          "SMP418:27",
+          "AVLP532:24",
+          "DNpe056:19"
+        ]
+      }
+    ]
+  }
+}

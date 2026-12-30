@@ -1,0 +1,476 @@
+{
+  "generatedAt": "2026-12-30T13:51:47.016Z",
+  "gitHead": "20e4de37cfe3b5abbd21bd2c19fc6f7909e1fc04",
+  "dirtyTrackedFiles": [
+    "M audit/launch_court.test.mjs",
+    " M audit/launch_court_study.mjs",
+    " M tools/observation_check.mjs"
+  ],
+  "harness": "5371c14991c75f95afd2698681f02a50158c5a8d81d670a01d38bf3b36c1c606",
+  "node": "v24.22.1",
+  "branchMs": 2710,
+  "note": "u.wingBrake remains 0 (no artificial brake). Even instant total IFM silencing takes ~750 ms for wings to stop because tauCa=155 ms and Hopf oscillation persists until readiness < 0.134; 270 ms total IFM blackout still rebounds.",
+  "stage19mm": {
+    "env": "stage19mm",
+    "stageHeightMm": 19,
+    "arms": [
+      {
+        "arm": "intact",
+        "endMs": 5000,
+        "firstSupportMs": 2720,
+        "supportedMs": 270,
+        "firstQuietMs": null,
+        "contactToQuietMs": null,
+        "minIfm": 0.9613,
+        "endZ": 22.36,
+        "endStroke": 1.0778,
+        "endCaMax": 1.5274
+      },
+      {
+        "arm": "ifm_off_270ms",
+        "endMs": 5000,
+        "firstSupportMs": 2720,
+        "supportedMs": 290,
+        "firstQuietMs": null,
+        "contactToQuietMs": null,
+        "minIfm": 0,
+        "endZ": 22.4,
+        "endStroke": 1.079,
+        "endCaMax": 1.5849
+      },
+      {
+        "arm": "ifm_off_sustained",
+        "endMs": 5000,
+        "firstSupportMs": 2720,
+        "supportedMs": 2290,
+        "firstQuietMs": 3460,
+        "contactToQuietMs": 740,
+        "minIfm": 0,
+        "endZ": 0,
+        "endStroke": 0,
+        "endCaMax": 0.0001
+      },
+      {
+        "arm": "wingCS_off_sustained",
+        "endMs": 5000,
+        "firstSupportMs": 2730,
+        "supportedMs": 2280,
+        "firstQuietMs": 3520,
+        "contactToQuietMs": 790,
+        "minIfm": 0.0013,
+        "endZ": 0,
+        "endStroke": 0,
+        "endCaMax": 0.0001
+      },
+      {
+        "arm": "tdtWing_270ms",
+        "endMs": 5000,
+        "firstSupportMs": 2720,
+        "supportedMs": 300,
+        "firstQuietMs": null,
+        "contactToQuietMs": null,
+        "minIfm": 0.2531,
+        "endZ": 22.45,
+        "endStroke": 1.0802,
+        "endCaMax": 1.58
+      },
+      {
+        "arm": "tdtWing_sustained",
+        "endMs": 7000,
+        "firstSupportMs": 2720,
+        "supportedMs": 4290,
+        "firstQuietMs": 3710,
+        "contactToQuietMs": 990,
+        "minIfm": 0.0017,
+        "endZ": 0,
+        "endStroke": 0,
+        "endCaMax": 0
+      }
+    ],
+    "budgets": {
+      "flight_2600ms": {
+        "ms": 2600,
+        "z": 13.45,
+        "support": 0,
+        "foot": 0,
+        "stroke": 1.053,
+        "wingBrake": 0,
+        "ifmMean": 1.1324,
+        "qUIfmMean": 253.751,
+        "fbUIfmMean": 9.864,
+        "fbURaiseMean": -4.203,
+        "wpBudget": {
+          "relay>ifm": {
+            "mean": 158.132,
+            "min": 74.188,
+            "max": 242.073
+          },
+          "relay>raise": {
+            "mean": 83.177,
+            "min": 0,
+            "max": 350.673
+          },
+          "moon>raise": {
+            "mean": 0,
+            "min": 0,
+            "max": 0
+          },
+          "land>ifm": {
+            "mean": 0.423,
+            "min": 0,
+            "max": 4.634
+          },
+          "land>raise": {
+            "mean": 0.051,
+            "min": 0,
+            "max": 0.31
+          },
+          "vertical>ifm": {
+            "mean": 0.329,
+            "min": 0,
+            "max": 2.367
+          },
+          "glide>ifm": {
+            "mean": 1.091,
+            "min": 0,
+            "max": 3.804
+          },
+          "start>ifm": {
+            "mean": 1.371,
+            "min": 0,
+            "max": 9.193
+          }
+        },
+        "liBudget": {
+          "vpre>raise": {
+            "mean": -2.107,
+            "min": -12.148,
+            "max": 0
+          },
+          "vpre>ifm": {
+            "mean": -0.689,
+            "min": -4.804,
+            "max": 0.22
+          },
+          "local>raise": {
+            "mean": -2.096,
+            "min": -13.971,
+            "max": 0.553
+          },
+          "local>ifm": {
+            "mean": 10.547,
+            "min": -27.595,
+            "max": 39.05
+          }
+        },
+        "in17b006": {
+          "v": [
+            0.0214,
+            0.0095
+          ],
+          "fromPads": [
+            0,
+            0
+          ],
+          "fromJoints": [
+            34.67,
+            4.41
+          ],
+          "fromWing": [
+            33.42,
+            22.71
+          ]
+        },
+        "topRelayToIfm": [
+          {
+            "bodyId": 807642,
+            "type": "IN17A071,IN17A081",
+            "rate": 0.617,
+            "weightSum": 856,
+            "prod": 528.5
+          },
+          {
+            "bodyId": 802505,
+            "type": "IN12A052_b",
+            "rate": 0.538,
+            "weightSum": 570,
+            "prod": 306.7
+          },
+          {
+            "bodyId": 803023,
+            "type": "IN19B043",
+            "rate": 0.125,
+            "weightSum": 2348,
+            "prod": 293.9
+          },
+          {
+            "bodyId": 804723,
+            "type": "IN12A052_a",
+            "rate": 0.608,
+            "weightSum": 482,
+            "prod": 293.2
+          },
+          {
+            "bodyId": 802531,
+            "type": "IN19B043",
+            "rate": 0.116,
+            "weightSum": 2376,
+            "prod": 276
+          },
+          {
+            "bodyId": 809668,
+            "type": "IN12A052_b",
+            "rate": 0.451,
+            "weightSum": 592,
+            "prod": 267.1
+          },
+          {
+            "bodyId": 908898,
+            "type": "IN17A071,IN17A081",
+            "rate": 0.402,
+            "weightSum": 656,
+            "prod": 264
+          },
+          {
+            "bodyId": 808346,
+            "type": "IN17A071,IN17A081",
+            "rate": 0.453,
+            "weightSum": 573,
+            "prod": 259.5
+          }
+        ]
+      },
+      "touchdown_2760ms": {
+        "ms": 2760,
+        "z": 16.44,
+        "support": 1,
+        "foot": 0.224,
+        "stroke": 1.057,
+        "wingBrake": 0,
+        "ifmMean": 1.0367,
+        "qUIfmMean": 240.305,
+        "fbUIfmMean": 9.708,
+        "fbURaiseMean": -3.856,
+        "wpBudget": {
+          "relay>ifm": {
+            "mean": 150.443,
+            "min": 71.583,
+            "max": 227.534
+          },
+          "relay>raise": {
+            "mean": 90.394,
+            "min": 0,
+            "max": 359.984
+          },
+          "moon>raise": {
+            "mean": -0.107,
+            "min": -0.739,
+            "max": 0
+          },
+          "land>ifm": {
+            "mean": 0.045,
+            "min": 0,
+            "max": 0.443
+          },
+          "land>raise": {
+            "mean": 0.009,
+            "min": 0,
+            "max": 0.057
+          },
+          "vertical>ifm": {
+            "mean": 0.933,
+            "min": 0,
+            "max": 6.696
+          },
+          "glide>ifm": {
+            "mean": 1.335,
+            "min": 0,
+            "max": 4.655
+          },
+          "start>ifm": {
+            "mean": 0.987,
+            "min": 0,
+            "max": 6.539
+          }
+        },
+        "liBudget": {
+          "vpre>raise": {
+            "mean": -1.676,
+            "min": -10.567,
+            "max": 0
+          },
+          "vpre>ifm": {
+            "mean": -0.656,
+            "min": -4.539,
+            "max": 0.093
+          },
+          "local>raise": {
+            "mean": -2.039,
+            "min": -13.538,
+            "max": 0.624
+          },
+          "local>ifm": {
+            "mean": 10.111,
+            "min": -26.881,
+            "max": 37.655
+          }
+        },
+        "in17b006": {
+          "v": [
+            0.0359,
+            0.0224
+          ],
+          "fromPads": [
+            159.42,
+            7.44
+          ],
+          "fromJoints": [
+            34.25,
+            0
+          ],
+          "fromWing": [
+            31.11,
+            21.23
+          ]
+        },
+        "topRelayToIfm": [
+          {
+            "bodyId": 807642,
+            "type": "IN17A071,IN17A081",
+            "rate": 0.602,
+            "weightSum": 856,
+            "prod": 515.4
+          },
+          {
+            "bodyId": 802505,
+            "type": "IN12A052_b",
+            "rate": 0.509,
+            "weightSum": 570,
+            "prod": 289.9
+          },
+          {
+            "bodyId": 803023,
+            "type": "IN19B043",
+            "rate": 0.121,
+            "weightSum": 2348,
+            "prod": 283.5
+          },
+          {
+            "bodyId": 804723,
+            "type": "IN12A052_a",
+            "rate": 0.578,
+            "weightSum": 482,
+            "prod": 278.8
+          },
+          {
+            "bodyId": 802531,
+            "type": "IN19B043",
+            "rate": 0.113,
+            "weightSum": 2376,
+            "prod": 267.7
+          },
+          {
+            "bodyId": 908898,
+            "type": "IN17A071,IN17A081",
+            "rate": 0.392,
+            "weightSum": 656,
+            "prod": 257.3
+          },
+          {
+            "bodyId": 809668,
+            "type": "IN12A052_b",
+            "rate": 0.428,
+            "weightSum": 592,
+            "prod": 253.1
+          },
+          {
+            "bodyId": 808346,
+            "type": "IN17A071,IN17A081",
+            "rate": 0.44,
+            "weightSum": 573,
+            "prod": 251.9
+          }
+        ]
+      }
+    }
+  },
+  "freeFloor": {
+    "env": "freeFloor",
+    "stageHeightMm": 0,
+    "arms": [
+      {
+        "arm": "intact",
+        "endMs": 5000,
+        "firstSupportMs": null,
+        "supportedMs": 0,
+        "firstQuietMs": null,
+        "contactToQuietMs": null,
+        "minIfm": 1.0927,
+        "endZ": 20.37,
+        "endStroke": 1.081,
+        "endCaMax": 1.5864
+      },
+      {
+        "arm": "ifm_off_270ms",
+        "endMs": 5000,
+        "firstSupportMs": null,
+        "supportedMs": 0,
+        "firstQuietMs": null,
+        "contactToQuietMs": null,
+        "minIfm": 0,
+        "endZ": 15.05,
+        "endStroke": 1.0637,
+        "endCaMax": 1.6044
+      },
+      {
+        "arm": "ifm_off_sustained",
+        "endMs": 5000,
+        "firstSupportMs": 3040,
+        "supportedMs": 1970,
+        "firstQuietMs": 3460,
+        "contactToQuietMs": 420,
+        "minIfm": 0,
+        "endZ": 0,
+        "endStroke": 0,
+        "endCaMax": 0.0001
+      },
+      {
+        "arm": "wingCS_off_sustained",
+        "endMs": 5000,
+        "firstSupportMs": 3120,
+        "supportedMs": 1890,
+        "firstQuietMs": 3520,
+        "contactToQuietMs": 400,
+        "minIfm": 0.0015,
+        "endZ": 0,
+        "endStroke": 0,
+        "endCaMax": 0.0001
+      },
+      {
+        "arm": "tdtWing_270ms",
+        "endMs": 5000,
+        "firstSupportMs": null,
+        "supportedMs": 0,
+        "firstQuietMs": null,
+        "contactToQuietMs": null,
+        "minIfm": 0.4911,
+        "endZ": 19.23,
+        "endStroke": 1.0575,
+        "endCaMax": 1.7216
+      },
+      {
+        "arm": "tdtWing_sustained",
+        "endMs": 7000,
+        "firstSupportMs": 3330,
+        "supportedMs": 3680,
+        "firstQuietMs": 4060,
+        "contactToQuietMs": 730,
+        "minIfm": 0.0016,
+        "endZ": 0,
+        "endStroke": 0,
+        "endCaMax": 0
+      }
+    ],
+    "budgets": null
+  }
+}
