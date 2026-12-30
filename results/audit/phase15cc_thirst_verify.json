@@ -1,0 +1,838 @@
+{
+  "generatedAt": "2026-12-30T07:00:58.399Z",
+  "gitHead": "ce9813f1ec75d642c8ec296adcfb2ba9d9029840",
+  "dirtyTrackedFiles": [
+    "M tools/observation_check.mjs"
+  ],
+  "harness": "5d12115f8edaa9cd687ddcc57bf6e82c68cf0e71c6c6adc50f9d029cd2060c4d",
+  "node": "v24.22.1",
+  "subsetMode": "verify",
+  "selfChecks": {
+    "posPool6sPassed": true,
+    "negNoDishes5sPassed": true
+  },
+  "scope": "Fixed-telemetry audit with true raw waterOnly dish specs, per-visit unwrapped angular spans, residual mouth volume, and sugar-only classification.",
+  "results": [
+    {
+      "label": "thirstSolo_4119",
+      "ticks": 6000,
+      "simSeconds": 60,
+      "cut": {},
+      "alive": true,
+      "startWater": 0.59,
+      "minWater": 0.59,
+      "endWater": 0.6022,
+      "maxWater": 0.6022,
+      "deltaWater": 0.0122,
+      "startEnergy": 0.89,
+      "endEnergy": 0.8995,
+      "foodNL": 67.008,
+      "waterNL": 4.091,
+      "endMouthResidualNL": 0,
+      "cropPeakNL": 47.374,
+      "firstWaterIntakeMs": 26260,
+      "lastWaterIntakeMs": 26840,
+      "firstFoodIntakeMs": 10160,
+      "lastFoodIntakeMs": 22480,
+      "classification": "drankPureWater",
+      "observationsMs": {
+        "waterFootMs": 2810,
+        "waterLipMs": 460,
+        "sugarFootMs": 23260,
+        "sugarLipMs": 11770,
+        "physicalLipMs": 12230,
+        "labOpenWithWaterLipMs": 380,
+        "labOpenWithSugarLipMs": 11760,
+        "pumpDriveWithWaterLipMs": 460,
+        "pumpDriveWithSugarLipMs": 11770,
+        "proboscisExtWithWaterMs": 860,
+        "proboscisExtWithSugarMs": 16180
+      },
+      "neuralPeaks": {
+        "LB3a": 1.003,
+        "LB3b": 0.756,
+        "GNG089": 0.017,
+        "GNG015": 0.104,
+        "GNG054": 0.92,
+        "GNG252": 0.924,
+        "GNG458": 0.91,
+        "MN9": 0.962,
+        "MN7": 0.542,
+        "MN6": 0.98
+      },
+      "dishes": [
+        {
+          "idx": 0,
+          "type": "sugar_1000mM",
+          "pure": false,
+          "molarityMM": 1000,
+          "sweetness": 1,
+          "protein": 0.7,
+          "aroma": 1,
+          "amountDrawn": 0.44672,
+          "minDistCenterMm": 0.74,
+          "crossedCenter": true,
+          "totalDwellS": 27.31,
+          "longestContinuousDwellS": 19.33,
+          "visits": 5,
+          "leaves": 5,
+          "revisits": 4,
+          "maxContinuousSpanTurns": 0.5567,
+          "visitTurns": [
+            {
+              "dwellS": 19.33,
+              "netTurns": -0.5567,
+              "spanTurns": 0.5567
+            },
+            {
+              "dwellS": 1.85,
+              "netTurns": 0.4369,
+              "spanTurns": 0.4449
+            },
+            {
+              "dwellS": 1.82,
+              "netTurns": 0.3939,
+              "spanTurns": 0.4023
+            },
+            {
+              "dwellS": 2,
+              "netTurns": -0.3059,
+              "spanTurns": 0.3059
+            },
+            {
+              "dwellS": 2.31,
+              "netTurns": -0.5306,
+              "spanTurns": 0.5306
+            }
+          ],
+          "absAngleRad": 14.18,
+          "netSignedAngleRad": -3.53,
+          "directionality": 0.249
+        },
+        {
+          "idx": 1,
+          "type": "sugar_1000mM",
+          "pure": false,
+          "molarityMM": 1000,
+          "sweetness": 1,
+          "protein": 0.7,
+          "aroma": 1,
+          "amountDrawn": 0,
+          "minDistCenterMm": 17.26,
+          "crossedCenter": false,
+          "totalDwellS": 0,
+          "longestContinuousDwellS": 0,
+          "visits": 0,
+          "leaves": 0,
+          "revisits": 0,
+          "maxContinuousSpanTurns": 0,
+          "visitTurns": [],
+          "absAngleRad": 0,
+          "netSignedAngleRad": 0,
+          "directionality": 0
+        },
+        {
+          "idx": 2,
+          "type": "water",
+          "pure": true,
+          "molarityMM": 0,
+          "sweetness": 0,
+          "protein": 0,
+          "aroma": 0,
+          "amountDrawn": 0.02727,
+          "minDistCenterMm": 0.32,
+          "crossedCenter": true,
+          "totalDwellS": 8.16,
+          "longestContinuousDwellS": 3.09,
+          "visits": 3,
+          "leaves": 3,
+          "revisits": 2,
+          "maxContinuousSpanTurns": 0.5468,
+          "visitTurns": [
+            {
+              "dwellS": 3.09,
+              "netTurns": 0.2193,
+              "spanTurns": 0.2204
+            },
+            {
+              "dwellS": 2.78,
+              "netTurns": -0.5468,
+              "spanTurns": 0.5468
+            },
+            {
+              "dwellS": 2.29,
+              "netTurns": 0.5331,
+              "spanTurns": 0.5331
+            }
+          ],
+          "absAngleRad": 8.18,
+          "netSignedAngleRad": 1.29,
+          "directionality": 0.158
+        }
+      ]
+    },
+    {
+      "label": "thirstSolo_319421",
+      "ticks": 6000,
+      "simSeconds": 60,
+      "cut": {},
+      "alive": true,
+      "startWater": 0.59,
+      "minWater": 0.59,
+      "endWater": 0.6076,
+      "maxWater": 0.6076,
+      "deltaWater": 0.0176,
+      "startEnergy": 0.89,
+      "endEnergy": 0.9044,
+      "foodNL": 95.681,
+      "waterNL": 3.772,
+      "endMouthResidualNL": 0,
+      "cropPeakNL": 60.482,
+      "firstWaterIntakeMs": 34920,
+      "lastWaterIntakeMs": 35390,
+      "firstFoodIntakeMs": 5910,
+      "lastFoodIntakeMs": 30910,
+      "classification": "drankPureWater",
+      "observationsMs": {
+        "waterFootMs": 2720,
+        "waterLipMs": 420,
+        "sugarFootMs": 30480,
+        "sugarLipMs": 18320,
+        "physicalLipMs": 18740,
+        "labOpenWithWaterLipMs": 390,
+        "labOpenWithSugarLipMs": 18300,
+        "pumpDriveWithWaterLipMs": 420,
+        "pumpDriveWithSugarLipMs": 18320,
+        "proboscisExtWithWaterMs": 620,
+        "proboscisExtWithSugarMs": 21320
+      },
+      "neuralPeaks": {
+        "LB3a": 0.998,
+        "LB3b": 0.755,
+        "GNG089": 0.01,
+        "GNG015": 0.104,
+        "GNG054": 0.919,
+        "GNG252": 0.923,
+        "GNG458": 0.857,
+        "MN9": 0.963,
+        "MN7": 0.542,
+        "MN6": 0.979
+      },
+      "dishes": [
+        {
+          "idx": 0,
+          "type": "sugar_1000mM",
+          "pure": false,
+          "molarityMM": 1000,
+          "sweetness": 1,
+          "protein": 0.7,
+          "aroma": 1,
+          "amountDrawn": 0.63787,
+          "minDistCenterMm": 0.21,
+          "crossedCenter": true,
+          "totalDwellS": 34.4,
+          "longestContinuousDwellS": 27.1,
+          "visits": 5,
+          "leaves": 5,
+          "revisits": 4,
+          "maxContinuousSpanTurns": 0.5765,
+          "visitTurns": [
+            {
+              "dwellS": 27.1,
+              "netTurns": -0.5133,
+              "spanTurns": 0.5133
+            },
+            {
+              "dwellS": 1.89,
+              "netTurns": -0.5765,
+              "spanTurns": 0.5765
+            },
+            {
+              "dwellS": 1.88,
+              "netTurns": -0.3887,
+              "spanTurns": 0.3972
+            },
+            {
+              "dwellS": 1.82,
+              "netTurns": -0.2793,
+              "spanTurns": 0.2818
+            },
+            {
+              "dwellS": 1.71,
+              "netTurns": -0.2796,
+              "spanTurns": 0.2796
+            }
+          ],
+          "absAngleRad": 12.94,
+          "netSignedAngleRad": -12.8,
+          "directionality": 0.989
+        },
+        {
+          "idx": 1,
+          "type": "sugar_1000mM",
+          "pure": false,
+          "molarityMM": 1000,
+          "sweetness": 1,
+          "protein": 0.7,
+          "aroma": 1,
+          "amountDrawn": 0,
+          "minDistCenterMm": 21.47,
+          "crossedCenter": false,
+          "totalDwellS": 0,
+          "longestContinuousDwellS": 0,
+          "visits": 0,
+          "leaves": 0,
+          "revisits": 0,
+          "maxContinuousSpanTurns": 0,
+          "visitTurns": [],
+          "absAngleRad": 0,
+          "netSignedAngleRad": 0,
+          "directionality": 0
+        },
+        {
+          "idx": 2,
+          "type": "water",
+          "pure": true,
+          "molarityMM": 0,
+          "sweetness": 0,
+          "protein": 0,
+          "aroma": 0,
+          "amountDrawn": 0.02515,
+          "minDistCenterMm": 0.11,
+          "crossedCenter": true,
+          "totalDwellS": 7.79,
+          "longestContinuousDwellS": 2.81,
+          "visits": 3,
+          "leaves": 3,
+          "revisits": 2,
+          "maxContinuousSpanTurns": 0.7198,
+          "visitTurns": [
+            {
+              "dwellS": 2.5,
+              "netTurns": 0.225,
+              "spanTurns": 0.225
+            },
+            {
+              "dwellS": 2.81,
+              "netTurns": 0.7198,
+              "spanTurns": 0.7198
+            },
+            {
+              "dwellS": 2.48,
+              "netTurns": 0.6469,
+              "spanTurns": 0.6469
+            }
+          ],
+          "absAngleRad": 10,
+          "netSignedAngleRad": 10,
+          "directionality": 1
+        }
+      ]
+    },
+    {
+      "label": "pool_default_30s",
+      "ticks": 3000,
+      "simSeconds": 30,
+      "cut": {},
+      "alive": true,
+      "startWater": 0.6,
+      "minWater": 0.6,
+      "endWater": 0.6007,
+      "maxWater": 0.6007,
+      "deltaWater": 0.0007,
+      "startEnergy": 0.89,
+      "endEnergy": 0.8899,
+      "foodNL": 0,
+      "waterNL": 3.948,
+      "endMouthResidualNL": 0,
+      "cropPeakNL": 1.73,
+      "firstWaterIntakeMs": 190,
+      "lastWaterIntakeMs": 630,
+      "firstFoodIntakeMs": null,
+      "lastFoodIntakeMs": null,
+      "classification": "drankPureWater",
+      "observationsMs": {
+        "waterFootMs": 2010,
+        "waterLipMs": 430,
+        "sugarFootMs": 0,
+        "sugarLipMs": 0,
+        "physicalLipMs": 430,
+        "labOpenWithWaterLipMs": 410,
+        "labOpenWithSugarLipMs": 0,
+        "pumpDriveWithWaterLipMs": 430,
+        "pumpDriveWithSugarLipMs": 0,
+        "proboscisExtWithWaterMs": 560,
+        "proboscisExtWithSugarMs": 0
+      },
+      "neuralPeaks": {
+        "LB3a": 0.993,
+        "LB3b": 0,
+        "GNG089": 0.007,
+        "GNG015": 0.071,
+        "GNG054": 0.92,
+        "GNG252": 0.924,
+        "GNG458": 0.559,
+        "MN9": 0.859,
+        "MN7": 0.511,
+        "MN6": 0.897
+      },
+      "dishes": [
+        {
+          "idx": 0,
+          "type": "water",
+          "pure": true,
+          "molarityMM": 0,
+          "sweetness": 0,
+          "protein": 0,
+          "aroma": 0,
+          "amountDrawn": 0.02632,
+          "minDistCenterMm": 0.73,
+          "crossedCenter": true,
+          "totalDwellS": 4.43,
+          "longestContinuousDwellS": 2.42,
+          "visits": 2,
+          "leaves": 2,
+          "revisits": 1,
+          "maxContinuousSpanTurns": 0.4518,
+          "visitTurns": [
+            {
+              "dwellS": 2.42,
+              "netTurns": 0.3963,
+              "spanTurns": 0.3972
+            },
+            {
+              "dwellS": 2.01,
+              "netTurns": 0.4518,
+              "spanTurns": 0.4518
+            }
+          ],
+          "absAngleRad": 5.34,
+          "netSignedAngleRad": 5.33,
+          "directionality": 0.998
+        },
+        {
+          "idx": 1,
+          "type": "sugar_1000mM",
+          "pure": false,
+          "molarityMM": 1000,
+          "sweetness": 1,
+          "protein": 0.7,
+          "aroma": 1,
+          "amountDrawn": 0,
+          "minDistCenterMm": 21.47,
+          "crossedCenter": false,
+          "totalDwellS": 0,
+          "longestContinuousDwellS": 0,
+          "visits": 0,
+          "leaves": 0,
+          "revisits": 0,
+          "maxContinuousSpanTurns": 0,
+          "visitTurns": [],
+          "absAngleRad": 0,
+          "netSignedAngleRad": 0,
+          "directionality": 0
+        }
+      ]
+    },
+    {
+      "label": "dropHalf_default_30s",
+      "ticks": 3000,
+      "simSeconds": 30,
+      "cut": {},
+      "alive": true,
+      "startWater": 0.94,
+      "minWater": 0.94,
+      "endWater": 0.9438,
+      "maxWater": 0.9438,
+      "deltaWater": 0.0038,
+      "startEnergy": 0.32,
+      "endEnergy": 0.3213,
+      "foodNL": 39.028,
+      "waterNL": 0,
+      "endMouthResidualNL": 0.896,
+      "cropPeakNL": 29.992,
+      "firstWaterIntakeMs": null,
+      "lastWaterIntakeMs": null,
+      "firstFoodIntakeMs": 350,
+      "lastFoodIntakeMs": 4470,
+      "classification": "sugarOnlyScene",
+      "observationsMs": {
+        "waterFootMs": 0,
+        "waterLipMs": 0,
+        "sugarFootMs": 20,
+        "sugarLipMs": 4290,
+        "physicalLipMs": 4290,
+        "labOpenWithWaterLipMs": 0,
+        "labOpenWithSugarLipMs": 4290,
+        "pumpDriveWithWaterLipMs": 0,
+        "pumpDriveWithSugarLipMs": 4290,
+        "proboscisExtWithWaterMs": 0,
+        "proboscisExtWithSugarMs": 4290
+      },
+      "neuralPeaks": {
+        "LB3a": 0,
+        "LB3b": 0.844,
+        "GNG089": 0.042,
+        "GNG015": 0.078,
+        "GNG054": 0.902,
+        "GNG252": 0.921,
+        "GNG458": 0.87,
+        "MN9": 0.961,
+        "MN7": 0.566,
+        "MN6": 0.979
+      },
+      "dishes": [
+        {
+          "idx": 0,
+          "type": "sugar_500mM",
+          "pure": false,
+          "molarityMM": 500,
+          "sweetness": 1,
+          "protein": 0,
+          "aroma": 1,
+          "amountDrawn": 0.26616,
+          "minDistCenterMm": 0.97,
+          "crossedCenter": true,
+          "totalDwellS": 30,
+          "longestContinuousDwellS": 30,
+          "visits": 1,
+          "leaves": 0,
+          "revisits": 0,
+          "maxContinuousSpanTurns": 0.0304,
+          "visitTurns": [
+            {
+              "dwellS": 30,
+              "netTurns": 0.0304,
+              "spanTurns": 0.0304
+            }
+          ],
+          "absAngleRad": 0.19,
+          "netSignedAngleRad": 0.19,
+          "directionality": 0.999
+        }
+      ]
+    },
+    {
+      "label": "conc_4119_0mM_allWater",
+      "ticks": 6000,
+      "simSeconds": 60,
+      "cut": {},
+      "alive": true,
+      "startWater": 0.59,
+      "minWater": 0.59,
+      "endWater": 0.5912,
+      "maxWater": 0.5912,
+      "deltaWater": 0.0012,
+      "startEnergy": 0.89,
+      "endEnergy": 0.8897,
+      "foodNL": 0,
+      "waterNL": 3.821,
+      "endMouthResidualNL": 0,
+      "cropPeakNL": 1.674,
+      "firstWaterIntakeMs": 6720,
+      "lastWaterIntakeMs": 7220,
+      "firstFoodIntakeMs": null,
+      "lastFoodIntakeMs": null,
+      "classification": "drankPureWater",
+      "observationsMs": {
+        "waterFootMs": 7070,
+        "waterLipMs": 430,
+        "sugarFootMs": 0,
+        "sugarLipMs": 0,
+        "physicalLipMs": 430,
+        "labOpenWithWaterLipMs": 380,
+        "labOpenWithSugarLipMs": 0,
+        "pumpDriveWithWaterLipMs": 430,
+        "pumpDriveWithSugarLipMs": 0,
+        "proboscisExtWithWaterMs": 670,
+        "proboscisExtWithSugarMs": 0
+      },
+      "neuralPeaks": {
+        "LB3a": 1.006,
+        "LB3b": 0,
+        "GNG089": 0.021,
+        "GNG015": 0.071,
+        "GNG054": 0.921,
+        "GNG252": 0.923,
+        "GNG458": 0.54,
+        "MN9": 0.858,
+        "MN7": 0.513,
+        "MN6": 0.896
+      },
+      "dishes": [
+        {
+          "idx": 0,
+          "type": "water",
+          "pure": true,
+          "molarityMM": 0,
+          "sweetness": 0,
+          "protein": 0,
+          "aroma": 0,
+          "amountDrawn": 0.02547,
+          "minDistCenterMm": 0.2,
+          "crossedCenter": true,
+          "totalDwellS": 7.4,
+          "longestContinuousDwellS": 3.19,
+          "visits": 3,
+          "leaves": 3,
+          "revisits": 2,
+          "maxContinuousSpanTurns": 0.5158,
+          "visitTurns": [
+            {
+              "dwellS": 3.19,
+              "netTurns": -0.4662,
+              "spanTurns": 0.4662
+            },
+            {
+              "dwellS": 2,
+              "netTurns": 0.394,
+              "spanTurns": 0.394
+            },
+            {
+              "dwellS": 2.21,
+              "netTurns": -0.5089,
+              "spanTurns": 0.5158
+            }
+          ],
+          "absAngleRad": 8.69,
+          "netSignedAngleRad": -3.65,
+          "directionality": 0.42
+        },
+        {
+          "idx": 1,
+          "type": "water",
+          "pure": true,
+          "molarityMM": 0,
+          "sweetness": 0,
+          "protein": 0,
+          "aroma": 0,
+          "amountDrawn": 0,
+          "minDistCenterMm": 0.35,
+          "crossedCenter": true,
+          "totalDwellS": 6.61,
+          "longestContinuousDwellS": 2.24,
+          "visits": 3,
+          "leaves": 3,
+          "revisits": 2,
+          "maxContinuousSpanTurns": 0.5652,
+          "visitTurns": [
+            {
+              "dwellS": 2.17,
+              "netTurns": 0.4977,
+              "spanTurns": 0.4977
+            },
+            {
+              "dwellS": 2.2,
+              "netTurns": 0.5348,
+              "spanTurns": 0.5348
+            },
+            {
+              "dwellS": 2.24,
+              "netTurns": 0.5652,
+              "spanTurns": 0.5652
+            }
+          ],
+          "absAngleRad": 10.08,
+          "netSignedAngleRad": 10.04,
+          "directionality": 0.996
+        },
+        {
+          "idx": 2,
+          "type": "water",
+          "pure": true,
+          "molarityMM": 0,
+          "sweetness": 0,
+          "protein": 0,
+          "aroma": 0,
+          "amountDrawn": 0,
+          "minDistCenterMm": 2.34,
+          "crossedCenter": false,
+          "totalDwellS": 7.73,
+          "longestContinuousDwellS": 2.86,
+          "visits": 3,
+          "leaves": 3,
+          "revisits": 2,
+          "maxContinuousSpanTurns": 0.5352,
+          "visitTurns": [
+            {
+              "dwellS": 2.59,
+              "netTurns": 0.5352,
+              "spanTurns": 0.5352
+            },
+            {
+              "dwellS": 2.86,
+              "netTurns": 0.3886,
+              "spanTurns": 0.4035
+            },
+            {
+              "dwellS": 2.28,
+              "netTurns": -0.4508,
+              "spanTurns": 0.4508
+            }
+          ],
+          "absAngleRad": 8.82,
+          "netSignedAngleRad": 2.97,
+          "directionality": 0.337
+        }
+      ]
+    },
+    {
+      "label": "conc_4119_100mM",
+      "ticks": 6000,
+      "simSeconds": 60,
+      "cut": {},
+      "alive": true,
+      "startWater": 0.59,
+      "minWater": 0.59,
+      "endWater": 0.6093,
+      "maxWater": 0.6093,
+      "deltaWater": 0.0193,
+      "startEnergy": 0.89,
+      "endEnergy": 0.8911,
+      "foodNL": 88.808,
+      "waterNL": 0,
+      "endMouthResidualNL": 0,
+      "cropPeakNL": 66.808,
+      "firstWaterIntakeMs": null,
+      "lastWaterIntakeMs": null,
+      "firstFoodIntakeMs": 9130,
+      "lastFoodIntakeMs": 18150,
+      "classification": "hydratedViaSugar",
+      "observationsMs": {
+        "waterFootMs": 16300,
+        "waterLipMs": 8230,
+        "sugarFootMs": 23710,
+        "sugarLipMs": 8230,
+        "physicalLipMs": 8230,
+        "labOpenWithWaterLipMs": 8230,
+        "labOpenWithSugarLipMs": 8230,
+        "pumpDriveWithWaterLipMs": 8230,
+        "pumpDriveWithSugarLipMs": 8230,
+        "proboscisExtWithWaterMs": 11700,
+        "proboscisExtWithSugarMs": 11700
+      },
+      "neuralPeaks": {
+        "LB3a": 0.368,
+        "LB3b": 0.3,
+        "GNG089": 0.014,
+        "GNG015": 0.104,
+        "GNG054": 0.911,
+        "GNG252": 0.925,
+        "GNG458": 0.879,
+        "MN9": 0.956,
+        "MN7": 0.539,
+        "MN6": 0.975
+      },
+      "dishes": [
+        {
+          "idx": 0,
+          "type": "sugar_100mM",
+          "pure": false,
+          "molarityMM": 100,
+          "sweetness": 1,
+          "protein": 0.7,
+          "aroma": 1,
+          "amountDrawn": 0.59205,
+          "minDistCenterMm": 0.82,
+          "crossedCenter": true,
+          "totalDwellS": 30.81,
+          "longestContinuousDwellS": 15.04,
+          "visits": 7,
+          "leaves": 6,
+          "revisits": 6,
+          "maxContinuousSpanTurns": 1.1391,
+          "visitTurns": [
+            {
+              "dwellS": 15.04,
+              "netTurns": -0.5844,
+              "spanTurns": 0.5844
+            },
+            {
+              "dwellS": 2.09,
+              "netTurns": -0.595,
+              "spanTurns": 0.595
+            },
+            {
+              "dwellS": 1.87,
+              "netTurns": 0.3253,
+              "spanTurns": 0.3353
+            },
+            {
+              "dwellS": 2,
+              "netTurns": 0.3428,
+              "spanTurns": 0.3777
+            },
+            {
+              "dwellS": 2.27,
+              "netTurns": -0.5564,
+              "spanTurns": 0.5564
+            },
+            {
+              "dwellS": 1.79,
+              "netTurns": -0.304,
+              "spanTurns": 0.3216
+            },
+            {
+              "dwellS": 5.75,
+              "netTurns": -1.1391,
+              "spanTurns": 1.1391
+            }
+          ],
+          "absAngleRad": 25.02,
+          "netSignedAngleRad": -15.77,
+          "directionality": 0.63
+        },
+        {
+          "idx": 1,
+          "type": "sugar_100mM",
+          "pure": false,
+          "molarityMM": 100,
+          "sweetness": 1,
+          "protein": 0.7,
+          "aroma": 1,
+          "amountDrawn": 0,
+          "minDistCenterMm": 21.47,
+          "crossedCenter": false,
+          "totalDwellS": 0,
+          "longestContinuousDwellS": 0,
+          "visits": 0,
+          "leaves": 0,
+          "revisits": 0,
+          "maxContinuousSpanTurns": 0,
+          "visitTurns": [],
+          "absAngleRad": 0,
+          "netSignedAngleRad": 0,
+          "directionality": 0
+        },
+        {
+          "idx": 2,
+          "type": "water",
+          "pure": true,
+          "molarityMM": 0,
+          "sweetness": 0,
+          "protein": 0,
+          "aroma": 0,
+          "amountDrawn": 0,
+          "minDistCenterMm": 8.02,
+          "crossedCenter": false,
+          "totalDwellS": 1.26,
+          "longestContinuousDwellS": 1.26,
+          "visits": 1,
+          "leaves": 1,
+          "revisits": 0,
+          "maxContinuousSpanTurns": 0.1235,
+          "visitTurns": [
+            {
+              "dwellS": 1.26,
+              "netTurns": 0.1235,
+              "spanTurns": 0.1235
+            }
+          ],
+          "absAngleRad": 0.78,
+          "netSignedAngleRad": 0.78,
+          "directionality": 1
+        }
+      ]
+    }
+  ]
+}
