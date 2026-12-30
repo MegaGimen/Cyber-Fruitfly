@@ -1,7 +1,5 @@
 // Same-state branching oral-pose & neural timeline on pool from ms=500.
-// Separates poseAt (lagged contact geometry), lipLowMm, physical/chemical lip
-// contact, wet transitions (including re-contact under noPharynxCollaterals),
-// mouth residual volume, and central oral motor/interneuron pools.
+// Reads exact jaw.last fields: at, low, pose, hit (asserting zero nulls).
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
@@ -21,10 +19,10 @@ const makeBase = () => ({ w: new CandidateRoom(prepare('pool')) })
 const base = makeBase()
 for (let k = 0; k < 50; k++) base.w.step()
 assert.equal(base.w.ms, 500)
-const snap = saveCandidate(base, 'pool-500-pose')
+const snap = saveCandidate(base, 'pool-500-pose-cd')
 
 function runArm(name, cut, steps, keepTimes) {
-  const state = restoreCandidate(snap, makeBase, 'pool-500-pose')
+  const state = restoreCandidate(snap, makeBase, 'pool-500-pose-cd')
   const w = state.w, a = w.flies[0], c = a.thirstCandidate.circuit
   Object.assign(w.cut, cut)
   const idsByType = Object.fromEntries(TYPES.map((t) => {
@@ -39,20 +37,26 @@ function runArm(name, cut, steps, keepTimes) {
   const rows = []
   const snapRow = () => {
     const s = a.stimulus, m = a.brain.mouth, j = a.jaw.last
-    const lipLowMm = j?.points?.length ? Math.min(...j.points.map((p) => p[2])) : null
+    assert.ok(j && j.at !== undefined && j.low !== undefined && j.hit, `missing jaw.last fields at ${w.ms}`)
     const row = {
       ms: w.ms,
-      poseAt: j?.ms ?? null,
+      poseAt: j.at,
+      lipLowMm: r(j.low, 5),
+      hit: Array.from(j.hit),
+      poseHinge: r(j.pose?.hinge, 4),
+      afterHinge: r(m.hinge, 4),
+      head: r(j.pose?.head, 4),
+      rostrum: r(j.pose?.rostrum, 4),
+      haustellum: r(j.pose?.haustellum, 4),
       wet: Math.max(...s.waterLips) > 0.05,
       physLip: Math.max(...s.lipTouch) > 0,
-      lipLowMm: r(lipLowMm, 4),
-      hinge: r(m.hinge, 3),
       labMean: r(0.5 * (m.lab[0] + m.lab[1]), 3),
       pump: r(m.pump, 3),
       mouthVolNL: r(a.digest.volume * mealNL, 3),
       waterNL: r(a.stats.waterNL, 3),
       speed: r(a.speed, 4),
     }
+    assert.ok(row.poseAt !== null && row.lipLowMm !== null && row.hit !== null)
     for (const t of TYPES) row[t] = r(meanOf(t), 3)
     rows.push(row)
   }
@@ -84,6 +88,11 @@ const out = {
   branchPointMs: 500,
   arms,
 }
-const dest = process.argv[2] ?? 'results/audit/phase15cc_oral_pose.json'
+const dest = process.argv[2] ?? 'results/audit/phase15cd_oral_pose.json'
 writeFileSync(dest, JSON.stringify(out, null, 2) + '\n')
-console.log(JSON.stringify({ dest, gitHead: out.gitHead, transitions: arms.map((x) => ({ name: x.name, endWaterNL: x.endWaterNL, wetTransitions: x.wetTransitions })) }, null, 2))
+console.log(JSON.stringify({
+  dest,
+  gitHead: out.gitHead,
+  intact600: arms[0].rows.find((x) => x.ms === 600),
+  transitions: arms.map((x) => ({ name: x.name, endWaterNL: x.endWaterNL, wetTransitions: x.wetTransitions })),
+}, null, 2))
