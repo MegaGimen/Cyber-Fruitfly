@@ -1,3 +1,27 @@
+# 2026-12-30 · 15BX–BZ 与 15CA 草稿交接
+
+**状态为交接，1.0 尚未验收。** 收到“阅读 pong.md 交付回应继续”请执行 [pong 顶部](pong.md)。本次只整理既有证据与检查点，未启动新计算。下方各轮的“正在运行”按当时状态理解。
+
+## 同一只果蝇的生活记录
+
+- 冻结版 `7163f8d` 的 normal 已在北京时间 12 月 29 日 20:55:55 正常结束，原任务 `cf15bt_six` 已退出。[3 小时](results/audit/survival-phase15/bt-10800s/run_3h.json)存活，食物液 1941.185 nL。[6 小时](results/audit/survival-phase15/bt-21600s/run.json)存活，累计 41 组进食共 2580 nL，纯水 0 nL，飞行 0 次，体水 0.7563 → 0.9591，能量 0.7142 → 0.9814，休息占 24.92%。全程亮期，经历灰尘和阴影。仅凭存活无法确认能自主调节摄入或跨昼夜生活。
+- 已在 `81482ae` 保存[6 小时状态](results/audit/survival-phase15/bt-21600s/state.json)及同目录的 21600000.v8.gz，解压校验通过。种子 1567981807，兼容标识 15cbe483012fc415。滚动存档仅剩 6 小时，3 小时只有报告。先前 [1 小时](results/audit/survival-phase15/bt-3600s/run.json)有 19 组进食，体水超量约 780 nL，嗉囊峰值约 69.9 nL。[两次停食断路](audit/MOUTH_TOUCH.md)支持口器触觉能缩短摄入，尚未证明长期饱足。
+- 用户再次点名「独处·口渴」绕糖液盘。旧 4119 曾在左盘附近停留 51.44/60 秒，纯水 0。另有[实时步态六例](results/audit/phase15d_resources.json)都喝过纯水。两者均为旧版本。近期同场景 120 秒的 [BT](results/audit/phase15bt_thirsty.json) 和 [BX](results/audit/phase15bx_thirsty.json) 各摄入糖液约 102.62、101.51 nL，纯水均为零。BX 的体水从 0.59 升至约 0.620。采样位置显示它能离开糖盘、经过水盘再回来吃。身体中心靠近水盘不代表唇触水，未喝纯水也不等于完全没有补水。这两条轨迹不足以宣布绕圈问题消失。
+
+## 飞行与着陆
+
+- `cafbd7c` 重接五颗雄性标本 [Moonlander 上行神经元](audit/MOONLANDER.md)及着陆相关神经元。`254e851` 共享 26 颗中继，读取四颗第三腋片运动神经元活动。[74 场肌肉与翼拍记录](audit/AXILLARY_MEASUREMENTS.md)不足以确定停振力矩。未用活动阈值强制折翼。`786a28a` 修复首个采样时刻残余输出，按编号和按组断路一致。
+- `8a7a34b` 的[移动平台实验](audit/MOVING_SUBSTRATE.md)中，19 mm 条件下视觉刺激后 500 ms 离地，2720 ms 起获得 270 ms 支撑，仍在拍翅，平台运动中再次离地。原计数为两次，不能认定为停稳后复飞。强制切断动力肌神经或翅反馈才观察到停振。[156/157 项](results/audit/phase15bz_unit.txt)通过，固定 420 ms 口内含液断言仍失败。
+- `f89e7d3` 记录了[钙与张力对照方案](audit/IFM_CALCIUM.md)。**未提交的 15CA 草稿会改变当前工作区的默认动力肌，尚不可发布。** 文件为 `thirst_circuit/wing_power.mjs`、`thirst_circuit/ifm_force.mjs`、`audit/ifm_force.test.mjs`。本机 `/home/research/NNN/phase15/work/ca-f89e7d3.patch` 为这三处的备份，已核对可正向和反向检查。当前文件已在，勿重复应用。工作目录下 `caUnitFinal.log` 显示单测 4/4，但 `caQuick.log` 的 19 mm 快速初测只有 `priorIFMForce` 旧转换能起飞，其余均失败。该结果未冻结，不能算通过。
+
+## 另外三个验收终点
+
+1. 繁殖仍缺未受精亲代自主相遇至同一谱系后代自行生活的同版证据。
+2. [本机研究观察室](http://127.0.0.1:8867/research-2f1d8aa.html?scene=life&channel=contactCells)为 `2f1d8aa`，已做[口器回放核对](audit/CONTACT_VIEW.md)，未包含后续着陆与肌肉草稿。公开页仍为旧版，未替换。入口为上次验证地址，本次未重新启动服务。
+3. 仍缺最终同版独立留出、跨昼夜及剥夺对照、动态后代续跑和打包页一致性验收。既有成果不能跨版本拼接。
+
+---
+
 # 15BU–BW · 可逐帧观察的两餐，30 分钟里没有飞行
 
 1. **局部神经部分通过。** 7163f8d 的两次自主停食在观察室可见。水感末梢保留[原峰值的转换](audit/PPK_TERMINAL_TIME.md)仍未通过，作为可选实验保存。d68215b 修正按神经编号失活无效的问题。[Moonlander 复测](audit/MOONLANDER.md)证明按编号断开和按组断开逐帧一致。五颗上行神经的强刺激使部分抑制中继沉默，但翅仍保持振荡。不能靠再增加感觉增益解决。
