@@ -1,3 +1,4 @@
+import {installFiber,detachFiber} from './ifm_force.mjs'
 import {newHinge, beforeHinge, afterHinge} from './axillary_live.mjs'
 import { gateWing, makeWingInhibition } from './wing_inhibition.mjs'
 import { senseWings, wingTerminals, priorWingSet, addReceptorCounts, wingProjection } from './wing_afferents.mjs'
@@ -269,6 +270,7 @@ export function bindWingPower(a) {
   t.wingPower.landingState ??= landingSignals()
   t.wingPower.wingTerminals ??= wingTerminals()
   t.wingPower.wingInhibition ??= makeWingInhibition()
+  installFiber(a)
   bindAirflow(a)
   f.recruit = recruit.bind(f, a)
   if (!previous.has(f)) previous.set(f, f.thoracic)
@@ -276,6 +278,7 @@ export function bindWingPower(a) {
 }
 export function unbindWingPower(a) {
   const f = a.brain.wings
+  detachFiber(a)
   unbindAirflow(a)
   delete f.recruit
   if (previous.has(f)) f.thoracic = previous.get(f)
