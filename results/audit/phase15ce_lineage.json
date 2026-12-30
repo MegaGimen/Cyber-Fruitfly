@@ -1,0 +1,71 @@
+{
+  "generatedAt": "2026-12-30T12:10:29.963Z",
+  "gitHead": "db0adcb86bd0863f64b0d4cc5432aeb4fa6000ed",
+  "dirtyTrackedFiles": [
+    "M tools/observation_check.mjs"
+  ],
+  "harness": "5eaaf28274dd7142e30f56d4a282235c0dc3ea85ef50b321f0a3bc81c78b719a",
+  "node": "v24.22.1",
+  "scope": "Fixed readout using w.links[0].seal, male store.ejected, female tract.spermReceived, positive fixture check, pre-step emergenceMs, and explicit cross-world transferMap.",
+  "positiveFixture": {
+    "passed": true,
+    "engagedMs": 10,
+    "ejected": 25,
+    "spermReceived": 25
+  },
+  "unmatedCourt": {
+    "simSeconds": 60,
+    "minSepMm": 1.72,
+    "nearMs": 1540,
+    "sitesMs": 560,
+    "frontLegMs": 530,
+    "songMotorMs": 0,
+    "emissionPositiveMs": 59990,
+    "emissionAbove01Ms": 0,
+    "peakEmission": 0.0234,
+    "peakFemaleHearing": 0.1826,
+    "peakFemalePC1": 0.644,
+    "peakFemaleVPO": 0.083,
+    "peakFemaleOpening": 0.075,
+    "peakClasp": 0.0208,
+    "engagedMs": 0,
+    "events": 0,
+    "initialMaleSperm": 4000,
+    "finalMaleSperm": 4000,
+    "ejected": 0,
+    "spermReceived": 0,
+    "stored": 0,
+    "depositedEggs": 0,
+    "spermConserved": true,
+    "mated": false
+  },
+  "fertilizedLineage": {
+    "laid": true,
+    "emerged": true,
+    "transferMap": {
+      "sourceWorld": {
+        "motherLocalId": 1,
+        "layMs": 23710,
+        "eggStage": 0,
+        "fertilized": true,
+        "spermUsed": 1,
+        "fertilizedAt": null
+      },
+      "childWorld": {
+        "childLocalId": 1,
+        "childSex": "F",
+        "emergenceMs": 921580385,
+        "endMs": 921640385,
+        "observationMs": 60000
+      }
+    },
+    "childAlive": true,
+    "distanceMm": 455.02,
+    "foodNL": 0,
+    "waterNL": 0,
+    "startWater": 0.86,
+    "endWater": 0.8597,
+    "startEnergy": 0.64,
+    "endEnergy": 0.6396
+  }
+}
