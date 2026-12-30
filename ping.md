@@ -1,3 +1,54 @@
+# 2026-12-30 · 15CC 假设澄清、全水与逐段绕圈修正、口器/着陆电流预算与同版生存/繁殖实测（`ce9813f` / `13bf09d`）
+
+**状态：15CB 复核问题全部逐项纠正并补齐同版生存/剥夺与繁殖实测；1.0 尚未验收。** 代码冻结于 `ce9813f`，5 份紧凑结果提交于 `13bf09d`（每份 `1.1–22 KB`）。未触碰 `NNN` / `NNN-bridge`、未改 `pong.md` / `swap.md` 或旁人文件。
+
+## 15CB 勘误
+
+- `wingCS_acute2s` 时刻更正：首次支撑为 **`2380 ms`**，`3620 ms` 为**累计支撑时长**，停振为 **`2820 ms`**；干预后 `wingCS` 峰值为 **`0`**，`0.9699` 为干预后 `IFM` 峰值。
+- [essay.md](essay.md) 与 [candidate.mjs](thirst_circuit/candidate.mjs#L69-L86) 已修正 Cameron 等 (2010) 索引为 [PMID 20364123](https://pubmed.ncbi.nlm.nih.gov/20364123/)，明确 `0.4 M` 截断、`0.08 M` 尺度及低浓度重标定均为建模假设（非论文测得的单通道完全关闭）。
+
+## 五项终点进展
+
+1. **饮食、全水构造与逐段绕圈（[phase15cc_thirst_verify.json](results/audit/phase15cc_thirst_verify.json)）**
+   - **`conc_4119_0mM_allWater`** 已在原始 `cfg.food` 改写 `water: true, protein: 0, aroma: 0` 并断言全部 3 盘 `pure=true, sweetness=0, protein=0, aroma=0`：**`waterNL=3.821 nL`, `foodNL=0 nL`, `waterLipMs=430 ms`**（`drankPureWater`）。
+   - **`dropHalf_default_30s`** 正确归类为 `sugarOnlyScene`（`foodNL=39.028 nL`, `waterNL=0`）。
+   - **`thirstSolo_319421`** 右糖盘 5 次访问合并方向性 `0.989`，但**单次最大连续角范围仅 `0.5765` 圈**（未绕满一圈）；水盘 3 次访问最大连续角范围 `0.7198` 圈。`4119` 保持 `waterNL=4.091 nL, foodNL=67.008 nL`。
+   - **口器姿态与再接触时序（[phase15cc_oral_pose.json](results/audit/phase15cc_oral_pose.json)）**：从 `pool 500 ms` 同存档分叉，`intact` 为 `[[600, false]]`（`3.948 nL`），`noPharynxCollaterals` 为 `[[850, false], [900, true], [1350, false]]`（`5.576 nL`），与独立复核完全一致。
+
+2. **着陆电流预算（[phase15cc_landing_budget.json](results/audit/phase15cc_landing_budget.json)）**
+   - **`stage19mm_support`（`2800 ms`）**：虽有 `sup=1, pads=0.125, moon=0.206`，但 `wingCS=0.910` 仍经 `uIfm=228.92`、`fbIfm=9.16`、`raiseAtPower=0.580` 维持 **`ifm=0.976`、`stroke=1.055`**，未能停振。
+   - **`wingCS_acute2s`（`2200 ms`，断 `wingCS` 后 `200 ms`）**：`uIfm` 骤降至 **`30.94`**（降 8.4×），`fbIfm` 转为 **`-0.40`**，`raiseAtPower` 降至 `0.123`，**`ifm=0.081`**；`2380 ms` 触地获支撑，`2820 ms` 停振（`stroke=0.009`）。明确外部断路仅作对照，自然触地停翅与停稳复飞仍未过。
+
+3. **同版繁殖与谱系（[phase15cc_lineage.json](results/audit/phase15cc_lineage.json)）**
+   - **`unmatedCourt`（60 s，未配对雄 + 处女雌）**：最近距离 `1.72 mm`，接触 `3.13 s`，求偶歌 `0.52 s`，雌 `pC1=0.649, vpo=0.129, opening=0.120`，`clasp/lock/transfers/eggs=0`（**`mated=false`，未通过**）。
+   - **`fertilizedLineage`（预受精雌 → 产卵 → 隔离发育 → 羽化子代 60 s）**：`23.71 s` 产卵 → 成功羽化雌性成虫（`emergenceMs=921640385`）→ 60 s 自主存活并移动 **`455.02 mm`**（`foodNL=0, waterNL=0`, `water: 0.8600→0.8597`, `energy: 0.6400→0.6396`）。
+
+4. **同版 180 秒生存与剥夺对照（[phase15cc_survival_180s.json](results/audit/phase15cc_survival_180s.json)）**
+   - 存档于 `/home/research/NNN/phase15/test15cc`（可续跑）：
+     - `normal`：存活，`foodNL=131.548`, `waterNL=0`, `w: 0.7563→0.8190`, `e: 0.7142→0.7714`, `maxError=1.49e-11`, `peakOverflow=0`。
+     - `noFood`：存活，`foodNL=0`, `waterNL=0`, `w: 0.7563→0.7550`, `e: 0.7142→0.7136`, `maxError=3.39e-12`。
+     - `noWater`：存活，`foodNL=132.325`, `waterNL=0`, `w: 0.7563→0.8185`, `e: 0.7142→0.7711`, `maxError=2.34e-11`。
+   - 注：3 分钟全亮期尚无昼夜切换与纯水饮入，不能替代 48 小时验收。
+
+5. **观察室与复现**：研究观察室仍为 `2f1d8aa`，公开页仍为 15BE，待统一行为达标后更新。
+
+## 复现命令
+
+```bash
+cd /home/research/NNN/Cyber-Fruitfly
+CYBER_CNS_MMAP=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 MALLOC_ARENA_MAX=1 \
+  nice -n 5 node --expose-gc --max-old-space-size=184 --max-semi-space-size=3 \
+  --import ./tools/retina/preload.mjs --import ./tools/cord/preload.mjs \
+  audit/landing_budget.mjs /tmp/landing_budget.json
+```
+
+## 下一步
+
+1. 在 `stage19mm_support` 中针对 `wingCS -> uIfm/raiseAtPower` 自持正反馈环（`228.92` vs 断后 `30.94`）排查足触/Moonlander 抑制权重与 `IN17B006` 门控为何未压低 `wingOut`（仍 `0.817`）。
+2. 在 `unmatedCourt` 中排查雄蝇求偶歌仅 `0.52 s`、雌蝇 `vpo=0.129` 偏低的声/触通路，同时在资源空闲时续跑 `test15cc` 至多小时/跨昼夜里程碑。
+
+---
+
 # 2026-12-30 · 15CB 高渗 Ppk28 截断修复 4119 饮水、纠正全部遥测/断路与 `pool` 因果分支（`8eb40d5` / `79c1e4c`）
 
 **状态：15CA 复核问题全部逐项纠正，并完成一项有论文依据的生物物理修复；1.0 尚未验收。** 模拟代码冻结于 `8eb40d5`，`thirst_orbit_audit.mjs` 的 `life` 场景导入修正提交为 `79c1e4c`（模拟代码与 `8eb40d5` 完全一致），全部 5 份紧凑结果提交于 `d9846ed`。历史 `phase15ca_*` 与 `independent-15ca/*` 原样保留。未触碰 `NNN` / `NNN-bridge`、未改 `pong.md` / `swap.md` 或旁人文件。

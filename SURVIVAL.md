@@ -1,3 +1,11 @@
+# 15CC · 同版 `ce9813f` 180 秒生存与剥夺对照
+
+- [phase15cc_survival_180s.json](results/audit/phase15cc_survival_180s.json)（检查点 `/home/research/NNN/phase15/test15cc`，可续跑）：
+  - `normal`：存活，`foodNL=131.548`, `waterNL=0`, `w: 0.7563→0.8190`, `e: 0.7142→0.7714`, `maxError=1.49e-11`, `peakOverflow=0`。
+  - `noFood`：存活，`foodNL=0`, `waterNL=0`, `w: 0.7563→0.7550`, `e: 0.7142→0.7136`, `maxError=3.39e-12`。
+  - `noWater`：存活，`foodNL=132.325`, `waterNL=0`, `w: 0.7563→0.8185`, `e: 0.7142→0.7711`, `maxError=2.34e-11`。
+- 尚无同版 48 小时与昼夜切换验证；BT 6 小时存档仍保持 `81482ae`。
+
 # 15CB · 高渗 Ppk28 截断后的短期饮水对比与留出结果
 
 - [phase15cb_thirst_orbit.json](results/audit/phase15cb_thirst_orbit.json)（冻结 `79c1e4c`，模拟同 `8eb40d5`）：`4119` 纯水 `0 → 4.091 nL`（糖液 `67.008 nL`）、`319421` `2.779 → 3.772 nL`（糖液 `95.681 nL`）、开发 4 种子 3/4 饮纯水、新未见 4 种子 2/4 饮纯水（4/4 补水）。`mirror`（0/0）、`life_default_60s`（纯水 0）、`dropHalf`（纯水 0）、饱态食糖 `70.832 nL` 仍失败。

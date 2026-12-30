@@ -1,3 +1,10 @@
+# 15CC · 全水与逐段绕圈修正、口器/着陆电流预算与同版生存/繁殖实测（`ce9813f` / `13bf09d`）
+
+**未达 1.0 发布标准，公开页保持 15BE。** 代码冻结 `ce9813f`，结果 `13bf09d`。详述与 `wingCS_acute2s` 时刻勘误见 [ping.md 顶部](ping.md)。
+
+- **新证据**：[phase15cc_thirst_verify.json](results/audit/phase15cc_thirst_verify.json)（真全水 `3.821 nL` / `foodNL=0`、`319421` 右糖盘单次最大 `0.5765` 圈）、[phase15cc_oral_pose.json](results/audit/phase15cc_oral_pose.json)（`600` vs `850/900/1350 ms`）、[phase15cc_landing_budget.json](results/audit/phase15cc_landing_budget.json)（`stage19mm` `uIfm=228.92` vs `wingCS` 断后 `30.94`）、[phase15cc_lineage.json](results/audit/phase15cc_lineage.json)（受精卵→羽化雌虫存活移动 `455 mm`；未配对求偶未接合）、[phase15cc_survival_180s.json](results/audit/phase15cc_survival_180s.json)（`normal`/`noFood`/`noWater` 180 秒对照）。
+- **保留失败/未过**：未配对求偶接合、自然触地停翅与停稳复飞、420 ms 历史断言、镜像纯水 `0 nL`、同版 48 小时与昼夜对照。
+
 # 15CB · 高渗 Ppk28 截断、全部遥测纠偏与 `pool` 因果分支（`8eb40d5` / `d9846ed`）
 
 **未达 1.0 发布标准，公开页保持 15BE。** 模拟冻结 `8eb40d5`，脚本小修 `79c1e4c`，结果 `d9846ed`。详述见 [ping.md 顶部](ping.md)。

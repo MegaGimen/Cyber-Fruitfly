@@ -1,3 +1,10 @@
+# 15CC · 假设标注、逐段角范围与同版对照准则
+
+- **假设透明性**：Cameron 等 (2010, [PMID 20364123](https://pubmed.ncbi.nlm.nih.gov/20364123/)) 仅支持溶质抑制趋势；`0.4 M` 截断、`0.08 M` 尺度与低浓度重标定均标注为建模假设。
+- **全水与逐段绕圈校验**：`allWater` 断言实例化后全部盘 `pure=true, sweetness=0, protein=0, aroma=0`；纯糖场景归类为 `sugarOnlyScene`；报告每次访问的 `spanTurns` / `maxContinuousSpanTurns`，禁止用合并方向性冒充绕满一圈。
+- **时刻勘误**：`wingCS_acute2s` 首获支撑 `2380 ms`、累计支撑 `3620 ms`、停振 `2820 ms`，干预后 `wingCS` 峰值 `0`、`IFM` 峰值 `0.9699`。
+- **同版繁殖拆分**：严格区分未配对求偶接合（[phase15cc_lineage.json](results/audit/phase15cc_lineage.json): `mated=false`）与预受精卵→隔离发育→羽化子代自主活动（`emerged=true, distanceMm=455.02`）。
+
 # 15CB · 遥测纠偏、真复接与活跃口内含液恢复
 
 - **味觉/口器遥测硬校验**：`audit/thirst_orbit_audit.mjs` 已改为数组最大值读取 `s.waterLips`/`s.tarsal`/`s.lipTouch`、`m.lab[0/1]`、`crop*mealNL` 及直接从 `c.v` 读神经群体（禁静默回退 0），并内置 `pool 6s` 阳性自检与空盘阴性自检。

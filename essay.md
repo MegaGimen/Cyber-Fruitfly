@@ -1,6 +1,10 @@
+## 15CC · 口器触姿、飞行肌电流预算、同版繁殖与 180 秒剥夺对照
+
+冻结版 `ce9813f` 下：[oral_pose_budget.mjs](audit/oral_pose_budget.mjs) 确认 `pool` 在 `600 ms` 失触、`noPharynxCollaterals` 在 `850 ms` 失触 / `900 ms` 再触 / `1350 ms` 再失触；[landing_budget.mjs](audit/landing_budget.mjs) 定量显示 `stage19mm_support`（`2800 ms`）下 `wingCS=0.910` 仍维持 `uIfm=228.92`、`raiseAtPower=0.580`、`ifm=0.976`，而急性切断 `wingCS` 仅 `200 ms` 后 `uIfm` 骤降至 `30.94`、`fbIfm` 转为 `-0.40`、`ifm` 降至 `0.081`；同版 [lineage_probe.mjs](audit/lineage_probe.mjs) 与 [survival_pilot.mjs](audit/survival_pilot.mjs) 完成 180 秒 `normal`/`noFood`/`noWater` 对照与受精卵发育→子代自主活动验证。
+
 ## 15CB · Ppk28 高渗静默边界与 `pool` 提前缩喙因果
 
-依据 [Cameron 等，2010 (*Nature* 465:91–95)](https://pubmed.ncbi.nlm.nih.gov/20376007/)，Ppk28 为低渗水通道，在高渗溶液中被完全抑制。旧 `ppk28Response` 在 1000 mM 蔗糖下残留 `0.00636` 尾部电流，使长时糖接触跳过 `dryInterval` 并误耗竭 `wetFast`，导致 `4119` 首次经过纯水盘时 `LB3a` 仅 `0.36` 而零唇触。引入 `>= 0.4 M` 截断后（保留 `cut.priorPpk28Tail`），`4119` 恢复 `460 ms` 唇触与 `4.091 nL` 纯水饮入。同状态分支（[phase15cb_pool_causal.json](results/audit/phase15cb_pool_causal.json)）表明 `pool` 的断唇源于 `600 ms` 缩喙（早于 `710 ms` 行走），且仅断咽部机械侧支即将缩喙延至 `1460 ms`（`5.576 nL`）。
+依据 [Cameron 等，2010 (*Nature* 465:91–95, PMID 20364123, 图 1e)](https://pubmed.ncbi.nlm.nih.gov/20364123/)，Ppk28 为低渗水通道，溶质浓度升高时水响应减弱；论文未测定 `0.4 M` 通道完全关闭，`0.4 M` 截断、`K_osm = 0.08 M` 及低浓度重标定（`0.2 M`: ~`0.138` → ~`0.103`）均为建模假设（旧无界尾经 `cut.priorPpk28Tail` 保留）。旧曲线在 1000 mM 蔗糖下残留 `0.00636` 尾部电流，使长时糖接触跳过 `dryInterval` 并误耗竭 `wetFast`，导致 `4119` 首次经过纯水盘时 `LB3a` 仅 `0.36` 而零唇触。引入该假设截断后，`4119` 恢复 `460 ms` 唇触与 `4.091 nL` 纯水饮入。同状态分支（[phase15cb_pool_causal.json](results/audit/phase15cb_pool_causal.json)）表明 `pool` 的断唇源于 `600 ms` 缩喙（早于 `710 ms` 行走），且仅断咽部机械侧支即将缩喙延至 `1460 ms`（`5.576 nL`）。
 
 ## 15CA · 离体肌纤维张力与胸腔振荡器耦合
 
