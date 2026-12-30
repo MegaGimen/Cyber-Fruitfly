@@ -1,3 +1,44 @@
+# 2026-12-30 · 15CE 恢复 `launch↔court` 缺失快递质突触、修正 15CD 两项误判与口器/谱系读数，完成同版 180 秒生存对照（`a6698c4` / `db0adcb` / `64e9e1b`）
+
+**状态：本轮实际新增局部神经连接机制（`thirst_circuit/launch_court.mjs`），同步撤回 15CD 两项被独立验收推翻的单点归因，补齐口器关节角与受精记录读数，并在新目录完成同版 `db0adcb` 180 秒剥夺对照；1.0 五项终点仍未全部验收，公开页保持 15BE。** 冻结代码 `a6698c4`（两处测量小修 `db0adcb`），紧凑结果 `64e9e1b`（`1.8–76 KB`）。全量单测 `audit/*.test.mjs`：**205/206 通过**（唯一失败为历史 `audit/oral_motifs.test.mjs:122` 420 ms 断言）。未触碰 `NNN` / `NNN-bridge` / `pong.md` / `swap.md` / 旁人文件 / `/home/research/NNN/phase15/test15cc`。
+
+## 一、更正 15CD 两项未证实结论（重要撤回）
+
+1. **撤回「`P1` 均值低（`0.0233`）直接导致下游全链路偏低」**：独立对照 [independent-15cd/p1.json](results/audit/independent-15cd/p1.json) 证明，在相同 `orchard` 30 s 下仅将脑内 `brain.P1` 汇总读数固定为 `0.9639`，雄蝇发声峰值仅 `0.09826`（完整 `0.09811`），夹持 `0.04181`（完整 `0.02067`），接合仍为 `0`。且旧版 `IntegratedRoom` 的 `peakP1MaxCell=0` 为脚本缺少 `tc.pc` 时的占位值，不是细胞静默。
+2. **撤回将持续 `cut_tdtWing` 视作自然着陆制动的表述**：独立对照 [independent-15cd/window.json](results/audit/independent-15cd/window.json) 及本轮密采样 [phase15ce_landing_timecourse.json](results/audit/phase15ce_landing_timecourse.json) 均显示，在 `2710 ms` 仅断 `tdtWing` 270 ms 后复接，升台（`minIfm=0.2531 → reboundIfmAfter3000=1.1766`）与静止地面（`minIfm=0.4911 → reboundIfmAfter3000=1.1836`）均**未停振**；仅持续断开至 7000 ms 才分别于 `3710 ms` / `4060 ms` 停振。原因在于短断期间胸腔钙（`caDlm/caDvm`）与振翅幅度 `stroke` 未充分衰减，复接后 `wingCS → AN19B001 → IFM` 维持环立即重新锁定。
+
+## 二、新增控制器机制：`launch↔court` 快递质连接（零新增神经元、零重复边）
+
+- **解剖与实现**：[tools/build_launch_court.py](tools/build_launch_court.py) 从 MaleCNS v1.0 提取 `thirst_circuit/recruitment.json` 中已在运行的 **492 颗**自由本地神经元（排除 `owners`、`oct`、`drive`、`display.sharedLaunch`、`direction.launch`、`plpLaunch`，含 `aIPg7`、`AVLP717m`、`AVLP711m`、`SIP106m`、`AVLP210`、`SIP141m`、`SIP143m`、`SIP117m`、`AVLP712m`、`oviIN` 等）与 `social.json` / `court_inputs.json` 间原先漏连的快递质（ACh/GABA/Glu，`nt ∈ {1,2,3}`，`ntsign.bin` 原始符号）突触，写入 [launch_court.json](thirst_circuit/launch_court.json)（`328 KB`，`--check` 通过）：
+  - `launch → court`：**5,552 对 / 29,913 接触**（`pc` 4,846、`pip` 277、`pmp` 172、`engage` 257）。
+  - `court → launch`：**46,031 对 / 311,369 接触**（来自 `middle` 与 15 个 `social` 池，跳过已在 `rec.local` 内的细胞防止双计）。
+  - 全部采用完整 MaleCNS 入突触总数 `fullIn` 作断路不变分母，经 [launch_court.mjs](thirst_circuit/launch_court.mjs) 接入 `recruitment.mjs` 与 `social.mjs`。
+- **单元与实测验证**（[launch_court.test.mjs](audit/launch_court.test.mjs) 4/4 通过，[phase15ce_launch_court.json](results/audit/phase15ce_launch_court.json) 24 组）：
+  - `orchard_intact` === `orchard_restore` 逐位一致（`reconnectBitExact: true`）。
+  - 负对照通过：`openFed_intact`（独处雄）与 `rivals_intact`（双雄）均 `aspSpikes=0, peakCurl=0, peakClasp=0, engagedMs=0`。
+  - 配对效应如实分列：`court`（30 s）下 `peakP1Mean` `0.0234→0.0256`、`peakPc14a` `0.0040→0.0067`、`peakPip` `0.0588→0.0804`、`peakEmission` `0.0206→0.0234`、`peakAspEngage` `0.1121→0.1187`；未见初态 `unseen_918273`（同 `frontLegMs=110 ms`）`peakPc14a` `0.0042→0.0062`、`peakPip` `0.0461→0.0491`、`peakEmission` `0.0189→0.0227`、`peakFemaleOpening` `0.0632→0.0696`；而 `orchard`（30 s）因闭环轨迹变化使 `frontLegMs` 从 `510→210 ms`，发声峰值 `0.0981→0.0408`、`aspSpikes` `3→1`（其余两个未见初态无前足接触）。**所有未配对场景仍 `engagedMs=0, ejected=0`。**
+
+## 三、读数修复与 `test15ce` 新版 180 秒生存对照
+
+- **口器关节角**（[phase15ce_oral_pose.json](results/audit/phase15ce_oral_pose.json)）：`audit/oral_pose_budget.mjs` 改用 `labella/placement.mjs` 的 `parameters(j.pose)` 读取 `head`/`rostrum`/`haustellum` 并保留 `j.pose.hinge`；30 帧全部 **0 空值**（`600 ms`: `head=-0.2914, rostrum=-0.7377, haustellum=-1.2185, poseHinge=0.8178`）。
+- **谱系受精记录**（[phase15ce_lineage.json](results/audit/phase15ce_lineage.json)）：`audit/lineage_probe.mjs` 从 `mother.reproductive.tract.eggs.at(-1)` 补齐 `transferMap.sourceWorld.fertilized=true`、`spermUsed=1`（阳性夹具通过；`unmatedCourt` 60 s `peakEmission=0.0234, peakFemaleOpening=0.075, engagedMs=0`；预受精子代存活移动 `455.02 mm`）。
+- **新版本 `test15ce` 180 秒对照**（[phase15ce_survival_180s.json](results/audit/phase15ce_survival_180s.json)、[phase15ce_inventory_180s.json](results/audit/phase15ce_inventory_180s.json)，独立目录 `/home/research/NNN/phase15/test15ce`，未动 `test15cc`）：
+  - `normal`：存活，2 餐 `130.903 nL`，纯水 `0`，`w: 0.7563→0.8133`，`e: 0.7142→0.7661`，`maxError=1.53e-11`。
+  - `noFood`：存活，0 餐 `0 nL`，纯水 `0`，`w: 0.7563→0.7550`，`e: 0.7142→0.7136`，`maxError=3.62e-12`。
+  - `noWater`：存活，2 餐 `140.788 nL`，纯水 `0`，`w: 0.7563→0.8178`，`e: 0.7142→0.7705`，`maxError=1.57e-11`。
+  - 副本恢复验证：三组均从 `180 s` 存档无错误续跑至 `180.36 s`。
+- **长期超量根因记录**（对 `test15cc` `900 s` `normal` 存档只读诊断）：`1 M` 蔗糖 7 餐共 `441.22 nL`、`overflow=136.63 nL` 时，峰值嗉囊仅 `65.57 nL`（远低于 `200 nL` Piezo 扩张阈值），即使在 `e=1, w=1, glucose=1, dsk=0.8421, insulin=0.7255, akh=0` 下放置于 `1 M` 蔗糖盘，`sugarTerminalGain` 仍达 `0.7757`（`MN9=0.9622`），5 s 再摄 `2.046 nL`（`overflow +1.383 nL`）。
+
+## 四、尚未通过的终点（如实保留）
+
+- 未配对亲代自然求偶接合、精子转移与完整繁殖闭环（`engagedMs=0, ejected=0`；雌性 `vpo` 对 4 mm/s 36 ms IPI 仅达 `0.2087`）。
+- 自然触地停振与停稳后自主复飞。
+- `1 M` 蔗糖长期超量摄食与体水溢出抑制、纯水自主摄入（`test15ce` 180 s 纯水 `0 nL`）。
+- 同版 48 小时连续生存及昼夜切换对照。
+- 历史 `audit/oral_motifs.test.mjs:122`（420 ms `motif.volumeNL > 0`）。
+
+---
+
 # 2026-12-30 · 15CD 定位求偶 P1 坍缩、`AN19B001` 翅传入停振机制与 `test15cc` 15 分钟对照（`f3b2db1` / `a03d063` / `e668801`）
 
 **状态：15CC 全部读数与缺口已修正，定位出两个单点根因（求偶 `P1` 均值坍缩与 `tdtWing` 维持飞行），并完成同版 `test15cc` 3→15 分钟续跑；1.0 尚未验收。** 脚本冻结 `f3b2db1` / `a03d063`（零控制器改动，保持 `ce9813f` 存档兼容），8 份紧凑结果提交于 `e668801`（`1.8–23 KB`）。未触碰 `NNN` / `NNN-bridge`、未改 `pong.md` / `swap.md` 或旁人文件。

@@ -1,3 +1,12 @@
+# 15CE · 恢复 `launch↔court` 快递质突触、撤回 15CD 误判与读数/对照补齐（`a6698c4` / `db0adcb` / `64e9e1b`）
+
+**未达 1.0 发布标准，公开页保持 15BE。** 冻结代码 `a6698c4`（测量小修 `db0adcb`），紧凑结果 `64e9e1b`。全量单测 **205/206 通过**（唯一失败为历史 `audit/oral_motifs.test.mjs:122`）。详述见 [ping.md 顶部](ping.md)。
+
+- **新增控制器机制**：[thirst_circuit/launch_court.mjs](thirst_circuit/launch_court.mjs) + [launch_court.json](thirst_circuit/launch_court.json)（`tools/build_launch_court.py --check` 通过）：零新增膜、零重复边，恢复 492 颗自由 `launch` 细胞与 `social`/`middle` 间 **5,552 对 `launch→court`**（29,913 接触）与 **46,031 对 `court→launch`**（311,369 接触）快递质突触，采用完整 `fullIn` 分母。[launch_court.test.mjs](audit/launch_court.test.mjs) 4/4 通过，[phase15ce_launch_court.json](results/audit/phase15ce_launch_court.json) 24 组验证 `orchard_intact === orchard_restore` 且 `openFed`/`rivals` 负对照无自发 `aSP22`/夹持；`court` 与 `unseen_918273` 发声小升，`orchard` 因 `frontLegMs` 缩短（`510→210 ms`）而下降。
+- **撤回两项 15CD 误判**：`P1` 标量均值（`0.0233`）并非下游偏低直接单因（[independent-15cd/p1.json](results/audit/independent-15cd/p1.json)）；`tdtWing` 短断 `270 ms` 后 `IFM` 立即回弹（`0.2531→1.1766`），并非自然着陆制动（[phase15ce_landing_timecourse.json](results/audit/phase15ce_landing_timecourse.json)）。
+- **读数修复与新对照**：[phase15ce_oral_pose.json](results/audit/phase15ce_oral_pose.json)（`parameters(j.pose)` 30 帧 **0 空值**）、[phase15ce_lineage.json](results/audit/phase15ce_lineage.json)（补齐 `sourceWorld.fertilized=true, spermUsed=1`）、[phase15ce_survival_180s.json](results/audit/phase15ce_survival_180s.json) 与 [phase15ce_inventory_180s.json](results/audit/phase15ce_inventory_180s.json)（独立 `/home/research/NNN/phase15/test15ce` 三组 180 秒存活且副本可续跑）。
+- **保留失败/未过**：未配对求偶接合与精子转移、自然触地停翅与复飞、`1 M` 蔗糖长期超量与体水溢出、纯水自主摄入、420 ms 历史断言、同版 48 小时与昼夜对照。
+
 # 15CD · 求偶 `P1` 坍缩定位、`AN19B001` 停振分析与 `test15cc` 15 分钟对照（`f3b2db1` / `a03d063` / `e668801`）
 
 **未达 1.0 发布标准，公开页保持 15BE。** 零控制器改动（保持 `ce9813f` 存档兼容），8 份紧凑结果提交 `e668801`。详述见 [ping.md 顶部](ping.md)。

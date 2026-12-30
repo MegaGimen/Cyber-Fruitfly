@@ -1,3 +1,9 @@
+# 15CE · `launch↔court` 无重复快递质校验、关节角零空值与受精记录闭环
+
+- **桥接完整性**（[launch_court.test.mjs](audit/launch_court.test.mjs)）：强制校验 `launch_court.json` 与 7 份源 JSON 哈希、`build_launch_court.py --check` 复现、零拥有/共享槽泄漏、仅限快递质（`nt ∈ {1,2,3}`）、完整 `fullIn` 分母、单路断路因果敏感、`orchard_intact === orchard_restore` 逐位一致，以及 `openFed` 独处雄零自发 `aSP22`/零卷腹。
+- **口器姿态零空值**：`audit/oral_pose_budget.mjs` 改为 `parameters(j.pose)` 读取并断言 `head`、`rostrum`、`haustellum`（及 `j.pose.hinge`）30 帧均非空（[phase15ce_oral_pose.json](results/audit/phase15ce_oral_pose.json)）。
+- **受精记录与时间过程**：`audit/lineage_probe.mjs` 从 `mother.reproductive.tract.eggs.at(-1)` 校验并写入 `transferMap.sourceWorld.fertilized` 与 `spermUsed`（[phase15ce_lineage.json](results/audit/phase15ce_lineage.json)）；[phase15ce_landing_timecourse.json](results/audit/phase15ce_landing_timecourse.json) 区分持续断路停振与短断回弹。
+
 # 15CD · 物理接合守恒、阳性夹具与 `jaw.last` 非空校验
 
 - **繁殖物理读数**：`audit/lineage_probe.mjs` 强制读取 `w.links[0].seal`、`m.reproductive.store.sperm/ejected`、`f.reproductive.tract.spermReceived/stored`，校验精子守恒并先跑阳性夹具；羽化时刻 `emergenceMs` 在子代步进前记录，并附跨世界 `transferMap`。

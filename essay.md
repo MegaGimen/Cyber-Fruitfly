@@ -1,3 +1,9 @@
+## 15CE · 恢复 `launch↔court` 快递质连接、短断翅反馈回弹与 15CD 勘误
+
+**勘误（更正下方 15CD 两项结论）**：第一，独立验收 [independent-15cd/p1.json](results/audit/independent-15cd/p1.json) 证明仅把 `brain.P1` 汇总读数固定为 `0.9639` 并不能恢复求偶发声（`0.09826` vs `0.09811`）或接合（仍为 `0`），旧版 `IntegratedRoom` 的 `peakP1MaxCell=0` 为脚本缺少 `tc.pc` 的占位值而非细胞静默；第二，[independent-15cd/window.json](results/audit/independent-15cd/window.json) 与本轮 [phase15ce_landing_timecourse.json](results/audit/phase15ce_landing_timecourse.json) 证明 `2710 ms` 短断 `tdtWing` `270 ms` 后复接不能停振（升台 `IFM` 从 `0.2531` 回弹至 `1.1766`，地面从 `0.4911` 回弹至 `1.1836`），因胸腔钙与 `stroke` 未衰减导致 `wingCS → AN19B001 → IFM` 环重新锁定，故持续 `cut_tdtWing` 并非自然着陆制动。
+
+本轮在 MaleCNS v1.0 中恢复了 `recruitment.json`（`launch`）内 **492 颗**自由本地神经元（含 `aIPg7`、`AVLP717m`、`AVLP711m`、`SIP106m`、`AVLP210`、`SIP141m`、`SIP143m`、`SIP117m`、`AVLP712m`、`oviIN` 等）与 `social.json`/`court_inputs.json` 之间漏连的快递质突触（[launch_court.mjs](thirst_circuit/launch_court.mjs)：`5,552` 对 `launch→court` / `29,913` 接触、`46,031` 对 `court→launch` / `311,369` 接触，零新增膜、零重复边、完整 `fullIn` 分母）。[phase15ce_launch_court.json](results/audit/phase15ce_launch_court.json) 显示该通路具因果活性且复接逐位一致，`openFed`/`rivals` 负对照无自发夹持；`court` 与 `unseen_918273` 发声小幅上升，`orchard` 因 `frontLegMs` 缩短（`510→210 ms`）而下降，未配对接合仍未打通。
+
 ## 15CD · 求偶 `P1` 均值坍缩与 `AN19B001` 翅传入维持环
 
 [phase15cd_court_bottleneck.json](results/audit/phase15cd_court_bottleneck.json) 显示在 `orchard` 30 秒内，`CandidateRoom` 的 `court.pc` 单细胞峰值达 `0.9919`，但群体均值仅 `0.0233`（对比 `IntegratedRoom` `0.9639`），直接拉低 `pIP10`（`0.0959` vs `0.8033`）、发声（`0.0981` vs `1.0`）、`aSP22` 与夹持（`0.0207` vs `0.6741`）。[phase15cd_landing_an19.json](results/audit/phase15cd_landing_an19.json) 进一步证明仅切断翅应变至 `AN19B001`（`cut_tdtWing`）即可在升台 `990 ms`、地面 `650 ms` 内停振，而仅移除额外 164 条翅传入（`cut_priorWingSet`）不能停振。

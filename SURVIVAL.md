@@ -1,3 +1,11 @@
+# 15CE · 新版 `test15ce`（`db0adcb`）独立 180 秒生存与剥夺对照
+
+- 独立目录 `/home/research/NNN/phase15/test15ce`（未触碰 `test15cc`），结果见 [phase15ce_survival_180s.json](results/audit/phase15ce_survival_180s.json) 与 [phase15ce_inventory_180s.json](results/audit/phase15ce_inventory_180s.json)：
+  - `normal`：`0.05 h` 存活，2 餐 `130.903 nL`，纯水 `0`，`w: 0.7563→0.8133`，`e: 0.7142→0.7661`，`maxError=1.53e-11`。
+  - `noFood`：`0.05 h` 存活，0 餐 `0 nL`，纯水 `0`，`w: 0.7563→0.7550`，`e: 0.7142→0.7136`，`maxError=3.62e-12`。
+  - `noWater`：`0.05 h` 存活，2 餐 `140.788 nL`，纯水 `0`，`w: 0.7563→0.8178`，`e: 0.7142→0.7705`，`maxError=1.57e-11`。
+- 三组副本均已验证从 `180 s` 恢复续跑至 `180.36 s` 无错误；只读检查 `test15cc` `900 s` `normal` 确认 `1 M` 蔗糖长期超量（`441.22 nL`, `overflow=136.63 nL`, `peakCropNL=65.57 nL < 200 nL` Piezo 阈值，满饱态 `sugarTerminalGain=0.7757`）。尚无同版 48 小时与昼夜切换验证。
+
 # 15CD · 同版 `test15cc`（`ce9813f`）续跑至 15 分钟
 
 - 180 秒原始存档备份于 `/home/research/NNN/phase15/test15cc-180s-bak`；续跑结果见 [phase15cd_inventory_15m.json](results/audit/phase15cd_inventory_15m.json)：
