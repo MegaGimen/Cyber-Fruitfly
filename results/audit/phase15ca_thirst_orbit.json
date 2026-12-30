@@ -1,0 +1,1282 @@
+{
+  "generatedAt": "2026-12-30T04:59:06.325Z",
+  "gitHead": "28b594f",
+  "scope": "Decomposed audit of thirstSolo (4119, 319421, mirror, 4 fresh seeds), pool diagnostic cuts, dropHalf, state grid, sugar concentration sweep, and empty-dish control.",
+  "results": [
+    {
+      "label": "thirstSolo_4119",
+      "ticks": 6000,
+      "simSeconds": 60,
+      "cut": {},
+      "alive": true,
+      "startWater": 0.59,
+      "minWater": 0.59,
+      "endWater": 0.6011,
+      "maxWater": 0.6011,
+      "deltaWater": 0.0111,
+      "startEnergy": 0.89,
+      "endEnergy": 0.8995,
+      "foodNL": 66.95,
+      "waterNL": 0,
+      "cropPeakNL": 0.315,
+      "classification": "hydratedViaSugar",
+      "dishes": [
+        {
+          "idx": 0,
+          "type": "sugar_1000mM",
+          "minDistMm": -5.45,
+          "dwellS": 29.18,
+          "visits": 6,
+          "leaves": 6,
+          "revisits": 5,
+          "orbitAngleRad": 16.58
+        },
+        {
+          "idx": 1,
+          "type": "sugar_1000mM",
+          "minDistMm": 15.67,
+          "dwellS": 0,
+          "visits": 0,
+          "leaves": 0,
+          "revisits": 0,
+          "orbitAngleRad": 0
+        },
+        {
+          "idx": 2,
+          "type": "sugar_0mM",
+          "minDistMm": -1.49,
+          "dwellS": 3.8,
+          "visits": 2,
+          "leaves": 2,
+          "revisits": 1,
+          "orbitAngleRad": 3.15
+        }
+      ],
+      "peripheral": {
+        "water": {
+          "tarsalS": 0.99,
+          "lipS": 0,
+          "extS": 0,
+          "labOpenS": 0,
+          "pumpS": 0,
+          "peakMN9": 0.033
+        },
+        "sugar": {
+          "tarsalS": 0,
+          "lipS": 11.77,
+          "extS": 11.77,
+          "labOpenS": 0,
+          "pumpS": 11.77,
+          "peakMN9": 0.962
+        }
+      }
+    },
+    {
+      "label": "thirstSolo_319421",
+      "ticks": 6000,
+      "simSeconds": 60,
+      "cut": {},
+      "alive": true,
+      "startWater": 0.59,
+      "minWater": 0.59,
+      "endWater": 0.6058,
+      "maxWater": 0.6058,
+      "deltaWater": 0.0158,
+      "startEnergy": 0.89,
+      "endEnergy": 0.9035,
+      "foodNL": 94.714,
+      "waterNL": 2.779,
+      "cropPeakNL": 0.388,
+      "classification": "drankPureWater",
+      "dishes": [
+        {
+          "idx": 0,
+          "type": "sugar_1000mM",
+          "minDistMm": -4.82,
+          "dwellS": 32.62,
+          "visits": 4,
+          "leaves": 4,
+          "revisits": 3,
+          "orbitAngleRad": 10.41
+        },
+        {
+          "idx": 1,
+          "type": "sugar_1000mM",
+          "minDistMm": 15.67,
+          "dwellS": 0,
+          "visits": 0,
+          "leaves": 0,
+          "revisits": 0,
+          "orbitAngleRad": 0
+        },
+        {
+          "idx": 2,
+          "type": "sugar_0mM",
+          "minDistMm": -1.23,
+          "dwellS": 8.9,
+          "visits": 2,
+          "leaves": 1,
+          "revisits": 1,
+          "orbitAngleRad": 5.64
+        }
+      ],
+      "peripheral": {
+        "water": {
+          "tarsalS": 4.34,
+          "lipS": 0,
+          "extS": 0.5,
+          "labOpenS": 0,
+          "pumpS": 0.51,
+          "peakMN9": 0.835
+        },
+        "sugar": {
+          "tarsalS": 0,
+          "lipS": 18.31,
+          "extS": 18.31,
+          "labOpenS": 0,
+          "pumpS": 18.31,
+          "peakMN9": 0.963
+        }
+      }
+    },
+    {
+      "label": "thirstSolo_4119_mirror",
+      "ticks": 6000,
+      "simSeconds": 60,
+      "cut": {},
+      "alive": true,
+      "startWater": 0.59,
+      "minWater": 0.5899,
+      "endWater": 0.5959,
+      "maxWater": 0.5959,
+      "deltaWater": 0.0059,
+      "startEnergy": 0.89,
+      "endEnergy": 0.895,
+      "foodNL": 43.205,
+      "waterNL": 0,
+      "cropPeakNL": 0.21,
+      "classification": "hydratedViaSugar",
+      "dishes": [
+        {
+          "idx": 0,
+          "type": "sugar_1000mM",
+          "minDistMm": -5.74,
+          "dwellS": 25.36,
+          "visits": 6,
+          "leaves": 6,
+          "revisits": 5,
+          "orbitAngleRad": 18.09
+        },
+        {
+          "idx": 1,
+          "type": "sugar_1000mM",
+          "minDistMm": 15.67,
+          "dwellS": 0,
+          "visits": 0,
+          "leaves": 0,
+          "revisits": 0,
+          "orbitAngleRad": 0
+        },
+        {
+          "idx": 2,
+          "type": "sugar_0mM",
+          "minDistMm": -4.27,
+          "dwellS": 8.39,
+          "visits": 3,
+          "leaves": 2,
+          "revisits": 2,
+          "orbitAngleRad": 8.97
+        }
+      ],
+      "peripheral": {
+        "water": {
+          "tarsalS": 1.8,
+          "lipS": 0,
+          "extS": 0.1,
+          "labOpenS": 0,
+          "pumpS": 0.1,
+          "peakMN9": 0.334
+        },
+        "sugar": {
+          "tarsalS": 0,
+          "lipS": 7.45,
+          "extS": 7.45,
+          "labOpenS": 0,
+          "pumpS": 7.45,
+          "peakMN9": 0.962
+        }
+      }
+    },
+    {
+      "label": "thirstSolo_319421_mirror",
+      "ticks": 6000,
+      "simSeconds": 60,
+      "cut": {},
+      "alive": true,
+      "startWater": 0.59,
+      "minWater": 0.59,
+      "endWater": 0.5989,
+      "maxWater": 0.5989,
+      "deltaWater": 0.0089,
+      "startEnergy": 0.89,
+      "endEnergy": 0.8976,
+      "foodNL": 55.328,
+      "waterNL": 2.815,
+      "cropPeakNL": 0.263,
+      "classification": "drankPureWater",
+      "dishes": [
+        {
+          "idx": 0,
+          "type": "sugar_1000mM",
+          "minDistMm": -4.56,
+          "dwellS": 30.18,
+          "visits": 6,
+          "leaves": 6,
+          "revisits": 5,
+          "orbitAngleRad": 20.91
+        },
+        {
+          "idx": 1,
+          "type": "sugar_1000mM",
+          "minDistMm": 15.67,
+          "dwellS": 0,
+          "visits": 0,
+          "leaves": 0,
+          "revisits": 0,
+          "orbitAngleRad": 0
+        },
+        {
+          "idx": 2,
+          "type": "sugar_0mM",
+          "minDistMm": -0.81,
+          "dwellS": 8.17,
+          "visits": 2,
+          "leaves": 1,
+          "revisits": 1,
+          "orbitAngleRad": 7.97
+        }
+      ],
+      "peripheral": {
+        "water": {
+          "tarsalS": 1.61,
+          "lipS": 0,
+          "extS": 0.64,
+          "labOpenS": 0,
+          "pumpS": 0.64,
+          "peakMN9": 0.852
+        },
+        "sugar": {
+          "tarsalS": 0,
+          "lipS": 9.55,
+          "extS": 9.55,
+          "labOpenS": 0,
+          "pumpS": 9.55,
+          "peakMN9": 0.962
+        }
+      }
+    },
+    {
+      "label": "thirstSolo_holdout_419023",
+      "ticks": 6000,
+      "simSeconds": 60,
+      "cut": {},
+      "alive": true,
+      "startWater": 0.59,
+      "minWater": 0.59,
+      "endWater": 0.601,
+      "maxWater": 0.601,
+      "deltaWater": 0.011,
+      "startEnergy": 0.89,
+      "endEnergy": 0.8995,
+      "foodNL": 67.015,
+      "waterNL": 0,
+      "cropPeakNL": 0.316,
+      "classification": "hydratedViaSugar",
+      "dishes": [
+        {
+          "idx": 0,
+          "type": "sugar_1000mM",
+          "minDistMm": -5.53,
+          "dwellS": 27.96,
+          "visits": 6,
+          "leaves": 6,
+          "revisits": 5,
+          "orbitAngleRad": 15.67
+        },
+        {
+          "idx": 1,
+          "type": "sugar_1000mM",
+          "minDistMm": 15.67,
+          "dwellS": 0,
+          "visits": 0,
+          "leaves": 0,
+          "revisits": 0,
+          "orbitAngleRad": 0
+        },
+        {
+          "idx": 2,
+          "type": "sugar_0mM",
+          "minDistMm": -2.62,
+          "dwellS": 3.15,
+          "visits": 2,
+          "leaves": 2,
+          "revisits": 1,
+          "orbitAngleRad": 2.67
+        }
+      ],
+      "peripheral": {
+        "water": {
+          "tarsalS": 0.67,
+          "lipS": 0,
+          "extS": 0,
+          "labOpenS": 0,
+          "pumpS": 0.01,
+          "peakMN9": 0.102
+        },
+        "sugar": {
+          "tarsalS": 0,
+          "lipS": 11.77,
+          "extS": 11.77,
+          "labOpenS": 0,
+          "pumpS": 11.77,
+          "peakMN9": 0.962
+        }
+      }
+    },
+    {
+      "label": "thirstSolo_holdout_523007",
+      "ticks": 6000,
+      "simSeconds": 60,
+      "cut": {},
+      "alive": true,
+      "startWater": 0.59,
+      "minWater": 0.59,
+      "endWater": 0.5996,
+      "maxWater": 0.5996,
+      "deltaWater": 0.0096,
+      "startEnergy": 0.89,
+      "endEnergy": 0.8979,
+      "foodNL": 62.458,
+      "waterNL": 2.784,
+      "cropPeakNL": 0.261,
+      "classification": "drankPureWater",
+      "dishes": [
+        {
+          "idx": 0,
+          "type": "sugar_1000mM",
+          "minDistMm": -5.58,
+          "dwellS": 36.59,
+          "visits": 4,
+          "leaves": 4,
+          "revisits": 3,
+          "orbitAngleRad": 11.63
+        },
+        {
+          "idx": 1,
+          "type": "sugar_1000mM",
+          "minDistMm": 14.44,
+          "dwellS": 0,
+          "visits": 0,
+          "leaves": 0,
+          "revisits": 0,
+          "orbitAngleRad": 0
+        },
+        {
+          "idx": 2,
+          "type": "sugar_0mM",
+          "minDistMm": -3.98,
+          "dwellS": 4.92,
+          "visits": 2,
+          "leaves": 2,
+          "revisits": 1,
+          "orbitAngleRad": 5.25
+        }
+      ],
+      "peripheral": {
+        "water": {
+          "tarsalS": 1.87,
+          "lipS": 0,
+          "extS": 0.68,
+          "labOpenS": 0,
+          "pumpS": 0.68,
+          "peakMN9": 0.84
+        },
+        "sugar": {
+          "tarsalS": 0,
+          "lipS": 18.39,
+          "extS": 18.39,
+          "labOpenS": 0,
+          "pumpS": 18.39,
+          "peakMN9": 0.964
+        }
+      }
+    },
+    {
+      "label": "thirstSolo_holdout_631019",
+      "ticks": 6000,
+      "simSeconds": 60,
+      "cut": {},
+      "alive": true,
+      "startWater": 0.59,
+      "minWater": 0.59,
+      "endWater": 0.6005,
+      "maxWater": 0.6005,
+      "deltaWater": 0.0105,
+      "startEnergy": 0.89,
+      "endEnergy": 0.899,
+      "foodNL": 64.527,
+      "waterNL": 0,
+      "cropPeakNL": 0.305,
+      "classification": "hydratedViaSugar",
+      "dishes": [
+        {
+          "idx": 0,
+          "type": "sugar_1000mM",
+          "minDistMm": -5.74,
+          "dwellS": 28.78,
+          "visits": 6,
+          "leaves": 6,
+          "revisits": 5,
+          "orbitAngleRad": 14.84
+        },
+        {
+          "idx": 1,
+          "type": "sugar_1000mM",
+          "minDistMm": 9.22,
+          "dwellS": 0,
+          "visits": 0,
+          "leaves": 0,
+          "revisits": 0,
+          "orbitAngleRad": 0
+        },
+        {
+          "idx": 2,
+          "type": "sugar_0mM",
+          "minDistMm": -3.96,
+          "dwellS": 2.12,
+          "visits": 1,
+          "leaves": 1,
+          "revisits": 0,
+          "orbitAngleRad": 2.52
+        }
+      ],
+      "peripheral": {
+        "water": {
+          "tarsalS": 0.67,
+          "lipS": 0,
+          "extS": 0,
+          "labOpenS": 0,
+          "pumpS": 0,
+          "peakMN9": 0.017
+        },
+        "sugar": {
+          "tarsalS": 0,
+          "lipS": 11.35,
+          "extS": 11.35,
+          "labOpenS": 0,
+          "pumpS": 11.35,
+          "peakMN9": 0.962
+        }
+      }
+    },
+    {
+      "label": "thirstSolo_holdout_743027",
+      "ticks": 6000,
+      "simSeconds": 60,
+      "cut": {},
+      "alive": true,
+      "startWater": 0.59,
+      "minWater": 0.59,
+      "endWater": 0.6015,
+      "maxWater": 0.6015,
+      "deltaWater": 0.0115,
+      "startEnergy": 0.89,
+      "endEnergy": 0.8999,
+      "foodNL": 66.951,
+      "waterNL": 0,
+      "cropPeakNL": 0.316,
+      "classification": "hydratedViaSugar",
+      "dishes": [
+        {
+          "idx": 0,
+          "type": "sugar_1000mM",
+          "minDistMm": -5.35,
+          "dwellS": 28.98,
+          "visits": 6,
+          "leaves": 6,
+          "revisits": 5,
+          "orbitAngleRad": 16.96
+        },
+        {
+          "idx": 1,
+          "type": "sugar_1000mM",
+          "minDistMm": 15.67,
+          "dwellS": 0,
+          "visits": 0,
+          "leaves": 0,
+          "revisits": 0,
+          "orbitAngleRad": 0
+        },
+        {
+          "idx": 2,
+          "type": "sugar_0mM",
+          "minDistMm": -4.24,
+          "dwellS": 4.37,
+          "visits": 2,
+          "leaves": 2,
+          "revisits": 1,
+          "orbitAngleRad": 3.88
+        }
+      ],
+      "peripheral": {
+        "water": {
+          "tarsalS": 1.06,
+          "lipS": 0,
+          "extS": 0,
+          "labOpenS": 0,
+          "pumpS": 0,
+          "peakMN9": 0.014
+        },
+        "sugar": {
+          "tarsalS": 0,
+          "lipS": 11.76,
+          "extS": 11.76,
+          "labOpenS": 0,
+          "pumpS": 11.76,
+          "peakMN9": 0.962
+        }
+      }
+    },
+    {
+      "label": "pool_default_30s",
+      "ticks": 3000,
+      "simSeconds": 30,
+      "cut": {},
+      "alive": true,
+      "startWater": 0.6,
+      "minWater": 0.6,
+      "endWater": 0.6007,
+      "maxWater": 0.6007,
+      "deltaWater": 0.0007,
+      "startEnergy": 0.89,
+      "endEnergy": 0.8899,
+      "foodNL": 0,
+      "waterNL": 3.948,
+      "cropPeakNL": 0.012,
+      "classification": "drankPureWater",
+      "dishes": [
+        {
+          "idx": 0,
+          "type": "sugar_0mM",
+          "minDistMm": -5.07,
+          "dwellS": 4.43,
+          "visits": 2,
+          "leaves": 2,
+          "revisits": 1,
+          "orbitAngleRad": 5.34
+        },
+        {
+          "idx": 1,
+          "type": "sugar_1000mM",
+          "minDistMm": 15.67,
+          "dwellS": 0,
+          "visits": 0,
+          "leaves": 0,
+          "revisits": 0,
+          "orbitAngleRad": 0
+        }
+      ],
+      "peripheral": {
+        "water": {
+          "tarsalS": 2.01,
+          "lipS": 0,
+          "extS": 0.56,
+          "labOpenS": 0,
+          "pumpS": 0.57,
+          "peakMN9": 0.859
+        },
+        "sugar": {
+          "tarsalS": 0,
+          "lipS": 0,
+          "extS": 0,
+          "labOpenS": 0,
+          "pumpS": 0,
+          "peakMN9": 0
+        }
+      }
+    },
+    {
+      "label": "pool_priorMouthTouch_30s",
+      "ticks": 3000,
+      "simSeconds": 30,
+      "cut": {
+        "priorMouthTouch": true
+      },
+      "alive": true,
+      "startWater": 0.6,
+      "minWater": 0.6,
+      "endWater": 0.6024,
+      "maxWater": 0.6024,
+      "deltaWater": 0.0024,
+      "startEnergy": 0.89,
+      "endEnergy": 0.8899,
+      "foodNL": 10.794,
+      "waterNL": 10.857,
+      "cropPeakNL": 0.08,
+      "classification": "drankPureWater",
+      "dishes": [
+        {
+          "idx": 0,
+          "type": "sugar_0mM",
+          "minDistMm": -5.1,
+          "dwellS": 7.23,
+          "visits": 3,
+          "leaves": 3,
+          "revisits": 2,
+          "orbitAngleRad": 8.54
+        },
+        {
+          "idx": 1,
+          "type": "sugar_1000mM",
+          "minDistMm": -0.56,
+          "dwellS": 2.18,
+          "visits": 1,
+          "leaves": 0,
+          "revisits": 0,
+          "orbitAngleRad": 0.05
+        }
+      ],
+      "peripheral": {
+        "water": {
+          "tarsalS": 3.34,
+          "lipS": 0,
+          "extS": 1.42,
+          "labOpenS": 0,
+          "pumpS": 1.43,
+          "peakMN9": 0.887
+        },
+        "sugar": {
+          "tarsalS": 0,
+          "lipS": 1.71,
+          "extS": 1.71,
+          "labOpenS": 0,
+          "pumpS": 1.71,
+          "peakMN9": 0.965
+        }
+      }
+    },
+    {
+      "label": "pool_localConductance_30s",
+      "ticks": 3000,
+      "simSeconds": 30,
+      "cut": {
+        "localConductance": true
+      },
+      "alive": true,
+      "startWater": 0.6,
+      "minWater": 0.6,
+      "endWater": 0.6008,
+      "maxWater": 0.6008,
+      "deltaWater": 0.0008,
+      "startEnergy": 0.89,
+      "endEnergy": 0.89,
+      "foodNL": 20.054,
+      "waterNL": 3.698,
+      "cropPeakNL": 0.107,
+      "classification": "drankPureWater",
+      "dishes": [
+        {
+          "idx": 0,
+          "type": "sugar_0mM",
+          "minDistMm": -5.14,
+          "dwellS": 4.45,
+          "visits": 2,
+          "leaves": 2,
+          "revisits": 1,
+          "orbitAngleRad": 5.43
+        },
+        {
+          "idx": 1,
+          "type": "sugar_1000mM",
+          "minDistMm": 0.04,
+          "dwellS": 4.19,
+          "visits": 1,
+          "leaves": 0,
+          "revisits": 0,
+          "orbitAngleRad": 0.08
+        }
+      ],
+      "peripheral": {
+        "water": {
+          "tarsalS": 2.12,
+          "lipS": 0,
+          "extS": 0.67,
+          "labOpenS": 0,
+          "pumpS": 0.69,
+          "peakMN9": 0.803
+        },
+        "sugar": {
+          "tarsalS": 0,
+          "lipS": 3.76,
+          "extS": 3.76,
+          "labOpenS": 0,
+          "pumpS": 3.76,
+          "peakMN9": 0.948
+        }
+      }
+    },
+    {
+      "label": "pool_fullConductance_30s",
+      "ticks": 3000,
+      "simSeconds": 30,
+      "cut": {
+        "fullConductance": true
+      },
+      "alive": true,
+      "startWater": 0.6,
+      "minWater": 0.5998,
+      "endWater": 0.5998,
+      "maxWater": 0.6,
+      "deltaWater": -0.0002,
+      "startEnergy": 0.89,
+      "endEnergy": 0.8899,
+      "foodNL": 0,
+      "waterNL": 0,
+      "cropPeakNL": 0,
+      "classification": "neutral",
+      "dishes": [
+        {
+          "idx": 0,
+          "type": "sugar_0mM",
+          "minDistMm": -3.19,
+          "dwellS": 3.79,
+          "visits": 2,
+          "leaves": 2,
+          "revisits": 1,
+          "orbitAngleRad": 4.94
+        },
+        {
+          "idx": 1,
+          "type": "sugar_1000mM",
+          "minDistMm": 14.37,
+          "dwellS": 0,
+          "visits": 0,
+          "leaves": 0,
+          "revisits": 0,
+          "orbitAngleRad": 0
+        }
+      ],
+      "peripheral": {
+        "water": {
+          "tarsalS": 1.5,
+          "lipS": 0,
+          "extS": 0.53,
+          "labOpenS": 0,
+          "pumpS": 0.6,
+          "peakMN9": 0.568
+        },
+        "sugar": {
+          "tarsalS": 0,
+          "lipS": 0,
+          "extS": 0,
+          "labOpenS": 0,
+          "pumpS": 0,
+          "peakMN9": 0
+        }
+      }
+    },
+    {
+      "label": "dropHalf_default_30s",
+      "ticks": 3000,
+      "simSeconds": 30,
+      "cut": {},
+      "alive": true,
+      "startWater": 0.94,
+      "minWater": 0.94,
+      "endWater": 0.9438,
+      "maxWater": 0.9438,
+      "deltaWater": 0.0038,
+      "startEnergy": 0.32,
+      "endEnergy": 0.3213,
+      "foodNL": 39.011,
+      "waterNL": 0,
+      "cropPeakNL": 0.2,
+      "classification": "hydratedViaSugar",
+      "dishes": [
+        {
+          "idx": 0,
+          "type": "sugar_500mM",
+          "minDistMm": 0.38,
+          "dwellS": 30,
+          "visits": 1,
+          "leaves": 0,
+          "revisits": 0,
+          "orbitAngleRad": 0.19
+        }
+      ],
+      "peripheral": {
+        "water": {
+          "tarsalS": 0,
+          "lipS": 0,
+          "extS": 0,
+          "labOpenS": 0,
+          "pumpS": 0,
+          "peakMN9": 0
+        },
+        "sugar": {
+          "tarsalS": 0,
+          "lipS": 4.28,
+          "extS": 4.28,
+          "labOpenS": 0,
+          "pumpS": 4.28,
+          "peakMN9": 0.961
+        }
+      }
+    },
+    {
+      "label": "state_4119_hungryOnly",
+      "ticks": 6000,
+      "simSeconds": 60,
+      "cut": {},
+      "alive": true,
+      "startWater": 0.95,
+      "minWater": 0.9497,
+      "endWater": 0.9497,
+      "maxWater": 0.95,
+      "deltaWater": -0.0003,
+      "startEnergy": 0.35,
+      "endEnergy": 0.3498,
+      "foodNL": 0,
+      "waterNL": 0,
+      "cropPeakNL": 0,
+      "classification": "neutral",
+      "dishes": [
+        {
+          "idx": 0,
+          "type": "sugar_1000mM",
+          "minDistMm": 0.45,
+          "dwellS": 17.26,
+          "visits": 1,
+          "leaves": 0,
+          "revisits": 0,
+          "orbitAngleRad": 0.29
+        },
+        {
+          "idx": 1,
+          "type": "sugar_1000mM",
+          "minDistMm": 1.96,
+          "dwellS": 0.89,
+          "visits": 1,
+          "leaves": 1,
+          "revisits": 0,
+          "orbitAngleRad": 0.92
+        },
+        {
+          "idx": 2,
+          "type": "sugar_0mM",
+          "minDistMm": 9.46,
+          "dwellS": 0,
+          "visits": 0,
+          "leaves": 0,
+          "revisits": 0,
+          "orbitAngleRad": 0
+        }
+      ],
+      "peripheral": {
+        "water": {
+          "tarsalS": 0,
+          "lipS": 0,
+          "extS": 0,
+          "labOpenS": 0,
+          "pumpS": 0,
+          "peakMN9": 0
+        },
+        "sugar": {
+          "tarsalS": 0,
+          "lipS": 0,
+          "extS": 0,
+          "labOpenS": 0,
+          "pumpS": 0,
+          "peakMN9": 0
+        }
+      }
+    },
+    {
+      "label": "state_4119_thirstyOnly",
+      "ticks": 6000,
+      "simSeconds": 60,
+      "cut": {},
+      "alive": true,
+      "startWater": 0.55,
+      "minWater": 0.55,
+      "endWater": 0.5607,
+      "maxWater": 0.5607,
+      "deltaWater": 0.0107,
+      "startEnergy": 0.95,
+      "endEnergy": 0.9591,
+      "foodNL": 67.005,
+      "waterNL": 3.902,
+      "cropPeakNL": 0.316,
+      "classification": "drankPureWater",
+      "dishes": [
+        {
+          "idx": 0,
+          "type": "sugar_1000mM",
+          "minDistMm": -5.15,
+          "dwellS": 28.06,
+          "visits": 5,
+          "leaves": 5,
+          "revisits": 4,
+          "orbitAngleRad": 14.4
+        },
+        {
+          "idx": 1,
+          "type": "sugar_1000mM",
+          "minDistMm": 15.67,
+          "dwellS": 0,
+          "visits": 0,
+          "leaves": 0,
+          "revisits": 0,
+          "orbitAngleRad": 0
+        },
+        {
+          "idx": 2,
+          "type": "sugar_0mM",
+          "minDistMm": -5.53,
+          "dwellS": 10.14,
+          "visits": 3,
+          "leaves": 2,
+          "revisits": 2,
+          "orbitAngleRad": 9.95
+        }
+      ],
+      "peripheral": {
+        "water": {
+          "tarsalS": 3.09,
+          "lipS": 0,
+          "extS": 0.66,
+          "labOpenS": 0,
+          "pumpS": 0.66,
+          "peakMN9": 0.857
+        },
+        "sugar": {
+          "tarsalS": 0,
+          "lipS": 11.75,
+          "extS": 11.75,
+          "labOpenS": 0,
+          "pumpS": 11.75,
+          "peakMN9": 0.962
+        }
+      }
+    },
+    {
+      "label": "state_4119_hungryAndThirsty",
+      "ticks": 6000,
+      "simSeconds": 60,
+      "cut": {},
+      "alive": true,
+      "startWater": 0.55,
+      "minWater": 0.55,
+      "endWater": 0.5692,
+      "maxWater": 0.5692,
+      "deltaWater": 0.0192,
+      "startEnergy": 0.35,
+      "endEnergy": 0.3665,
+      "foodNL": 134.994,
+      "waterNL": 0,
+      "cropPeakNL": 0.578,
+      "classification": "hydratedViaSugar",
+      "dishes": [
+        {
+          "idx": 0,
+          "type": "sugar_1000mM",
+          "minDistMm": -5.67,
+          "dwellS": 39.83,
+          "visits": 4,
+          "leaves": 4,
+          "revisits": 3,
+          "orbitAngleRad": 12.09
+        },
+        {
+          "idx": 1,
+          "type": "sugar_1000mM",
+          "minDistMm": 15.67,
+          "dwellS": 0,
+          "visits": 0,
+          "leaves": 0,
+          "revisits": 0,
+          "orbitAngleRad": 0
+        },
+        {
+          "idx": 2,
+          "type": "sugar_0mM",
+          "minDistMm": 1.89,
+          "dwellS": 2.3,
+          "visits": 3,
+          "leaves": 3,
+          "revisits": 2,
+          "orbitAngleRad": 2.17
+        }
+      ],
+      "peripheral": {
+        "water": {
+          "tarsalS": 0,
+          "lipS": 0,
+          "extS": 0,
+          "labOpenS": 0,
+          "pumpS": 0,
+          "peakMN9": 0
+        },
+        "sugar": {
+          "tarsalS": 0,
+          "lipS": 28.02,
+          "extS": 28.02,
+          "labOpenS": 0,
+          "pumpS": 28.02,
+          "peakMN9": 0.964
+        }
+      }
+    },
+    {
+      "label": "state_4119_sated",
+      "ticks": 6000,
+      "simSeconds": 60,
+      "cut": {},
+      "alive": true,
+      "startWater": 0.95,
+      "minWater": 0.9499,
+      "endWater": 0.9601,
+      "maxWater": 0.9601,
+      "deltaWater": 0.0101,
+      "startEnergy": 0.95,
+      "endEnergy": 0.9587,
+      "foodNL": 70.885,
+      "waterNL": 0,
+      "cropPeakNL": 0.333,
+      "classification": "hydratedViaSugar",
+      "dishes": [
+        {
+          "idx": 0,
+          "type": "sugar_1000mM",
+          "minDistMm": 6.85,
+          "dwellS": 0,
+          "visits": 0,
+          "leaves": 0,
+          "revisits": 0,
+          "orbitAngleRad": 0
+        },
+        {
+          "idx": 1,
+          "type": "sugar_1000mM",
+          "minDistMm": -5.48,
+          "dwellS": 18.12,
+          "visits": 3,
+          "leaves": 3,
+          "revisits": 2,
+          "orbitAngleRad": 7.38
+        },
+        {
+          "idx": 2,
+          "type": "sugar_0mM",
+          "minDistMm": 8.88,
+          "dwellS": 0,
+          "visits": 0,
+          "leaves": 0,
+          "revisits": 0,
+          "orbitAngleRad": 0
+        }
+      ],
+      "peripheral": {
+        "water": {
+          "tarsalS": 0,
+          "lipS": 0,
+          "extS": 0,
+          "labOpenS": 0,
+          "pumpS": 0,
+          "peakMN9": 0
+        },
+        "sugar": {
+          "tarsalS": 0,
+          "lipS": 12.39,
+          "extS": 12.39,
+          "labOpenS": 0,
+          "pumpS": 12.39,
+          "peakMN9": 0.962
+        }
+      }
+    },
+    {
+      "label": "conc_4119_0mM_allWater",
+      "ticks": 6000,
+      "simSeconds": 60,
+      "cut": {},
+      "alive": true,
+      "startWater": 0.59,
+      "minWater": 0.59,
+      "endWater": 0.5912,
+      "maxWater": 0.5912,
+      "deltaWater": 0.0012,
+      "startEnergy": 0.89,
+      "endEnergy": 0.8897,
+      "foodNL": 0,
+      "waterNL": 3.821,
+      "cropPeakNL": 0.011,
+      "classification": "drankPureWater",
+      "dishes": [
+        {
+          "idx": 0,
+          "type": "sugar_0mM",
+          "minDistMm": -5.6,
+          "dwellS": 7.4,
+          "visits": 3,
+          "leaves": 3,
+          "revisits": 2,
+          "orbitAngleRad": 8.69
+        },
+        {
+          "idx": 1,
+          "type": "sugar_0mM",
+          "minDistMm": -5.45,
+          "dwellS": 6.61,
+          "visits": 3,
+          "leaves": 3,
+          "revisits": 2,
+          "orbitAngleRad": 10.08
+        },
+        {
+          "idx": 2,
+          "type": "sugar_0mM",
+          "minDistMm": -3.46,
+          "dwellS": 7.73,
+          "visits": 3,
+          "leaves": 3,
+          "revisits": 2,
+          "orbitAngleRad": 8.82
+        }
+      ],
+      "peripheral": {
+        "water": {
+          "tarsalS": 7.07,
+          "lipS": 0,
+          "extS": 0.67,
+          "labOpenS": 0,
+          "pumpS": 0.67,
+          "peakMN9": 0.858
+        },
+        "sugar": {
+          "tarsalS": 0,
+          "lipS": 0,
+          "extS": 0,
+          "labOpenS": 0,
+          "pumpS": 0,
+          "peakMN9": 0
+        }
+      }
+    },
+    {
+      "label": "conc_4119_100mM",
+      "ticks": 6000,
+      "simSeconds": 60,
+      "cut": {},
+      "alive": true,
+      "startWater": 0.59,
+      "minWater": 0.59,
+      "endWater": 0.6094,
+      "maxWater": 0.6094,
+      "deltaWater": 0.0194,
+      "startEnergy": 0.89,
+      "endEnergy": 0.8911,
+      "foodNL": 89.469,
+      "waterNL": 0,
+      "cropPeakNL": 0.448,
+      "classification": "hydratedViaSugar",
+      "dishes": [
+        {
+          "idx": 0,
+          "type": "sugar_100mM",
+          "minDistMm": -5.74,
+          "dwellS": 23.08,
+          "visits": 5,
+          "leaves": 5,
+          "revisits": 4,
+          "orbitAngleRad": 15.41
+        },
+        {
+          "idx": 1,
+          "type": "sugar_100mM",
+          "minDistMm": 14,
+          "dwellS": 0,
+          "visits": 0,
+          "leaves": 0,
+          "revisits": 0,
+          "orbitAngleRad": 0
+        },
+        {
+          "idx": 2,
+          "type": "sugar_0mM",
+          "minDistMm": -5.15,
+          "dwellS": 11.85,
+          "visits": 3,
+          "leaves": 3,
+          "revisits": 2,
+          "orbitAngleRad": 10.45
+        }
+      ],
+      "peripheral": {
+        "water": {
+          "tarsalS": 18,
+          "lipS": 0,
+          "extS": 11.82,
+          "labOpenS": 0,
+          "pumpS": 11.87,
+          "peakMN9": 0.956
+        },
+        "sugar": {
+          "tarsalS": 0,
+          "lipS": 8.34,
+          "extS": 8.34,
+          "labOpenS": 0,
+          "pumpS": 8.34,
+          "peakMN9": 0.956
+        }
+      }
+    },
+    {
+      "label": "ctrl_4119_noDishes",
+      "ticks": 6000,
+      "simSeconds": 60,
+      "cut": {},
+      "alive": true,
+      "startWater": 0.59,
+      "minWater": 0.5896,
+      "endWater": 0.5896,
+      "maxWater": 0.59,
+      "deltaWater": -0.0004,
+      "startEnergy": 0.89,
+      "endEnergy": 0.8897,
+      "foodNL": 0,
+      "waterNL": 0,
+      "cropPeakNL": 0,
+      "classification": "neutral",
+      "dishes": [],
+      "peripheral": {
+        "water": {
+          "tarsalS": 0,
+          "lipS": 0,
+          "extS": 0,
+          "labOpenS": 0,
+          "pumpS": 0,
+          "peakMN9": 0
+        },
+        "sugar": {
+          "tarsalS": 0,
+          "lipS": 0,
+          "extS": 0,
+          "labOpenS": 0,
+          "pumpS": 0,
+          "peakMN9": 0
+        }
+      }
+    }
+  ]
+}

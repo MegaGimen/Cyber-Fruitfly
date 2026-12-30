@@ -1,0 +1,525 @@
+{
+  "generatedAt": "2026-12-30T04:43:28.578Z",
+  "scenario": "diskLab({ rv: 20 })",
+  "reference": {
+    "source": "10.1016/j.bpj.2011.09.034",
+    "referenceHz": 5,
+    "assumedPCa": [
+      5.4,
+      5.55,
+      5.7
+    ],
+    "static": [
+      6.1,
+      2.62
+    ],
+    "stretchOne": [
+      6.02,
+      2.53
+    ],
+    "stretchLarge": [
+      5.88,
+      1.87
+    ],
+    "retainedTauSeconds": 0.155
+  },
+  "defaultMode": "priorIFMForce (motor/body.mjs); Hill model is opt-in via cut.hillIFMForce",
+  "hopfThreshold": 0.1343,
+  "priorTrace": {
+    "activeThoraxMs": 1380,
+    "meanSpikeHz": 8.3,
+    "minSpikeHz": 5.8,
+    "maxSpikeHz": 11.59
+  },
+  "closedLoop": [
+    {
+      "variant": "prior",
+      "maxZ": 5.848,
+      "maxStroke": 1.0922,
+      "maxLiftMicroN": 10.37,
+      "maxActiveFibers": 24,
+      "tLiftoffMs": 410,
+      "tookOff": true
+    },
+    {
+      "variant": "defaultHill",
+      "maxZ": 0,
+      "maxStroke": 0.1546,
+      "maxLiftMicroN": 0.17,
+      "maxActiveFibers": 7,
+      "tLiftoffMs": null,
+      "tookOff": false
+    },
+    {
+      "variant": "highFreeCalcium_5.4",
+      "maxZ": 0,
+      "maxStroke": 0.2643,
+      "maxLiftMicroN": 0.51,
+      "maxActiveFibers": 7,
+      "tLiftoffMs": null,
+      "tookOff": false
+    },
+    {
+      "variant": "lowFreeCalcium_5.7",
+      "maxZ": 0,
+      "maxStroke": 0.0683,
+      "maxLiftMicroN": 0.03,
+      "maxActiveFibers": 7,
+      "tLiftoffMs": null,
+      "tookOff": false
+    },
+    {
+      "variant": "longStretch_2.5pct",
+      "maxZ": 0,
+      "maxStroke": 0.0525,
+      "maxLiftMicroN": 0.02,
+      "maxActiveFibers": 7,
+      "tLiftoffMs": null,
+      "tookOff": false
+    },
+    {
+      "variant": "meanCalcium",
+      "maxZ": 0,
+      "maxStroke": 0.1038,
+      "maxLiftMicroN": 0.08,
+      "maxActiveFibers": 7,
+      "tLiftoffMs": null,
+      "tookOff": false
+    },
+    {
+      "variant": "oldTensionDifference",
+      "maxZ": 0,
+      "maxStroke": 0.1908,
+      "maxLiftMicroN": 0.26,
+      "maxActiveFibers": 7,
+      "tLiftoffMs": null,
+      "tookOff": false
+    }
+  ],
+  "openLoop": [
+    {
+      "variant": "prior",
+      "maxReadiness": 0.9939,
+      "maxStroke": 1.093,
+      "maxLiftMicroN": 10.41,
+      "tStroke05Ms": 156,
+      "tDecay001Ms": 736,
+      "endStrokeAfterSilence": 0.00033
+    },
+    {
+      "variant": "defaultHill",
+      "maxReadiness": 0.9882,
+      "maxStroke": 1.0696,
+      "maxLiftMicroN": 9.98,
+      "tStroke05Ms": 235,
+      "tDecay001Ms": 535,
+      "endStrokeAfterSilence": 0
+    },
+    {
+      "variant": "highFreeCalcium_5.4",
+      "maxReadiness": 0.995,
+      "maxStroke": 1.0739,
+      "maxLiftMicroN": 10.19,
+      "tStroke05Ms": 232,
+      "tDecay001Ms": 586,
+      "endStrokeAfterSilence": 0.00001
+    },
+    {
+      "variant": "lowFreeCalcium_5.7",
+      "maxReadiness": 0.9723,
+      "maxStroke": 1.0594,
+      "maxLiftMicroN": 9.68,
+      "tStroke05Ms": 240,
+      "tDecay001Ms": 481,
+      "endStrokeAfterSilence": 0
+    },
+    {
+      "variant": "longStretch_2.5pct",
+      "maxReadiness": 0.9376,
+      "maxStroke": 1.0364,
+      "maxLiftMicroN": 9.14,
+      "tStroke05Ms": 245,
+      "tDecay001Ms": 537,
+      "endStrokeAfterSilence": 0
+    },
+    {
+      "variant": "meanCalcium",
+      "maxReadiness": 0.9898,
+      "maxStroke": 1.0706,
+      "maxLiftMicroN": 10.06,
+      "tStroke05Ms": 229,
+      "tDecay001Ms": 527,
+      "endStrokeAfterSilence": 0
+    },
+    {
+      "variant": "oldTensionDifference",
+      "maxReadiness": 0.9882,
+      "maxStroke": 1.0881,
+      "maxLiftMicroN": 10.32,
+      "tStroke05Ms": 233,
+      "tDecay001Ms": 535,
+      "endStrokeAfterSilence": 0.00008
+    }
+  ],
+  "trajectories": {
+    "prior": [
+      {
+        "ms": 180,
+        "z": 0,
+        "stroke": 0,
+        "liftMicroN": 0,
+        "activeFibers": 0,
+        "caMean": 0,
+        "readiness": 0,
+        "wingCS": 0
+      },
+      {
+        "ms": 200,
+        "z": 0,
+        "stroke": 0.0197,
+        "liftMicroN": 0,
+        "activeFibers": 4,
+        "caMean": 0.1579,
+        "readiness": 0.387,
+        "wingCS": 0.0096
+      },
+      {
+        "ms": 220,
+        "z": 0,
+        "stroke": 0.0177,
+        "liftMicroN": 0,
+        "activeFibers": 5,
+        "caMean": 0.1771,
+        "readiness": 0.4224,
+        "wingCS": 0.0186
+      },
+      {
+        "ms": 240,
+        "z": 0,
+        "stroke": 0.061,
+        "liftMicroN": 0.03,
+        "activeFibers": 7,
+        "caMean": 0.2707,
+        "readiness": 0.5679,
+        "wingCS": 0.0343
+      },
+      {
+        "ms": 260,
+        "z": 0,
+        "stroke": 0.2352,
+        "liftMicroN": 0.44,
+        "activeFibers": 7,
+        "caMean": 0.2379,
+        "readiness": 0.5217,
+        "wingCS": 0.1294
+      },
+      {
+        "ms": 280,
+        "z": 0,
+        "stroke": 0.5686,
+        "liftMicroN": 2.51,
+        "activeFibers": 7,
+        "caMean": 0.2479,
+        "readiness": 0.5363,
+        "wingCS": 0.4268
+      },
+      {
+        "ms": 300,
+        "z": 0,
+        "stroke": 0.6534,
+        "liftMicroN": 3.29,
+        "activeFibers": 7,
+        "caMean": 0.2567,
+        "readiness": 0.5488,
+        "wingCS": 0.6503
+      },
+      {
+        "ms": 320,
+        "z": 0,
+        "stroke": 0.6973,
+        "liftMicroN": 3.85,
+        "activeFibers": 8,
+        "caMean": 0.4267,
+        "readiness": 0.7336,
+        "wingCS": 0.6712
+      },
+      {
+        "ms": 340,
+        "z": 0,
+        "stroke": 0.8937,
+        "liftMicroN": 6.78,
+        "activeFibers": 14,
+        "caMean": 0.6927,
+        "readiness": 0.8832,
+        "wingCS": 0.7458
+      },
+      {
+        "ms": 360,
+        "z": 0,
+        "stroke": 1.0386,
+        "liftMicroN": 9.42,
+        "activeFibers": 20,
+        "caMean": 1.0412,
+        "readiness": 0.9604,
+        "wingCS": 0.9971
+      },
+      {
+        "ms": 380,
+        "z": 0.053,
+        "stroke": 1.0856,
+        "liftMicroN": 10.29,
+        "activeFibers": 24,
+        "caMean": 1.3099,
+        "readiness": 0.9828,
+        "wingCS": 1
+      },
+      {
+        "ms": 400,
+        "z": 0.207,
+        "stroke": 1.0533,
+        "liftMicroN": 9.36,
+        "activeFibers": 24,
+        "caMean": 1.464,
+        "readiness": 0.9893,
+        "wingCS": 1
+      },
+      {
+        "ms": 420,
+        "z": 0.339,
+        "stroke": 1.09,
+        "liftMicroN": 9.88,
+        "activeFibers": 24,
+        "caMean": 1.5639,
+        "readiness": 0.9922,
+        "wingCS": 1
+      },
+      {
+        "ms": 440,
+        "z": 0.431,
+        "stroke": 1.0548,
+        "liftMicroN": 9.37,
+        "activeFibers": 24,
+        "caMean": 1.4873,
+        "readiness": 0.9901,
+        "wingCS": 1
+      },
+      {
+        "ms": 460,
+        "z": 0.521,
+        "stroke": 1.0818,
+        "liftMicroN": 9.97,
+        "activeFibers": 24,
+        "caMean": 1.5335,
+        "readiness": 0.9914,
+        "wingCS": 0.9983
+      },
+      {
+        "ms": 480,
+        "z": 0.632,
+        "stroke": 1.0746,
+        "liftMicroN": 9.82,
+        "activeFibers": 24,
+        "caMean": 1.5817,
+        "readiness": 0.9926,
+        "wingCS": 1
+      },
+      {
+        "ms": 500,
+        "z": 0.745,
+        "stroke": 1.0613,
+        "liftMicroN": 9.58,
+        "activeFibers": 24,
+        "caMean": 1.5881,
+        "readiness": 0.9927,
+        "wingCS": 1
+      }
+    ],
+    "defaultHill": [
+      {
+        "ms": 180,
+        "z": 0,
+        "stroke": 0,
+        "liftMicroN": 0,
+        "activeFibers": 0,
+        "caMean": 0,
+        "readiness": 0,
+        "wingCS": 0
+      },
+      {
+        "ms": 200,
+        "z": 0,
+        "stroke": 0.02,
+        "liftMicroN": 0,
+        "activeFibers": 4,
+        "caMean": 0.1579,
+        "readiness": 0,
+        "wingCS": 0.0097
+      },
+      {
+        "ms": 220,
+        "z": 0,
+        "stroke": 0.0143,
+        "liftMicroN": 0,
+        "activeFibers": 5,
+        "caMean": 0.1771,
+        "readiness": 0.1612,
+        "wingCS": 0.0185
+      },
+      {
+        "ms": 240,
+        "z": 0,
+        "stroke": 0.0128,
+        "liftMicroN": 0,
+        "activeFibers": 7,
+        "caMean": 0.2704,
+        "readiness": 0.2538,
+        "wingCS": 0.0186
+      },
+      {
+        "ms": 260,
+        "z": 0,
+        "stroke": 0.0051,
+        "liftMicroN": 0,
+        "activeFibers": 7,
+        "caMean": 0.2377,
+        "readiness": 0.249,
+        "wingCS": 0.0059
+      },
+      {
+        "ms": 280,
+        "z": 0,
+        "stroke": 0.0319,
+        "liftMicroN": 0.01,
+        "activeFibers": 7,
+        "caMean": 0.2498,
+        "readiness": 0.2457,
+        "wingCS": 0.019
+      },
+      {
+        "ms": 300,
+        "z": 0,
+        "stroke": 0.0561,
+        "liftMicroN": 0.02,
+        "activeFibers": 7,
+        "caMean": 0.2195,
+        "readiness": 0.2384,
+        "wingCS": 0.0477
+      },
+      {
+        "ms": 320,
+        "z": 0,
+        "stroke": 0.0633,
+        "liftMicroN": 0.03,
+        "activeFibers": 7,
+        "caMean": 0.193,
+        "readiness": 0.2292,
+        "wingCS": 0.0654
+      },
+      {
+        "ms": 340,
+        "z": 0,
+        "stroke": 0.069,
+        "liftMicroN": 0.03,
+        "activeFibers": 7,
+        "caMean": 0.1696,
+        "readiness": 0.2177,
+        "wingCS": 0.0655
+      },
+      {
+        "ms": 360,
+        "z": 0,
+        "stroke": 0.1083,
+        "liftMicroN": 0.09,
+        "activeFibers": 7,
+        "caMean": 0.1491,
+        "readiness": 0.2038,
+        "wingCS": 0.0899
+      },
+      {
+        "ms": 380,
+        "z": 0,
+        "stroke": 0.1467,
+        "liftMicroN": 0.16,
+        "activeFibers": 7,
+        "caMean": 0.131,
+        "readiness": 0.1877,
+        "wingCS": 0.1354
+      },
+      {
+        "ms": 400,
+        "z": 0,
+        "stroke": 0.1531,
+        "liftMicroN": 0.17,
+        "activeFibers": 7,
+        "caMean": 0.1152,
+        "readiness": 0.1697,
+        "wingCS": 0.1606
+      },
+      {
+        "ms": 420,
+        "z": 0,
+        "stroke": 0.1408,
+        "liftMicroN": 0.14,
+        "activeFibers": 7,
+        "caMean": 0.1012,
+        "readiness": 0.1504,
+        "wingCS": 0.1522
+      },
+      {
+        "ms": 440,
+        "z": 0,
+        "stroke": 0.1425,
+        "liftMicroN": 0.15,
+        "activeFibers": 7,
+        "caMean": 0.089,
+        "readiness": 0.1307,
+        "wingCS": 0.1451
+      },
+      {
+        "ms": 460,
+        "z": 0,
+        "stroke": 0.1428,
+        "liftMicroN": 0.15,
+        "activeFibers": 7,
+        "caMean": 0.0782,
+        "readiness": 0.1113,
+        "wingCS": 0.1514
+      },
+      {
+        "ms": 480,
+        "z": 0,
+        "stroke": 0.1148,
+        "liftMicroN": 0.1,
+        "activeFibers": 7,
+        "caMean": 0.0687,
+        "readiness": 0.0931,
+        "wingCS": 0.1369
+      },
+      {
+        "ms": 500,
+        "z": 0,
+        "stroke": 0.0792,
+        "liftMicroN": 0.05,
+        "activeFibers": 7,
+        "caMean": 0.0604,
+        "readiness": 0.0764,
+        "wingCS": 0.1001
+      }
+    ]
+  },
+  "isolatedPools": {
+    "DLM_only": {
+      "maxReadiness": 0,
+      "maxStroke": 0.038462
+    },
+    "DVM_only": {
+      "maxReadiness": 0,
+      "maxStroke": 0.038462
+    }
+  },
+  "pCa50Check": {
+    "static": 0.5,
+    "stretchOne": 0.5,
+    "stretchLarge": 0.5
+  }
+}
